@@ -1,0 +1,170 @@
+{
+ "meta": {
+  "kicker": "Physique-chimie · 2e année collège · Le concept en main",
+  "title": "Les molécules et les atomes",
+  "titleAr": "الجزيئات والذرات",
+  "short": "Molécules et atomes",
+  "classes": ["2APIC"],
+  "footer": "Leçon construite depuis une fiche JSON dans l'atelier. Modèle moléculaire simplifié ; textes et valeurs originaux."
+ },
+ "misconceptions": {
+  "indice": {
+   "fr": "L'indice compte les atomes : H₂O contient 2 atomes d'hydrogène. Sans indice, il y a un seul atome.",
+   "ar": "المؤشر يعد الذرات: في H₂O ذرتا هيدروجين، وبدون مؤشر توجد ذرة واحدة."
+  },
+  "indice_suivant": {
+   "fr": "L'indice concerne seulement l'atome écrit juste avant lui : dans CO₂, il y a 1 carbone et 2 oxygènes.",
+   "ar": "المؤشر يخص الذرة المكتوبة قبله مباشرة فقط: في CO₂ ذرة كربون واحدة وذرتا أكسجين."
+  },
+  "coef": {
+   "fr": "Le nombre devant la formule compte les molécules : 2 H₂O, ce sont 2 molécules, donc 4 H et 2 O.",
+   "ar": "العدد أمام الصيغة يعد الجزيئات: 2 H₂O جزيئتان، أي 4 H و 2 O."
+  },
+  "addition": {
+   "fr": "Pour N molécules, on multiplie : total = N × atomes par molécule. On n'additionne pas N et l'atomicité.",
+   "ar": "لعدد N من الجزيئات نضرب: المجموع = N × عدد ذرات الجزيئة، ولا نجمع."
+  },
+  "atomicite": {
+   "fr": "L'atomicité est le nombre total d'atomes d'une molécule. Pour un seul élément, on lit son indice.",
+   "ar": "الذرية هي العدد الكلي لذرات الجزيئة، ولعنصر واحد نقرأ مؤشره."
+  },
+  "simple_compose": {
+   "fr": "Un corps pur simple ne contient qu'une sorte d'atome, même si sa molécule en compte deux (O₂). Un corps pur composé en contient plusieurs sortes (H₂O).",
+   "ar": "الجسم الخالص البسيط يتكون من نوع واحد من الذرات ولو كانت جزيئته ذرتين (O₂)، والمركب من عدة أنواع (H₂O)."
+  },
+  "melange_pur": {
+   "fr": "Un corps pur est fait d'une seule sorte de molécule. Un mélange contient plusieurs sortes de molécules.",
+   "ar": "الجسم الخالص يتكون من نوع واحد من الجزيئات، والخليط من عدة أنواع."
+  }
+ },
+ "hook": {
+  "title": "Mêmes atomes, autre corps",
+  "text": "L'eau et l'eau oxygénée sont faites des mêmes atomes : de l'hydrogène et de l'oxygène. Pourtant l'une se boit et l'autre sert à désinfecter une plaie. Comment les mêmes atomes peuvent-ils donner deux corps si différents ?",
+  "ar": "الماء والماء الأكسجيني يتكونان من نفس الذرات: الهيدروجين والأكسجين. ومع ذلك نشرب الأول ونطهر الجروح بالثاني. كيف تعطي نفس الذرات جسمين مختلفين؟",
+  "audio": "audio/pc-2ac-molecules-atomes-question.mp3",
+  "audioText": "الما والما الأوكسيجيني، بجوج مصنوعين من نفس الذرات: الهيدروجين والأوكسيجين. ولكن الما كنشربوه، والما الأوكسيجيني كنعقّمو بيه الجرح. كيفاش نفس الذرات كيعطيو جوج حوايج مختالفين بزاف؟ دير التوقع ديالك."
+ },
+ "predict": [
+  {
+   "q": "Combien d'atomes d'oxygène y a-t-il dans une molécule de dioxyde de carbone CO₂ ?",
+   "ar": "كم ذرة أكسجين في جزيئة ثنائي أكسيد الكربون CO₂؟",
+   "options": [["2", ""], ["1", "indice"], ["3", "atomicite"]]
+  },
+  {
+   "q": "Le dioxygène O₂ est :",
+   "ar": "ثنائي الأكسجين O₂ هو:",
+   "options": [["un corps pur simple", ""], ["un corps pur composé, car sa molécule a deux atomes", "simple_compose"], ["un mélange de deux atomes", "melange_pur"]]
+  }
+ ],
+ "experiment": {
+  "title": "L'atelier de molécules",
+  "intro": "Choisis combien d'atomes de carbone (C), d'hydrogène (H) et d'oxygène (O) forment une molécule, puis combien de molécules identiques tu fabriques. Lis les atomes comptés.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {"id": "c", "label": "Atomes C par molécule", "unit": "", "min": 0, "max": 2, "step": 1, "value": 0},
+    {"id": "h", "label": "Atomes H par molécule", "unit": "", "min": 0, "max": 4, "step": 1, "value": 2},
+    {"id": "o", "label": "Atomes O par molécule", "unit": "", "min": 0, "max": 3, "step": 1, "value": 1},
+    {"id": "n", "label": "Nombre de molécules", "unit": "", "min": 1, "max": 6, "step": 1, "value": 1}
+   ],
+   "outputs": [
+    {"id": "a", "label": "Atomicité (atomes par molécule)", "unit": "", "expr": "c+h+o", "digits": 0},
+    {"id": "e", "label": "Sortes d'atomes (éléments)", "unit": "", "expr": "(c>0)+(h>0)+(o>0)", "digits": 0},
+    {"id": "nh", "label": "Atomes H au total", "unit": "", "expr": "n*h", "digits": 0},
+    {"id": "no", "label": "Atomes O au total", "unit": "", "expr": "n*o", "digits": 0},
+    {"id": "t", "label": "Atomes au total", "unit": "", "expr": "n*(c+h+o)", "digits": 0}
+   ],
+   "bars": [
+    {"id": "nh", "label": "Atomes H, jusqu'à 24", "max": 24},
+    {"id": "no", "label": "Atomes O, jusqu'à 18", "max": 18}
+   ]
+  },
+  "missions": [
+   {"id": "eau", "type": "condition", "expr": "c == 0 && h == 2 && o == 1 && n == 3", "text": "Fabrique 3 molécules d'eau H₂O. Combien d'atomes d'hydrogène et d'oxygène au total ?"},
+   {"id": "simple", "type": "condition", "expr": "c == 0 && h == 0 && o == 2", "text": "Fabrique une molécule de dioxygène O₂. Combien de sortes d'atomes contient-elle ?"},
+   {"id": "oxygenee", "type": "condition", "expr": "c == 0 && h == 2 && o == 2", "text": "Fabrique l'eau oxygénée H₂O₂ et compare-la à l'eau H₂O."},
+   {"id": "methane", "type": "valeurs", "input": "n", "values": [1, 2, 4], "when": "c == 1 && h == 4 && o == 0", "text": "Fabrique le méthane CH₄, puis compare 1, 2 et 4 molécules."}
+  ],
+  "required": ["eau", "simple"],
+  "note": "Modèle : une molécule est décrite par le nombre d'atomes de chaque sorte. La forme réelle des molécules n'est pas représentée."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "H₂O : 2 atomes H et 1 atome O",
+    "text": "Une molécule est un assemblage d'atomes. Sa formule écrit le symbole de chaque atome ; l'indice, en bas à droite, compte l'atome écrit juste avant lui. Sans indice, il y en a un seul.",
+    "ar": "الجزيئة تجمع من الذرات. تكتب صيغتها رمز كل ذرة، ويعد المؤشر الذرة المكتوبة قبله، وبدون مؤشر توجد ذرة واحدة."
+   },
+   {
+    "formula": "3 H₂O : 6 atomes H et 3 atomes O",
+    "text": "Le nombre devant la formule compte les molécules. Pour N molécules, chaque nombre d'atomes est multiplié par N.",
+    "ar": "العدد أمام الصيغة يعد الجزيئات، ولعدد N من الجزيئات نضرب عدد كل نوع من الذرات في N."
+   },
+   {
+    "formula": "corps pur simple : O₂, H₂ · corps pur composé : H₂O, CO₂",
+    "text": "Un corps pur est fait d'une seule sorte de molécule. Il est simple si ses molécules ne contiennent qu'une sorte d'atome, composé s'il en contient plusieurs. Changer le nombre d'atomes change la molécule, donc le corps : H₂O et H₂O₂ sont deux corps différents.",
+    "ar": "الجسم الخالص يتكون من نوع واحد من الجزيئات. يكون بسيطا إذا احتوت جزيئاته على نوع واحد من الذرات، ومركبا إذا احتوت على عدة أنواع. تغيير عدد الذرات يغير الجزيئة والجسم: H₂O و H₂O₂ جسمان مختلفان."
+   }
+  ],
+  "seen": "3 H₂O : 6 atomes H, 3 atomes O, 9 atomes en tout. O₂ : une seule sorte d'atome, corps pur simple. H₂O₂ : un atome O de plus que l'eau, une autre molécule. CH₄ : 5 atomes par molécule, donc 5, 10 et 20 atomes pour 1, 2 et 4 molécules.",
+  "audio": "audio/pc-2ac-molecules-atomes-regle.mp3",
+  "audioText": "القاعدة هي: الجزيئة مجموعة ديال الذرات. فالصيغة، الرقم الصغير اللي لتحت كيحسب غير الذرة اللي قبلو. فالما، جوج ديال الهيدروجين وحدة ديال الأوكسيجين. والعدد اللي قدّام الصيغة كيحسب الجزيئات، وكنضربو فيه. والجسم البسيط فيه نوع واحد ديال الذرات، بحال الأوكسيجين. والجسم المركب فيه بزاف ديال الأنواع، بحال الما. وإلا بدّلتي عدد الذرات، كتبدّل الجزيئة وكيتبدّل الجسم."
+ },
+ "proof": {
+  "title": "Pourquoi on multiplie",
+  "firstIsFormula": true,
+  "paras": [
+   "3 H₂O = H₂O + H₂O + H₂O → H : 2 + 2 + 2 = 3 × 2 = 6",
+   "Les trois molécules sont identiques : chacune apporte ses 2 atomes d'hydrogène et son atome d'oxygène. Additionner trois fois la même quantité, c'est la multiplier par 3. Ajouter un atome à une molécule, en revanche, ne donne pas « plus de la même chose » : on obtient une molécule nouvelle, avec d'autres propriétés."
+  ],
+  "ar": "الجزيئات الثلاث متطابقة، وكل واحدة تأتي بذرتي هيدروجين، فجمع نفس العدد ثلاث مرات هو ضربه في 3."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [["n", "pick 3 4 5 6 7 8 9"]],
+    "q": "Combien d'atomes d'hydrogène y a-t-il dans {n:0} molécules d'eau H₂O ?",
+    "unit": "atomes",
+    "answer": "2*n",
+    "digits": 0,
+    "traps": [["n", "indice"], ["n+2", "addition"]]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [["n", "pick 2 3 4 5 6 7 8"]],
+    "q": "Combien d'atomes y a-t-il au total dans {n:0} molécules de dioxyde de carbone CO₂ ?",
+    "unit": "atomes",
+    "answer": "3*n",
+    "digits": 0,
+    "traps": [["n+3", "addition"], ["4*n", "indice_suivant"]]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [["a", "pick 2 3 4 5 6"], ["b", "pick 2 3 4 5 6"]],
+    "q": "Un mélange contient {a:0} molécules d'eau H₂O et {b:0} molécules de dioxygène O₂. Combien d'atomes d'oxygène contient-il au total ?",
+    "unit": "atomes",
+    "answer": "a+2*b",
+    "digits": 0,
+    "traps": [["a+b", "indice"], ["2*a+2*b", "indice_suivant"]]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "Le groupe 2 H₂O contient :",
+   "ar": "المجموعة 2 H₂O تحتوي على:",
+   "options": [["4 atomes H et 2 atomes O", ""], ["2 atomes H et 1 atome O", "coef"], ["4 atomes H et 4 atomes O", "indice_suivant"]]
+  },
+  {
+   "q": "L'eau H₂O est :",
+   "ar": "الماء H₂O هو:",
+   "options": [["un corps pur composé", ""], ["un corps pur simple, car il n'a qu'une sorte de molécule", "simple_compose"], ["un mélange d'hydrogène et d'oxygène", "melange_pur"]]
+  },
+  {
+   "q": "Combien d'atomes au total dans 3 molécules de méthane CH₄ ?",
+   "ar": "كم ذرة في المجموع في 3 جزيئات من الميثان CH₄؟",
+   "options": [["15", ""], ["8", "addition"], ["6", "indice"]]
+  }
+ ]
+}
