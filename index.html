@@ -93,11 +93,27 @@ a.card .ar{font-size:15px;color:var(--lav)}
 .links{text-align:center;color:var(--muted);font-size:14px;margin:26px 0 0}
 .links a{color:var(--muted)}
 .links.classique{margin-top:18px;font-size:13px}
-.atelier h2+.h2ar{margin:-4px 0 8px;font-size:15px;color:var(--lav)}
-.atelier .alt{margin:12px 0 0;font-size:13px}
-.atelier .alt+.alt{margin-top:2px}
-.atelier .alt a,.foot a{white-space:nowrap;color:var(--fg);text-decoration-color:var(--line);text-underline-offset:3px}
-.atelier .alt a:hover,.foot a:hover{text-decoration-color:currentColor}
+.foot a{white-space:nowrap;color:var(--fg);text-decoration-color:var(--line);text-underline-offset:3px}
+.foot a:hover{text-decoration-color:currentColor}
+.at-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+.at-head h2{margin:0}
+.at-head p{margin:0;font-family:var(--f-ar);font-size:16px;font-weight:700;color:var(--fg)}
+.atelier .at-sub{margin:0;font-size:13.5px;line-height:1.5}
+.atelier .at-sub.ar{font-family:var(--f-ar);text-align:right}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:88px;padding:12px 10px 10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);border-top:3px solid var(--c);color:var(--fg);text-decoration:none}
+.tile b{font-size:14.5px;line-height:1.2;hyphens:auto}
+.tile span{font-family:var(--f-ar);font-size:12.5px;color:var(--muted);text-align:right;line-height:1.3}
+.tile:hover{border-color:var(--c);border-top-color:var(--c)}
+.tile:focus-visible,.lite summary:focus-visible,.lite-links a:focus-visible{outline:2px solid var(--c,var(--lav));outline-offset:2px}
+.lite{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.lite summary{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:8px 2px;border-top:1px solid var(--line)}
+.lite summary::-webkit-details-marker{display:none}
+.lite summary::after{content:"+";font-size:16px;color:var(--fg)}
+.lite[open] summary::after{content:"−"}
+.lite summary span{font-family:var(--f-ar);margin-left:auto}
+.lite-links{display:flex;gap:8px;flex-wrap:wrap;padding:4px 0 2px}
+.lite-links a{color:var(--fg);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px}
 .foot{margin:28px 0 0;text-align:center;font-size:14px;color:var(--muted)}
 .foot p{margin:0;line-height:1.9}
 .foot p[dir=rtl]{font-family:var(--f-ar);text-align:center}
@@ -142,13 +158,17 @@ a.card .ar{font-size:15px;color:var(--lav)}
     <a class="card" style="--c:var(--coral)" href="https://technologie.taalim.men/"><i class="glyph" aria-hidden="true">⚙</i><strong>Technologie en mouvement</strong><span>3<sup>e</sup> année · systèmes techniques, chaîne d’information, chaîne d’énergie, dessin technique</span><span class="ar" lang="ar" dir="rtl">التكنولوجيا</span></a>
   -->
   <section class="atelier" aria-labelledby="atelier-t">
-    <h2 id="atelier-t">Défis par chapitre</h2>
-    <p class="ar h2ar" lang="ar" dir="rtl">تحديات حسب الفصل</p>
-    <p>Des séries qui changent à chaque fois, quatre niveaux, un défi chronométré et le défi de la semaine.</p>
-    <p class="ar" lang="ar" dir="rtl">سلاسل تتجدد في كل مرة، بأربعة مستويات، مع تحدٍّ بمؤقت وتحدي الأسبوع.</p>
-    <p class="row"><a class="btn sm ghost" href="https://maths.taalim.men/defis/">Maths</a><a class="btn sm ghost" href="https://pc.taalim.men/defis/">Physique-Chimie</a><a class="btn sm ghost" href="https://svt.taalim.men/defis/">SVT</a></p>
-    <p class="alt">Version simple, une page par matière : <a href="maths.html">Maths</a> · <a href="physique-chimie.html">Physique-Chimie</a> · <a href="svt.html">SVT</a></p>
-    <p class="alt ar" lang="ar" dir="rtl">النسخة البسيطة، صفحة لكل مادة: <a href="maths.html">الرياضيات</a> · <a href="physique-chimie.html">الفيزياء والكيمياء</a> · <a href="svt.html">علوم الحياة والأرض</a></p>
+    <div class="at-head"><h2 id="atelier-t">Défis par chapitre</h2><p class="ar" lang="ar" dir="rtl">تحديات حسب الفصل</p></div>
+    <p class="at-sub">Séries renouvelées, 4 niveaux, chrono et défi hebdo.</p>
+    <p class="at-sub ar" lang="ar" dir="rtl">سلاسل تتجدد، 4 مستويات، مؤقت وتحدي الأسبوع.</p>
+    <div class="tiles">
+      <a class="tile" style="--c:var(--pink)" href="https://maths.taalim.men/defis/"><b>Maths</b><span lang="ar" dir="rtl">الرياضيات</span></a>
+      <a class="tile" style="--c:var(--lav)" href="https://pc.taalim.men/defis/"><b>Physique-Chimie</b><span lang="ar" dir="rtl">الفيزياء والكيمياء</span></a>
+      <a class="tile" style="--c:var(--teal)" href="https://svt.taalim.men/defis/"><b>SVT</b><span lang="ar" dir="rtl">علوم الحياة والأرض</span></a>
+    </div>
+    <details class="lite"><summary>Version légère <span lang="ar" dir="rtl">النسخة الخفيفة</span></summary>
+      <div class="lite-links"><a href="maths.html">Maths</a><a href="physique-chimie.html">Physique-Chimie</a><a href="svt.html">SVT</a></div>
+    </details>
   </section>
   <div class="box" id="pwa" hidden>
     <p><b>Installer l’application.</b> <span id="pwa-ios" hidden>Sur iPhone : bouton Partager, puis « Sur l’écran d’accueil ». </span>Elle s’ouvre en plein écran et marche sans connexion.</p>
