@@ -1,5 +1,5 @@
 /* Carte de chapitre « الباب الموالي » · PC 2AC · Les réactions chimiques (molécules, combustions, conservation de la masse).
-   Portes 1, 2 et 3 : leçons Pro (porte 1 « Molécules et atomes » depuis le 30 novembre). Coffre : leçon du site public pc.taalim.men, via « url ».
+   Portes 1, 2 et 3, et coffre : leçons Pro (porte 1 « Molécules et atomes » et coffre « Pollution de l’air » depuis le 30 novembre).
    Valeurs vérifiées par test/verif-pc-2ac-reactions.mjs. */
 window.BAB_CHAPTER = {
   id: 'pc-2ac-reactions',
@@ -92,7 +92,7 @@ window.BAB_CHAPTER = {
  revealAr:'لم يتحرك الميزان: الكتلة تنحفظ. ذرات الكربون والأكسجين لا تختفي بل تعيد ترتيبها: C + O₂ → CO₂، و 12 g + 32 g = 44 g. في قارورة مفتوحة يتسرب الغاز فينقص ما يشير إليه الميزان، لكن المادة لم تختف.',
  cliff:'Ce dioxyde de carbone et ces fumées, où vont-ils une fois sortis des cheminées et des pots d’échappement ?',
  cliffAr:'ثنائي أكسيد الكربون هذا وهذه الأدخنة، أين تذهب بعد خروجها من المداخن وعوادم السيارات؟'},
-{id:'2ac-pollution-air',url:'https://pc.taalim.men/2ac-pollution-air/',chest:true,title:'Chapitre suivant : la pollution de l’air',ar:'الفصل الموالي: تلوث الهواء',ill:'ville',
+{id:'pc-2ac-pollution-air',chest:true,title:'Chapitre suivant : la pollution de l’air',ar:'الفصل الموالي: تلوث الهواء',ill:'ville',
  key:{q:'12 g de carbone brûlent avec 32 g de dioxygène. Ils donnent :',o:['20 g de dioxyde de carbone','44 g de dioxyde de carbone','12 g de dioxyde de carbone'],a:1,h:'La masse se conserve : 12 + 32.'},
  hook:'Un matin d’hiver, un voile gris couvre la ville, sans un seul nuage. D’où vient-il ? Et pourquoi un pot catalytique ou un filtre change-t-il les choses ?',
  hookAr:'في صباح شتوي يغطي حجاب رمادي المدينة، دون أي سحابة. من أين يأتي؟ ولماذا يغيّر المحفز في عادم السيارة أو المصفاة شيئا؟'}
