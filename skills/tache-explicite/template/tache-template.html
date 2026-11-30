@@ -368,6 +368,7 @@ function validate() {
     if (q.traps.length) trapped++; if (P.length > 8) break; } if (!trapped) P.push(`${lv.label} : aucun piège, les erreurs ne seront pas diagnostiquées`); });
   if (T.life.sys) pairOk(pairQ(T.life.sys, T.life.ans), 'Dans la vie'); else numOk(numQ(T.life), 'Dans la vie');
   if (T.challenge.sys) pairOk(chal(), 'Défi'); else numOk({ ...T.challenge, traps: [] }, 'Défi');
+  T.retiens.forEach(c => { if (c.bank && new Set(c.bank.map(w => w.trim())).size < c.bank.length) P.push('Banque de mots : deux mots identiques, l’élève ne peut pas les distinguer'); });
   T.retiens.forEach(c => (c.blanks || []).forEach((b, i) => { if (!M[b.code]) P.push(`Phrase ${i + 1} : code absent`); b.answers.forEach(a => a >= c.bank.length && P.push(`Phrase ${i + 1} : réponse hors banque`)); }));
   return P;
 }
