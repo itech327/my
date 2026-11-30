@@ -103,6 +103,10 @@ footer{padding:20px 0 40px}
 .flip .back{display:none}.flip.on .front{display:none}.flip.on .back{display:block}.flip.on{border-color:var(--blue)}
 .flip .front b{display:block;font:700 19px Kalam,cursive}.flip .ar{text-align:center;margin:2px 0}
 .crit li,.meth li,.mini li{margin:4px 0}
+#main ol{list-style:none;padding-inline-start:0;counter-reset:n}
+#main ol>li{counter-increment:n;position:relative;padding-inline-start:30px;margin:6px 0}
+#main ol>li::before{content:counter(n);position:absolute;inset-inline-start:0;top:.15em;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);background:var(--card);font:700 11px/17px "Atkinson Hyperlegible",sans-serif;text-align:center;box-sizing:border-box}
+#nav a i{font-style:normal;display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--blue);color:#fff;font:700 10px/18px "Atkinson Hyperlegible",sans-serif;text-align:center;margin-inline-end:6px;vertical-align:1px}
 .mini{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.mini h3 .ar{display:inline;font-size:16px}
 .sys{display:flex;align-items:center;gap:6px;margin:10px 0;font:700 clamp(18px,4.6vw,22px) "Atkinson Hyperlegible",sans-serif}
 .sys .brace{font:300 clamp(48px,12vw,60px)/1 serif;transform:scaleX(.7)}
@@ -346,6 +350,7 @@ function validate() {
     if (q.traps.length) trapped++; if (P.length > 8) break; } if (!trapped) P.push(`${lv.label} : aucun piège, les erreurs ne seront pas diagnostiquées`); });
   if (T.life.sys) pairOk(pairQ(T.life.sys, T.life.ans), 'Dans la vie'); else numOk(numQ(T.life), 'Dans la vie');
   if (T.challenge.sys) pairOk(chal(), 'Défi'); else numOk({ ...T.challenge, traps: [] }, 'Défi');
+  T.retiens.forEach(c => { if (c.bank && new Set(c.bank.map(w => w.trim())).size < c.bank.length) P.push('Banque de mots : deux mots identiques, l’élève ne peut pas les distinguer'); });
   T.retiens.forEach(c => (c.blanks || []).forEach((b, i) => { if (!M[b.code]) P.push(`Phrase ${i + 1} : code absent`); b.answers.forEach(a => a >= c.bank.length && P.push(`Phrase ${i + 1} : réponse hors banque`)); }));
   return P;
 }
@@ -455,7 +460,7 @@ function render() {
   const T = TASK, m = T.meta, main = $('#main');
   document.title = `${m.title} · Tâche explicite`;
   $('#head').innerHTML = `<p class="num">${esc(m.kicker)} · Tâche ${m.tache} sur ${m.total}</p><div class="big" aria-hidden="true">${String(m.tache).padStart(2, '0')}</div><h1>${esc(m.title)}</h1><p class="ar" dir="rtl">${iso(m.titleAr)}</p><p>${esc(m.objective)}</p><p class="ar" dir="rtl">${iso(m.objectiveAr)}</p>`;
-  $('#nav').innerHTML = SECTIONS.map(([id, fr], i) => `<a href="#s-${id}">${i + 1}. ${esc(fr)}</a>`).join('');
+  $('#nav').innerHTML = SECTIONS.map(([id, fr], i) => `<a href="#s-${id}"><i aria-hidden="true">${i + 1}</i>${esc(fr)}</a>`).join('');
   let n = 0; const add = id => { const s = section(id, ++n); main.appendChild(s); return s; };
 
   let s = add('mots'); const fl = document.createElement('div'); fl.className = 'flips';
