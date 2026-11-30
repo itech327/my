@@ -381,7 +381,7 @@ function oneBlock(q, id, opts = {}) {
     if (isNaN(x)) { v.className = 'verdict no'; v.hidden = false; v.innerHTML = 'Écris un nombre, par exemple 12 ou 3,5.'; return; }
     const ok = same(x, q.ans), trap = (q.traps || []).find(([t]) => same(t, x));
     score(id, ok, ok ? '' : (trap ? trap[1] : ''), !!S.hinted[id]);
-    verdict(v, ok, ok ? `<p dir="ltr">${q.expr ? esc(q.expr) + ' = ' : ''}${nf(q.ans)}${q.unit ? ' ' + esc(q.unit) : ''}</p>` : (trap ? mis(trap[1]) : '<p>Ce n’est pas le résultat. Reprends la méthode, une opération à la fois. · أعد الحساب عملية بعد عملية.</p>'));
+    verdict(v, ok, ok ? `<p dir="ltr">${q.expr ? esc(q.expr) + ' = ' : ''}${nf(q.ans, 6)}${q.unit ? ' ' + esc(q.unit) : ''}</p>` : (trap ? mis(trap[1]) : '<p>Ce n’est pas le résultat. Reprends la méthode, une opération à la fois. · أعد الحساب عملية بعد عملية.</p>'));
     if (ok) { d.querySelectorAll('input,.go,.hint').forEach(e => e.disabled = true); opts.onDone && opts.onDone(); }
   };
   return d;

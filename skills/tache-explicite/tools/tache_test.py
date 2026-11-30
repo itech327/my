@@ -112,7 +112,7 @@ def main():
           check(len(pg.query_selector_all('.graph .missions li.ok')) == 3, 'graph: the three cases were not all reached')
         bank = pg.evaluate(f'{T}.TASK.retiens.find(c => c.blanks) || null')
         for i, bl in enumerate(bank['blanks'] if bank else []):
-            for k, ans in enumerate(bl['answers']): pg.select_option(f'.bl[data-i="{i}"] select[data-k="{k}"]', str(ans))
+            for k, ans in enumerate(bl['answers']): pg.select_option(f'.bl[data-i="{i}"] select[data-k="{k}"]', index=ans + 1)
         if bank: pg.click('.blanks .primary'); check('Juste' in pg.inner_text('.blanks'), 'sentence bank: right answers refused')
         # 8 · life, challenge
         for sec, ans in [('#s-vie', pg.evaluate(f'{T}.TASK.life.ans')), ('#s-defi', pg.evaluate(f'{T}.TASK.challenge.ans'))]:
