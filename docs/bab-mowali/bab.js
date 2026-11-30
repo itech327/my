@@ -242,7 +242,7 @@ function renderMap(){
     m.appendChild(b);
   });
   var allDone=st.done[2];
-  if(firstReady===0&&!st.frags[0][0])mentor($('#mapMentor'),'Je suis Fanous. Chaque porte cache une énigme. Trouve 3 fragments pour l’ouvrir et voir ce qui t’attend derrière la suivante.','أنا فانوس. وراء كل باب لغز. اجمع 3 شظايا لتفتحه وترى ما ينتظرك خلف الباب الموالي.');
+  if(firstReady===0&&!st.frags[0][0])mentor($('#mapMentor'),'Je suis Fanous. Chaque porte cache une énigme. Trouve 3 fragments pour l’ouvrir et voir ce qui t’attend derrière la suivante.','أنا فانوس. وراء كل باب لغز. اجمع 3 أجزاء لتفتحه وترى ما ينتظرك خلف الباب الموالي.');
   else if(firstReady===3)mentor($('#mapMentor'),'Trois portes ouvertes ! Le coffre du chapitre suivant t’attend.','ثلاثة أبواب مفتوحة! صندوق الفصل الموالي ينتظرك.');
   else mentor($('#mapMentor'),'Une énigme est restée sans réponse… La porte '+(firstReady+1)+' la cache.','بقي لغز بلا جواب… الباب '+(firstReady+1)+' يخفيه.');
   /* collectif */
