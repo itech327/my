@@ -1,5 +1,5 @@
 /* Carte de chapitre « الباب الموالي » · PC 2AC · La lumière (propagation, lentilles, l’œil).
-   Portes 1 et 2 : leçons Pro « Propagation de la lumière » (depuis le 30 novembre) et « Lentilles minces ». Porte 3 et coffre : leçons du site public pc.taalim.men, via « url ».
+   Portes 1, 2 et 3 : leçons Pro (propagation, lentilles minces, loupe et œil ; portes 1 et 3 depuis le 30 novembre). Coffre : leçon du site public pc.taalim.men, via « url ».
    Valeurs vérifiées par test/verif-pc-2ac-lumiere.mjs. Consigne de sécurité : ne jamais regarder le Soleil, même à travers une loupe. */
 window.BAB_CHAPTER = {
   id: 'pc-2ac-lumiere',
@@ -71,7 +71,7 @@ window.BAB_CHAPTER = {
  revealAr:'المكبرة عدسة مُجمِّعة: حافتاها رقيقتان. تحرف الأشعة المتوازية نحو نقطة واحدة هي البؤرة الصورة. يتركز فيها كل الضوء فتسخن الورقة. المسافة بين المركز والبؤرة هي المسافة البؤرية. تنبيه: لا تنظر أبدا إلى الشمس، ولو عبر مكبرة.',
  cliff:'Depuis le fond de la classe, Samir voit flou le tableau. Son œil contient une lentille. Quelles lunettes lui faut-il ?',
  cliffAr:'من آخر القسم يرى سمير السبورة ضبابية. عينه تحتوي على عدسة. أي نظارات يحتاج؟'},
-{id:'2ac-loupe-oeil',url:'https://pc.taalim.men/2ac-loupe-oeil/',title:'La loupe et l’œil',ar:'المكبرة والعين',ill:'oeil',
+{id:'pc-2ac-loupe-oeil',title:'La loupe et l’œil',ar:'المكبرة والعين',ill:'oeil',
  key:{q:'Après une loupe, les rayons parallèles se rejoignent :',o:['au foyer','au centre de la loupe','nulle part'],a:0,h:'C’est là que la feuille chauffait.'},
  hook:'Depuis le fond de la classe, Samir voit flou le tableau, mais il lit très bien son cahier. Son œil fonctionne comme une lentille. Que se passe-t-il, et quelles lunettes lui rendront une image nette ?',
  hookAr:'من آخر القسم يرى سمير السبورة ضبابية، لكنه يقرأ دفتره جيدا. عينه تعمل مثل عدسة. ماذا يحدث؟ وأي نظارات ستعيد له صورة واضحة؟',
