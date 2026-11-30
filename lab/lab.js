@@ -3,7 +3,10 @@
    Configuration : window.LAB_CONFIG = {app, appName, map, gen(key,d)}
    Mode intégré (sites « en mouvement ») : LAB_CONFIG.embed = true. Pas de barre de session, pas de fenêtre de
    démarrage ni de service worker ; la session vient de la carte élève (localStorage mv_eleve) ; la page appelle
-   Lab.mount(el, idChapitre, titre), Lab.mountWeek(el) et Lab.riddleInto(el). */
+   Lab.mount(el, idChapitre, titre), Lab.mountWeek(el) et Lab.riddleInto(el).
+   Mode pont (pages « tâche explicite » de taches/) : LAB_CONFIG.bridge = true. Même session et même barre que les
+   pages de matière, sans accueil, énigme ni service worker ; la page appelle Lab.record et Lab.seriesDone avec
+   r.chap et r.title. */
 (function () {
   'use strict';
   var CFG = window.LAB_CONFIG;
@@ -733,19 +736,20 @@
 
   /* ---------- hook sur les chapitres ---------- */
   /* exercices et quiz hors du composant Défis (Collège pionnier, « Je m'entraîne ») : enregistrés dans la session */
-  function chapOf(el) {
+  function chapOf(el, r) {
+    if (r && r.chap) return { id: String(r.chap).slice(0, 80), title: String(r.title || '').slice(0, 160) };
     var ch = el && el.closest ? el.closest('.chapter') : null;
     return { id: ch ? ch.id : '', title: ch && ch.querySelector('h2') ? ch.querySelector('h2').textContent : '' };
   }
   Lab.record = function (el, r) {
     try {
-      var c = chapOf(el), d = r.d || 1;
+      var c = chapOf(el, r), d = r.d || 1;
       Sess.log({ app: CFG.app, chap: c.id, title: c.title, topic: r.topic || 'cours', d: d, ok: !!r.ok, pts: r.ok ? (LV[d] ? LV[d].pts : 1) * (r.hint ? 0.5 : 1) : 0, hint: !!r.hint, ms: 0, q: plain(r.q || '').slice(0, 220), given: String(r.given == null ? '' : r.given).slice(0, 60), right: plain(r.right || '').slice(0, 80), late: false });
     } catch (_) {}
   };
   Lab.seriesDone = function (el, r) {
     try {
-      var c = chapOf(el), d = r.d || 1, asked = Math.max(1, r.asked), pp = LV[d] ? LV[d].pts : 1;
+      var c = chapOf(el, r), d = r.d || 1, asked = Math.max(1, r.asked), pp = LV[d] ? LV[d].pts : 1;
       Notify.series({ app: CFG.app, chap: c.id, title: c.title, d: d, good: r.good, asked: asked, pct: Math.round(100 * r.good / asked), pts: Math.round(r.good * pp * 10) / 10, max: asked * pp, timeout: false });
       gameRecord({ pct: Math.round(100 * r.good / asked), d: d });
     } catch (_) {}
@@ -821,7 +825,7 @@
   Lab.openWeek = openWeek;
 
   /* ---------- application installable et hors ligne ---------- */
-  if (!EMBED && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  if (!EMBED && !CFG.bridge && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   }
 
@@ -1058,6 +1062,12 @@
   Lab.riddleInto = function (el) { riddleCard(el); };
   function boot() {
     if (EMBED) { try { syncStudent(); } catch (_) {} return; }
+    if (CFG.bridge) {
+      render(); tools(); Notify.open();
+      var sk = false; try { sk = sessionStorage.getItem('lab_skip') === '1'; } catch (_) {}
+      if (!Sess.cur() && !sk) openStart();
+      return;
+    }
     try { welcome(); } catch (_) {}
     try { footNote(); } catch (_) {}
     try { riddleCard(); } catch (_) {}
