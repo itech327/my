@@ -1,5 +1,5 @@
 /* Carte de chapitre « الباب الموالي » · SVT 2AC · La géologie (plaques, séismes, plis et failles).
-   Porte 2 : leçon Pro « Séismes ». Portes 1 et 3, et coffre : leçons du site public svt.taalim.men, via « url ».
+   Les trois portes et le coffre : leçons Pro (tectonique, séismes, plis et failles, chaînes de montagnes ; toutes sauf les séismes depuis le 30 novembre).
    Valeurs vérifiées par test/verif-svt-2ac-geologie.mjs. Séisme d’Al Haouz (8 septembre 2023) évoqué sobrement, sans chiffre de victimes. */
 window.BAB_CHAPTER = {
   id: 'svt-2ac-geologie',
@@ -35,7 +35,7 @@ window.BAB_CHAPTER = {
   T(80,148,'Andes : volcans','#f2eff9',12,1)+T(240,148,'Himalaya : presque pas','#f2eff9',12,1)+T(160,24,'pourquoi ?','#f27b60',14,1)+'</svg>'
 }; })(),
   doors: [
-{id:'2ac-tectonique',url:'https://svt.taalim.men/2ac-tectonique/',title:'Les plaques bougent',ar:'الصفائح تتحرك',ill:'fossile',
+{id:'svt-2ac-tectonique',title:'Les plaques bougent',ar:'الصفائح تتحرك',ill:'fossile',
  hook:'En haut de l’Atlas, à plus de 2000 m d’altitude, on trouve des fossiles d’animaux marins. Comment des coquillages sont-ils arrivés si haut ?',
  hookAr:'في أعالي الأطلس، على ارتفاع يفوق 2000 m، نجد أحافير حيوانات بحرية. كيف وصلت هذه الأصداف إلى هذا العلو؟',
  frags:[
@@ -68,7 +68,7 @@ window.BAB_CHAPTER = {
  revealAr:'حركة الصفائح تراكم إجهادات في الصخور حتى تنكسر في البؤرة. تنطلق الطاقة المحررة على شكل موجات زلزالية في كل الاتجاهات. في بضع ثوان تصل إلى السطح وتهز الأرض بعيدا عن المركز السطحي. ويسجلها جهاز قياس الزلازل.',
  cliff:'Dans les gorges du Haut Atlas, les couches de roche dessinent des vagues, ou sont coupées net. Quelles forces les ont déformées ?',
  cliffAr:'في مضايق الأطلس الكبير، ترسم طبقات الصخور أمواجا، أو تبدو مقطوعة فجأة. ما القوى التي شوّهتها؟'},
-{id:'2ac-deformations',url:'https://svt.taalim.men/2ac-deformations/',title:'Les plis et les failles',ar:'الطيات والصدوع',ill:'plis',
+{id:'svt-2ac-deformations',title:'Les plis et les failles',ar:'الطيات والصدوع',ill:'plis',
  key:{q:'Le point de la surface situé au-dessus du foyer s’appelle :',o:['l’épicentre','le sismographe','la faille'],a:0,h:'« Épi » veut dire « au-dessus ».'},
  hook:'Dans les gorges du Haut Atlas, certaines couches de roche dessinent des vagues. D’autres sont coupées net et décalées. Quelles forces ont pu tordre ou casser la pierre ?',
  hookAr:'في مضايق الأطلس الكبير، بعض طبقات الصخور ترسم أمواجا، وأخرى مقطوعة فجأة ومزاحة. ما القوى التي استطاعت أن تلوي الحجر أو تكسره؟',
@@ -87,7 +87,7 @@ window.BAB_CHAPTER = {
  revealAr:'اقتراب الصفائح يضغط الصخور. الطبقات التي تتشوه ببطء تنطوي (طيات)، والطبقات الهشة تنكسر وتنزاح (صدوع). وإذا تحرك صدع فجأة نتج عنه زلزال.',
  cliff:'Les Andes sont pleines de volcans, l’Himalaya presque pas. Pourquoi deux chaînes de montagnes si différentes ?',
  cliffAr:'جبال الأنديز مليئة بالبراكين، والهيمالايا تكاد تخلو منها. لماذا هاتان السلسلتان الجبليتان مختلفتان إلى هذا الحد؟'},
-{id:'2ac-chaines-montagnes',url:'https://svt.taalim.men/2ac-chaines-montagnes/',chest:true,title:'Chapitre suivant : les chaînes de montagnes',ar:'الفصل الموالي: تكون السلاسل الجبلية',ill:'montagnes',
+{id:'svt-2ac-chaines-montagnes',chest:true,title:'Chapitre suivant : les chaînes de montagnes',ar:'الفصل الموالي: تكون السلاسل الجبلية',ill:'montagnes',
  key:{q:'Une couche de roche cassée puis décalée, c’est :',o:['un pli','une faille','un fossile'],a:1,h:'Ça casse et ça glisse.'},
  hook:'Les Andes sont pleines de volcans, l’Himalaya presque pas. Pourtant, dans les deux cas, des plaques se rapprochent. Il existe donc deux façons de construire une montagne. Lesquelles ?',
  hookAr:'جبال الأنديز مليئة بالبراكين، والهيمالايا تكاد تخلو منها. ومع ذلك ففي الحالتين تقترب صفائح. توجد إذن طريقتان لبناء جبل. ما هما؟'}

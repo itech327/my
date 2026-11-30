@@ -1,5 +1,5 @@
 /* Carte de chapitre « الباب الموالي » · Maths 2AC · Le calcul (puissances, calcul littéral, équations).
-   Portes 1 et 3 : leçons Pro. Porte 2 et coffre : leçons du site public maths.taalim.men (pas encore de leçon Pro), via « url ».
+   Portes 1 et 3, et coffre (proportionnalité, depuis le 30 novembre) : leçons Pro. Porte 2 : leçon du site public maths.taalim.men (pas encore de leçon Pro), via « url ».
    Valeurs vérifiées par test/verif-maths-2ac-calcul.mjs. Réponses numériques positives. */
 window.BAB_CHAPTER = {
   id: 'maths-2ac-calcul',
@@ -85,7 +85,7 @@ window.BAB_CHAPTER = {
  revealAr:'10 + 4x = 25 + x تعطي 3x = 15، إذن x = 5. في 5 ساعات يكلف الكراءان 30 DH. أقل من 5 ساعات: A أرخص؛ أكثر من 5 ساعات: B أرخص.',
  cliff:'Une recette pour 4 personnes demande 300 g de farine. Pour 6 personnes, faut-il 302 g ? Ou bien 450 g ?',
  cliffAr:'وصفة لـ 4 أشخاص تتطلب 300 g من الدقيق. لـ 6 أشخاص، هل نحتاج 302 g؟ أم 450 g؟'},
-{id:'2ac-proportionnalite',url:'https://maths.taalim.men/2ac-proportionnalite/',chest:true,title:'Chapitre suivant : la proportionnalité',ar:'الفصل الموالي: التناسبية',ill:'recette',
+{id:'maths-2ac-proportionnalite',chest:true,title:'Chapitre suivant : la proportionnalité',ar:'الفصل الموالي: التناسبية',ill:'recette',
  key:{q:'La solution de 3x = 15 est :',o:['x = 45','x = 5','x = 12'],a:1,h:'Divise les deux membres par 3.'},
  hook:'Une recette pour 4 personnes demande 300 g de farine. Pour 6 personnes, faut-il ajouter 2 g, parce qu’il y a 2 personnes de plus ? Ou faut-il autre chose ? Et pour 10 personnes ?',
  hookAr:'وصفة لـ 4 أشخاص تتطلب 300 g من الدقيق. لـ 6 أشخاص، هل نضيف 2 g لأن هناك شخصين إضافيين؟ أم يلزم شيء آخر؟ وماذا عن 10 أشخاص؟'}
