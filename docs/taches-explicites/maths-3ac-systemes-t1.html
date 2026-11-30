@@ -268,7 +268,7 @@ const TASK = {
 };
 /* TASK:END */
 
-/* ENGINE:BEGIN · tâche explicite · engine v1.0 · do not edit in a task: run tools/build_tache.py sync */
+/* ENGINE:BEGIN · tâche explicite · engine v1.1 · do not edit in a task: run tools/build_tache.py sync */
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -296,6 +296,11 @@ function pairQ(eqs, ans, hint) {
     if (k) { const yy = (c1 - a1 * c2) / k, xx = (c1 - b1 * yy) / a1; if (isFinite(xx) && isFinite(yy)) traps.push([[xx, yy], 'membre']); } }
   const seen = [[x, y]]; return { sys, ans, hint, traps: traps.filter(([p]) => { if (seen.some(q => same(q[0], p[0]) && same(q[1], p[1]))) return false; seen.push(p); return true; }) };
 }
+// one-number answer: an expression to compute, the classic wrong values as traps [value, code]
+function numQ(o) { const seen = [o.ans], traps = (o.traps || []).filter(([v]) => { if (!Number.isFinite(v) || seen.some(w => same(w, v))) return false; seen.push(v); return true; });
+  return { ...o, traps }; }
+const exprHTML = t => `<div class="sys expr" dir="ltr"><div class="eq"><span>${esc(t)}</span></div></div>`;
+const givenHTML = o => o.sys ? sysHTML(o.sys, o.names) : o.expr ? exprHTML(o.expr) : '';
 const sysHTML = (sys, names) => `<div class="sys" dir="ltr"><span class="brace">{</span><div>${sys.map((e, i) => `<div class="eq"><span>${esc(eqObj(e, names).t)}</span><i class="mk m${i + 1}" aria-label="équation ${i + 1}">${MARK[i]}</i></div>`).join('')}</div></div>`;
 
 /* ---------- state, scoring: only first tries count as unassisted ---------- */
@@ -322,8 +327,13 @@ function validate() {
     q.sys.forEach((e, k) => { if (!same(e.f(x, y), e.r)) P.push(`${where} : la réponse ne vérifie pas l’équation ${k + 1}`); });
     q.traps.forEach(([p, c]) => { if (!M[c]) P.push(`${where} : code « ${c} » absent`); if (q.sys.every(e => same(e.f(p[0], p[1]), e.r))) P.push(`${where} : le piège ${c} est aussi solution`); });
     const l = q.sys.map(e => e.lin).filter(Boolean); if (l.length === 2 && same(l[0][0] * l[1][1] - l[1][0] * l[0][1], 0)) P.push(`${where} : système sans solution unique`); };
-  T.practice.levels.forEach((lv, l) => { for (let n = 0; n < 300; n++) { let q; try { q = lv.make(R); } catch (e) { P.push(`${lv.label} : ${e.message}`); break; } if (!Number.isInteger(q.ans[0]) || !Number.isInteger(q.ans[1])) { P.push(`${lv.label} : solution non entière`); break; } pairOk(q, lv.label); if (P.length > 8) break; } });
-  pairOk(pairQ(T.life.sys, T.life.ans), 'Dans la vie'); pairOk({ ...T.challenge, traps: [] }, 'Défi');
+  const numOk = (q, where) => { if (!Number.isFinite(q.ans)) P.push(`${where} : réponse qui n’est pas un nombre`);
+    (q.traps || []).forEach(([v, c]) => { if (!M[c]) P.push(`${where} : code « ${c} » absent`); if (same(v, q.ans)) P.push(`${where} : piège ${c} égal à la réponse`); }); };
+  T.practice.levels.forEach((lv, l) => { let trapped = 0; for (let n = 0; n < 300; n++) { let q; try { q = lv.make(R); } catch (e) { P.push(`${lv.label} : ${e.message}`); break; }
+    if (q.sys) { if (!Number.isInteger(q.ans[0]) || !Number.isInteger(q.ans[1])) { P.push(`${lv.label} : solution non entière`); break; } pairOk(q, lv.label); } else numOk(q, lv.label);
+    if (q.traps.length) trapped++; if (P.length > 8) break; } if (!trapped) P.push(`${lv.label} : aucun piège, les erreurs ne seront pas diagnostiquées`); });
+  if (T.life.sys) pairOk(pairQ(T.life.sys, T.life.ans), 'Dans la vie'); else numOk(numQ(T.life), 'Dans la vie');
+  if (T.challenge.sys) pairOk({ ...T.challenge, traps: [] }, 'Défi'); else numOk({ ...T.challenge, traps: [] }, 'Défi');
   T.retiens.forEach(c => (c.blanks || []).forEach((b, i) => { if (!M[b.code]) P.push(`Phrase ${i + 1} : code absent`); b.answers.forEach(a => a >= c.bank.length && P.push(`Phrase ${i + 1} : réponse hors banque`)); }));
   return P;
 }
@@ -358,6 +368,25 @@ function pairBlock(q, id, names = ['x', 'y'], opts = {}) {
   };
   return d;
 }
+// one-number answer, same look and behaviour as pairBlock
+function oneBlock(q, id, opts = {}) {
+  const d = document.createElement('div'); d.className = 'ex';
+  d.innerHTML = `${opts.text ? `<p>${esc(opts.text)}</p>` : ''}${opts.ar ? `<p class="ar" dir="rtl">${iso(opts.ar)}</p>` : ''}${q.expr ? exprHTML(q.expr) : ''}
+    <div class="row pair"><label>${esc(q.label || 'Résultat')} = <input inputmode="decimal" autocomplete="off" aria-label="${esc(q.label || 'résultat')}"></label>${q.unit ? `<span>${esc(q.unit)}</span>` : ''}
+    <button type="button" class="b primary go">Vérifier ✓</button>${q.hint && !opts.noHint ? '<button type="button" class="b hint">Besoin d’un indice ?</button>' : ''}</div><p class="hinttext note" hidden></p><div class="verdict" hidden></div>`;
+  const inp = d.querySelector('input'), v = d.querySelector('.verdict');
+  const h = d.querySelector('.hint'); if (h) h.onclick = () => { S.hinted[id] = true; const t = d.querySelector('.hinttext'); t.textContent = '💡 ' + q.hint; t.hidden = false; h.disabled = true; };
+  d.querySelector('.go').onclick = () => {
+    const x = parse(inp.value);
+    if (isNaN(x)) { v.className = 'verdict no'; v.hidden = false; v.innerHTML = 'Écris un nombre, par exemple 12 ou 3,5.'; return; }
+    const ok = same(x, q.ans), trap = (q.traps || []).find(([t]) => same(t, x));
+    score(id, ok, ok ? '' : (trap ? trap[1] : ''), !!S.hinted[id]);
+    verdict(v, ok, ok ? `<p dir="ltr">${q.expr ? esc(q.expr) + ' = ' : ''}${nf(q.ans)}${q.unit ? ' ' + esc(q.unit) : ''}</p>` : (trap ? mis(trap[1]) : '<p>Ce n’est pas le résultat. Reprends la méthode, une opération à la fois. · أعد الحساب عملية بعد عملية.</p>'));
+    if (ok) { d.querySelectorAll('input,.go,.hint').forEach(e => e.disabled = true); opts.onDone && opts.onDone(); }
+  };
+  return d;
+}
+const ansBlock = (q, id, names, opts) => q.sys ? pairBlock(q, id, names, opts) : oneBlock(q, id, opts);
 function numBlock(s, id) {
   const d = document.createElement('div'); d.className = 'q';
   d.innerHTML = `<p>${esc(s.q)}</p><div class="row"><input inputmode="decimal" autocomplete="off" aria-label="réponse"><button type="button" class="b primary">Vérifier ✓</button>${s.hint ? '<button type="button" class="b hint">Indice</button>' : ''}</div><p class="hinttext note" hidden></p><div class="verdict" hidden></div>`;
@@ -427,7 +456,7 @@ function render() {
     d.innerHTML = `<h3>${esc(c.title)} <span class="ar" dir="rtl">${iso(c.ar)}</span></h3><ol>${c.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ol>`;
     if (c.graph) d.appendChild(graphBlock()); if (c.blanks) d.appendChild(blanksBlock(c)); if (c.check) d.appendChild(mcqBlock(c.check, 'ret' + i)); s.appendChild(d); });
 
-  s = add('exemple'); const ex = T.example; s.insertAdjacentHTML('beforeend', `<p>Résoudre le système :</p>${sysHTML(ex.sys)}<p class="note">Prédis chaque étape avant de la découvrir.</p><div class="tabs" role="tablist">${ex.methods.map((mm, i) => `<button type="button" role="tab" data-t="${i}" aria-selected="${!i}">${esc(mm.name)} · ${esc(mm.ar)}</button>`).join('')}</div>`);
+  s = add('exemple'); const ex = T.example; s.insertAdjacentHTML('beforeend', `<p>${esc(ex.intro || 'Résoudre le système :')}</p>${givenHTML(ex)}<p class="note">Prédis chaque étape avant de la découvrir.</p><div class="tabs" role="tablist"${ex.methods.length < 2 ? ' hidden' : ''}>${ex.methods.map((mm, i) => `<button type="button" role="tab" data-t="${i}" aria-selected="${!i}">${esc(mm.name)} · ${esc(mm.ar)}</button>`).join('')}</div>`);
   ex.methods.forEach((mm, mi) => { const box = document.createElement('div'); box.className = 'method'; box.dataset.t = mi; box.hidden = mi > 0; let shown = 0;
     const next = document.createElement('button'); next.type = 'button'; next.className = 'b primary next'; next.textContent = 'Étape suivante →';
     const steps = mm.steps.map((st, k) => { const e = document.createElement('div'); e.className = 'step'; e.hidden = true;
@@ -444,24 +473,24 @@ function render() {
     d.querySelectorAll('button').forEach(b => b.onclick = () => { const ok = (b.dataset.v === '1') === a.truth; score('att' + i, ok, a.code); d.querySelectorAll('button').forEach(x => x.disabled = true); b.classList.add('pick');
       verdict(d.querySelector('.verdict'), ok, `<p>${a.truth ? 'C’est vrai' : 'C’est faux'} : ${esc(a.why)}</p>` + (a.truth ? '' : mis(a.code))); }); s.appendChild(d); });
 
-  s = add('ensemble'); s.insertAdjacentHTML('beforeend', sysHTML(T.ensemble.sys)); T.ensemble.steps.forEach((st, i) => s.appendChild(st.type === 'mcq' ? mcqBlock(st, 'ens' + i) : numBlock(st, 'ens' + i)));
+  s = add('ensemble'); s.insertAdjacentHTML('beforeend', (T.ensemble.intro ? `<p>${esc(T.ensemble.intro)}</p>` : '') + givenHTML(T.ensemble)); T.ensemble.steps.forEach((st, i) => s.appendChild(st.type === 'mcq' ? mcqBlock(st, 'ens' + i) : numBlock(st, 'ens' + i)));
 
-  s = add('entraine'); const sp = s; s.insertAdjacentHTML('beforeend', `<div class="seg" role="tablist">${T.practice.levels.map((l, i) => `<button type="button" data-l="${i}" class="${i ? '' : 'on'}">${esc(l.label)}</button>`).join('')}</div><div id="pz"></div><button type="button" class="b" id="pnew">Nouveau système</button><p class="note" id="pst"></p>`);
+  s = add('entraine'); const sp = s; s.insertAdjacentHTML('beforeend', `<div class="seg" role="tablist">${T.practice.levels.map((l, i) => `<button type="button" data-l="${i}" class="${i ? '' : 'on'}">${esc(l.label)}</button>`).join('')}</div><div id="pz"></div><button type="button" class="b" id="pnew">${esc(T.practice.newLabel || 'Nouveau système')}</button><p class="note" id="pst"></p>`);
   let lvl = 0, cnt = 0; const pz = s.querySelector('#pz');
   const newP = () => { const q = T.practice.levels[lvl].make(R); S.cur = q; cnt++; const id = `p${lvl}-${cnt}`; pz.innerHTML = '';
-    pz.appendChild(pairBlock(q, id, ['x', 'y'], { text: 'Résous le système. Écris x et y.', onDone: () => { S.gen[lvl] = S.gen[lvl] || [0, 0]; } })); S.curId = id; stat(); };
+    pz.appendChild(ansBlock(q, id, ['x', 'y'], { text: q.text || T.practice.prompt || 'Résous le système. Écris x et y.', onDone: () => { S.gen[lvl] = S.gen[lvl] || [0, 0]; } })); S.curId = id; stat(); };
   const stat = () => { const st = T.practice.levels.map((l, i) => { const ids = Object.keys(S.first).filter(k => k.startsWith(`p${i}-`)); return `${l.label} : ${ids.filter(k => S.first[k]).length} du premier coup sur ${ids.length}`; }); sp.querySelector('#pst').textContent = st.join(' · '); };
   sp.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lvl = +b.dataset.l; sp.querySelectorAll('[data-l]').forEach(x => x.classList.toggle('on', x === b)); newP(); });
   s.querySelector('#pnew').onclick = () => { stat(); newP(); }; newP();
 
-  s = add('vie'); const L = T.life; s.appendChild(pairBlock({ ...pairQ(L.sys, L.ans, L.hint) }, 'life', L.names, { text: L.q, ar: L.ar }));
+  s = add('vie'); const L = T.life; s.appendChild(L.sys ? pairBlock({ ...pairQ(L.sys, L.ans, L.hint) }, 'life', L.names, { text: L.q, ar: L.ar }) : oneBlock(numQ(L), 'life', { text: L.q, ar: L.ar }));
 
   s = add('verifie'); s.insertAdjacentHTML('beforeend', `<p>Cinq questions, sans indice. Réussis-en ${T.pass} du premier coup.</p><p class="ar" dir="rtl">${iso(`خمسة أسئلة بلا تلميح. أجب عن ${T.pass} منها صحيحًا من أول محاولة.`)}</p>`);
   T.check.forEach((q, i) => { const id = 'c' + i; if (q.type === 'mcq') s.appendChild(mcqBlock(q, id, quizStat));
-    else { const g = T.practice.levels[q.level].make(R); S.quiz[i] = g; s.appendChild(pairBlock(g, id, ['x', 'y'], { text: `Question ${i + 1}. Résous le système.`, noHint: true, onDone: quizStat })); } });
+    else { const g = T.practice.levels[q.level].make(R); S.quiz[i] = g; s.appendChild(ansBlock(g, id, ['x', 'y'], { text: `Question ${i + 1}. ${g.sys ? 'Résous le système.' : (g.text || T.practice.prompt || '')}`, noHint: true, onDone: quizStat })); } });
   s.insertAdjacentHTML('beforeend', '<div class="verdict" id="qres" hidden></div>'); s.addEventListener('click', () => setTimeout(quizStat, 0));
 
-  s = add('defi'); s.appendChild(pairBlock({ ...T.challenge, traps: [] }, 'defi', ['x', 'y'], { text: 'Un système avec des fractions. Commence par enlever les dénominateurs.' }));
+  s = add('defi'); s.appendChild(ansBlock({ ...T.challenge, traps: [] }, 'defi', ['x', 'y'], { text: T.challenge.text || 'Un système avec des fractions. Commence par enlever les dénominateurs.' }));
 
   s = add('resume'); s.insertAdjacentHTML('beforeend', `<ul class="missions" id="sum">${T.summary.map((x, i) => `<li data-i="${i}">${esc(x.text)}</li>`).join('')}</ul>
     <div class="report"><div class="card"><small>Je me prépare</small><b id="r1">–</b></div><div class="card"><small>Exercices du premier coup</small><b id="r2">–</b></div><div class="card"><small>Je vérifie</small><b id="r3">–</b></div></div>
@@ -485,7 +514,7 @@ function summaryText() { return `Tâche « ${TASK.meta.title} » · classe ${$('
 const problems = validate();
 if (problems.length) $('#main').innerHTML = `<div id="problems"><b>Tâche à corriger avant usage :</b><ul>${problems.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`;
 else render();
-if (/[?&]test\b/.test(location.search)) window.__tache = { S, TASK, problems, pairQ, parse, R, quizStat };
+if (/[?&]test\b/.test(location.search)) window.__tache = { S, TASK, problems, pairQ, numQ, parse, R, quizStat };
 /* ENGINE:END */
 
 document.getElementById('foot').textContent = TASK.meta.footer;
