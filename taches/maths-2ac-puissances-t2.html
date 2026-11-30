@@ -6,10 +6,13 @@
 <title>Tâche explicite</title>
 <style>
 /* STYLE:BEGIN · Le concept en main · engine v1.3 · do not edit in a lesson */
-:root{color-scheme:light dark;--bg:light-dark(#FBFAF6,#11151e);--ink:light-dark(#1b2440,#ebe7db);--soft:light-dark(#5d647a,#a3a9bb);--card:light-dark(#fff,#191e2a);--line:light-dark(#dcd8cb,#2c3243);--glow:#f5a300;--glow-text:light-dark(#9a5800,#f5a300);--heat-text:light-dark(#c42a12,#ff6b4b);--heat:#ff4b2b;--blue:light-dark(#2f5bd3,#86a8ff);--ok:light-dark(#1f7a4d,#5fd39a);--bad:light-dark(#c0392b,#ff7b6b)}
+:root{color-scheme:light dark;--bg:#FBFAF6;--ink:#1b2440;--soft:#5d647a;--card:#fff;--line:#dcd8cb;--glow-text:#9a5800;--heat-text:#c42a12;--blue:#2f5bd3;--ok:#1f7a4d;--bad:#c0392b;--glow:#f5a300;--heat:#ff4b2b}
+/* dark: plain variables, no light-dark(), so older TV and tablet browsers keep every colour */
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11151e;--ink:#ebe7db;--soft:#a3a9bb;--card:#191e2a;--line:#2c3243;--glow-text:#f5a300;--heat-text:#ff6b4b;--blue:#86a8ff;--ok:#5fd39a;--bad:#ff7b6b}}
+:root[data-theme=dark]{--bg:#11151e;--ink:#ebe7db;--soft:#a3a9bb;--card:#191e2a;--line:#2c3243;--glow-text:#f5a300;--heat-text:#ff6b4b;--blue:#86a8ff;--ok:#5fd39a;--bad:#ff7b6b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
 .wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
 h1,h2,h3,.hand{font-family:Kalam,"Comic Sans MS",cursive;font-weight:700;line-height:1.1;margin:0}
 h1{font-size:clamp(30px,6vw,44px)}h2{font-size:26px;margin:2px 0 8px}h3{font-size:20px;margin:12px 0 6px}
@@ -18,7 +21,7 @@ p{margin:6px 0}
 .num{font:700 15px Kalam,cursive;color:var(--soft)}
 .note{font-size:13px;color:var(--soft)}
 header{padding:20px 0 6px}
-.steps{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
+.steps{position:sticky;top:0;z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
 .steps .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
 .steps button{flex:none;min-height:36px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 14px "Atkinson Hyperlegible",sans-serif;padding:0 10px;cursor:pointer}
 .steps button.done{border-color:var(--ok);color:var(--ok)}
@@ -33,7 +36,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .opts button{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
-.opts button.pick{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
+.opts button.pick{border-color:var(--blue);background:var(--card);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
 .opts button:disabled{cursor:default}
 .q{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
 .q:first-child{border-top:0;margin-top:0;padding-top:0}
@@ -65,11 +68,11 @@ th:first-child,td:first-child{text-align:left}
 .formula{font:700 clamp(24px,6vw,34px) Kalam,cursive;margin:4px 0}
 .flapw{position:relative;margin-top:8px;border-radius:12px;overflow:hidden;min-height:140px}
 .proof{padding:12px;border:1.5px dashed var(--line);border-radius:12px}
-.flap{position:absolute;inset:0;width:100%;border-radius:12px;border:2px solid var(--ink);background:repeating-linear-gradient(135deg,var(--card) 0 10px,color-mix(in srgb,var(--line) 70%,var(--card)) 10px 12px);transform-origin:top;transition:transform .7s,opacity .7s;font:700 19px Kalam,cursive;color:var(--ink);cursor:pointer}
+.flap{position:absolute;inset:0;width:100%;border-radius:12px;border:2px solid var(--ink);background:var(--card);background:repeating-linear-gradient(135deg,var(--card) 0 10px,color-mix(in srgb,var(--line) 70%,var(--card)) 10px 12px);transform-origin:top;transition:transform .7s,opacity .7s;font:700 19px Kalam,cursive;color:var(--ink);cursor:pointer}
 .flap.open{transform:rotateX(-100deg);opacity:0;pointer-events:none}
 .verdict{border-radius:10px;padding:8px 10px;margin:6px 0;font-size:15px}
-.verdict.ok{background:color-mix(in srgb,var(--ok) 14%,transparent)}
-.verdict.no{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.verdict.ok{background:var(--card);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.verdict.no{background:var(--card);background:color-mix(in srgb,var(--bad) 12%,transparent)}
 .ex{border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
 .ex input{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;width:9em;background:var(--card);color:var(--ink)}
 .fb{min-height:1.4em;margin-top:6px;font-weight:700}
@@ -86,10 +89,14 @@ select{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;border-radiu
 footer{padding:20px 0 40px}
 @media(max-width:560px){.report{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* large screens and TVs: the whole page is scaled, so it reads from a distance */
+@media(min-width:1200px){html{zoom:1.2}}
+@media(min-width:1700px){html{zoom:1.5}}
+@media(min-width:2400px){html{zoom:2}}
 /* STYLE:END */
 /* TSTYLE:BEGIN · tâche explicite · additions to the shared style */
 .big{font:700 64px/1 Kalam,cursive;color:var(--line)}
-#nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px max(4vw,14px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
+#nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px max(4vw,14px);background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
 #nav a{flex:none;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:16px;padding:6px 10px;background:var(--card)}
 .flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .flip{min-height:96px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:15px "Atkinson Hyperlegible",sans-serif;padding:10px;cursor:pointer;text-align:center}
@@ -105,7 +112,7 @@ footer{padding:20px 0 40px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .tabs button{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px "Atkinson Hyperlegible",sans-serif;padding:6px 12px;cursor:pointer}
 .tabs button[aria-selected=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.step{border-left:4px solid var(--blue);padding:6px 10px;margin:8px 0;background:color-mix(in srgb,var(--blue) 6%,var(--card))}
+.step{border-left:4px solid var(--blue);padding:6px 10px;margin:8px 0;background:var(--card);background:color-mix(in srgb,var(--blue) 6%,var(--card))}
 .step .op{display:inline-block;font:700 14px "Atkinson Hyperlegible",sans-serif;color:var(--heat-text);margin-bottom:2px}
 .step .lines{font:700 19px "Atkinson Hyperlegible",sans-serif}.step .why{color:var(--soft);font-size:14px;margin:2px 0}
 .pred{border:1.5px dashed var(--blue);border-radius:12px;padding:8px;margin:8px 0}.pred.done{border-style:solid;border-color:var(--ok)}
@@ -118,7 +125,7 @@ ul.chk{margin:4px 0;padding-left:18px;font-size:15px}
 .gtxt{font-weight:700}.gtxt .ar{display:block}
 .q input,.pair input{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;width:7em;background:var(--card);color:var(--ink)}
 .bl{line-height:2.4}.bl select{margin:0 4px;max-width:100%}.bl.wrong select{border-color:var(--bad)}
-.verdict:not(.ok):not(.no){background:color-mix(in srgb,var(--line) 40%,transparent)}
+.verdict:not(.ok):not(.no){background:var(--card);background:color-mix(in srgb,var(--line) 40%,transparent)}
 /* TSTYLE:END */
 </style>
 </head>
