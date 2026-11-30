@@ -27,8 +27,10 @@ except Exception:
 fails = []
 def check(c, msg):
     if not c: fails.append(msg); print('FAIL', msg)
-def put(pg, blk, ans):
-    # fills the answer inputs of an exercise: a pair (x ; y) or one number
+def put(pg, blk, ans, text=None):
+    # fills the answer inputs of an exercise: a pair (x ; y), one number, or the exact text (irreducible fraction)
+    if text is not None:
+        pg.fill(f'{blk} input >> nth=0', text.replace('−', '-')); pg.click(f'{blk} .go'); return
     vals = ans if isinstance(ans, list) else [ans]
     for k, v in enumerate(vals): pg.fill(f'{blk} input >> nth={k}', fmt(v) if float(v).is_integer() else str(v))
     pg.click(f'{blk} .go')
@@ -94,14 +96,17 @@ def main():
                 for tv, c in q['traps']:
                     put(pg, blk, tv)
                     check(M[c]['fr'][:25] in pg.inner_text(blk), f'level {l + 1}: trap {c} not diagnosed for {q["ans"]}')
-                put(pg, blk, q['ans'])
+                if q.get('irr') and '/' in q['ansText']:   # the same value, not simplified: diagnosed, not accepted
+                    n_, d_ = q['ansText'].replace('−', '-').split('/'); put(pg, blk, None, f'{2 * int(n_)}/{2 * int(d_)}')
+                    check(M[q['irr']]['fr'][:25] in pg.inner_text(blk) and 'Juste' not in pg.inner_text(blk), f'level {l + 1}: unsimplified {q["ansText"]} accepted')
+                put(pg, blk, q['ans'], q.get('ansText') if q.get('irr') else None)
                 check('Juste' in pg.inner_text(blk), f'level {l + 1}: right answer {q["ans"]} refused')
         pg.click('#s-entraine [data-l="0"]'); q = pg.evaluate(f'{T}.S.cur'); cid = pg.evaluate(f'{T}.S.curId')
-        put(pg, '#pz .ex', q['ans'])
+        put(pg, '#pz .ex', q['ans'], q.get('ansText') if q.get('irr') else None)
         check(pg.evaluate(f'{T}.S.first["{cid}"]') is True, 'a clean first try does not count « du premier coup »')
         pg.click('#s-entraine [data-l="0"]'); q = pg.evaluate(f'{T}.S.cur'); cid = pg.evaluate(f'{T}.S.curId')
         if pg.query_selector('#pz .hint'): pg.click('#pz .hint')
-        put(pg, '#pz .ex', q['ans'])
+        put(pg, '#pz .ex', q['ans'], q.get('ansText') if q.get('irr') else None)
         check(pg.evaluate(f'{T}.S.first["{cid}"]') is False, 'an exercise solved after a hint counts as « du premier coup »')
         overflow('practice'); shot('entraine')
         # 7 · graph and sentence bank
@@ -115,8 +120,8 @@ def main():
             for k, ans in enumerate(bl['answers']): pg.select_option(f'.bl[data-i="{i}"] select[data-k="{k}"]', index=ans + 1)
         if bank: pg.click('.blanks .primary'); check('Juste' in pg.inner_text('.blanks'), 'sentence bank: right answers refused')
         # 8 · life, challenge
-        for sec, ans in [('#s-vie', pg.evaluate(f'{T}.TASK.life.ans')), ('#s-defi', pg.evaluate(f'{T}.TASK.challenge.ans'))]:
-            put(pg, f'{sec} .ex', ans); check('Juste' in pg.inner_text(sec), f'{sec}: right answer refused')
+        for sec, ans, txt in [('#s-vie', pg.evaluate(f'{T}.TASK.life.ans'), pg.evaluate(f'{T}.TASK.life.irr ? {T}.TASK.life.ansText : null')), ('#s-defi', pg.evaluate(f'{T}.TASK.challenge.ans'), pg.evaluate(f'{T}.TASK.challenge.irr ? {T}.TASK.challenge.ansText : null'))]:
+            put(pg, f'{sec} .ex', ans, txt); check('Juste' in pg.inner_text(sec), f'{sec}: right answer refused')
         # 9 · je vérifie: all right on the first try passes
         def answer_check(right_count):
             chk = pg.evaluate(f'{T}.TASK.check'); quiz = pg.evaluate(f'{T}.S.quiz'); n = 0
@@ -127,7 +132,7 @@ def main():
                     pg.click(f':nth-match(#s-verifie > .q, {sum(1 for x in chk[:i] if x["type"] == "mcq") + 1}) .opts button >> nth={j}')
                 else:
                     g = quiz[i]; blk = f':nth-match(#s-verifie .ex, {sum(1 for x in chk[:i] if x["type"] != "mcq") + 1})'
-                    A = g['ans']; put(pg, blk, A if good else ([A[0] + 1, A[1]] if isinstance(A, list) else A + 1))
+                    A = g['ans']; put(pg, blk, A if good else ([A[0] + 1, A[1]] if isinstance(A, list) else A + 1), g.get('ansText') if (good and g.get('irr')) else None)
                     check(not pg.query_selector(f'{blk} .hint'), 'je vérifie: a hint is offered in the final check')
                 n += 1
             pg.wait_for_timeout(100); return pg.inner_text('#qres')
