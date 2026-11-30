@@ -3,20 +3,21 @@
 Give this file to Claude to continue. Last updated 2026-11-23: new Gemini key, app running on the owner's Intel Mac.
 Repository `itech327/my`, branch `claude/new-session-thirii`. Not merged to `main`.
 
-## Update 2026-11-23: state at the end of the session
+## Update 2026-11-27: current state
 
 - **Decision:** open engines (F5, Piper, DarijaTTS, neutts) are paused. Only Gemini TTS gives a good voice. Restart that work later, with a GPU and recordings we own.
 - **Gemini key:** new key from the paid project, billing **Tier 1**, limit 100 requests a day per model. Four designed voices and Akram were recreated in that project (ids in `designed-voices.json`). The same key must be set in Cloudflare as `GEMINI_API_KEY`: done by the owner.
 - **Voices:** نور, يونس (Darija and Fusha) and أكرم (young, light voice, one voice for both modes). Fusha uses the radio style, never the chatty one. Google blocks voice prompts for children or minors.
 - **Text front end:** `ناقص` for minus (never `سالب`), `5x6` read "5 في 6" in Darija and "5 مضروبة في 6" in Fusha, `الجديد` respelled `جّديد`.
-- **Library:** 18 of 20 items approved. `num-fusha-05` and `num-darija-07` were rewritten (ناقص, في) and wait for regeneration.
-- **Scheduled for 2026-11-24 about 08:30 UTC** (quota reset): the 15-sentence evaluation of the three voices, and the regeneration of the two library items.
+- **Library:** all 20 pilot items approved by the owner, including `num-fusha-05` and `num-darija-07` after the rewrite (ناقص, في).
+- **Evaluation results (2026-11-24, live connector, 15 Darija sentences):** يونس CER 0.045, نور 0.042, أكرم 0.041. Standard Arabic (15 sentences): نور 0.097, يونس 0.073, inflated by the Darija-trained recognizer; the owner judged the Fusha by ear as correct. Take-to-take noise is about 0.03 CER, so single words are not worth respelling without several takes.
 - **Corrections log:** `scripts/add_correction.py` tests a respelling with several takes and keeps it only if CER drops; every decision goes to `data/corrections.tsv`. This is how the core improves: by files and measurements, not by learning from Gemini (training on Gemini output is not allowed).
+- **Connector extras:** on a 429 from the main model it falls back to `gemini-3.8-flash-lite-tts` (own quota, weaker); the same text, voice and style within 7 days returns the saved take (`fresh=true` makes a new one).
 - **Evaluation tool:** `.claude/skills/darija-voice/scripts/connector_eval.py` measures the live connector with the Darija recognizer `boumehdi/wav2vec2-large-xlsr-moroccan-darija` (CER, WER). Test set `data/test_sentences_15.txt`. In the cloud session it needs `huggingface.co` and `us.aws.cdn.hf.co` allowed, `HF_HUB_DISABLE_XET=1` and a CPU `torch`.
 - **Web app on Cloudflare:** OpenNext adapter, `wrangler.jsonc` (Worker `sada-app`, D1 `DB`, KV `AUDIO`), data layer picked per request (D1 on Cloudflare, memory elsewhere). Built and previewed locally, signup wrote a user to D1. Not deployed: needs the Workers Paid plan. Payments not started.
 - **Open engines tested:** `DarijaTTS-v0.1-500M` CER 0.451 (poor). `neutts-air-darija` not run: needs a reference voice, a missing phonemizer file and conflicting packages. F5 is the best open voice but slow on a CPU.
 - **Cloud session:** Node does not use the proxy unless `NODE_USE_ENV_PROXY=1`. Run `library/generate.mts` from `app/` with it.
-- **Connector access code:** it was pasted in chat twice. Replace it with `openssl rand -hex 16` in Cloudflare (`MCP_ACCESS_KEY`), in claude.ai, and in the session secret for `voice.taalim.men`.
+- **Connector access code:** replaced by the owner on 2026-11-30 after it was pasted in chat. Never paste it again.
 
 ## What it is
 
@@ -52,7 +53,7 @@ A Moroccan text-to-speech platform. Two jobs matter to the owner:
 
 ## Limits to know
 
-- **The Gemini key is on Google's Free Tier:** 10 voice requests per day. Switch to the paid tier before real users.
+- **The Gemini key is on billing Tier 1:** about 100 voice requests a day per model. The free tier allowed 10.
 - **Don't rotate several Google accounts** to get around the limit. It breaks Google's terms.
 - **Darija isn't an official language** for Gemini TTS. Keep checking quality by ear.
 - **Free backup:** the app switches to a free voice when Google refuses for any reason (quota, overload, key or network). It says so, and logs the reason as `[tts] ... failed, using ...`.
@@ -71,6 +72,7 @@ A Moroccan text-to-speech platform. Two jobs matter to the owner:
 | `.claude/skills/darija-voice/` | The skill: normalizer, respellings, scripts, results log |
 | `replica/CONTEXT.md` | Longer project history and decisions |
 | `library/` | Reference audio library for teaching. Pilot: middle school, numbers and operations, 20 items. See its README |
+| `motion/` | Motion graphics projects made with the `motion-ad` skill |
 | `MIGRATION.md` | Moving the project to another Claude account: what moves, what to set up again |
 | `MAC.md` | Run the app and the free voices on the owner's MacBook Pro |
 
@@ -135,6 +137,13 @@ A Moroccan text-to-speech platform. Two jobs matter to the owner:
 - After the key change, generation needs the **new** key. In the cloud session, update the network secret for `generativelanguage.googleapis.com` to the new key. With the old key, the new voice ids answer 404.
 - The 4 approved items were made with the old project's نور Fusha voice. Remaking them would change their sound, so keep the files.
 
+## Sada ad (motion/Sada)
+
+- 16.5 s, 4K, 16:9, made with the `motion-ad` skill. Final file: `motion/Sada/out/Sada ad - 4K (voice + SFX).mp4`. Silent master: `Sada ad - 4K.mp4`. Mix: `Sada ad - mix.wav`. The `out/` folder is not in git.
+- Rebuild: `node scripts/render.mjs video page.html "out/Sada ad - 4K.mp4" --fps 25 --scale 2` from `motion/Sada`, with `CHROME` set and, as root, `CHROME_ARGS='--no-sandbox'`. Then `scripts/mix.py cues.json ... --lib sounds --events events.json --len 16.5 --gain 8` and mux with ffmpeg.
+- Voiceover: two Younes lines in `sounds/vo-1.wav` and `vo-2.wav`, made with the Sada connector. The app name is said صَدى, approved by the owner.
+- **Before publishing:** the end card types `voice.taalim.men`, which answers 404 until the web app is online. Change `URLTEXT` in `page.html` if the address changes, then re-render.
+
 ## Connector tools
 
 - `speak_moroccan`:
@@ -161,7 +170,7 @@ A Moroccan text-to-speech platform. Two jobs matter to the owner:
 
 ## Still open
 
-1. **Paid tier:** switch the Gemini key to paid.
+1. **Connector access code:** rotate `MCP_ACCESS_KEY`, which was pasted in chat. Update Cloudflare, claude.ai and the session secret.
 2. **Full app on Cloudflare:**
    - Database layer done and tested: `app/src/lib/data/d1.ts`, schema `app/migrations/0001_init.sql`, `npm run test:d1` with 28 checks on a local D1 and KV.
    - Covers accounts, hashed sessions, the trial once per email, credit lots, atomic reserve and release, free regeneration once, and no overdraft under concurrent requests.
@@ -174,6 +183,7 @@ A Moroccan text-to-speech platform. Two jobs matter to the owner:
 
 ## Rules kept so far
 
+- **Name:** write the brand in Latin letters as `Sada`, never `sda`. In Arabic it is `صدى`.
 - **Keys:** never in chat or in code. Network secrets or host secrets only.
 - **Voices:** no cloning of real people's voices without consent. Other platforms are used only for comparison.
 - **Official APIs only.** No private endpoints of other sites.

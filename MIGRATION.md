@@ -16,6 +16,7 @@ branch, and these load automatically:
 | `darija-voice` | Built in this project. Moroccan Darija voices: text front end, Gemini voice design, open F5 and Piper voices, recognizer tests, results log |
 | `replica-recon`, `replica-architect`, `replica-design`, `replica-build`, `replica-backend`, `replica-test`, `replica-diff`, `replica-entrepreneur`, `replica-brand`, `replica-launch`, `replica-deploy` | The Replica pack (MIT, Jakeschincariol/replica-skill), used to clone ArabyVoice's features |
 | `convert-documents-to-markdown`, `md-first`, `find-skills` | Helpers added to the repo |
+| `motion-ad` | Motion graphics ads as code, rendered to 4K with headless Chrome and ffmpeg. Installed from the owner's Motion Design zip. Projects go in `motion/<Brand>/` |
 
 **Plugins** listed in `.claude/settings.json`:
 
@@ -65,7 +66,12 @@ These are unaffected by the move:
    - It stays here and does not move.
    - In the new account, ask Claude to run `library/generate.mts` once a day until the pilot is done.
    - Then delete the old task here, or let it run once.
-5. **Local machine data:** the cloud container's downloaded models and Python environment are not in the repo.
+5. **Setup script.** The personal environment has a setup script that installs `scipy` and `opencv-python-headless` (needed by `motion-ad`) and the app's npm packages in every fresh container. Add the same two lines in the new account's environment:
+   ```
+   python3 -m pip install --quiet --disable-pip-version-check scipy opencv-python-headless
+   if [ -d my/app ] && [ ! -d my/app/node_modules ]; then (cd my/app && npm install --silent --no-audit --no-fund); fi
+   ```
+6. **Local machine data:** the cloud container's downloaded models and Python environment are not in the repo.
    - Rebuild with `.claude/skills/darija-voice/scripts/setup.sh`.
    - For F5, follow `MAC.md` or `voice-server/Dockerfile`.
 
