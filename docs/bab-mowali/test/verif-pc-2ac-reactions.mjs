@@ -13,7 +13,8 @@ const L = side('C + O₂'), Rr = side('CO₂'); chk('C conservé', L.C, Rr.C); c
 // butane C4H10 + O2 -> CO2 + H2O : produits attendus
 chk('produits de la combustion = CO2 et eau', D[1].frags[1].items.filter((x) => x[1] === 1).map((x) => x[0]).join() === 'Dioxyde de carbone,Eau' ? 1 : 0, 1);
 for (const d of D) { if (d.key) chk(d.id + ' mot de passe', d.key.a < d.key.o.length ? 1 : 0, 1); for (const f of d.frags || []) { if (f.t === 'vf') chk(d.id + ' 3 vf', f.items.length, 3); if (f.t === 'qcm') chk(d.id + ' qcm', f.a < f.o.length ? 1 : 0, 1); } }
-chk('porte 1 et coffre : url du site public', (D[0].url && D[3].url && /^https:\/\/pc\.taalim\.men\//.test(D[0].url + D[3].url)) ? 1 : 0, 1);
+chk('porte 1 : leçon Pro molécules et atomes', (!D[0].url && D[0].id === 'pc-2ac-molecules-atomes') ? 1 : 0, 1);
+chk('coffre : url du site public', (D[3].url && /^https:\/\/pc\.taalim\.men\//.test(D[3].url)) ? 1 : 0, 1);
 chk('4 portes', D.length, 4); chk('4 audios', C.audio.length, 4);
 let bad = 0; for (const [n, g, p, q] of R) if (!g) { bad++; console.log('ECHEC', n, p, q); }
 console.log(R.length + ' vérifications, ' + (bad ? bad + ' échecs' : 'toutes justes')); process.exit(bad ? 1 : 0);
