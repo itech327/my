@@ -13,7 +13,7 @@ Fails when:
   8. the summary does not tick, any horizontal overflow at 420 px, a file over 150 KB,
      or any text under 4.5:1 contrast (3:1 large) in light or dark mode.
 """
-import os, sys, argparse, importlib.util
+import os, re, sys, argparse, importlib.util
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -39,6 +39,10 @@ fmt = lambda v: ('−' if v < 0 else '') + (str(abs(v)).rstrip('0').rstrip('.') 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('page'); ap.add_argument('--shots'); a = ap.parse_args()
     size = os.path.getsize(a.page); check(size < 150_000, f'file is {size // 1024} KB, budget 150 KB')
+    # older TV and tablet browsers: no light-dark(), and every color-mix() background has a plain one before it
+    css = open(a.page, encoding='utf-8').read().split('</style>')[0]
+    check(not re.search(r':\s*light-dark\(', css), 'light-dark() in the CSS: older browsers lose every colour')
+    check(all(css[max(0, m.start() - 40):m.start()].rstrip().endswith(';') and 'background:var(' in css[max(0, m.start() - 40):m.start()] for m in re.finditer(r'background:(?:color-mix|repeating-linear-gradient\([^;]*color-mix)', css)), 'a color-mix() background without a plain fallback')
     if a.shots: os.makedirs(a.shots, exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 420, 'height': 900}); errs = []

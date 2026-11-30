@@ -39,7 +39,14 @@ Use `fikra-lesson` instead when the lesson needs a live model computed from equa
 
 ## Write the TASK block
 
-Copy `examples/maths-3ac-systemes-t1.task.js` and replace everything. Equations are `[a, b, c]` for ax + by = c, or `{ t, f(x, y), r }` for any other form (fractions). Generated exercises return `pairQ(equations, [x, y], hint)`; the engine adds the classic traps. Every misconception has a short code, a French sentence and an Arabic sentence.
+Copy the closest example in `examples/` and replace everything. There are two kinds of answers:
+
+- **One number** (most lessons): exercises return `numQ({ expr, ans, traps: [[value, code], …], hint })`. Add `label: 'k'` when the student gives one letter of a formula (√72 = a√2, 2⁵ × 2³ = 2ᵏ); the verdict then shows « k = 8 ». Add `ansText: '3/4'` for an exact fraction, and `irr: 'code'` when the fraction must be irreducible (4/8 for 1/2 is then diagnosed with that code, not accepted). `numQ` drops traps that equal the answer or each other.
+- **A pair (x ; y)** for systems: equations are `[a, b, c]` for ax + by = c, or `{ t, f(x, y), r }`; exercises return `pairQ(equations, [x, y], hint)` and the engine adds the classic traps.
+
+Each trap is computed from the wrong method itself (left to right, numerators added, exponents multiplied…), never typed by hand. Every misconception has a short code, a French sentence and an Arabic sentence. Write powers with superscripts (2⁵, 10⁻³) and roots with √: the engine keeps them in order inside Arabic lines.
+
+Examples: priorities, powers of ten, decimals (1AC); fractions (1AC); rationals, powers (2AC); square roots, identities, systems (3AC).
 
 Texts, numbers and examples are original. A teacher's sheet or a blog can inspire the structure; never copy its sentences, exercises or drawings.
 
@@ -50,9 +57,9 @@ python3 tools/build_tache.py new my-task.js my-task.html
 python3 tools/tache_test.py my-task.html --shots shots/
 ```
 
-The engine validates the task at load (one right option per question, codes exist, 300 generated systems per level with an integer solution, a unique solution, traps that are not solutions). The test then fails on: a red box or a page error; an answer or a later example step visible before its time; a prediction that does not lock the next step; a known error not explained; a hint that still counts as a first try; a final check that passes below the threshold or fails above it; the graph not reaching secant, parallel and coincident lines; the sentence bank refused; the summary not ticking after a full run; overflow at 420 px; a file over 150 KB; any text under 4.5:1 contrast (3:1 large) in light or dark mode.
+The engine validates the task at load (one right option per question, codes exist, 300 generated exercises per level, each with a numeric answer and at least some diagnosed traps; for systems an integer and unique solution). The test then fails on: a red box or a page error; an answer or a later example step visible before its time; a prediction that does not lock the next step; a known error not explained; a hint that still counts as a first try; a final check that passes below the threshold or fails above it; the graph not reaching secant, parallel and coincident lines; the sentence bank refused; the summary not ticking after a full run; overflow at 420 px; a file over 150 KB; any text under 4.5:1 contrast (3:1 large) in light or dark mode; `light-dark()` in the CSS or a `color-mix()` without a plain fallback (older TV and tablet browsers would lose every colour and frame).
 
-Look at the shots in both modes before delivering.
+Look at the shots in both modes before delivering. The page scales itself on screens wider than 1200 px (TV, projector).
 
 ## Deliver
 
