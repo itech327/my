@@ -9,7 +9,7 @@ Fails when:
   4. a prediction in the example does not block the next step until it is answered;
   5. a hint does not stop an exercise from counting « du premier coup »;
   6. the final check passes below the threshold, or fails at or above it;
-  7. the graph does not reach the three cases (secant at (2 ; 3), parallel, coincident), or the sentence bank is refused when right;
+  7. when present, the graph does not reach the three cases (secant at (2 ; 3), parallel, coincident), or the sentence bank is refused when right;
   8. the summary does not tick, any horizontal overflow at 420 px, a file over 150 KB,
      or any text under 4.5:1 contrast (3:1 large) in light or dark mode.
 """
@@ -27,6 +27,11 @@ except Exception:
 fails = []
 def check(c, msg):
     if not c: fails.append(msg); print('FAIL', msg)
+def put(pg, blk, ans):
+    # fills the answer inputs of an exercise: a pair (x ; y) or one number
+    vals = ans if isinstance(ans, list) else [ans]
+    for k, v in enumerate(vals): pg.fill(f'{blk} input >> nth={k}', fmt(v) if float(v).is_integer() else str(v))
+    pg.click(f'{blk} .go')
 fmt = lambda v: ('−' if v < 0 else '') + (str(abs(v)).rstrip('0').rstrip('.') if isinstance(v, float) else str(abs(v)))
 
 def main():
@@ -58,7 +63,7 @@ def main():
         # 3 · example: steps hidden until revealed, predictions block the next step
         ex = pg.evaluate(f'{T}.TASK.example')
         for mi, m in enumerate(ex['methods']):
-            pg.click(f'#s-exemple [role=tab] >> nth={mi}'); box = f'#s-exemple .method[data-t="{mi}"]'
+            (pg.is_visible(f'#s-exemple [role=tab] >> nth={mi}') and pg.click(f'#s-exemple [role=tab] >> nth={mi}')); box = f'#s-exemple .method[data-t="{mi}"]'
             last = m['steps'][-1]['lines'][-1]; check(last not in pg.inner_text(box), f'answer leak: last step of {m["name"]} visible before reveal')
             for k, st in enumerate(m['steps']):
                 pg.click(f'{box} .next')
@@ -86,31 +91,32 @@ def main():
         for l in range(nlev):
             for rep in range(6):
                 pg.click(f'#s-entraine [data-l="{l}"]'); q = pg.evaluate(f'{T}.S.cur'); blk = '#pz .ex'
-                for (tx, ty), c in q['traps']:
-                    pg.fill(f'{blk} input >> nth=0', fmt(tx) if float(tx).is_integer() else str(tx)); pg.fill(f'{blk} input >> nth=1', fmt(ty) if float(ty).is_integer() else str(ty)); pg.click(f'{blk} .go')
+                for tv, c in q['traps']:
+                    put(pg, blk, tv)
                     check(M[c]['fr'][:25] in pg.inner_text(blk), f'level {l + 1}: trap {c} not diagnosed for {q["ans"]}')
-                pg.fill(f'{blk} input >> nth=0', str(q['ans'][0])); pg.fill(f'{blk} input >> nth=1', str(q['ans'][1])); pg.click(f'{blk} .go')
+                put(pg, blk, q['ans'])
                 check('Juste' in pg.inner_text(blk), f'level {l + 1}: right answer {q["ans"]} refused')
         pg.click('#s-entraine [data-l="0"]'); q = pg.evaluate(f'{T}.S.cur'); cid = pg.evaluate(f'{T}.S.curId')
-        pg.fill('#pz input >> nth=0', str(q['ans'][0])); pg.fill('#pz input >> nth=1', str(q['ans'][1])); pg.click('#pz .go')
+        put(pg, '#pz .ex', q['ans'])
         check(pg.evaluate(f'{T}.S.first["{cid}"]') is True, 'a clean first try does not count « du premier coup »')
         pg.click('#s-entraine [data-l="0"]'); q = pg.evaluate(f'{T}.S.cur'); cid = pg.evaluate(f'{T}.S.curId')
         if pg.query_selector('#pz .hint'): pg.click('#pz .hint')
-        pg.fill('#pz input >> nth=0', str(q['ans'][0])); pg.fill('#pz input >> nth=1', str(q['ans'][1])); pg.click('#pz .go')
+        put(pg, '#pz .ex', q['ans'])
         check(pg.evaluate(f'{T}.S.first["{cid}"]') is False, 'an exercise solved after a hint counts as « du premier coup »')
         overflow('practice'); shot('entraine')
         # 7 · graph and sentence bank
         def setg(m, p_, m2, p2):
             for k, v in zip(['m', 'p', 'm2', 'p2'], [m, p_, m2, p2]): pg.eval_on_selector(f'#g-{k}', f'(e) => {{ e.value = {v}; e.dispatchEvent(new Event("input")); }}')
-        setg(1, 1, -1, 5); setg(2, 1, 2, -1); setg(.5, 2, .5, 2)
-        check(len(pg.query_selector_all('.graph .missions li.ok')) == 3, 'graph: the three cases were not all reached')
-        bank = pg.evaluate(f'{T}.TASK.retiens.find(c => c.blanks)')
-        for i, bl in enumerate(bank['blanks']):
+        if pg.query_selector('.graph'):
+          setg(1, 1, -1, 5); setg(2, 1, 2, -1); setg(.5, 2, .5, 2)
+          check(len(pg.query_selector_all('.graph .missions li.ok')) == 3, 'graph: the three cases were not all reached')
+        bank = pg.evaluate(f'{T}.TASK.retiens.find(c => c.blanks) || null')
+        for i, bl in enumerate(bank['blanks'] if bank else []):
             for k, ans in enumerate(bl['answers']): pg.select_option(f'.bl[data-i="{i}"] select[data-k="{k}"]', str(ans))
-        pg.click('.blanks .primary'); check('Juste' in pg.inner_text('.blanks'), 'sentence bank: right answers refused')
+        if bank: pg.click('.blanks .primary'); check('Juste' in pg.inner_text('.blanks'), 'sentence bank: right answers refused')
         # 8 · life, challenge
         for sec, ans in [('#s-vie', pg.evaluate(f'{T}.TASK.life.ans')), ('#s-defi', pg.evaluate(f'{T}.TASK.challenge.ans'))]:
-            pg.fill(f'{sec} input >> nth=0', str(ans[0])); pg.fill(f'{sec} input >> nth=1', str(ans[1])); pg.click(f'{sec} .go'); check('Juste' in pg.inner_text(sec), f'{sec}: right answer refused')
+            put(pg, f'{sec} .ex', ans); check('Juste' in pg.inner_text(sec), f'{sec}: right answer refused')
         # 9 · je vérifie: all right on the first try passes
         def answer_check(right_count):
             chk = pg.evaluate(f'{T}.TASK.check'); quiz = pg.evaluate(f'{T}.S.quiz'); n = 0
@@ -121,8 +127,7 @@ def main():
                     pg.click(f':nth-match(#s-verifie > .q, {sum(1 for x in chk[:i] if x["type"] == "mcq") + 1}) .opts button >> nth={j}')
                 else:
                     g = quiz[i]; blk = f':nth-match(#s-verifie .ex, {sum(1 for x in chk[:i] if x["type"] != "mcq") + 1})'
-                    x, y = (g['ans'][0], g['ans'][1]) if good else (g['ans'][0] + 1, g['ans'][1])
-                    pg.fill(f'{blk} input >> nth=0', str(x)); pg.fill(f'{blk} input >> nth=1', str(y)); pg.click(f'{blk} .go')
+                    A = g['ans']; put(pg, blk, A if good else ([A[0] + 1, A[1]] if isinstance(A, list) else A + 1))
                     check(not pg.query_selector(f'{blk} .hint'), 'je vérifie: a hint is offered in the final check')
                 n += 1
             pg.wait_for_timeout(100); return pg.inner_text('#qres')
