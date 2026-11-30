@@ -10,7 +10,7 @@
 | الجلسة | مجالها (لا تلمس الأخرى ملفاته) | المعرّف |
 | --- | --- | --- |
 | **دروس Pro** | `docs/fikra-bayna-yadayk/` (الدروس، المصادر، الورشة)، الفرع `skills` (`fikra-lesson`، `pop-up-3d-lesson`)، `pro-site` (مصفوفة `LESSONS` و`lecons/`)، `taalim-pro/generateurs/` | `session_0124oQurHE4gUd1KQA5sk8rU` |
-| **لعبة الباب الموالي** | `docs/bab-mowali/`، محرك `bab.js` وبطاقات الفصول، مسار الـ Worker للعبة، «لعبة الفصل 3AC» | `session_0124oQurW4jPnucNwVNWEg1U` |
+| **الدروس بالألعاب** (كانت «لعبة الباب الموالي») | كل ما هو لعبة حول الدروس: `docs/bab-mowali/`، محرك `bab.js` وبطاقات الفصول، مسار الـ Worker للعبة، «لعبة الفصل 3AC»، وأي لعبة جديدة للدروس. النسخ إلى `pro-site/jeu` مسموح لهذه الجلسة بإذن صاحب المشروع (30 نوفمبر) | الحساب A: `session_01XNi4acd4zZcxCXxphwRxVC` (B: `session_0124oQurW4jPnucNwVNWEg1U`) |
 
 **قواعد التنسيق بين الجلستين:**
 1. `git pull --rebase` قبل كل تعديل، وتعديل صغير في قسمك فقط من هذا الملف، ثم دفع فوري. لا إعادة كتابة لأقسام الجلسة الأخرى.
