@@ -1,5 +1,5 @@
 /* Carte de chapitre « الباب الموالي » · PC 2AC · La lumière (propagation, lentilles, l’œil).
-   Porte 2 : leçon Pro « Lentilles minces ». Portes 1 et 3, et coffre : leçons du site public pc.taalim.men, via « url ».
+   Portes 1 et 2 : leçons Pro « Propagation de la lumière » (depuis le 30 novembre) et « Lentilles minces ». Porte 3 et coffre : leçons du site public pc.taalim.men, via « url ».
    Valeurs vérifiées par test/verif-pc-2ac-lumiere.mjs. Consigne de sécurité : ne jamais regarder le Soleil, même à travers une loupe. */
 window.BAB_CHAPTER = {
   id: 'pc-2ac-lumiere',
@@ -36,7 +36,7 @@ window.BAB_CHAPTER = {
   '<line x1="140" y1="80" x2="300" y2="80" stroke="#aaa3bf" stroke-width="1"/>'+T(220,30,'change de sens 100 fois par seconde','#f2eff9',11,1)+T(220,140,'et la lampe ne clignote pas ?','#f27b60',12,1)+'</svg>'
 }; })(),
   doors: [
-{id:'2ac-propagation',url:'https://pc.taalim.men/2ac-propagation/',title:'La propagation de la lumière',ar:'انتشار الضوء',ill:'eclipse',
+{id:'pc-2ac-propagation-lumiere',title:'La propagation de la lumière',ar:'انتشار الضوء',ill:'eclipse',
  hook:'Lors d’une éclipse totale de Soleil, la Lune, environ 400 fois plus petite que le Soleil, arrive à le cacher entièrement. Comment est-ce possible ?',
  hookAr:'أثناء كسوف كلي للشمس، يستطيع القمر، وهو أصغر من الشمس بحوالي 400 مرة، أن يحجبها كليا. كيف يمكن ذلك؟',
  frags:[

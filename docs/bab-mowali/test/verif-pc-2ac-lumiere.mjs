@@ -2,6 +2,7 @@
 import fs from 'fs'; global.window = {};
 eval(fs.readFileSync(new URL('../chapitres/pc-2ac-lumiere.js', import.meta.url), 'utf8'));
 const C = window.BAB_CHAPTER, D = C.doors, R = []; const chk = (n, a, b, t = 1e-9) => R.push([n, Math.abs(a - b) <= t, a, b]);
+chk('porte 1 : leçon Pro propagation de la lumière', (!D[0].url && D[0].id === 'pc-2ac-propagation-lumiere') ? 1 : 0, 1);
 chk('300 000 km/s × 500 s = 150 millions de km', 300000 * 500 / 1e6, D[0].frags[1].ans);
 const dSun = 1392000, dMoon = 3474, dES = 149.6e6, dEM = 384400;
 chk('Soleil ≈ 400 × plus large que la Lune', Math.round(dSun / dMoon / 100) * 100, 400); chk('Soleil ≈ 400 × plus loin (à 10 % près)', Math.abs(dES / dEM / 400 - 1) < 0.1 ? 1 : 0, 1);
