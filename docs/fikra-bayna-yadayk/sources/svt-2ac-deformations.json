@@ -1,0 +1,343 @@
+{
+ "meta": {
+  "kicker": "SVT · 2e année collège · Le concept en main",
+  "title": "Les plis et les failles",
+  "titleAr": "الطيات والصدوع",
+  "short": "Déformations",
+  "classes": [
+   "2APIC"
+  ],
+  "footer": "Leçon construite depuis une fiche JSON dans l'atelier. Raccourcissement et allongement d'une zone, valeurs d'exercice. Textes et valeurs originaux."
+ },
+ "misconceptions": {
+  "etirement": {
+   "fr": "En compression, la zone se raccourcit : les plis et les failles inverses absorbent la poussée. C'est en extension qu'elle s'allonge.",
+   "ar": "عند الانضغاط تقصر المنطقة: تمتص الطيات والصدوع المعكوسة الدفع، وعند التمدد فقط تطول."
+  },
+  "confond": {
+   "fr": "Il ne faut pas confondre : les plis et les failles inverses viennent d'une compression, les failles normales d'une extension.",
+   "ar": "لا نخلط: الطيات والصدوع المعكوسة من انضغاط، والصدوع العادية من تمدد."
+  },
+  "immobile": {
+   "fr": "Les roches se déforment sous l'effet de forces très lentes, sur de longues durées : une couche peut se plier sans se casser.",
+   "ar": "تتشوه الصخور تحت قوى بطيئة جداً وعلى مدة طويلة، فقد تنطوي الطبقة دون أن تنكسر."
+  },
+  "reste": {
+   "fr": "Le raccourcissement est la différence entre la longueur initiale et la longueur finale, pas la longueur qui reste.",
+   "ar": "التقصير هو الفرق بين الطول الأول والطول الأخير لا الطول المتبقي."
+  },
+  "somme": {
+   "fr": "On soustrait les longueurs pour trouver le raccourcissement : initiale moins finale, on ne les additionne pas.",
+   "ar": "نطرح الطولين لإيجاد التقصير ولا نجمعهما."
+  },
+  "signe": {
+   "fr": "Pour retrouver la longueur initiale, on ajoute le raccourcissement à la longueur finale : initiale = finale + raccourcissement.",
+   "ar": "لإيجاد الطول الأول نضيف التقصير إلى الطول الأخير."
+  },
+  "taux_total": {
+   "fr": "Le raccourcissement relatif est un pourcentage de la longueur initiale : raccourcissement ÷ longueur initiale × 100, pas le raccourcissement en kilomètres.",
+   "ar": "التقصير النسبي نسبة مئوية من الطول الأول: التقصير ÷ الطول الأول × 100."
+  }
+ },
+ "hook": {
+  "title": "La nappe et l'Atlas",
+  "text": "Pousse une nappe posée sur une table : elle se plisse et sa longueur diminue. Dans le Haut Atlas, de grandes couches de roches sont plissées de la même façon. Que raconte ce plissement, et que devient la longueur de la zone ?",
+  "ar": "ادفع مفرشاً موضوعاً على طاولة: يتكرمش ويقصر طوله. في الأطلس الكبير طبقات صخرية كبيرة مطوية بالطريقة نفسها. ماذا يحكي هذا الطي؟ وماذا يحدث لطول المنطقة؟",
+  "audio": "audio/svt-2ac-deformations-question.mp3",
+  "audioText": "حَط منديل فوق الطاولة ودفعو، غادي يتكرمش ويولي أقصر. فالأطلس الكبير، طبقات د الصخور مَطْوِيّة بحال هاكّ. شنو كيحكي هاد الطَّيّ على لي وقع؟ وشنو وقع لطول المنطقة؟ دير التوقع ديالك."
+ },
+ "predict": [
+  {
+   "q": "Des couches de roches sont comprimées horizontalement. La longueur de la zone :",
+   "ar": "تتعرض طبقات صخرية لانضغاط أفقي. طول المنطقة:",
+   "options": [
+    [
+     "diminue",
+     ""
+    ],
+    [
+     "augmente",
+     "etirement"
+    ],
+    [
+     "ne change pas",
+     "immobile"
+    ]
+   ]
+  },
+  {
+   "q": "Quand la croûte est étirée (extension), on observe surtout :",
+   "ar": "عندما تتمدد القشرة (تمدد)، نلاحظ خصوصاً:",
+   "options": [
+    [
+     "des failles normales : un bloc s'affaisse",
+     ""
+    ],
+    [
+     "des plis serrés comme dans une chaîne plissée",
+     "confond"
+    ],
+    [
+     "aucune déformation",
+     "immobile"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "La zone qu'on pousse ou qu'on tire",
+  "intro": "Une zone mesure d'abord L0 km. Choisis le déplacement D : positif pour une compression, négatif pour une extension. Lis la longueur finale et la variation en pourcentage.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "L0",
+     "label": "Longueur initiale L0",
+     "unit": "km",
+     "min": 100,
+     "max": 300,
+     "step": 50,
+     "value": 100
+    },
+    {
+     "id": "D",
+     "label": "Déplacement D (compression si positif)",
+     "unit": "km",
+     "min": -40,
+     "max": 40,
+     "step": 10,
+     "value": 20
+    }
+   ],
+   "outputs": [
+    {
+     "id": "L",
+     "label": "Longueur finale L0 − D",
+     "unit": "km",
+     "expr": "L0-D",
+     "digits": 0
+    },
+    {
+     "id": "P",
+     "label": "Variation de longueur",
+     "unit": "%",
+     "expr": "-D/L0*100",
+     "digits": 1
+    }
+   ]
+  },
+  "missions": [
+   {
+    "id": "comp",
+    "type": "valeurs",
+    "input": "D",
+    "values": [
+     10,
+     20,
+     40
+    ],
+    "when": "L0 == 100",
+    "text": "Avec L0 = 100 km, essaie D = 10, 20 puis 40 : que devient la longueur ? Quel est le signe de la variation ?"
+   },
+   {
+    "id": "ext",
+    "type": "condition",
+    "expr": "D < 0",
+    "text": "Choisis un déplacement négatif (extension) : la zone s'allonge-t-elle ou se raccourcit-elle ?"
+   },
+   {
+    "id": "rel",
+    "type": "valeurs",
+    "input": "L0",
+    "values": [
+     100,
+     200
+    ],
+    "when": "D == 20",
+    "text": "Garde D = 20 km et essaie L0 = 100 puis 200 km : le raccourcissement est le même, mais la variation en % change-t-elle ?"
+   }
+  ],
+  "required": [
+   "comp",
+   "ext",
+   "rel"
+  ],
+  "note": "D positif = compression, la zone se raccourcit (plis, failles inverses). D négatif = extension, la zone s'allonge (failles normales). La variation en % = raccourcissement ÷ longueur initiale × 100."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "pli : déformation souple, due à une compression · faille : cassure, un bloc glisse par rapport à l'autre",
+    "text": "Sous l'effet de forces, les roches se plient sans se casser (plis) ou se cassent (failles), selon la rigidité et la lenteur de la déformation.",
+    "ar": "تحت تأثير القوى تنطوي الصخور دون انكسار (طيات) أو تنكسر (صدوع)."
+   },
+   {
+    "formula": "compression : plis et failles inverses, la zone se raccourcit · extension : failles normales, la zone s'allonge",
+    "text": "Une compression raccourcit la zone, une extension l'allonge. Les failles normales sont signes d'extension, les failles inverses de compression.",
+    "ar": "الانضغاط يقصّر المنطقة والتمدد يطيلها. الصدوع العادية علامة تمدد والمعكوسة علامة انضغاط."
+   },
+   {
+    "formula": "raccourcissement = L0 − L  ·  raccourcissement relatif = (L0 − L) ÷ L0 × 100",
+    "text": "Le raccourcissement se calcule par une différence ; le raccourcissement relatif le compare à la longueur initiale, en pourcentage.",
+    "ar": "التقصير فرق بين طولين، والتقصير النسبي يقارنه بالطول الأول بالنسبة المئوية."
+   }
+  ],
+  "seen": "Avec L0 = 100 km : D = 10 donne 90 km, soit −10 % ; D = 40 donne 60 km, soit −40 %. Avec D = −30, la longueur passe à 130 km, soit +30 % : extension. Pour D = 20 km : −20 % si L0 = 100 km, −10 % si L0 = 200 km.",
+  "audio": "audio/svt-2ac-deformations-regle.mp3",
+  "audioText": "القاعدة هي: الصخور كتتشوه تحت الضغط. الطَّيَّات تشوه ليّن، وكيجي من الانضغاط، والمنطقة كتولي أقصر. والصُّدُوع هي تكسرات. الصَّدْع العادي كيجي من التمدد، والمنطقة كتولي أطول. والصدع المعكوس كيجي من الانضغاط. والتقصير هو الطول الأول ناقص الطول الأخير. والتقصير النسبي هو التقصير مقسوم على الطول الأول، ضرب مية."
+ },
+ "proof": {
+  "title": "Pourquoi diviser par la longueur initiale ?",
+  "firstIsFormula": true,
+  "paras": [
+   "(L0 − L) ÷ L0 × 100 = part de la longueur de départ qui a disparu",
+   "Perdre 20 km sur 100 km, c'est perdre un cinquième de la zone. Perdre 20 km sur 200 km, c'est n'en perdre qu'un dixième. Le même raccourcissement pèse moins sur une longue zone : on rapporte donc toujours à la longueur initiale."
+  ],
+  "ar": "فقدان 20 km من 100 km هو الخمس، وفقدانها من 200 km هو العُشر، لذلك نقسم على الطول الأول."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "L0",
+      "pick 100 150 200 250"
+     ],
+     [
+      "c",
+      "pick 10 20 30 40"
+     ],
+     [
+      "Lf",
+      "L0-c"
+     ]
+    ],
+    "q": "Une zone de {L0:0} km est comprimée jusqu'à {Lf:0} km. Quel est le raccourcissement, en km ?",
+    "unit": "km",
+    "answer": "c",
+    "digits": 0,
+    "traps": [
+     [
+      "Lf",
+      "reste"
+     ],
+     [
+      "L0+Lf",
+      "somme"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "L0",
+      "pick 200 250 400"
+     ],
+     [
+      "c",
+      "pick 10 20 40"
+     ]
+    ],
+    "q": "Une zone de {L0:0} km se raccourcit de {c:0} km. Quel est le raccourcissement relatif, en % ?",
+    "unit": "%",
+    "answer": "c/L0*100",
+    "digits": 1,
+    "traps": [
+     [
+      "c",
+      "taux_total"
+     ],
+     [
+      "(L0-c)/L0*100",
+      "reste"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "Lf",
+      "pick 60 80 120 150"
+     ],
+     [
+      "c",
+      "pick 10 20 30"
+     ]
+    ],
+    "q": "Une zone mesure {Lf:0} km après un raccourcissement de {c:0} km. Quelle était sa longueur initiale, en km ?",
+    "unit": "km",
+    "answer": "Lf+c",
+    "digits": 0,
+    "traps": [
+     [
+      "Lf-c",
+      "signe"
+     ],
+     [
+      "Lf",
+      "reste"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "Une zone de 200 km est raccourcie de 40 km. Le raccourcissement relatif est :",
+   "ar": "منطقة طولها 200 km قصرت بـ 40 km. التقصير النسبي:",
+   "options": [
+    [
+     "20 %",
+     ""
+    ],
+    [
+     "40 %",
+     "taux_total"
+    ],
+    [
+     "80 %",
+     "reste"
+    ]
+   ]
+  },
+  {
+   "q": "Les plis observés dans une chaîne de montagnes montrent que les roches ont subi :",
+   "ar": "تدل الطيات الملاحظة في سلسلة جبلية على أن الصخور تعرضت لـ:",
+   "options": [
+    [
+     "une compression",
+     ""
+    ],
+    [
+     "une extension",
+     "confond"
+    ],
+    [
+     "aucune force",
+     "immobile"
+    ]
+   ]
+  },
+  {
+   "q": "Une faille normale est le signe :",
+   "ar": "الصدع العادي علامة على:",
+   "options": [
+    [
+     "d'une extension : la zone s'allonge",
+     ""
+    ],
+    [
+     "d'une compression : la zone se raccourcit",
+     "confond"
+    ],
+    [
+     "d'un sol qui ne bouge jamais",
+     "immobile"
+    ]
+   ]
+  }
+ ]
+}
