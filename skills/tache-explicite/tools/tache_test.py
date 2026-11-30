@@ -32,7 +32,7 @@ def put(pg, blk, ans, text=None):
     if text is not None:
         pg.fill(f'{blk} input >> nth=0', text.replace('−', '-')); pg.click(f'{blk} .go'); return
     vals = ans if isinstance(ans, list) else [ans]
-    for k, v in enumerate(vals): pg.fill(f'{blk} input >> nth={k}', fmt(v) if float(v).is_integer() else str(v))
+    for k, v in enumerate(vals): pg.fill(f'{blk} input >> nth={k}', fmt(v) if float(v).is_integer() else f'{v:.12f}'.rstrip('0').rstrip('.'))
     pg.click(f'{blk} .go')
 fmt = lambda v: ('−' if v < 0 else '') + (str(abs(v)).rstrip('0').rstrip('.') if isinstance(v, float) else str(abs(v)))
 
