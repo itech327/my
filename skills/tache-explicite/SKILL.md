@@ -1,0 +1,61 @@
+---
+name: tache-explicite
+description: Build one « tâche explicite » page for a Moroccan collège lesson (FR + AR, one HTML file) in the explicit-teaching order, from Mots-clés to Je résume, with generated exercises that diagnose errors, then validate it with the task test. Use it to modernise the classic exercise pages.
+---
+
+# Tâche explicite · مهمة صريحة
+
+One page = one task of one lesson (« Tâche 1 sur 3 »), for a 1AC, 2AC or 3AC student, about 20 minutes on a phone. It follows explicit teaching: the teacher shows, we do it together, the student does it alone, then a final check without help.
+
+Files (GitHub `itech327/my`, branch `skills`, folder `skills/tache-explicite/`):
+
+- `template/tache-template.html`: the engine, the style and a full valid example (solving a system of two equations, 3AC).
+- `examples/maths-3ac-systemes-t1.task.js`: the same example's TASK block alone.
+- `tools/build_tache.py`: `new TASK_BLOCK.js OUT.html` builds a page; `sync PAGE.html` refreshes its style and engine.
+- `tools/tache_test.py`: the test every page must pass. It reuses the contrast check of `fikra-lesson/tools/flow_test.py`, so fetch both skills.
+
+Use `fikra-lesson` instead when the lesson needs a live model computed from equations (predict, experiment, rule). The two formats share the same style and the same checks.
+
+## The twelve sections, in order
+
+1. **Mots-clés · كلمات مفتاحية**: flip cards, French term + Arabic + definition + example.
+2. **Je me prépare · أستعد**: 2 or 3 warm-up questions on the prerequisites.
+3. **La tâche · المهمة**: the task, 3 success criteria « Je réussis si… », the method in 3 or 4 steps.
+4. **Je retiens · أتذكر**: 2 or 3 short cards, each with numbered lines and one quick check. Optional: the two-lines graph, a sentence bank to complete.
+5. **J'étudie l'exemple · أدرس المثال**: one worked example, steps revealed one at a time, the operation in the margin (« 3 × ① »), numbered and coloured equations. Before key steps, the student predicts; the next step stays locked until he answers or asks « Je ne sais pas, montrer ». Two methods side by side when the programme has two.
+6. **Attention · انتبه**: 3 common errors as true/false, each explained.
+7. **On essaie ensemble · نجرب معًا**: one system solved in steps A to D, with hints.
+8. **Je m'entraîne · أتدرب**: generated exercises in 3 levels, with an optional hint.
+9. **Dans la vie · في الحياة**: one Moroccan everyday context (souk, bus, phone plan…).
+10. **Je vérifie · أتحقق**: 5 questions, no hint, pass at `pass` correct on the first try (4 / 5).
+11. **Défi · تحدٍّ**: one harder question.
+12. **Je résume · ألخص**: a checklist ticked by the student's results, the report with a class code only, spaced revision.
+
+## Scoring rules
+
+- Only first tries without hint count as « du premier coup ». A hint, a wrong try, or « montrer » makes the item assisted.
+- A wrong pair (x ; y) always gets a computed check of each equation (« ② : 4x − 2y → 12 ≠ 14 ✗ »), plus the misconception when it matches a known error (inverted couple, sign of y, right side not multiplied).
+- No student name anywhere; the report uses a class code (3APIC-2).
+
+## Write the TASK block
+
+Copy `examples/maths-3ac-systemes-t1.task.js` and replace everything. Equations are `[a, b, c]` for ax + by = c, or `{ t, f(x, y), r }` for any other form (fractions). Generated exercises return `pairQ(equations, [x, y], hint)`; the engine adds the classic traps. Every misconception has a short code, a French sentence and an Arabic sentence.
+
+Texts, numbers and examples are original. A teacher's sheet or a blog can inspire the structure; never copy its sentences, exercises or drawings.
+
+## Build and test
+
+```
+python3 tools/build_tache.py new my-task.js my-task.html
+python3 tools/tache_test.py my-task.html --shots shots/
+```
+
+The engine validates the task at load (one right option per question, codes exist, 300 generated systems per level with an integer solution, a unique solution, traps that are not solutions). The test then fails on: a red box or a page error; an answer or a later example step visible before its time; a prediction that does not lock the next step; a known error not explained; a hint that still counts as a first try; a final check that passes below the threshold or fails above it; the graph not reaching secant, parallel and coincident lines; the sentence bank refused; the summary not ticking after a full run; overflow at 420 px; a file over 150 KB; any text under 4.5:1 contrast (3:1 large) in light or dark mode.
+
+Look at the shots in both modes before delivering.
+
+## Deliver
+
+- Work outside production: pages go to branch `plan/modeles-pro`, folder `docs/taches-explicites/`, commit message with `[skip ci]`. The classic pages of `lessons-site` change only after the owner's explicit « go ».
+- Before any push, read `docs/ETAT.md` on `plan/modeles-pro`, stay inside your session's area, and log what you did there.
+- Say what was tested, and what was not (teacher review, Darija voice).
