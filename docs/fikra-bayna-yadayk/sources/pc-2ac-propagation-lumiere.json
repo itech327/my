@@ -1,0 +1,373 @@
+{
+ "meta": {
+  "kicker": "Physique-chimie · 2e année collège · Le concept en main",
+  "title": "La propagation de la lumière",
+  "titleAr": "انتشار الضوء",
+  "short": "Lumière",
+  "classes": [
+   "2APIC"
+  ],
+  "footer": "Leçon construite depuis une fiche JSON dans l'atelier. Lampe ponctuelle, balle opaque et écran : le rapport ombre ÷ balle = L ÷ d est APPRO (triangles semblables). Textes et valeurs originaux."
+ },
+ "misconceptions": {
+  "taille": {
+   "fr": "L'ombre portée n'a pas la taille de l'objet : la lumière va tout droit depuis la lampe, donc l'ombre s'élargit avec la distance.",
+   "ar": "الظل المحمول لا يساوي حجم الجسم: الضوء ينتشر في خط مستقيم من المصباح فيكبر الظل."
+  },
+  "proche": {
+   "fr": "Plus l'objet est près de la lampe, plus son ombre est grande, et non plus petite : il intercepte un faisceau de rayons plus ouvert.",
+   "ar": "كلما اقترب الجسم من المصباح كبر ظله لا صغر."
+  },
+  "inverse": {
+   "fr": "Le rapport ombre ÷ objet vaut L ÷ d (distance écran ÷ distance objet), et non d ÷ L : l'ombre est plus grande que l'objet, jamais plus petite.",
+   "ar": "النسبة ظل ÷ جسم تساوي L ÷ d، وليس العكس."
+  },
+  "courbe": {
+   "fr": "Dans l'air, qui est transparent et homogène, la lumière se propage en ligne droite, jamais en courbe.",
+   "ar": "في الهواء ينتشر الضوء وفق خط مستقيم لا منحنٍ."
+  },
+  "additif": {
+   "fr": "On ne rajoute pas la distance à la taille : l'ombre est l'objet multiplié par L ÷ d, pas augmenté de L − d.",
+   "ar": "الظل يُحسب بضرب الجسم في L ÷ d لا بجمع المسافة."
+  },
+  "eclipse": {
+   "fr": "La Lune est bien plus petite que le Soleil, mais elle est aussi bien plus proche : le rapport diamètre ÷ distance est presque le même, donc elle peut le cacher.",
+   "ar": "القمر أصغر بكثير من الشمس لكنه أقرب بكثير، فيحجبها."
+  }
+ },
+ "hook": {
+  "title": "L'ombre de la balle sur le mur",
+  "text": "Une petite lampe éclaire une balle, et son ombre apparaît sur le mur. Si tu rapproches la balle de la lampe, l'ombre devient-elle plus petite, plus grande, ou ne change-t-elle pas ? Et pourquoi une petite Lune peut-elle cacher le grand Soleil ?",
+  "ar": "مصباح صغير يضيء كرة فيظهر ظلها على الجدار. إذا قرّبنا الكرة من المصباح فماذا يحدث للظل؟ ولماذا يستطيع القمر الصغير أن يحجب الشمس الكبيرة؟"
+ },
+ "predict": [
+  {
+   "q": "Tu rapproches la balle de la lampe, en gardant le mur à la même place. L'ombre sur le mur devient :",
+   "ar": "نقرّب الكرة من المصباح ونترك الجدار في مكانه. يصبح الظل على الجدار:",
+   "options": [
+    [
+     "plus grande",
+     ""
+    ],
+    [
+     "plus petite",
+     "proche"
+    ],
+    [
+     "identique : elle a la taille de la balle",
+     "taille"
+    ]
+   ]
+  },
+  {
+   "q": "La balle est exactement au milieu entre la lampe et le mur. Son ombre mesure, par rapport à la balle :",
+   "ar": "الكرة في منتصف المسافة بين المصباح والجدار. ظلها بالنسبة إلى الكرة:",
+   "options": [
+    [
+     "deux fois plus large",
+     ""
+    ],
+    [
+     "la même largeur",
+     "taille"
+    ],
+    [
+     "deux fois moins large",
+     "inverse"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "La lampe, la balle et l'écran",
+  "intro": "Une lampe ponctuelle, une balle opaque de diamètre a, et un écran à la distance L de la lampe. Place la balle à la distance d de la lampe et lis la taille de l'ombre portée.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "d",
+     "label": "Distance lampe – balle d",
+     "unit": "cm",
+     "min": 20,
+     "max": 180,
+     "step": 10,
+     "value": 60
+    },
+    {
+     "id": "L",
+     "label": "Distance lampe – écran L",
+     "unit": "cm",
+     "min": 200,
+     "max": 300,
+     "step": 50,
+     "value": 200
+    },
+    {
+     "id": "a",
+     "label": "Diamètre de la balle a",
+     "unit": "cm",
+     "min": 5,
+     "max": 20,
+     "step": 5,
+     "value": 10
+    }
+   ],
+   "outputs": [
+    {
+     "id": "k",
+     "label": "Rapport L ÷ d",
+     "unit": "",
+     "expr": "L/d",
+     "digits": 2
+    },
+    {
+     "id": "A",
+     "label": "Diamètre de l'ombre portée",
+     "unit": "cm",
+     "expr": "a*L/d",
+     "digits": 1
+    }
+   ],
+   "bars": [
+    {
+     "id": "A",
+     "label": "Ombre",
+     "max": 300
+    }
+   ]
+  },
+  "missions": [
+   {
+    "id": "pres",
+    "type": "valeurs",
+    "input": "d",
+    "values": [
+     40,
+     80,
+     160
+    ],
+    "when": "a == 10 && L == 200",
+    "text": "Balle de 10 cm, écran à 200 cm : place-la à 40, 80 puis 160 cm de la lampe. L'ombre grandit-elle quand la balle se rapproche ?"
+   },
+   {
+    "id": "milieu",
+    "type": "condition",
+    "expr": "d*2 == L",
+    "text": "Place la balle exactement au milieu entre la lampe et l'écran. Combien de fois l'ombre est-elle plus large que la balle ?"
+   },
+   {
+    "id": "geante",
+    "type": "condition",
+    "expr": "A > 4*a",
+    "text": "Fais une ombre plus de quatre fois plus large que la balle. Où faut-il la placer ?"
+   }
+  ],
+  "required": [
+   "pres",
+   "milieu"
+  ],
+  "note": "Diamètre de l'ombre = a × L ÷ d (APPRO : triangles semblables de sommet la lampe), recalculé à chaque mouvement."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "milieu transparent et homogène → ligne droite",
+    "text": "Dans un milieu transparent et homogène, comme l'air, la lumière se propage en ligne droite. On la représente par des rayons.",
+    "ar": "في وسط شفاف ومتجانس كالهواء ينتشر الضوء وفق خط مستقيم، ونمثله بأشعة."
+   },
+   {
+    "formula": "ombre propre : sur l'objet · ombre portée : sur l'écran",
+    "text": "La face de l'objet qui n'est pas éclairée est l'ombre propre. La zone de l'écran que les rayons n'atteignent pas, parce que l'objet les arrête, est l'ombre portée.",
+    "ar": "الوجه غير المضاء من الجسم هو الظل الذاتي، والمنطقة المظلمة على الشاشة هي الظل المحمول."
+   },
+   {
+    "formula": "ombre ÷ objet = L ÷ d   (APPRO)",
+    "text": "Plus l'objet est près de la source, plus son ombre portée est grande. Si l'objet est au milieu, l'ombre est deux fois plus large que lui. C'est aussi pour cela qu'une Lune proche cache un Soleil bien plus grand.",
+    "ar": "كلما اقترب الجسم من المصدر كبر ظله المحمول. وإذا كان في المنتصف صار الظل ضعف حجمه."
+   }
+  ],
+  "seen": "Avec une balle de 10 cm et un écran à 200 cm : à 40 cm de la lampe l'ombre mesure 50 cm, à 80 cm elle mesure 25 cm, à 160 cm elle mesure 12,5 cm. Au milieu (d = 100 cm) elle mesure 20 cm, soit le double de la balle."
+ },
+ "proof": {
+  "title": "Pourquoi l'ombre est plus grande que la balle ?",
+  "firstIsFormula": true,
+  "paras": [
+   "rayons en ligne droite depuis la lampe → deux triangles semblables → ombre ÷ balle = L ÷ d",
+   "Les deux rayons qui frôlent le bord de la balle partent de la lampe en ligne droite et continuent jusqu'à l'écran. Le petit triangle (lampe, balle) et le grand triangle (lampe, ombre) ont le même angle au sommet : le grand est un agrandissement du petit, dans le rapport L ÷ d des deux distances. Au Soleil, la Lune a un diamètre environ 400 fois plus petit mais se trouve environ 400 fois plus près : le rapport est le même, donc elle peut le cacher."
+  ],
+  "ar": "الشعاعان اللذان يمسّان حافة الكرة مستقيمان، فيتكوّن مثلثان متشابهان نسبة تكبيرهما L ÷ d."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "a",
+      "pick 4 5 8 10"
+     ],
+     [
+      "k",
+      "pick 2 3 4 5"
+     ],
+     [
+      "d",
+      "pick 20 25 30 40"
+     ],
+     [
+      "L",
+      "d*k"
+     ]
+    ],
+    "q": "Une balle de {a:0} cm de diamètre est à {d:0} cm d'une lampe ponctuelle. L'écran est à {L:0} cm de la lampe. Quel est le diamètre de l'ombre portée ?",
+    "unit": "cm",
+    "answer": "a*L/d",
+    "digits": 1,
+    "traps": [
+     [
+      "a",
+      "taille"
+     ],
+     [
+      "a*d/L",
+      "inverse"
+     ],
+     [
+      "a+L-d",
+      "additif"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "A",
+      "pick 24 36 60"
+     ],
+     [
+      "k",
+      "pick 2 3 4 6"
+     ],
+     [
+      "d",
+      "pick 20 30 40 50"
+     ],
+     [
+      "L",
+      "d*k"
+     ]
+    ],
+    "q": "L'ombre d'une balle sur un écran mesure {A:0} cm. La balle est à {d:0} cm de la lampe ponctuelle, et l'écran à {L:0} cm de la lampe. Quel est le diamètre de la balle ?",
+    "unit": "cm",
+    "answer": "A*d/L",
+    "digits": 1,
+    "traps": [
+     [
+      "A*L/d",
+      "inverse"
+     ],
+     [
+      "A",
+      "taille"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3 · APPRO",
+    "vars": [
+     [
+      "a",
+      "pick 2 4 5"
+     ],
+     [
+      "k",
+      "pick 3 4 5"
+     ],
+     [
+      "d",
+      "pick 10 20 30"
+     ],
+     [
+      "A",
+      "a*k"
+     ]
+    ],
+    "q": "Une pièce de {a:0} cm est à {d:0} cm d'une lampe ponctuelle. Son ombre sur le mur mesure {A:0} cm. À quelle distance de la lampe est le mur, en cm ?",
+    "unit": "cm",
+    "answer": "d*A/a",
+    "digits": 1,
+    "traps": [
+     [
+      "d*A",
+      "additif"
+     ],
+     [
+      "d*a/A",
+      "inverse"
+     ],
+     [
+      "A/a",
+      "taille"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "Dans l'air, la lumière d'une lampe se propage :",
+   "ar": "ينتشر ضوء المصباح في الهواء:",
+   "options": [
+    [
+     "en ligne droite",
+     ""
+    ],
+    [
+     "en courbe, autour des objets",
+     "courbe"
+    ],
+    [
+     "en ligne droite seulement la nuit",
+     "courbe"
+    ]
+   ]
+  },
+  {
+   "q": "Une balle de 6 cm est à 30 cm de la lampe, l'écran est à 90 cm. L'ombre mesure :",
+   "ar": "كرة قطرها 6 cm على بعد 30 cm من المصباح والشاشة على بعد 90 cm. الظل:",
+   "options": [
+    [
+     "18 cm",
+     ""
+    ],
+    [
+     "6 cm",
+     "taille"
+    ],
+    [
+     "2 cm",
+     "inverse"
+    ]
+   ]
+  },
+  {
+   "q": "Lors d'une éclipse de Soleil, la Lune peut cacher le Soleil parce que :",
+   "ar": "أثناء كسوف الشمس يحجب القمر الشمس لأن:",
+   "options": [
+    [
+     "elle est beaucoup plus petite mais beaucoup plus proche",
+     ""
+    ],
+    [
+     "elle est plus grosse que le Soleil",
+     "eclipse"
+    ],
+    [
+     "elle produit sa propre ombre sans lumière",
+     "eclipse"
+    ]
+   ]
+  }
+ ]
+}
