@@ -1,0 +1,330 @@
+{
+ "meta": {
+  "kicker": "SVT · 2e année collège · Le concept en main",
+  "title": "Les plaques bougent",
+  "titleAr": "الصفائح تتحرك",
+  "short": "Tectonique",
+  "classes": [
+   "2APIC"
+  ],
+  "footer": "Leçon construite depuis une fiche JSON dans l'atelier. Les vitesses sont de quelques centimètres par an, ordre de grandeur. Textes et valeurs originaux."
+ },
+ "misconceptions": {
+  "conversion": {
+   "fr": "Il faut convertir les unités : 100 cm = 1 m et 100 000 cm = 1 km. Une distance en centimètres n'est pas une distance en mètres.",
+   "ar": "يجب تحويل الوحدات: 100 cm = 1 m و100 000 cm = 1 km."
+  },
+  "temps": {
+   "fr": "La distance parcourue dépend de la durée : distance = vitesse × durée. Il faut multiplier la vitesse par le nombre d'années.",
+   "ar": "المسافة تتعلق بالمدة: المسافة = السرعة × المدة، فنضرب السرعة في عدد السنوات."
+  },
+  "grand": {
+   "fr": "Vérifie les zéros : 1 cm par an donne 10 km en un million d'années, pas 1000 km. Les plaques avancent lentement.",
+   "ar": "تحقق من الأصفار: 1 cm في العام يعطي 10 km في مليون سنة، وليس 1000 km."
+  },
+  "convergence": {
+   "fr": "Quand deux plaques s'écartent, il se forme du plancher océanique neuf. Les chaînes de montagnes se forment quand elles se rapprochent.",
+   "ar": "عندما تتباعد صفيحتان يتكون قاع محيط جديد، أما السلاسل الجبلية فتتكون عند التقارب."
+  },
+  "immobile": {
+   "fr": "Les plaques ne sont pas immobiles : elles bougent de quelques centimètres par an, et leurs limites sont le lieu de séismes et de volcans.",
+   "ar": "الصفائح ليست ثابتة: تتحرك بضعة سنتمترات في العام، وعند حدودها الزلازل والبراكين."
+  }
+ },
+ "hook": {
+  "title": "L'ongle et la plaque",
+  "text": "Une plaque tectonique avance à peu près aussi vite que pousse un ongle : quelques centimètres par an. Personne ne la voit bouger. Pourtant, sur de très longues durées, elle parcourt des centaines de kilomètres. Comment est-ce possible ?",
+  "ar": "تتحرك الصفيحة التكتونية تقريباً بسرعة نمو الظفر: بضعة سنتمترات في العام. لا أحد يراها تتحرك، ومع ذلك تقطع على مدى فترات طويلة جداً مئات الكيلومترات. كيف ذلك؟",
+  "audio": "audio/svt-2ac-tectonique-question.mp3",
+  "audioText": "الصَّفِيحَة التِّكْتُونِيَّة كتمشي بحال ما كيطلع الظفر، غير شي سنتمترات فالعام. حتى واحد ما كيشوفها كتتحرك. ولكن ملي كيدوز عليها ملايين السنين، كتقطع مئات الكيلومترات. كيفاش هادشي ممكن؟ دير التوقع ديالك."
+ },
+ "predict": [
+  {
+   "q": "Une plaque avance de 2 cm par an. En 1000 ans, elle avance de :",
+   "ar": "تتحرك صفيحة 2 سنتمتر في العام. في 1000 عام تقطع:",
+   "options": [
+    [
+     "20 m",
+     ""
+    ],
+    [
+     "2000 m",
+     "conversion"
+    ],
+    [
+     "0,02 m",
+     "temps"
+    ]
+   ]
+  },
+  {
+   "q": "À la même vitesse, 2 cm par an, en 1 million d'années la plaque avance d'environ :",
+   "ar": "بالسرعة نفسها، 2 سنتمتر في العام، في مليون عام تقطع تقريباً:",
+   "options": [
+    [
+     "20 km",
+     ""
+    ],
+    [
+     "2 km",
+     "conversion"
+    ],
+    [
+     "2000 km",
+     "grand"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "La plaque qui avance",
+  "intro": "Choisis la vitesse v de la plaque en cm par an et la durée t en millions d'années. Lis la distance en 1000 ans, puis la distance sur la durée choisie.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "v",
+     "label": "Vitesse v",
+     "unit": "cm/an",
+     "min": 1,
+     "max": 10,
+     "step": 1,
+     "value": 3
+    },
+    {
+     "id": "t",
+     "label": "Durée t",
+     "unit": "millions d'années",
+     "min": 10,
+     "max": 100,
+     "step": 10,
+     "value": 10
+    }
+   ],
+   "outputs": [
+    {
+     "id": "m",
+     "label": "Distance en 1000 ans",
+     "unit": "m",
+     "expr": "v*10",
+     "digits": 0
+    },
+    {
+     "id": "d",
+     "label": "Distance sur t",
+     "unit": "km",
+     "expr": "v*t*10",
+     "digits": 0
+    }
+   ]
+  },
+  "missions": [
+   {
+    "id": "mille",
+    "type": "condition",
+    "expr": "v == 2",
+    "text": "Mets v = 2 cm/an : de combien la plaque avance-t-elle en 1000 ans ? Peut-on le voir à l'œil nu ?"
+   },
+   {
+    "id": "temps",
+    "type": "valeurs",
+    "input": "t",
+    "values": [
+     10,
+     50,
+     100
+    ],
+    "when": "v == 2",
+    "text": "Avec v = 2 cm/an, essaie t = 10, 50 puis 100 millions d'années : comment la distance évolue-t-elle ?"
+   },
+   {
+    "id": "loin",
+    "type": "condition",
+    "expr": "v*t*10 > 4000",
+    "text": "Trouve une vitesse et une durée pour que la plaque dépasse 4000 km."
+   }
+  ],
+  "required": [
+   "mille",
+   "temps",
+   "loin"
+  ],
+  "note": "distance = vitesse × durée. 1 cm par an donne 10 km en un million d'années, car 1 million de cm = 10 km."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "la lithosphère est découpée en plaques rigides qui bougent lentement",
+    "text": "L'enveloppe rigide de la Terre, la lithosphère, est découpée en plaques qui se déplacent de quelques centimètres par an.",
+    "ar": "الغلاف الصخري للأرض مقسّم إلى صفائح صلبة تتحرك بضعة سنتمترات في العام."
+   },
+   {
+    "formula": "distance = vitesse × durée  ·  1 cm/an = 10 km par million d'années",
+    "text": "Sur une très longue durée, une petite vitesse donne une grande distance. On convertit les centimètres en mètres ou en kilomètres.",
+    "ar": "على مدى طويل جداً تعطي سرعة صغيرة مسافة كبيرة، مع تحويل السنتمترات إلى أمتار أو كيلومترات."
+   },
+   {
+    "formula": "plaques qui s'écartent : plancher océanique neuf · plaques qui se rapprochent : chaîne de montagnes ou subduction",
+    "text": "Quand deux plaques s'écartent, du plancher océanique neuf se forme ; quand elles se rapprochent, une chaîne de montagnes se forme ou une plaque plonge sous l'autre.",
+    "ar": "عند تباعد صفيحتين يتكون قاع محيط جديد، وعند تقاربهما تتكون سلسلة جبلية أو تغوص صفيحة تحت الأخرى."
+   }
+  ],
+  "seen": "À 2 cm par an : 2 × 1000 = 2000 cm = 20 m en 1000 ans, invisible à l'œil nu. En 50 millions d'années : 2 × 50 × 10 = 1000 km. En 100 millions d'années : 2000 km. À 10 cm par an et 50 millions d'années : 5000 km, plus que 4000 km.",
+  "audio": "audio/svt-2ac-tectonique-regle.mp3",
+  "audioText": "القاعدة هي: الغِلاف الصَّخْرِي ديال الأرض مقسوم إلى صَفَائِح صلبة، كتتحرك ببطء. المسافة كتساوي السرعة ضرب المدة. وسنتمتر واحد فالعام كيعطي عشرة كيلومترات فمليون سنة. ملي الصفيحتين كيتباعدو، كيتكون قاع محيط جديد. وملي كيتقاربو، كتتكون سلاسل جبلية، ولا كتغطس صفيحة تحت الأخرى."
+ },
+ "proof": {
+  "title": "Pourquoi 1 cm par an donne 10 km par million d'années ?",
+  "firstIsFormula": true,
+  "paras": [
+   "1 cm × 1 000 000 ans = 1 000 000 cm = 10 000 m = 10 km",
+   "100 cm font 1 m, donc 1 000 000 cm font 10 000 m. 1000 m font 1 km, donc 10 000 m font 10 km. La plaque avance peu chaque année, mais elle a des millions d'années devant elle."
+  ],
+  "ar": "1 cm × مليون عام = مليون cm = 10 km، لأن 100 cm = 1 m و1000 m = 1 km."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "v",
+      "pick 2 3 4 5"
+     ],
+     [
+      "t",
+      "pick 100 200 500 1000"
+     ]
+    ],
+    "q": "Une plaque avance de {v:0} cm par an. Combien de mètres parcourt-elle en {t:0} ans ?",
+    "unit": "m",
+    "answer": "v*t/100",
+    "digits": 0,
+    "traps": [
+     [
+      "v*t",
+      "conversion"
+     ],
+     [
+      "v/100",
+      "temps"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "v",
+      "pick 2 3 4 5 6"
+     ],
+     [
+      "t",
+      "pick 5 10 20 50"
+     ]
+    ],
+    "q": "Une plaque avance de {v:0} cm par an. Quelle distance parcourt-elle en {t:0} millions d'années, en km ?",
+    "unit": "km",
+    "answer": "v*t*10",
+    "digits": 0,
+    "traps": [
+     [
+      "v*t",
+      "conversion"
+     ],
+     [
+      "v*t*100",
+      "grand"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "v",
+      "pick 2 4 5"
+     ],
+     [
+      "t",
+      "pick 5 10 20 40"
+     ],
+     [
+      "d",
+      "v*t*10"
+     ]
+    ],
+    "q": "Deux plaques s'écartent de {d:0} km à la vitesse de {v:0} cm par an. Pendant combien de millions d'années ont-elles bougé ?",
+    "unit": "millions d'années",
+    "answer": "t",
+    "digits": 0,
+    "traps": [
+     [
+      "d/v",
+      "conversion"
+     ],
+     [
+      "d*v",
+      "grand"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "Une plaque avance de 3 cm par an. En 100 ans, elle avance de :",
+   "ar": "تتحرك صفيحة 3 سنتمتر في العام. في 100 عام تقطع:",
+   "options": [
+    [
+     "3 m",
+     ""
+    ],
+    [
+     "300 m",
+     "conversion"
+    ],
+    [
+     "0,03 m",
+     "temps"
+    ]
+   ]
+  },
+  {
+   "q": "Quand deux plaques s'écartent, il se forme :",
+   "ar": "عندما تتباعد صفيحتان يتكون:",
+   "options": [
+    [
+     "du plancher océanique neuf",
+     ""
+    ],
+    [
+     "une chaîne de montagnes",
+     "convergence"
+    ],
+    [
+     "rien : les plaques sont immobiles",
+     "immobile"
+    ]
+   ]
+  },
+  {
+   "q": "À 4 cm par an, la distance parcourue en 10 millions d'années est :",
+   "ar": "بسرعة 4 سنتمتر في العام، المسافة المقطوعة في 10 ملايين عام:",
+   "options": [
+    [
+     "400 km",
+     ""
+    ],
+    [
+     "40 km",
+     "conversion"
+    ],
+    [
+     "4000 km",
+     "grand"
+    ]
+   ]
+  }
+ ]
+}
