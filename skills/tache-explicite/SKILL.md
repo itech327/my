@@ -12,6 +12,7 @@ Files (GitHub `itech327/my`, branch `skills`, folder `skills/tache-explicite/`):
 - `template/tache-template.html`: the engine, the style and a full valid example (solving a system of two equations, 3AC).
 - `examples/maths-3ac-systemes-t1.task.js`: the same example's TASK block alone.
 - `tools/build_tache.py`: `new TASK_BLOCK.js OUT.html` builds a page; `sync PAGE.html` refreshes its style and engine.
+- `tools/session_test.py SITE_ROOT taches/PAGE.html`: on a checkout of `lessons-site`, checks that the page joins the class session (see below).
 - `tools/tache_test.py`: the test every page must pass. It reuses the contrast check of `fikra-lesson/tools/flow_test.py`, so fetch both skills.
 
 Use `fikra-lesson` instead when the lesson needs a live model computed from equations (predict, experiment, rule). The two formats share the same style and the same checks.
@@ -30,6 +31,10 @@ Use `fikra-lesson` instead when the lesson needs a live model computed from equa
 10. **Je vérifie · أتحقق**: 5 questions, no hint, pass at `pass` correct on the first try (4 / 5).
 11. **Défi · تحدٍّ**: one harder question.
 12. **Je résume · ألخص**: a checklist ticked by the student's results, the report with a class code only, spaced revision.
+
+## Class session and report
+
+Served by the site, the page loads `/lab/notify-config.js` and `/lab/lab.js` (bridge mode): the same session bar and start window as the subject pages. With a session and consent, each first try is logged under the chapter `tache-<page>` and the final check is sent once to the teacher as a « series » titled « Tâche · <title> »; the teacher page lists it as its own chapter. Without a session, nothing is sent; « Copier le bilan » still copies a one-line report with the class code only. Opened as a file, the page works without the library. After any change to the engine or to `lab/lab.js`, run `session_test.py` on two pages.
 
 ## Scoring rules
 
