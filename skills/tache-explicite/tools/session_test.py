@@ -35,6 +35,9 @@ with sync_playwright() as p:
     check(pg.evaluate('!!(window.Lab && Lab.Session)'), 'lab/lab.js not loaded by the task page')
     check(pg.query_selector('.lab-bar2') is not None, 'no session bar')
     check(pg.query_selector('#lab-name') is not None, 'the start window did not open')
+    over = pg.evaluate("(() => { const c = document.querySelector('.lab-card'); if (!c) return 'no card'; const r = c.getBoundingClientRect(); return [...c.querySelectorAll('*')].filter(e => e.getBoundingClientRect().right > r.right + 1).map(e => e.tagName + '.' + e.className).slice(0, 3); })()")
+    check(over == [], f'the start window overflows: {over}')
+    pg.screenshot(path='/tmp/session-start.png')
     pg.fill('#lab-name', 'Élève Test')
     if pg.query_selector('#lab-cls'):
         opts = pg.evaluate("[...document.querySelectorAll('#lab-cls option')].map(o => o.value).filter(Boolean)")
