@@ -2,6 +2,7 @@
 import fs from 'fs'; global.window = {};
 eval(fs.readFileSync(new URL('../chapitres/maths-2ac-calcul.js', import.meta.url), 'utf8'));
 const C = window.BAB_CHAPTER, D = C.doors, R = []; const chk = (n, a, b, t = 1e-9) => R.push([n, Math.abs(a - b) <= t, a, b]);
+chk('porte 2 : leçon Pro calcul littéral', (!D[1].url && D[1].id==='maths-2ac-calcul-litteral') ? 1 : 0, 1);
 chk('coffre : leçon Pro proportionnalité', (!D[3].url && D[3].id==='maths-2ac-proportionnalite') ? 1 : 0, 1);
 chk('3 h = 9 périodes de 20 min', 180 / 20, 9); chk('2⁹ = 512', 2 ** 9, 512); chk('mot de passe porte 2 = 512', +D[1].key.o[D[1].key.a], 512);
 chk('2⁵ = 32 ≠ 10', 2 ** 5, 32); chk('10⁻² = 0,01', 10 ** -2, 0.01, 1e-15); chk('3⁴ = 81', 3 ** 4, D[0].frags[1].ans);

@@ -2,6 +2,7 @@
 import fs from 'fs'; global.window = {};
 eval(fs.readFileSync(new URL('../chapitres/pc-2ac-lumiere.js', import.meta.url), 'utf8'));
 const C = window.BAB_CHAPTER, D = C.doors, R = []; const chk = (n, a, b, t = 1e-9) => R.push([n, Math.abs(a - b) <= t, a, b]);
+chk('coffre : leçon Pro courant alternatif', (!D[3].url && D[3].id==='pc-2ac-courant-alternatif') ? 1 : 0, 1);
 chk('porte 1 : leçon Pro propagation de la lumière', (!D[0].url && D[0].id === 'pc-2ac-propagation-lumiere') ? 1 : 0, 1);
 chk('porte 3 : leçon Pro loupe et œil', (!D[2].url && D[2].id === 'pc-2ac-loupe-oeil') ? 1 : 0, 1);
 chk('300 000 km/s × 500 s = 150 millions de km', 300000 * 500 / 1e6, D[0].frags[1].ans);

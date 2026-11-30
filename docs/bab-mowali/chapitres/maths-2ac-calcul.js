@@ -1,5 +1,5 @@
 /* Carte de chapitre « الباب الموالي » · Maths 2AC · Le calcul (puissances, calcul littéral, équations).
-   Portes 1 et 3, et coffre (proportionnalité, depuis le 30 novembre) : leçons Pro. Porte 2 : leçon du site public maths.taalim.men (pas encore de leçon Pro), via « url ».
+   Les trois portes et le coffre : leçons Pro (porte 2 « Calcul littéral » et coffre « Proportionnalité » depuis le 30 novembre).
    Valeurs vérifiées par test/verif-maths-2ac-calcul.mjs. Réponses numériques positives. */
 window.BAB_CHAPTER = {
   id: 'maths-2ac-calcul',
@@ -50,7 +50,7 @@ window.BAB_CHAPTER = {
  revealAr:'3 ساعات = 180 دقيقة = 9 فترات من 20 دقيقة. في كل فترة يتضاعف العدد: 2 × 2 × … تسع مرات، أي 2⁹ = 512 بكتيريا. القوة تحسب ضربا متكررا.',
  cliff:'Un jardin carré de côté x est agrandi de 3 m d’un côté et de 2 m de l’autre. Comment écrire sa nouvelle aire sans connaître x ?',
  cliffAr:'حديقة مربعة طول ضلعها x كُبّرت بـ 3 m من جهة و 2 m من الجهة الأخرى. كيف نكتب مساحتها الجديدة دون معرفة x؟'},
-{id:'2ac-calcul-litteral',url:'https://maths.taalim.men/2ac-calcul-litteral/',title:'Le calcul littéral',ar:'الحساب الحرفي',ill:'jardin',
+{id:'maths-2ac-calcul-litteral',title:'Le calcul littéral',ar:'الحساب الحرفي',ill:'jardin',
  key:{q:'2⁹ est égal à :',o:['18','512','81'],a:1,h:'Le nombre de bactéries après 3 heures.'},
  hook:'Un jardin carré de côté x mètres est agrandi de 3 m d’un côté et de 2 m de l’autre. Quatre rectangles forment le nouveau jardin. Comment écrire son aire, pour n’importe quel x ?',
  hookAr:'حديقة مربعة طول ضلعها x مترا كُبّرت بـ 3 m من جهة و 2 m من الجهة الأخرى. أربعة مستطيلات تكوّن الحديقة الجديدة. كيف نكتب مساحتها مهما كان x؟',
