@@ -1,5 +1,5 @@
 /* Carte de chapitre « الباب الموالي » · PC 2AC · La lumière (propagation, lentilles, l’œil).
-   Portes 1, 2 et 3 : leçons Pro (propagation, lentilles minces, loupe et œil ; portes 1 et 3 depuis le 30 novembre). Coffre : leçon du site public pc.taalim.men, via « url ».
+   Les trois portes et le coffre : leçons Pro (propagation, lentilles minces, loupe et œil, courant alternatif ; tout sauf les lentilles depuis le 30 novembre).
    Valeurs vérifiées par test/verif-pc-2ac-lumiere.mjs. Consigne de sécurité : ne jamais regarder le Soleil, même à travers une loupe. */
 window.BAB_CHAPTER = {
   id: 'pc-2ac-lumiere',
@@ -88,7 +88,7 @@ window.BAB_CHAPTER = {
  revealAr:'عين سمير مُجمِّعة أكثر من اللازم: صورة السبورة تتكون أمام الشبكية، لذلك يرى ضبابا. عدسة مُفرِّقة أمام العين تُبعد الأشعة قليلا فتعود الصورة إلى الشبكية. إنها نظارات قصر النظر.',
  cliff:'Sur la prise de la maison, il est écrit 220 V et 50 Hz. Que signifient ces nombres ?',
  cliffAr:'على مأخذ التيار في المنزل كُتب 220 V و 50 Hz. ماذا يعني هذان العددان؟'},
-{id:'2ac-courant-alternatif',url:'https://pc.taalim.men/2ac-courant-alternatif/',chest:true,title:'Chapitre suivant : le courant alternatif',ar:'الفصل الموالي: التيار المتناوب',ill:'prise',
+{id:'pc-2ac-courant-alternatif',chest:true,title:'Chapitre suivant : le courant alternatif',ar:'الفصل الموالي: التيار المتناوب',ill:'prise',
  key:{q:'Quel type de lentille corrige la myopie ?',o:['une lentille convergente','une lentille divergente','aucune lentille'],a:1,h:'L’œil myope est trop convergent : il faut écarter un peu les rayons.'},
  hook:'Sur la prise de la maison : 220 V, 50 Hz. Le courant y change de sens 100 fois par seconde. Pourtant, la lampe ne clignote pas. Comment est-ce possible ?',
  hookAr:'على مأخذ التيار في المنزل: 220 V و 50 Hz. التيار يغير منحاه 100 مرة في الثانية. ومع ذلك لا يومض المصباح. كيف يمكن ذلك؟'}
