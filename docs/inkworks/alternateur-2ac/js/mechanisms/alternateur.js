@@ -17,9 +17,14 @@ const sg = (x) => { const r = Math.round(x); return (r < 0 ? '−' : '') + Math.
 if (LANG === 'ar') {
   document.documentElement.lang = 'ar';
   const st = document.createElement('style');
-  st.textContent = `html[lang=ar] .phase-text, html[lang=ar] .lede, html[lang=ar] h1, html[lang=ar] .hint, html[lang=ar] .chart-note,
-    html[lang=ar] .phase-name, html[lang=ar] .callouts, html[lang=ar] #driveVal, html[lang=ar] .readout, html[lang=ar] .status { direction: rtl; text-align: right; font-family: 'Noto Naskh Arabic','Amiri','Geeza Pro','Segoe UI',system-ui,sans-serif; }
-    html[lang=ar] h1 { font-style: normal; }
+  st.textContent = `html[lang=ar] { --ar: 'Noto Naskh Arabic','Amiri','Geeza Pro','Segoe UI',Tahoma,system-ui,sans-serif; }
+    html[lang=ar] body, html[lang=ar] body *:not(canvas):not(.readout dd):not(.gauge-read b) { font-family: var(--ar); letter-spacing: 0 !important; text-transform: none !important; }
+    html[lang=ar] .phase-text, html[lang=ar] .lede, html[lang=ar] h1, html[lang=ar] .hint, html[lang=ar] .chart-note,
+    html[lang=ar] .phase-name, html[lang=ar] .callouts, html[lang=ar] #driveVal, html[lang=ar] .readout, html[lang=ar] .status { direction: rtl; text-align: right; }
+    html[lang=ar] .phase-text, html[lang=ar] .lede { line-height: 1.6; font-size: .96em; }
+    html[lang=ar] .hint, html[lang=ar] .chart-note { line-height: 1.5; font-size: .9em; }
+    html[lang=ar] h1 { font-style: normal; font-weight: 600; line-height: 1.35; }
+    html[lang=ar] h1 em { font-style: normal; }
     html[lang=ar] .readout dd { direction: ltr; unicode-bidi: isolate; }`;
   document.head.appendChild(st);
 }
