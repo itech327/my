@@ -154,6 +154,12 @@ connector. Keep them in step:
   sentences and must report 0 failed.
 - After editing `data/respell.tsv`, copy it to `app/src/lib/darija/respell.json`
   (word to spelling). The same test fails until the two match.
+- **Corrections from a listener:** use `scripts/add_correction.py WORD REPLACEMENT
+  --context "a sentence with WORD" --asr ASR_DIR`. It makes takes with and without the
+  respelling (designed Gemini voice), scores them with the Darija recognizer, adds the
+  word to both respell files only if the mean CER drops by 0.02, and logs the decision in
+  `data/corrections.tsv` either way. A native listener's request can skip the test with
+  `--force`. Take-to-take noise is about 0.03 CER, so use at least 4 takes.
 - Gemini profiles keep hamzas and the letter گ, and skip the DODa spellings,
   which only suit our own voices. Standard Arabic mode only cleans up and
   respells.
