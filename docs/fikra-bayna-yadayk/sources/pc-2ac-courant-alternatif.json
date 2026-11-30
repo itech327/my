@@ -1,0 +1,327 @@
+{
+ "meta": {
+  "kicker": "Physique-chimie · 2e année collège · Le concept en main",
+  "title": "Le courant alternatif sinusoïdal",
+  "titleAr": "التيار الكهربائي المتناوب الجيبي",
+  "short": "Alternatif",
+  "classes": [
+   "2APIC"
+  ],
+  "footer": "Leçon construite depuis une fiche JSON dans l'atelier. La fréquence d'un alternateur à une paire de pôles, f = tours par minute ÷ 60, est APPRO. Textes et valeurs originaux."
+ },
+ "misconceptions": {
+  "continue": {
+   "fr": "Une tension alternative change de sens : elle passe sans cesse du positif au négatif, et sur l'oscilloscope c'est une courbe qui monte et descend de part et d'autre de zéro. Une droite horizontale correspond à une tension continue.",
+   "ar": "التوتر المتناوب يغيّر اتجاهه باستمرار، ومنحناه يصعد وينزل حول الصفر. الخط المستقيم الأفقي هو التوتر المستمر."
+  },
+  "constante": {
+   "fr": "La fréquence compte les périodes par seconde : si l'alternateur tourne plus vite, il y a plus de périodes chaque seconde, donc la fréquence augmente.",
+   "ar": "التردد هو عدد الدورات في الثانية، فإذا دار المولّد أسرع زاد التردد."
+  },
+  "inverse": {
+   "fr": "La fréquence et la période sont inverses : f = 1 ÷ T. Une période plus longue donne une fréquence plus petite, pas plus grande.",
+   "ar": "التردد مقلوب الدور: f = 1 ÷ T، فكلما طال الدور صغر التردد."
+  },
+  "ms": {
+   "fr": "La période est en millisecondes : 1 ms = 0,001 s. Pour trouver f en hertz, divise 1000 par T en ms, ou convertis d'abord T en secondes.",
+   "ar": "الدور بالميلي ثانية: 1 ms = 0,001 s. نحوّله إلى الثانية قبل حساب f."
+  },
+  "tours": {
+   "fr": "Le nombre de tours par minute n'est pas la fréquence : la fréquence est en tours par seconde, on divise donc par 60.",
+   "ar": "عدد الدورات في الدقيقة ليس هو التردد، نقسمه على 60 لنحصل على الدورات في الثانية."
+  },
+  "crete": {
+   "fr": "La tension maximale se lit du zéro jusqu'au sommet de la courbe, pas du creux jusqu'au sommet : cette lecture donne le double.",
+   "ar": "التوتر الأقصى يُقرأ من الصفر إلى قمة المنحنى لا من القاع إلى القمة."
+  },
+  "sens": {
+   "fr": "La tension maximale s'obtient en multipliant le nombre de divisions par la sensibilité verticale, en volts par division.",
+   "ar": "التوتر الأقصى = عدد التدريجات × الحساسية الرأسية بالفولط لكل تدريجة."
+  }
+ },
+ "hook": {
+  "title": "La prise de la maison",
+  "text": "Quand on branche une lampe sur la prise de la maison, la tension n'est pas stable comme celle d'une pile : elle change sans cesse de sens. Comment la décrire, et d'où vient son rythme ?",
+  "ar": "عندما نشغّل مصباحاً في مأخذ البيت، لا يبقى التوتر ثابتاً كما في عمود، بل يغيّر اتجاهه باستمرار. كيف نصفه؟ ومن أين يأتي إيقاعه؟",
+  "audio": "audio/pc-2ac-courant-alternatif-question.mp3",
+  "audioText": "كنشغلو المصباح فالبريزا ديال الدار، والتوتر ماشي بحال ديال البيلا. كيبدل الاتجاه ديالو بلا توقف. كيفاش نوصفوه؟ ومن فين جاه هاد الإيقاع؟ دير التوقع ديالك."
+ },
+ "predict": [
+  {
+   "q": "Sur l'écran d'un oscilloscope, la tension du secteur (tension alternative sinusoïdale) apparaît comme :",
+   "ar": "على شاشة راسم التذبذب، يظهر توتر القطاع (توتر متناوب جيبي) على شكل:",
+   "options": [
+    [
+     "une courbe qui monte et descend autour de zéro",
+     ""
+    ],
+    [
+     "une droite horizontale",
+     "continue"
+    ],
+    [
+     "une droite qui monte toujours",
+     "continue"
+    ]
+   ]
+  },
+  {
+   "q": "L'alternateur d'une centrale tourne deux fois plus vite. La fréquence de la tension :",
+   "ar": "يدور مولّد المحطة بسرعة مضاعفة. تردد التوتر:",
+   "options": [
+    [
+     "double",
+     ""
+    ],
+    [
+     "reste la même",
+     "constante"
+    ],
+    [
+     "est divisée par deux",
+     "inverse"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "L'alternateur qui tourne",
+  "intro": "Un aimant tourne devant une bobine : à chaque tour, la tension fait une période complète. Choisis la vitesse de rotation et regarde la fréquence et la période.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "n",
+     "label": "Vitesse de rotation",
+     "unit": "tr/min",
+     "min": 300,
+     "max": 3000,
+     "step": 300,
+     "value": 900
+    }
+   ],
+   "outputs": [
+    {
+     "id": "f",
+     "label": "Fréquence f",
+     "unit": "Hz",
+     "expr": "n/60",
+     "digits": 1
+    },
+    {
+     "id": "T",
+     "label": "Période T",
+     "unit": "ms",
+     "expr": "60000/n",
+     "digits": 1
+    }
+   ],
+   "bars": [
+    {
+     "id": "f",
+     "label": "Fréquence",
+     "max": 50
+    }
+   ]
+  },
+  "missions": [
+   {
+    "id": "secteur",
+    "type": "valeurs",
+    "input": "n",
+    "values": [
+     3000
+    ],
+    "text": "Mets la vitesse maximale, 3000 tr/min : quelle fréquence et quelle période obtiens-tu ? C'est celles du secteur au Maroc."
+   },
+   {
+    "id": "moitie",
+    "type": "valeurs",
+    "input": "n",
+    "values": [
+     1500
+    ],
+    "text": "Divise la vitesse par deux, 1500 tr/min : que deviennent la fréquence et la période ?"
+   },
+   {
+    "id": "lent",
+    "type": "valeurs",
+    "input": "n",
+    "values": [
+     300
+    ],
+    "text": "Mets la vitesse minimale, 300 tr/min : la période est-elle plus longue ou plus courte qu'à 3000 ?"
+   }
+  ],
+  "required": [
+   "secteur",
+   "moitie",
+   "lent"
+  ],
+  "note": "f = tours par minute ÷ 60 pour un alternateur à une paire de pôles (APPRO). T = 1 ÷ f, en millisecondes : T = 60000 ÷ n."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "tension alternative : elle change de sens sans cesse · tension sinusoïdale : sa courbe est une sinusoïde",
+    "text": "Une tension alternative change de sens régulièrement. Si sa courbe a la forme d'une sinusoïde, on dit qu'elle est alternative sinusoïdale.",
+    "ar": "التوتر المتناوب يغيّر اتجاهه بانتظام، وإذا كان منحناه جيبياً سميناه متناوباً جيبياً."
+   },
+   {
+    "formula": "période T (s) · fréquence f (Hz) · f = 1 ÷ T",
+    "text": "La période T est la durée d'un motif complet, en secondes. La fréquence f est le nombre de périodes par seconde, en hertz : f = 1 ÷ T.",
+    "ar": "الدور T هو مدة نموذج كامل بالثانية، والتردد f هو عدد الأدوار في الثانية بالهرتز: f = 1 ÷ T."
+   },
+   {
+    "formula": "tension maximale Um = nombre de divisions × sensibilité verticale (V/div)",
+    "text": "Sur l'oscilloscope, on lit la tension maximale en comptant les divisions du zéro au sommet, puis en multipliant par la sensibilité verticale.",
+    "ar": "على راسم التذبذب نقرأ التوتر الأقصى بعدّ التدريجات من الصفر إلى القمة ثم نضرب في الحساسية الرأسية."
+   }
+  ],
+  "seen": "À 3000 tr/min, f = 3000 ÷ 60 = 50 Hz et T = 1 ÷ 50 = 0,02 s = 20 ms. À 1500 tr/min, la fréquence est divisée par deux, 25 Hz, et la période doublée, 40 ms. À 300 tr/min, f = 5 Hz et T = 200 ms.",
+  "audio": "audio/pc-2ac-courant-alternatif-regle.mp3",
+  "audioText": "القاعدة هي: التوتر المتناوب كيبدل الاتجاه ديالو بانتظام. وإلا كان المنحنى ديالو جيبي كنقولو متناوب جيبي. الدور T هو المدة ديال نموذج كامل بالثانية. والتردد f هو عدد الأدوار فالثانية بالهرتز. وكنكتبو f كيساوي واحد على T. فالمقطاع ديال المغرب التردد هو خمسين هرتز، يعني الدور هو عشرين ميلي ثانية."
+ },
+ "proof": {
+  "title": "Pourquoi f = 1 ÷ T ?",
+  "firstIsFormula": true,
+  "paras": [
+   "T secondes par période → 1 ÷ T périodes en une seconde → f = 1 ÷ T",
+   "Si une période dure 20 ms, soit 0,02 s, il en tient 1 ÷ 0,02 = 50 dans une seconde : la fréquence vaut 50 Hz. Une période plus longue laisse moins de périodes dans la seconde : plus T est grande, plus f est petite."
+  ],
+  "ar": "إذا كان الدور 0,02 s ففي الثانية الواحدة 50 دوراً، أي f = 50 Hz. وكلما طال الدور قلّ التردد."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "T",
+      "pick 4 5 8 10 20 25 40 50"
+     ]
+    ],
+    "q": "La période d'une tension alternative est T = {T:0} ms. Quelle est sa fréquence, en Hz ?",
+    "unit": "Hz",
+    "answer": "1000/T",
+    "digits": 0,
+    "traps": [
+     [
+      "1/T",
+      "ms"
+     ],
+     [
+      "T",
+      "inverse"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "d",
+      "pick 2 4 5"
+     ],
+     [
+      "b",
+      "pick 2 5 10"
+     ]
+    ],
+    "q": "Sur un oscilloscope, une période occupe {d:0} divisions horizontales et la base de temps est de {b:0} ms par division. Quelle est la fréquence, en Hz ?",
+    "unit": "Hz",
+    "answer": "1000/(d*b)",
+    "digits": 0,
+    "traps": [
+     [
+      "d*b",
+      "inverse"
+     ],
+     [
+      "1/(d*b)",
+      "ms"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3 · APPRO",
+    "vars": [
+     [
+      "n",
+      "pick 600 900 1500 1800 2400 3000"
+     ]
+    ],
+    "q": "Un alternateur à une paire de pôles tourne à {n:0} tr/min. Quelle est la fréquence de la tension produite, en Hz ?",
+    "unit": "Hz",
+    "answer": "n/60",
+    "digits": 0,
+    "traps": [
+     [
+      "n",
+      "tours"
+     ],
+     [
+      "60/n",
+      "inverse"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "La période d'une tension est 10 ms. Sa fréquence est :",
+   "ar": "دور توتر هو 10 ms. ترده:",
+   "options": [
+    [
+     "100 Hz",
+     ""
+    ],
+    [
+     "0,1 Hz",
+     "ms"
+    ],
+    [
+     "10 Hz",
+     "inverse"
+    ]
+   ]
+  },
+  {
+   "q": "Parmi ces tensions, laquelle est alternative ?",
+   "ar": "أي هذه التوترات متناوب؟",
+   "options": [
+    [
+     "celle de la prise de la maison",
+     ""
+    ],
+    [
+     "celle d'une pile plate",
+     "continue"
+    ],
+    [
+     "celle d'une batterie de téléphone",
+     "continue"
+    ]
+   ]
+  },
+  {
+   "q": "Sur l'oscilloscope, la sensibilité verticale est 100 V par division et le sommet de la courbe est à 3 divisions au-dessus de zéro. La tension maximale est :",
+   "ar": "الحساسية الرأسية 100 V لكل تدريجة وقمة المنحنى على بعد 3 تدريجات فوق الصفر. التوتر الأقصى:",
+   "options": [
+    [
+     "300 V",
+     ""
+    ],
+    [
+     "600 V",
+     "crete"
+    ],
+    [
+     "3 V",
+     "sens"
+    ]
+   ]
+  }
+ ]
+}
