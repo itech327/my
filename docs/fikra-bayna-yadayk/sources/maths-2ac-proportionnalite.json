@@ -1,0 +1,373 @@
+{
+ "meta": {
+  "kicker": "Mathématiques · 2e année collège · Le concept en main",
+  "title": "La proportionnalité",
+  "titleAr": "التناسبية",
+  "short": "Proportionnalité",
+  "classes": [
+   "2APIC"
+  ],
+  "footer": "Leçon construite depuis une fiche JSON dans l'atelier. Coefficient de proportionnalité, règle de trois et produit en croix. Textes et valeurs originaux."
+ },
+ "misconceptions": {
+  "additif": {
+   "fr": "Dans une situation de proportionnalité on multiplie, on n'ajoute pas : quand la quantité double, le prix double. Ajouter le même nombre aux deux colonnes ne conserve pas le rapport.",
+   "ar": "في التناسبية نضرب ولا نجمع: إذا تضاعفت الكمية تضاعف الثمن. إضافة العدد نفسه إلى العمودين لا تحفظ النسبة."
+  },
+  "produit": {
+   "fr": "Le prix de plusieurs unités s'obtient avec le coefficient : prix = k × quantité. Multiplier deux grandeurs du tableau entre elles ne donne pas le résultat.",
+   "ar": "الثمن = المعامل × الكمية، وليس حاصل ضرب عددين من الجدول."
+  },
+  "inverse": {
+   "fr": "Le coefficient est ce par quoi on multiplie la première colonne pour obtenir la seconde : k = y ÷ x, pas x ÷ y.",
+   "ar": "المعامل هو ما نضرب فيه العمود الأول لنحصل على الثاني: k = y ÷ x."
+  },
+  "tout_double": {
+   "fr": "Quand on double la quantité, seule la partie proportionnelle double. Les frais fixes ne changent pas : le tableau n'est alors pas proportionnel.",
+   "ar": "عند مضاعفة الكمية يتضاعف الجزء المتناسب فقط، أما المصاريف الثابتة فلا تتغير: فالجدول إذن غير تناسبي."
+  },
+  "fixe": {
+   "fr": "Un montant fixe ajouté à chaque ligne détruit la proportionnalité : le rapport entre les deux colonnes n'est plus constant.",
+   "ar": "مبلغ ثابت يُضاف إلى كل سطر يُفسد التناسبية: النسبة بين العمودين لم تعد ثابتة."
+  }
+ },
+ "hook": {
+  "title": "Les oranges du souk",
+  "text": "Au souk, 3 kg d'oranges coûtent 15 DH. Combien pour 6 kg ? Mais si le vendeur ajoute 5 DH de livraison, 6 kg coûtent-ils le double de 3 kg ?",
+  "ar": "في السوق، 3 كيلوغرامات من البرتقال بـ 15 درهماً. كم ثمن 6 كيلوغرامات؟ لكن إذا أضاف البائع 5 دراهم للتوصيل، فهل يصير الثمن ضعف ثمن 3 كيلوغرامات؟",
+  "audio": "audio/maths-2ac-proportionnalite-question.mp3",
+  "audioText": "فالسوق، تلاتة كيلو د البرتقال بخمستاش درهم. شحال غادي نخلصو على ستة كيلو؟ ولكن إلى كان البياع كيزيد خمسة دراهم د التَّوْصِيل، واش ستة كيلو غادي تكلف ضعف الثمن؟ دير التوقع ديالك."
+ },
+ "predict": [
+  {
+   "q": "3 kg d'oranges coûtent 15 DH, sans frais. 6 kg coûtent :",
+   "ar": "3 كيلوغرامات من البرتقال بـ 15 درهماً دون مصاريف. 6 كيلوغرامات بـ:",
+   "options": [
+    [
+     "30 DH",
+     ""
+    ],
+    [
+     "18 DH",
+     "additif"
+    ],
+    [
+     "90 DH",
+     "produit"
+    ]
+   ]
+  },
+  {
+   "q": "Le vendeur ajoute toujours 5 DH de livraison. 3 kg coûtent 20 DH au total. 6 kg coûtent :",
+   "ar": "البائع يضيف دائماً 5 دراهم للتوصيل. 3 كيلوغرامات بـ 20 درهماً في المجموع. 6 كيلوغرامات بـ:",
+   "options": [
+    [
+     "35 DH",
+     ""
+    ],
+    [
+     "40 DH",
+     "tout_double"
+    ],
+    [
+     "23 DH",
+     "additif"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "Le prix et la livraison",
+  "intro": "Choisis la quantité x en kg, le prix p d'un kilo et les frais fixes f de livraison. Regarde si le prix par kilo reste constant et ce qui arrive au prix quand on double la quantité.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "x",
+     "label": "Quantité x",
+     "unit": "kg",
+     "min": 1,
+     "max": 10,
+     "step": 1,
+     "value": 3
+    },
+    {
+     "id": "p",
+     "label": "Prix d'un kilo p",
+     "unit": "DH",
+     "min": 4,
+     "max": 12,
+     "step": 2,
+     "value": 6
+    },
+    {
+     "id": "f",
+     "label": "Frais fixes f",
+     "unit": "DH",
+     "min": 0,
+     "max": 10,
+     "step": 5,
+     "value": 0
+    }
+   ],
+   "outputs": [
+    {
+     "id": "P",
+     "label": "Prix total",
+     "unit": "DH",
+     "expr": "p*x+f",
+     "digits": 0
+    },
+    {
+     "id": "R",
+     "label": "Prix total ÷ x",
+     "unit": "DH/kg",
+     "expr": "(p*x+f)/x",
+     "digits": 1
+    },
+    {
+     "id": "D",
+     "label": "Prix pour 2x ÷ prix pour x",
+     "unit": "",
+     "expr": "(p*2*x+f)/(p*x+f)",
+     "digits": 2
+    }
+   ]
+  },
+  "missions": [
+   {
+    "id": "prop",
+    "type": "valeurs",
+    "input": "x",
+    "values": [
+     2,
+     5,
+     10
+    ],
+    "when": "f == 0",
+    "text": "Sans frais fixes (f = 0), essaie x = 2, 5 puis 10 : que devient le prix par kilo ? Et le rapport pour 2x ?"
+   },
+   {
+    "id": "fixe",
+    "type": "valeurs",
+    "input": "x",
+    "values": [
+     1,
+     5,
+     10
+    ],
+    "when": "f == 5",
+    "text": "Avec f = 5 DH, essaie x = 1, 5 puis 10 : le prix par kilo change-t-il ? Le rapport pour 2x vaut-il encore 2 ?"
+   },
+   {
+    "id": "coef",
+    "type": "valeurs",
+    "input": "p",
+    "values": [
+     4,
+     12
+    ],
+    "when": "f == 0",
+    "text": "Sans frais, essaie p = 4 puis p = 12 : quel nombre le prix par kilo reste-t-il toujours égal à ?"
+   }
+  ],
+  "required": [
+   "prop",
+   "fixe",
+   "coef"
+  ],
+  "note": "Sans frais fixes, prix ÷ quantité est constant : c'est le coefficient de proportionnalité, égal à p. Avec des frais fixes, il change, et doubler la quantité ne double plus le prix."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "tableau de proportionnalité : y ÷ x est toujours le même nombre k",
+    "text": "Deux grandeurs sont proportionnelles quand le quotient de chaque valeur de la seconde par la valeur correspondante de la première est constant.",
+    "ar": "تكون مقداران متناسبين إذا كان خارج قسمة كل قيمة من الثاني على ما يقابلها من الأول ثابتاً."
+   },
+   {
+    "formula": "y = k × x  (k : coefficient de proportionnalité)",
+    "text": "Le nombre constant k est le coefficient de proportionnalité. Pour trouver y, on multiplie x par k.",
+    "ar": "العدد الثابت k هو معامل التناسبية، ولإيجاد y نضرب x في k."
+   },
+   {
+    "formula": "a ÷ b = c ÷ d  ⇒  a × d = b × c  (produit en croix)",
+    "text": "Pour trouver une valeur manquante, on utilise le coefficient ou le produit en croix, jamais l'addition d'un même nombre.",
+    "ar": "لإيجاد قيمة ناقصة نستعمل المعامل أو الجداء بالصليب، لا إضافة العدد نفسه."
+   }
+  ],
+  "seen": "Sans frais, p = 6 : le prix par kilo vaut 6 DH pour x = 2, 5 et 10, et doubler x double le prix (rapport 2). Avec f = 5 : pour x = 1 le prix par kilo vaut 11 DH, pour x = 10 il vaut 6,5 DH, et le rapport pour 2x est inférieur à 2 (par exemple 1,78 pour x = 3 : 41 DH contre 23 DH).",
+  "audio": "audio/maths-2ac-proportionnalite-regle.mp3",
+  "audioText": "القاعدة هي: كنقولو الجدول تَناسُبِي، إلى كان خارج القسمة بين كل عدد وما كيقابلو ثابت. هاد العدد الثابت كنسميوه المُعامِل د التَّناسُبِيَّة. وكنكتبو: ياء كيساوي كاف ضرب إكس. وإلى عرفنا زوج د الأعداد، نقدرو نلقاو الباقي بالضرب فالمُعامِل، ولا بالجِداء بالصليب."
+ },
+ "proof": {
+  "title": "Pourquoi k est constant ?",
+  "firstIsFormula": true,
+  "paras": [
+   "y = k × x donc y ÷ x = k, pour toutes les lignes du tableau",
+   "Si y = k × x, alors doubler x donne k × 2x = 2 × (k × x) = 2y : le prix double. Avec des frais fixes y = k × x + f, doubler x donne k × 2x + f, qui est inférieur à 2y dès que f est positif."
+  ],
+  "ar": "إذا كان y = k × x فمضاعفة x تضاعف y. أما مع مصاريف ثابتة f فمضاعفة x لا تضاعف y."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "k",
+      "pick 3 4 5 6 7 8 9 12"
+     ],
+     [
+      "x",
+      "pick 2 3 4 5 6 7 8 9"
+     ],
+     [
+      "P",
+      "k*x"
+     ]
+    ],
+    "q": "{x:0} kg de dattes coûtent {P:0} DH. Quel est le prix d'un kilo, en DH ?",
+    "unit": "DH",
+    "answer": "k",
+    "digits": 0,
+    "traps": [
+     [
+      "P*x",
+      "produit"
+     ],
+     [
+      "P-x",
+      "additif"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "k",
+      "pick 3 4 5 6 7 8 9"
+     ],
+     [
+      "a",
+      "pick 2 3 4 5"
+     ],
+     [
+      "c",
+      "pick 6 8 10 12"
+     ],
+     [
+      "b",
+      "k*a"
+     ]
+    ],
+    "q": "{a:0} cahiers coûtent {b:0} DH. Combien coûtent {c:0} cahiers, au même prix, en DH ?",
+    "unit": "DH",
+    "answer": "k*c",
+    "digits": 0,
+    "traps": [
+     [
+      "b+c-a",
+      "additif"
+     ],
+     [
+      "b*c",
+      "produit"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "a",
+      "pick 2 3 4"
+     ],
+     [
+      "b",
+      "pick 5 6 7 9"
+     ],
+     [
+      "m",
+      "pick 2 3 4 5"
+     ],
+     [
+      "c",
+      "a*m"
+     ]
+    ],
+    "q": "Dans un tableau de proportionnalité, {a:0} correspond à {b:0}. Quelle valeur correspond à {c:0} ?",
+    "unit": " ",
+    "answer": "b*m",
+    "digits": 0,
+    "traps": [
+     [
+      "b+c-a",
+      "additif"
+     ],
+     [
+      "a*c/b",
+      "inverse"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "Dans un tableau de proportionnalité, 4 correspond à 12, 6 à 18 et 10 à 30. Le coefficient de proportionnalité est :",
+   "ar": "في جدول تناسبية: 4 يقابل 12 و6 يقابل 18 و10 يقابل 30. معامل التناسبية هو:",
+   "options": [
+    [
+     "3",
+     ""
+    ],
+    [
+     "8",
+     "additif"
+    ],
+    [
+     "1/3",
+     "inverse"
+    ]
+   ]
+  },
+  {
+   "q": "5 cahiers coûtent 35 DH, au même prix. 8 cahiers coûtent :",
+   "ar": "5 دفاتر بـ 35 درهماً. 8 دفاتر بالثمن نفسه بـ:",
+   "options": [
+    [
+     "56 DH",
+     ""
+    ],
+    [
+     "38 DH",
+     "additif"
+    ],
+    [
+     "280 DH",
+     "produit"
+    ]
+   ]
+  },
+  {
+   "q": "Lequel de ces tableaux est un tableau de proportionnalité ? (x → y)",
+   "ar": "أي هذه الجداول جدول تناسبية؟ (x → y)",
+   "options": [
+    [
+     "2 → 6, 4 → 12, 5 → 15",
+     ""
+    ],
+    [
+     "2 → 6, 4 → 8, 5 → 9",
+     "additif"
+    ],
+    [
+     "1 → 5, 2 → 7, 3 → 9",
+     "fixe"
+    ]
+   ]
+  }
+ ]
+}
