@@ -1,5 +1,5 @@
 /* Carte de chapitre « الباب الموالي » · PC 2AC · Les réactions chimiques (molécules, combustions, conservation de la masse).
-   Portes 2 et 3 : leçons Pro. Porte 1 et coffre : leçons du site public pc.taalim.men (pas encore de leçon Pro), via « url ».
+   Portes 1, 2 et 3 : leçons Pro (porte 1 « Molécules et atomes » depuis le 30 novembre). Coffre : leçon du site public pc.taalim.men, via « url ».
    Valeurs vérifiées par test/verif-pc-2ac-reactions.mjs. */
 window.BAB_CHAPTER = {
   id: 'pc-2ac-reactions',
@@ -38,7 +38,7 @@ window.BAB_CHAPTER = {
   T(160,26,'un voile gris, sans nuage','#f2eff9',12,1)+T(160,152,'d’où vient-il ?','#f27b60',12,1)+'</svg>'
 }; })(),
   doors: [
-{id:'2ac-molecules',url:'https://pc.taalim.men/2ac-molecules/',title:'Les molécules et les atomes',ar:'الجزيئات والذرات',ill:'molecules',
+{id:'pc-2ac-molecules-atomes',title:'Les molécules et les atomes',ar:'الجزيئات والذرات',ill:'molecules',
  hook:'L’eau (H₂O) et le dioxygène (O₂) contiennent tous les deux de l’oxygène. Pourtant on boit l’une et on respire l’autre. Comment le même atome peut-il donner des corps si différents ?',
  hookAr:'الماء (H₂O) وثنائي الأكسجين (O₂) يحتويان كلاهما على الأكسجين. ومع ذلك نشرب الأول ونتنفس الثاني. كيف تعطي نفس الذرة أجساما مختلفة إلى هذا الحد؟',
  frags:[
