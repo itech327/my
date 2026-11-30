@@ -26,7 +26,7 @@ with sync_playwright() as p:
             need(d['hook'][:30] in pg.inner_text('body'), f'porte {i+1} : énigme absente')
             if d.get('chest'):
                 need(pg.locator('audio, .player, [data-audio], .listen').count() > 0 or 'Écouter' in pg.inner_text('body'), 'coffre sans lecteur'); break
-            pg.click('text=Chercher les 3 fragments')
+            pg.click('text=Chercher les 3 parties')
             for n, f in enumerate(d['frags']):
                 card = pg.locator('.card').first
                 if f['t'] == 'vf':
@@ -46,7 +46,7 @@ with sync_playwright() as p:
                     pg.fill('input.num', str(f['ans']).replace('.', ',')); pg.click('text=Vérifier')
                 need(pg.locator('.gain.show').count() == 1, f'porte {i+1} fragment {n+1} non gagné ({f["t"]})')
                 shot(f'p{i+1}-f{n+1}')
-                pg.click('text=Fragment suivant' if n < 2 else 'text=Assembler les fragments')
+                pg.click('text=Partie suivante' if n < 2 else 'text=Assembler les parties')
             need(d['reveal'][:30] in pg.inner_text('body'), f'porte {i+1} : révélation absente'); shot(f'p{i+1}-reveal')
             pg.click('text=Ouvrir le coffre' if C['doors'][i + 1].get('chest') else f'text=Vers la porte {i+2}')
         w = pg.evaluate('document.documentElement.scrollWidth'); need(w <= 420, f'débordement horizontal {w}px')

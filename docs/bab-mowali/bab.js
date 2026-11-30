@@ -119,7 +119,7 @@ input.num{width:100%;font:inherit;font-size:1.2rem;padding:11px 13px;border-radi
 var st0=document.createElement('style');st0.textContent=CSS+'.ar bdi{white-space:nowrap}';document.head.appendChild(st0);
 document.body.innerHTML=`<header>
   <h1 id="bTitle"></h1>
-  <div class="keys" title="Fragments"><svg width="14" height="14" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" rx="2" transform="rotate(45 7 7)" fill="#ffcf5c"/></svg><span id="nFrag">0</span></div>
+  <div class="keys" title="Parties"><svg width="14" height="14" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" rx="2" transform="rotate(45 7 7)" fill="#ffcf5c"/></svg><span id="nFrag">0</span></div>
 </header>
 
 <!-- ===== CARTE ===== -->
@@ -242,7 +242,7 @@ function renderMap(){
     m.appendChild(b);
   });
   var allDone=st.done[2];
-  if(firstReady===0&&!st.frags[0][0])mentor($('#mapMentor'),'Je suis Fanous. Chaque porte cache une énigme. Trouve 3 fragments pour l’ouvrir et voir ce qui t’attend derrière la suivante.','أنا فانوس. وراء كل باب لغز. اجمع 3 أجزاء لتفتحه وترى ما ينتظرك خلف الباب الموالي.');
+  if(firstReady===0&&!st.frags[0][0])mentor($('#mapMentor'),'Je suis Fanous. Chaque porte cache une énigme. Trouve les 3 parties pour l’ouvrir et voir ce qui t’attend derrière la suivante.','أنا فانوس. وراء كل باب لغز. اجمع 3 أجزاء لتفتحه وترى ما ينتظرك خلف الباب الموالي.');
   else if(firstReady===3)mentor($('#mapMentor'),'Trois portes ouvertes ! Le coffre du chapitre suivant t’attend.','ثلاثة أبواب مفتوحة! صندوق الفصل الموالي ينتظرك.');
   else mentor($('#mapMentor'),'Une énigme est restée sans réponse… La porte '+(firstReady+1)+' la cache.','بقي لغز بلا جواب… الباب '+(firstReady+1)+' يخفيه.');
   /* collectif */
@@ -263,7 +263,7 @@ function renderTeacher(){
     var n=SIM.stuck[i]+((s&&!st.done[i]&&now()-s>2*DAY)?1:0);
     if(n>=ALERT_MIN)alerts+='<li class="alert"><b>Alerte Telegram (classe)</b> : '+n+' élèves devant la porte '+(i+1)+' depuis plus de 2 jours.<div class="ar">'+n+' تلاميذ عند الباب '+(i+1)+' منذ أكثر من يومين.</div></li>';
   });
-  var names={listen:'a écouté Fanous',start:'a commencé',frag:'fragment gagné',miss:'erreur, indice affiché',key:'mot de passe trouvé',done:'porte ouverte',chest:'coffre ouvert'};
+  var names={listen:'a écouté Fanous',start:'a commencé',frag:'partie gagnée',miss:'erreur, indice affiché',key:'mot de passe trouvé',done:'porte ouverte',chest:'coffre ouvert'};
   t.innerHTML='<div class="eyebrow">Vue professeur · ما يراه الأستاذ</div><ul style="padding-left:18px;margin:6px 0">'+alerts+
    '<li style="list-style:none;margin-left:-18px;color:var(--muted);font-size:.85rem">Journal de cet appareil (démo, anonyme) :</li>'+
    (st.log.slice(0,12).map(function(l){var d=new Date(l.t);return '<li><b>'+names[l.ev]+'</b> · porte '+(l.d+1)+' · '+d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'</li>'}).join('')||'<li>Aucun événement.</li>')+
@@ -310,16 +310,16 @@ function renderStep(n){
   if(n===0){
     var m=h('div');mentor(m,'Une énigme pour commencer. Ne cherche pas encore la réponse : garde-la en tête.','لغز للبداية. لا تبحث عن الجواب الآن، احتفظ به في ذهنك.');b.appendChild(m);
     var c=h('div',{'class':'card'});c.innerHTML=ILL[d.ill]+'<p class="hook">'+d.hook+'</p><div class="ar">'+d.hookAr+'</div>'+listen(i);b.appendChild(c);
-    b.appendChild(h('button',{'class':'btn full',on:{click:function(){st._seenHook=st._seenHook||{};st._seenHook[i]=1;save();renderStep(1)}}},'Chercher les 3 fragments'));
+    b.appendChild(h('button',{'class':'btn full',on:{click:function(){st._seenHook=st._seenHook||{};st._seenHook[i]=1;save();renderStep(1)}}},'Chercher les 3 parties'));
     b.appendChild(h('p',{style:'text-align:center;margin:12px 0 0'},'<a class="course" href="'+courseUrl(d)+'" target="_blank" rel="noopener">Ouvrir le cours complet</a>'));
     return;
   }
   if(n===4){renderReveal();return}
   var f=d.frags[n-1],c=h('div',{'class':'card'});
-  c.innerHTML='<div class="eyebrow">Fragment '+n+' / 3 · '+f.title+'</div>';
-  var gain=h('div',{'class':'gain'},'<span class="gem"></span><p>Fragment '+n+' trouvé !</p>');
+  c.innerHTML='<div class="eyebrow">Partie '+n+' / 3 · '+f.title+'</div>';
+  var gain=h('div',{'class':'gain'},'<span class="gem"></span><p>Partie '+n+' trouvée !</p>');
   var hint=h('div',{'class':'hint'});
-  var nextBtn=h('button',{'class':'btn full',style:'margin-top:10px',hidden:'',on:{click:function(){renderStep(n+1)}}},n<3?'Fragment suivant':'Assembler les fragments');
+  var nextBtn=h('button',{'class':'btn full',style:'margin-top:10px',hidden:'',on:{click:function(){renderStep(n+1)}}},n<3?'Partie suivante':'Assembler les parties');
   function win(){if(!st.frags[i][n-1]){st.frags[i][n-1]=1;track('frag',i);save();$('#nFrag').textContent=nFrag()}gain.classList.add('show');hint.classList.remove('show');nextBtn.hidden=false;nextBtn.scrollIntoView({behavior:'smooth',block:'center'})}
   function miss(txt){hint.innerHTML='Presque ! '+txt;hint.classList.add('show');track('miss',i)}
   if(f.t==='vf'){
