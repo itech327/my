@@ -231,6 +231,14 @@ for name in ['index.html', 'maths.html', 'physique-chimie.html', 'svt.html', 'co
     hdr.append('')
     if name != 'teacher.html':
         urls.append(SITE if name == 'index.html' else SITE + name[:-5])
+# tâches explicites (taches/*.html) : pages autonomes, même politique, avec l'empreinte de leur script en ligne
+_td = os.path.join(ROOT, 'taches')
+for f in sorted(os.listdir(_td)) if os.path.isdir(_td) else []:
+    if not f.endswith('.html'): continue
+    c = csp_for(rd('taches/' + f), True)
+    for pth in ('/taches/' + f, '/taches/' + f[:-5]): hdr += [pth, '  Content-Security-Policy: ' + c]
+    hdr.append('')
+    urls.append(SITE + 'taches/' + f[:-5])
 hdr += ['/404.html', '  X-Robots-Tag: noindex', '  Cache-Control: no-cache', '']
 wr('_headers', '\n'.join(hdr))
 
