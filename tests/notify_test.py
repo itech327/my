@@ -45,7 +45,7 @@ with sync_playwright() as p:
     check(pg.locator('#lab-err').inner_text() != '' and 'login' not in types(), 'sans consentement : refusé, rien envoyé')
     pg.check('#lab-cons'); pg.click('#lab-go'); pg.wait_for_timeout(1500)
     lg = [g for g in got if g.get('type') == 'login']
-    check(len(lg) == 1 and lg[0]['name'] == 'Salma' and lg[0]['consent'] is True and lg[0]['device'], 'connexion : nom et appareil')
+    check(len(lg) == 1 and lg[0]['name'] == 'Élève ' + lg[0]['sid'][-4:].upper() and 'Salma' not in str(lg[0]) and lg[0]['consent'] is True and 'device' not in lg[0] and 'city' not in lg[0], 'connexion : code d’élève, ni nom, ni appareil, ni ville')
     pg.evaluate("location.hash='#c1-2'"); pg.wait_for_timeout(400)
     pg.locator('#c1-2 .lab-tab').nth(0).click(); pg.locator('#c1-2 .btn:has-text("Lancer la série")').click()
     for _ in range(14):
@@ -62,7 +62,7 @@ with sync_playwright() as p:
     pg.once('dialog', lambda d: d.accept())
     pg.locator('.lab-bar2 button:has-text("Terminer")').click(); pg.wait_for_timeout(400)
     en = [g for g in got if g.get('type') == 'end']
-    check(len(en) == 1 and en[0]['n'] >= 6 and en[0]['name'] == 'Salma' and len(en[0]['lv']) == 4, 'fin : résultats envoyés')
+    check(len(en) == 1 and en[0]['n'] >= 6 and en[0]['name'] == 'Élève ' + en[0]['sid'][-4:].upper() and 'Salma' not in str(en[0]) and 'device' not in en[0] and len(en[0]['lv']) == 4, 'fin : résultats envoyés')
     # sortie : nouvelle session puis fermeture de la page
     pg.evaluate("document.getElementById('lab-report') && document.getElementById('lab-report').remove()")
     pg.evaluate("Lab.Session.start('Karim', true)"); pg.wait_for_timeout(1200)
@@ -70,7 +70,7 @@ with sync_playwright() as p:
     n0 = len(got)
     pg.evaluate("window.dispatchEvent(new Event('pagehide'))"); pg.wait_for_timeout(500)
     ex = [g for g in got[n0:] if g.get('type') == 'exit']
-    check(len(ex) == 1 and ex[0]['name'] == 'Karim' and ex[0]['n'] == 1, 'sortie : alerte avec résultats')
+    check(len(ex) == 1 and ex[0]['name'] == 'Élève ' + ex[0]['sid'][-4:].upper() and 'Karim' not in str(ex[0]) and ex[0]['n'] == 1, 'sortie : alerte avec résultats')
     pg.evaluate("window.dispatchEvent(new Event('pagehide'))"); pg.wait_for_timeout(300)
     check(len([g for g in got[n0:] if g.get('type') == 'exit']) == 1, 'sortie : pas de doublon sans nouvelle réponse')
     check(not any('bad' in g for g in got), 'toutes les charges utiles sont du JSON valide')
