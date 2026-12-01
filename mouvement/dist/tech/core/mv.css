@@ -54,6 +54,8 @@ h2{font-size:18px;margin:18px 0 8px}
 .tf{display:flex;gap:8px;margin-top:8px}
 .tf button{flex:1}
 .q{margin:12px 0 4px;font-weight:600}
+/* Numéro de question dans une pastille : « 2 » ne se lit plus comme une valeur de l'énoncé (« 2. −3 »). */
+.qn{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.7em;padding:0 .35em;margin-inline-end:.55em;border-radius:999px;border:1px solid var(--line);background:var(--acc-bg);color:var(--acc-t);font-size:.78em;font-weight:700;vertical-align:.12em}
 .fb{min-height:22px;font-size:14px;margin-top:6px}
 .fb.ok{color:var(--ok)}.fb.ko{color:var(--bad)}
 input.num{width:96px;background:#111214;border:1px solid var(--line);color:#fff;border-radius:8px;padding:8px;font:17px ui-monospace,Menlo,monospace}
@@ -164,7 +166,7 @@ html[data-s="tech"]{--acc:#f27b60;--acc-bg:#2d1c18;--glow:#2a1915}
   .scn>.ar{grid-area:ar}
   .scn>.nav{grid-area:nav;margin-top:12px}
   .stage svg{max-height:calc(100vh - 250px)}
-  .obj+.scn .stage svg{max-height:calc(100vh - 340px)}
+  .obj+.scn .stage svg{max-height:calc(100vh - 430px)}
   /* cartes d'activité qui contiennent une figure : même disposition */
   .card:has(> .stage){display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);grid-template-rows:repeat(11,auto) 1fr;column-gap:20px;align-items:start}
   .card:has(> .stage)>*{grid-column:2}
@@ -209,7 +211,66 @@ html.light .lesson .badge{color:#17703f}
 html.light .diff.pri .ar,html.light .diff.pri .small{color:#fff}
 /* carte élève : envoi des notes à l'enseignant */
 .eleve .row{flex-wrap:wrap}
-input.txt{flex:1 1 160px;width:auto;text-align:left;font-family:inherit;font-size:15px}
-input.txt.cls{flex:0 1 150px}
+input.txt,select.txt{flex:1 1 160px;width:auto;text-align:left;font-family:inherit;font-size:15px}
+select.txt.cls{flex:0 1 160px;min-height:44px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px;margin:6px 0 4px;cursor:pointer}
 .chk input{width:24px;height:24px;flex:none;margin:0}
+
+/* Révision du jour */
+.conf{display:flex;gap:8px;margin:10px 0 2px}
+.conf .btn{flex:1;font-size:13px}
+.conf .btn.on{border-color:var(--acc);color:var(--acc-t)}
+.mrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:10px 0}
+.mrow .bar{grid-column:1/-1;margin:2px 0 0}
+.tag{display:inline-block;font:600 11px ui-monospace,Menlo,monospace;color:var(--acc-t);border:1px solid var(--acc);border-radius:10px;padding:1px 8px;margin-inline-start:8px}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:8px 0}
+.stat3 b{display:block;font:700 26px/1.1 ui-monospace,Menlo,monospace;color:var(--acc-t)}
+.stat3 span{font-size:12px;color:var(--mute)}
+
+/* prédiction avant l'explication */
+.pred .opts{display:grid;gap:8px;margin:10px 0}
+.pred .btn.opt.sel{border-color:var(--acc);background:var(--acc-bg);color:var(--ink);opacity:1}
+.pred .btn.opt:disabled:not(.sel){opacity:.55}
+.verdict{border-left:4px solid var(--acc)}
+.verdict p{margin:6px 0}
+
+/* accueil : carte « Où j'en suis » */
+.gate{margin:12px 0}
+.gate .gate-n{font-size:17px;margin:2px 0 4px}
+.gate .gate-n b{font:700 26px ui-monospace,Menlo,monospace;color:var(--acc-t)}
+.gate a.btn{display:block;text-align:center;text-decoration:none;margin-top:10px}
+
+/* accueil allégé : onglets de niveau, bouton « toutes les leçons », évaluation compacte */
+.lvl a.on{border-color:var(--acc);color:var(--ink);background:var(--acc-bg)}
+.more{margin:8px 0}
+.more .btn{width:100%}
+a.lesson.exam.compact{padding:8px 12px}
+a.lesson.exam.compact .ar{display:none}
+
+/* parcours : étapes franchies */
+.step{display:grid;grid-template-columns:26px 1fr auto;gap:2px 10px;align-items:center;margin:12px 0;opacity:.62}
+.step.on{opacity:1}
+.step .mk{width:22px;height:22px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--bg)}
+.step.on .mk{background:var(--acc);border-color:var(--acc)}
+.step .bar{grid-column:2/-1;margin:2px 0 0}
+.toast{position:fixed;inset-inline:12px;bottom:12px;max-width:520px;margin:0 auto;background:var(--panel);border:1px solid var(--acc);border-radius:12px;padding:12px 14px;z-index:50;box-shadow:0 6px 24px #0008}
+.toast>div{margin:4px 0}
+.toast .btn{margin:8px 8px 0 0;display:inline-block;text-decoration:none}
+@media (prefers-reduced-motion:no-preference){.toast{animation:tin .25s ease-out}@keyframes tin{from{transform:translateY(20px);opacity:0}}}
+
+/* défis : le moteur lab.js utilise ses propres variables, rattachées ici à celles du site */
+.lab-host,.lab-modal,.enigme{--surface:var(--panel);--surface-2:var(--bg);--fg:var(--ink);--muted:var(--mute);--teal:var(--acc);--coral:var(--bad);--pink:var(--acc);--lav:var(--acc)}
+.lab-host:empty{display:none}
+.lab-host{margin-top:12px}
+.defi{padding:0;overflow:hidden}
+.defi>.lab-host{padding:0 14px 14px}
+.defi-head{all:unset;box-sizing:border-box;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;width:100%;padding:14px;cursor:pointer}
+.defi-head:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.defi-head .n{width:30px;height:30px;border-radius:50%;background:var(--acc-bg);color:var(--acc);display:flex;align-items:center;justify-content:center;font-weight:700}
+.defi-head .ar{display:block;color:var(--mute);font-size:14px}
+.defi-head[aria-expanded="true"] .go{transform:rotate(90deg)}
+.enigme .q{font-weight:600;margin:6px 0}
+.enigme .opts{display:grid;gap:8px;margin:8px 0}
+.enigme .opts .btn{text-align:left}
+.enigme .opts .btn.ok{border-color:var(--ok);color:var(--ok)}
+.enigme .opts .btn.ko{border-color:var(--bad);color:var(--bad)}

@@ -148,12 +148,13 @@
   }
 
   /* ---------- alertes vers l'enseignant : Telegram par le relais du site principal ---------- */
-  // Visite : anonyme, une fois par session. Notes : seulement si l'élève a donné son nom et son accord.
+  // Visite : anonyme, une fois par session. Notes : seulement avec l'accord de l'élève, sous un code d'élève : le prénom ou pseudo reste sur l'appareil.
   var SITE = { maths: 'Maths en mouvement', pc: 'PC en mouvement', svt: 'SVT en mouvement', tech: 'Technologie en mouvement' }[document.documentElement.getAttribute('data-s')] || 'Cours en mouvement';
   function sid() {
     var v; try { v = sessionStorage.getItem('mv_sid'); if (!v) { v = 'mv' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); sessionStorage.setItem('mv_sid', v); } } catch (_) { v = ''; }
     return v;
   }
+  function alias() { return 'Élève ' + sid().replace(/[^a-z0-9]/gi, '').slice(-4).toUpperCase(); }
   // niveaux reconnus par le relais (variable CLASSES du Worker) : un ancien code 2APIC1 devient 2APIC
   var CLASSES = ['1APIC', '2APIC', '3APIC'], CLS_LBL = { '1APIC': '1AC · الأولى', '2APIC': '2AC · الثانية', '3APIC': '3AC · الثالثة' };
   function niveau(v) { var m = /^([123])(?:APIC|AC)\d*$/.exec(String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '')); return m ? m[1] + 'APIC' : ''; }
@@ -196,11 +197,11 @@
   }
   function notifyOpen() {
     try { if (sessionStorage.getItem('mv_open')) return; sessionStorage.setItem('mv_open', '1'); } catch (_) { return; }
-    var e = eleve(); send(e && e.consent ? { type: 'open', name: e.name, sid: sid() } : { type: 'open' });
+    var e = eleve(); send(e && e.consent ? { type: 'open', name: alias(), sid: sid() } : { type: 'open' });
   }
   function notifyResult(o) {
     var e = eleve(); if (!e || !e.consent || !e.name) return false;
-    send(Object.assign({ type: 'series', sid: sid(), name: e.name, cls: e.cls || '' }, o)); return true;
+    send(Object.assign({ type: 'series', sid: sid(), name: alias(), cls: e.cls || '' }, o)); return true;
   }
   (function () { // code de classe dans le lien : ?c=CODE
     var m = location.search.match(/[?&]c=([A-Za-z0-9]{3,12})/), e = eleve();
@@ -213,9 +214,9 @@
     function vue() {
       var e = eleve();
       if (e && e.consent) {
-        c.innerHTML = '<div class="eyebrow">Mon enseignant</div><p class="small">Mes notes sont envoyées à mon enseignant au nom de <b></b>' + (e.cls ? ', niveau <b></b>' : '') + '.</p>' +
-          '<div class="ar">تُرسل نقطي إلى أستاذي.</div>';
-        var b = c.querySelectorAll('b'); b[0].textContent = e.name; if (b[1]) b[1].textContent = CLS_LBL[e.cls] || e.cls;
+        c.innerHTML = '<div class="eyebrow">Mon enseignant</div><p class="small">Mes notes sont envoyées à mon enseignant sous le code <b></b>, sans mon nom' + (e.cls ? ', niveau <b></b>' : '') + '.</p>' +
+          '<div class="ar">تُرسل نقطي إلى أستاذي برمز بدون اسمي.</div>';
+        var b = c.querySelectorAll('b'); b[0].textContent = alias(); if (b[1]) b[1].textContent = CLS_LBL[e.cls] || e.cls;
         var row = H('div', 'row', '', c);
         H('button', 'btn', 'Modifier', row).onclick = form;
         H('button', 'btn', 'Ne plus envoyer', row).onclick = function () { store.set('mv_eleve', JSON.stringify({ name: e.name, cls: e.cls, consent: false })); vue(); };
@@ -225,20 +226,20 @@
       var e = eleve() || {};
       c.innerHTML = '<div class="eyebrow">Envoyer mes notes à mon enseignant</div>' +
         '<div class="ar">إرسال نقطي إلى أستاذي (اختياري)</div>' +
-        '<div class="row"><input class="num txt" maxlength="40" aria-label="Prénom et nom" placeholder="Prénom et nom"><select class="num txt cls" aria-label="Niveau"><option value="">Niveau · المستوى</option>' +
+        '<div class="row"><input class="num txt" maxlength="40" aria-label="Prénom ou pseudo (reste sur cet appareil)" placeholder="Prénom ou pseudo (reste sur cet appareil)"><select class="num txt cls" aria-label="Niveau"><option value="">Niveau · المستوى</option>' +
         CLASSES.map(function (k) { return '<option value="' + k + '">' + CLS_LBL[k] + '</option>'; }).join('') + '</select></div>' +
         '<p class="small">Choisis ton niveau : sans lui, l’alerte arrive mais tes notes ne sont pas gardées. · اختر مستواك، وإلا لا تُحفظ نقطك.</p>' +
-        '<label class="small chk"><input type="checkbox"> J’accepte d’envoyer mon nom et mes notes à mon enseignant.</label>' +
+        '<label class="small chk"><input type="checkbox"> J’accepte d’envoyer mes notes à mon enseignant, sous un code d’élève, sans mon nom.</label>' +
         '<div class="fb"></div>';
       var ins = c.querySelectorAll('input'), sel = c.querySelector('select'), fb = c.querySelector('.fb'), k0 = e.cls || niveau(store.get('mv_cls')) || '';
       ins[0].value = e.name || ''; if (CLASSES.indexOf(k0) >= 0) sel.value = k0;
       var row = H('div', 'row', '', c);
       H('button', 'btn pri', 'Enregistrer', row).onclick = function () {
         var n = ins[0].value.trim().replace(/\s+/g, ' '), k = sel.value;
-        if (n.length < 2) { fb.className = 'fb ko'; fb.textContent = 'Écris ton prénom et ton nom.'; return; }
+        if (n.length < 2) { fb.className = 'fb ko'; fb.textContent = 'Écris un prénom ou un pseudo (2 lettres au moins).'; return; }
         if (!ins[1].checked) { fb.className = 'fb ko'; fb.textContent = 'Coche la case pour accepter l’envoi.'; return; }
         store.set('mv_eleve', JSON.stringify({ name: n, cls: k, consent: true }));
-        send({ type: 'open', name: n, sid: sid() });
+        send({ type: 'open', name: alias(), sid: sid() });
         vue(); if (onSave) onSave();
       };
     }
