@@ -34,15 +34,17 @@ with sync_playwright() as p:
     pg.goto(f'http://127.0.0.1:{port}/{page}?test'); pg.wait_for_timeout(1500)
     check(pg.evaluate('!!(window.Lab && Lab.Session)'), 'lab/lab.js not loaded by the task page')
     check(pg.query_selector('.lab-bar2') is not None, 'no session bar')
-    check(pg.query_selector('#lab-name') is not None, 'the start window did not open')
+    check(pg.query_selector('#lab-go') is not None, 'the start window did not open')
+    code = pg.inner_text('#lab-code') if pg.query_selector('#lab-code') else ''
+    check(pg.query_selector('#lab-name') is None, 'the start window still asks for a name')
     over = pg.evaluate("(() => { const c = document.querySelector('.lab-card'); if (!c) return 'no card'; const r = c.getBoundingClientRect(); return [...c.querySelectorAll('*')].filter(e => e.getBoundingClientRect().right > r.right + 1).map(e => e.tagName + '.' + e.className).slice(0, 3); })()")
     check(over == [], f'the start window overflows: {over}')
     pg.screenshot(path='/tmp/session-start.png')
-    pg.fill('#lab-name', 'Élève Test')
     if pg.query_selector('#lab-cls'):
         opts = pg.evaluate("[...document.querySelectorAll('#lab-cls option')].map(o => o.value).filter(Boolean)")
         if opts: pg.select_option('#lab-cls', opts[0])
-    pg.check('#lab-cons'); pg.click('#lab-go'); pg.wait_for_timeout(800)
+    if pg.query_selector('#lab-cons'): pg.check('#lab-cons')
+    pg.click('#lab-go'); pg.wait_for_timeout(800)
     check(pg.evaluate('!!Lab.Session.cur()'), 'session not started')
     T = 'window.__tache'
     chk = pg.evaluate(f'{T}.TASK.check'); quiz = pg.evaluate(f'{T}.S.quiz')
@@ -68,7 +70,7 @@ with sync_playwright() as p:
         x = series[0]
         check(x.get('good') == 5 and x.get('asked') == 5, f'series score {x.get("good")}/{x.get("asked")}')
         check(str(x.get('chap', '')).startswith('tache-') and x.get('title', '').startswith('Tâche · '), 'series without the task chapter and title')
-        check(x.get('name') == 'Élève Test', 'series without the session name')
+        check(x.get('name') in (code, None, ''), f'series carries a name other than the random code: {x.get("name")}')
     check('envoyé' in pg.inner_text('#labline'), 'the summary does not say the result was sent')
     check(not errs, f'page errors: {errs[:2]}')
     pg.screenshot(path='/tmp/session-test.png')

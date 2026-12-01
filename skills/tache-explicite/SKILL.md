@@ -34,7 +34,7 @@ Use `fikra-lesson` instead when the lesson needs a live model computed from equa
 
 ## Class session and report
 
-Served by the site, the page loads `/lab/notify-config.js` and `/lab/lab.js` (bridge mode): the same session bar and start window as the subject pages. With a session and consent, each first try is logged under the chapter `tache-<page>` and the final check is sent once to the teacher as a « series » titled « Tâche · <title> »; the teacher page lists it as its own chapter. Without a session, nothing is sent; « Copier le bilan » still copies a one-line report with the class code only. Opened as a file, the page works without the library. After any change to the engine or to `lab/lab.js`, run `session_test.py` on two pages.
+Served by the site, the page loads `/lab/notify-config.js` and `/lab/lab.js` (bridge mode): the same session bar and start window as the subject pages. With a session (no name asked: a random student code and a level), each first try is logged under the chapter `tache-<page>` and the final check is sent once to the teacher as a « series » titled « Tâche · <title> »; the teacher page lists it as its own chapter. Without a session, nothing is sent; « Copier le bilan » still copies a one-line report with the class code only. Opened as a file, the page works without the library. After any change to the engine or to `lab/lab.js`, run `session_test.py` on two pages.
 
 ## Scoring rules
 
