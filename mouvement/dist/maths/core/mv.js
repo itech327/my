@@ -158,7 +158,7 @@
   // niveaux reconnus par le relais (variable CLASSES du Worker) : un ancien code 2APIC1 devient 2APIC
   var CLASSES = ['1APIC', '2APIC', '3APIC'], CLS_LBL = { '1APIC': '1AC · الأولى', '2APIC': '2AC · الثانية', '3APIC': '3AC · الثالثة' };
   function niveau(v) { var m = /^([123])(?:APIC|AC)\d*$/.exec(String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '')); return m ? m[1] + 'APIC' : ''; }
-  function eleve() { try { var e = JSON.parse(store.get('mv_eleve') || 'null'); if (e) e.cls = niveau(e.cls); return e; } catch (_) { return null; } }
+  function eleve() { try { var e = JSON.parse(store.get('mv_eleve') || 'null'); if (e && 'name' in e) { delete e.name; store.set('mv_eleve', JSON.stringify(e)); } if (e) e.cls = niveau(e.cls); return e; } catch (_) { return null; } }
   /* Turnstile (phase 2) : laissez-passer demandé une fois par session, seulement pour les notes nommées.
      Sans clé de site dans notify-config.js, rien n'est chargé. */
   var passWait = null;
@@ -200,7 +200,7 @@
     var e = eleve(); send(e && e.consent ? { type: 'open', name: alias(), sid: sid() } : { type: 'open' });
   }
   function notifyResult(o) {
-    var e = eleve(); if (!e || !e.consent || !e.name) return false;
+    var e = eleve(); if (!e || !e.consent) return false;
     send(Object.assign({ type: 'series', sid: sid(), name: alias(), cls: e.cls || '' }, o)); return true;
   }
   (function () { // code de classe dans le lien : ?c=CODE
@@ -219,26 +219,25 @@
         var b = c.querySelectorAll('b'); b[0].textContent = alias(); if (b[1]) b[1].textContent = CLS_LBL[e.cls] || e.cls;
         var row = H('div', 'row', '', c);
         H('button', 'btn', 'Modifier', row).onclick = form;
-        H('button', 'btn', 'Ne plus envoyer', row).onclick = function () { store.set('mv_eleve', JSON.stringify({ name: e.name, cls: e.cls, consent: false })); vue(); };
+        H('button', 'btn', 'Ne plus envoyer', row).onclick = function () { store.set('mv_eleve', JSON.stringify({ cls: e.cls, consent: false })); vue(); };
       } else form();
     }
     function form() {
       var e = eleve() || {};
       c.innerHTML = '<div class="eyebrow">Envoyer mes notes à mon enseignant</div>' +
         '<div class="ar">إرسال نقطي إلى أستاذي (اختياري)</div>' +
-        '<div class="row"><input class="num txt" maxlength="40" aria-label="Prénom ou pseudo (reste sur cet appareil)" placeholder="Prénom ou pseudo (reste sur cet appareil)"><select class="num txt cls" aria-label="Niveau"><option value="">Niveau · المستوى</option>' +
+        '<p class="small">Aucune information personnelle n’est demandée. Ton code : <b dir="ltr"></b> · رمزك العشوائي، لا يُطلب منك أي اسم.</p>' +
+        '<div class="row"><select class="num txt cls" aria-label="Niveau"><option value="">Niveau · المستوى</option>' +
         CLASSES.map(function (k) { return '<option value="' + k + '">' + CLS_LBL[k] + '</option>'; }).join('') + '</select></div>' +
         '<p class="small">Choisis ton niveau : sans lui, l’alerte arrive mais tes notes ne sont pas gardées. · اختر مستواك، وإلا لا تُحفظ نقطك.</p>' +
-        '<label class="small chk"><input type="checkbox"> J’accepte d’envoyer mes notes à mon enseignant, sous un code d’élève, sans mon nom.</label>' +
+        '<p class="small">L’enseignant reçoit seulement ce code, le niveau, le chapitre et le score, sans nom, appareil ni ville.</p>' +
         '<div class="fb"></div>';
-      var ins = c.querySelectorAll('input'), sel = c.querySelector('select'), fb = c.querySelector('.fb'), k0 = e.cls || niveau(store.get('mv_cls')) || '';
-      ins[0].value = e.name || ''; if (CLASSES.indexOf(k0) >= 0) sel.value = k0;
+      c.querySelector('b').textContent = alias();
+      var sel = c.querySelector('select'), k0 = e.cls || niveau(store.get('mv_cls')) || '';
+      if (CLASSES.indexOf(k0) >= 0) sel.value = k0;
       var row = H('div', 'row', '', c);
-      H('button', 'btn pri', 'Enregistrer', row).onclick = function () {
-        var n = ins[0].value.trim().replace(/\s+/g, ' '), k = sel.value;
-        if (n.length < 2) { fb.className = 'fb ko'; fb.textContent = 'Écris un prénom ou un pseudo (2 lettres au moins).'; return; }
-        if (!ins[1].checked) { fb.className = 'fb ko'; fb.textContent = 'Coche la case pour accepter l’envoi.'; return; }
-        store.set('mv_eleve', JSON.stringify({ name: n, cls: k, consent: true }));
+      H('button', 'btn pri', 'Commencer', row).onclick = function () {
+        store.set('mv_eleve', JSON.stringify({ cls: sel.value, consent: true }));
         send({ type: 'open', name: alias(), sid: sid() });
         vue(); if (onSave) onSave();
       };
