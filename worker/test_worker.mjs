@@ -12,7 +12,7 @@ let r = await worker.fetch(req({ type: 'open', page: 'Maths en mouvement' }), en
 ok(r.status === 200 && sent[0].body.text.includes('زائر مجهول'), 'open anonyme');
 ok(sent[0].url === 'https://api.telegram.org/botTKN/sendMessage' && sent[0].body.chat_id === '123', 'envoi Telegram avec secrets de env');
 r = await worker.fetch(req({ type: 'login', page: 'SVT', name: 'Salma', device: 'Téléphone / Android 13', consent: true, ip: '198.51.100.4', city: 'Rabat', country: 'Morocco', sid: 's1' }), env);
-ok(r.status === 200 && sent[1].body.text.includes('Salma') && sent[1].body.text.includes('Rabat') && !sent[1].body.text.includes('203.0.113.9') && !sent[1].body.text.includes('198.51.100.4'), 'login : nom, ville, aucune IP');
+ok(r.status === 200 && sent[1].body.text.includes('Élève S1') && !sent[1].body.text.includes('Salma') && !sent[1].body.text.includes('Rabat') && !sent[1].body.text.includes('Android') && !sent[1].body.text.includes('203.0.113.9') && !sent[1].body.text.includes('198.51.100.4'), 'login : code d’élève, ni nom, ni ville, ni appareil, aucune IP');
 ok(sent[1].body.text.includes('غير موثّق'), 'login sans classe connue : alerte marquée non vérifiée');
 r = await worker.fetch(new Request('https://w.example/', { method: 'POST', headers: { 'CF-Connecting-IP': '203.0.113.50' }, body: '{"type":"open"}' }), env);
 ok(r.status === 403, 'sans en-tête Origin (curl, script) : refusé');
@@ -63,7 +63,8 @@ r = await worker.fetch(req({ type: 'series', page: 'Maths', name: 'X', sid: 'x9'
 ok(rows.length === avant, 'sans classe : rien dans la base');
 ok(!rows.some((r) => /secret-ip/.test(r.data)), 'IP du client jamais stockée');
 ok(sent.length >= 4, 'alertes Telegram toujours envoyées');
-const noname = toRow({ type: 'login', sid: 'x1' }, 1); ok(noname === null, 'sans nom : non stocké');
+const nosid = toRow({ type: 'login', name: 'Salma' }, 1); ok(nosid === null, 'sans identifiant de session : non stocké');
+const anon = toRow({ type: 'login', sid: 'sx12ab', name: 'Salma Benali', device: 'iPhone', city: 'Rabat' }, 1); ok(anon && anon.name === 'Élève 12AB' && !/Salma|Benali|iPhone|Rabat/.test(JSON.stringify(anon)), 'nom, appareil et ville reçus : jamais stockés, code d’élève à la place');
 ok(toRow({ type: 'open' }, 1) === null, 'type open : non stocké');
 const tReq = (path, o = {}) => new Request('https://w.example' + path, { method: o.method || 'GET', headers: Object.assign({ Origin: o.origin || env.ALLOWED_ORIGIN, 'CF-Connecting-IP': o.ip || '192.0.2.10' }, o.noAccess ? {} : { Authorization: 'Bearer ' + (o.key || KEY) }), body: o.body });
 r = await worker.fetch(tReq('/api/teacher/events', { noAccess: true }), env2); ok(r.status === 401, 'API enseignant sans clé : 401');
@@ -77,7 +78,7 @@ r = await worker.fetch(new Request('https://w.example/api/teacher/events', { met
 r = await worker.fetch(tReq('/api/teacher/events'), env2); let j = await r.json();
 ok(r.status === 200 && j.events.length === 3 && j.classes.length === 2 && j.events[0].data && typeof j.events[0].data === 'object', 'liste des événements et des classes');
 ok(r.headers.get('Cache-Control') === 'no-store' && r.headers.get('Access-Control-Allow-Origin') === env.ALLOWED_ORIGIN, 'réponse non mise en cache, CORS limité');
-r = await worker.fetch(tReq('/api/teacher/events?cls=3apic-3'), env2); j = await r.json(); ok(j.events.length === 1 && j.events[0].name === 'Omar', 'filtre par classe');
+r = await worker.fetch(tReq('/api/teacher/events?cls=3apic-3'), env2); j = await r.json(); ok(j.events.length === 1 && j.events[0].name === 'Élève OM1', 'filtre par classe');
 r = await worker.fetch(tReq('/api/teacher/delete', { method: 'POST', body: JSON.stringify({ sid: 'sa1' }) }), env2); j = await r.json();
 ok(j.ok && j.deleted === 2 && rows.length === 1, 'suppression des données d’un élève (droit des parents)');
 r = await worker.fetch(tReq('/api/teacher/nimporte'), env2); ok(r.status === 404, 'route inconnue : 404');

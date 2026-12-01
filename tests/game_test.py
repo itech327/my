@@ -55,7 +55,7 @@ with sync_playwright() as p:
         if nb.count(): nb.first.click()
     txt = pg.inner_text('#%s .lab-sum' % chap)
     check('1 jour' in txt and 'Badge : Première série' in txt, 'résumé de série : jours de suite et badge')
-    pg.evaluate("Lab.openStart()"); pg.fill('#lab-name', 'Salma'); pg.check('#lab-cons'); pg.click('#lab-go'); pg.wait_for_timeout(300)
+    pg.evaluate("Lab.openStart()"); pg.click('#lab-go'); pg.wait_for_timeout(300)
     pg.evaluate("Lab.openReport(Lab.Session.cur())"); pg.wait_for_timeout(300)
     rp = pg.inner_text('#lab-report')
     check('الشارات والمواظبة' in rp and 'Première série' in rp and pg.locator('#lab-report .rp-badge').count() == 7 and pg.locator('#lab-report .rp-badge.off').count() == 6, 'rapport : 7 badges dont 1 obtenu')

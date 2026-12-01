@@ -20,7 +20,7 @@ const LIMIT_IP = 20;       // messages par minute et par IP
 const LIMIT_ALL = 30;      // alertes Telegram par minute, toutes IP confondues (par instance du Worker)
 const DEFAULT_CLASSES = ['1APIC', '2APIC', '3APIC'].reduce((a, n) => a.concat([n, n + '1', n + '2', n + '3']), []);
 const LIMIT_SESSION = 60;  // messages par heure et par session
-const RETENTION_DAYS = 180;  // durée de conservation des événements dans D1
+const RETENTION_DAYS = 60;  // durée de conservation des événements dans D1
 const PASS_TTL = 6 * 3600 * 1000;  // durée du laissez-passer Turnstile
 const LIMIT_TOKEN = 10;    // demandes de laissez-passer par minute et par IP
 const hits = new Map();
@@ -42,6 +42,8 @@ export function classes(env) {
   const l = String((env && env.CLASSES) || '').split(',').map(clsClean).filter(Boolean);
   return l.length ? l : DEFAULT_CLASSES;
 }
+/* Code d'élève : jamais de nom réel côté serveur, même si un ancien client en envoie un. */
+export function aliasOf(sid) { const t = String(sid == null ? '' : sid).replace(/[^a-z0-9]/gi, '').slice(-4).toUpperCase(); return t ? 'Élève ' + t : ''; }
 export function clsClean(v) { v = String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); return v.length >= 3 ? v : ''; }
 
 /* ---- Turnstile : laissez-passer signé ---- */
@@ -82,20 +84,19 @@ export function toRow(p, now) {
   const type = clean(p.type, 10);
   if (['login', 'series', 'end', 'exit'].indexOf(type) < 0) return null;
   const sid = clean(p.sid, 40).replace(/[^\w-]/g, '');
-  if (!sid || !clean(p.name, 60)) return null;
+  if (!sid) return null;
   const d = { };
   if (type === 'series') {
     d.title = clean(p.title, 100); d.d = num(p.d, 0, 4); d.good = num(p.good, 0, 50); d.asked = num(p.asked, 0, 50); d.pct = num(p.pct, 0, 100);
     d.pts = num(p.pts, 0, 500); d.max = num(p.max, 0, 500); d.timeout = !!p.timeout;
   } else if (type === 'login') {
-    d.device = clean(p.device, 120); d.city = clean(p.city, 40); d.country = clean(p.country, 40);
   } else {
-    d.device = clean(p.device, 120); d.durMs = num(p.durMs, 0, 864e5); d.n = num(p.n, 0, 3000); d.ok = num(p.ok, 0, 3000); d.pct = num(p.pct, 0, 100);
+    d.durMs = num(p.durMs, 0, 864e5); d.n = num(p.n, 0, 3000); d.ok = num(p.ok, 0, 3000); d.pct = num(p.pct, 0, 100);
     d.pts = num(p.pts, 0, 99999); d.hints = num(p.hints, 0, 3000);
     d.lv = (Array.isArray(p.lv) ? p.lv : []).slice(0, 4).map((x) => [num(x && x[0], 0, 3000), num(x && x[1], 0, 3000)]);
     d.weak = (Array.isArray(p.weak) ? p.weak : []).slice(0, 5).map((w) => ({ title: clean(w && w.title, 80), pct: num(w && w.pct, 0, 100) }));
   }
-  return { ts: now, cls: clsClean(p.cls), sid, type, app: clean(p.page, 40), name: clean(p.name, 60), data: JSON.stringify(d) };
+  return { ts: now, cls: clsClean(p.cls), sid, type, app: clean(p.page, 40), name: aliasOf(sid), data: JSON.stringify(d) };
 }
 
 async function store(env, row) {
@@ -238,22 +239,16 @@ function safeJson(t) { try { return JSON.parse(t); } catch (_) { return {}; } }
 function dur(ms) { const s = Math.round(ms / 1000), m = Math.floor(s / 60); return m ? m + ' min ' + (s % 60) + ' s' : s + ' s'; }
 
 export function format(p, cf, ip) {
-  const type = clean(p.type, 10), page = clean(p.page, 40), name = clean(p.name, 60);
+  const type = clean(p.type, 10), page = clean(p.page, 40), name = aliasOf(clean(p.sid, 40));
   const lv = ['سهل', 'متوسط', 'صعب', 'تحدّي'];
-  const place = (c) => [clean(c.city, 40), clean(c.region, 40), clean(c.country, 40)].filter(Boolean).join('، ');
-  if (type === 'open') return '👀 فتح صفحة\n' + page + (name ? '\nالاسم: ' + name : '\n(زائر مجهول)') + (cf && cf.country ? '\nالبلد: ' + clean(cf.country, 10) : '');
-  const who = () => {
-    const seen = [place(p) && 'المدينة: ' + place(p) + (p.cityApprox ? ' (تقريبية)' : '')].filter(Boolean);
-    return ['الاسم: ' + name, 'الجهاز: ' + clean(p.device, 120)].concat(clsClean(p.cls) ? ['القسم: ' + clsClean(p.cls)] : [], seen);
-  };
+  if (type === 'open') return '👀 فتح صفحة\n' + page + (name ? '\nرمز التلميذ: ' + name : '\n(زائر مجهول)') + (cf && cf.country ? '\nالبلد: ' + clean(cf.country, 10) : '');
+  const who = () => (name ? ['رمز التلميذ: ' + name] : []).concat(clsClean(p.cls) ? ['القسم: ' + clsClean(p.cls)] : []);
   if (type === 'login') {
-    const obs = [];
-    if (p.consent && cf && cf.city) obs.push('المدينة (من الخادم): ' + clean(cf.city, 40) + (cf.country ? '، ' + clean(cf.country, 10) : ''));
-    return ['🔐 دخول جلسة', page].concat(who(), obs).join('\n');
+    return ['🔐 دخول جلسة', page].concat(who()).join('\n');
   }
   if (type === 'series') {
     const d = num(p.d, 0, 4);
-    return ['📝 إتمام سلسلة تمارين', page, 'الاسم: ' + name, 'الفصل: ' + clean(p.title, 100), 'المستوى: ' + (d ? lv[d - 1] : 'تكيّفي') + (p.timeout ? ' (انتهى الوقت)' : ''), 'النتيجة: ' + num(p.good, 0, 50) + '/' + num(p.asked, 0, 50) + ' (' + num(p.pct, 0, 100) + '%)', 'النقاط: ' + num(p.pts, 0, 500) + '/' + num(p.max, 0, 500)].join('\n');
+    return ['📝 إتمام سلسلة تمارين', page, 'رمز التلميذ: ' + name, 'الفصل: ' + clean(p.title, 100), 'المستوى: ' + (d ? lv[d - 1] : 'تكيّفي') + (p.timeout ? ' (انتهى الوقت)' : ''), 'النتيجة: ' + num(p.good, 0, 50) + '/' + num(p.asked, 0, 50) + ' (' + num(p.pct, 0, 100) + '%)', 'النقاط: ' + num(p.pts, 0, 500) + '/' + num(p.max, 0, 500)].join('\n');
   }
   if (type === 'end' || type === 'exit') {
     const head = type === 'end' ? '🏁 نهاية الجلسة مع النتائج' : '🚪 خروج من الموقع';
@@ -293,7 +288,7 @@ export default {
     if (sid && limited('sid:' + sid, LIMIT_SESSION, 3600000, now)) return new Response('rate', { status: 429, headers: cors });
     let text = format(p, request.cf, ip);
     if (!text) return new Response('type', { status: 400, headers: cors });
-    const named = ['login', 'series', 'end', 'exit'].indexOf(clean(p.type, 10)) >= 0 && clean(p.name, 60);
+    const named = ['login', 'series', 'end', 'exit'].indexOf(clean(p.type, 10)) >= 0 && clean(p.sid, 40);
     const known = classes(env).indexOf(clsClean(p.cls)) >= 0;
     const human = !env.TURNSTILE_SECRET || !named || await checkPass(env, origin, p.pass, now);
     if (named && !known) text = '⚠️ غير موثّق: قسم غير معروف (' + (clsClean(p.cls) || 'بدون قسم') + ')\n' + text;
