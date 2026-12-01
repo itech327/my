@@ -95,10 +95,9 @@ async def main():
             for host in ('https://static.cloudflareinsights.com/**', 'https://cloudflareinsights.com/**', 'https://challenges.cloudflare.com/**'):  # mesure d'audience et Turnstile simulés
                 await ctx.route(host, lambda r: r.fulfill(status=200, content_type='text/javascript', body=''))
             await page.goto(base + 'examen/')
-            await page.locator('.eleve input.txt').first.fill('Élève Test')
+            assert await page.locator('.eleve input').count() == 0, 'la carte ne doit demander aucune saisie'
             await page.locator('.eleve select').select_option('2APIC')
-            await page.locator('.eleve input[type=checkbox]').check()
-            await page.get_by_role('button', name='Enregistrer').click()
+            await page.get_by_role('button', name='Commencer', exact=True).click()
             errs = []
             page.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
             page.on('pageerror', lambda e: errs.append(str(e)))
@@ -131,7 +130,7 @@ async def main():
             import json as _j
             types = [_j.loads(x).get('type') for x in sent if x]
             series = [_j.loads(x) for x in sent if x and _j.loads(x).get('type') == 'series']
-            if 'open' not in types or len(series) < 10 or any(x.get('name') != 'Élève Test' or x.get('max') != 20 for x in series):
+            if 'open' not in types or len(series) < 10 or any(not str(x.get('name', '')).startswith('Élève ') or x.get('max') != 20 for x in series):
                 fail('%s : alertes enseignant incorrectes %s' % (s, types[:6]))
             else:
                 print(s, ': alertes', len(series), 'notes envoyées, exemple', series[0]['title'], series[0]['pts'], '/ 20')
@@ -152,7 +151,7 @@ async def main():
         for host in ('https://static.cloudflareinsights.com/**', 'https://cloudflareinsights.com/**', 'https://challenges.cloudflare.com/**'):  # mesure d'audience et Turnstile simulés
             await ctx.route(host, lambda r: r.fulfill(status=200, content_type='text/javascript', body=''))
         await page.goto(base)
-        await page.evaluate("() => localStorage.setItem('mv_eleve', JSON.stringify({name: 'Élève Test', cls: '2APIC1', consent: true}))")
+        await page.evaluate("() => localStorage.setItem('mv_eleve', JSON.stringify({cls: '2APIC1', consent: true}))")
         await page.goto(base + '1ac-cercle/')
         await page.get_by_role('button', name='Plein écran').click()
         await page.wait_for_timeout(300)
