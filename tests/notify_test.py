@@ -41,9 +41,10 @@ with sync_playwright() as p:
     types = lambda: [g.get('type') for g in got]
     check(types() == ['open'] and 'name' not in got[0], 'ouverture : alerte anonyme')
     check('Une visite anonyme' in pg.locator('.lab-modal').inner_text(), 'modale : mention de la visite anonyme et envoi à l’enseignant')
-    pg.fill('#lab-name', 'Salma'); pg.click('#lab-go'); pg.wait_for_timeout(200)
-    check(pg.locator('#lab-err').inner_text() != '' and 'login' not in types(), 'sans consentement : refusé, rien envoyé')
-    pg.check('#lab-cons'); pg.click('#lab-go'); pg.wait_for_timeout(1500)
+    check(pg.locator('.lab-modal input[type=text], #lab-name, #lab-cons').count() == 0, 'modale : aucun champ de saisie, aucune case')
+    check(pg.locator('#lab-code').inner_text().startswith('Élève '), 'modale : code d’élève affiché')
+    code0 = pg.locator('#lab-code').inner_text()
+    pg.click('#lab-go'); pg.wait_for_timeout(1500)
     lg = [g for g in got if g.get('type') == 'login']
     check(len(lg) == 1 and lg[0]['name'] == 'Élève ' + lg[0]['sid'][-4:].upper() and 'Salma' not in str(lg[0]) and lg[0]['consent'] is True and 'device' not in lg[0] and 'city' not in lg[0], 'connexion : code d’élève, ni nom, ni appareil, ni ville')
     pg.evaluate("location.hash='#c1-2'"); pg.wait_for_timeout(400)

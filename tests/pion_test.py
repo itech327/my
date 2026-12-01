@@ -16,7 +16,7 @@ with sync_playwright() as p:
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.route('**/*', lambda r: r.abort() if r.request.url.startswith('http') else r.continue_())
     pg.goto('file://' + os.path.join(ROOT, 'maths.html')); pg.wait_for_timeout(800)
-    pg.fill('#lab-name', 'Salma'); pg.check('#lab-cons'); pg.click('#lab-go'); pg.wait_for_timeout(300)
+    pg.click('#lab-go'); pg.wait_for_timeout(300)
     cnt = lambda: pg.evaluate("Lab.Session.cur().answers.length")
     check(cnt() == 0, 'session vide au départ')
     links = pg.evaluate("Array.from(document.querySelectorAll('#pcontent a.chap')).map(function(a){return a.getAttribute('href')}).filter(function(h){return /^#p[a-z]*\\d/.test(h)||true})")

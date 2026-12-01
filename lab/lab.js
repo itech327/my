@@ -284,10 +284,13 @@
     var hs = Sess.hist(), i = hs.findIndex(function (x) { return x.id === id; });
     if (i >= 0) { fn(hs[i]); store.set(K_HIST, hs); }
   }
-  Sess.start = function (name, consent, cls) {
-    var id = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  /* Aucune information saisie par l'élève : la session porte un code aléatoire (« Élève 7K2F »). */
+  function newId() { return 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  Sess.start = function (name, consent, cls, fixedId) {
+    var id = fixedId || newId();
+    name = name || alias(id);
     var s = { id: id, name: String(name).trim().slice(0, 60), startedAt: Date.now(), endedAt: null, consent: !!consent, cls: clsClean(cls), device: detectDevice(), net: consent ? { status: 'pending' } : { status: 'declined' }, answers: [] };
-    store.set(K_CUR, s); store.set(K_NAME, s.name); if (s.cls) store.set(K_CLS, s.cls); else store.del(K_CLS);
+    store.set(K_CUR, s); store.del(K_NAME); if (s.cls) store.set(K_CLS, s.cls); else store.del(K_CLS);
     var hs = Sess.hist(); hs.unshift(s); store.set(K_HIST, hs.slice(0, 20));
     emit();
     if (consent) {
@@ -780,32 +783,22 @@
   function closeModal() { if (modal) { modal.remove(); modal = null; } }
   function openStart() {
     closeModal();
-    var last = store.get(K_NAME, '');
+    var sid0 = newId(), code = alias(sid0), net = Notify.enabled();
     modal = h('div', { 'class': 'lab-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Démarrer une session' });
     modal.innerHTML =
       '<div class="lab-card"><h3>Ma session · جلستي</h3>' +
-      '<label class="f" for="lab-name">Prénom ou pseudo · الاسم أو اللقب</label><input id="lab-name" type="text" maxlength="60" autocomplete="off" value="' + esc(last) + '">' +
-      (Notify.enabled() ? '<label class="f" for="lab-cls">Niveau · المستوى</label>' + clsSelect(store.get(K_CLS, '')) +
-        '<p class="lab-note">Sans niveau choisi, l’enseignant reçoit l’alerte mais ne garde pas tes résultats. · بدون اختيار المستوى لا تُحفظ نتائجك عند الأستاذ.</p>' : '') +
-      (Notify.enabled()
-        ? '<label class="lab-chk"><input id="lab-cons" type="checkbox"><span>J’accepte d’envoyer à mon enseignant un résumé sans mon nom : un code d’élève, le chapitre, le niveau et le score.<span class="lab-ar" dir="rtl" lang="ar">أوافق على إرسال ملخص بدون اسمي إلى أستاذي: رمز تلميذ والفصل والمستوى والنتيجة.</span></span></label>' +
-          '<p class="lab-note">Ton prénom ou pseudo reste sur cet appareil et n’est jamais envoyé. Une visite anonyme (page, heure, pays) est aussi signalée. <a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité · الخصوصية</a></p>'
-        : '<label class="lab-chk"><input id="lab-cons" type="checkbox"><span>J’accepte que mon appareil et ma ville approximative figurent dans mon rapport, sur cet appareil seulement.<span class="lab-ar" dir="rtl" lang="ar">أوافق على إظهار جهازي ومدينتي التقريبية في تقريري على هذا الجهاز فقط.</span></span></label>' +
-          '<p class="lab-note">Données gardées dans ce navigateur. <a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité · الخصوصية</a></p>') +
-      '<p class="lab-err" id="lab-err" role="alert"></p>' +
+      '<p class="lab-note">Aucune information personnelle n’est demandée. Ton code : <b id="lab-code" dir="ltr">' + esc(code) + '</b> · رمزك العشوائي، لا يُطلب منك أي اسم.</p>' +
+      (net ? '<label class="f" for="lab-cls">Niveau · المستوى</label>' + clsSelect(store.get(K_CLS, '')) +
+        '<p class="lab-note">Sans niveau choisi, l’enseignant reçoit l’alerte mais ne garde pas tes résultats. · بدون اختيار المستوى لا تُحفظ نتائجك عند الأستاذ.</p>' +
+        '<p class="lab-note">L’enseignant reçoit seulement ce code, le niveau, le chapitre et le score, sans nom, appareil ni ville. Une visite anonyme (page, heure, pays) est aussi signalée. <a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité · الخصوصية</a></p>'
+        : '<p class="lab-note">Données gardées dans ce navigateur. <a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité · الخصوصية</a></p>') +
       '<div class="lab-actions"><button type="button" class="btn" id="lab-go">Commencer</button><button type="button" class="btn ghost" id="lab-skip">Sans session</button></div></div>';
     document.body.appendChild(modal);
-    var nm = $('#lab-name', modal);
-    setTimeout(function () { nm.focus(); }, 30);
+    setTimeout(function () { var f = $('#lab-cls', modal) || $('#lab-go', modal); f.focus(); }, 30);
     $('#lab-go', modal).addEventListener('click', function () {
-      var n = nm.value.trim();
-      if (n.length < 2) { $('#lab-err', modal).textContent = 'Écris un prénom ou un pseudo (2 lettres au moins). · اكتب اسماً أو لقباً'; return; }
-      var okc = $('#lab-cons', modal).checked;
-      if (Notify.enabled() && !okc) { $('#lab-err', modal).textContent = 'Coche la case pour continuer, ou choisis « Sans session ». · وافق للمتابعة أو اختر «Sans session»'; return; }
       var ce = $('#lab-cls', modal), cv = ce ? ce.value : '';
-      Sess.start(n, okc, cv); closeModal();
+      Sess.start(code, net, cv, sid0); closeModal();
     });
-    nm.addEventListener('keydown', function (e) { if (e.key === 'Enter') $('#lab-go', modal).click(); });
     $('#lab-skip', modal).addEventListener('click', function () { try { sessionStorage.setItem('lab_skip', '1'); } catch (_) {} closeModal(); render(); });
   }
   Lab.openStart = openStart;
@@ -1044,11 +1037,12 @@
   /* mode intégré : la session suit la carte élève des sites « en mouvement » */
   function syncStudent() {
     var e = null; try { e = JSON.parse(localStorage.getItem('mv_eleve') || 'null'); } catch (_) {}
-    var cur = Sess.cur(), name = e && e.consent ? String(e.name || '').trim() : '';
-    if (!name) { if (cur) Sess.end(); return; }
-    if (cur && cur.name === name && cur.cls === clsClean(e.cls)) return;
+    var cur = Sess.cur();
+    if (!(e && e.consent)) { if (cur) Sess.end(); return; }
+    var mid = ''; try { mid = sessionStorage.getItem('mv_sid') || ''; if (!mid) { mid = 'mv' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); sessionStorage.setItem('mv_sid', mid); } } catch (_) { mid = newId(); }
+    if (cur && cur.id === mid && cur.cls === clsClean(e.cls)) return;
     if (cur) Sess.end();
-    Sess.start(name, true, e.cls || '');
+    Sess.start(alias(mid), true, e.cls || '', mid);
   }
   Lab.syncStudent = syncStudent;
   Lab.mount = function (el, id, title) {

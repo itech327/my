@@ -37,7 +37,7 @@ with sync_playwright() as p:
     pg.on('console', lambda m: csp.append(m.text) if 'Content Security Policy' in m.text or 'Refused to' in m.text else None)
     pg.route('**/*', lambda r: r.abort() if r.request.url.startswith('http') else r.continue_())
     pg.goto('file://' + os.path.join(ROOT, 'maths.html')); pg.wait_for_timeout(600)
-    pg.fill('#lab-name', XSS); pg.check('#lab-cons'); pg.click('#lab-go'); pg.wait_for_timeout(300)
+    pg.click('#lab-go'); pg.wait_for_timeout(300)
     # session altérée à la main dans localStorage (titre, question, ville, ip, nom)
     pg.evaluate("""(function(){var s=JSON.parse(localStorage.getItem('lab_cur'));var X='<img src=x onerror="window.__xss=1">';
       s.name=X;s.net={status:'ok',ip:X,city:X,country:X,isp:X,source:X};s.device.model=X;s.device.os=X;
