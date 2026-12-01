@@ -10,6 +10,7 @@ var CSS=`:root{--bg:#0d0b14;--surface:#161320;--surface-2:#1e1a2b;--line:#2f2942
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body)}
 body{max-width:520px;margin:0 auto;padding:0 14px 40px}
+@media(min-width:1200px){html{zoom:1.2}}@media(min-width:1700px){html{zoom:1.5}}@media(min-width:2400px){html{zoom:2}}
 button{font:inherit;color:inherit;cursor:pointer}
 .ar{font-family:var(--f-ar);direction:rtl;text-align:right;color:var(--muted);font-size:.95rem;line-height:1.7}
 header{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 75%,transparent);padding:14px 0 10px;display:flex;align-items:center;gap:10px}
@@ -111,7 +112,7 @@ input.num{width:100%;font:inherit;font-size:1.2rem;padding:11px 13px;border-radi
 .player .tr{height:6px;background:var(--line);border-radius:9px;margin:7px 0 3px;overflow:hidden;cursor:pointer}
 .player .tr b{display:block;height:100%;width:0;background:var(--lamp);border-radius:9px}
 .player .tm{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.player .er{display:none;font-size:.78rem;color:var(--coral)}
+.player .er{display:none;font-size:.78rem;color:var(--coral)}.player .er a{color:inherit}
 .player.err .er{display:block}
 .player.err .tm{display:none}
 .proto{font-size:.75rem;color:var(--muted);text-align:center;margin-top:18px}
@@ -168,7 +169,7 @@ var PLAY='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><pa
 var PAUSE='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="4" y="3" width="3.6" height="12" rx="1" fill="#241a00"/><rect x="10.4" y="3" width="3.6" height="12" rx="1" fill="#241a00"/></svg>';
 function listen(i){return '<div class="player" data-aud="'+i+'"><button class="pp" type="button" aria-label="Écouter Fanous">'+PLAY+'</button>'+
  '<div class="pi"><div class="lb">Écouter Fanous · <span>اسمع فانوس</span></div><div class="tr"><b></b></div>'+
- '<div class="tm">0:00</div><div class="er">Son indisponible pour le moment · الصوت غير متاح حاليا</div></div></div>'}
+ '<div class="tm">0:00</div><div class="er">Son indisponible sur cet appareil · الصوت غير متاح على هذا الجهاز · <a href="'+AUD[i]+'" target="_blank" rel="noopener">Ouvrir le fichier · افتح الملف</a></div></div></div>'}
 var snd={a:null,i:-1,el:null};
 function fmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
 function paint(){var el=snd.el,a=snd.a;if(!el||!a||!el.isConnected)return;

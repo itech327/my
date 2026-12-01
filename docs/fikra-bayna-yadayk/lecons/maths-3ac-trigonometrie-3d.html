@@ -39,6 +39,11 @@
   }
   @media (max-width:520px){.card{min-width:68px;padding:3px 6px}.card b{font-size:16px}.card small{font-size:12px}#notice{font-size:13.5px}}
 </style>
+<script>/* WebGL absent (TV, old browser): friendly message instead of a raw error */
+(function(){var ok=false;try{var c=document.createElement('canvas');ok=!!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){}
+if(ok)return;window.__noWebGL=1;document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='nogl';d.setAttribute('role','alert');
+d.style.cssText='position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;background:#1b1430;color:#fff;font:18px/1.6 system-ui,sans-serif;text-align:center';
+d.innerHTML='<div style="max-width:640px"><p dir="ltr" lang="fr" style="font-size:1.3em;margin:0 0 12px"><b>Cet appareil n’affiche pas la 3D.</b></p><p dir="rtl" lang="ar" style="margin:0 0 16px">هذا الجهاز لا يعرض الأبعاد الثلاثة.</p><p dir="ltr" lang="fr" style="margin:0 0 8px">Ouvre cette leçon sur un ordinateur, une tablette ou un téléphone récent, ou relie un ordinateur au téléviseur.</p><p dir="rtl" lang="ar" style="margin:0 0 20px">افتح هذا الدرس على حاسوب أو لوحة أو هاتف حديث، أو صِل حاسوبًا بالتلفاز.</p><p><a href="/" style="color:#ffd84d"><span dir="ltr" lang="fr">Retour aux leçons</span> · <span dir="rtl" lang="ar">الرجوع إلى الدروس</span></a></p></div>';document.body.appendChild(d)})})();</script>
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
 </script>
@@ -65,7 +70,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-window.addEventListener('error', e => { const el = document.getElementById('err'); el.style.display = 'block'; el.textContent = 'Error: ' + e.message; });
+window.addEventListener('error', e => { if (window.__noWebGL) return; const el = document.getElementById('err'); el.style.display = 'block'; el.textContent = 'Error: ' + e.message; });
 
 /* =========================================================
    Trigonométrie dans le triangle rectangle · 3e année collège (3AC).
