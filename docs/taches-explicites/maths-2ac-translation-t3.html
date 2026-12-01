@@ -159,7 +159,7 @@ const TASK = {
     tache: 3, total: 3,
     title: 'Somme de vecteurs : la relation de Chasles',
     titleAr: 'مجموع متجهتين: علاقة شال',
-    objective: 'AB + BC = AC : enchaîner deux translations sur un quadrillage revient à une seule.',
+    objective: 'AB + BC = AC : enchaîner deux translations revient à une seule ; on additionne les coordonnées.',
     objectiveAr: 'AB + BC = AC: تتابع إزاحتين على مرصوفة يعادل إزاحة واحدة.',
     footer: 'Tâche explicite originale de taalim.men : je me prépare, je regarde, nous faisons, je fais seul. Textes et valeurs originaux.'
   },
@@ -224,14 +224,16 @@ const TASK = {
     ],
   },
   practice: {
-    prompt: 'Sur un quadrillage, AB puis BC. Calcule le déplacement de AC.', newLabel: 'Nouveaux vecteurs',
+    prompt: 'Calcule la coordonnée demandée (repère orthonormé).', newLabel: 'Nouveaux vecteurs',
     levels: [
-      { label: 'Niveau 1 · Horizontal', make(R) { const a = R.int(-8, 8), b = R.int(-6, 6), c = R.int(-8, 8), d = R.int(-6, 6); if (!a || !c || !b || !d || a + c === a - c) return this.make(R);
-        return numQ({ text: `AB : ${mv(a, b)}. BC : ${mv(c, d)}. Déplacement horizontal de AC (droite +, gauche −) ?`, label: 'Horizontal', ans: a + c, traps: [[Math.abs(a) + Math.abs(c), 'sens'], [b + d, 'melange'], [a - c, 'sens']].filter(t => t[0] !== a + c), hint: `${N(a)} + ${N(c)}.` }); } },
-      { label: 'Niveau 2 · Vertical', make(R) { const a = R.int(-8, 8), b = R.int(-6, 6), c = R.int(-8, 8), d = R.int(-6, 6); if (!a || !c || !b || !d || b + d === b - d) return this.make(R);
-        return numQ({ text: `AB : ${mv(a, b)}. BC : ${mv(c, d)}. Déplacement vertical de AC (haut +, bas −) ?`, label: 'Vertical', ans: b + d, traps: [[Math.abs(b) + Math.abs(d), 'sens'], [a + c, 'melange'], [b - d, 'sens']].filter(t => t[0] !== b + d), hint: `${N(b)} + ${N(d)}.` }); } },
+      { label: 'Niveau 1 · Somme en coordonnées', make(R) { const a = R.int(-8, 8), b = R.int(-6, 6), c = R.int(-8, 8), d = R.int(-6, 6); if (!a || !c || !b || !d) return this.make(R);
+        const k = R.int(0, 1), ans = k ? b + d : a + c;
+        return numQ({ text: `Dans un repère : AB(${N(a)} ; ${N(b)}) et BC(${N(c)} ; ${N(d)}). ${k ? 'Ordonnée' : 'Abscisse'} du vecteur AC ?`, label: k ? 'y' : 'x', ans, traps: [[k ? a + c : b + d, 'melange'], [k ? b - d : a - c, 'sens'], [k ? Math.abs(b) + Math.abs(d) : Math.abs(a) + Math.abs(c), 'sens']].filter((t, i, A) => t[0] !== ans && A.findIndex(u => u[0] === t[0]) === i), hint: 'AB + BC = AC.' }); } },
+      { label: 'Niveau 2 · Image d’un point', make(R) { const x = R.int(-6, 6), y = R.int(-6, 6), a = R.int(-7, 7), b = R.int(-7, 7); if (!a || !b) return this.make(R);
+        const k = R.int(0, 1), ans = k ? y + b : x + a;
+        return numQ({ text: `M(${N(x)} ; ${N(y)}) et le vecteur u(${N(a)} ; ${N(b)}). M′ est l’image de M par la translation de vecteur u. ${k ? 'Ordonnée' : 'Abscisse'} de M′ ?`, label: k ? 'y′' : 'x′', ans, traps: [[k ? y - b : x - a, 'sens'], [k ? x + a : y + b, 'melange']].filter((t, i, A) => t[0] !== ans && A.findIndex(u => u[0] === t[0]) === i), hint: k ? `${N(y)} + ${N(b)}.` : `${N(x)} + ${N(a)}.` }); } },
       { label: 'Niveau 3 · Trois vecteurs', make(R) { const v = [R.int(-6, 6), R.int(-6, 6), R.int(-6, 6)]; if (v.includes(0)) return this.make(R); const s = v[0] + v[1] + v[2];
-        return numQ({ text: `Déplacements horizontaux : AB ${N(v[0])}, BC ${N(v[1])}, CD ${N(v[2])}. Horizontal de AD ?`, label: 'Horizontal', ans: s, traps: [[Math.abs(v[0]) + Math.abs(v[1]) + Math.abs(v[2]), 'sens'], [v[0] + v[1], 'chasles']].filter(t => t[0] !== s), hint: 'AB + BC + CD = AD.' }); } },
+        return numQ({ text: `Abscisses des vecteurs : AB ${N(v[0])}, BC ${N(v[1])}, CD ${N(v[2])}. Abscisse de AD ?`, label: 'x', ans: s, traps: [[Math.abs(v[0]) + Math.abs(v[1]) + Math.abs(v[2]), 'sens'], [v[0] + v[1], 'chasles']].filter((t, i, A) => t[0] !== s && A.findIndex(u => u[0] === t[0]) === i), hint: 'AB + BC + CD = AD.' }); } },
     ],
   },
   life: {
