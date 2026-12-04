@@ -1377,13 +1377,17 @@ M.chapter=function(c){
     s.appendChild(h('h3',null,l.title));
     if(l.intro)s.appendChild(h('p',null,l.intro));
     var body=h('div');s.appendChild(body);
-    try{l.build(body)}catch(err){body.appendChild(h('p',null,'Cette animation ne s’est pas chargée.'));if(window.console)console.error(c.id,err)}
+    /* construction différée : les exercices d'un chapitre ne sont créés qu'à sa première ouverture (page plus légère) */
+    (sec._lazy=sec._lazy||[]).push(function(){try{l.build(body)}catch(err){body.appendChild(h('p',null,'Cette animation ne s’est pas chargée.'));if(window.console)console.error(c.id,err)}});
     if(l.retenir)s.appendChild(h('div',{'class':'retenir'},'<h4>À retenir</h4>'+l.retenir.map(function(x){return '<p>'+x+'</p>'}).join('')));
     sec.appendChild(s);
   });
   $('#more').appendChild(sec);
 };
 
+function ensure(v){if(v&&v._lazy){var q=v._lazy;v._lazy=null;q.forEach(function(f){f()})}}
+M.ensure=ensure;
+window.addEventListener('beforeprint',function(){$$('.chapter.view').forEach(ensure)});
 function route(forced){
   var id=typeof forced==='string'?forced:decodeURIComponent((location.hash||'').slice(1)),target=null,inner=null;
   if(id&&id!=='home'){
@@ -1391,6 +1395,7 @@ function route(forced){
     if(el){target=el.closest('.view');inner=(el===target)?null:el}
   }
   if(!target)target=$('#home');
+  ensure(target);
   $$('.view').forEach(function(v){v.hidden=(v!==target)});
   if(target.id==='home'&&window.MMhome)window.MMhome();
   if(inner)inner.scrollIntoView();else window.scrollTo(0,0);
@@ -1420,6 +1425,7 @@ function toast(){
 M.print=function(ids,lessonId){
   var els=ids.map(function(i){return document.getElementById(i)}).filter(Boolean);
   if(!els.length)return;
+  els.forEach(function(e){ensure(e.closest('.view')||e)});
   clearPrint();
   els.forEach(function(e){e.classList.add('p-sel');$$('details',e).forEach(function(d){d.open=true})});
   if(lessonId){var le=document.getElementById(lessonId);if(le){le.classList.add('p-lesson');document.body.classList.add('one')}}

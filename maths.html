@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--gen:head-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com 'sha256-aF0q5wizOSNLPv0qv30RQe2pt6CV+is2zNH5923xYBY=' 'sha256-cY7WsatpgcJ39Qvr7bkyvCGMDzKgV+CJNQhPzrsIcCE=' 'sha256-cG3lcPB6Om9OGj/n6Zdt7iuVevvxSJ+ct4fYYZ8OQIc=' 'sha256-Fu26TPqAL3v784LMASoAy5DGUJ+jDgvptXFMCRt6Big=' 'sha256-I85HNJ1/Hx4vxlntaBICYdVdTN08oaT0OrL0Su5JBnM=' 'sha256-HL8rO9D1nEo864TEz81ZDH3VwLlQ4lQ1dui+y1+sruE=' 'sha256-7emgRwDF2v9oELg72oFYuImUsKWX/Dr1UPhfAXl5B6E=' 'sha256-o8dBdpHxLS2POmJ2kdxjicxyy6IMkS2Bdl/bUEeqBwg=' 'sha256-I9XQNk7JTJyFU9yQC7sPk9SNmwXwRJU8UMqfqaM2bpk=' 'sha256-1zHqWo8urnBeagByeEtFX/a8L87vslVNjSzQuVpxCFY=' 'sha256-GmF9WZWgsvFW+8eMIX+w949FuuL+3dfiiBrcmD/+ShI=' 'sha256-/KSERW3bi1o5uuBiBBFXgCm1kHr7BOBCZAoVNAGScsc=' 'sha256-t4FfauotcDNpGKxmjr1d+HfjARjOlcY16FwItel4AEg=' 'sha256-bTschY0GQf0aRuPtvE8z/D1xQO82+zm7hyfeMjPAhFk=' 'sha256-/CCZyJuBL8TsRedTGvGP1kVq+K4xDx+DB4by1cWshg8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://relay.taalim.men https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com 'sha256-aF0q5wizOSNLPv0qv30RQe2pt6CV+is2zNH5923xYBY=' 'sha256-MofBSoWDCpjKNx7gqXlID8tsgRz2+WUA27+ktipGNBc=' 'sha256-cG3lcPB6Om9OGj/n6Zdt7iuVevvxSJ+ct4fYYZ8OQIc=' 'sha256-Fu26TPqAL3v784LMASoAy5DGUJ+jDgvptXFMCRt6Big=' 'sha256-I85HNJ1/Hx4vxlntaBICYdVdTN08oaT0OrL0Su5JBnM=' 'sha256-HL8rO9D1nEo864TEz81ZDH3VwLlQ4lQ1dui+y1+sruE=' 'sha256-7emgRwDF2v9oELg72oFYuImUsKWX/Dr1UPhfAXl5B6E=' 'sha256-o8dBdpHxLS2POmJ2kdxjicxyy6IMkS2Bdl/bUEeqBwg=' 'sha256-I9XQNk7JTJyFU9yQC7sPk9SNmwXwRJU8UMqfqaM2bpk=' 'sha256-1zHqWo8urnBeagByeEtFX/a8L87vslVNjSzQuVpxCFY=' 'sha256-GmF9WZWgsvFW+8eMIX+w949FuuL+3dfiiBrcmD/+ShI=' 'sha256-/KSERW3bi1o5uuBiBBFXgCm1kHr7BOBCZAoVNAGScsc=' 'sha256-t4FfauotcDNpGKxmjr1d+HfjARjOlcY16FwItel4AEg=' 'sha256-bTschY0GQf0aRuPtvE8z/D1xQO82+zm7hyfeMjPAhFk=' 'sha256-/CCZyJuBL8TsRedTGvGP1kVq+K4xDx+DB4by1cWshg8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://relay.taalim.men https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="دروس الرياضيات للسنوات الأولى والثانية والثالثة إعدادي برسوم متحركة وملخصات بالعربية وتمارين حسب المستوى. Mathématiques du collège (1re, 2e et 3e année) avec figures animées, résumés en arabe et exercices par niveaux.">
 <link rel="canonical" href="https://taalim.men/maths">
@@ -1392,13 +1392,17 @@ M.chapter=function(c){
     s.appendChild(h('h3',null,l.title));
     if(l.intro)s.appendChild(h('p',null,l.intro));
     var body=h('div');s.appendChild(body);
-    try{l.build(body)}catch(err){body.appendChild(h('p',null,'Cette animation ne s’est pas chargée.'));if(window.console)console.error(c.id,err)}
+    /* construction différée : les exercices d'un chapitre ne sont créés qu'à sa première ouverture (page plus légère) */
+    (sec._lazy=sec._lazy||[]).push(function(){try{l.build(body)}catch(err){body.appendChild(h('p',null,'Cette animation ne s’est pas chargée.'));if(window.console)console.error(c.id,err)}});
     if(l.retenir)s.appendChild(h('div',{'class':'retenir'},'<h4>À retenir</h4>'+l.retenir.map(function(x){return '<p>'+x+'</p>'}).join('')));
     sec.appendChild(s);
   });
   $('#more').appendChild(sec);
 };
 
+function ensure(v){if(v&&v._lazy){var q=v._lazy;v._lazy=null;q.forEach(function(f){f()})}}
+M.ensure=ensure;
+window.addEventListener('beforeprint',function(){$$('.chapter.view').forEach(ensure)});
 function route(forced){
   var id=typeof forced==='string'?forced:decodeURIComponent((location.hash||'').slice(1)),target=null,inner=null;
   if(id&&id!=='home'){
@@ -1406,6 +1410,7 @@ function route(forced){
     if(el){target=el.closest('.view');inner=(el===target)?null:el}
   }
   if(!target)target=$('#home');
+  ensure(target);
   $$('.view').forEach(function(v){v.hidden=(v!==target)});
   if(target.id==='home'&&window.MMhome)window.MMhome();
   if(inner)inner.scrollIntoView();else window.scrollTo(0,0);
@@ -1435,6 +1440,7 @@ function toast(){
 M.print=function(ids,lessonId){
   var els=ids.map(function(i){return document.getElementById(i)}).filter(Boolean);
   if(!els.length)return;
+  els.forEach(function(e){ensure(e.closest('.view')||e)});
   clearPrint();
   els.forEach(function(e){e.classList.add('p-sel');$$('details',e).forEach(function(d){d.open=true})});
   if(lessonId){var le=document.getElementById(lessonId);if(le){le.classList.add('p-lesson');document.body.classList.add('one')}}
