@@ -12,12 +12,6 @@
   if (LEVELS.indexOf(lv) < 0) lv = LEVELS[0];
   var NAMES = { '1': '1AC · السنة الأولى', '2': '2AC · السنة الثانية', '3': '3AC · السنة الثالثة' };
 
-  var top = H('div', 'card', '<div class="eyebrow">Ma carte élève</div><p class="small">Avec ta carte, tes séries sont envoyées à ton enseignant. Sans carte, elles restent sur cet appareil.</p>', main);
-  MV.eleveCard(top, function () { Lab.syncStudent(); });
-  var wk = H('div', 'card', '<div class="eyebrow">Défi de la semaine · تحدي الأسبوع</div><p class="small">10 questions de tous les chapitres, les mêmes pour toute la classe cette semaine.</p>', main);
-  var wkBtn = H('button', 'btn', 'Ouvrir le défi de la semaine ▶', wk), wkBox = H('div', 'lab-host', '', wk);
-  wkBtn.onclick = function () { wkBtn.remove(); Lab.mountWeek(wkBox); };
-
   var seg = H('div', 'seg', '', H('div', 'card', '<div class="eyebrow">Mon niveau</div>', main));
   var list = H('div', '', '', main), open = null;
   LEVELS.forEach(function (k) {
@@ -40,4 +34,11 @@
     });
   }
   draw();
+  var wk = H('div', 'card', '<div class="eyebrow">Défi de la semaine · تحدي الأسبوع</div><p class="small">10 questions de tous les chapitres, les mêmes pour toute la classe cette semaine.</p>', main);
+  var wkBtn = H('button', 'btn', 'Ouvrir le défi de la semaine ▶', wk), wkBox = H('div', 'lab-host', '', wk);
+  wkBtn.onclick = function () { wkBtn.remove(); Lab.mountWeek(wkBox); };
+
+  /* la carte élève est facultative : repliée sous les défis */
+  var det = H('details', 'card carte', '<summary><b>Ma carte élève</b> <span class="ar">بطاقتي، اختيارية</span></summary><p class="small">Avec ta carte, tes séries sont envoyées à ton enseignant. Sans carte, elles restent sur cet appareil.</p>', main);
+  MV.eleveCard(det, function () { Lab.syncStudent(); });
 })();
