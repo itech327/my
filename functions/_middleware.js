@@ -80,33 +80,36 @@ function page(state) {
 <title>Espace pilote · taalim.men Pro</title>
 <link href="/fonts/fonts.css" rel="stylesheet">
 <style>
-:root{--paper:#F2F5F7;--grid:#DCE3EA;--ink:#13233A;--mute:#55667A;--maths:#2D55D6;--bad:#B3261E;--panel:#fff}
+:root{--bg:#0d0b14;--panel:#161320;--panel2:#1e1a2b;--line:#2f2942;--ink:#f2eff9;--mute:#aaa3bf;--pink:#e371cb;--lav:#9b92dc;--teal:#6ccdb6;--bad:#ff8a7a;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
-body{font:16px/1.55 "IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);background:var(--paper);
- background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;display:grid;place-items:center;min-height:100vh;padding:24px}
-main{width:min(440px,100%);background:var(--panel);border:1px solid var(--grid);border-radius:4px;padding:36px 32px;box-shadow:0 1px 0 var(--grid),0 24px 48px -32px rgba(19,35,58,.35)}
-.mark{font:700 15px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;margin:0 0 36px}
+body{font:16px/1.55 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+main{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px 26px;position:relative;overflow:hidden}
+main::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--pink),var(--lav) 50%,var(--teal))}
+.mark{font:700 15px/1 Figtree,sans-serif;display:flex;align-items:center;gap:10px;margin:0 0 28px;color:var(--ink);text-decoration:none}
 .mark svg{flex:none}
-h1{font:700 40px/1.02 "Bricolage Grotesque",sans-serif;letter-spacing:-.025em;margin:0 0 6px}
-.ar{font:500 20px/1.4 "IBM Plex Sans Arabic",sans-serif;color:var(--mute);margin:0 0 20px;text-align:right}
-p{margin:0 0 26px;color:var(--mute);max-width:36ch}
-label{display:flex;justify-content:space-between;font-weight:600;font-size:14px;margin-bottom:8px}label span{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:500;color:var(--mute)}
-.field{display:flex;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden;background:#fff}
-input{flex:1;min-width:0;border:0;padding:14px 14px;font:500 18px/1 "IBM Plex Sans",monospace;letter-spacing:.08em;color:var(--ink);background:transparent}
-input:focus{outline:none}.field:focus-within{box-shadow:0 0 0 3px rgba(45,85,214,.25);border-color:var(--maths)}
+h1{font:700 34px/1.05 Figtree,sans-serif;margin:0 0 4px}
+.ar{font:700 19px/1.4 Cairo,sans-serif;color:var(--mute);margin:0 0 18px;text-align:right}
+p{margin:0 0 22px;color:var(--mute)}
+label{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:8px}label span{font-family:Cairo,sans-serif;font-weight:600;color:var(--mute)}
+.field{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel2)}
+input{flex:1;min-width:0;border:0;padding:14px;font:500 18px/1 Figtree,monospace;letter-spacing:.08em;color:var(--ink);background:transparent}
+input:focus{outline:none}.field:focus-within{border-color:var(--lav);box-shadow:0 0 0 3px rgba(155,146,220,.25)}
 input[aria-invalid=true]{color:var(--bad)}
-button{border:0;background:var(--ink);color:#fff;font:600 16px/1 "IBM Plex Sans",sans-serif;padding:0 22px;cursor:pointer}
-button:hover{background:var(--maths)}button:focus-visible{outline:3px solid var(--maths);outline-offset:-3px}
-.msg{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--bad);background:#FBEDEC;color:var(--bad);font-size:14px}
-.msg span{display:block;font-family:"IBM Plex Sans Arabic",sans-serif;text-align:right;margin-top:4px}
-footer{margin-top:30px;font-size:13px;color:var(--mute)}footer a{color:var(--ink)}
-@media(max-width:420px){main{padding:28px 22px}h1{font-size:34px}}
+button{border:0;background:var(--lav);color:#0d0b14;font:700 16px/1 Figtree,sans-serif;padding:0 20px;cursor:pointer}
+button:hover{background:var(--pink)}button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.msg{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--bad);background:#2a1620;color:var(--bad);font-size:14px;border-radius:0 10px 10px 0}
+.msg span{display:block;font-family:Cairo,sans-serif;text-align:right;margin-top:4px}
+
+.school{margin:22px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:14px}.school a{color:var(--ink)}.school span{display:block;font-family:Cairo,sans-serif;text-align:right;margin-top:2px}
+footer{margin-top:22px;font-size:13px;color:var(--mute)}footer a{color:var(--ink)}
+@media(max-width:420px){main{padding:26px 20px}h1{font-size:30px}}
 </style></head><body><main>
-  <div class="mark"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 18 L20 4" stroke="#2D55D6" stroke-width="2.4" stroke-linecap="round"/><path d="M2 6 L20 16" stroke="#13233A" stroke-width="2.4" stroke-linecap="round"/><circle cx="11.6" cy="10.6" r="2.6" fill="#fff" stroke="#13233A" stroke-width="1.6"/></svg>taalim.men Pro</div>
+  <a class="mark" href="https://taalim.men/"><svg width="30" height="20" viewBox="0 0 48 32" aria-hidden="true"><path d="M4 26Q24 -6 44 26" fill="none" stroke="#9b92dc" stroke-width="2.6" stroke-linecap="round"/><circle cx="10" cy="17.8" r="3.6" fill="#e371cb"/><circle cx="24" cy="10" r="3.6" fill="#9b92dc"/><circle cx="38" cy="17.8" r="3.6" fill="#6ccdb6"/></svg>taalim.men Pro</a>
   <h1>Espace pilote</h1>
   <p class="ar" lang="ar" dir="rtl">فضاء التجربة</p>
   <p>Les leçons « Le concept en main » de la classe pilote. Entre le code donné par ton professeur.</p>${form}
   ${msg ? `<div class="msg" id="err" role="alert">${msg[0]}<span lang="ar" dir="rtl">${msg[1]}</span></div>` : ''}
+  <p class="school">Établissement intéressé par le pilote ? <a href="mailto:teknoo@hotmail.fr?subject=taalim.men%20Pro">Écrire au responsable</a><span lang="ar" dir="rtl">مؤسسة مهتمة بالتجربة؟ راسل المسؤول.</span></p>
   <footer>Aucun nom n'est demandé. Le code reste valable 30 jours sur cet appareil. <a href="/confidentialite">Confidentialité · الخصوصية</a></footer>
 </main></body></html>`;
 }
