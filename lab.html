@@ -118,7 +118,7 @@ const VI = '#a58bff', OR = '#ffa24a', TE = '#4fe3c1', RD = '#ff5c7a', GR = '#3dd
 const RENDER = /[?&]render=1/.test(location.search); if (RENDER) document.documentElement.classList.add('render');
 const tex = (s, size, color) => { const d = document.createElement('span'); d.style.cssText = `font-size:${size}px;${color ? 'color:' + color : ''}`; d.innerHTML = katex.renderToString(s, { throwOnError: false }); return d; };
 const texs = (s) => katex.renderToString(s, { throwOnError: false });
-const isoAr = (str) => str.replace(/[A-Za-z0-9²+=×()−]+(?:\s*[=+×−]\s*[A-Za-z0-9²()]+)*/g, (m) => `<span dir="ltr" style="unicode-bidi:isolate;display:inline-block">${m}</span>`);
+const isoAr = (str) => str.replace(/(^|\s)و(?=[A-Za-z0-9(])/g, '$1و ').replace(/[A-Za-z0-9²+=×()−]+(?:\s*[=+×−]\s*[A-Za-z0-9²()]+)*/g, (m) => `<span dir="ltr" style="unicode-bidi:isolate;display:inline-block">${m}</span>`);
 const safe = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } } };
 
 // ---------- mise à l'échelle ----------
@@ -305,7 +305,7 @@ function cinema(t) {
   const k = (x) => easeOut(x); // éléments de formule
   f_t.style.opacity = k((t - 25.8) / .5); f_eq.style.opacity = k((t - 26.4) / .4); f_a.style.opacity = k((t - 26.8) / .4); f_p1.style.opacity = k((t - 27.2) / .3); f_b.style.opacity = k((t - 27.6) / .4); f_p2.style.opacity = k((t - 28.0) / .3); f_c.style.opacity = k((t - 28.3) / .4); f_lab.style.opacity = k((t - 28.5) / .5);
   [f_a, f_b, f_c].forEach((d, i) => { d.style.transform = `translate(-50%,-50%) scale(${.7 + .3 * back(prog(t, [26.8, 27.6, 28.3][i], .5))})`; });
-  const ci = CAP.findIndex((c) => t >= c[2] && t < c[3]); if (ci !== capIdx) { capIdx = ci; if (ci >= 0) { $('cAr').innerHTML = CAP[ci][0].replace(/([A-Za-z0-9²+=×()]+(?:\s*[A-Za-z0-9²+=×()]+)*)/g, '<span dir="ltr" style="unicode-bidi:isolate;display:inline-block">$1</span>'); $('cFr').textContent = CAP[ci][1]; } }
+  const ci = CAP.findIndex((c) => t >= c[2] && t < c[3]); if (ci !== capIdx) { capIdx = ci; if (ci >= 0) { $('cAr').innerHTML = isoAr(CAP[ci][0]); $('cFr').textContent = CAP[ci][1]; } }
   if (ci >= 0) { const c = CAP[ci], e = easeOut((t - c[2]) / .45), x = easeOut((t - c[3] + .35) / .35); $('cap').style.opacity = e * (1 - x); $('cap').style.transform = `translateY(${(1 - e) * 14}px)`; } else $('cap').style.opacity = 0;
   // défi preview
   if (t >= 36) { $('qsub').textContent = ''; $('q').firstChild.innerHTML = texs('(4+1)^2\\;\\overset{?}{=}\\;4^2+1^2'); } else { $('q').firstChild.innerHTML = texs('(a+b)^2\\;\\overset{?}{=}\\;a^2+b^2'); $('qsub').textContent = ''; }
