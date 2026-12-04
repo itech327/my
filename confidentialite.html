@@ -65,9 +65,9 @@ a.card .ar{font-size:15px;color:var(--lav)}
 
   <div class="box">
     <p><b>3. Résumé envoyé à l’enseignant (sans ton nom)</b></p>
-    <p>Si l’enseignant a activé les alertes, un court résumé sans ton nom est envoyé : un code d’élève (par exemple « Élève 7K2F », affiché dans ton rapport), le chapitre, le niveau et le score. Ni ton prénom, ni ton appareil, ni ta ville ne sont envoyés. Le résumé passe par un relais personnel vers la messagerie Telegram de l’enseignant. Une visite anonyme (page, heure et pays, sans nom ni IP) peut aussi être signalée. Aucun résumé n’est envoyé sans accord.</p>
+    <p>Si l’enseignant a activé les alertes, un court résumé sans ton nom est envoyé : un code d’élève (par exemple « Élève 7K2F », affiché dans ton rapport), le chapitre, le niveau et le score. Ni ton prénom, ni ton appareil, ni ta ville ne sont envoyés. Le résumé passe par un relais (un programme Cloudflare, relay.taalim.men) vers la messagerie Telegram de l’enseignant, où il reste jusqu’à ce que l’enseignant l’efface. Une visite anonyme (page, heure et pays, sans nom ni IP) peut aussi être signalée. Ton accord, c’est le bouton « Commencer » : avec « Sans session » ou « Ne plus envoyer », aucun résumé n’est envoyé.</p>
     <p>Ces résultats (code d’élève, code de classe facultatif, scores) sont aussi gardés 60 jours dans un tableau de bord privé, accessible à l’enseignant seul après connexion. Ton adresse IP n’y est pas gardée. Le code de classe est donné par l’enseignant.</p>
-    <p class="ar" lang="ar" dir="rtl">إذا فعّل الأستاذ التنبيهات يُرسل ملخص قصير بدون اسمك: رمز تلميذ (مثل «Élève 7K2F» يظهر في تقريرك) والفصل والمستوى والنتيجة. لا يُرسل اسمك ولا جهازك ولا مدينتك. يمر الملخص عبر وسيط شخصي إلى تطبيق Telegram الخاص بالأستاذ. وقد تُرسل أيضًا إشارة زيارة مجهولة (الصفحة والوقت والبلد فقط). لا يُرسل أي ملخص بدون موافقتك.</p>
+    <p class="ar" lang="ar" dir="rtl">إذا فعّل الأستاذ التنبيهات يُرسل ملخص قصير بدون اسمك: رمز تلميذ (مثل «Élève 7K2F» يظهر في تقريرك) والفصل والمستوى والنتيجة. لا يُرسل اسمك ولا جهازك ولا مدينتك. يمر الملخص عبر وسيط (برنامج على Cloudflare، relay.taalim.men) إلى تطبيق Telegram الخاص بالأستاذ، ويبقى هناك حتى يحذفه الأستاذ. وقد تُرسل أيضًا إشارة زيارة مجهولة (الصفحة والوقت والبلد فقط). موافقتك هي زر «Commencer»: مع «Sans session» أو «Ne plus envoyer» لا يُرسل أي ملخص.</p>
     <p class="ar" lang="ar" dir="rtl">تُحفظ هذه النتائج (رمز التلميذ، رمز القسم الاختياري، النقط) أيضًا مدة 60 يومًا في لوحة خاصة لا يدخلها إلا الأستاذ بعد تسجيل الدخول. لا يُحفظ عنوان IP هناك. رمز القسم يعطيه الأستاذ.</p>
   </div>
 
@@ -85,8 +85,10 @@ a.card .ar{font-size:15px;color:var(--lav)}
 
   <div class="box">
     <p><b>6. Hébergement</b></p>
-    <p>Le site est servi par un hébergeur de pages statiques. Comme tout serveur web, celui-ci peut conserver des journaux techniques (adresse IP, date, page demandée) selon ses propres règles.</p>
-    <p class="ar" lang="ar" dir="rtl">يُقدَّم الموقع من مستضيف صفحات ثابتة. وكأي خادم ويب قد يحتفظ بسجلات تقنية (عنوان IP، التاريخ، الصفحة) وفق سياسته الخاصة.</p>
+    <p>Le site, le relais et le tableau de bord (base de données D1) sont hébergés par Cloudflare, et les alertes arrivent dans Telegram. Les serveurs de ces deux services sont situés hors du Maroc. Comme tout serveur web, Cloudflare peut conserver des journaux techniques (adresse IP, date, page demandée) selon ses propres règles.</p>
+    <p>Pour bloquer les robots, Cloudflare vérifie le navigateur (Cloudflare Turnstile et protection contre les robots) : ces vérifications lisent des signaux techniques du navigateur, ne servent pas à la publicité et ne reçoivent ni ton nom, ni tes réponses.</p>
+    <p class="ar" lang="ar" dir="rtl">الموقع والوسيط ولوحة الأستاذ (قاعدة بيانات D1) مستضافة عند Cloudflare، والتنبيهات تصل إلى Telegram. خوادم هاتين الخدمتين خارج المغرب. وكأي خادم ويب قد تحتفظ Cloudflare بسجلات تقنية (عنوان IP، التاريخ، الصفحة) وفق سياستها الخاصة.</p>
+    <p class="ar" lang="ar" dir="rtl">لصدّ الروبوتات تتحقق Cloudflare من المتصفح (Cloudflare Turnstile والحماية من الروبوتات): هذا الفحص يقرأ إشارات تقنية من المتصفح، ولا يُستعمل للإعلانات، ولا يصله اسمك ولا إجاباتك.</p>
   </div>
 
   <div class="box">
