@@ -34,7 +34,7 @@ async function validPass(request, code) {
 
 export async function onRequest({ request, env, next }) {
   const url = new URL(request.url);
-  if (url.pathname === '/robots.txt') return next();
+  if (url.pathname === '/robots.txt' || url.pathname === '/confidentialite' || url.pathname === '/confidentialite.html' || url.pathname.startsWith('/fonts/')) return next();
 
   const code = env.PRO_CODE;
   if (!code || code.length < 8) return new Response(page('closed'), { status: 503, headers: HTML_HEADERS });
@@ -78,8 +78,7 @@ function page(state) {
       </form>`;
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Espace pilote · taalim.men Pro</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<link href="/fonts/fonts.css" rel="stylesheet">
 <style>
 :root{--paper:#F2F5F7;--grid:#DCE3EA;--ink:#13233A;--mute:#55667A;--maths:#2D55D6;--bad:#B3261E;--panel:#fff}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
@@ -100,7 +99,7 @@ button{border:0;background:var(--ink);color:#fff;font:600 16px/1 "IBM Plex Sans"
 button:hover{background:var(--maths)}button:focus-visible{outline:3px solid var(--maths);outline-offset:-3px}
 .msg{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--bad);background:#FBEDEC;color:var(--bad);font-size:14px}
 .msg span{display:block;font-family:"IBM Plex Sans Arabic",sans-serif;text-align:right;margin-top:4px}
-footer{margin-top:30px;font-size:13px;color:var(--mute)}
+footer{margin-top:30px;font-size:13px;color:var(--mute)}footer a{color:var(--ink)}
 @media(max-width:420px){main{padding:28px 22px}h1{font-size:34px}}
 </style></head><body><main>
   <div class="mark"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 18 L20 4" stroke="#2D55D6" stroke-width="2.4" stroke-linecap="round"/><path d="M2 6 L20 16" stroke="#13233A" stroke-width="2.4" stroke-linecap="round"/><circle cx="11.6" cy="10.6" r="2.6" fill="#fff" stroke="#13233A" stroke-width="1.6"/></svg>taalim.men Pro</div>
@@ -108,6 +107,6 @@ footer{margin-top:30px;font-size:13px;color:var(--mute)}
   <p class="ar" lang="ar" dir="rtl">فضاء التجربة</p>
   <p>Les leçons « Le concept en main » de la classe pilote. Entre le code donné par ton professeur.</p>${form}
   ${msg ? `<div class="msg" id="err" role="alert">${msg[0]}<span lang="ar" dir="rtl">${msg[1]}</span></div>` : ''}
-  <footer>Aucun nom n'est demandé. Le code reste valable 30 jours sur cet appareil.</footer>
+  <footer>Aucun nom n'est demandé. Le code reste valable 30 jours sur cet appareil. <a href="/confidentialite">Confidentialité · الخصوصية</a></footer>
 </main></body></html>`;
 }
