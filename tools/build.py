@@ -102,6 +102,9 @@ DESC = {
  'svt.html': ('علوم الحياة والأرض: تمارين وتحديات | SVT · exercices et défis',
                 'دروس علوم الحياة والأرض للسنة الثالثة إعدادي: التغذية والصحة، برسوم متحركة وملخصات بالعربية. Sciences de la vie et de la Terre, 3e année du collège : nutrition et santé, figures animées et résumés en arabe.',
                 'svt'),
+ 'taches.html': ('مهام صريحة في الرياضيات | Tâches explicites · maths',
+                'مهام موجّهة لكل درس في الرياضيات من السنة الأولى إلى الثالثة إعدادي: أستعد، نجرب معاً، أتمرن، أتحقق. Tâches guidées pour chaque leçon de maths du collège.',
+                'maths'),
  'confidentialite.html': ('بياناتك | Confidentialité · Cours en mouvement',
                 'ما البيانات التي تُسجَّل وأين تبقى وما الذي لا يُفعل أبداً. Quelles données sont enregistrées, où elles restent et ce qui n’est jamais fait.',
                 'default'),
@@ -221,7 +224,7 @@ if ABOUT_CONTACT:
             '    <p class="ar" lang="ar" dir="rtl">لأي سؤال أو خطأ أو طلب يخص بيانات تلميذ (الاطلاع أو التصحيح أو الحذف): ' + ABOUT_CONTACT + '</p>\n  </div>')
 _ap = re.sub(r'<!--about:contact-->(?:.*?<!--/about:contact-->)?', '<!--about:contact-->' + _blk + '<!--/about:contact-->', _ap, flags=re.S)
 wr('a-propos.html', _ap)
-for name in ['index.html', 'maths.html', 'physique-chimie.html', 'svt.html', 'confidentialite.html', 'a-propos.html', 'teacher.html']:
+for name in ['index.html', 'maths.html', 'physique-chimie.html', 'svt.html', 'taches.html', 'confidentialite.html', 'a-propos.html', 'teacher.html']:
     h = harden(name, rd(name)); wr(name, h)
     c = csp_for(h, True, name != 'teacher.html')
     paths = ['/', '/index.html'] if name == 'index.html' else ['/' + name, '/' + name[:-5]]
