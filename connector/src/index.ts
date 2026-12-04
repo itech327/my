@@ -40,6 +40,11 @@ const VOICES = {
   younes: { name: 'يونس', gender: 'male', prebuilt: 'Charon', backup: { speaker: 'M1', name: 'إدريس' } },
   // a young, light voice for advice to students; one designed voice for both modes
   akram: { name: 'أكرم', gender: 'male', prebuilt: 'Puck', backup: { speaker: 'M1', name: 'إدريس' }, designed: 'akram' },
+  // 2026-12-04: four distinctive designed voices (one designed voice for both modes, like akram)
+  hakim: { name: 'حكيم', gender: 'male', prebuilt: 'Algenib', backup: { speaker: 'M1', name: 'إدريس' }, designed: 'hakim' },
+  salma: { name: 'سلمى', gender: 'female', prebuilt: 'Gacrux', backup: { speaker: 'F1', name: 'هند' }, designed: 'salma' },
+  ilyas: { name: 'إلياس', gender: 'male', prebuilt: 'Fenrir', backup: { speaker: 'M1', name: 'إدريس' }, designed: 'ilyas' },
+  rawi: { name: 'الراوي', gender: 'male', prebuilt: 'Enceladus', backup: { speaker: 'M1', name: 'إدريس' }, designed: 'rawi' },
 } as const;
 
 // When Google refuses (quota 429, overload 5xx), the free voice of the same gender
@@ -87,7 +92,7 @@ function buildServer(env: Env, origin: string): McpServer {
       + 'Write Darija text in Arabic letters. Maximum 2000 characters.',
     inputSchema: {
       text: z.string().min(1).max(2000).describe('The text to speak, in Arabic letters'),
-      voice: z.enum(['nour', 'younes', 'akram']).default('younes').describe('nour (female), younes (male), akram (young male, light voice, for advice to students)'),
+      voice: z.enum(['nour', 'younes', 'akram', 'hakim', 'salma', 'ilyas', 'rawi']).default('younes').describe('nour (female), younes (male), akram (young male, light voice, for advice to students), hakim (calm older male teacher, deep), salma (warm husky female), ilyas (energetic young male, quiz host), rawi (soft low male storyteller)'),
       mode: z.enum(['darija', 'fusha']).default('darija'),
       delivery: z.enum(DELIVERIES.map((d) => d.id) as [DeliveryId, ...DeliveryId[]]).default('conversational')
         .describe('conversational, ad, radio, story or service'),
