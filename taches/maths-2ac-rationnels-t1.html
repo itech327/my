@@ -4,38 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tâche explicite</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 /* STYLE:BEGIN · Le concept en main · engine v1.3 · do not edit in a lesson */
-:root{color-scheme:light dark;--bg:#FBFAF6;--ink:#1b2440;--soft:#5d647a;--card:#fff;--line:#dcd8cb;--glow-text:#9a5800;--heat-text:#c42a12;--blue:#2f5bd3;--ok:#1f7a4d;--bad:#c0392b;--glow:#f5a300;--heat:#ff4b2b}
-/* dark: plain variables, no light-dark(), so older TV and tablet browsers keep every colour */
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11151e;--ink:#ebe7db;--soft:#a3a9bb;--card:#191e2a;--line:#2c3243;--glow-text:#f5a300;--heat-text:#ff6b4b;--blue:#86a8ff;--ok:#5fd39a;--bad:#ff7b6b}}
-:root[data-theme=dark]{--bg:#11151e;--ink:#ebe7db;--soft:#a3a9bb;--card:#191e2a;--line:#2c3243;--glow-text:#f5a300;--heat-text:#ff6b4b;--blue:#86a8ff;--ok:#5fd39a;--bad:#ff7b6b}
+:root{color-scheme:dark light;--bg:#0d0b14;--ink:#f2eff9;--soft:#aaa3bf;--card:#161320;--line:#2f2942;--glow-text:#f5c26b;--heat-text:#b9b2ec;--blue:#e371cb;--ok:#6ccdb6;--bad:#f27b60;--glow:#f5c26b;--heat:#f27b60}
+/* identité taalim.men : sombre par défaut ; clair si l’appareil le demande. Variables simples, sans light-dark(), pour les télés */
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f7f5fb;--ink:#1d1830;--soft:#5b5470;--card:#fff;--line:#ddd7ea;--glow-text:#8a5a00;--heat-text:#6a5fc4;--blue:#c2409f;--ok:#2f9c84;--bad:#c0452c}}
+:root[data-theme=light]{--bg:#f7f5fb;--ink:#1d1830;--soft:#5b5470;--card:#fff;--line:#ddd7ea;--glow-text:#8a5a00;--heat-text:#6a5fc4;--blue:#c2409f;--ok:#2f9c84;--bad:#c0452c}
+:root[data-theme=dark]{--bg:#0d0b14;--ink:#f2eff9;--soft:#aaa3bf;--card:#161320;--line:#2f2942;--glow-text:#f5c26b;--heat-text:#b9b2ec;--blue:#e371cb;--ok:#6ccdb6;--bad:#f27b60}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
 .wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
-h1,h2,h3,.hand{font-family:Kalam,"Comic Sans MS",cursive;font-weight:700;line-height:1.1;margin:0}
+h1,h2,h3,.hand{font-family:Figtree,system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0}
 h1{font-size:clamp(30px,6vw,44px)}h2{font-size:26px;margin:2px 0 8px}h3{font-size:20px;margin:12px 0 6px}
 p{margin:6px 0}
-.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:right;color:var(--soft);font-size:17px;margin:4px 0}
-.num{font:700 15px Kalam,cursive;color:var(--soft)}
+.ar{font-family:Cairo,"Segoe UI",Tahoma,sans-serif;direction:rtl;text-align:right;color:var(--soft);font-size:17px;margin:4px 0}
+.num{font:700 15px Figtree,system-ui,sans-serif;color:var(--soft)}
 .note{font-size:13px;color:var(--soft)}
 header{padding:20px 0 6px}
 .steps{position:sticky;top:0;z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
 .steps .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
-.steps button{flex:none;min-height:36px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 14px "Atkinson Hyperlegible",sans-serif;padding:0 10px;cursor:pointer}
+.steps button{flex:none;min-height:36px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 14px Figtree,sans-serif;padding:0 10px;cursor:pointer}
 .steps button.done{border-color:var(--ok);color:var(--ok)}
 .steps button.cur{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .steps button:disabled{opacity:.45;cursor:default}
 section.moment{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:16px 0;scroll-margin-top:60px}
 section.moment[hidden]{display:none}
-button.b{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button.b{font:700 16px Figtree,sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
 button.b.primary{background:var(--ink);color:var(--bg)}
 button.b:disabled{opacity:.4;cursor:default}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.opts button{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.opts button{font:700 16px Figtree,sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
 .opts button.pick{border-color:var(--blue);background:var(--card);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
 .opts button:disabled{cursor:default}
 .q{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
@@ -45,13 +47,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
 .card{border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center}
 .card small{display:block;color:var(--soft);font-size:13px}
-.card b{font:700 20px Kalam,cursive;white-space:nowrap}
+.card b{font:700 20px Figtree,system-ui,sans-serif;white-space:nowrap}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 20px}
 label{display:block;font-weight:700}
 label span{font-weight:400;color:var(--soft);white-space:nowrap}
 input[type=range]{width:100%;height:40px;accent-color:var(--blue)}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
-.seg button{min-height:40px;padding:4px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.seg button{min-height:40px;padding:4px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Figtree,sans-serif;cursor:pointer}
 .seg button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .bars{display:grid;gap:4px;margin-top:6px;font-size:14px}
 .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
@@ -65,24 +67,24 @@ th:first-child,td:first-child{text-align:left}
 .missions li::before{content:"";position:absolute;left:0;top:7px;width:18px;height:18px;border:2px solid var(--line);border-radius:5px}
 .missions li.ok::before{border-color:var(--ok);background:var(--ok)}
 .rule{border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px;margin:8px 0}
-.formula{font:700 clamp(24px,6vw,34px) Kalam,cursive;margin:4px 0}
+.formula{font:700 clamp(24px,6vw,34px) Figtree,system-ui,sans-serif;margin:4px 0}
 .flapw{position:relative;margin-top:8px;border-radius:12px;overflow:hidden;min-height:140px}
 .proof{padding:12px;border:1.5px dashed var(--line);border-radius:12px}
-.flap{position:absolute;inset:0;width:100%;border-radius:12px;border:2px solid var(--ink);background:var(--card);background:repeating-linear-gradient(135deg,var(--card) 0 10px,color-mix(in srgb,var(--line) 70%,var(--card)) 10px 12px);transform-origin:top;transition:transform .7s,opacity .7s;font:700 19px Kalam,cursive;color:var(--ink);cursor:pointer}
+.flap{position:absolute;inset:0;width:100%;border-radius:12px;border:2px solid var(--ink);background:var(--card);background:repeating-linear-gradient(135deg,var(--card) 0 10px,color-mix(in srgb,var(--line) 70%,var(--card)) 10px 12px);transform-origin:top;transition:transform .7s,opacity .7s;font:700 19px Figtree,system-ui,sans-serif;color:var(--ink);cursor:pointer}
 .flap.open{transform:rotateX(-100deg);opacity:0;pointer-events:none}
 .verdict{border-radius:10px;padding:8px 10px;margin:6px 0;font-size:15px}
 .verdict.ok{background:var(--card);background:color-mix(in srgb,var(--ok) 14%,transparent)}
 .verdict.no{background:var(--card);background:color-mix(in srgb,var(--bad) 12%,transparent)}
 .ex{border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
-.ex input{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;width:9em;background:var(--card);color:var(--ink)}
+.ex input{font:16px Figtree,sans-serif;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;width:9em;background:var(--card);color:var(--ink)}
 .fb{min-height:1.4em;margin-top:6px;font-weight:700}
 .fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
 .report{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
 .report .card b{font-size:26px}
-select{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:4px 8px}
+select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:4px 8px}
 .lt{white-space:nowrap}
 .voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
-.voice button{font:700 15px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:6px 14px;border-radius:22px;border:2px solid var(--blue);background:var(--card);color:var(--blue);cursor:pointer}
+.voice button{font:700 15px Figtree,sans-serif;min-height:44px;padding:6px 14px;border-radius:22px;border:2px solid var(--blue);background:var(--card);color:var(--blue);cursor:pointer}
 .voice button.on{background:var(--blue);color:var(--bg)}
 .voice details{font-size:14px;color:var(--soft);flex-basis:100%}
 #problems{border:2px solid var(--bad);border-radius:12px;padding:10px;margin:12px 0;font-size:14px}
@@ -95,47 +97,48 @@ footer{padding:20px 0 40px}
 @media(min-width:2400px){html{zoom:2}}
 /* STYLE:END */
 /* TSTYLE:BEGIN · tâche explicite · additions to the shared style */
-.big{font:700 64px/1 Kalam,cursive;color:var(--line)}
+.brand{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin:0 0 10px;font:600 14px Figtree,system-ui,sans-serif}.brand a{color:var(--soft);text-decoration:none}.brand a:hover,.brand a:focus-visible{color:var(--ink);text-decoration:underline}.brand .mark{width:26px;height:18px;vertical-align:-4px;margin-inline-end:6px}.brand .mark path{fill:none;stroke:var(--soft);stroke-width:2.2;stroke-linecap:round}
+.big{font:700 64px/1 Figtree,system-ui,sans-serif;color:var(--line)}
 #nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px max(4vw,14px);background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
-#nav a{flex:none;font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:16px;padding:6px 10px;background:var(--card)}
+#nav a{flex:none;font:700 13px Figtree,sans-serif;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:16px;padding:6px 10px;background:var(--card)}
 .flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.flip{min-height:96px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:15px "Atkinson Hyperlegible",sans-serif;padding:10px;cursor:pointer;text-align:center}
+.flip{min-height:96px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:15px Figtree,sans-serif;padding:10px;cursor:pointer;text-align:center}
 .flip .back{display:none}.flip.on .front{display:none}.flip.on .back{display:block}.flip.on{border-color:var(--blue)}
-.flip .front b{display:block;font:700 19px Kalam,cursive}.flip .ar{text-align:center;margin:2px 0}
+.flip .front b{display:block;font:700 19px Figtree,system-ui,sans-serif}.flip .ar{text-align:center;margin:2px 0}
 .crit li,.meth li,.mini li{margin:4px 0}
 #main ol{list-style:none;padding-inline-start:0;counter-reset:n}
 #main ol>li{counter-increment:n;position:relative;padding-inline-start:30px;margin:6px 0}
-#main ol>li::before{content:counter(n);position:absolute;inset-inline-start:0;top:.15em;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);background:var(--card);font:700 11px/17px "Atkinson Hyperlegible",sans-serif;text-align:center;box-sizing:border-box}
-#nav a i{font-style:normal;display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--blue);color:#fff;font:700 10px/18px "Atkinson Hyperlegible",sans-serif;text-align:center;margin-inline-end:6px;vertical-align:1px}
+#main ol>li::before{content:counter(n);position:absolute;inset-inline-start:0;top:.15em;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);background:var(--card);font:700 11px/17px Figtree,sans-serif;text-align:center;box-sizing:border-box}
+#nav a i{font-style:normal;display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--blue);color:var(--bg);font:700 10px/18px Figtree,sans-serif;text-align:center;margin-inline-end:6px;vertical-align:1px}
 .mini{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.mini h3 .ar{display:inline;font-size:16px}
-.sys{display:flex;align-items:center;gap:6px;margin:10px 0;font:700 clamp(18px,4.6vw,22px) "Atkinson Hyperlegible",sans-serif}
+.sys{display:flex;align-items:center;gap:6px;margin:10px 0;font:700 clamp(18px,4.6vw,22px) Figtree,sans-serif}
 .sys .brace{font:300 clamp(48px,12vw,60px)/1 serif;transform:scaleX(.7)}
 .eq{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .mk{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:15px}
-.mk.m1{background:#6b2f8f}.mk.m2{background:#a84e00}.mk.m3{background:#1b2440}.mk.m4{background:#1f7a4d}
+.mk.m1{background:#6b2f8f}.mk.m2{background:#a84e00}.mk.m3{background:#3a3354}.mk.m4{background:#1f7a4d}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.tabs button{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px "Atkinson Hyperlegible",sans-serif;padding:6px 12px;cursor:pointer}
+.tabs button{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Figtree,sans-serif;padding:6px 12px;cursor:pointer}
 .tabs button[aria-selected=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .step{border-left:4px solid var(--blue);padding:6px 10px;margin:8px 0;background:var(--card);background:color-mix(in srgb,var(--blue) 6%,var(--card))}
-.step .op{display:inline-block;font:700 14px "Atkinson Hyperlegible",sans-serif;color:var(--heat-text);margin-bottom:2px}
-.step .lines{font:700 19px "Atkinson Hyperlegible",sans-serif}.step .why{color:var(--soft);font-size:14px;margin:2px 0}
+.step .op{display:inline-block;font:700 14px Figtree,sans-serif;color:var(--heat-text);margin-bottom:2px}
+.step .lines{font:700 19px Figtree,sans-serif}.step .why{color:var(--soft);font-size:14px;margin:2px 0}
 .pred{border:1.5px dashed var(--blue);border-radius:12px;padding:8px;margin:8px 0}.pred.done{border-style:solid;border-color:var(--ok)}
 .b.small{min-height:36px;font-size:14px;padding:4px 10px;margin-top:6px}
 .pair label{display:flex;align-items:center;gap:6px}.pair input{width:6em}
 ul.chk{margin:4px 0;padding-left:18px;font-size:15px}
 .graph svg{max-width:420px;margin:auto;background:var(--card)}
 .gl{stroke:var(--line);stroke-width:1}.ax{stroke:var(--soft);stroke-width:1.6}
-.dl{stroke-width:3.5;fill:none}.d1{stroke:var(--blue)}.d2{stroke:var(--heat)}.kpt{fill:var(--ink)}.klab{font:700 14px Kalam,cursive;fill:var(--ink)}
+.dl{stroke-width:3.5;fill:none}.d1{stroke:var(--blue)}.d2{stroke:var(--heat)}.kpt{fill:var(--ink)}.klab{font:700 14px Figtree,system-ui,sans-serif;fill:var(--ink)}
 .gtxt{font-weight:700}.gtxt .ar{display:block}
-.q input,.pair input{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;width:7em;background:var(--card);color:var(--ink)}
+.q input,.pair input{font:16px Figtree,sans-serif;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;width:7em;background:var(--card);color:var(--ink)}
 .bl{line-height:2.4}.bl select{margin:0 4px;max-width:100%}.bl.wrong select{border-color:var(--bad)}
 .verdict:not(.ok):not(.no){background:var(--card);background:color-mix(in srgb,var(--line) 40%,transparent)}
 .sys.expr{flex-direction:column;align-items:flex-start;gap:2px}.sys.expr span{white-space:normal;overflow-wrap:anywhere}
 /* variables used by the site's session bar (lab/lab.js) */
-:root{--fg:var(--ink);--surface:var(--card);--surface-2:var(--card);--muted:var(--soft);--teal:var(--ok);--coral:var(--bad);--pink:var(--heat-text);--lav:var(--blue);--grad:linear-gradient(90deg,var(--blue),var(--ok));--f-ar:"Noto Naskh Arabic",serif;--f-display:inherit}
+:root{--fg:var(--ink);--surface:var(--card);--surface-2:var(--card);--muted:var(--soft);--teal:var(--ok);--coral:var(--bad);--pink:var(--heat-text);--lav:var(--blue);--grad:linear-gradient(90deg,var(--blue),var(--ok));--f-ar:Cairo,"Segoe UI",Tahoma,sans-serif;--f-display:"Lobster Two",Georgia,serif;--f-body:Figtree,system-ui,sans-serif}
 body.lab-has-bar{padding-bottom:64px}
 .lab-card label span,.lab-chk span{white-space:normal;color:inherit;font-weight:400}
-.lab-modal .btn,#lab-report .btn{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.lab-modal .btn,#lab-report .btn{font:700 16px Figtree,sans-serif;min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
 .lab-modal .btn.ghost,#lab-report .btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
 .lab-chk input{width:24px;height:24px}
 /* TSTYLE:END */
@@ -287,7 +290,7 @@ const TASK = {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Latin and numeric runs inside Arabic keep their order and stay on one line
-const iso = t => esc(t).replace(/[A-Za-z0-9(−\-√][A-Za-z0-9'’/⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ᵏᵐⁿˣ·×÷=+−\-,.;()√°?؟ ]*[A-Za-z0-9'’⁰¹²³⁴⁵⁶⁷⁸⁹ᵏᵐⁿ)°?؟]/g, m => `<bdi dir="ltr" class="lt">${m}</bdi>`);
+const iso = t => esc(t).replace(/[A-Za-z0-9(−\-√?؟][A-Za-z0-9'’/⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ᵏᵐⁿˣ·×÷=+−\-,.;()√°?؟ ]*[A-Za-z0-9'’⁰¹²³⁴⁵⁶⁷⁸⁹ᵏᵐⁿ)°?؟]/g, m => `<bdi dir="ltr" class="lt">${m}</bdi>`);
 const nf = (x, d = 2) => { const v = Math.round(x * 10 ** d) / 10 ** d; return (v < 0 ? '−' : '') + String(Math.abs(v)).replace('.', ','); };
 const R = { int: (a, b, st = 1) => a + st * Math.floor(Math.random() * ((b - a) / st + 1)), pick: a => a[Math.floor(Math.random() * a.length)], nf };
 const parse = s => { s = String(s).trim().replace(/[−–]/g, '-').replace(',', '.').replace(/\s/g, ''); if (!s) return NaN;
@@ -476,7 +479,9 @@ function section(id, n) { const [, fr, ar] = SECTIONS.find(s => s[0] === id); co
 function render() {
   const T = TASK, m = T.meta, main = $('#main');
   document.title = `${m.title} · Tâche explicite`;
-  $('#head').innerHTML = `<p class="num">${esc(m.kicker)} · Tâche ${m.tache} sur ${m.total}</p><div class="big" aria-hidden="true">${String(m.tache).padStart(2, '0')}</div><h1>${esc(m.title)}</h1><p class="ar" dir="rtl">${iso(m.titleAr)}</p><p>${esc(m.objective)}</p><p class="ar" dir="rtl">${iso(m.objectiveAr)}</p>`;
+  const yr = (location.pathname.match(/maths-([123]ac)-/) || [])[1];
+  const back = '../taches.html' + (yr ? '#maths-' + yr : '');
+  $('#head').innerHTML = `<p class="brand"><a href="../"><svg class="mark" viewBox="0 0 48 32" aria-hidden="true"><path d="M4 26Q24 -6 44 26"/><circle cx="10" cy="17.8" r="3.6" fill="#e371cb"/><circle cx="24" cy="10" r="3.6" fill="#9b92dc"/><circle cx="38" cy="17.8" r="3.6" fill="#6ccdb6"/></svg>taalim.men</a><a href="${back}">← Toutes les tâches · <span lang="ar" dir="rtl">كل المهام</span></a></p><p class="num">${esc(m.kicker)} · Tâche ${m.tache} sur ${m.total}</p><div class="big" aria-hidden="true">${String(m.tache).padStart(2, '0')}</div><h1>${esc(m.title)}</h1><p class="ar" dir="rtl">${iso(m.titleAr)}</p><p>${esc(m.objective)}</p><p class="ar" dir="rtl">${iso(m.objectiveAr)}</p>`;
   $('#nav').innerHTML = SECTIONS.map(([id, fr], i) => `<a href="#s-${id}"><i aria-hidden="true">${i + 1}</i>${esc(fr)}</a>`).join('');
   let n = 0; const add = id => { const s = section(id, ++n); main.appendChild(s); return s; };
 
