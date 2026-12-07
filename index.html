@@ -10,7 +10,8 @@
 @media (min-width:1200px){html{zoom:1.2}}@media (min-width:1700px){html{zoom:1.5}}@media (min-width:2400px){html{zoom:2}}
 :root{
   --paper:#F2F5F7; --grid:#DCE3EA; --ink:#13233A; --mute:#55667A; --panel:#FFFFFF;
-  --maths:#2D55D6; --pc:#8F5C00; --pc-fill:#E3A21A; --svt:#1C7356;
+  --maths:#2D55D6; --pc:#8F5C00; --pc-fill:#9b92dc; --svt:#1C7356;
+  --c-maths:#e371cb; --c-pc:#9b92dc; --c-svt:#6ccdb6;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -53,7 +54,7 @@ section.subject h3 span[lang=ar]{font:500 16px/1 "IBM Plex Sans Arabic",sans-ser
 .meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .tag{font-size:12.5px;line-height:1;padding:6px 8px;border:1px solid var(--grid);border-radius:2px;color:var(--mute);white-space:nowrap;background:var(--panel)}
 .tag.lvl{color:var(--ink);border-color:var(--ink)}
-.maths{--c:var(--maths)} .pc{--c:var(--pc-fill)} .svt{--c:var(--svt)}
+.maths{--c:var(--c-maths)} .pc{--c:var(--c-pc)} .svt{--c:var(--c-svt)}
 
 .note{border-top:1px solid var(--grid);padding:22px 0 48px;color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .note a{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0}
@@ -69,6 +70,15 @@ section.subject h3 span[lang=ar]{font:500 16px/1 "IBM Plex Sans Arabic",sans-ser
   .meta{grid-column:2;justify-content:flex-start}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.glyph{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:26px;padding:0 9px;margin-inline-end:10px;border:1.5px solid var(--c);border-radius:999px;font:700 13px/1 "IBM Plex Sans",sans-serif;color:var(--ink)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.filters button{font:600 14px/1 "IBM Plex Sans",sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--grid);border-radius:999px;background:var(--panel);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filters button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.legend{margin:6px 0 26px;font-size:13.5px;color:var(--mute)}
+.legend b{color:var(--ink);font-weight:600}
+section.subject[hidden],.row[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -96,7 +106,11 @@ section.subject h3 span[lang=ar]{font:500 16px/1 "IBM Plex Sans Arabic",sans-ser
       <h2>Bibliothèque</h2>
       <p>Environ 15 minutes par leçon, sur téléphone ou ordinateur. Voix en darija au début et à la règle.</p>
     </div>
-    <div id="list"></div>
+    <div>
+      <div class="filters" id="filters" role="group" aria-label="Filtrer par niveau"></div>
+      <p class="legend"><b>Léger</b> leçon d'une page · <b>3D</b> maquette à manipuler · <b>Labo</b> expérience libre · <b>Jeu</b> la porte suivante · <b>Voix</b> explication en darija</p>
+      <div id="list"></div>
+    </div>
   </div>
 </main>
 
@@ -153,16 +167,32 @@ const LESSONS = [
   { s: 'svt', f: 'svt-2ac-deformations', t: 'Les plis et les failles', ar: 'الطيات والصدوع', lv: '2AC', k: 'Léger' },
   { s: 'svt', f: 'svt-2ac-chaines-montagnes', t: 'Les chaînes de montagnes', ar: 'السلاسل الجبلية', lv: '2AC', k: 'Léger' },
 ];
+const GLYPH = { maths: 'π', pc: 'H₂O', svt: 'ADN' };
+const TIPS = { 'Léger': 'Leçon d’une page', '3D': 'Maquette 3D à manipuler', 'Labo': 'Expérience libre', 'Jeu': 'Jeu : la porte suivante' };
 const SUBJECTS = { maths: ['Mathématiques', 'الرياضيات'], pc: ['Physique-chimie', 'الفيزياء والكيمياء'], svt: ['Sciences de la vie et de la Terre', 'علوم الحياة والأرض'] };
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 document.getElementById('list').innerHTML = Object.keys(SUBJECTS).map(s => {
   const rows = LESSONS.filter(l => l.s === s).map(l => `
-    <a class="row ${s}" href="${l.href || 'lecons/' + l.f}">
+    <a class="row ${s}" data-lv="${l.lv}" href="${l.href || 'lecons/' + l.f}">
       <span><span class="t">${esc(l.t)}</span><span class="t-ar" lang="ar" dir="rtl">${esc(l.ar)}</span></span>
-      <span class="meta"><span class="tag lvl">${l.lv}</span><span class="tag">${l.k}</span>${l.mute ? '' : '<span class="tag">Voix</span>'}</span>
+      <span class="meta"><span class="tag lvl">${l.lv}</span><span class="tag" title="${TIPS[l.k] || ''}">${l.k}</span>${l.mute ? '' : '<span class="tag" title="Explication en darija">Voix</span>'}</span>
     </a>`).join('');
-  return `<section class="subject ${s}"><h3><span>${SUBJECTS[s][0]}</span><span lang="ar" dir="rtl">${SUBJECTS[s][1]}</span></h3>${rows}</section>`;
+  return `<section class="subject ${s}"><h3><span><i class="glyph" aria-hidden="true">${GLYPH[s]}</i>${SUBJECTS[s][0]}</span><span lang="ar" dir="rtl">${SUBJECTS[s][1]}</span></h3>${rows}</section>`;
 }).join('');
+
+/* Filtre par niveau : « Tous » par défaut ; les matières sans leçon dans ce niveau se cachent. */
+(() => {
+  const levels = ['3AC', '2AC', '1AC'].filter(l => LESSONS.some(x => x.lv === l));
+  const box = document.getElementById('filters'), rows = [...document.querySelectorAll('#list .row')], secs = [...document.querySelectorAll('#list section.subject')];
+  function pick(l) {
+    rows.forEach(r => { r.hidden = l !== 'all' && r.dataset.lv !== l; });
+    secs.forEach(s => { s.hidden = !s.querySelector('.row:not([hidden])'); });
+    [...box.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+  }
+  box.innerHTML = ['all'].concat(levels).map(l => `<button type="button" data-l="${l}" aria-pressed="false">${l === 'all' ? 'Tous' : l}</button>`).join('');
+  box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.l); });
+  pick('all');
+})();
 
 /* L'ouverture : x + y = 6 est fixe ; la droite bleue passe par (0 ; −1) et sa pente suit le pointeur.
    Le point commun est recalculé à chaque mouvement : x = 7 ÷ (1 + m), y = m·x − 1. */
