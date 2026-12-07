@@ -6,7 +6,7 @@
 
 ## الحالة (2 دجنبر 2026)
 
-- **منشور في الموقع:** 35 درسًا في الرياضيات، أي 105 مهمة، في `lessons-site/taches/`. بطاقاتها في الصفحة الرئيسية تحت «Leçons classiques · Nouveau · tâches explicites»، لكل سنة على حدة.
+- **منشور في الموقع:** 35 درسًا في الرياضيات، أي 105 مهمة، في `lessons-site/taches/`. لائحتها في `taches.html` (أكورديون لكل درس حسب السنة)، وفي الرئيسية بطاقة واحدة بثلاث خانات 1AC/2AC/3AC (منذ 4 دجنبر).
 - **الصفحات هنا** (`docs/taches-explicites/*.html`) نسخة مطابقة لما في الإنتاج.
 - **المهارة:** `skills/tache-explicite/` في الفرع `skills`. فيها القالب `template/tache-template.html`، وأدوات البناء والاختبار `tools/build_tache.py` و`tools/tache_test.py` و`tools/session_test.py`، ومصادر المهام `examples/*.task.js`.
 - **التلفاز والمتصفحات القديمة:** القالب يكبر الصفحة على الشاشات الكبيرة ولا يستعمل `light-dark()`. نجح العرض على تلفاز صاحب المشروع.
@@ -59,7 +59,7 @@
 2. كتابة `examples/<slug>-tN.task.js` بنصوص وأعداد أصلية: الأخطاء الشائعة ورموزها، وأسئلة لكل خيار خاطئ فيها رمز خطأ، وثلاثة مستويات من التمارين المولدة لكل فخ فيها رمز.
 3. `python3 tools/build_tache.py new … OUT.html` ثم `python3 tools/tache_test.py OUT.html`، وبعدهما تحقق مستقل من الأجوبة بحساب خارج الصفحة (300 سحبة لكل مستوى).
 4. إعادة بناء كل المهام واختبارها عند أي تغيير في القالب.
-5. الدفع إلى `skills` وإلى `plan/modeles-pro` مع `[skip ci]`، ثم فرع `claude/taches-…` فيه الصفحات وبطاقات الصفحة الرئيسية، ثم اختبارات الموقع و`session_test.py`.
+5. الدفع إلى `skills` وإلى `plan/modeles-pro` مع `[skip ci]`، ثم فرع `claude/taches-…` فيه الصفحات في `taches/` وسطر الدرس في `taches/LECONS.json` (العنوان FR/AR والمهام الثلاث)، ثم `python3 tools/taches_index.py && python3 tools/build.py`، ثم اختبارات الموقع و`session_test.py`.
 6. لا نشر في `lessons-site` إلا بعد «go» صريح من صاحب المشروع.
 
 البنية مستلهمة من مدونة «Maths Explicite 1AC»، دون نقل أي نص أو تمرين أو رسم منها.
