@@ -71,3 +71,7 @@ Look at the shots in both modes before delivering. The page scales itself on scr
 - Work outside production: pages go to branch `plan/modeles-pro`, folder `docs/taches-explicites/`, commit message with `[skip ci]`. The classic pages of `lessons-site` change only after the owner's explicit « go ».
 - Before any push, read `docs/ETAT.md` on `plan/modeles-pro`, stay inside your session's area, and log what you did there.
 - Say what was tested, and what was not (teacher review, Darija voice).
+
+## Identité taalim.men
+
+Le template suit l’identité du site : fond `#0d0b14`, surfaces `#161320`, ligne `#2f2942`, texte `#f2eff9`, texte doux `#aaa3bf`, accent maths `#e371cb` (clair : `#c2409f`), réussite `#6ccdb6`, erreur `#f27b60` ; polices Figtree (FR) et Cairo (AR) chargées par `../fonts/fonts.css` ; pas de titres en capitales ni de police à chasse fixe. L’en-tête porte le logo (arc et trois points) vers l’accueil et le lien « ← Toutes les tâches » vers `../taches.html#maths-<année>`. Ne pas changer ces couleurs dans une tâche ; les tests de contraste de `tache_test.py` restent la référence.
