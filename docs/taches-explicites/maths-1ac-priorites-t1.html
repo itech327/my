@@ -21,7 +21,7 @@ h1{font-size:clamp(30px,6vw,44px)}h2{font-size:26px;margin:2px 0 8px}h3{font-siz
 p{margin:6px 0}
 .ar{font-family:Cairo,"Segoe UI",Tahoma,sans-serif;direction:rtl;text-align:right;color:var(--soft);font-size:17px;margin:4px 0}
 .num{font:700 15px Figtree,system-ui,sans-serif;color:var(--soft)}
-.note{font-size:13px;color:var(--soft)}
+.note{font-size:15px;color:var(--soft)}
 header{padding:20px 0 6px}
 .steps{position:sticky;top:0;z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
 .steps .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
@@ -46,7 +46,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
 .card{border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center}
-.card small{display:block;color:var(--soft);font-size:13px}
+.card small{display:block;color:var(--soft);font-size:14px}
 .card b{font:700 20px Figtree,system-ui,sans-serif;white-space:nowrap}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 20px}
 label{display:block;font-weight:700}
@@ -100,7 +100,7 @@ footer{padding:20px 0 40px}
 .brand{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin:0 0 10px;font:600 14px Figtree,system-ui,sans-serif}.brand a{color:var(--soft);text-decoration:none}.brand a:hover,.brand a:focus-visible{color:var(--ink);text-decoration:underline}.brand .mark{width:26px;height:18px;vertical-align:-4px;margin-inline-end:6px}.brand .mark path{fill:none;stroke:var(--soft);stroke-width:2.2;stroke-linecap:round}
 .big{font:700 64px/1 Figtree,system-ui,sans-serif;color:var(--line)}
 #nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px max(4vw,14px);background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
-#nav a{flex:none;font:700 13px Figtree,sans-serif;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:16px;padding:6px 10px;background:var(--card)}
+#nav a{flex:none;font:700 14px Figtree,sans-serif;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:16px;padding:6px 10px;background:var(--card)}
 .flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .flip{min-height:96px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:15px Figtree,sans-serif;padding:10px;cursor:pointer;text-align:center}
 .flip .back{display:none}.flip.on .front{display:none}.flip.on .back{display:block}.flip.on{border-color:var(--blue)}
@@ -108,8 +108,8 @@ footer{padding:20px 0 40px}
 .crit li,.meth li,.mini li{margin:4px 0}
 #main ol{list-style:none;padding-inline-start:0;counter-reset:n}
 #main ol>li{counter-increment:n;position:relative;padding-inline-start:30px;margin:6px 0}
-#main ol>li::before{content:counter(n);position:absolute;inset-inline-start:0;top:.15em;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);background:var(--card);font:700 11px/17px Figtree,sans-serif;text-align:center;box-sizing:border-box}
-#nav a i{font-style:normal;display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--blue);color:var(--bg);font:700 10px/18px Figtree,sans-serif;text-align:center;margin-inline-end:6px;vertical-align:1px}
+#main ol>li::before{content:counter(n);position:absolute;inset-inline-start:0;top:.15em;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);background:var(--card);font:700 12px/17px Figtree,sans-serif;text-align:center;box-sizing:border-box}
+#nav a i{font-style:normal;display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--blue);color:var(--bg);font:700 12px/20px Figtree,sans-serif;text-align:center;margin-inline-end:6px;vertical-align:1px}
 .mini{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.mini h3 .ar{display:inline;font-size:16px}
 .sys{display:flex;align-items:center;gap:6px;margin:10px 0;font:700 clamp(18px,4.6vw,22px) Figtree,sans-serif}
 .sys .brace{font:300 clamp(48px,12vw,60px)/1 serif;transform:scaleX(.7)}
@@ -311,7 +311,9 @@ const TASK = {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Latin and numeric runs inside Arabic keep their order and stay on one line
-const iso = t => esc(t).replace(/[A-Za-z0-9(−\-√?؟][A-Za-z0-9'’/⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ᵏᵐⁿˣ·×÷=+−\-,.;()√°?؟ ]*[A-Za-z0-9'’⁰¹²³⁴⁵⁶⁷⁸⁹ᵏᵐⁿ)°?؟]/g, m => `<bdi dir="ltr" class="lt">${m}</bdi>`);
+const ISO_RE = /[A-Za-z0-9(−\-√?؟][A-Za-z0-9'’/⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ᵏᵐⁿᵖˣ′″·×÷=+−\-,.;<>≤≥≠≈π()√°?؟ ]*[A-Za-z0-9'’⁰¹²³⁴⁵⁶⁷⁸⁹ᵏᵐⁿᵖ′″)°?؟]/g;
+// The runs are cut from the raw text and escaped one by one, so an entity such as &lt; is never split by the match
+const iso = t => { const s = String(t); let out = '', last = 0, m; ISO_RE.lastIndex = 0; while ((m = ISO_RE.exec(s))) { out += esc(s.slice(last, m.index)) + `<bdi dir="ltr" class="lt">${esc(m[0])}</bdi>`; last = m.index + m[0].length; } return out + esc(s.slice(last)); };
 const nf = (x, d = 2) => { const v = Math.round(x * 10 ** d) / 10 ** d; return (v < 0 ? '−' : '') + String(Math.abs(v)).replace('.', ','); };
 const R = { int: (a, b, st = 1) => a + st * Math.floor(Math.random() * ((b - a) / st + 1)), pick: a => a[Math.floor(Math.random() * a.length)], nf };
 const parse = s => { s = String(s).trim().replace(/[−–]/g, '-').replace(',', '.').replace(/\s/g, ''); if (!s) return NaN;
