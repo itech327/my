@@ -1,5 +1,5 @@
 /* Carte de chapitre « الباب الموالي » · PC 2AC · La lumière (propagation, lentilles, l’œil).
-   Les trois portes et le coffre : leçons Pro (propagation, lentilles minces, loupe et œil, courant alternatif ; tout sauf les lentilles depuis le 30 novembre).
+   Les trois portes et le coffre : leçons Pro (ombre, pénombre et éclipses en 3D depuis le 10 décembre, avant « propagation » ; lentilles minces ; loupe et œil ; courant alternatif).
    Valeurs vérifiées par test/verif-pc-2ac-lumiere.mjs. Consigne de sécurité : ne jamais regarder le Soleil, même à travers une loupe. */
 window.BAB_CHAPTER = {
   id: 'pc-2ac-lumiere',
@@ -36,7 +36,7 @@ window.BAB_CHAPTER = {
   '<line x1="140" y1="80" x2="300" y2="80" stroke="#aaa3bf" stroke-width="1"/>'+T(220,30,'change de sens 100 fois par seconde','#f2eff9',11,1)+T(220,140,'et la lampe ne clignote pas ?','#f27b60',12,1)+'</svg>'
 }; })(),
   doors: [
-{id:'pc-2ac-propagation-lumiere',title:'La propagation de la lumière',ar:'انتشار الضوء',ill:'eclipse',
+{id:'pc-2ac-ombre-penombre-3d',title:'Ombre, pénombre et éclipses',ar:'الظل وشبه الظل والكسوفات',ill:'eclipse',
  hook:'Lors d’une éclipse totale de Soleil, la Lune, environ 400 fois plus petite que le Soleil, arrive à le cacher entièrement. Comment est-ce possible ?',
  hookAr:'أثناء كسوف كلي للشمس، يستطيع القمر، وهو أصغر من الشمس بحوالي 400 مرة، أن يحجبها كليا. كيف يمكن ذلك؟',
  frags:[
