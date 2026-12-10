@@ -467,7 +467,7 @@ const SPEC = {
   "classes": [
    "3APIC"
   ],
-  "footer": "Textes et valeurs originaux. Chaque lampe est traitée comme un conducteur ohmique de résistance constante."
+  "footer": "Textes et valeurs originaux. Les dipôles sont des conducteurs ohmiques (résistances) : une lampe, elle, n'est pas un conducteur ohmique."
  },
  "misconceptions": {
   "produit": {
@@ -504,9 +504,9 @@ const SPEC = {
   }
  },
  "hook": {
-  "title": "Une lampe de plus",
-  "text": "Une pile de 6 V fait briller une lampe. On ajoute une seconde lampe identique. Branchée à la suite de la première, elle change quoi ? Et branchée à côté, en dérivation ? Fais ton pronostic.",
-  "ar": "عمود 6 V يضيء مصباحا. نضيف مصباحا ثانيا مماثلا. إذا وضعناه بعد الأول (على التوالي) ماذا يتغير؟ وإذا وضعناه بجانبه (على التفرع)؟ ضع توقعك."
+  "title": "Une résistance de plus",
+  "text": "Un radiateur de poupée chauffe grâce à une résistance branchée sur une pile de 6 V. On ajoute une seconde résistance. Branchée à la suite de la première, elle change quoi ? Et branchée à côté, en dérivation ? Fais ton pronostic.",
+  "ar": "مدفأة لعبة تسخن بمقاومة موصولة بعمود 6 V. نضيف مقاومة ثانية. إذا وضعناها بعد الأولى (على التوالي) ماذا يتغير؟ وإذا وضعناها بجانبها (على التفرع)؟ توقّع."
  },
  "predict": [
   {
@@ -566,10 +566,10 @@ const SPEC = {
  ],
  "experiment": {
   "title": "Le banc de montage",
-  "intro": "Choisis la tension de la pile, la résistance de chaque lampe et le montage. Ouvre et ferme l'interrupteur. Les valeurs sont calculées avec U = R × I.",
+  "intro": "Choisis la tension de la pile, la valeur de chaque résistance et le montage. Ouvre et ferme l'interrupteur. Les valeurs sont calculées avec U = R × I.",
   "widget": "circuit",
   "params": {
-   "label": "Circuit avec deux lampes",
+   "label": "Circuit avec deux conducteurs ohmiques",
    "source": {
     "id": "U",
     "label": "Tension de la pile",
@@ -581,11 +581,10 @@ const SPEC = {
    },
    "dipoles": [
     {
-     "id": "L1",
-     "short": "L1",
-     "label": "la lampe 1",
-     "kind": "lamp",
-     "pn": 2,
+     "id": "R1",
+     "short": "R1",
+     "label": "la résistance 1",
+     "kind": "resistor",
      "R": {
       "min": 10,
       "max": 60,
@@ -594,11 +593,10 @@ const SPEC = {
      }
     },
     {
-     "id": "L2",
-     "short": "L2",
-     "label": "la lampe 2",
-     "kind": "lamp",
-     "pn": 2,
+     "id": "R2",
+     "short": "R2",
+     "label": "la résistance 2",
+     "kind": "resistor",
      "R": {
       "min": 10,
       "max": 60,
@@ -631,14 +629,14 @@ const SPEC = {
    {
     "id": "serie",
     "type": "condition",
-    "expr": "montage == 0 && ferme == 1 && R_L1 == 20 && R_L2 == 30",
-    "text": "Montage en série avec L1 = 20 Ω et L2 = 30 Ω : lis la résistance équivalente."
+    "expr": "montage == 0 && ferme == 1 && R_R1 == 20 && R_R2 == 30",
+    "text": "Montage en série avec R1 = 20 Ω et R2 = 30 Ω : lis la résistance équivalente."
    },
    {
     "id": "deriv",
     "type": "condition",
-    "expr": "montage == 1 && ferme == 1 && R_L1 == 20 && R_L2 == 30",
-    "text": "Passe en dérivation avec les mêmes lampes. La résistance équivalente est-elle plus grande ou plus petite ?"
+    "expr": "montage == 1 && ferme == 1 && R_R1 == 20 && R_R2 == 30",
+    "text": "Passe en dérivation avec les mêmes résistances. La résistance équivalente est-elle plus grande ou plus petite ?"
    },
    {
     "id": "ouvert",
@@ -672,7 +670,7 @@ const SPEC = {
     "ar": "على التفرع: نفس التوتر في كل فرع، والشدات تتجمع I = I₁ + I₂، والمقاومة المكافئة أصغر من كل مقاومة."
    }
   ],
-  "seen": "Avec L1 = 20 Ω et L2 = 30 Ω sous 6 V : en série R = 50 Ω et I = 0,12 A ; en dérivation R = 12 Ω et I = 0,50 A."
+  "seen": "Avec R1 = 20 Ω et R2 = 30 Ω sous 6 V : en série R = 50 Ω et I = 0,12 A ; en dérivation R = 12 Ω et I = 0,50 A."
  },
  "proof": {
   "title": "Pourquoi 1/R en dérivation ?",
@@ -832,8 +830,8 @@ const SPEC = {
    ]
   },
   {
-   "q": "Deux lampes sont en dérivation sur une pile. On retire la seconde. Le courant dans la première :",
-   "ar": "مصباحان على التفرع على عمود. ننزع الثاني. شدة التيار في الأول:",
+   "q": "Deux résistances sont en dérivation sur une pile. On retire la seconde. Le courant dans la première :",
+   "ar": "مقاومتان على التفرع على عمود. ننزع الثانية. شدة التيار في الأولى:",
    "options": [
     [
      "ne change pas",
