@@ -87,7 +87,7 @@ window.BAB_CHAPTER = {
  revealAr:'قبل: 10 × 15 = 150 cm². بعد: 20 × 30 = 600 cm²، أي 4 × 150. الأطوال × 2، والمساحة × 2² = 4: المصوّر محق. أما الحجم فيُضرب في 2³ = 8.',
  cliff:'Une maquette, une ombre au soleil et un volume : les trois portes dans un seul problème.',
  cliffAr:'مجسّم وظل تحت الشمس وحجم: الأبواب الثلاثة في مسألة واحدة.'},
-{id:'defi-regional',chest:true,title:'Coffre : le défi du régional',ar:'الصندوق: تحدي الامتحان الجهوي',ill:'minaret',
+{id:'defi-regional',chest:true,course:false,title:'Coffre : le défi du régional',ar:'الصندوق: تحدي الامتحان الجهوي',ill:'minaret',
  key:{q:'Une réduction de rapport k multiplie les volumes par :',o:['k','k²','k³'],a:2,h:'Trois dimensions : k × k × k.'},
  hook:'La maquette d’un minaret est une réduction de rapport 1/100 et mesure 30 cm de haut. 1) Quelle est la hauteur réelle ? 2) Le soleil fait 50° avec le sol : quelle est la longueur de l’ombre du vrai minaret ? 3) Le volume de la maquette est 1,2 dm³ : quel est le volume réel ?',
  hookAr:'مجسّم صومعة هو تصغير بنسبة 1/100 وارتفاعه 30 cm. 1) ما الارتفاع الحقيقي؟ 2) أشعة الشمس تصنع 50° مع الأرض: ما طول ظل الصومعة الحقيقية؟ 3) حجم المجسّم 1,2 dm³: ما الحجم الحقيقي؟'}
