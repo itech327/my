@@ -1,0 +1,68 @@
+{
+ "meta": {"kicker": "Physique-chimie · 1re année collège · Le concept en main", "title": "Lampes en série et en dérivation", "titleAr": "مصباحان على التوالي وعلى التفرع", "short": "Série et dérivation", "classes": ["1APIC"], "footer": "Textes et valeurs originaux. Les lampes sont traitées comme des dipôles qui ne changent pas pendant l'expérience."},
+ "misconceptions": {
+  "usure": {"fr": "Le courant ne s'use pas dans une lampe. En série, la même intensité traverse toutes les lampes.", "ar": "التيار لا يُستهلك في المصباح. على التوالي تعبر نفس الشدة كل المصابيح."},
+  "i_somme_serie": {"fr": "En série, l'intensité ne s'additionne pas : il y a un seul chemin, donc la même intensité partout.", "ar": "على التوالي لا تتجمع الشدات: يوجد مسار واحد، فالشدة نفسها في كل مكان."},
+  "meme_u": {"fr": "En série, les tensions ne sont pas égales : elles s'additionnent. U = U₁ + U₂.", "ar": "على التوالي التوترات ليست متساوية بل تتجمع: U = U₁ + U₂."},
+  "diff": {"fr": "On additionne, on ne soustrait pas : la grandeur totale est la somme des deux.", "ar": "نجمع ولا نطرح: القيمة الكلية هي مجموع القيمتين."},
+  "pas_somme": {"fr": "En dérivation, l'intensité dans la branche principale est la somme des intensités des branches : I = I₁ + I₂.", "ar": "على التفرع شدة التيار في الفرع الرئيسي هي مجموع شدات الفروع: I = I₁ + I₂."},
+  "partage_u": {"fr": "En dérivation, la tension ne se partage pas : chaque lampe reçoit toute la tension de la pile.", "ar": "على التفرع لا يتقاسم المصباحان التوتر، فكل مصباح يحصل على توتر العمود كاملا."},
+  "u_somme_para": {"fr": "En dérivation, les tensions ne s'additionnent pas : elles sont égales à celle de la pile.", "ar": "على التفرع لا تتجمع التوترات، بل تساوي توتر العمود."},
+  "confond": {"fr": "Tu as appliqué le comportement du montage en série. En dérivation, chaque branche fonctionne seule.", "ar": "طبّقتَ سلوك التركيب على التوالي. على التفرع كل فرع يشتغل بمفرده."}
+ },
+ "hook": {"title": "Une lampe grillée", "text": "Dans une guirlande, une lampe grille et toutes les autres s'éteignent. Dans une maison, une lampe grille et les autres restent allumées. Comment sont branchées les lampes dans chaque cas ?", "ar": "في سلسلة مصابيح الزينة يحترق مصباح فتنطفئ كل المصابيح، وفي البيت يحترق مصباح وتبقى الأخرى مضاءة. كيف رُكّبت المصابيح في كل حالة؟"},
+ "predict": [
+  {"q": "Deux lampes en série. L'ampèremètre placé avant la première lampe indique 0,2 A. Placé après la seconde lampe, il indique :", "ar": "مصباحان على التوالي. مقياس الأمبير قبل المصباح الأول يشير إلى 0,2 A. وبعد المصباح الثاني يشير إلى:", "options": [["0,2 A", ""], ["moins de 0,2 A", "usure"], ["0,4 A", "i_somme_serie"]]},
+  {"q": "Deux lampes en série sous 6 V. La tension aux bornes de L1 est de 2 V. Aux bornes de L2, elle vaut :", "ar": "مصباحان على التوالي تحت 6 V. التوتر بين طرفي L1 يساوي 2 V. بين طرفي L2 يساوي:", "options": [["4 V", ""], ["2 V", "meme_u"], ["6 V", "meme_u"]]},
+  {"q": "Deux lampes en dérivation. Les branches ont 0,3 A et 0,2 A. L'intensité dans la branche principale est :", "ar": "مصباحان على التفرع. شدتا الفرعين 0,3 A و0,2 A. شدة التيار في الفرع الرئيسي:", "options": [["0,5 A", ""], ["0,3 A", "pas_somme"], ["0,1 A", "diff"]]}
+ ],
+ "experiment": {
+  "title": "Le banc de montage",
+  "intro": "Choisis la tension de la pile et le montage. Ouvre et ferme l'interrupteur. Regarde les intensités et les tensions de chaque lampe.",
+  "widget": "circuit",
+  "params": {
+   "label": "Circuit avec deux lampes",
+   "source": {"id": "U", "label": "Tension de la pile", "min": 3, "max": 12, "step": 1, "value": 6, "unit": "V"},
+   "dipoles": [
+    {"id": "L1", "short": "L1", "label": "la lampe 1", "kind": "lamp", "pn": 2, "R": 10},
+    {"id": "L2", "short": "L2", "label": "la lampe 2", "kind": "lamp", "pn": 2, "R": 15}
+   ],
+   "montages": ["serie", "derivation"],
+   "start": {"montage": 0, "ferme": 1}
+  },
+  "missions": [
+   {"id": "serie", "type": "condition", "expr": "montage == 0 && ferme == 1 && U == 6", "text": "En série sous 6 V : compare I₁ et I₂, puis ajoute U₁ et U₂."},
+   {"id": "deriv", "type": "condition", "expr": "montage == 1 && ferme == 1 && U == 6", "text": "Passe en dérivation sous 6 V : compare U₁, U₂ et la tension de la pile, puis ajoute I₁ et I₂."},
+   {"id": "ouvert", "type": "condition", "expr": "ferme == 0", "text": "Ouvre l'interrupteur : que deviennent les lampes ?"}
+  ],
+  "required": ["serie", "deriv"],
+  "note": "Chaque valeur est recalculée à chaque mouvement. L'ampèremètre indique l'intensité du courant principal."
+ },
+ "rule": {
+  "blocks": [
+   {"formula": "Série : I partout, U = U₁ + U₂", "text": "Un seul chemin : la même intensité traverse tous les dipôles et les tensions s'additionnent.", "ar": "مسار واحد: الشدة نفسها في كل الثنائيات، والتوترات تتجمع."},
+   {"formula": "Dérivation : U partout, I = I₁ + I₂", "text": "Chaque branche reçoit la tension de la pile et les intensités des branches s'additionnent dans la branche principale.", "ar": "كل فرع يحصل على توتر العمود، وشدات الفروع تتجمع في الفرع الرئيسي."},
+   {"formula": "Dérivation : chaque branche est indépendante", "text": "Si une lampe est retirée, l'autre reste allumée. En série, tout s'éteint.", "ar": "على التفرع إذا نُزع مصباح بقي الآخر مضاء، وعلى التوالي ينطفئ الكل."}
+  ],
+  "seen": "Sous 6 V : en série I = 0,24 A partout, U₁ = 2,4 V et U₂ = 3,6 V ; en dérivation 6 V sur chaque lampe, I₁ = 0,6 A, I₂ = 0,4 A et I = 1,0 A."
+ },
+ "proof": {
+  "title": "Pourquoi la même intensité en série ?",
+  "firstIsFormula": false,
+  "paras": ["Dans une boucle sans branche, le courant ne peut pas s'accumuler ni disparaître : ce qui entre dans une lampe en ressort entièrement.", "Les deux ampèremètres, avant et après les lampes, indiquent donc la même valeur. En dérivation, le courant se sépare en deux au nœud puis se retrouve : I = I₁ + I₂."],
+  "ar": "في حلقة بلا تفرع لا يمكن للتيار أن يتراكم أو يختفي، فما يدخل المصباح يخرج منه كله، لذلك يعطي مقياسا الأمبير نفس القيمة. أما على التفرع فينقسم التيار عند العقدة ثم يلتقي: I = I₁ + I₂."
+ },
+ "exercises": {
+  "levels": [
+   {"label": "Niveau 1", "vars": [["U1", "pick 1 2 3"], ["U2", "pick 2 3 4"]], "q": "Deux lampes sont en série. U₁ = {U1:0} V et U₂ = {U2:0} V. Calcule la tension de la pile.", "unit": "V", "answer": "U1+U2", "digits": 0, "traps": [["max(U1,U2)", "meme_u"], ["abs(U2-U1)", "diff"]]},
+   {"label": "Niveau 2", "vars": [["I1", "pick 0.1 0.2 0.3 0.4"], ["I2", "pick 0.2 0.3 0.4 0.5"]], "q": "Deux lampes sont en dérivation. I₁ = {I1:1} A et I₂ = {I2:1} A. Calcule l'intensité dans la branche principale.", "unit": "A", "answer": "I1+I2", "digits": 1, "traps": [["max(I1,I2)", "pas_somme"], ["abs(I2-I1)", "diff"]]},
+   {"label": "Niveau 3", "vars": [["U", "pick 4 6 9 12"]], "q": "Deux lampes sont en dérivation sur une pile de {U:0} V. Calcule la tension aux bornes de L1.", "unit": "V", "answer": "U", "digits": 0, "traps": [["U/2", "partage_u"], ["2*U", "u_somme_para"]]}
+  ]
+ },
+ "check": [
+  {"q": "Deux lampes en série. L'ampèremètre avant L1 indique 0,3 A. Entre L1 et L2 il indique :", "ar": "مصباحان على التوالي. مقياس الأمبير قبل L1 يشير إلى 0,3 A. بين L1 وL2 يشير إلى:", "options": [["0,3 A", ""], ["moins de 0,3 A", "usure"], ["0,6 A", "i_somme_serie"]]},
+  {"q": "En dérivation, I₁ = 0,4 A et I₂ = 0,3 A. L'intensité dans la branche principale vaut :", "ar": "على التفرع I₁ = 0,4 A وI₂ = 0,3 A. شدة التيار في الفرع الرئيسي:", "options": [["0,7 A", ""], ["0,4 A", "pas_somme"], ["0,1 A", "diff"]]},
+  {"q": "En série, U₁ = 3 V et U₂ = 5 V. La tension de la pile vaut :", "ar": "على التوالي U₁ = 3 V وU₂ = 5 V. توتر العمود:", "options": [["8 V", ""], ["5 V", "meme_u"], ["2 V", "diff"]]},
+  {"q": "Deux lampes sont en dérivation. On dévisse L1. La lampe L2 :", "ar": "مصباحان على التفرع. ننزع L1. المصباح L2:", "options": [["reste allumée", ""], ["s'éteint", "confond"], ["brille plus fort que la pile le permet", "confond"]]}
+ ]
+}
