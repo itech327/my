@@ -311,3 +311,5 @@
 - **2026-12-10، الحساب A:** (1) أداة `triangle` (fikra-spec v1.4) ودرسان جديدان `maths-1ac-somme-angles` و`maths-3ac-pythagore-reciproque`. (2) صوت يونس بالدارجة (conversational، medium، mp3 44.1kHz mono 64kb/s) لخمسة دروس: loi-ohm، 1ac-serie-derivation، 3ac-thales، 1ac-somme-angles، 3ac-pythagore-reciproque (مقطعان لكل درس، في `lecons/audio/` بـ docs وpro-site). كلها اجتازت flow_test، ودُفعت إلى skills وdocs وpro-site (34 درساً). لم تُراجع الأصوات من صاحب المشروع ولا الأستاذ.
 
 - **2026-12-10، الحساب A:** درس `pc-3ac-vitesse-moyenne` (السرعة المتوسطة، 3AC، أداة curseurs، صوت يونس) : flow_test ناجح، 90 km في 75 min = 72 km/h = 20 m/s، دُفع إلى skills وdocs وpro-site (35 درساً). الأصوات الستة الجديدة تنتظر استماع صاحب المشروع.
+
+- **2026-12-10، الحساب A:** تصحيح مصطلح: «الحافلة» (autocar) للمسافات الطويلة و«الطوبيس» للقصيرة؛ عُدّل درس `pc-3ac-vitesse-moyenne` وأُعيد توليد مقطع السؤال. قاعدة للجلسات: لا تستعمل «الطوبيس» في مسافات بين المدن.
