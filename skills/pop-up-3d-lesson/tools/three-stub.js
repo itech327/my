@@ -18,7 +18,7 @@ export class HemisphereLight extends Light{}export class DirectionalLight extend
 class Mat{constructor(o={}){Object.assign(this,o);this.color=new Color()}dispose(){}}
 export class MeshStandardMaterial extends Mat{}export class MeshBasicMaterial extends Mat{}export class LineBasicMaterial extends Mat{}export class SpriteMaterial extends Mat{}export class LineDashedMaterial extends Mat{}
 export class BufferAttribute{constructor(a,n){this.array=a;this.itemSize=n;this.needsUpdate=false}setXYZ(i,x,y,z){if(3*i+2>=this.array.length)throw new Error('attr overflow '+i);this.array[3*i]=x;this.array[3*i+1]=y;this.array[3*i+2]=z}}
-export class BufferGeometry{constructor(){this.attributes={}}setAttribute(n,a){this.attributes[n]=a;return this}setDrawRange(){}computeVertexNormals(){}computeBoundingSphere(){}}
+export class BufferGeometry{constructor(){this.attributes={}}setAttribute(n,a){this.attributes[n]=a;return this}setDrawRange(){}setIndex(i){this.index=i;return this}computeVertexNormals(){}computeBoundingSphere(){}}
 export class PlaneGeometry extends BufferGeometry{}export class BoxGeometry extends BufferGeometry{}export class SphereGeometry extends BufferGeometry{}export class CylinderGeometry extends BufferGeometry{}export class EdgesGeometry extends BufferGeometry{}
 export class CanvasTexture{constructor(c){this.image=c;this.repeat=new Vector2()}dispose(){}}
 export class WebGLRenderer{constructor(){this.shadowMap={};this.capabilities={getMaxAnisotropy:()=>4}}setPixelRatio(){}setSize(){}render(){window.__frames=(window.__frames||0)+1}}
