@@ -1,0 +1,380 @@
+{
+ "meta": {
+  "kicker": "Physique-chimie · 3e année collège · Le concept en main",
+  "title": "La vitesse moyenne",
+  "titleAr": "السرعة المتوسطة",
+  "short": "Vitesse moyenne",
+  "classes": [
+   "3APIC"
+  ],
+  "footer": "Textes et valeurs originaux. Le mouvement est supposé à vitesse constante pour calculer la vitesse moyenne."
+ },
+ "misconceptions": {
+  "produit": {
+   "fr": "La vitesse est une distance par unité de temps : v = d ÷ t. Multiplier d par t ne donne pas une vitesse.",
+   "ar": "السرعة مسافة لكل وحدة زمن: v = d ÷ t، وضرب المسافة في المدة لا يعطي سرعة."
+  },
+  "inverse": {
+   "fr": "Tu as divisé le temps par la distance. Plus on va loin dans la même durée, plus la vitesse est grande : v = d ÷ t.",
+   "ar": "قسمتَ المدة على المسافة. كلما قطعنا مسافة أكبر في نفس المدة كبرت السرعة: v = d ÷ t."
+  },
+  "conv_inverse": {
+   "fr": "Pour passer de km/h à m/s on divise par 3,6, on ne multiplie pas. Un m/s est plus petit qu'un km/h.",
+   "ar": "للانتقال من km/h إلى m/s نقسم على 3,6 ولا نضرب. المتر في الثانية أصغر من الكيلومتر في الساعة."
+  },
+  "sans_conv": {
+   "fr": "Le nombre change avec l'unité : 72 km/h ne s'écrit pas 72 m/s. Divise par 3,6.",
+   "ar": "العدد يتغير بتغير الوحدة: 72 km/h لا تُكتب 72 m/s. اقسم على 3,6."
+  },
+  "minutes": {
+   "fr": "Convertis d'abord les minutes en heures (÷ 60) : une durée en minutes donne des km/min, pas des km/h.",
+   "ar": "حوّل الدقائق إلى ساعات أولا (÷ 60): المدة بالدقائق تعطي km/min وليس km/h."
+  },
+  "temps_meme": {
+   "fr": "À vitesse constante, la durée est proportionnelle à la distance : si la distance double, la durée double.",
+   "ar": "عند سرعة ثابتة تتناسب المدة مع المسافة: إذا تضاعفت المسافة تضاعفت المدة."
+  }
+ },
+ "hook": {
+  "title": "Le bus ou le taxi ?",
+  "text": "Un autobus fait Casablanca–Marrakech (environ 240 km) en 3 h. Un taxi le fait en 2 h 30. Lequel a roulé le plus vite en moyenne ? Fais ton pronostic.",
+  "ar": "حافلة تقطع الدار البيضاء ـ مراكش (حوالي 240 km) في 3 ساعات، وطاكسي يقطعها في ساعتين ونصف. أيهما كان أسرع في المتوسط؟ ضع توقعك.",
+  "audio": "audio/pc-3ac-vitesse-moyenne-question.mp3",
+  "audioText": "الطوبيس كيقطع الدار البيضاء مراكش، حوالي مئتين وأربعين كيلومتر، فتلات ساعات. والطاكسي كيديرها فساعتين ونص. شكون اللي مشا بسرعة أكبر فالمعدل؟ دير التوقع ديالك."
+ },
+ "predict": [
+  {
+   "q": "Un cycliste parcourt 30 km en 2 h. Sa vitesse moyenne est :",
+   "ar": "دراج يقطع 30 km في ساعتين. سرعته المتوسطة:",
+   "options": [
+    [
+     "15 km/h",
+     ""
+    ],
+    [
+     "60 km/h",
+     "produit"
+    ],
+    [
+     "0,07 km/h",
+     "inverse"
+    ]
+   ]
+  },
+  {
+   "q": "72 km/h, exprimé en m/s, vaut :",
+   "ar": "72 km/h معبَّرا عنها بـ m/s تساوي:",
+   "options": [
+    [
+     "20 m/s",
+     ""
+    ],
+    [
+     "259,2 m/s",
+     "conv_inverse"
+    ],
+    [
+     "72 m/s",
+     "sans_conv"
+    ]
+   ]
+  },
+  {
+   "q": "À vitesse constante, la distance double. La durée :",
+   "ar": "بسرعة ثابتة تتضاعف المسافة. المدة:",
+   "options": [
+    [
+     "double",
+     ""
+    ],
+    [
+     "reste la même",
+     "temps_meme"
+    ],
+    [
+     "est divisée par 2",
+     "inverse"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "Le banc de mesure",
+  "intro": "Choisis la distance parcourue et la durée. La vitesse moyenne est calculée en km/h puis en m/s.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "d",
+     "label": "Distance parcourue",
+     "min": 10,
+     "max": 200,
+     "step": 10,
+     "value": 60,
+     "unit": "km"
+    },
+    {
+     "id": "t",
+     "label": "Durée du trajet",
+     "min": 15,
+     "max": 240,
+     "step": 15,
+     "value": 60,
+     "unit": "min"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "th",
+     "label": "Durée en heures",
+     "expr": "t/60",
+     "unit": "h",
+     "digits": 2
+    },
+    {
+     "id": "v",
+     "label": "Vitesse moyenne",
+     "expr": "d/th",
+     "unit": "km/h",
+     "digits": 1
+    },
+    {
+     "id": "vms",
+     "label": "Vitesse moyenne",
+     "expr": "v/3.6",
+     "unit": "m/s",
+     "digits": 1
+    }
+   ],
+   "bars": [
+    {
+     "id": "v",
+     "label": "Vitesse (km/h)",
+     "max": 300
+    }
+   ]
+  },
+  "missions": [
+   {
+    "id": "dist",
+    "type": "valeurs",
+    "input": "d",
+    "values": [
+     60,
+     120
+    ],
+    "when": "t == 60",
+    "text": "Garde 60 min et passe la distance de 60 km à 120 km : que devient la vitesse ?"
+   },
+   {
+    "id": "duree",
+    "type": "valeurs",
+    "input": "t",
+    "values": [
+     60,
+     120
+    ],
+    "when": "d == 120",
+    "text": "Garde 120 km et passe la durée de 60 min à 120 min : que devient la vitesse ?"
+   },
+   {
+    "id": "conv",
+    "type": "condition",
+    "expr": "d == 90 && t == 75",
+    "text": "Mets 90 km en 75 min : lis la vitesse en km/h et en m/s."
+   }
+  ],
+  "required": [
+   "dist",
+   "duree",
+   "conv"
+  ],
+  "note": "v = d ÷ t avec t en heures, puis v en m/s = v en km/h ÷ 3,6."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "v = d ÷ t",
+    "text": "La vitesse moyenne est la distance parcourue divisée par la durée du trajet.",
+    "ar": "السرعة المتوسطة هي المسافة المقطوعة مقسومة على مدة التنقل."
+   },
+   {
+    "formula": "km/h ÷ 3,6 = m/s",
+    "text": "Pour passer de km/h à m/s on divise par 3,6 ; pour l'inverse on multiplie par 3,6.",
+    "ar": "للانتقال من km/h إلى m/s نقسم على 3,6، وللعكس نضرب في 3,6."
+   },
+   {
+    "formula": "Minutes ÷ 60 = heures",
+    "text": "Avant de calculer en km/h, convertis la durée en heures.",
+    "ar": "قبل الحساب بـ km/h حوّل المدة إلى ساعات."
+   }
+  ],
+  "seen": "Avec 90 km en 75 min : t = 1,25 h, v = 72 km/h, soit 20 m/s. Le bus fait 240 ÷ 3 = 80 km/h et le taxi 240 ÷ 2,5 = 96 km/h.",
+  "audio": "audio/pc-3ac-vitesse-moyenne-regle.mp3",
+  "audioText": "القاعدة: السرعة المتوسطة كتساوي المسافة تقسيم المدة. إلا كانت المسافة بالكيلومتر والمدة بالساعة، السرعة كتخرج بالكيلومتر فالساعة. وباش تحول من كيلومتر فالساعة لمتر فالثانية، كتقسم على تلاتة فاصلة ستة. والدقايق خاصها تتحول لساعات قبل ما تقسم."
+ },
+ "proof": {
+  "title": "Pourquoi 3,6 ?",
+  "firstIsFormula": true,
+  "paras": [
+   "1 km/h = 1000 m ÷ 3600 s = 1 ÷ 3,6 m/s",
+   "Un kilomètre fait 1000 m et une heure fait 3600 s. Donc 1 km/h = 1000 ÷ 3600 m/s = 1 ÷ 3,6 m/s."
+  ],
+  "ar": "الكيلومتر 1000 m والساعة 3600 s، إذن 1 km/h = 1000 ÷ 3600 m/s = 1 ÷ 3,6 m/s."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "d",
+      "pick 60 90 120 150 180"
+     ],
+     [
+      "h",
+      "pick 2 3 4"
+     ]
+    ],
+    "q": "Un véhicule parcourt {d:0} km en {h:0} h. Calcule sa vitesse moyenne.",
+    "unit": "km/h",
+    "answer": "d/h",
+    "digits": 1,
+    "traps": [
+     [
+      "d*h",
+      "produit"
+     ],
+     [
+      "h/d",
+      "inverse"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "v",
+      "pick 36 54 72 90 108"
+     ]
+    ],
+    "q": "Une voiture roule à {v:0} km/h. Exprime sa vitesse en m/s.",
+    "unit": "m/s",
+    "answer": "v/3.6",
+    "digits": 1,
+    "traps": [
+     [
+      "v*3.6",
+      "conv_inverse"
+     ],
+     [
+      "v",
+      "sans_conv"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "d",
+      "pick 30 45 60 90"
+     ],
+     [
+      "t",
+      "pick 30 45 90"
+     ]
+    ],
+    "q": "Un coureur parcourt {d:0} km en {t:0} minutes. Calcule sa vitesse moyenne en km/h.",
+    "unit": "km/h",
+    "answer": "d/(t/60)",
+    "digits": 1,
+    "traps": [
+     [
+      "d/t",
+      "minutes"
+     ],
+     [
+      "d*t/60",
+      "produit"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "Un train parcourt 300 km en 2 h. Sa vitesse moyenne vaut :",
+   "ar": "قطار يقطع 300 km في ساعتين. سرعته المتوسطة:",
+   "options": [
+    [
+     "150 km/h",
+     ""
+    ],
+    [
+     "600 km/h",
+     "produit"
+    ],
+    [
+     "0,007 km/h",
+     "inverse"
+    ]
+   ]
+  },
+  {
+   "q": "Une vitesse de 20 m/s vaut :",
+   "ar": "سرعة 20 m/s تساوي:",
+   "options": [
+    [
+     "72 km/h",
+     ""
+    ],
+    [
+     "5,6 km/h",
+     "conv_inverse"
+    ],
+    [
+     "20 km/h",
+     "sans_conv"
+    ]
+   ]
+  },
+  {
+   "q": "Un cycliste parcourt 15 km en 30 minutes. Sa vitesse moyenne vaut :",
+   "ar": "دراج يقطع 15 km في 30 دقيقة. سرعته المتوسطة:",
+   "options": [
+    [
+     "30 km/h",
+     ""
+    ],
+    [
+     "0,5 km/h",
+     "minutes"
+    ],
+    [
+     "450 km/h",
+     "produit"
+    ]
+   ]
+  },
+  {
+   "q": "À vitesse constante, la distance est multipliée par 3. La durée est :",
+   "ar": "بسرعة ثابتة تُضرب المسافة في 3. المدة:",
+   "options": [
+    [
+     "multipliée par 3",
+     ""
+    ],
+    [
+     "la même",
+     "temps_meme"
+    ],
+    [
+     "divisée par 3",
+     "inverse"
+    ]
+   ]
+  }
+ ]
+}
