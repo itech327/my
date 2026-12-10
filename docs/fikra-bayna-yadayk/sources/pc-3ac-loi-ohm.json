@@ -1,0 +1,393 @@
+{
+ "meta": {
+  "kicker": "Physique-chimie · 3e année collège · Le concept en main",
+  "title": "La loi d'Ohm et les associations de conducteurs",
+  "titleAr": "قانون أوم وربط الموصلات",
+  "short": "Loi d'Ohm",
+  "classes": [
+   "3APIC"
+  ],
+  "footer": "Textes et valeurs originaux. Chaque lampe est traitée comme un conducteur ohmique de résistance constante."
+ },
+ "misconceptions": {
+  "produit": {
+   "fr": "U = R × I, donc pour trouver I on divise : I = U ÷ R. Multiplier U par R ne donne pas un courant.",
+   "ar": "U = R × I، إذن لإيجاد الشدة نقسم: I = U ÷ R، ولا نضرب التوتر في المقاومة."
+  },
+  "inverse": {
+   "fr": "Tu as divisé R par U. C'est l'inverse : I = U ÷ R. Plus R est grande, plus I est petite.",
+   "ar": "قسمتَ R على U، والصحيح I = U ÷ R. كلما كبرت المقاومة صغرت الشدة."
+  },
+  "constante": {
+   "fr": "Pour un conducteur ohmique, U et I sont proportionnelles : si U double, I double aussi.",
+   "ar": "بالنسبة لموصل أومي، U وI متناسبان: إذا تضاعف التوتر تضاعفت الشدة."
+  },
+  "moyenne": {
+   "fr": "La résistance équivalente n'est pas une moyenne. En série on additionne ; en dérivation elle est plus petite que chacune.",
+   "ar": "المقاومة المكافئة ليست معدلا. على التوالي نجمع، وعلى التفرع تكون أصغر من كل مقاومة."
+  },
+  "somme": {
+   "fr": "Additionner les résistances, c'est valable en série seulement. En dérivation, la résistance équivalente est plus petite.",
+   "ar": "جمع المقاومات صحيح على التوالي فقط. على التفرع تكون المقاومة المكافئة أصغر."
+  },
+  "serie_para": {
+   "fr": "Tu as utilisé la règle de la dérivation pour un montage en série. En série : R = R₁ + R₂.",
+   "ar": "استعملتَ قاعدة التفرع في تركيب على التوالي. على التوالي: R = R₁ + R₂."
+  },
+  "un_seul": {
+   "fr": "Il faut compter toutes les résistances en série : le courant traverse R₁ puis R₂.",
+   "ar": "يجب احتساب كل المقاومات على التوالي: التيار يمر في R₁ ثم في R₂."
+  },
+  "partage": {
+   "fr": "En dérivation, chaque branche reçoit la même tension U. Ajouter une branche ne change pas le courant des autres.",
+   "ar": "على التفرع كل فرع يحصل على نفس التوتر U. إضافة فرع لا تغيّر شدة التيار في الفروع الأخرى."
+  }
+ },
+ "hook": {
+  "title": "Une lampe de plus",
+  "text": "Une pile de 6 V fait briller une lampe. On ajoute une seconde lampe identique. Branchée à la suite de la première, elle change quoi ? Et branchée à côté, en dérivation ? Fais ton pronostic.",
+  "ar": "عمود 6 V يضيء مصباحا. نضيف مصباحا ثانيا مماثلا. إذا وضعناه بعد الأول (على التوالي) ماذا يتغير؟ وإذا وضعناه بجانبه (على التفرع)؟ ضع توقعك."
+ },
+ "predict": [
+  {
+   "q": "On double la tension aux bornes d'un conducteur ohmique. L'intensité du courant :",
+   "ar": "نضاعف التوتر بين طرفي موصل أومي. شدة التيار:",
+   "options": [
+    [
+     "double",
+     ""
+    ],
+    [
+     "reste la même",
+     "constante"
+    ],
+    [
+     "est divisée par 2",
+     "inverse"
+    ]
+   ]
+  },
+  {
+   "q": "Deux conducteurs de 20 Ω et 30 Ω sont montés en série. La résistance équivalente vaut :",
+   "ar": "موصلان 20 Ω و30 Ω على التوالي. المقاومة المكافئة:",
+   "options": [
+    [
+     "50 Ω",
+     ""
+    ],
+    [
+     "25 Ω",
+     "moyenne"
+    ],
+    [
+     "12 Ω",
+     "serie_para"
+    ]
+   ]
+  },
+  {
+   "q": "Les mêmes conducteurs sont montés en dérivation. La résistance équivalente est :",
+   "ar": "نفس الموصلين على التفرع. المقاومة المكافئة:",
+   "options": [
+    [
+     "plus petite que 20 Ω",
+     ""
+    ],
+    [
+     "entre 20 Ω et 30 Ω",
+     "moyenne"
+    ],
+    [
+     "égale à 50 Ω",
+     "somme"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "Le banc de montage",
+  "intro": "Choisis la tension de la pile, la résistance de chaque lampe et le montage. Ouvre et ferme l'interrupteur. Les valeurs sont calculées avec U = R × I.",
+  "widget": "circuit",
+  "params": {
+   "label": "Circuit avec deux lampes",
+   "source": {
+    "id": "U",
+    "label": "Tension de la pile",
+    "min": 1,
+    "max": 12,
+    "step": 1,
+    "value": 6,
+    "unit": "V"
+   },
+   "dipoles": [
+    {
+     "id": "L1",
+     "short": "L1",
+     "label": "la lampe 1",
+     "kind": "lamp",
+     "pn": 2,
+     "R": {
+      "min": 10,
+      "max": 60,
+      "step": 10,
+      "value": 20
+     }
+    },
+    {
+     "id": "L2",
+     "short": "L2",
+     "label": "la lampe 2",
+     "kind": "lamp",
+     "pn": 2,
+     "R": {
+      "min": 10,
+      "max": 60,
+      "step": 10,
+      "value": 30
+     }
+    }
+   ],
+   "montages": [
+    "serie",
+    "derivation"
+   ],
+   "start": {
+    "montage": 0,
+    "ferme": 1
+   }
+  },
+  "missions": [
+   {
+    "id": "tension",
+    "type": "valeurs",
+    "input": "U",
+    "values": [
+     3,
+     6
+    ],
+    "when": "montage == 0 && ferme == 1",
+    "text": "En série, compare U = 3 V et U = 6 V. Que devient I ?"
+   },
+   {
+    "id": "serie",
+    "type": "condition",
+    "expr": "montage == 0 && ferme == 1 && R_L1 == 20 && R_L2 == 30",
+    "text": "Montage en série avec L1 = 20 Ω et L2 = 30 Ω : lis la résistance équivalente."
+   },
+   {
+    "id": "deriv",
+    "type": "condition",
+    "expr": "montage == 1 && ferme == 1 && R_L1 == 20 && R_L2 == 30",
+    "text": "Passe en dérivation avec les mêmes lampes. La résistance équivalente est-elle plus grande ou plus petite ?"
+   },
+   {
+    "id": "ouvert",
+    "type": "condition",
+    "expr": "ferme == 0",
+    "text": "Ouvre l'interrupteur : que valent les courants ?"
+   }
+  ],
+  "required": [
+   "tension",
+   "serie",
+   "deriv"
+  ],
+  "note": "Chaque valeur est recalculée à chaque mouvement : U = R × I, R = R₁ + R₂ en série, 1/R = 1/R₁ + 1/R₂ en dérivation."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "U = R × I",
+    "text": "Pour un conducteur ohmique, la tension U (V), la résistance R (Ω) et l'intensité I (A) sont liées par U = R × I, donc I = U ÷ R.",
+    "ar": "في موصل أومي: U = R × I، إذن I = U ÷ R (التوتر بالفولط، المقاومة بالأوم، الشدة بالأمبير)."
+   },
+   {
+    "formula": "Série : R = R₁ + R₂",
+    "text": "Le même courant traverse les deux conducteurs, les tensions s'additionnent et les résistances aussi.",
+    "ar": "على التوالي: نفس الشدة في الموصلين، التوترات تتجمع والمقاومات تتجمع."
+   },
+   {
+    "formula": "Dérivation : 1/R = 1/R₁ + 1/R₂",
+    "text": "Chaque branche reçoit la même tension, les courants s'additionnent : I = I₁ + I₂. La résistance équivalente est plus petite que chaque résistance.",
+    "ar": "على التفرع: نفس التوتر في كل فرع، والشدات تتجمع I = I₁ + I₂، والمقاومة المكافئة أصغر من كل مقاومة."
+   }
+  ],
+  "seen": "Avec L1 = 20 Ω et L2 = 30 Ω sous 6 V : en série R = 50 Ω et I = 0,12 A ; en dérivation R = 12 Ω et I = 0,50 A."
+ },
+ "proof": {
+  "title": "Pourquoi 1/R en dérivation ?",
+  "firstIsFormula": true,
+  "paras": [
+   "I = I₁ + I₂ = U/R₁ + U/R₂ = U × (1/R₁ + 1/R₂)",
+   "Chaque branche reçoit la même tension U, donc I₁ = U/R₁ et I₂ = U/R₂. Le courant total est leur somme. Comme I = U/R par définition de la résistance équivalente, on obtient 1/R = 1/R₁ + 1/R₂."
+  ],
+  "ar": "كل فرع يحصل على نفس التوتر U، فتكون I₁ = U/R₁ وI₂ = U/R₂. الشدة الكلية هي المجموع، ومنها 1/R = 1/R₁ + 1/R₂."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "U",
+      "pick 6 12 24"
+     ],
+     [
+      "R",
+      "pick 10 20 30 40 50"
+     ]
+    ],
+    "q": "Un conducteur ohmique de {R:0} Ω est soumis à une tension de {U:0} V. Calcule l'intensité du courant.",
+    "unit": "A",
+    "answer": "U/R",
+    "digits": 2,
+    "traps": [
+     [
+      "U*R",
+      "produit"
+     ],
+     [
+      "R/U",
+      "inverse"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "U",
+      "pick 6 12 24"
+     ],
+     [
+      "R1",
+      "pick 10 20 30"
+     ],
+     [
+      "R2",
+      "pick 20 40 60"
+     ]
+    ],
+    "q": "Deux conducteurs de {R1:0} Ω et {R2:0} Ω sont montés en série aux bornes d'une pile de {U:0} V. Calcule l'intensité du courant.",
+    "unit": "A",
+    "answer": "U/(R1+R2)",
+    "digits": 2,
+    "traps": [
+     [
+      "U/R1",
+      "un_seul"
+     ],
+     [
+      "U*(R1+R2)",
+      "produit"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "R",
+      "pick 12 24 36 60"
+     ],
+     [
+      "k",
+      "pick 2 3"
+     ],
+     [
+      "R2",
+      "k*R"
+     ]
+    ],
+    "q": "Deux conducteurs de {R:0} Ω et {R2:0} Ω sont montés en dérivation. Calcule la résistance équivalente.",
+    "unit": "Ω",
+    "answer": "R*R2/(R+R2)",
+    "digits": 1,
+    "traps": [
+     [
+      "R+R2",
+      "somme"
+     ],
+     [
+      "(R+R2)/2",
+      "moyenne"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "Un conducteur de 40 Ω est soumis à 12 V. L'intensité du courant vaut :",
+   "ar": "موصل 40 Ω خاضع لتوتر 12 V. شدة التيار:",
+   "options": [
+    [
+     "0,3 A",
+     ""
+    ],
+    [
+     "480 A",
+     "produit"
+    ],
+    [
+     "3,3 A",
+     "inverse"
+    ]
+   ]
+  },
+  {
+   "q": "Des conducteurs de 15 Ω et 45 Ω sont montés en série. La résistance équivalente vaut :",
+   "ar": "موصلان 15 Ω و45 Ω على التوالي. المقاومة المكافئة:",
+   "options": [
+    [
+     "60 Ω",
+     ""
+    ],
+    [
+     "30 Ω",
+     "moyenne"
+    ],
+    [
+     "11,25 Ω",
+     "serie_para"
+    ]
+   ]
+  },
+  {
+   "q": "Deux conducteurs identiques de 60 Ω sont montés en dérivation. La résistance équivalente vaut :",
+   "ar": "موصلان متماثلان 60 Ω على التفرع. المقاومة المكافئة:",
+   "options": [
+    [
+     "30 Ω",
+     ""
+    ],
+    [
+     "120 Ω",
+     "somme"
+    ],
+    [
+     "60 Ω",
+     "moyenne"
+    ]
+   ]
+  },
+  {
+   "q": "Deux lampes sont en dérivation sur une pile. On retire la seconde. Le courant dans la première :",
+   "ar": "مصباحان على التفرع على عمود. ننزع الثاني. شدة التيار في الأول:",
+   "options": [
+    [
+     "ne change pas",
+     ""
+    ],
+    [
+     "augmente",
+     "partage"
+    ],
+    [
+     "devient nulle",
+     "partage"
+    ]
+   ]
+  }
+ ]
+}
