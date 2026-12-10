@@ -399,6 +399,44 @@ var FikraSpec = (function () {
     } };
   };
 
+
+  /* thales: a triangle ABC, M on [AB] with AM = k x AB, N on [AC] with AN = t x AC, the segment [MN] drawn green
+     when (MN) is parallel to (BC). Names for missions and exercises: AB, AC, k, t, AM, AN, BC, MN, para (1 when k = t),
+     rBC (MN / BC). Param: angle (angle A in degrees, default 55). */
+  WIDGETS.thales = p => {
+    const A = +(p.angle || 55), c = Math.cos(A * Math.PI / 180), sn = Math.sin(A * Math.PI / 180);
+    const ins = p.inputs || [
+      { id: 'AB', label: 'Longueur AB', min: 4, max: 10, step: 1, value: 8, unit: 'cm' },
+      { id: 'AC', label: 'Longueur AC', min: 4, max: 10, step: 1, value: 6, unit: 'cm' },
+      { id: 'k', label: 'Position de M : AM ÷ AB', min: .2, max: .8, step: .1, value: .5 },
+      { id: 't', label: 'Position de N : AN ÷ AC', min: .2, max: .8, step: .1, value: .3 }];
+    const f = `${c.toFixed(6)}`;
+    const outs = [
+      { id: 'AM', label: 'AM', expr: 'k*AB', unit: 'cm', digits: 2 }, { id: 'AN', label: 'AN', expr: 't*AC', unit: 'cm', digits: 2 },
+      { id: 'BC', label: 'BC', expr: `sqrt(AB^2+AC^2-2*AB*AC*${f})`, unit: 'cm', digits: 2 },
+      { id: 'MN', label: 'MN', expr: `sqrt(AM^2+AN^2-2*AM*AN*${f})`, unit: 'cm', digits: 2 },
+      { id: 'para', label: '(MN) ∥ (BC) ? 1 = oui, 0 = non', expr: 'abs(k-t) < 0.001', digits: 0 },
+      { id: 'rBC', label: 'MN ÷ BC', expr: 'MN/BC', digits: 2 }];
+    const cc = core({ inputs: ins, outputs: outs }, (root, env) => {
+      const g = id => root.querySelector('#w-' + id);
+      const s = Math.min(320 / Math.max(env.AB, env.AC * c), 195 / (env.AC * sn)), ox = 40, oy = 232;
+      const P = (d, a) => [ox + s * d * c * (a ? 1 : 0) + s * d * (a ? 0 : 1), oy - s * d * sn * (a ? 1 : 0)];
+      const pt = { A: [ox, oy], B: P(env.AB, 0), C: P(env.AC, 1), M: P(env.AM, 0), N: P(env.AN, 1) };
+      const xy = (id, q, dx, dy) => { const e = g('p-' + id); e.setAttribute('cx', q[0]); e.setAttribute('cy', q[1]); const t = g('l-' + id); t.setAttribute('x', q[0] + dx); t.setAttribute('y', q[1] + dy); };
+      xy('A', pt.A, -16, 6); xy('B', pt.B, 8, 6); xy('C', pt.C, 8, -4); xy('M', pt.M, -4, 22); xy('N', pt.N, -22, -6);
+      g('tri').setAttribute('points', [pt.A, pt.B, pt.C].map(q => q.join(',')).join(' '));
+      const mn = g('mn'); mn.setAttribute('x1', pt.M[0]); mn.setAttribute('y1', pt.M[1]); mn.setAttribute('x2', pt.N[0]); mn.setAttribute('y2', pt.N[1]);
+      mn.setAttribute('stroke', env.para ? 'var(--ok)' : 'var(--bad)');
+      g('verdict').textContent = env.para ? '(MN) ∥ (BC)' : '(MN) pas parallèle à (BC)';
+    });
+    const svg = `<svg class="fig" viewBox="0 0 400 280" role="img" aria-label="Triangle ABC avec les points M et N">
+      <polygon id="w-tri" points="" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+      <line id="w-mn" x1="0" y1="0" x2="0" y2="0" stroke="var(--bad)" stroke-width="4" stroke-linecap="round"/>
+      ${['A', 'B', 'C', 'M', 'N'].map(n => `<circle id="w-p-${n}" r="4.5" fill="var(--ink)"/><text id="w-l-${n}" font-size="16" font-weight="700" fill="var(--ink)">${n}</text>`).join('')}
+      <text id="w-verdict" x="200" y="274" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)"></text></svg>`;
+    return { names: cc.names, mount: cc.mount, html: svg + cards(cc.outs) + sliders(cc.ins) + carnet(cc.ins, cc.outs) };
+  };
+
   /* ---------- missions: « valeurs » (each listed value of one input seen, optionally while a condition holds) or « condition » ---------- */
   function missionRunners(list, names, api) {
     return list.map(ms => {
@@ -455,7 +493,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.2' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.3' };
 })();
 
 const SPEC = {
@@ -506,7 +544,9 @@ const SPEC = {
  "hook": {
   "title": "Une résistance de plus",
   "text": "Un radiateur de poupée chauffe grâce à une résistance branchée sur une pile de 6 V. On ajoute une seconde résistance. Branchée à la suite de la première, elle change quoi ? Et branchée à côté, en dérivation ? Fais ton pronostic.",
-  "ar": "مدفأة لعبة تسخن بمقاومة موصولة بعمود 6 V. نضيف مقاومة ثانية. إذا وضعناها بعد الأولى (على التوالي) ماذا يتغير؟ وإذا وضعناها بجانبها (على التفرع)؟ توقّع."
+  "ar": "مدفأة لعبة تسخن بمقاومة موصولة بعمود 6 V. نضيف مقاومة ثانية. إذا وضعناها بعد الأولى (على التوالي) ماذا يتغير؟ وإذا وضعناها بجانبها (على التفرع)؟ توقّع.",
+  "audio": "audio/pc-3ac-loi-ohm-question.mp3",
+  "audioText": "عمود ديال ست فولط كيضوي بلاصة وحدة. ملي نزيدو بلاصة تانية بحالها، إلا حطيناها من ورا الأولى، آش غادي يتبدل؟ وإلا حطيناها حدا الأولى، على التفرع؟ دير التوقع ديالك."
  },
  "predict": [
   {
@@ -670,7 +710,9 @@ const SPEC = {
     "ar": "على التفرع: نفس التوتر في كل فرع، والشدات تتجمع I = I₁ + I₂، والمقاومة المكافئة أصغر من كل مقاومة."
    }
   ],
-  "seen": "Avec R1 = 20 Ω et R2 = 30 Ω sous 6 V : en série R = 50 Ω et I = 0,12 A ; en dérivation R = 12 Ω et I = 0,50 A."
+  "seen": "Avec R1 = 20 Ω et R2 = 30 Ω sous 6 V : en série R = 50 Ω et I = 0,12 A ; en dérivation R = 12 Ω et I = 0,50 A.",
+  "audio": "audio/pc-3ac-loi-ohm-regle.mp3",
+  "audioText": "القاعدة: فموصل أومي، التوتر كيساوي المقاومة ضرب الشدة، يعني الشدة كتساوي التوتر تقسيم المقاومة. إلا كانو الموصلات على التوالي، كنجمعو المقاومات. وإلا كانو على التفرع، المقاومة المكافئة كتكون أصغر من كل وحدة فيهم، وشدات الفروع كتتجمع."
  },
  "proof": {
   "title": "Pourquoi 1/R en dérivation ?",
