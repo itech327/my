@@ -305,3 +305,5 @@
 - **2026-12-10، الحساب A:** درس جديد `pc-1ac-serie-derivation` (1AC، مصباحان على التوالي وعلى التفرع، أداة circuit) : اختبار flow_test ناجح، أُضيف إلى docs وpro-site وskills/examples. دروس الدارة الأخرى (قانون أوم، الطاقة، القدرة) موجودة سابقاً، فلا درس دارة ناقص.
 
 - **2026-12-10، الحساب A:** أداة جديدة `thales` (fikra-spec v1.3) ودرس `maths-3ac-thales` (مبرهنة طالس وعكسها، 3AC) : flow_test ناجح، القيم مطابقة للحساب، دُفع إلى skills وdocs وpro-site (32 درساً). ما بقي: صوت الدارجة، مراجعة الأستاذ، دروس هندسة أخرى على نفس الأداة (طالس في 2AC لا يوجد).
+
+- **2026-12-10، الحساب A:** (1) أداة `triangle` (fikra-spec v1.4) ودرسان جديدان `maths-1ac-somme-angles` و`maths-3ac-pythagore-reciproque`. (2) صوت يونس بالدارجة (conversational، medium، mp3 44.1kHz mono 64kb/s) لخمسة دروس: loi-ohm، 1ac-serie-derivation، 3ac-thales، 1ac-somme-angles، 3ac-pythagore-reciproque (مقطعان لكل درس، في `lecons/audio/` بـ docs وpro-site). كلها اجتازت flow_test، ودُفعت إلى skills وdocs وpro-site (34 درساً). لم تُراجع الأصوات من صاحب المشروع ولا الأستاذ.

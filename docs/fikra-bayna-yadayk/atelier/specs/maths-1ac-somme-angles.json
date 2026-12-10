@@ -1,0 +1,311 @@
+{
+ "meta": {
+  "kicker": "Mathématiques · 1re année collège · Le concept en main",
+  "title": "La somme des angles d'un triangle",
+  "titleAr": "مجموع زوايا المثلث",
+  "short": "Somme des angles",
+  "classes": [
+   "1APIC"
+  ],
+  "footer": "Textes et valeurs originaux. Le triangle est construit avec deux côtés et l'angle C ; l'angle A et l'angle B sont calculés."
+ },
+ "misconceptions": {
+  "oubli": {
+   "fr": "Tu as additionné les deux angles connus, mais la somme des trois fait 180°. Il faut ensuite soustraire.",
+   "ar": "جمعتَ الزاويتين المعلومتين، لكن مجموع الثلاث 180°، فيجب الطرح بعد ذلك."
+  },
+  "un_seul": {
+   "fr": "Il faut enlever tous les angles connus de 180°, pas un seul.",
+   "ar": "يجب طرح كل الزوايا المعلومة من 180° وليس زاوية واحدة فقط."
+  },
+  "droit_seul": {
+   "fr": "Dans un triangle rectangle, les deux angles aigus ont pour somme 90°. L'angle droit est déjà compté.",
+   "ar": "في المثلث القائم مجموع الزاويتين الحادتين 90°، فالزاوية القائمة محسوبة مسبقا."
+  },
+  "depend": {
+   "fr": "La somme ne dépend ni de la taille ni de la forme du triangle : elle vaut toujours 180°.",
+   "ar": "المجموع لا يتعلق بحجم المثلث ولا بشكله، فهو دائما 180°."
+  },
+  "moitie": {
+   "fr": "Dans un triangle isocèle, les deux angles à la base se partagent 180° − l'angle au sommet.",
+   "ar": "في المثلث المتساوي الساقين تتقاسم زاويتا القاعدة 180° ناقص زاوية الرأس."
+  }
+ },
+ "hook": {
+  "title": "Déchirer les coins",
+  "text": "Dessine un triangle sur une feuille, déchire ses trois coins et pose-les côte à côte, pointes réunies. Les trois angles forment une ligne droite. Cela marche pour tous les triangles ? Fais ton pronostic.",
+  "ar": "ارسم مثلثا على ورقة ومزّق زواياه الثلاث وضعها متجاورة ورؤوسها ملتقية، فتشكل خطا مستقيما. هل ينجح هذا مع كل المثلثات؟ ضع توقعك.",
+  "audio": "audio/maths-1ac-somme-angles-question.mp3",
+  "audioText": "رسم مثلث على ورقة، وقطع الزوايا التلاتة، وحطهم حدا بعضياتهم، وغادي تلقاهم كيوليو خط مستقيم. واش هادشي كيوقع مع كاع المثلثات؟ دير التوقع ديالك."
+ },
+ "predict": [
+  {
+   "q": "Dans un triangle ABC, A = 50° et B = 60°. L'angle C vaut :",
+   "ar": "في مثلث ABC، A = 50° وB = 60°. الزاوية C تساوي:",
+   "options": [
+    [
+     "70°",
+     ""
+    ],
+    [
+     "110°",
+     "oubli"
+    ],
+    [
+     "130°",
+     "un_seul"
+    ]
+   ]
+  },
+  {
+   "q": "On agrandit un triangle en doublant ses côtés. La somme de ses angles :",
+   "ar": "نكبّر مثلثا بمضاعفة أضلاعه. مجموع زواياه:",
+   "options": [
+    [
+     "reste 180°",
+     ""
+    ],
+    [
+     "double",
+     "depend"
+    ],
+    [
+     "diminue",
+     "depend"
+    ]
+   ]
+  },
+  {
+   "q": "Un triangle rectangle a un angle aigu de 35°. L'autre angle aigu vaut :",
+   "ar": "مثلث قائم فيه زاوية حادة 35°. الزاوية الحادة الأخرى:",
+   "options": [
+    [
+     "55°",
+     ""
+    ],
+    [
+     "145°",
+     "un_seul"
+    ],
+    [
+     "90°",
+     "droit_seul"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "Le triangle qui change",
+  "intro": "Change les côtés a et b puis l'angle en C. Regarde les trois angles et leur somme.",
+  "widget": "triangle",
+  "params": {},
+  "missions": [
+   {
+    "id": "grand",
+    "type": "condition",
+    "expr": "a == 10 && b == 10",
+    "text": "Fais un grand triangle (a = 10 et b = 10) : lis la somme des angles."
+   },
+   {
+    "id": "petit",
+    "type": "condition",
+    "expr": "a == 3 && b == 3",
+    "text": "Fais un petit triangle (a = 3 et b = 3) : la somme a-t-elle changé ?"
+   },
+   {
+    "id": "obtus",
+    "type": "condition",
+    "expr": "C > 90",
+    "text": "Mets l'angle C au-dessus de 90° : la somme change-t-elle ?"
+   }
+  ],
+  "required": [
+   "grand",
+   "petit",
+   "obtus"
+  ],
+  "note": "Les angles A et B sont recalculés à chaque mouvement à partir des longueurs."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "A + B + C = 180°",
+    "text": "Dans tout triangle, la somme des mesures des trois angles est égale à 180°.",
+    "ar": "في كل مثلث مجموع قياسات الزوايا الثلاث يساوي 180°."
+   },
+   {
+    "formula": "Troisième angle = 180° − (les deux autres)",
+    "text": "Pour trouver un angle manquant, on additionne les deux angles connus puis on retire le résultat de 180°.",
+    "ar": "لإيجاد زاوية مجهولة نجمع الزاويتين المعلومتين ثم نطرح الناتج من 180°."
+   },
+   {
+    "formula": "Triangle rectangle : angles aigus = 90°",
+    "text": "Les deux angles aigus d'un triangle rectangle sont complémentaires : leur somme vaut 90°.",
+    "ar": "الزاويتان الحادتان في المثلث القائم متتامتان: مجموعهما 90°."
+   }
+  ],
+  "seen": "Avec a = 6, b = 8 et C = 60° : A ≈ 46,1° et B ≈ 73,9°, et la somme fait 180°.",
+  "audio": "audio/maths-1ac-somme-angles-regle.mp3",
+  "audioText": "القاعدة: فكل مثلث، مجموع الزوايا التلاتة كيساوي ميت وتمانين درجة. باش تلقى زاوية ناقصة، كتجمع الزاويتين اللي عندك، وكتنقص الناتج من ميت وتمانين. وفالمثلث القائم، الزاويتين الحادتين مجموعهم تسعين درجة."
+ },
+ "proof": {
+  "title": "Pourquoi 180° ?",
+  "firstIsFormula": false,
+  "paras": [
+   "Trace par le sommet C la parallèle à (AB). Elle forme avec les côtés deux angles égaux à A et à B (angles alternes-internes).",
+   "Avec l'angle C, ces trois angles remplissent une ligne droite, qui mesure 180°. Donc A + B + C = 180°."
+  ],
+  "ar": "نرسم من الرأس C مستقيما يوازي (AB)، فتتكون زاويتان تساويان A وB (زاويتان متبادلتان داخليا). ومع الزاوية C تملأ الزوايا الثلاث مستقيما، أي 180°، ومنه A + B + C = 180°."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "A",
+      "pick 30 40 50 60 70"
+     ],
+     [
+      "B",
+      "pick 25 45 55 65"
+     ]
+    ],
+    "q": "Dans un triangle ABC, A = {A:0}° et B = {B:0}°. Calcule l'angle C.",
+    "unit": "°",
+    "answer": "180-A-B",
+    "digits": 0,
+    "traps": [
+     [
+      "A+B",
+      "oubli"
+     ],
+     [
+      "180-A",
+      "un_seul"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "B",
+      "pick 20 25 35 40 55 65"
+     ]
+    ],
+    "q": "ABC est un triangle rectangle en A et B = {B:0}°. Calcule l'angle C.",
+    "unit": "°",
+    "answer": "90-B",
+    "digits": 0,
+    "traps": [
+     [
+      "180-B",
+      "un_seul"
+     ],
+     [
+      "90",
+      "droit_seul"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "A",
+      "pick 40 50 80 100"
+     ]
+    ],
+    "q": "ABC est isocèle de sommet principal A et A = {A:0}°. Calcule l'angle B.",
+    "unit": "°",
+    "answer": "(180-A)/2",
+    "digits": 0,
+    "traps": [
+     [
+      "180-A",
+      "un_seul"
+     ],
+     [
+      "A/2",
+      "moitie"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "Un triangle a deux angles de 45° et 85°. Le troisième vaut :",
+   "ar": "مثلث فيه زاويتان 45° و85°. الثالثة تساوي:",
+   "options": [
+    [
+     "50°",
+     ""
+    ],
+    [
+     "130°",
+     "oubli"
+    ],
+    [
+     "135°",
+     "un_seul"
+    ]
+   ]
+  },
+  {
+   "q": "Un triangle a ses trois angles égaux. Chaque angle vaut :",
+   "ar": "مثلث زواياه الثلاث متساوية. كل زاوية تساوي:",
+   "options": [
+    [
+     "60°",
+     ""
+    ],
+    [
+     "90°",
+     "droit_seul"
+    ],
+    [
+     "120°",
+     "oubli"
+    ]
+   ]
+  },
+  {
+   "q": "Un triangle de 3 cm de côté et un triangle de 30 cm de côté ont une somme d'angles :",
+   "ar": "مثلث طول ضلعه 3 cm ومثلث طول ضلعه 30 cm، مجموع زواياهما:",
+   "options": [
+    [
+     "égale (180° chacun)",
+     ""
+    ],
+    [
+     "plus grande pour le grand",
+     "depend"
+    ],
+    [
+     "plus petite pour le grand",
+     "depend"
+    ]
+   ]
+  },
+  {
+   "q": "Un triangle isocèle a un angle au sommet de 40°. Chaque angle à la base vaut :",
+   "ar": "مثلث متساوي الساقين زاوية رأسه 40°. كل زاوية في القاعدة تساوي:",
+   "options": [
+    [
+     "70°",
+     ""
+    ],
+    [
+     "140°",
+     "un_seul"
+    ],
+    [
+     "20°",
+     "moitie"
+    ]
+   ]
+  }
+ ]
+}

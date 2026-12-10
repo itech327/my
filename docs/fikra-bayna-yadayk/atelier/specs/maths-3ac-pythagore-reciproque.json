@@ -1,0 +1,339 @@
+{
+ "meta": {
+  "kicker": "Mathématiques · 3e année collège · Le concept en main",
+  "title": "Ce triangle est-il rectangle ? Réciproque de Pythagore",
+  "titleAr": "هل هذا المثلث قائم؟ عكس مبرهنة فيثاغورس",
+  "short": "Réciproque de Pythagore",
+  "classes": [
+   "3APIC"
+  ],
+  "footer": "Textes et valeurs originaux. Le triangle est construit avec les côtés a et b et l'angle C ; le côté c est calculé."
+ },
+ "misconceptions": {
+  "sans_carre": {
+   "fr": "On compare des carrés : c² avec a² + b². Additionner les longueurs ne donne pas le bon test.",
+   "ar": "نقارن المربعات: c² مع a² + b²، وجمع الأطوال لا يعطي الاختبار الصحيح."
+  },
+  "carre_somme": {
+   "fr": "(a + b)² n'est pas a² + b². Calcule d'abord chaque carré séparément, puis additionne.",
+   "ar": "(a + b)² لا تساوي a² + b². احسب كل مربع على حدة ثم اجمع."
+  },
+  "sans_racine": {
+   "fr": "Tu as trouvé c². Pour la longueur c, il faut prendre la racine carrée.",
+   "ar": "وجدتَ c². ولإيجاد الطول c يجب أخذ الجذر التربيعي."
+  },
+  "oeil": {
+   "fr": "Un triangle qui a l'air rectangle ne l'est pas forcément. Seul le calcul le prouve.",
+   "ar": "مثلث يبدو قائما قد لا يكون كذلك. الحساب وحده يثبت ذلك."
+  },
+  "presque": {
+   "fr": "Pour être rectangle, l'égalité doit être exacte. Un écart, même petit, prouve que le triangle n'est pas rectangle.",
+   "ar": "ليكون المثلث قائما يجب أن تكون المساواة تامة. أي فرق ولو صغير يثبت أنه غير قائم."
+  },
+  "incomplet": {
+   "fr": "Il faut comparer c² avec a² + b² : calcule leur différence.",
+   "ar": "يجب مقارنة c² مع a² + b²: احسب الفرق بينهما."
+  }
+ },
+ "hook": {
+  "title": "La corde à treize nœuds",
+  "text": "Les maçons tracent un angle droit avec une corde marquée de nœuds : trois, quatre et cinq intervalles. Pourquoi ces nombres donnent-ils un angle droit ? Et trois, quatre et six, que donnent-ils ?",
+  "ar": "يرسم البنّاؤون زاوية قائمة بحبل معقود: ثلاث وأربع وخمس مسافات. لماذا تعطي هذه الأعداد زاوية قائمة؟ وماذا تعطي الأعداد ثلاثة وأربعة وستة؟",
+  "audio": "audio/maths-3ac-pythagore-reciproque-question.mp3",
+  "audioText": "البنايا كيستعملو حبل فيه عقد باش يرسمو زاوية قائمة: تلاتة، أربعة، وخمسة. علاش هاد الأرقام كيعطيو زاوية قائمة؟ وتلاتة، أربعة وستة، آش كيعطيو؟ دير التوقع ديالك."
+ },
+ "predict": [
+  {
+   "q": "Un triangle a pour côtés 3, 4 et 5. Est-il rectangle ?",
+   "ar": "مثلث أضلاعه 3 و4 و5. هل هو قائم؟",
+   "options": [
+    [
+     "oui, car 3² + 4² = 5²",
+     ""
+    ],
+    [
+     "non, car 3 + 4 ≠ 5",
+     "sans_carre"
+    ],
+    [
+     "on ne peut pas savoir sans le dessiner",
+     "oeil"
+    ]
+   ]
+  },
+  {
+   "q": "Dans un triangle, a² + b² = 52 et c² = 49. Le triangle est :",
+   "ar": "في مثلث a² + b² = 52 وc² = 49. المثلث:",
+   "options": [
+    [
+     "non rectangle",
+     ""
+    ],
+    [
+     "presque rectangle, donc rectangle",
+     "presque"
+    ],
+    [
+     "rectangle",
+     "presque"
+    ]
+   ]
+  },
+  {
+   "q": "Un triangle est rectangle avec des côtés de l'angle droit de 6 et 8. L'hypoténuse vaut :",
+   "ar": "مثلث قائم ضلعا الزاوية القائمة 6 و8. الوتر يساوي:",
+   "options": [
+    [
+     "10",
+     ""
+    ],
+    [
+     "14",
+     "sans_carre"
+    ],
+    [
+     "100",
+     "sans_racine"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "Le triangle et ses carrés",
+  "intro": "Change a, b et l'angle en C. Compare a² + b² et c². La marque verte apparaît quand l'angle en C est droit.",
+  "widget": "triangle",
+  "params": {},
+  "missions": [
+   {
+    "id": "droit",
+    "type": "condition",
+    "expr": "droit == 1",
+    "text": "Mets l'angle C à 90° : que dit c² par rapport à a² + b² ?"
+   },
+   {
+    "id": "egalite",
+    "type": "condition",
+    "expr": "droit == 1 && a == 6 && b == 8",
+    "text": "Avec a = 6 et b = 8 et un angle droit : lis c, puis vérifie 36 + 64 = c²."
+   },
+   {
+    "id": "presque",
+    "type": "condition",
+    "expr": "abs(C-90) == 5",
+    "text": "Décale l'angle d'un cran (85° ou 95°) : l'égalité tient-elle encore ?"
+   }
+  ],
+  "required": [
+   "droit",
+   "egalite",
+   "presque"
+  ],
+  "note": "Tout est recalculé : c² = a² + b² − 2ab × cos C. L'égalité de Pythagore n'arrive que pour C = 90°."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "Pythagore : angle droit ⟹ c² = a² + b²",
+    "text": "Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés.",
+    "ar": "في المثلث القائم مربع الوتر يساوي مجموع مربعي الضلعين الآخرين."
+   },
+   {
+    "formula": "Réciproque : c² = a² + b² ⟹ angle droit",
+    "text": "Si le carré du plus grand côté est égal à la somme des carrés des deux autres, le triangle est rectangle.",
+    "ar": "إذا كان مربع أكبر ضلع يساوي مجموع مربعي الضلعين الآخرين فالمثلث قائم."
+   },
+   {
+    "formula": "c² ≠ a² + b² ⟹ pas rectangle",
+    "text": "Si l'égalité est fausse, le triangle n'est pas rectangle, même si le dessin le laisse croire.",
+    "ar": "إذا لم تتحقق المساواة فالمثلث غير قائم ولو بدا الرسم كذلك."
+   }
+  ],
+  "seen": "Avec a = 6, b = 8 et C = 90° : c = 10, a² + b² = 100 et c² = 100. Avec C = 85° ou 95°, les deux nombres sont différents.",
+  "audio": "audio/maths-3ac-pythagore-reciproque-regle.mp3",
+  "audioText": "القاعدة: فالمثلث القائم، مربع الوتر كيساوي مجموع مربعي الضلعين الآخرين. والعكس: إلا كان مربع أكبر ضلع كيساوي مجموع مربعي الضلعين الآخرين، المثلث قائم. وإلا ما تساواوش بالضبط، المثلث ماشي قائم، حتى لو الرسم كيبان قائم."
+ },
+ "proof": {
+  "title": "Pourquoi seulement à 90° ?",
+  "firstIsFormula": true,
+  "paras": [
+   "c² = a² + b² − 2ab × cos C",
+   "Cette formule relie le troisième côté à l'angle en C. Elle redonne c² = a² + b² seulement si 2ab × cos C = 0, c'est-à-dire cos C = 0, donc C = 90°."
+  ],
+  "ar": "هذه الصيغة تربط الضلع الثالث بالزاوية C، وتعطي c² = a² + b² فقط إذا كان 2ab × cos C = 0، أي cos C = 0 وبالتالي C = 90°."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "a",
+      "pick 3 5 6 8"
+     ],
+     [
+      "b",
+      "pick 4 6 10 12"
+     ]
+    ],
+    "q": "Calcule a² + b² pour a = {a:0} et b = {b:0}.",
+    "unit": " ",
+    "answer": "a^2+b^2",
+    "digits": 0,
+    "traps": [
+     [
+      "(a+b)^2",
+      "carre_somme"
+     ],
+     [
+      "a+b",
+      "sans_carre"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "k",
+      "pick 1 2 3"
+     ],
+     [
+      "a",
+      "3*k"
+     ],
+     [
+      "b",
+      "4*k"
+     ]
+    ],
+    "q": "ABC est rectangle en C, avec CB = {a:0} cm et CA = {b:0} cm. Calcule l'hypoténuse AB.",
+    "unit": "cm",
+    "answer": "sqrt(a^2+b^2)",
+    "digits": 0,
+    "traps": [
+     [
+      "a^2+b^2",
+      "sans_racine"
+     ],
+     [
+      "a+b",
+      "sans_carre"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "k",
+      "pick 1 2 3"
+     ],
+     [
+      "d",
+      "pick 1 2"
+     ],
+     [
+      "a",
+      "3*k"
+     ],
+     [
+      "b",
+      "4*k"
+     ],
+     [
+      "c",
+      "5*k+d"
+     ]
+    ],
+    "q": "Un triangle a pour côtés {a:0}, {b:0} et {c:0}. Calcule c² − (a² + b²).",
+    "unit": " ",
+    "answer": "c^2-(a^2+b^2)",
+    "digits": 0,
+    "traps": [
+     [
+      "c^2",
+      "incomplet"
+     ],
+     [
+      "a+b-c",
+      "sans_carre"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "Un triangle a pour côtés 5, 12 et 13. Est-il rectangle ?",
+   "ar": "مثلث أضلاعه 5 و12 و13. هل هو قائم؟",
+   "options": [
+    [
+     "oui, car 5² + 12² = 13²",
+     ""
+    ],
+    [
+     "non, car 5 + 12 ≠ 13",
+     "sans_carre"
+    ],
+    [
+     "on ne sait pas sans le dessiner",
+     "oeil"
+    ]
+   ]
+  },
+  {
+   "q": "Un triangle a pour côtés 4, 5 et 6. Est-il rectangle ?",
+   "ar": "مثلث أضلاعه 4 و5 و6. هل هو قائم؟",
+   "options": [
+    [
+     "non, car 16 + 25 = 41 et 6² = 36",
+     ""
+    ],
+    [
+     "oui, car 41 est proche de 36",
+     "presque"
+    ],
+    [
+     "oui, car 4 + 5 > 6",
+     "presque"
+    ]
+   ]
+  },
+  {
+   "q": "Les côtés de l'angle droit mesurent 5 et 12. L'hypoténuse vaut :",
+   "ar": "ضلعا الزاوية القائمة 5 و12. الوتر يساوي:",
+   "options": [
+    [
+     "13",
+     ""
+    ],
+    [
+     "17",
+     "sans_carre"
+    ],
+    [
+     "169",
+     "sans_racine"
+    ]
+   ]
+  },
+  {
+   "q": "Pour tester le triangle de côtés 6, 8 et 10, on compare 10² à :",
+   "ar": "لاختبار المثلث ذي الأضلاع 6 و8 و10 نقارن 10² مع:",
+   "options": [
+    [
+     "6² + 8²",
+     ""
+    ],
+    [
+     "6 + 8",
+     "sans_carre"
+    ],
+    [
+     "(6 + 8)²",
+     "carre_somme"
+    ]
+   ]
+  }
+ ]
+}
