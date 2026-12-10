@@ -336,6 +336,48 @@ var FikraSpec = (function () {
     return { names: cc.names, mount: cc.mount, html: svg + cards(cc.outs) + sliders(cc.ins) + carnet(cc.ins, cc.outs) };
   };
 
+
+  /* triangle: a triangle ABC built from the sides a = CB, b = CA and the angle C (degrees); the third side and the two
+     other angles are computed. Names for missions and exercises: a, b, C, c, A, B, somme (A + B + C), a2, b2, c2,
+     sab (a2 + b2), droit (1 when C = 90 degrees). The right angle mark turns green when C = 90. */
+  WIDGETS.triangle = p => {
+    const ins = p.inputs || [
+      { id: 'a', label: 'Côté a = CB', min: 3, max: 10, step: 1, value: 6, unit: 'cm' },
+      { id: 'b', label: 'Côté b = CA', min: 3, max: 10, step: 1, value: 8, unit: 'cm' },
+      { id: 'C', label: 'Angle en C', min: 30, max: 150, step: 5, value: 60, unit: '°' }];
+    const outs = [
+      { id: 'c', label: 'Côté c = AB', expr: 'sqrt(a^2+b^2-2*a*b*cosd(C))', unit: 'cm', digits: 2 },
+      { id: 'A', label: 'Angle en A', expr: 'acosd((b^2+c^2-a^2)/(2*b*c))', unit: '°', digits: 1 },
+      { id: 'B', label: 'Angle en B', expr: 'acosd((a^2+c^2-b^2)/(2*a*c))', unit: '°', digits: 1 },
+      { id: 'somme', label: 'A + B + C', expr: 'A+B+C', unit: '°', digits: 1 },
+      { id: 'a2', label: 'a²', expr: 'a^2', digits: 1 }, { id: 'b2', label: 'b²', expr: 'b^2', digits: 1 },
+      { id: 'sab', label: 'a² + b²', expr: 'a^2+b^2', digits: 1 }, { id: 'c2', label: 'c²', expr: 'c^2', digits: 1 },
+      { id: 'droit', label: 'Angle droit en C ? 1 = oui, 0 = non', expr: 'abs(C-90) < 0.5', digits: 0 }];
+    const cc = core({ inputs: ins, outputs: outs }, (root, env) => {
+      const g = id => root.querySelector('#w-' + id), r = Math.PI / 180;
+      const pts = { C: [0, 0], B: [env.a, 0], A: [env.b * Math.cos(env.C * r), env.b * Math.sin(env.C * r)] };
+      const xs = Object.values(pts).map(q => q[0]), ys = Object.values(pts).map(q => q[1]);
+      const x0 = Math.min(...xs), y1 = Math.max(...ys), s = Math.min(250 / (Math.max(...xs) - x0), 175 / y1), ox = (400 - s * (Math.max(...xs) - x0)) / 2 - s * x0, oy = 210;
+      const T = q => [ox + s * q[0], oy - s * q[1]], P = {}; Object.keys(pts).forEach(k => P[k] = T(pts[k]));
+      g('t-tri').setAttribute('points', ['A', 'B', 'C'].map(k => P[k].join(',')).join(' '));
+      const cen = [(P.A[0] + P.B[0] + P.C[0]) / 3, (P.A[1] + P.B[1] + P.C[1]) / 3];
+      const put = (id, q, dist, t) => { let dx = q[0] - cen[0], dy = q[1] - cen[1]; const n = Math.hypot(dx, dy) || 1; dx /= n; dy /= n;
+        const e = g('t-' + id); e.setAttribute('x', q[0] + dx * dist); e.setAttribute('y', q[1] + dy * dist + 5); e.textContent = t;
+        e.setAttribute('text-anchor', dx > .35 ? 'start' : dx < -.35 ? 'end' : 'middle'); };
+      const mid = (u, v) => [(u[0] + v[0]) / 2, (u[1] + v[1]) / 2], f = v => api0.nf(v, 0);
+      put('A', P.A, 16, 'A ' + f(env.A) + '°'); put('B', P.B, 16, 'B ' + f(env.B) + '°'); put('C', P.C, 16, 'C ' + f(env.C) + '°');
+      put('a', mid(P.C, P.B), 18, 'a = ' + f(env.a)); put('b', mid(P.C, P.A), 18, 'b = ' + f(env.b)); put('c', mid(P.A, P.B), 18, 'c = ' + api0.nf(env.c, 2));
+      const m = g('t-ang'); m.setAttribute('d', env.droit ? `M${P.C[0] + 16 * Math.sign(P.B[0] - P.C[0])} ${P.C[1]}v-16h${-16 * Math.sign(P.B[0] - P.C[0])}` : '');
+    });
+    let api0 = { nf: (v, d) => String(+v.toFixed(d)).replace('.', ',') };
+    const text = id => `<text id="w-t-${id}" font-size="15" font-weight="700" fill="var(--ink)" stroke="var(--card)" stroke-width="4" paint-order="stroke"></text>`;
+    const svg = `<svg class="fig" viewBox="0 0 400 250" role="img" aria-label="Triangle ABC">
+      <polygon id="w-t-tri" points="" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+      <path id="w-t-ang" d="" fill="none" stroke="var(--ok)" stroke-width="3"/>${['A', 'B', 'C', 'a', 'b', 'c'].map(text).join('')}</svg>`;
+    const mount = (root, api, missions) => { api0 = api; cc.mount(root, api, missions); };
+    return { names: cc.names, mount, html: svg + cards(cc.outs) + sliders(cc.ins) + carnet(cc.ins, cc.outs) };
+  };
+
   /* ---------- missions: « valeurs » (each listed value of one input seen, optionally while a condition holds) or « condition » ---------- */
   function missionRunners(list, names, api) {
     return list.map(ms => {
@@ -392,5 +434,5 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.3' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.4' };
 })();
