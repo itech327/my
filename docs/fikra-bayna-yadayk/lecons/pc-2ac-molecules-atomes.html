@@ -18,7 +18,7 @@ p{margin:6px 0}
 .ar{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:right;color:var(--soft);font-size:17px;margin:4px 0}
 .num{font:700 15px Kalam,cursive;color:var(--soft)}
 .moment>.num{display:none}  /* le fil d'Ariane (étapes) dit déjà « 1 · Question » : pas de doublon */
-.note{font-size:13px;color:var(--soft)}
+.note{font-size:15px;color:var(--soft)}
 header{padding:20px 0 6px}
 .steps{position:sticky;top:0;z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
 .steps .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:4px;padding-bottom:4px;scrollbar-width:none}
@@ -44,7 +44,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
 .card{border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center}
-.card small{display:block;color:var(--soft);font-size:13px}
+.card small{display:block;color:var(--soft);font-size:14px}
 .card b{font:700 20px Kalam,cursive;white-space:nowrap}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 20px}
 label{display:block;font-weight:700}
@@ -745,7 +745,7 @@ const LESSON = FikraSpec.lessonFromSpec(SPEC);
 </script>
 
 <script>
-/* ENGINE:BEGIN · Le concept en main · engine v1.3 · do not edit in a lesson; update it with tools/build_lesson.py sync */
+/* ENGINE:BEGIN · Le concept en main · engine v1.4 · do not edit in a lesson; update it with tools/build_lesson.py sync */
 (() => {
 const L = LESSON, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -856,10 +856,23 @@ function steps() {
   $('#steps').innerHTML = STEPS.map((n, i) => `<button data-s="${i + 1}" class="${i + 1 < S.open ? 'done' : ''} ${i + 1 === S.open ? 'cur' : ''}" ${i + 1 > S.open ? 'disabled' : ''}>${i + 1} · ${n}</button>`).join('');
   $$('#steps button').forEach(b => b.onclick = () => $('#m' + b.dataset.s).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }));
 }
+/* figures: a label that would be drawn under 12 px on screen is enlarged to 12 px (at most x1.3, so it keeps its place) */
+function legible() {
+  const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+  $$('svg text').forEach(t => {
+    const m = t.getScreenCTM && t.getScreenCTM(); if (!m) return;
+    const sc = Math.hypot(m.a, m.b) * z; if (!sc) return;
+    if (!t.dataset.fs0) t.dataset.fs0 = parseFloat(getComputedStyle(t).fontSize) || 0;
+    const b = +t.dataset.fs0; if (!b) return;
+    const want = b * sc < 12 ? Math.min(b * 1.3, 12 / sc) : b;
+    t.style.fontSize = want === b ? '' : want.toFixed(2) + 'px';
+  });
+}
+addEventListener('resize', legible);
 function openStep(n) {
   if (n > S.open) S.open = n;
   for (let i = 1; i <= S.open; i++) $('#m' + i).hidden = false;
-  steps(); if (n === 5) verdicts(); if (n === 6 && !S.cur) newEx();
+  steps(); if (n === 5) verdicts(); if (n === 6 && !S.cur) newEx(); legible();
   $('#m' + n).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
 }
 
@@ -925,7 +938,7 @@ function report() {
 }
 
 /* start */
-render(); steps(); bindVoice();
+render(); steps(); bindVoice(); legible();
 $$('#main [data-next]').forEach(b => b.addEventListener('click', () => openStep(+b.dataset.next)));
 L.predict.forEach((q, k) => question(q, $('#p' + k), S.pred, k, () => { $('#next2').disabled = L.predict.some((x, j) => !S.pred[j]); }));
 L.check.forEach((q, k) => question(q, $('#c' + k), S.check, k, () => { if (L.check.every((x, j) => S.check[j])) report(); }));
