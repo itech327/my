@@ -197,6 +197,107 @@ var FikraSpec = (function () {
     } };
   };
 
+  /* circuit: a generator, an interrupteur and two or three dipoles (lamps or resistors), in series or in parallel,
+     drawn as a schematic with a flow of current, an ammeter, and every value computed from U = R x I, the series
+     and parallel rules. Names usable in missions and exercises: U (V), montage (0 = série, 1 = dérivation),
+     ferme (1 = interrupteur fermé), I, Rtot, and for each dipole <id>: R_<id>, U_<id>, I_<id>, P_<id>. */
+  WIDGETS.circuit = p => {
+    const D = p.dipoles || [], src = p.source || { id: 'U', label: 'Tension du générateur', min: 1, max: 12, step: 1, value: 6, unit: 'V' };
+    if (D.length < 2 || D.length > 3) throw new Error('circuit : il faut 2 ou 3 dipôles');
+    const ids = D.map(d => String(d.id)); if (new Set(ids).size !== ids.length || ids.some(i => !/^\w+$/.test(i))) throw new Error('circuit : identifiants de dipôles invalides');
+    const sl = D.filter(d => d.R && typeof d.R === 'object'), mont = p.montages && p.montages.length ? p.montages : ['serie', 'derivation'];
+    const start = Object.assign({ montage: mont[0] === 'derivation' ? 1 : 0, ferme: 1 }, p.start || {});
+    const n = D.length, fixedR = d => (typeof d.R === 'number' ? d.R : d.R.value ?? d.R.min);
+    const names = ['U', 'montage', 'ferme', 'I', 'Rtot'].concat(...D.map(d => ['R_' + d.id, 'U_' + d.id, 'I_' + d.id, 'P_' + d.id]));
+    const sum = a => a.reduce((x, y) => x + y, 0);
+    const calc = v => {
+      const R = D.map(d => Math.max(1, v['R_' + d.id])), on = v.ferme ? 1 : 0, env = { U: v.U, montage: v.montage, ferme: v.ferme };
+      let Rtot, I, Ik, Uk;
+      if (v.montage === 0) { Rtot = sum(R); I = on * v.U / Rtot; Ik = R.map(() => I); Uk = R.map(r => r * I); }
+      else { Rtot = 1 / sum(R.map(r => 1 / r)); Ik = R.map(r => on * v.U / r); Uk = R.map(() => on * v.U); I = sum(Ik); }
+      env.I = I; env.Rtot = Rtot;
+      D.forEach((d, k) => { env['R_' + d.id] = R[k]; env['U_' + d.id] = Uk[k]; env['I_' + d.id] = Ik[k]; env['P_' + d.id] = Uk[k] * Ik[k]; });
+      return env;
+    };
+    /* ---- schematic ---- */
+    const W = 400, H = 250, top = 55, bot = 205, L = 45;
+    const bx = (mont, k) => mont === 0 ? 90 + 265 * (k + .5) / n : (n === 2 ? 170 + 150 * k : 150 + 85 * k);
+    const body = (d, k, x, y, vert) => {
+      const lamp = d.kind !== 'resistor';
+      const sh = lamp ? `<circle cx="${x}" cy="${y}" r="16" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/><circle id="w-glow-${esc(d.id)}" cx="${x}" cy="${y}" r="14" fill="var(--glow)" opacity="0"/>
+          <path d="M${x - 11} ${y - 11}L${x + 11} ${y + 11}M${x + 11} ${y - 11}L${x - 11} ${y + 11}" stroke="var(--ink)" stroke-width="2"/>`
+        : `<rect x="${vert ? x - 9 : x - 23}" y="${vert ? y - 23 : y - 9}" width="${vert ? 18 : 46}" height="${vert ? 46 : 18}" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/>`;
+      const lb = vert ? `<text x="${x + 26}" y="${y + 5}" font-size="14" font-weight="700" fill="var(--ink)">${esc(d.short || d.id)}</text>`
+        : `<text x="${x}" y="${y - 24}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${esc(d.short || d.id)}</text>`;
+      return sh + lb;
+    };
+    const switchSvg = (x, y) => `<g><circle cx="${x - 20}" cy="${y}" r="3.5" fill="var(--ink)"/><circle cx="${x + 20}" cy="${y}" r="3.5" fill="var(--ink)"/>
+      <path id="w-sw" d="M${x - 20} ${y}L${x + 18} ${y}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></g>`;
+    const ammeter = (x, y) => `<g><circle cx="${x}" cy="${y}" r="16" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">A</text></g>`;
+    const battery = `<g><path d="M${L - 14} 115H${L + 14}" stroke="var(--ink)" stroke-width="3.5"/><path d="M${L - 8} 128H${L + 8}" stroke="var(--ink)" stroke-width="3.5"/>
+      <text x="${L + 22}" y="112" font-size="14" font-weight="700" fill="var(--ink)">+</text><text x="${L + 22}" y="136" font-size="14" font-weight="700" fill="var(--ink)">−</text></g>`;
+    const layout = mt => {
+      const xs = D.map((_, k) => bx(mt, k)); let wires, bodies, parts, flows = [];
+      if (mt === 0) {
+        wires = `M${L} 115V${top}H355V${bot}H${L}V128`;
+        bodies = D.map((d, k) => body(d, k, xs[k], top, false)).join('');
+        parts = switchSvg(270, bot) + ammeter(130, bot);
+        flows = [{ d: `M${L} 115V${top}H355V${bot}H${L}V128`, i: 'main' }];
+      } else {
+        const xl = xs[n - 1];
+        wires = `M${L} 115V${top}H${xl}M${L} 128V${bot}H${xl}` + xs.map(x => `M${x} ${top}V${bot}`).join('');
+        bodies = D.map((d, k) => body(d, k, xs[k], 130, true)).join('');
+        parts = switchSvg(105, top) + ammeter(105, bot);
+        flows = [{ d: `M${L} 115V${top}H${xs[0]}`, i: 'main' }, { d: `M${xs[0]} ${bot}H${L}V128`, i: 'main' }];
+        for (let k = 0; k < n; k++) {
+          flows.push({ d: `M${xs[k]} ${top}V${bot}`, i: k });
+          if (k < n - 1) { flows.push({ d: `M${xs[k]} ${top}H${xs[k + 1]}`, i: 'tail' + k }); flows.push({ d: `M${xs[k + 1]} ${bot}H${xs[k]}`, i: 'tail' + k }); }
+        }
+      }
+      const fl = flows.map((f, j) => `<path class="wflow" data-i="${f.i}" d="${f.d}" fill="none" stroke="var(--heat)" stroke-width="4" stroke-dasharray="1 15" stroke-linecap="round"/>`).join('');
+      return `<g id="w-lay-${mt}"><path d="${wires}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>${fl}${bodies}${parts}</g>`;
+    };
+    const svg = `<style>@keyframes wflow{to{stroke-dashoffset:-16}}.wflow{opacity:0}.wflow.on{opacity:1;animation:wflow var(--wd,1s) linear infinite}.wflow.on.still{animation:none}
+      .wmeter{font:700 15px sans-serif;fill:var(--ink)}</style>
+      <svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(p.label || 'Circuit électrique')}">${battery}${[0, 1].filter(m => mont.includes(m ? 'derivation' : 'serie')).map(layout).join('')}
+      <text id="w-am" class="wmeter" x="${W - 12}" y="${H - 10}" text-anchor="end"></text></svg>`;
+    const montBtns = mont.length > 1 ? `<div class="row"><button type="button" class="b" data-m="0">En série</button><button type="button" class="b" data-m="1">En dérivation</button></div>` : '';
+    const sliderIns = [{ id: src.id || 'U', label: src.label, min: src.min, max: src.max, step: src.step || 1, value: src.value ?? src.min, unit: src.unit || 'V' }]
+      .concat(sl.map(d => ({ id: 'R_' + d.id, label: 'Résistance de ' + (d.label || d.id), min: d.R.min, max: d.R.max, step: d.R.step || 1, value: d.R.value ?? d.R.min, unit: 'Ω' })));
+    const cardsOf = [{ id: 'I', label: 'Courant dans la pile', unit: 'A' }, { id: 'Rtot', label: 'Résistance équivalente', unit: 'Ω' }]
+      .concat(...D.map(d => [{ id: 'U_' + d.id, label: 'Tension aux bornes de ' + (d.short || d.id), unit: 'V' }, { id: 'I_' + d.id, label: 'Courant dans ' + (d.short || d.id), unit: 'A' }]));
+    const carnetCols = sliderIns.map(s => ({ ...s, digits: 1 })).concat(cardsOf.map(c => ({ ...c, digits: 2 })));
+    const html = svg + `<div class="row"><button type="button" class="b" id="w-sw-btn" aria-pressed="true"></button></div>` + montBtns + cards(cardsOf) + sliders(sliderIns) + carnet([], carnetCols).replace('<th>', '<th>');
+    return { names: names.concat(['I']).filter((v, i, a) => a.indexOf(v) === i), html, mount(root, api, missions) {
+      const $ = s => root.querySelector(s); let mt = start.montage, closed = start.ferme ? 1 : 0;
+      const read = () => { const v = { U: +$('#w-' + sliderIns[0].id).value, montage: mt, ferme: closed };
+        D.forEach(d => v['R_' + d.id] = sl.includes(d) ? +$('#w-R_' + d.id).value : fixedR(d)); return calc(v); };
+      const draw = () => {
+        const env = read();
+        sliderIns.forEach(s => $('#w-' + s.id + '-o').textContent = '= ' + api.nf(env[s.id === (src.id || 'U') ? 'U' : s.id], 1) + ' ' + s.unit);
+        cardsOf.forEach(c => $('#w-' + c.id).textContent = api.nf(env[c.id], 2) + ' ' + c.unit);
+        [0, 1].forEach(m => { const g = $('#w-lay-' + m); if (g) g.style.display = m === mt ? '' : 'none'; });
+        root.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === mt));
+        const sw = $('#w-sw-btn'); sw.setAttribute('aria-pressed', closed ? 'true' : 'false'); sw.textContent = closed ? 'Interrupteur fermé · cliquer pour ouvrir' : 'Interrupteur ouvert · cliquer pour fermer';
+        const hand = $('#w-lay-' + mt + ' #w-sw'), cx = mt === 0 ? 270 : 105, cy = mt === 0 ? bot : top;
+        if (hand) hand.setAttribute('d', closed ? `M${cx - 20} ${cy}L${cx + 18} ${cy}` : `M${cx - 20} ${cy}L${cx + 14} ${cy - 24}`);
+        D.forEach(d => { const g = $('#w-lay-' + mt + ' #w-glow-' + d.id); if (g) g.setAttribute('opacity', Math.min(1, env['P_' + d.id] / (d.pn || 2)).toFixed(2)); });
+        // flow speed follows the current in each wire
+        const iof = key => key === 'main' ? env.I : /^tail/.test(key) ? sum(D.slice(+key.slice(4) + 1).map(d => env['I_' + d.id])) : env['I_' + D[+key].id];
+        root.querySelectorAll('#w-lay-' + mt + ' .wflow').forEach(el => { const i = iof(el.dataset.i), on = i > 1e-6;
+          el.classList.toggle('on', on); el.classList.toggle('still', !api.reduce ? false : true); el.style.setProperty('--wd', Math.max(.3, Math.min(5, .5 / i)).toFixed(2) + 's'); });
+        $('#w-am').textContent = 'A = ' + api.nf(env.I, 2) + ' A';
+        missions.forEach(m => m.step(env));
+      };
+      root.querySelectorAll('input[type=range]').forEach(i => i.addEventListener('input', draw));
+      root.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { mt = +b.dataset.m; draw(); }));
+      $('#w-sw-btn').addEventListener('click', () => { closed = closed ? 0 : 1; draw(); });
+      $('#w-note').addEventListener('click', () => { const env = read(), tr = document.createElement('tr');
+        tr.innerHTML = carnetCols.map(c => `<td>${api.nf(env[c.id === (src.id || 'U') ? 'U' : c.id], c.digits)}</td>`).join(''); $('#w-log').prepend(tr); });
+      draw();
+    } };
+  };
+
   /* ---------- missions: « valeurs » (each listed value of one input seen, optionally while a condition holds) or « condition » ---------- */
   function missionRunners(list, names, api) {
     return list.map(ms => {
@@ -253,5 +354,5 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.2' };
 })();
