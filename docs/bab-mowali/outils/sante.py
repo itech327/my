@@ -17,11 +17,20 @@ def vol(f):
 def fin(f):  # silence final ? (coupure brutale si aucun silence dans les 0,3 dernières s)
     r = subprocess.run(['ffmpeg', '-hide_banner', '-i', f, '-af', 'silencedetect=n=-45dB:d=0.15', '-f', 'null', '-'], capture_output=True, text=True)
     return [float(x) for x in re.findall(r'silence_start: ([0-9.]+)', r.stderr)]
+def portes_de(carte):
+    """Liens réels des portes, lus dans le fichier de la carte (comme courseUrl() dans bab.js)."""
+    js = os.path.join(ici, carte)
+    code = "global.window={};eval(require('fs').readFileSync(process.argv[1],'utf8'));const C=window.BAB_CHAPTER;console.log(JSON.stringify(C.doors.map(d=>({id:d.id,url:d.url||null,course:d.course!==false,base:C.courseBase}))))"
+    r = subprocess.run(['node', '-e', code, js], capture_output=True, text=True)
+    return json.loads(r.stdout)
 n = 0
 for c in inv['cartes']:
-    for u in c['portes']:
-        if u.startswith('https://pro.taalim.men/lecons/') and pro:
-            if not os.path.exists(os.path.join(pro, 'lecons', u.rsplit('/', 1)[1] + '.html')): pb.append(f"{c['id']} : leçon Pro absente {u}")
+    for d in portes_de(c['carte']):
+        if not d['course']: continue
+        if d['url']:
+            if not d['url'].startswith('https://'): pb.append(f"{c['id']} : lien bizarre {d['url']}")
+        elif pro and not os.path.exists(os.path.join(pro, 'lecons', d['id'] + '.html')):
+            pb.append(f"{c['id']} : porte {d['id']} sans leçon Pro ({d['base']}{d['id']} introuvable)")
     for a in c['audio']:
         f = os.path.join(ici, a); k = os.path.basename(a)[:-4]; n += 1
         if not os.path.exists(f): pb.append(f'{k} : fichier absent'); continue

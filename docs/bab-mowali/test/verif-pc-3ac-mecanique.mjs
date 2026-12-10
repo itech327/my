@@ -21,7 +21,8 @@ chk('Ec à 50 km/h ≈ 96,5 kJ', Math.round(Ec(1000, 50) / 100) / 10, 96.5);
 // Liens et structure.
 chk('porte 3 : leçon Pro masse et poids', (!D[2].url && D[2].id === 'pc-3ac-poids-masse') ? 1 : 0, 1);
 chk('coffre : leçon Pro énergie cinétique', (!D[3].url && D[3].id === 'pc-3ac-energie-cinetique') ? 1 : 0, 1);
-chk('portes 1 et 2 : site public', (/^https:\/\/pc\.taalim\.men\/3ac-/.test(D[0].url) && /^https:\/\/pc\.taalim\.men\/3ac-/.test(D[1].url)) ? 1 : 0, 1);
+chk('porte 1 : leçon Pro vitesse moyenne', (!D[0].url && D[0].id === 'pc-3ac-vitesse-moyenne') ? 1 : 0, 1);
+chk('porte 2 : site public', /^https:\/\/pc\.taalim\.men\/3ac-/.test(D[1].url) ? 1 : 0, 1);
 for (const d of D) for (const f of d.frags || []) { if (f.t === 'num') chk(d.id + ' réponse positive', f.ans > 0 ? 1 : 0, 1); if (f.t === 'qcm') chk(d.id + ' qcm 3 options', f.o.length, 3); }
 chk('4 portes', D.length, 4); chk('4 audios', C.audio.length, 4);
 let bad = 0; for (const [n, ok, p, q] of R) if (!ok) { bad++; console.log('ECHEC', n, p, q); }
