@@ -87,7 +87,7 @@ The engine validates the lesson at load and shows a red box listing problems. Th
 - no report after the checks, any page error, horizontal overflow at 420 px, a file over 150 KB.
 - an answer given away before its time: a verdict or misconception on screen before the prediction, the proof readable by a screen reader or visible around the flap before it is lifted, an exercise answer printed in its own question;
 - a report that counts an answer given after a misconception message as unassisted: only first tries count « du premier coup »;
-- any text below 4.5:1 contrast (3:1 for large text), in light AND dark mode. Coloured text uses the text-safe variables `--glow-text` and `--heat-text`, never `--glow` or `--heat`, which are for fills.
+- any text below 4.5:1 contrast (3:1 for large text), in light AND dark mode. Figure labels that would be drawn under 12 px on screen are enlarged by the engine (v1.4, `legible()`); notes and small captions are 14 to 15 px at least. Coloured text uses the text-safe variables `--glow-text` and `--heat-text`, never `--glow` or `--heat`, which are for fills.
 
 Also write a short Node script that recomputes the experiment's key numbers (for example 96,5 kJ and 385,8 kJ for 1000 kg at 50 and 100 km/h) and compare them with the screenshots.
 
