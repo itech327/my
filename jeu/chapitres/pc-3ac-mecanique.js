@@ -1,5 +1,5 @@
 /* Carte de chapitre « الباب الموالي » · PC 3AC · La mécanique (vitesse moyenne, équilibre sous deux forces, masse et poids, énergie cinétique).
-   Porte 3 et coffre : leçons Pro (masse et poids, énergie cinétique). Portes 1 et 2 : leçons du site public pc.taalim.men (pas encore de leçon Pro), via « url ».
+   Portes 1 et 3, et coffre : leçons Pro (vitesse moyenne depuis le 10 décembre, masse et poids, énergie cinétique). Porte 2 : leçon du site public pc.taalim.men (pas encore de leçon Pro), via « url ».
    g = 9,8 N/kg comme dans la leçon Pro. Valeurs vérifiées par test/verif-pc-3ac-mecanique.mjs. Réponses numériques positives. */
 window.BAB_CHAPTER = {
   id: 'pc-3ac-mecanique',
@@ -39,7 +39,7 @@ window.BAB_CHAPTER = {
   T(78,146,'1 000 kg','#f2eff9',11)+T(232,146,'1 000 kg','#f2eff9',11)+T(160,30,'énergie × 2 ?','#f27b60',14,1)+'</svg>'
 }; })(),
   doors: [
-{id:'3ac-vitesse-moyenne',url:'https://pc.taalim.men/3ac-vitesse-moyenne/',title:'La vitesse moyenne',ar:'السرعة المتوسطة',ill:'car',
+{id:'pc-3ac-vitesse-moyenne',title:'La vitesse moyenne',ar:'السرعة المتوسطة',ill:'car',
  hook:'Un car va de Casablanca à Marrakech : 240 km en 3 heures. Par moments, le compteur affiche 120 km/h, et 0 aux arrêts. Alors, à quelle vitesse a-t-il roulé ?',
  hookAr:'حافلة تذهب من الدار البيضاء إلى مراكش: 240 km في 3 ساعات. أحيانا يشير العداد إلى 120 km/h، وإلى 0 في التوقفات. إذن، بأي سرعة سارت؟',
  frags:[
