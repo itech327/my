@@ -10,7 +10,7 @@
     S('rect', { x: 0, y: y + 8, width: 360, height: 60, fill: '#1b1c1f' }, svg);
     S('line', { x1: X0, y1: y + 4, x2: X1, y2: y + 4, stroke: '#3a3d42', 'stroke-width': 10, 'stroke-linecap': 'round' }, svg);
     S('line', { x1: X0, y1: y + 4, x2: X1, y2: y + 4, stroke: '#6b6f76', 'stroke-width': 1.5, 'stroke-dasharray': '8 8' }, svg);
-    T(svg, X0, y + 34, 'Casablanca', 'tag'); T(svg, X1, y + 34, 'Rabat', 'tag');
+    T(svg, Math.max(X0, 44), y + 34, 'Casablanca', 'tag'); T(svg, X1, y + 34, 'Rabat', 'tag');
     if (opts.ticks) {
       e.ticks = S('g', {}, svg);
       for (var k = 0; k <= 90; k += 15) {

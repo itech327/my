@@ -12,7 +12,7 @@
     T(g, X0 + W * 0.22, 178, 'acide', 'lbl'); T(g, X0 + W / 2, 178, 'neutre', 'lbl'); T(g, X0 + W * 0.78, 178, 'basique', 'lbl');
     var cur = S('g', {}, g); S('path', { d: 'M0 0 l-8 -14 h16 z', fill: '#fff' }, cur); var lb = T(cur, 0, -22, '', 'lbl');
     cur.style.transition = 'transform 1s';
-    g.set = function (p, nom) { cur.setAttribute('transform', 'translate(' + (X0 + p * W / 14) + ',106)'); lb.textContent = nom ? nom + ' · pH ' + String(p).replace('.', ',') : 'pH ' + String(p).replace('.', ','); };
+    g.set = function (p, nom) { cur.setAttribute('transform', 'translate(' + (X0 + p * W / 14) + ',106)'); var ax = X0 + p * W / 14; lb.setAttribute('x', Math.max(72, Math.min(288, ax)) - ax); lb.textContent = nom ? nom + ' · pH ' + String(p).replace('.', ',') : 'pH ' + String(p).replace('.', ','); };
     return g;
   }
 

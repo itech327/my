@@ -38,7 +38,7 @@
         var e = {};
         [['mouton', 'herbe', 60], ['chat', 'souris', 180], ['sanglier', 'glands, vers, racines', 300]].forEach(function (a, i) {
           var g = S('g', {}, svg); S('circle', { cx: a[2], cy: 80, r: 34, fill: ['#e9e9ea', '#f2a23c', '#6b4f3a'][i] }, g);
-          T(g, a[2], 135, a[0], 'lbl'); T(g, a[2], 155, a[1], 'tag'); e['a' + i] = g;
+          T(g, a[2], 135, a[0], 'lbl'); T(g, Math.min(a[2], 274), 155, a[1], 'tag'); e['a' + i] = g;
         });
         return e;
       },

@@ -19,7 +19,7 @@
         S('circle', { cx: 300, cy: 105, r: 20, fill: '#1d1f23', stroke: '#e9e9ea', 'stroke-width': 3 }, dyn); T(dyn, 300, 110, 'M', 'lbl');
         var fl = S('path', { d: inv ? 'M318 80 a26 26 0 0 0 -36 0' : 'M282 80 a26 26 0 0 1 36 0', fill: 'none', stroke: '#56d07f', 'stroke-width': 3 }, dyn);
         S('path', { d: inv ? 'M282 80 l-2 -9 m2 9 l9 -2' : 'M318 80 l2 -9 m-2 9 l-9 -2', stroke: '#56d07f', 'stroke-width': 3, fill: 'none' }, dyn);
-        T(dyn, 330, 110, inv ? 'arrière' : 'avant', 'tag', 'start');
+        T(dyn, 308, 110, inv ? 'arrière' : 'avant', 'tag', 'start');
       } else {
         // diode : triangle pointant vers le bas (passante si le courant descend à droite)
         S('path', { d: 'M286 92 H314 L300 116 Z', fill: 'var(--acc)' }, dyn); S('line', { x1: 286, y1: 118, x2: 314, y2: 118, stroke: '#e9e9ea', 'stroke-width': 3 }, dyn);

@@ -8,7 +8,7 @@
     var g = S('g', { 'data-keep': 1 }, svg), dyn;
     S('path', { d: 'M60 40 H300 V90 M300 130 V180 H60 V118 M60 104 V40', fill: 'none', stroke: '#e9e9ea', 'stroke-width': 3 }, g);
     S('line', { x1: 44, y1: 104, x2: 76, y2: 104, stroke: '#e9e9ea', 'stroke-width': 3 }, g); S('line', { x1: 52, y1: 118, x2: 68, y2: 118, stroke: '#e9e9ea', 'stroke-width': 6 }, g); T(g, 30, 115, 'pile', 'tag', 'end');
-    S('circle', { cx: 300, cy: 110, r: 20, fill: '#f2c14e', stroke: '#e9e9ea', 'stroke-width': 3 }, g); S('path', { d: 'M286 96 L314 124 M314 96 L286 124', stroke: '#141517', 'stroke-width': 2.5 }, g); T(g, 328, 114, 'lampe', 'tag', 'start');
+    S('circle', { cx: 300, cy: 110, r: 20, fill: '#f2c14e', stroke: '#e9e9ea', 'stroke-width': 3 }, g); S('path', { d: 'M286 96 L314 124 M314 96 L286 124', stroke: '#141517', 'stroke-width': 2.5 }, g); T(g, 318, 114, 'lampe', 'tag', 'start');
     dyn = S('g', {}, g);
     g.set = function (pos, cal) { // cal en A ; renvoie la lecture
       while (dyn.firstChild) dyn.removeChild(dyn.firstChild);

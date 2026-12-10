@@ -29,7 +29,7 @@
     T(e.bio, 85, 32, 'biocénose', 'lbl acc'); T(e.bio, 85, 52, 'les êtres vivants', 'tag');
     e.biot = S('g', {}, svg);
     S('rect', { x: 150, y: 76, width: 205, height: 54, rx: 10, fill: '#17181a', stroke: '#e9e9ea' }, e.biot);
-    T(e.biot, 252, 98, 'biotope', 'lbl'); T(e.biot, 252, 118, 'sol, eau, lumière, température', 'tag');
+    T(e.biot, 252, 98, 'biotope', 'lbl'); T(e.biot, 236, 118, 'sol, eau, lumière, température', 'tag');
     return e;
   }
 

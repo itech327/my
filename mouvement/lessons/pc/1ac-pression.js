@@ -19,7 +19,7 @@
   function montagne(svg) {
     var g = S('g', { 'data-keep': 1 }, svg);
     S('path', { d: 'M0 230 L120 230 L240 60 L360 230 Z', fill: '#2b2e33' }, g); S('path', { d: 'M220 88 L240 60 L262 92 Z', fill: '#e9e9ea' }, g);
-    T(g, 60, 222, 'Marrakech 460 m', 'tag'); T(g, 300, 40, 'Oukaïmeden 2 600 m', 'tag');
+    T(g, 60, 222, 'Marrakech 460 m', 'tag'); T(g, 284, 40, 'Oukaïmeden 2 600 m', 'tag');
     return g;
   }
 

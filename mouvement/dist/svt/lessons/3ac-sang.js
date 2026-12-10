@@ -22,7 +22,7 @@
     S('path', { d: p, fill: 'none', stroke: '#c95a5a', 'stroke-width': 14, 'stroke-linecap': 'round', opacity: .8 }, g);
     S('path', { d: 'M60 180 C 120 180, 140 120, 180 120', fill: 'none', stroke: '#c95a5a', 'stroke-width': 14, 'stroke-linecap': 'round', opacity: .8 }, g);
     S('ellipse', { cx: 50, cy: 60, rx: 34, ry: 22, fill: '#d07a70' }, g); T(g, 50, 30, 'poumons', 'tag');
-    S('path', { d: 'M24 180 q14 -16 26 0 t26 0', stroke: '#c9a35a', 'stroke-width': 10, fill: 'none' }, g); T(g, 50, 210, 'intestin grêle', 'tag');
+    S('path', { d: 'M24 180 q14 -16 26 0 t26 0', stroke: '#c9a35a', 'stroke-width': 10, fill: 'none' }, g); T(g, 58, 210, 'intestin grêle', 'tag');
     S('path', { d: 'M180 104 c-14 -16 -34 0 -16 18 l16 16 l16 -16 c18 -18 -2 -34 -16 -18 z', fill: '#e5484d' }, g); T(g, 180, 150, 'cœur', 'tag');
     S('ellipse', { cx: 310, cy: 180, rx: 34, ry: 18, fill: '#a8584f' }, g); T(g, 310, 214, 'muscle', 'tag');
     var o2 = [], gl = [];

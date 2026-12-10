@@ -24,7 +24,7 @@
   }
   function legende(svg, x) {
     var g = S('g', { 'data-keep': 1 }, svg);
-    GRP.forEach(function (gr, i) { S('rect', { x: x, y: 40 + i * 30, width: 14, height: 14, rx: 3, fill: gr[2] }, g); T(g, x + 20, 52 + i * 30, gr[0], 'tag', 'start'); });
+    GRP.forEach(function (gr, i) { S('rect', { x: x, y: 40 + i * 30, width: 14, height: 14, rx: 3, fill: gr[2] }, g); var tl = T(g, x + 20, 52 + i * 30, gr[0], 'tag', 'start'); if (gr[0].length > 20) { tl.setAttribute('textLength', 150); tl.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } });
     return g;
   }
 

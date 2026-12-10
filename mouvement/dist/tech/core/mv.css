@@ -274,3 +274,82 @@ a.lesson.exam.compact .ar{display:none}
 .enigme .opts .btn{text-align:left}
 .enigme .opts .btn.ok{border-color:var(--ok);color:var(--ok)}
 .enigme .opts .btn.ko{border-color:var(--bad);color:var(--bad)}
+
+/* ---------- Identité commune taalim.men (maths, pc, svt ; la technologie garde la sienne) ----------
+   Mêmes couleurs que l'accueil taalim.men : fond violet nuit, maths rose, physique-chimie lavande, SVT menthe.
+   Étiquettes en Figtree, sans capitales ni police à chasse fixe (les nombres gardent leur chasse fixe). */
+html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]{--bg:#0d0b14;--panel:#161320;--line:#2f2942;--ink:#f2eff9;--mute:#aaa3bf;--dim:#9a93b3}
+html[data-s="maths"]{--acc:#e371cb;--acc-bg:#2a1630;--glow:#24132a}
+html[data-s="pc"]{--acc:#9b92dc;--acc-bg:#1f1b36;--glow:#1b1830}
+html[data-s="svt"]{--acc:#6ccdb6;--acc-bg:#132a26;--glow:#122421}
+:where(html:not(.light)[data-s="maths"],html:not(.light)[data-s="pc"],html:not(.light)[data-s="svt"]) .btn{background:#221d33}
+html:not(.light)[data-s="maths"] .hud,html:not(.light)[data-s="pc"] .hud,html:not(.light)[data-s="svt"] .hud{background:#120f1c}
+html:not(.light)[data-s="maths"] input.num,html:not(.light)[data-s="pc"] input.num,html:not(.light)[data-s="svt"] input.num{background:#0d0b14}
+html[data-s="maths"] .stage,html[data-s="pc"] .stage,html[data-s="svt"] .stage{background:radial-gradient(120% 80% at 50% 100%,var(--glow) 0%,#120f1c 62%)}
+html.light[data-s="maths"],html.light[data-s="pc"],html.light[data-s="svt"]{--bg:#f6f4fb;--panel:#fff;--line:#ddd8ea;--ink:#1a1625;--mute:#5a5470;--dim:#625c78}
+html.light[data-s="maths"]{--acc:#c2409f;--acc-bg:#fbe9f6;--acc-t:#a3307f}
+html.light[data-s="pc"]{--acc:#6a5fc4;--acc-bg:#eeecfb;--acc-t:#5248ad}
+html.light[data-s="svt"]{--acc:#2f9c84;--acc-bg:#e4f5f0;--acc-t:#1f7a66}
+html.light[data-s="maths"] .stage,html.light[data-s="pc"] .stage,html.light[data-s="svt"] .stage{--bg:#0d0b14;--panel:#161320;--line:#2f2942;--ink:#f2eff9;--mute:#aaa3bf}
+html.light[data-s="maths"] .stage{--acc:#e371cb;--acc-bg:#2a1630;--glow:#24132a}
+html.light[data-s="pc"] .stage{--acc:#9b92dc;--acc-bg:#1f1b36;--glow:#1b1830}
+html.light[data-s="svt"] .stage{--acc:#6ccdb6;--acc-bg:#132a26;--glow:#122421}
+html[data-s="maths"] .eyebrow,html[data-s="pc"] .eyebrow,html[data-s="svt"] .eyebrow{font:600 12.5px/1.35 Figtree,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+html[data-s="maths"] .hud small,html[data-s="pc"] .hud small,html[data-s="svt"] .hud small{font:600 11.5px/1.2 Figtree,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+html[data-s="maths"] .top .brand,html[data-s="pc"] .top .brand,html[data-s="svt"] .top .brand{font:700 14px Figtree,system-ui,sans-serif}
+html[data-s="maths"] .exhead,html[data-s="pc"] .exhead,html[data-s="svt"] .exhead{font:600 13px Figtree,system-ui,sans-serif}
+.carte summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.carte summary::-webkit-details-marker{display:none}
+.carte summary .ar{font-size:14px;color:var(--mute)}
+.carte .eleve{border:0;padding:0;margin:8px 0 0;background:none}
+
+/* ---------- Lisibilité (10 déc. 2026) : plancher de taille et montée en échelle sur grand écran ----------
+   Latin : 14 px au moins pour le texte courant, 12 px pour les étiquettes. Arabe : 16 px au moins.
+   --k multiplie les tailles sur écran large (même paliers que pro.taalim.men : 1,2 / 1,5 / 2).
+   La technologie garde son style : tout est limité à maths, pc et svt. */
+:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]){--k:1}
+@media (min-width:1200px){:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]){--k:1.2}}
+@media (min-width:1700px){:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]){--k:1.5}}
+@media (min-width:2400px){:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]){--k:2}}
+:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) body{font-size:calc(16px*var(--k))}
+:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) :is(.ar,.lesson .ar,.diff .ar,.defi-head .ar,.carte summary .ar,.obj .ar){font-size:calc(17px*var(--k));line-height:1.75}
+:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) :is(.lesson .ar,.diff .ar,.defi-head .ar,.carte summary .ar){font-size:calc(16px*var(--k))}
+:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) :is(.obj,.btn,input.txt,select.txt,.hud span.mono){font-size:calc(16px*var(--k))}
+:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) :is(.eyebrow,.small,.top a,.top .brand,.voc,.fb,.empty,.others a,.lab-note,.lab-hint,.lab-fb,.rp-wrong){font-size:calc(15px*var(--k))}
+:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) :is(.stepper button,.fsbtn,.exhead,.conf .btn,.sl label,.step .mk,.lesson .badge,.stat3 span,.note,.lab-tab,.lab-auto,.lab-bar2 button,.lab-balance,.lab-chk,.rp-bar,.rp table,.rp-kpi span){font-size:calc(14px*var(--k))}
+:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) :is(.hud small,.tag){font-size:calc(12.5px*var(--k))}
+:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) .lab-chk .lab-ar{font-size:calc(16px*var(--k))}
+:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) .lab-ar{font-size:calc(17px*var(--k))}
+/* texte des figures (unités du dessin : la figure grandit avec sa colonne) */
+:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) .lbl{font-size:13.5px}
+:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) .lbl.big{font-size:16px}
+:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) svg .tag{font-size:12.5px}
+:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) :is(h1){font-size:calc(23px*var(--k))}
+:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) h2{font-size:calc(18px*var(--k))}
+:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) .cap{font-size:calc(20px*var(--k))}
+:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) .hud span{font-size:calc(21px*var(--k))}
+:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) input.num{font-size:calc(17px*var(--k));width:calc(96px*var(--k))}
+@media (min-width:900px){
+  :is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) :is(main,.wrap){max-width:min(calc(780px*var(--k)),100%)}
+  :is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) body{font-size:calc(17px*var(--k))}
+  :is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) h1{font-size:calc(28px*var(--k))}
+  :is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) .cap{font-size:calc(23px*var(--k))}
+}
+@media (min-width:980px){
+  :is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) :is(main,.wrap){max-width:min(calc(1180px*var(--k)),100%)}
+  :is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) h1{font-size:calc(24px*var(--k))}
+  :is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) .scn>.cap{font-size:calc(21px*var(--k))}
+  :is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) .scn>.hud span{font-size:calc(18px*var(--k))}
+  :is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) .scn{grid-template-columns:minmax(0,1.75fr) minmax(calc(280px*var(--k)),1fr)}
+  :is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) .card:has(> .stage){grid-template-columns:minmax(0,1.6fr) minmax(calc(280px*var(--k)),1fr)}
+  :is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) .stage svg{max-height:calc(100vh - 250px*var(--k))}
+  :is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) .obj+.scn .stage svg{max-height:calc(100vh - 430px*var(--k))}
+  :is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) :is(.mv-sec>.card:not(.scn):not(:has(> .stage)),.obj,#ex>.card,#ex>.btn,#ex>p,#ex>.exhead,#ex>.bar){max-width:calc(760px*var(--k))}
+}
+:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) body.fs :is(main){max-width:min(calc(1400px*var(--k)),100%)}
+:is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) body.fs .stage svg{max-height:calc(100vh - 170px*var(--k))}
+/* très petit écran (320 px) : l'en-tête passe à la ligne au lieu de déborder */
+@media (max-width:359px){
+  :is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) .top{flex-wrap:wrap;gap:6px 10px}
+  :is(html[data-s="maths"],html[data-s="pc"],html[data-s="svt"]) .top .brand{margin-left:auto}
+}
