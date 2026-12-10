@@ -12,26 +12,26 @@ html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-bo
 body{max-width:520px;margin:0 auto;padding:0 14px 40px}
 @media(min-width:1200px){html{zoom:1.2}}@media(min-width:1700px){html{zoom:1.5}}@media(min-width:2400px){html{zoom:2}}
 button{font:inherit;color:inherit;cursor:pointer}
-.ar{font-family:var(--f-ar);direction:rtl;text-align:right;color:var(--muted);font-size:.95rem;line-height:1.7}
+.ar{font-family:var(--f-ar);direction:rtl;text-align:right;color:var(--muted);font-size:1.05rem;line-height:1.7}
 header{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 75%,transparent);padding:14px 0 10px;display:flex;align-items:center;gap:10px}
 header h1{font-family:var(--f-display);font-size:1.45rem;margin:0;line-height:1.1;flex:1}
-header h1 small{display:block;font-family:var(--f-ar);font-size:.85rem;color:var(--lamp);font-weight:600}
+header h1 small{display:block;font-family:var(--f-ar);font-size:.92rem;color:var(--lamp);font-weight:600}
 .keys{display:flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-weight:700;color:var(--lamp)}
-.eyebrow{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--lav);margin:4px 0 2px}
+.eyebrow{font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--lav);margin:4px 0 2px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:12px 18px;font-weight:700;background:var(--lamp);color:#241a00;min-height:46px}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}
 .btn.full{width:100%}
 .btn:disabled{opacity:.35;cursor:default}
-a.course{color:var(--teal);font-size:.9rem;text-decoration:none;border-bottom:1px dashed var(--teal)}
+a.course{color:var(--teal);font-size:.95rem;text-decoration:none;border-bottom:1px dashed var(--teal)}
 /* carte */
 .map{position:relative;margin:6px 0 0}
 .map svg.path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .door{position:relative;display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 26px}
 .door .ic{flex:none;width:58px;height:70px}
 .door h3{margin:0;font-size:1.02rem}
-.door p{margin:2px 0 0;font-size:.86rem;color:var(--muted)}
-.door .tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:99px;padding:2px 8px;margin-top:6px}
+.door p{margin:2px 0 0;font-size:.92rem;color:var(--muted)}
+.door .tag{display:inline-block;font-size:.8rem;font-weight:700;border-radius:99px;padding:2px 8px;margin-top:6px}
 .door.locked{opacity:.55}
 .door.ready{border-color:var(--lamp);box-shadow:0 0 0 3px #ffcf5c22}
 .door.done .tag{background:#6ccdb633;color:var(--teal)}
@@ -41,7 +41,7 @@ a.course{color:var(--teal);font-size:.9rem;text-decoration:none;border-bottom:1p
 .frags{display:flex;gap:5px;margin-top:6px}
 .frags i{width:14px;height:14px;border-radius:4px;transform:rotate(45deg);background:var(--line);display:block}
 .frags i.on{background:var(--lamp);box-shadow:0 0 8px var(--lamp)}
-.teaserq{font-style:italic;color:var(--fg);font-size:.86rem;margin-top:4px}
+.teaserq{font-style:italic;color:var(--fg);font-size:.92rem;margin-top:4px}
 /* collectif */
 .bar{height:10px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin:6px 0}
 .bar b{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--lamp));border-radius:99px;transition:width .8s}
@@ -49,8 +49,8 @@ a.course{color:var(--teal);font-size:.9rem;text-decoration:none;border-bottom:1p
 .mentor{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
 .mentor svg{flex:none;width:46px;height:56px;filter:drop-shadow(0 0 10px #ffcf5c66);animation:glow 2.6s ease-in-out infinite}
 @keyframes glow{50%{filter:drop-shadow(0 0 18px #ffcf5caa)}}
-.bubble{background:var(--surface-2);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:10px 12px;font-size:.93rem;flex:1}
-.bubble .ar{margin-top:4px;font-size:.88rem}
+.bubble{background:var(--surface-2);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:10px 12px;font-size:1rem;flex:1}
+.bubble .ar{margin-top:4px;font-size:1rem}
 /* porte */
 .steps{display:flex;gap:6px;margin:4px 0 2px}
 .steps span{flex:1;height:5px;border-radius:9px;background:var(--line)}
@@ -67,22 +67,22 @@ a.course{color:var(--teal);font-size:.9rem;text-decoration:none;border-bottom:1p
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .vf{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
 .vf:last-child{border:0}
-.vf p{flex:1;margin:0;font-size:.95rem}
+.vf p{flex:1;margin:0;font-size:1rem}
 .vf button{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:7px 10px;font-weight:700;min-width:44px}
 .vf.ok button{opacity:.3}
 .vf.ok button.sel{opacity:1;border-color:var(--teal);background:#6ccdb622}
-.hint{display:none;margin-top:8px;padding:9px 11px;border-radius:10px;background:#f27b6018;border:1px solid #f27b6055;font-size:.9rem}
+.hint{display:none;margin-top:8px;padding:9px 11px;border-radius:10px;background:#f27b6018;border:1px solid #f27b6055;font-size:.95rem}
 .hint.show{display:block}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .chip{border:1px solid var(--line);background:var(--surface-2);border-radius:99px;padding:8px 13px;font-weight:500}
 .chip.sel{border-color:var(--lamp);color:var(--lamp)}
 .chip.used{opacity:.25;pointer-events:none}
-.seq{min-height:46px;border:1px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--muted);font-size:.9rem}
+.seq{min-height:46px;border:1px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--muted);font-size:.95rem}
 .seq .chip{border-color:var(--teal);color:var(--teal)}
 .bins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .bin{border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:8px 6px;min-height:92px;text-align:center}
-.bin b{display:block;font-size:.85rem;margin-bottom:4px}
-.bin small{display:block;font-size:.8rem;color:var(--teal)}
+.bin b{display:block;font-size:.92rem;margin-bottom:4px}
+.bin small{display:block;font-size:.88rem;color:var(--teal)}
 input.num{width:100%;font:inherit;font-size:1.2rem;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg)}
 .gain{display:none;text-align:center;margin:14px 0 4px}
 .gain.show{display:block}
@@ -97,25 +97,25 @@ input.num{width:100%;font:inherit;font-size:1.2rem;padding:11px 13px;border-radi
 .modal.show{display:flex}
 .modal .card{width:100%;max-width:500px;animation:up .3s ease}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
-.teacher{font-size:.85rem}
+.teacher{font-size:.92rem}
 .teacher li{margin:3px 0;color:var(--muted)}
 .teacher li b{color:var(--fg)}
 .alert{color:var(--coral)!important}
 .foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.foot .btn{flex:1;font-size:.85rem;min-height:40px;padding:8px}
+.foot .btn{flex:1;font-size:.92rem;min-height:40px;padding:8px}
 .player{display:flex;align-items:center;gap:10px;margin-top:12px;background:var(--surface-2);border:1px solid var(--lamp);border-radius:14px;padding:8px 12px 8px 8px}
 .player .pp{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--lamp);display:flex;align-items:center;justify-content:center}
 .player .pp:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
 .player .pi{flex:1;min-width:0}
-.player .lb{font-size:.88rem;font-weight:700;color:var(--lamp);line-height:1.2}
+.player .lb{font-size:.95rem;font-weight:700;color:var(--lamp);line-height:1.2}
 .player .lb span{font-family:var(--f-ar);font-weight:600}
 .player .tr{height:6px;background:var(--line);border-radius:9px;margin:7px 0 3px;overflow:hidden;cursor:pointer}
 .player .tr b{display:block;height:100%;width:0;background:var(--lamp);border-radius:9px}
-.player .tm{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.player .er{display:none;font-size:.78rem;color:var(--coral)}.player .er a{color:inherit}
+.player .tm{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.player .er{display:none;font-size:.85rem;color:var(--coral)}.player .er a{color:inherit}
 .player.err .er{display:block}
 .player.err .tm{display:none}
-.proto{font-size:.75rem;color:var(--muted);text-align:center;margin-top:18px}
+.proto{font-size:.85rem;color:var(--muted);text-align:center;margin-top:18px}
 [hidden]{display:none!important}`;
 var st0=document.createElement('style');st0.textContent=CSS+'.ar bdi{white-space:nowrap}';document.head.appendChild(st0);
 document.body.innerHTML=`<header>
@@ -234,7 +234,7 @@ function renderMap(){
     var s=state(i);if(s==='ready'&&firstReady<0)firstReady=i;
     var tag=s==='done'?(d.chest?'Coffre ouvert · مفتوح':'Ouverte · مفتوحة'):s==='ready'?(d.chest?'Coffre à ouvrir':'À ouvrir · افتح'):'Fermée · مغلقة';
     var b=h('button',{'class':'door '+s+(d.chest?' chest':''),'data-i':i});
-    var html=doorIcon(s,d.chest)+'<div><div class="eyebrow" style="margin:0">'+(d.chest?'Coffre':'Porte '+(i+1))+'</div><h3>'+d.title+'</h3><div class="ar" style="font-size:.85rem">'+d.ar+'</div>';
+    var html=doorIcon(s,d.chest)+'<div><div class="eyebrow" style="margin:0">'+(d.chest?'Coffre':'Porte '+(i+1))+'</div><h3>'+d.title+'</h3><div class="ar" style="font-size:.92rem">'+d.ar+'</div>';
     if(s==='ready'&&i>0)html+='<div class="teaserq">«'+DOORS[i-1].cliff+'»</div>';
     if(!d.chest)html+='<div class="frags">'+st.frags[i].map(function(x){return '<i class="'+(x?'on':'')+'"></i>'}).join('')+'</div>';
     html+='<span class="tag">'+tag+'</span></div>';
@@ -248,10 +248,10 @@ function renderMap(){
   else mentor($('#mapMentor'),'Une énigme est restée sans réponse… La porte '+(firstReady+1)+' la cache.','بقي لغز بلا جواب… الباب '+(firstReady+1)+' يخفيه.');
   /* collectif */
   var c=$('#collective'),rows='';
-  SIM.donePct.forEach(function(p,i){var v=Math.min(100,p+(st.done[i]?1:0));rows+='<div style="display:flex;justify-content:space-between;font-size:.85rem"><span>Porte '+(i+1)+'</span><span>'+v+' %</span></div><div class="bar"><b style="width:'+v+'%"></b></div>'});
+  SIM.donePct.forEach(function(p,i){var v=Math.min(100,p+(st.done[i]?1:0));rows+='<div style="display:flex;justify-content:space-between;font-size:.92rem"><span>Porte '+(i+1)+'</span><span>'+v+' %</span></div><div class="bar"><b style="width:'+v+'%"></b></div>'});
   var p3=Math.min(100,SIM.donePct[2]+(st.done[2]?1:0));
   c.innerHTML='<div class="eyebrow">'+C.levelLabel+' · '+C.levelLabelAr+'</div>'+rows+
-   '<p style="margin:8px 0 0;font-size:.9rem">'+(p3>=BONUS_AT?'Énigme bonus débloquée pour tous !':'À '+BONUS_AT+' % sur la porte 3, une <b>énigme bonus</b> s’ouvre pour tout le niveau.')+'</p>'+
+   '<p style="margin:8px 0 0;font-size:.95rem">'+(p3>=BONUS_AT?'Énigme bonus débloquée pour tous !':'À '+BONUS_AT+' % sur la porte 3, une <b>énigme bonus</b> s’ouvre pour tout le niveau.')+'</p>'+
    '<div class="ar">عند '+BONUS_AT+' في المئة في الباب 3 يُفتح لغز إضافي لكل المستوى.</div>';
   renderTeacher();
 }
@@ -266,9 +266,9 @@ function renderTeacher(){
   });
   var names={listen:'a écouté Fanous',start:'a commencé',frag:'partie gagnée',miss:'erreur, indice affiché',key:'mot de passe trouvé',done:'porte ouverte',chest:'coffre ouvert'};
   t.innerHTML='<div class="eyebrow">Vue professeur · ما يراه الأستاذ</div><ul style="padding-left:18px;margin:6px 0">'+alerts+
-   '<li style="list-style:none;margin-left:-18px;color:var(--muted);font-size:.85rem">Journal de cet appareil (démo, anonyme) :</li>'+
+   '<li style="list-style:none;margin-left:-18px;color:var(--muted);font-size:.92rem">Journal de cet appareil (démo, anonyme) :</li>'+
    (st.log.slice(0,12).map(function(l){var d=new Date(l.t);return '<li><b>'+names[l.ev]+'</b> · porte '+(l.d+1)+' · '+d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'</li>'}).join('')||'<li>Aucun événement.</li>')+
-   '</ul><button class="btn ghost" id="bShift" style="min-height:36px;padding:6px 12px;font-size:.85rem">Simuler 3 jours plus tard</button>';
+   '</ul><button class="btn ghost" id="bShift" style="min-height:36px;padding:6px 12px;font-size:.92rem">Simuler 3 jours plus tard</button>';
   $('#bShift').onclick=function(){st.shift+=3*864e5;save();renderTeacher()};
 }
 
