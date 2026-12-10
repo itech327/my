@@ -98,7 +98,7 @@ window.BAB_CHAPTER = {
  revealAr:'الغلاية: 2000 W × 0,05 h = 100 Wh. المصباح: 10 W × 10 h = 100 Wh. نفس الاستهلاك! القدرة تقول بأي سرعة نستهلك، والطاقة E = P × t تقول كم استهلكنا في المجموع. والعداد يحسب الطاقة بالـ kWh.',
  cliff:'Une voiture électrique lancée sur la route : combien de temps de recharge vaut son énergie de mouvement ?',
  cliffAr:'سيارة كهربائية منطلقة على الطريق: كم من وقت الشحن تساوي طاقة حركتها؟'},
-{id:'defi-regional',chest:true,title:'Coffre : le défi du régional',ar:'الصندوق: تحدي الامتحان الجهوي',ill:'voiture',
+{id:'defi-regional',chest:true,course:false,title:'Coffre : le défi du régional',ar:'الصندوق: تحدي الامتحان الجهوي',ill:'voiture',
  key:{q:'Quelle unité trouve-t-on sur la facture d’électricité ?',o:['Le watt (W)','Le kilowattheure (kWh)','L’ampère (A)'],a:1,h:'C’est une unité d’énergie, pas de puissance.'},
  hook:'Une voiture électrique de 1500 kg roule à 72 km/h. Sa borne de recharge fournit 2300 W. Combien de temps de recharge faut-il pour lui rendre toute son énergie cinétique ? Indice : convertis d’abord la vitesse en m/s.',
  hookAr:'سيارة كهربائية كتلتها 1500 kg تسير بسرعة 72 km/h. نقطة الشحن تعطي 2300 W. كم من الوقت يلزم من الشحن لتعويض كل طاقتها الحركية؟ تلميح: حوّل السرعة أولا إلى m/s.'}

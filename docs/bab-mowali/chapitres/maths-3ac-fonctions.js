@@ -87,7 +87,7 @@ window.BAB_CHAPTER = {
  revealAr:'4x + 5 = 3x + 11 تعطي x = 6، ثم y = 4 × 6 + 5 = 29. في 6 km يكلف الطاكسيان 29 DH: هذه نقطة تقاطع المستقيمين (6 ; 29). وبعدها يصبح B أرخص لأن ميله أصغر.',
  cliff:'Et quand deux prix inconnus se cachent dans un même problème de tickets de cinéma ?',
  cliffAr:'وماذا لو اختبأ ثمنان مجهولان في نفس مسألة تذاكر السينما؟'},
-{id:'defi-regional',chest:true,title:'Coffre : le défi du régional',ar:'الصندوق: تحدي الامتحان الجهوي',ill:'cinema',
+{id:'defi-regional',chest:true,course:false,title:'Coffre : le défi du régional',ar:'الصندوق: تحدي الامتحان الجهوي',ill:'cinema',
  key:{q:'La solution graphique d’un système de deux équations est :',o:['l’origine du repère','le point d’intersection des deux droites','la pente la plus forte'],a:1,h:'C’est là que les deux taxis coûtaient 29 DH.'},
  hook:'Au cinéma, 3 tickets adultes et 2 tickets enfants coûtent 130 DH. 2 tickets adultes et 4 tickets enfants coûtent 140 DH. Combien coûte chaque ticket ? Indice : appelle a et e les deux prix, puis isole a dans la deuxième équation.',
  hookAr:'في السينما، 3 تذاكر للكبار و 2 للأطفال بـ 130 DH. و 2 تذاكر للكبار و 4 للأطفال بـ 140 DH. كم ثمن كل تذكرة؟ تلميح: سمّ الثمنين a و e، ثم اعزل a في المعادلة الثانية.'}

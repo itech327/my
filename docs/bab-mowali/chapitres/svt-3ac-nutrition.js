@@ -93,7 +93,7 @@ window.BAB_CHAPTER = {
  revealAr:'يحتوي الهواء الزفيري على حوالي 4 % من CO2 مقابل 0,04 % في الهواء الشهيقي، وعلى أكسجين أقل (16 % بدل 21 %). في الحويصلات الرئوية يمر الأكسجين إلى الدم ويخرج منه CO2. تستعمل الخلايا الأكسجين لاستخراج الطاقة من الغلوكوز، وتطرح CO2.',
  cliff:'Du pain jusqu’au souffle : saurais-tu raconter tout le voyage d’un seul trait ?',
  cliffAr:'من الخبز إلى النفَس: هل تستطيع أن تحكي الرحلة كلها دفعة واحدة؟'},
-{id:'defi-regional',chest:true,title:'Coffre : le défi du régional',ar:'الصندوق: تحدي الامتحان الجهوي',ill:'coureur',
+{id:'defi-regional',chest:true,course:false,title:'Coffre : le défi du régional',ar:'الصندوق: تحدي الامتحان الجهوي',ill:'coureur',
  key:{q:'Quel gaz trouble l’eau de chaux ?',o:['Le dioxygène','Le dioxyde de carbone','La vapeur d’eau'],a:1,h:'C’est celui que ton souffle contient 100 fois plus que l’air.'},
  hook:'Ahmed mange un sandwich, puis court 20 minutes. Explique en 5 étapes comment l’amidon du pain devient de l’énergie pour ses muscles, et pourquoi il souffle plus fort. Utilise : amylase, glucose, intestin grêle, sang, alvéoles, dioxygène, dioxyde de carbone.',
  hookAr:'أحمد يأكل شطيرة ثم يجري 20 دقيقة. اشرح في 5 مراحل كيف يصبح نشا الخبز طاقة لعضلاته، ولماذا يتنفس بقوة أكبر. استعمل: الأميلاز، الغلوكوز، المعي الدقيق، الدم، الحويصلات، الأكسجين، ثنائي أكسيد الكربون.'}
