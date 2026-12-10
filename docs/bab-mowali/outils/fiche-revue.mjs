@@ -30,7 +30,7 @@ const body = cartes.map(({ c, C, audio, proto }) => {
     (d.frags || []).forEach((f) => rows.push(frag(f)));
     if (d.reveal) rows.push(`<tr><td>Révélation</td><td>${esc(d.reveal)}</td><td dir="rtl" lang="ar">${esc(d.revealAr)}</td>${NOTE}</tr>`);
     if (d.cliff) rows.push(`<tr><td>Énigme suivante</td><td>${esc(d.cliff)}</td><td dir="rtl" lang="ar">${esc(d.cliffAr)}</td>${NOTE}</tr>`);
-    return `<h3>${d.chest ? 'Coffre' : 'Porte ' + (i + 1)} · ${esc(d.title)} <span dir="rtl" lang="ar">${esc(d.ar)}</span></h3><p class="l">${proto ? '' : (d.url ? 'Site public : ' : 'Leçon Pro : ')}${esc(lien)}</p>
+    return `<h3>${d.chest ? 'Coffre' : 'Porte ' + (i + 1)} · ${esc(d.title)} <span dir="rtl" lang="ar">${esc(d.ar)}</span></h3><p class="l">${proto ? esc(lien) : d.course === false ? 'Sans leçon (défi régional)' : (d.url ? 'Site public : ' : 'Leçon Pro : ') + esc(lien)}</p>
 <table><thead><tr><th>Moment</th><th>Texte</th><th>Réponse / arabe</th><th>Remarques</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
   }).join('');
   return `<section><h2>${esc(c.niveau)} · ${esc(c.titre)}</h2>${portes}</section>`;
