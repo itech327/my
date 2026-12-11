@@ -15,6 +15,7 @@
   .row::-webkit-scrollbar{display:none}
   .chip,.btn{flex:none;font:700 15px "Noto Naskh Arabic","Geeza Pro",Arial,sans-serif;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:6px 12px;min-height:44px;box-shadow:2px 2px 0 rgba(0,0,0,.3);cursor:pointer;white-space:nowrap}
   .chip.on{background:var(--ink);color:var(--paper)}
+  .chip.voice.on{background:var(--blue);border-color:var(--blue);color:#fff}
   .chip.voice.on{background:var(--blue);border-color:var(--blue)}
   .sub .chip{font-size:14px;min-height:44px;padding:4px 10px;border-width:1.5px}
   .btn.acc{background:var(--red);border-color:var(--red);color:#fff}
@@ -80,6 +81,7 @@ window.addEventListener('error', e => { if (window.__noWebGL) return; const el =
    formulas (a point at slant distance ρ and sector angle φ goes to angle φ·g ÷ r_t).
    ========================================================= */
 const PAGE_Y = 1.2, YL = PAGE_Y + 0.035;
+const VOICE = { q: { audio: 'audio/maths-2ac-patrons-3d-question.mp3', text: "علبة على شكل موشور، وقمع على شكل مخروط. إلا فتحناهم وفرشناهم على الطبلة، آش غادي يبان لينا؟ دير التوقع ديالك." }, r: { audio: 'audio/maths-2ac-patrons-3d-regle.mp3', text: "القاعدة هي: فالموشور القائم، الوجوه الجانبية كيكوّنو مستطيل، طولو هو محيط القاعدة، وعرضو هو الارتفاع. وفالمخروط، الوجه الجانبي هو قطاع دائري، شعاعو هو المولّد، وطول القوس ديالو هو محيط القاعدة." } };
 const C = new THREE.Vector2(10.5, -3.5);              // centre of the experiment on the right page
 const TRACK = { x0: 3.5, x1: 13.5, z: 9 };
 const BASES = {
@@ -654,6 +656,17 @@ const noticeEl = document.getElementById('notice'); let lastNotice = '';
 function notice(t) { const h = `<b>${tr('لاحظ: ', 'Observe : ')}</b>` + t; if (h !== lastNotice) { noticeEl.innerHTML = h; lastNotice = h; } }
 const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+/* Darija voice: one clip for the question (first mode), one for the rule (other modes) */
+let player = null;
+function playVoice() {
+  const b = document.getElementById('voice'), src = (S.mode === 'prisme' ? VOICE.q : VOICE.r).audio;
+  if (player && !player.paused) { player.pause(); return; }
+  player = new Audio(src); b.classList.add('on');
+  player.onended = player.onpause = () => b.classList.remove('on');
+  player.onerror = () => { b.classList.remove('on'); notice(tr('الملف الصوتي غير موجود بجانب الصفحة.', 'Fichier audio introuvable à côté de la page.')); };
+  player.play().catch(() => b.classList.remove('on'));
+}
+
 const MODE_LIST = [['prisme', 'الموشور', 'Le prisme'], ['cone', 'المخروط', 'Le cône'], ['predire', 'توقّع الزاوية', "Prédire l'angle"], ['aire', 'مساحة القطاع', 'Aire du secteur']];
 const SUBS = {
   prisme: [['tri', 'قاعدة مثلثة', 'Base triangle'], ['rect', 'قاعدة مستطيلة', 'Base rectangle'], ['hexa', 'قاعدة سداسية', 'Base hexagone']],
@@ -664,10 +677,12 @@ function buildHUD() {
   document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
   const modes = document.getElementById('modes');
   modes.innerHTML = MODE_LIST.map(([k, a, f]) => `<button class="chip${S.mode === k ? ' on' : ''}" data-m="${k}">${esc(tr(a, f))}</button>`).join('')
+    + `<button class="chip voice" id="voice" aria-label="${tr('استمع بالدارجة', 'Écouter en darija')}">🔊 ${tr('استمع', 'Écouter')}</button>`
     + `<button class="chip" id="lang">${S.lang === 'ar' ? 'Français' : 'العربية'}</button><button class="chip" id="reset">${tr('إعادة', 'Réinitialiser')}</button>`;
   modes.querySelectorAll('[data-m]').forEach(b => b.onclick = () => setMode(b.dataset.m));
   document.getElementById('lang').onclick = () => { S.lang = S.lang === 'ar' ? 'fr' : 'ar'; refreshPages(); buildHUD(); cards.forEach(c => c.key = ''); lastNotice = ''; };
   document.getElementById('reset').onclick = () => { const m = S.mode; initState(); S.mode = m; MODES[m].enter && MODES[m].enter(); buildHUD(); startIntro(); };
+  document.getElementById('voice').onclick = playVoice;
   const subs = document.getElementById('subs'), list = SUBS[S.mode];
   const cur = S.mode === 'prisme' ? S.prisme.base : S.mode === 'cone' ? String(S.cone.i) : S.mode === 'aire' ? String(S.aire.i) : '';
   subs.innerHTML = list ? list.map(([k, a, f]) => `<button class="chip${cur === k ? ' on' : ''}" data-k="${k}">${esc(tr(a, f))}</button>`).join('') : '';
