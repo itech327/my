@@ -33,16 +33,16 @@ const LESSON = {
       <line class="ink" x1="90" y1="142" x2="260" y2="142" style="stroke-dasharray:6 6;opacity:.5"/><line class="ink" x1="380" y1="142" x2="550" y2="142" style="stroke-dasharray:6 6;opacity:.5"/>
       <text x="260" y="174" text-anchor="end" font-family="Kalam" font-weight="700" font-size="22" fill="var(--ink)">24 DH</text>
       <text x="550" y="174" text-anchor="end" font-family="Kalam" font-weight="700" font-size="22" fill="var(--ink)">12 DH</text></svg>`,
-    text: "Deux élèves achètent les mêmes cahiers et les mêmes stylos dans la même librairie. Les tickets ne donnent que les totaux. Avec un seul ticket, peut-on trouver le prix d'un cahier ? Et avec les deux ?",
-    ar: 'تلميذان يشتريان نفس الدفاتر ونفس الأقلام من نفس المكتبة. الوصلان لا يعطيان إلا المجموع. هل يمكن إيجاد ثمن دفتر بوصل واحد؟ وبالوصلين معا؟',
+    text: "Deux élèves achètent les mêmes cahiers et les mêmes stylos dans la même librairie. Les tickets ne donnent que les totaux.\nAvec un seul ticket, peut-on trouver le prix d'un cahier ? Et avec les deux ?",
+    ar: 'تلميذان يشتريان نفس الدفاتر ونفس الأقلام من نفس المكتبة. الوصلان لا يعطيان إلا المجموع.\nهل يمكن إيجاد ثمن دفتر بوصل واحد؟ وبالوصلين معا؟',
     audio: 'audio/maths-3ac-systemes-question.mp3',
     audioText: 'شوف معايا هاد جوج وُصُولات. فالأول: تلاتة دفاتر وجوج ستيلوات بربعة وعشرين درهم. فالتاني: دفتر واحد وجوج ستيلوات بطناش درهم. بوَصْل واحد، واش تقدر تعرف تمن الدفتر، ولا خاصك جوج وُصُولات؟ دير التوقع ديالك.'
   },
 
   predict: [
-    { q: 'Le ticket 1 seul donne 3x + 2y = 24 (x : prix d’un cahier, y : prix d’un stylo). Combien de couples (x ; y) vérifient cette équation ?', ar: 'الوصل الأول وحده يعطي 3x + 2y = 24. كم زوجا (x ; y) يحقق هذه المعادلة؟',
+    { q: 'Le ticket 1 seul donne 3x + 2y = 24 (x : prix d’un cahier, y : prix d’un stylo).\nCombien de couples (x ; y) vérifient cette équation ?', ar: 'الوصل الأول وحده يعطي 3x + 2y = 24.\nكم زوجا (x ; y) يحقق هذه المعادلة؟',
       options: [['un seul couple', 'unique'], ['une infinité de couples', ''], ['aucun couple', 'aucun']] },
-    { q: 'Les deux droites d’un système sont parallèles et distinctes. Le système a :', ar: 'مستقيما نظمة متوازيان ومختلفان. للنظمة:',
+    { q: 'Les deux droites d’un système sont parallèles et distinctes.\nLe système a :', ar: 'مستقيما نظمة متوازيان ومختلفان.\nللنظمة:',
       options: [['une seule solution', 'toujours'], ['aucune solution', ''], ['une infinité de solutions', 'confondues']] }
   ],
 
@@ -133,7 +133,7 @@ const LESSON = {
     levels: [
       { label: 'Niveau 1 · combinaison directe', make(R) {
         const x = R.int(3, 12), y = R.int(1, x - 1), S = x + y, D = x - y;
-        return { q: `Résous le système { x + y = ${S} ; x − y = ${D} }. Donne la valeur de x.`, unit: '(x)', ans: x, digits: 0,
+        return { q: `Résous le système { x + y = ${S} ; x − y = ${D} }.\nDonne la valeur de x.`, unit: '(x)', ans: x, digits: 0,
           traps: [[y, 'partiel'], [S + D, 'divise']] }; } },
       { label: 'Niveau 2 · substitution', make(R) {
         for (let k = 0; k < 60; k++) {
@@ -142,29 +142,29 @@ const LESSON = {
           const vals = [y0, x0, ys, yd];
           if (new Set(vals.map(v => Math.round(v * 100))).size < 4) continue;
           const bt = b > 0 ? `+ ${b}` : `− ${-b}`;
-          return { q: `Résous le système { y = ${a}x ${bt} ; x + y = ${S} } par substitution. Donne la valeur de y.`, unit: '(y)', ans: y0, digits: 2,
+          return { q: `Résous le système { y = ${a}x ${bt} ; x + y = ${S} } par substitution.\nDonne la valeur de y.`, unit: '(y)', ans: y0, digits: 2,
             traps: [[x0, 'partiel'], [ys, 'signe'], [yd, 'divise']] };
         }
-        return { q: 'Résous le système { y = 2x + 1 ; x + y = 7 } par substitution. Donne la valeur de y.', unit: '(y)', ans: 5, digits: 2, traps: [[2, 'partiel'], [7, 'divise']] }; } },
+        return { q: 'Résous le système { y = 2x + 1 ; x + y = 7 } par substitution.\nDonne la valeur de y.', unit: '(y)', ans: 5, digits: 2, traps: [[2, 'partiel'], [7, 'divise']] }; } },
       { label: 'Niveau 3 · problème', make(R) {
         for (let k = 0; k < 60; k++) {
           const t = R.pick([4, 5, 6, 7, 8, 9]), p = R.pick([3, 4, 5, 6]);
           if (t === p) continue;
           const A = 2 * t + 3 * p, B = t + 2 * p, tc = A - B, ts = 5 * B - 2 * A;
           if (new Set([t, p, tc, ts]).size < 4) continue;
-          return { q: `Au marché, 2 kg de tomates et 3 kg de pommes de terre coûtent ${A} DH. 1 kg de tomates et 2 kg de pommes de terre coûtent ${B} DH. Quel est le prix d'un kilogramme de tomates ?`, unit: 'DH', ans: t, digits: 2,
+          return { q: `Au marché, 2 kg de tomates et 3 kg de pommes de terre coûtent ${A} DH. 1 kg de tomates et 2 kg de pommes de terre coûtent ${B} DH.\nQuel est le prix d'un kilogramme de tomates ?`, unit: 'DH', ans: t, digits: 2,
             traps: [[p, 'partiel'], [tc, 'combinaison'], [ts, 'signe']] };
         }
-        return { q: "Au marché, 2 kg de tomates et 3 kg de pommes de terre coûtent 24 DH. 1 kg de tomates et 2 kg de pommes de terre coûtent 14 DH. Quel est le prix d'un kilogramme de tomates ?", unit: 'DH', ans: 6, digits: 2, traps: [[4, 'partiel'], [10, 'combinaison']] }; } }
+        return { q: "Au marché, 2 kg de tomates et 3 kg de pommes de terre coûtent 24 DH. 1 kg de tomates et 2 kg de pommes de terre coûtent 14 DH.\nQuel est le prix d'un kilogramme de tomates ?", unit: 'DH', ans: 6, digits: 2, traps: [[4, 'partiel'], [10, 'combinaison']] }; } }
     ]
   },
 
   check: [
     { q: "L'équation 2x − y = 5, seule, est vérifiée par :", ar: 'المعادلة 2x − y = 5 وحدها يحققها:',
       options: [['un seul couple (x ; y)', 'unique'], ['une infinité de couples (x ; y)', ''], ['aucun couple', 'aucun']] },
-    { q: 'Les deux droites d’un système se coupent au point (3 ; −1). La solution du système est :', ar: 'مستقيما نظمة يتقاطعان في النقطة (3 ; −1). حل النظمة هو:',
+    { q: 'Les deux droites d’un système se coupent au point (3 ; −1).\nLa solution du système est :', ar: 'مستقيما نظمة يتقاطعان في النقطة (3 ; −1).\nحل النظمة هو:',
       options: [['x = 3 et y = −1', ''], ['x = −1 et y = 3', 'ordre'], ['une infinité de solutions', 'confondues']] },
-    { q: 'Les droites y = 2x + 1 et y = 2x − 3 forment un système. Il a :', ar: 'المستقيمان y = 2x + 1 و y = 2x − 3 يكوّنان نظمة. لها:',
+    { q: 'Les droites y = 2x + 1 et y = 2x − 3 forment un système.\nIl a :', ar: 'المستقيمان y = 2x + 1 و y = 2x − 3 يكوّنان نظمة.\nلها:',
       options: [['une seule solution', 'toujours'], ['aucune solution', ''], ['une infinité de solutions', 'confondues']] }
   ]
 };

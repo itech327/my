@@ -33,14 +33,14 @@ const LESSON = {
       <text x="410" y="70" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="26" fill="var(--heat-text)">côté ?</text>
       <text x="76" y="122" text-anchor="middle" font-family="Kalam" font-size="18" fill="var(--ink)">3 m</text>
       <text x="188" y="98" text-anchor="middle" font-family="Kalam" font-size="18" fill="var(--ink)">4 m</text></svg>`,
-    text: "Deux dalles carrées ont des côtés de 3 m et de 4 m, donc des aires de 9 m² et 16 m². On veut une seule dalle carrée de même aire totale : 25 m². Son côté mesure-t-il 3 + 4 = 7 m ?",
-    ar: 'بلاطتان مربعتان طول ضلعيهما 3 m و 4 m، ومساحتاهما 9 m² و 16 m². نريد بلاطة مربعة واحدة مساحتها 25 m². هل طول ضلعها 3 + 4 = 7 m؟',
+    text: "Deux dalles carrées ont des côtés de 3 m et de 4 m, donc des aires de 9 m² et 16 m². On veut une seule dalle carrée de même aire totale : 25 m².\nSon côté mesure-t-il 3 + 4 = 7 m ?",
+    ar: 'بلاطتان مربعتان طول ضلعيهما 3 m و 4 m، ومساحتاهما 9 m² و 16 m². نريد بلاطة مربعة واحدة مساحتها 25 m².\nهل طول ضلعها 3 + 4 = 7 m؟',
     audio: 'audio/maths-3ac-racine-carree-question.mp3',
     audioText: 'عندنا جوج زلايج مربعين. الأولى ضلعها تلاتة ميترو، والتانية ضلعها ربعة ميترو. بغينا زليجة مربعة وحدة فيها نفس المساحة كاملة، يعني خمسة وعشرين ميترو مربع. واش الضلع ديالها غادي يكون سبعة ميترو، حيت تلاتة زايد ربعة سبعة؟ دير التوقع ديالك.'
   },
 
   predict: [
-    { q: 'Un carré a une aire de 9 + 16 = 25 m². Son côté mesure :', ar: 'مربع مساحته 9 + 16 = 25 m². طول ضلعه:',
+    { q: 'Un carré a une aire de 9 + 16 = 25 m².\nSon côté mesure :', ar: 'مربع مساحته 9 + 16 = 25 m².\nطول ضلعه:',
       options: [['7 m, car 3 + 4 = 7', 'somme'], ['5 m', ''], ['12,5 m, la moitié de 25', 'moitie']] },
     { q: '√16 est égal à :', ar: '√16 يساوي:',
       options: [['4', ''], ['8', 'moitie'], ['256', 'carre']] }
@@ -131,14 +131,14 @@ const LESSON = {
         for (;;) {
           const a = R.int(2, 9), b = R.pick([2, 3, 5, 6, 7]);
           if (a === b) continue;
-          return { q: `Écris √${a * a * b} sous la forme a√b, avec b le plus petit possible. Donne a.`, unit: '(a)', ans: a, digits: 0,
+          return { q: `Écris √${a * a * b} sous la forme a√b, avec b le plus petit possible.\nDonne a.`, unit: '(a)', ans: a, digits: 0,
             traps: [[a * a, 'simplif'], [b, 'partie']] };
         } } },
       { label: 'Niveau 3 · Pythagore', make(R) {
         for (;;) {
           const p = R.int(3, 12), q = R.int(3, 12), h = Math.sqrt(p * p + q * q);
           if (p === q) continue;
-          return { q: `Un triangle rectangle a des côtés de l'angle droit de ${p} cm et ${q} cm. Calcule la longueur de l'hypoténuse, arrondie au centième.`, unit: 'cm', ans: h, digits: 2,
+          return { q: `Un triangle rectangle a des côtés de l'angle droit de ${p} cm et ${q} cm.\nCalcule la longueur de l'hypoténuse, arrondie au centième.`, unit: 'cm', ans: h, digits: 2,
             traps: [[p + q, 'somme'], [p * p + q * q, 'racine']] };
         } } }
     ]

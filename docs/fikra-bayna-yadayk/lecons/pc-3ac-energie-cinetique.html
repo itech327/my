@@ -39,6 +39,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .opts button.pick{border-color:var(--blue);background:var(--card);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
 .opts button:disabled{cursor:default}
 .q{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+/* a "\n" in a lesson text puts the data and the question on separate lines */
+#m1>p,.q p,#exq,.missions li{white-space:pre-line}
 .q:first-child{border-top:0;margin-top:0;padding-top:0}
 .fig{width:100%;display:block}
 .ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -133,16 +135,16 @@ const LESSON = {
       <circle cx="560" cy="128" r="16" fill="var(--card)" class="ink"/>
       <text x="172" y="98" font-family="Kalam" font-weight="700" font-size="22" fill="var(--blue)">50 km/h</text>
       <text x="172" y="184" font-family="Kalam" font-weight="700" font-size="22" fill="var(--heat)">100 km/h</text></svg>`,
-    text: "Un ballon roule sur la route. Deux voitures identiques freinent au même endroit : l'une roule à 50 km/h, l'autre à 100 km/h. La seconde va deux fois plus vite. A-t-elle besoin de deux fois plus de distance pour s'arrêter ?",
-    ar: 'كرة تتدحرج على الطريق. سيارتان متماثلتان تكبحان في نفس المكان، الأولى بسرعة 50 km/h والثانية بسرعة 100 km/h. هل تحتاج الثانية إلى ضعف المسافة لتتوقف؟',
+    text: "Un ballon roule sur la route. Deux voitures identiques freinent au même endroit : l'une roule à 50 km/h, l'autre à 100 km/h. La seconde va deux fois plus vite.\nA-t-elle besoin de deux fois plus de distance pour s'arrêter ?",
+    ar: 'كرة تتدحرج على الطريق. سيارتان متماثلتان تكبحان في نفس المكان، الأولى بسرعة 50 km/h والثانية بسرعة 100 km/h.\nهل تحتاج الثانية إلى ضعف المسافة لتتوقف؟',
     audio: 'audio/pc-3ac-energie-cinetique-question.mp3',
     audioText: 'شوف معايا: جوج طوموبيلات بحال بحال، وحدة كاتمشي بخمسين كيلومتر فالساعة، والأخرى بمية. كورة طاحت فالطريق، وبجوج فرانو فنفس البلاصة. واش اللي كاتمشي بجوج مرات أسرع، غادي تحتاج غير جوج مرات المسافة باش توقف؟ فكر مزيان، ودير التوقع ديالك.'
   },
 
   predict: [
-    { q: 'La voiture passe de 50 km/h à 100 km/h. Son énergie cinétique est multipliée par :', ar: 'السرعة تتضاعف من 50 إلى 100 km/h. الطاقة الحركية تُضرب في:',
+    { q: 'La voiture passe de 50 km/h à 100 km/h.\nSon énergie cinétique est multipliée par :', ar: 'السرعة تتضاعف من 50 إلى 100 km/h.\nالطاقة الحركية تُضرب في:',
       options: [['× 2', 'lineaire'], ['× 4', ''], ['elle ne change pas', 'constante']] },
-    { q: 'À 50 km/h, elle freine sur 14 m. À 100 km/h, sa distance de freinage devient environ :', ar: 'عند 50 km/h مسافة الكبح 14 m. عند 100 km/h تصبح تقريبا:',
+    { q: 'À 50 km/h, elle freine sur 14 m.\nÀ 100 km/h, sa distance de freinage devient environ :', ar: 'عند 50 km/h مسافة الكبح 14 m.\nعند 100 km/h تصبح تقريبا:',
       options: [['28 m', 'lineaire'], ['55 m', ''], ['14 m, la même', 'constante']] }
   ],
 
@@ -250,25 +252,25 @@ const LESSON = {
   exercises: {
     levels: [
       { label: 'Niveau 1', make(R) { const m = R.int(500, 2000, 100), v = R.int(5, 30), E = .5 * m * v * v;
-        return { q: `Une voiture de masse m = ${R.nf(m, 0)} kg roule à v = ${v} m/s. Calcule son énergie cinétique.`, unit: 'J', ans: E, digits: 0,
+        return { q: `Une voiture de masse m = ${R.nf(m, 0)} kg roule à v = ${v} m/s.\nCalcule son énergie cinétique.`, unit: 'J', ans: E, digits: 0,
           traps: [[2 * E, 'demi'], [.5 * m * v, 'carre'], [E / 1000, 'unite']] }; } },
       { label: 'Niveau 2', make(R) { const m = R.int(600, 2000, 100), k = R.pick([36, 54, 72, 90, 108]), v = k / 3.6, E = .5 * m * v * v / 1000;
-        return { q: `Une voiture de masse ${R.nf(m, 0)} kg roule à ${k} km/h. Calcule son énergie cinétique en kilojoules.`, unit: 'kJ', ans: E, digits: 2,
+        return { q: `Une voiture de masse ${R.nf(m, 0)} kg roule à ${k} km/h.\nCalcule son énergie cinétique en kilojoules.`, unit: 'kJ', ans: E, digits: 2,
           traps: [[.5 * m * k * k / 1000, 'conversion'], [.5 * m * (k * 3.6) ** 2 / 1000, 'conv36'], [m * v * v / 1000, 'demi'], [E * 1000, 'unite'], [.5 * m * v / 1000, 'carre']] }; } },
       { label: 'Niveau 3', make(R) {
         if (Math.random() < .5) { const k = R.pick([36, 54, 72, 90]), v = k / 3.6, tr = R.pick([1, 1.5, 2]), df = Math.round(v * v / 14);
-          return { q: `Un conducteur roule à ${k} km/h. Son temps de réaction est ${R.nf(tr)} s et la distance de freinage est ${df} m. Calcule la distance d'arrêt.`, unit: 'm', ans: v * tr + df, digits: 1,
+          return { q: `Un conducteur roule à ${k} km/h. Son temps de réaction est ${R.nf(tr)} s et la distance de freinage est ${df} m.\nCalcule la distance d'arrêt.`, unit: 'm', ans: v * tr + df, digits: 1,
             traps: [[df, 'reaction'], [k * tr + df, 'conversion']] }; }
         const m = R.int(5, 20) * 100, v = R.int(6, 30), E = .5 * m * v * v;
-        return { q: `Un véhicule de masse ${R.nf(m, 0)} kg possède une énergie cinétique de ${R.nf(E, 0)} J. Calcule sa vitesse en m/s.`, unit: 'm/s', ans: v, digits: 1,
+        return { q: `Un véhicule de masse ${R.nf(m, 0)} kg possède une énergie cinétique de ${R.nf(E, 0)} J.\nCalcule sa vitesse en m/s.`, unit: 'm/s', ans: v, digits: 1,
           traps: [[v * v, 'racine'], [Math.sqrt(E / m), 'demi']] }; } }
     ]
   },
 
   check: [
-    { q: 'Un scooter passe de 20 km/h à 60 km/h : sa vitesse est multipliée par 3. Son énergie cinétique est multipliée par :', ar: 'سرعة دراجة نارية تُضرب في 3. الطاقة الحركية تُضرب في:',
+    { q: 'Un scooter passe de 20 km/h à 60 km/h : sa vitesse est multipliée par 3.\nSon énergie cinétique est multipliée par :', ar: 'سرعة دراجة نارية تُضرب في 3.\nالطاقة الحركية تُضرب في:',
       options: [['× 3', 'lineaire'], ['× 6', 'lineaire'], ['× 9', '']] },
-    { q: "Sur route sèche, à 30 km/h, la distance de freinage est d'environ 5 m. À 60 km/h, elle est d'environ :", ar: 'عند 30 km/h مسافة الكبح حوالي 5 m. عند 60 km/h تصبح حوالي:',
+    { q: "Sur route sèche, à 30 km/h, la distance de freinage est d'environ 5 m.\nÀ 60 km/h, elle est d'environ :", ar: 'عند 30 km/h مسافة الكبح حوالي 5 m.\nعند 60 km/h تصبح حوالي:',
       options: [['10 m', 'lineaire'], ['20 m', ''], ['5 m', 'constante']] }
   ]
 };

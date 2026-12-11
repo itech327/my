@@ -39,6 +39,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .opts button.pick{border-color:var(--blue);background:var(--card);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
 .opts button:disabled{cursor:default}
 .q{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+/* a "\n" in a lesson text puts the data and the question on separate lines */
+#m1>p,.q p,#exq,.missions li{white-space:pre-line}
 .q:first-child{border-top:0;margin-top:0;padding-top:0}
 .fig{width:100%;display:block}
 .ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -110,7 +112,10 @@ var FikraSpec = (function () {
 
   /* ---------- safe expressions: + - * / ^, comparisons, && ||, ( ), functions, variables ---------- */
   const FN = { sqrt: Math.sqrt, abs: Math.abs, floor: Math.floor, ceil: Math.ceil, min: Math.min, max: Math.max, pow: Math.pow,
-    round: (x, d = 0) => Math.round(x * 10 ** d) / 10 ** d };
+    round: (x, d = 0) => Math.round(x * 10 ** d) / 10 ** d,
+    // trigonometry in degrees, as in the collège programme
+    cosd: x => Math.cos(x * Math.PI / 180), sind: x => Math.sin(x * Math.PI / 180), tand: x => Math.tan(x * Math.PI / 180),
+    acosd: x => Math.acos(x) * 180 / Math.PI, asind: x => Math.asin(x) * 180 / Math.PI, atand: x => Math.atan(x) * 180 / Math.PI };
   const CONST = { pi: Math.PI };
   function tokenize(src) {
     const out = [], re = /\s*(?:(\d+(?:\.\d+)?)|([A-Za-z_]\w*)|(<=|>=|==|!=|&&|\|\||[-+*/^(),<>!]))/y;
@@ -177,7 +182,7 @@ var FikraSpec = (function () {
       <input id="w-${s.id}" type="range" min="${+s.min}" max="${+s.max}" step="${+(s.step || 1)}" value="${+(s.value ?? s.min)}">`).join('');
   }
   function cards(outs) {
-    return `<div class="readout">${outs.map(o => `<div class="card"><small>${esc(o.label)}</small><b id="w-${o.id}"></b></div>`).join('')}</div>`;
+    return `<div class="readout">${outs.map(o => `<div class="card"><small>${esc(o.label)}</small>${o.ar ? `<small style="font-family:'Noto Naskh Arabic',serif;direction:rtl">${o.ar}</small>` : ''}<b id="w-${o.id}"></b></div>`).join('')}</div>`;
   }
   const carnet = (ins, outs) => `<div class="row"><button type="button" class="b" id="w-note">Noter dans mon carnet</button></div>
     <div class="scroll"><table><thead><tr>${ins.concat(outs).map(c => `<th>${esc(c.label)}${c.unit ? ` (${esc(c.unit)})` : ''}</th>`).join('')}</tr></thead><tbody id="w-log"></tbody></table></div>`;
@@ -296,6 +301,193 @@ var FikraSpec = (function () {
     } };
   };
 
+  /* circuit: a generator, an interrupteur and two or three dipoles (lamps or resistors), in series or in parallel,
+     drawn as a schematic with a flow of current, an ammeter, and every value computed from U = R x I, the series
+     and parallel rules. Names usable in missions and exercises: U (V), montage (0 = série, 1 = dérivation),
+     ferme (1 = interrupteur fermé), I, Rtot, and for each dipole <id>: R_<id>, U_<id>, I_<id>, P_<id>. */
+  WIDGETS.circuit = p => {
+    const D = p.dipoles || [], src = p.source || { id: 'U', label: 'Tension du générateur', min: 1, max: 12, step: 1, value: 6, unit: 'V' };
+    if (D.length < 2 || D.length > 3) throw new Error('circuit : il faut 2 ou 3 dipôles');
+    const ids = D.map(d => String(d.id)); if (new Set(ids).size !== ids.length || ids.some(i => !/^\w+$/.test(i))) throw new Error('circuit : identifiants de dipôles invalides');
+    const sl = D.filter(d => d.R && typeof d.R === 'object'), mont = p.montages && p.montages.length ? p.montages : ['serie', 'derivation'];
+    const start = Object.assign({ montage: mont[0] === 'derivation' ? 1 : 0, ferme: 1 }, p.start || {});
+    const n = D.length, fixedR = d => (typeof d.R === 'number' ? d.R : d.R.value ?? d.R.min);
+    const names = ['U', 'montage', 'ferme', 'I', 'Rtot'].concat(...D.map(d => ['R_' + d.id, 'U_' + d.id, 'I_' + d.id, 'P_' + d.id]));
+    const sum = a => a.reduce((x, y) => x + y, 0);
+    const calc = v => {
+      const R = D.map(d => Math.max(1, v['R_' + d.id])), on = v.ferme ? 1 : 0, env = { U: v.U, montage: v.montage, ferme: v.ferme };
+      let Rtot, I, Ik, Uk;
+      if (v.montage === 0) { Rtot = sum(R); I = on * v.U / Rtot; Ik = R.map(() => I); Uk = R.map(r => r * I); }
+      else { Rtot = 1 / sum(R.map(r => 1 / r)); Ik = R.map(r => on * v.U / r); Uk = R.map(() => on * v.U); I = sum(Ik); }
+      env.I = I; env.Rtot = Rtot;
+      D.forEach((d, k) => { env['R_' + d.id] = R[k]; env['U_' + d.id] = Uk[k]; env['I_' + d.id] = Ik[k]; env['P_' + d.id] = Uk[k] * Ik[k]; });
+      return env;
+    };
+    /* ---- schematic ---- */
+    const W = 400, H = 250, top = 55, bot = 205, L = 45;
+    const bx = (mont, k) => mont === 0 ? 90 + 265 * (k + .5) / n : (n === 2 ? 170 + 150 * k : 150 + 85 * k);
+    const body = (d, k, x, y, vert, mt) => {
+      const lamp = d.kind !== 'resistor';
+      const sh = lamp ? `<circle id="w-ring-${mt}-${esc(d.id)}" cx="${x}" cy="${y}" r="16" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/><circle id="w-glow-${mt}-${esc(d.id)}" cx="${x}" cy="${y}" r="14" fill="var(--glow)" opacity="0"/>
+          <path d="M${x - 11} ${y - 11}L${x + 11} ${y + 11}M${x + 11} ${y - 11}L${x - 11} ${y + 11}" stroke="var(--ink)" stroke-width="2"/>`
+        : `<rect x="${vert ? x - 9 : x - 23}" y="${vert ? y - 23 : y - 9}" width="${vert ? 18 : 46}" height="${vert ? 46 : 18}" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/>`;
+      const lb = vert ? `<text x="${x + 26}" y="${y + 5}" font-size="14" font-weight="700" fill="var(--ink)">${esc(d.short || d.id)}</text>`
+        : `<text x="${x}" y="${y - 24}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${esc(d.short || d.id)}</text>`;
+      return sh + lb;
+    };
+    const switchSvg = (x, y, mt) => `<g><circle cx="${x - 20}" cy="${y}" r="3.5" fill="var(--ink)"/><circle cx="${x + 20}" cy="${y}" r="3.5" fill="var(--ink)"/>
+      <path id="w-sw-${mt}" d="M${x - 20} ${y}L${x + 18} ${y}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></g>`;
+    const ammeter = (x, y) => `<g><circle cx="${x}" cy="${y}" r="16" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">A</text></g>`;
+    const battery = `<g><path d="M${L - 14} 115H${L + 14}" stroke="var(--ink)" stroke-width="3.5"/><path d="M${L - 8} 128H${L + 8}" stroke="var(--ink)" stroke-width="3.5"/>
+      <text x="${L + 22}" y="112" font-size="14" font-weight="700" fill="var(--ink)">+</text><text x="${L + 22}" y="136" font-size="14" font-weight="700" fill="var(--ink)">−</text></g>`;
+    const layout = mt => {
+      const xs = D.map((_, k) => bx(mt, k)); let wires, bodies, parts, flows = [];
+      if (mt === 0) {
+        wires = `M${L} 115V${top}H355V${bot}H${L}V128`;
+        bodies = D.map((d, k) => body(d, k, xs[k], top, false, mt)).join('');
+        parts = switchSvg(270, bot, mt) + ammeter(130, bot);
+        flows = [{ d: `M${L} 115V${top}H355V${bot}H${L}V128`, i: 'main' }];
+      } else {
+        const xl = xs[n - 1];
+        wires = `M${L} 115V${top}H${xl}M${L} 128V${bot}H${xl}` + xs.map(x => `M${x} ${top}V${bot}`).join('');
+        bodies = D.map((d, k) => body(d, k, xs[k], 130, true, mt)).join('');
+        parts = switchSvg(105, top, mt) + ammeter(105, bot);
+        flows = [{ d: `M${L} 115V${top}H${xs[0]}`, i: 'main' }, { d: `M${xs[0]} ${bot}H${L}V128`, i: 'main' }];
+        for (let k = 0; k < n; k++) {
+          flows.push({ d: `M${xs[k]} ${top}V${bot}`, i: k });
+          if (k < n - 1) { flows.push({ d: `M${xs[k]} ${top}H${xs[k + 1]}`, i: 'tail' + k }); flows.push({ d: `M${xs[k + 1]} ${bot}H${xs[k]}`, i: 'tail' + k }); }
+        }
+      }
+      const fl = flows.map((f, j) => `<path class="wflow" data-i="${f.i}" d="${f.d}" fill="none" stroke="var(--heat)" stroke-width="4" stroke-dasharray="1 15" stroke-linecap="round"/>`).join('');
+      return `<g id="w-lay-${mt}"><path d="${wires}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>${fl}${bodies}${parts}</g>`;
+    };
+    const svg = `<style>@keyframes wflow{to{stroke-dashoffset:-16}}.wflow{opacity:0}.wflow.on{opacity:1;animation:wflow var(--wd,1s) linear infinite}.wflow.on.still{animation:none}
+      .wmeter{font:700 15px sans-serif;fill:var(--ink)}</style>
+      <svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(p.label || 'Circuit électrique')}">${battery}${[0, 1].filter(m => mont.includes(m ? 'derivation' : 'serie')).map(layout).join('')}
+      <text id="w-am" class="wmeter" x="${W - 12}" y="${H - 10}" text-anchor="end"></text></svg>`;
+    const montBtns = mont.length > 1 ? `<div class="row"><button type="button" class="b" data-m="0">En série<span style="display:block;font:400 14px 'Noto Naskh Arabic',serif;direction:rtl">على التوالي</span></button><button type="button" class="b" data-m="1">En dérivation<span style="display:block;font:400 14px 'Noto Naskh Arabic',serif;direction:rtl">على التفرع</span></button></div>` : '';
+    const sliderIns = [{ id: src.id || 'U', label: src.label, min: src.min, max: src.max, step: src.step || 1, value: src.value ?? src.min, unit: src.unit || 'V' }]
+      .concat(sl.map(d => ({ id: 'R_' + d.id, label: 'Résistance de ' + (d.label || d.id), min: d.R.min, max: d.R.max, step: d.R.step || 1, value: d.R.value ?? d.R.min, unit: 'Ω' })));
+    const cardsOf = [{ id: 'I', label: 'Courant dans la pile', ar: 'التيار في المولد', unit: 'A' }, { id: 'Rtot', label: 'Résistance équivalente', ar: 'المقاومة المكافئة', unit: 'Ω' }]
+      .concat(...D.map(d => [{ id: 'U_' + d.id, label: 'Tension aux bornes de ' + (d.short || d.id), ar: 'التوتر بين مربطي <bdi dir="ltr">' + esc(d.short || d.id) + '</bdi>', unit: 'V' }, { id: 'I_' + d.id, label: 'Courant dans ' + (d.short || d.id), ar: 'التيار في <bdi dir="ltr">' + esc(d.short || d.id) + '</bdi>', unit: 'A' }]));
+    const carnetCols = sliderIns.map(s => ({ ...s, digits: 1 })).concat(cardsOf.map(c => ({ ...c, digits: c.unit === 'A' ? 3 : 2 })));
+    const html = svg + `<div class="row"><button type="button" class="b" id="w-sw-btn" aria-pressed="true"></button></div>` + montBtns + cards(cardsOf) + sliders(sliderIns) + carnet([], carnetCols).replace('<th>', '<th>');
+    return { names: names.concat(['I']).filter((v, i, a) => a.indexOf(v) === i), html, mount(root, api, missions) {
+      const $ = s => root.querySelector(s); let mt = start.montage, closed = start.ferme ? 1 : 0;
+      const read = () => { const v = { U: +$('#w-' + sliderIns[0].id).value, montage: mt, ferme: closed };
+        D.forEach(d => v['R_' + d.id] = sl.includes(d) ? +$('#w-R_' + d.id).value : fixedR(d)); return calc(v); };
+      const draw = () => {
+        const env = read();
+        sliderIns.forEach(s => $('#w-' + s.id + '-o').textContent = '= ' + api.nf(env[s.id === (src.id || 'U') ? 'U' : s.id], 1) + ' ' + s.unit);
+        // a current under 0,1 A keeps three decimals, so 1 V on 120 Ω reads 0,008 A and not 0,01 A
+        const nfA = x => api.nf(x, x > 1e-9 && x < 0.1 ? 3 : 2);
+        cardsOf.forEach(c => $('#w-' + c.id).textContent = (c.unit === 'A' ? nfA(env[c.id]) : api.nf(env[c.id], 2)) + ' ' + c.unit);
+        [0, 1].forEach(m => { const g = $('#w-lay-' + m); if (g) g.style.display = m === mt ? '' : 'none'; });
+        root.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === mt));
+        const sw = $('#w-sw-btn'); sw.setAttribute('aria-pressed', closed ? 'true' : 'false'); sw.innerHTML = (closed ? 'Interrupteur fermé · cliquer pour ouvrir' : 'Interrupteur ouvert · cliquer pour fermer') + `<span style="display:block;font:400 14px 'Noto Naskh Arabic',serif;direction:rtl">${closed ? 'القاطع مغلق · انقر لفتحه' : 'القاطع مفتوح · انقر لإغلاقه'}</span>`;
+        const hand = $('#w-sw-' + mt), cx = mt === 0 ? 270 : 105, cy = mt === 0 ? bot : top;
+        if (hand) hand.setAttribute('d', closed ? `M${cx - 20} ${cy}L${cx + 18} ${cy}` : `M${cx - 20} ${cy}L${cx + 14} ${cy - 24}`);
+        // a lamp glows with P ÷ Pn; above 1,5 × Pn its outline turns red (it would burn out)
+        const over = [];
+        D.forEach(d => { const g = $('#w-glow-' + mt + '-' + d.id), r = $('#w-ring-' + mt + '-' + d.id), q = env['P_' + d.id] / (d.pn || 2);
+          if (g) g.setAttribute('opacity', Math.min(1, q).toFixed(2));
+          if (r) { r.setAttribute('stroke', q > 1.5 ? 'var(--bad)' : 'var(--ink)'); if (q > 1.5) over.push(d.short || d.id); } });
+        // flow speed follows the current in each wire
+        const iof = key => key === 'main' ? env.I : /^tail/.test(key) ? sum(D.slice(+key.slice(4) + 1).map(d => env['I_' + d.id])) : env['I_' + D[+key].id];
+        root.querySelectorAll('#w-lay-' + mt + ' .wflow').forEach(el => { const i = iof(el.dataset.i), on = i > 1e-6;
+          el.classList.toggle('on', on); el.classList.toggle('still', !api.reduce ? false : true); el.style.setProperty('--wd', Math.max(.3, Math.min(5, .5 / i)).toFixed(2) + 's'); });
+        $('#w-am').textContent = 'I = ' + nfA(env.I) + ' A' + (over.length ? ' · ' + over.join(', ') + ' : surtension' : '');
+        missions.forEach(m => m.step(env));
+      };
+      root.querySelectorAll('input[type=range]').forEach(i => i.addEventListener('input', draw));
+      root.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { mt = +b.dataset.m; draw(); }));
+      $('#w-sw-btn').addEventListener('click', () => { closed = closed ? 0 : 1; draw(); });
+      $('#w-note').addEventListener('click', () => { const env = read(), tr = document.createElement('tr');
+        tr.innerHTML = carnetCols.map(c => `<td>${api.nf(env[c.id === (src.id || 'U') ? 'U' : c.id], c.digits)}</td>`).join(''); $('#w-log').prepend(tr); });
+      draw();
+    } };
+  };
+
+
+  /* thales: a triangle ABC, M on [AB] with AM = k x AB, N on [AC] with AN = t x AC, the segment [MN] drawn green
+     when (MN) is parallel to (BC). Names for missions and exercises: AB, AC, k, t, AM, AN, BC, MN, para (1 when k = t),
+     rBC (MN / BC). Param: angle (angle A in degrees, default 55). */
+  WIDGETS.thales = p => {
+    const A = +(p.angle || 55), c = Math.cos(A * Math.PI / 180), sn = Math.sin(A * Math.PI / 180);
+    const ins = p.inputs || [
+      { id: 'AB', label: 'Longueur AB', min: 4, max: 10, step: 1, value: 8, unit: 'cm' },
+      { id: 'AC', label: 'Longueur AC', min: 4, max: 10, step: 1, value: 6, unit: 'cm' },
+      { id: 'k', label: 'Position de M : AM ÷ AB', min: .2, max: .8, step: .1, value: .5 },
+      { id: 't', label: 'Position de N : AN ÷ AC', min: .2, max: .8, step: .1, value: .3 }];
+    const f = `${c.toFixed(6)}`;
+    const outs = [
+      { id: 'AM', label: 'AM', expr: 'k*AB', unit: 'cm', digits: 2 }, { id: 'AN', label: 'AN', expr: 't*AC', unit: 'cm', digits: 2 },
+      { id: 'BC', label: 'BC', expr: `sqrt(AB^2+AC^2-2*AB*AC*${f})`, unit: 'cm', digits: 2 },
+      { id: 'MN', label: 'MN', expr: `sqrt(AM^2+AN^2-2*AM*AN*${f})`, unit: 'cm', digits: 2 },
+      { id: 'para', label: '(MN) ∥ (BC) ? 1 = oui, 0 = non', expr: 'abs(k-t) < 0.001', digits: 0 },
+      { id: 'rBC', label: 'MN ÷ BC', expr: 'MN/BC', digits: 2 }];
+    const cc = core({ inputs: ins, outputs: outs }, (root, env) => {
+      const g = id => root.querySelector('#w-' + id);
+      const s = Math.min(320 / Math.max(env.AB, env.AC * c), 195 / (env.AC * sn)), ox = 40, oy = 232;
+      const P = (d, a) => [ox + s * d * c * (a ? 1 : 0) + s * d * (a ? 0 : 1), oy - s * d * sn * (a ? 1 : 0)];
+      const pt = { A: [ox, oy], B: P(env.AB, 0), C: P(env.AC, 1), M: P(env.AM, 0), N: P(env.AN, 1) };
+      const xy = (id, q, dx, dy) => { const e = g('p-' + id); e.setAttribute('cx', q[0]); e.setAttribute('cy', q[1]); const t = g('l-' + id); t.setAttribute('x', q[0] + dx); t.setAttribute('y', q[1] + dy); };
+      xy('A', pt.A, -16, 6); xy('B', pt.B, 8, 6); xy('C', pt.C, 8, -4); xy('M', pt.M, -4, 22); xy('N', pt.N, -22, -6);
+      g('tri').setAttribute('points', [pt.A, pt.B, pt.C].map(q => q.join(',')).join(' '));
+      const mn = g('mn'); mn.setAttribute('x1', pt.M[0]); mn.setAttribute('y1', pt.M[1]); mn.setAttribute('x2', pt.N[0]); mn.setAttribute('y2', pt.N[1]);
+      mn.setAttribute('stroke', env.para ? 'var(--ok)' : 'var(--bad)');
+      g('verdict').textContent = env.para ? '(MN) ∥ (BC)' : '(MN) pas parallèle à (BC)';
+    });
+    const svg = `<svg class="fig" viewBox="0 0 400 280" role="img" aria-label="Triangle ABC avec les points M et N">
+      <polygon id="w-tri" points="" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+      <line id="w-mn" x1="0" y1="0" x2="0" y2="0" stroke="var(--bad)" stroke-width="4" stroke-linecap="round"/>
+      ${['A', 'B', 'C', 'M', 'N'].map(n => `<circle id="w-p-${n}" r="4.5" fill="var(--ink)"/><text id="w-l-${n}" font-size="16" font-weight="700" fill="var(--ink)">${n}</text>`).join('')}
+      <text id="w-verdict" x="200" y="274" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)"></text></svg>`;
+    return { names: cc.names, mount: cc.mount, html: svg + cards(cc.outs) + sliders(cc.ins) + carnet(cc.ins, cc.outs) };
+  };
+
+
+  /* triangle: a triangle ABC built from the sides a = CB, b = CA and the angle C (degrees); the third side and the two
+     other angles are computed. Names for missions and exercises: a, b, C, c, A, B, somme (A + B + C), a2, b2, c2,
+     sab (a2 + b2), droit (1 when C = 90 degrees). The right angle mark turns green when C = 90. */
+  WIDGETS.triangle = p => {
+    const ins = p.inputs || [
+      { id: 'a', label: 'Côté a = CB', min: 3, max: 10, step: 1, value: 6, unit: 'cm' },
+      { id: 'b', label: 'Côté b = CA', min: 3, max: 10, step: 1, value: 8, unit: 'cm' },
+      { id: 'C', label: 'Angle en C', min: 30, max: 150, step: 5, value: 60, unit: '°' }];
+    const outs = [
+      { id: 'c', label: 'Côté c = AB', expr: 'sqrt(a^2+b^2-2*a*b*cosd(C))', unit: 'cm', digits: 2 },
+      { id: 'A', label: 'Angle en A', expr: 'acosd((b^2+c^2-a^2)/(2*b*c))', unit: '°', digits: 1 },
+      { id: 'B', label: 'Angle en B', expr: 'acosd((a^2+c^2-b^2)/(2*a*c))', unit: '°', digits: 1 },
+      { id: 'somme', label: 'A + B + C', expr: 'A+B+C', unit: '°', digits: 1 },
+      { id: 'a2', label: 'a²', expr: 'a^2', digits: 1 }, { id: 'b2', label: 'b²', expr: 'b^2', digits: 1 },
+      { id: 'sab', label: 'a² + b²', expr: 'a^2+b^2', digits: 1 }, { id: 'c2', label: 'c²', expr: 'c^2', digits: 1 },
+      { id: 'droit', label: 'Angle droit en C ? 1 = oui, 0 = non', expr: 'abs(C-90) < 0.5', digits: 0 }];
+    const cc = core({ inputs: ins, outputs: outs }, (root, env) => {
+      const g = id => root.querySelector('#w-' + id), r = Math.PI / 180;
+      const pts = { C: [0, 0], B: [env.a, 0], A: [env.b * Math.cos(env.C * r), env.b * Math.sin(env.C * r)] };
+      const xs = Object.values(pts).map(q => q[0]), ys = Object.values(pts).map(q => q[1]);
+      const x0 = Math.min(...xs), y1 = Math.max(...ys), s = Math.min(250 / (Math.max(...xs) - x0), 175 / y1), ox = (400 - s * (Math.max(...xs) - x0)) / 2 - s * x0, oy = 210;
+      const T = q => [ox + s * q[0], oy - s * q[1]], P = {}; Object.keys(pts).forEach(k => P[k] = T(pts[k]));
+      g('t-tri').setAttribute('points', ['A', 'B', 'C'].map(k => P[k].join(',')).join(' '));
+      const cen = [(P.A[0] + P.B[0] + P.C[0]) / 3, (P.A[1] + P.B[1] + P.C[1]) / 3];
+      const put = (id, q, dist, t) => { let dx = q[0] - cen[0], dy = q[1] - cen[1]; const n = Math.hypot(dx, dy) || 1; dx /= n; dy /= n;
+        const e = g('t-' + id); e.setAttribute('x', q[0] + dx * dist); e.setAttribute('y', q[1] + dy * dist + 5); e.textContent = t;
+        e.setAttribute('text-anchor', dx > .35 ? 'start' : dx < -.35 ? 'end' : 'middle'); };
+      const mid = (u, v) => [(u[0] + v[0]) / 2, (u[1] + v[1]) / 2], f = v => api0.nf(v, 0);
+      put('A', P.A, 16, 'A ' + f(env.A) + '°'); put('B', P.B, 16, 'B ' + f(env.B) + '°'); put('C', P.C, 16, 'C ' + f(env.C) + '°');
+      put('a', mid(P.C, P.B), 18, 'a = ' + f(env.a)); put('b', mid(P.C, P.A), 18, 'b = ' + f(env.b)); put('c', mid(P.A, P.B), 18, 'c = ' + api0.nf(env.c, 2));
+      const m = g('t-ang'); m.setAttribute('d', env.droit ? `M${P.C[0] + 16 * Math.sign(P.B[0] - P.C[0])} ${P.C[1]}v-16h${-16 * Math.sign(P.B[0] - P.C[0])}` : '');
+    });
+    let api0 = { nf: (v, d) => String(+v.toFixed(d)).replace('.', ',') };
+    const text = id => `<text id="w-t-${id}" font-size="15" font-weight="700" fill="var(--ink)" stroke="var(--card)" stroke-width="4" paint-order="stroke"></text>`;
+    const svg = `<svg class="fig" viewBox="0 0 400 250" role="img" aria-label="Triangle ABC">
+      <polygon id="w-t-tri" points="" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+      <path id="w-t-ang" d="" fill="none" stroke="var(--ok)" stroke-width="3"/>${['A', 'B', 'C', 'a', 'b', 'c'].map(text).join('')}</svg>`;
+    const mount = (root, api, missions) => { api0 = api; cc.mount(root, api, missions); };
+    return { names: cc.names, mount, html: svg + cards(cc.outs) + sliders(cc.ins) + carnet(cc.ins, cc.outs) };
+  };
+
   /* ---------- missions: « valeurs » (each listed value of one input seen, optionally while a condition holds) or « condition » ---------- */
   function missionRunners(list, names, api) {
     return list.map(ms => {
@@ -352,7 +544,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.4.2' };
 })();
 
 const SPEC = {
@@ -394,8 +586,8 @@ const SPEC = {
  },
  "hook": {
   "title": "La balance des billes",
-  "text": "Sur un plateau d'une balance : 3 sacs identiques et 5 billes. Sur l'autre : 20 billes. La balance est en équilibre. Combien de billes y a-t-il dans chaque sac ? Peut-on le trouver sans essayer au hasard ?",
-  "ar": "في كفة ميزان 3 أكياس متماثلة و5 كريات، وفي الأخرى 20 كرية، والميزان متوازن. كم كرية في كل كيس؟",
+  "text": "Sur un plateau d'une balance : 3 sacs identiques et 5 billes. Sur l'autre : 20 billes. La balance est en équilibre.\nCombien de billes y a-t-il dans chaque sac ? Peut-on le trouver sans essayer au hasard ?",
+  "ar": "في كفة ميزان 3 أكياس متماثلة و5 كريات، وفي الأخرى 20 كرية، والميزان متوازن.\nكم كرية في كل كيس؟",
   "audio": "audio/maths-2ac-equations-question.mp3",
   "audioText": "فالميزان، فواحد الكفة كاينين ثلاثة ديال الشكارات بحال بحال وخمسة ديال البلي. فالكفة الأخرى كاينين عشرين بلية، والميزان معادل. شحال من بلية فكل شكارة؟ واش تقدر تلقاها بلا ما تبقى تجرب؟ دير التوقع ديالك."
  },
@@ -509,7 +701,7 @@ const SPEC = {
      6
     ],
     "when": "s == 0",
-    "text": "Essaie x = 2, 4 et 6. Le plateau gauche est-il trop léger ou trop lourd ?"
+    "text": "Essaie x = 2, 4 et 6.\nLe plateau gauche est-il trop léger ou trop lourd ?"
    },
    {
     "id": "equilibre",
@@ -521,7 +713,7 @@ const SPEC = {
     "id": "retire",
     "type": "condition",
     "expr": "3*x+5 == 20 && s == 5",
-    "text": "Garde l'équilibre et retire 5 billes des deux plateaux. Que reste-t-il de chaque côté ?"
+    "text": "Garde l'équilibre et retire 5 billes des deux plateaux.\nQue reste-t-il de chaque côté ?"
    }
   ],
   "required": [

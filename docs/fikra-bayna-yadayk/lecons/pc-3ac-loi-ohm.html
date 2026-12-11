@@ -39,6 +39,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .opts button.pick{border-color:var(--blue);background:var(--card);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
 .opts button:disabled{cursor:default}
 .q{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+/* a "\n" in a lesson text puts the data and the question on separate lines */
+#m1>p,.q p,#exq,.missions li{white-space:pre-line}
 .q:first-child{border-top:0;margin-top:0;padding-top:0}
 .fig{width:100%;display:block}
 .ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -592,15 +594,15 @@ const SPEC = {
  },
  "hook": {
   "title": "Une résistance de plus",
-  "text": "Un radiateur de poupée chauffe grâce à une résistance branchée sur une pile de 6 V. On ajoute une seconde résistance. Branchée à la suite de la première, elle change quoi ? Et branchée à côté, en dérivation ? Fais ton pronostic.",
-  "ar": "مدفأة لعبة تسخن بمقاومة موصولة بعمود 6 V. نضيف مقاومة ثانية. إذا وضعناها بعد الأولى (على التوالي) ماذا يتغير؟ وإذا وضعناها بجانبها (على التفرع)؟ توقّع.",
+  "text": "Un radiateur de poupée chauffe grâce à une résistance branchée sur une pile de 6 V. On ajoute une seconde résistance.\nBranchée à la suite de la première, elle change quoi ? Et branchée à côté, en dérivation ? Fais ton pronostic.",
+  "ar": "مدفأة لعبة تسخن بمقاومة موصولة بعمود 6 V. نضيف مقاومة ثانية.\nإذا وضعناها بعد الأولى (على التوالي) ماذا يتغير؟ وإذا وضعناها بجانبها (على التفرع)؟ توقّع.",
   "audio": "audio/pc-3ac-loi-ohm-question.mp3",
   "audioText": "عمود ديال ست فولط كيضوي بلاصة وحدة. ملي نزيدو بلاصة تانية بحالها، إلا حطيناها من ورا الأولى، آش غادي يتبدل؟ وإلا حطيناها حدا الأولى، على التفرع؟ دير التوقع ديالك."
  },
  "predict": [
   {
-   "q": "On double la tension aux bornes d'un conducteur ohmique. L'intensité du courant :",
-   "ar": "نضاعف التوتر بين طرفي موصل أومي. شدة التيار:",
+   "q": "On double la tension aux bornes d'un conducteur ohmique.\nL'intensité du courant :",
+   "ar": "نضاعف التوتر بين طرفي موصل أومي.\nشدة التيار:",
    "options": [
     [
      "double",
@@ -617,8 +619,8 @@ const SPEC = {
    ]
   },
   {
-   "q": "Deux conducteurs de 20 Ω et 30 Ω sont montés en série. La résistance équivalente vaut :",
-   "ar": "موصلان 20 Ω و30 Ω على التوالي. المقاومة المكافئة:",
+   "q": "Deux conducteurs de 20 Ω et 30 Ω sont montés en série.\nLa résistance équivalente vaut :",
+   "ar": "موصلان 20 Ω و30 Ω على التوالي.\nالمقاومة المكافئة:",
    "options": [
     [
      "50 Ω",
@@ -635,8 +637,8 @@ const SPEC = {
    ]
   },
   {
-   "q": "Les mêmes conducteurs sont montés en dérivation. La résistance équivalente est :",
-   "ar": "نفس الموصلين على التفرع. المقاومة المكافئة:",
+   "q": "Les mêmes conducteurs sont montés en dérivation.\nLa résistance équivalente est :",
+   "ar": "نفس الموصلين على التفرع.\nالمقاومة المكافئة:",
    "options": [
     [
      "plus petite que 20 Ω",
@@ -713,7 +715,7 @@ const SPEC = {
      6
     ],
     "when": "montage == 0 && ferme == 1",
-    "text": "En série, compare U = 3 V et U = 6 V. Que devient I ?"
+    "text": "En série, compare U = 3 V et U = 6 V.\nQue devient I ?"
    },
    {
     "id": "serie",
@@ -725,13 +727,13 @@ const SPEC = {
     "id": "deriv",
     "type": "condition",
     "expr": "montage == 1 && ferme == 1 && R_R1 == 20 && R_R2 == 30",
-    "text": "Passe en dérivation avec les mêmes résistances. La résistance équivalente est-elle plus grande ou plus petite ?"
+    "text": "Passe en dérivation avec les mêmes résistances.\nLa résistance équivalente est-elle plus grande ou plus petite ?"
    },
    {
     "id": "ouvert",
     "type": "condition",
     "expr": "ferme == 0",
-    "text": "Ouvre l'interrupteur : que valent les courants ?"
+    "text": "Ouvre l'interrupteur :\nque valent les courants ?"
    }
   ],
   "required": [
@@ -786,7 +788,7 @@ const SPEC = {
       "pick 10 20 30 40 50"
      ]
     ],
-    "q": "Un conducteur ohmique de {R:0} Ω est soumis à une tension de {U:0} V. Calcule l'intensité du courant.",
+    "q": "Un conducteur ohmique de {R:0} Ω est soumis à une tension de {U:0} V.\nCalcule l'intensité du courant.",
     "unit": "A",
     "answer": "U/R",
     "digits": 2,
@@ -817,7 +819,7 @@ const SPEC = {
       "pick 20 40 60"
      ]
     ],
-    "q": "Deux conducteurs de {R1:0} Ω et {R2:0} Ω sont montés en série aux bornes d'une pile de {U:0} V. Calcule l'intensité du courant.",
+    "q": "Deux conducteurs de {R1:0} Ω et {R2:0} Ω sont montés en série aux bornes d'une pile de {U:0} V.\nCalcule l'intensité du courant.",
     "unit": "A",
     "answer": "U/(R1+R2)",
     "digits": 2,
@@ -848,7 +850,7 @@ const SPEC = {
       "k*R"
      ]
     ],
-    "q": "Deux conducteurs de {R:0} Ω et {R2:0} Ω sont montés en dérivation. Calcule la résistance équivalente.",
+    "q": "Deux conducteurs de {R:0} Ω et {R2:0} Ω sont montés en dérivation.\nCalcule la résistance équivalente.",
     "unit": "Ω",
     "answer": "R*R2/(R+R2)",
     "digits": 1,
@@ -867,8 +869,8 @@ const SPEC = {
  },
  "check": [
   {
-   "q": "Un conducteur de 40 Ω est soumis à 12 V. L'intensité du courant vaut :",
-   "ar": "موصل 40 Ω خاضع لتوتر 12 V. شدة التيار:",
+   "q": "Un conducteur de 40 Ω est soumis à 12 V.\nL'intensité du courant vaut :",
+   "ar": "موصل 40 Ω خاضع لتوتر 12 V.\nشدة التيار:",
    "options": [
     [
      "0,3 A",
@@ -885,8 +887,8 @@ const SPEC = {
    ]
   },
   {
-   "q": "Des conducteurs de 15 Ω et 45 Ω sont montés en série. La résistance équivalente vaut :",
-   "ar": "موصلان 15 Ω و45 Ω على التوالي. المقاومة المكافئة:",
+   "q": "Des conducteurs de 15 Ω et 45 Ω sont montés en série.\nLa résistance équivalente vaut :",
+   "ar": "موصلان 15 Ω و45 Ω على التوالي.\nالمقاومة المكافئة:",
    "options": [
     [
      "60 Ω",
@@ -903,8 +905,8 @@ const SPEC = {
    ]
   },
   {
-   "q": "Deux conducteurs identiques de 60 Ω sont montés en dérivation. La résistance équivalente vaut :",
-   "ar": "موصلان متماثلان 60 Ω على التفرع. المقاومة المكافئة:",
+   "q": "Deux conducteurs identiques de 60 Ω sont montés en dérivation.\nLa résistance équivalente vaut :",
+   "ar": "موصلان متماثلان 60 Ω على التفرع.\nالمقاومة المكافئة:",
    "options": [
     [
      "30 Ω",
@@ -921,8 +923,8 @@ const SPEC = {
    ]
   },
   {
-   "q": "Deux résistances sont en dérivation sur une pile. On retire la seconde. Le courant dans la première :",
-   "ar": "مقاومتان على التفرع على عمود. ننزع الثانية. شدة التيار في الأولى:",
+   "q": "Deux résistances sont en dérivation sur une pile. On retire la seconde.\nLe courant dans la première :",
+   "ar": "مقاومتان على التفرع على عمود. ننزع الثانية.\nشدة التيار في الأولى:",
    "options": [
     [
      "ne change pas",

@@ -39,6 +39,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .opts button.pick{border-color:var(--blue);background:var(--card);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
 .opts button:disabled{cursor:default}
 .q{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+/* a "\n" in a lesson text puts the data and the question on separate lines */
+#m1>p,.q p,#exq,.missions li{white-space:pre-line}
 .q:first-child{border-top:0;margin-top:0;padding-top:0}
 .fig{width:100%;display:block}
 .ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -180,7 +182,7 @@ var FikraSpec = (function () {
       <input id="w-${s.id}" type="range" min="${+s.min}" max="${+s.max}" step="${+(s.step || 1)}" value="${+(s.value ?? s.min)}">`).join('');
   }
   function cards(outs) {
-    return `<div class="readout">${outs.map(o => `<div class="card"><small>${esc(o.label)}</small><b id="w-${o.id}"></b></div>`).join('')}</div>`;
+    return `<div class="readout">${outs.map(o => `<div class="card"><small>${esc(o.label)}</small>${o.ar ? `<small style="font-family:'Noto Naskh Arabic',serif;direction:rtl">${o.ar}</small>` : ''}<b id="w-${o.id}"></b></div>`).join('')}</div>`;
   }
   const carnet = (ins, outs) => `<div class="row"><button type="button" class="b" id="w-note">Noter dans mon carnet</button></div>
     <div class="scroll"><table><thead><tr>${ins.concat(outs).map(c => `<th>${esc(c.label)}${c.unit ? ` (${esc(c.unit)})` : ''}</th>`).join('')}</tr></thead><tbody id="w-log"></tbody></table></div>`;
@@ -324,17 +326,17 @@ var FikraSpec = (function () {
     /* ---- schematic ---- */
     const W = 400, H = 250, top = 55, bot = 205, L = 45;
     const bx = (mont, k) => mont === 0 ? 90 + 265 * (k + .5) / n : (n === 2 ? 170 + 150 * k : 150 + 85 * k);
-    const body = (d, k, x, y, vert) => {
+    const body = (d, k, x, y, vert, mt) => {
       const lamp = d.kind !== 'resistor';
-      const sh = lamp ? `<circle cx="${x}" cy="${y}" r="16" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/><circle id="w-glow-${esc(d.id)}" cx="${x}" cy="${y}" r="14" fill="var(--glow)" opacity="0"/>
+      const sh = lamp ? `<circle id="w-ring-${mt}-${esc(d.id)}" cx="${x}" cy="${y}" r="16" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/><circle id="w-glow-${mt}-${esc(d.id)}" cx="${x}" cy="${y}" r="14" fill="var(--glow)" opacity="0"/>
           <path d="M${x - 11} ${y - 11}L${x + 11} ${y + 11}M${x + 11} ${y - 11}L${x - 11} ${y + 11}" stroke="var(--ink)" stroke-width="2"/>`
         : `<rect x="${vert ? x - 9 : x - 23}" y="${vert ? y - 23 : y - 9}" width="${vert ? 18 : 46}" height="${vert ? 46 : 18}" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/>`;
       const lb = vert ? `<text x="${x + 26}" y="${y + 5}" font-size="14" font-weight="700" fill="var(--ink)">${esc(d.short || d.id)}</text>`
         : `<text x="${x}" y="${y - 24}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${esc(d.short || d.id)}</text>`;
       return sh + lb;
     };
-    const switchSvg = (x, y) => `<g><circle cx="${x - 20}" cy="${y}" r="3.5" fill="var(--ink)"/><circle cx="${x + 20}" cy="${y}" r="3.5" fill="var(--ink)"/>
-      <path id="w-sw" d="M${x - 20} ${y}L${x + 18} ${y}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></g>`;
+    const switchSvg = (x, y, mt) => `<g><circle cx="${x - 20}" cy="${y}" r="3.5" fill="var(--ink)"/><circle cx="${x + 20}" cy="${y}" r="3.5" fill="var(--ink)"/>
+      <path id="w-sw-${mt}" d="M${x - 20} ${y}L${x + 18} ${y}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></g>`;
     const ammeter = (x, y) => `<g><circle cx="${x}" cy="${y}" r="16" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">A</text></g>`;
     const battery = `<g><path d="M${L - 14} 115H${L + 14}" stroke="var(--ink)" stroke-width="3.5"/><path d="M${L - 8} 128H${L + 8}" stroke="var(--ink)" stroke-width="3.5"/>
       <text x="${L + 22}" y="112" font-size="14" font-weight="700" fill="var(--ink)">+</text><text x="${L + 22}" y="136" font-size="14" font-weight="700" fill="var(--ink)">−</text></g>`;
@@ -342,14 +344,14 @@ var FikraSpec = (function () {
       const xs = D.map((_, k) => bx(mt, k)); let wires, bodies, parts, flows = [];
       if (mt === 0) {
         wires = `M${L} 115V${top}H355V${bot}H${L}V128`;
-        bodies = D.map((d, k) => body(d, k, xs[k], top, false)).join('');
-        parts = switchSvg(270, bot) + ammeter(130, bot);
+        bodies = D.map((d, k) => body(d, k, xs[k], top, false, mt)).join('');
+        parts = switchSvg(270, bot, mt) + ammeter(130, bot);
         flows = [{ d: `M${L} 115V${top}H355V${bot}H${L}V128`, i: 'main' }];
       } else {
         const xl = xs[n - 1];
         wires = `M${L} 115V${top}H${xl}M${L} 128V${bot}H${xl}` + xs.map(x => `M${x} ${top}V${bot}`).join('');
-        bodies = D.map((d, k) => body(d, k, xs[k], 130, true)).join('');
-        parts = switchSvg(105, top) + ammeter(105, bot);
+        bodies = D.map((d, k) => body(d, k, xs[k], 130, true, mt)).join('');
+        parts = switchSvg(105, top, mt) + ammeter(105, bot);
         flows = [{ d: `M${L} 115V${top}H${xs[0]}`, i: 'main' }, { d: `M${xs[0]} ${bot}H${L}V128`, i: 'main' }];
         for (let k = 0; k < n; k++) {
           flows.push({ d: `M${xs[k]} ${top}V${bot}`, i: k });
@@ -363,12 +365,12 @@ var FikraSpec = (function () {
       .wmeter{font:700 15px sans-serif;fill:var(--ink)}</style>
       <svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(p.label || 'Circuit électrique')}">${battery}${[0, 1].filter(m => mont.includes(m ? 'derivation' : 'serie')).map(layout).join('')}
       <text id="w-am" class="wmeter" x="${W - 12}" y="${H - 10}" text-anchor="end"></text></svg>`;
-    const montBtns = mont.length > 1 ? `<div class="row"><button type="button" class="b" data-m="0">En série</button><button type="button" class="b" data-m="1">En dérivation</button></div>` : '';
+    const montBtns = mont.length > 1 ? `<div class="row"><button type="button" class="b" data-m="0">En série<span style="display:block;font:400 14px 'Noto Naskh Arabic',serif;direction:rtl">على التوالي</span></button><button type="button" class="b" data-m="1">En dérivation<span style="display:block;font:400 14px 'Noto Naskh Arabic',serif;direction:rtl">على التفرع</span></button></div>` : '';
     const sliderIns = [{ id: src.id || 'U', label: src.label, min: src.min, max: src.max, step: src.step || 1, value: src.value ?? src.min, unit: src.unit || 'V' }]
       .concat(sl.map(d => ({ id: 'R_' + d.id, label: 'Résistance de ' + (d.label || d.id), min: d.R.min, max: d.R.max, step: d.R.step || 1, value: d.R.value ?? d.R.min, unit: 'Ω' })));
-    const cardsOf = [{ id: 'I', label: 'Courant dans la pile', unit: 'A' }, { id: 'Rtot', label: 'Résistance équivalente', unit: 'Ω' }]
-      .concat(...D.map(d => [{ id: 'U_' + d.id, label: 'Tension aux bornes de ' + (d.short || d.id), unit: 'V' }, { id: 'I_' + d.id, label: 'Courant dans ' + (d.short || d.id), unit: 'A' }]));
-    const carnetCols = sliderIns.map(s => ({ ...s, digits: 1 })).concat(cardsOf.map(c => ({ ...c, digits: 2 })));
+    const cardsOf = [{ id: 'I', label: 'Courant dans la pile', ar: 'التيار في المولد', unit: 'A' }, { id: 'Rtot', label: 'Résistance équivalente', ar: 'المقاومة المكافئة', unit: 'Ω' }]
+      .concat(...D.map(d => [{ id: 'U_' + d.id, label: 'Tension aux bornes de ' + (d.short || d.id), ar: 'التوتر بين مربطي <bdi dir="ltr">' + esc(d.short || d.id) + '</bdi>', unit: 'V' }, { id: 'I_' + d.id, label: 'Courant dans ' + (d.short || d.id), ar: 'التيار في <bdi dir="ltr">' + esc(d.short || d.id) + '</bdi>', unit: 'A' }]));
+    const carnetCols = sliderIns.map(s => ({ ...s, digits: 1 })).concat(cardsOf.map(c => ({ ...c, digits: c.unit === 'A' ? 3 : 2 })));
     const html = svg + `<div class="row"><button type="button" class="b" id="w-sw-btn" aria-pressed="true"></button></div>` + montBtns + cards(cardsOf) + sliders(sliderIns) + carnet([], carnetCols).replace('<th>', '<th>');
     return { names: names.concat(['I']).filter((v, i, a) => a.indexOf(v) === i), html, mount(root, api, missions) {
       const $ = s => root.querySelector(s); let mt = start.montage, closed = start.ferme ? 1 : 0;
@@ -377,18 +379,24 @@ var FikraSpec = (function () {
       const draw = () => {
         const env = read();
         sliderIns.forEach(s => $('#w-' + s.id + '-o').textContent = '= ' + api.nf(env[s.id === (src.id || 'U') ? 'U' : s.id], 1) + ' ' + s.unit);
-        cardsOf.forEach(c => $('#w-' + c.id).textContent = api.nf(env[c.id], 2) + ' ' + c.unit);
+        // a current under 0,1 A keeps three decimals, so 1 V on 120 Ω reads 0,008 A and not 0,01 A
+        const nfA = x => api.nf(x, x > 1e-9 && x < 0.1 ? 3 : 2);
+        cardsOf.forEach(c => $('#w-' + c.id).textContent = (c.unit === 'A' ? nfA(env[c.id]) : api.nf(env[c.id], 2)) + ' ' + c.unit);
         [0, 1].forEach(m => { const g = $('#w-lay-' + m); if (g) g.style.display = m === mt ? '' : 'none'; });
         root.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === mt));
-        const sw = $('#w-sw-btn'); sw.setAttribute('aria-pressed', closed ? 'true' : 'false'); sw.textContent = closed ? 'Interrupteur fermé · cliquer pour ouvrir' : 'Interrupteur ouvert · cliquer pour fermer';
-        const hand = $('#w-lay-' + mt + ' #w-sw'), cx = mt === 0 ? 270 : 105, cy = mt === 0 ? bot : top;
+        const sw = $('#w-sw-btn'); sw.setAttribute('aria-pressed', closed ? 'true' : 'false'); sw.innerHTML = (closed ? 'Interrupteur fermé · cliquer pour ouvrir' : 'Interrupteur ouvert · cliquer pour fermer') + `<span style="display:block;font:400 14px 'Noto Naskh Arabic',serif;direction:rtl">${closed ? 'القاطع مغلق · انقر لفتحه' : 'القاطع مفتوح · انقر لإغلاقه'}</span>`;
+        const hand = $('#w-sw-' + mt), cx = mt === 0 ? 270 : 105, cy = mt === 0 ? bot : top;
         if (hand) hand.setAttribute('d', closed ? `M${cx - 20} ${cy}L${cx + 18} ${cy}` : `M${cx - 20} ${cy}L${cx + 14} ${cy - 24}`);
-        D.forEach(d => { const g = $('#w-lay-' + mt + ' #w-glow-' + d.id); if (g) g.setAttribute('opacity', Math.min(1, env['P_' + d.id] / (d.pn || 2)).toFixed(2)); });
+        // a lamp glows with P ÷ Pn; above 1,5 × Pn its outline turns red (it would burn out)
+        const over = [];
+        D.forEach(d => { const g = $('#w-glow-' + mt + '-' + d.id), r = $('#w-ring-' + mt + '-' + d.id), q = env['P_' + d.id] / (d.pn || 2);
+          if (g) g.setAttribute('opacity', Math.min(1, q).toFixed(2));
+          if (r) { r.setAttribute('stroke', q > 1.5 ? 'var(--bad)' : 'var(--ink)'); if (q > 1.5) over.push(d.short || d.id); } });
         // flow speed follows the current in each wire
         const iof = key => key === 'main' ? env.I : /^tail/.test(key) ? sum(D.slice(+key.slice(4) + 1).map(d => env['I_' + d.id])) : env['I_' + D[+key].id];
         root.querySelectorAll('#w-lay-' + mt + ' .wflow').forEach(el => { const i = iof(el.dataset.i), on = i > 1e-6;
           el.classList.toggle('on', on); el.classList.toggle('still', !api.reduce ? false : true); el.style.setProperty('--wd', Math.max(.3, Math.min(5, .5 / i)).toFixed(2) + 's'); });
-        $('#w-am').textContent = 'A = ' + api.nf(env.I, 2) + ' A';
+        $('#w-am').textContent = 'I = ' + nfA(env.I) + ' A' + (over.length ? ' · ' + over.join(', ') + ' : surtension' : '');
         missions.forEach(m => m.step(env));
       };
       root.querySelectorAll('input[type=range]').forEach(i => i.addEventListener('input', draw));
@@ -536,7 +544,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.4' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.4.2' };
 })();
 
 const SPEC = {
@@ -578,15 +586,15 @@ const SPEC = {
  },
  "hook": {
   "title": "La corde à treize nœuds",
-  "text": "Les maçons tracent un angle droit avec une corde marquée de nœuds : trois, quatre et cinq intervalles. Pourquoi ces nombres donnent-ils un angle droit ? Et trois, quatre et six, que donnent-ils ?",
-  "ar": "يرسم البنّاؤون زاوية قائمة بحبل معقود: ثلاث وأربع وخمس مسافات. لماذا تعطي هذه الأعداد زاوية قائمة؟ وماذا تعطي الأعداد ثلاثة وأربعة وستة؟",
+  "text": "Les maçons tracent un angle droit avec une corde marquée de nœuds : trois, quatre et cinq intervalles.\nPourquoi ces nombres donnent-ils un angle droit ? Et trois, quatre et six, que donnent-ils ?",
+  "ar": "يرسم البنّاؤون زاوية قائمة بحبل معقود: ثلاث وأربع وخمس مسافات.\nلماذا تعطي هذه الأعداد زاوية قائمة؟ وماذا تعطي الأعداد ثلاثة وأربعة وستة؟",
   "audio": "audio/maths-3ac-pythagore-reciproque-question.mp3",
   "audioText": "البنايا كيستعملو حبل فيه عقد باش يرسمو زاوية قائمة: تلاتة، أربعة، وخمسة. علاش هاد الأرقام كيعطيو زاوية قائمة؟ وتلاتة، أربعة وستة، آش كيعطيو؟ دير التوقع ديالك."
  },
  "predict": [
   {
-   "q": "Un triangle a pour côtés 3, 4 et 5. Est-il rectangle ?",
-   "ar": "مثلث أضلاعه 3 و4 و5. هل هو قائم؟",
+   "q": "Un triangle a pour côtés 3, 4 et 5.\nEst-il rectangle ?",
+   "ar": "مثلث أضلاعه 3 و4 و5.\nهل هو قائم؟",
    "options": [
     [
      "oui, car 3² + 4² = 5²",
@@ -603,8 +611,8 @@ const SPEC = {
    ]
   },
   {
-   "q": "Dans un triangle, a² + b² = 52 et c² = 49. Le triangle est :",
-   "ar": "في مثلث a² + b² = 52 وc² = 49. المثلث:",
+   "q": "Dans un triangle, a² + b² = 52 et c² = 49.\nLe triangle est :",
+   "ar": "في مثلث a² + b² = 52 وc² = 49.\nالمثلث:",
    "options": [
     [
      "non rectangle",
@@ -621,8 +629,8 @@ const SPEC = {
    ]
   },
   {
-   "q": "Un triangle est rectangle avec des côtés de l'angle droit de 6 et 8. L'hypoténuse vaut :",
-   "ar": "مثلث قائم ضلعا الزاوية القائمة 6 و8. الوتر يساوي:",
+   "q": "Un triangle est rectangle avec des côtés de l'angle droit de 6 et 8.\nL'hypoténuse vaut :",
+   "ar": "مثلث قائم ضلعا الزاوية القائمة 6 و8.\nالوتر يساوي:",
    "options": [
     [
      "10",
@@ -649,7 +657,7 @@ const SPEC = {
     "id": "droit",
     "type": "condition",
     "expr": "droit == 1",
-    "text": "Mets l'angle C à 90° : que dit c² par rapport à a² + b² ?"
+    "text": "Mets l'angle C à 90° :\nque dit c² par rapport à a² + b² ?"
    },
    {
     "id": "egalite",
@@ -661,7 +669,7 @@ const SPEC = {
     "id": "presque",
     "type": "condition",
     "expr": "abs(C-90) == 5",
-    "text": "Décale l'angle d'un cran (85° ou 95°) : l'égalité tient-elle encore ?"
+    "text": "Décale l'angle d'un cran (85° ou 95°) :\nl'égalité tient-elle encore ?"
    }
   ],
   "required": [
@@ -747,7 +755,7 @@ const SPEC = {
       "4*k"
      ]
     ],
-    "q": "ABC est rectangle en C, avec CB = {a:0} cm et CA = {b:0} cm. Calcule l'hypoténuse AB.",
+    "q": "ABC est rectangle en C, avec CB = {a:0} cm et CA = {b:0} cm.\nCalcule l'hypoténuse AB.",
     "unit": "cm",
     "answer": "sqrt(a^2+b^2)",
     "digits": 0,
@@ -786,7 +794,7 @@ const SPEC = {
       "5*k+d"
      ]
     ],
-    "q": "Un triangle a pour côtés {a:0}, {b:0} et {c:0}. Calcule c² − (a² + b²).",
+    "q": "Un triangle a pour côtés {a:0}, {b:0} et {c:0}.\nCalcule c² − (a² + b²).",
     "unit": " ",
     "answer": "c^2-(a^2+b^2)",
     "digits": 0,
@@ -805,8 +813,8 @@ const SPEC = {
  },
  "check": [
   {
-   "q": "Un triangle a pour côtés 5, 12 et 13. Est-il rectangle ?",
-   "ar": "مثلث أضلاعه 5 و12 و13. هل هو قائم؟",
+   "q": "Un triangle a pour côtés 5, 12 et 13.\nEst-il rectangle ?",
+   "ar": "مثلث أضلاعه 5 و12 و13.\nهل هو قائم؟",
    "options": [
     [
      "oui, car 5² + 12² = 13²",
@@ -823,8 +831,8 @@ const SPEC = {
    ]
   },
   {
-   "q": "Un triangle a pour côtés 4, 5 et 6. Est-il rectangle ?",
-   "ar": "مثلث أضلاعه 4 و5 و6. هل هو قائم؟",
+   "q": "Un triangle a pour côtés 4, 5 et 6.\nEst-il rectangle ?",
+   "ar": "مثلث أضلاعه 4 و5 و6.\nهل هو قائم؟",
    "options": [
     [
      "non, car 16 + 25 = 41 et 6² = 36",
@@ -841,8 +849,8 @@ const SPEC = {
    ]
   },
   {
-   "q": "Les côtés de l'angle droit mesurent 5 et 12. L'hypoténuse vaut :",
-   "ar": "ضلعا الزاوية القائمة 5 و12. الوتر يساوي:",
+   "q": "Les côtés de l'angle droit mesurent 5 et 12.\nL'hypoténuse vaut :",
+   "ar": "ضلعا الزاوية القائمة 5 و12.\nالوتر يساوي:",
    "options": [
     [
      "13",
