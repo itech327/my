@@ -38,6 +38,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .opts button.pick{border-color:var(--blue);background:var(--card);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
 .opts button:disabled{cursor:default}
 .q{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+/* a "\n" in a lesson text puts the data and the question on separate lines */
+#m1>p,.q p,#exq,.missions li{white-space:pre-line}
 .q:first-child{border-top:0;margin-top:0;padding-top:0}
 .fig{width:100%;display:block}
 .ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -131,18 +133,18 @@ const LESSON = {
             <text x="320" y="248" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="20" fill="var(--blue)">40 cm</text>
       <text x="492" y="132" font-family="Kalam" font-weight="700" font-size="20" fill="var(--blue)">30 cm</text>
       <text x="300" y="118" font-family="Kalam" font-weight="700" font-size="30" fill="var(--heat)">?</text></svg>`,
-    text: "Un écran mesure 40 cm de large et 30 cm de haut. Sa diagonale mesure-t-elle 40 + 30 = 70 cm ? Plus ? Moins ?",
-    ar: 'شاشة عرضها 40 cm وارتفاعها 30 cm. هل طول قطرها 70 cm؟ أكثر أم أقل؟',
+    text: "Un écran mesure 40 cm de large et 30 cm de haut.\nSa diagonale mesure-t-elle 40 + 30 = 70 cm ? Plus ? Moins ?",
+    ar: 'شاشة عرضها 40 cm وارتفاعها 30 cm.\nهل طول قطرها 70 cm؟ أكثر أم أقل؟',
     audio: 'audio/maths-3ac-pythagore-question.mp3',
     audioText: 'عندك شاشة، العرض ديالها ربعين سانتيم، والطول ديالها تلاتين. واش القطر ديالها هو سبعين سانتيم؟ يعني غير نجمعو الطولين؟ ولا كتر؟ ولا قل؟ دير التوقع ديالك قبل ما نشوفو الجواب.'
   },
 
   predict: [
-    { q: "Un triangle est rectangle. Les deux côtés de l'angle droit mesurent 3 cm et 4 cm. Le troisième côté mesure :", ar: 'مثلث قائم الزاوية، ضلعا الزاوية القائمة 3 cm و 4 cm. طول الضلع الثالث هو:',
+    { q: "Un triangle est rectangle. Les deux côtés de l'angle droit mesurent 3 cm et 4 cm.\nLe troisième côté mesure :", ar: 'مثلث قائم الزاوية، ضلعا الزاوية القائمة 3 cm و 4 cm.\nطول الضلع الثالث هو:',
       options: [['7 cm', 'somme'], ['5 cm', ''], ['25 cm', 'oubliracine']] },
     { q: "L'égalité BC² = AB² + AC² est vraie :", ar: 'المتساوية BC² = AB² + AC² صحيحة:',
       options: [['dans tous les triangles', 'nonrectangle'], ['seulement si le triangle est rectangle en A', ''], ['dans aucun triangle', 'jamais']] },
-    { q: "Un triangle a des côtés de 6 cm, 8 cm et 10 cm. Sans rapporteur, peut-on savoir s'il est rectangle ?", ar: 'مثلث أضلاعه 6 cm و 8 cm و 10 cm. هل نعرف دون منقلة إن كان قائما؟',
+    { q: "Un triangle a des côtés de 6 cm, 8 cm et 10 cm.\nSans rapporteur, peut-on savoir s'il est rectangle ?", ar: 'مثلث أضلاعه 6 cm و 8 cm و 10 cm.\nهل نعرف دون منقلة إن كان قائما؟',
       options: [['non, il faut mesurer un angle', 'reciproque'], ['oui, en comparant 10² à 6² + 8²', ''], ['oui, car 6 + 8 est plus grand que 10', 'inegalite']] }
   ],
 
@@ -184,8 +186,8 @@ const LESSON = {
       <div><label for="t3">Côté 3 <span id="o3"></span></label><input id="t3" type="range" min="1" max="15" step="1" value="9"></div></div>`,
     missions: [
       { id: 'droit', text: 'Avec un angle droit en A, compare AB² + AC² et BC² pour deux triangles différents.' },
-      { id: 'pasdroit', text: "Change l'angle en A : l'égalité tient-elle encore ?" },
-      { id: 'trois', text: 'Trouve le triangle rectangle où AB = 3 cm, AC = 4 cm. Combien mesure BC ?' },
+      { id: 'pasdroit', text: "Change l'angle en A :\nl'égalité tient-elle encore ?" },
+      { id: 'trois', text: 'Trouve le triangle rectangle où AB = 3 cm, AC = 4 cm.\nCombien mesure BC ?' },
       { id: 'recip', text: 'Avec le testeur, trouve un triangle rectangle autre que 3, 4, 5, et un triangle qui ne l’est pas.' }
     ],
     required: ['droit'],
@@ -286,28 +288,28 @@ const LESSON = {
   exercises: {
     levels: [
       { label: 'Niveau 1', make(R) { const [a, b, c] = R.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [12, 16, 20], [7, 24, 25], [15, 20, 25]]);
-        return { q: `Le triangle ABC est rectangle en A, avec AB = ${a} cm et AC = ${b} cm. Calcule BC.`, unit: 'cm', ans: c, digits: 1,
+        return { q: `Le triangle ABC est rectangle en A, avec AB = ${a} cm et AC = ${b} cm.\nCalcule BC.`, unit: 'cm', ans: c, digits: 1,
           traps: [[a + b, 'somme'], [c * c, 'oubliracine'], [2 * a + 2 * b, 'double']] }; } },
       { label: 'Niveau 2', make(R) { const [a, b, c] = R.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [12, 16, 20], [7, 24, 25]]);
         const [g, x] = R.pick([[a, b], [b, a]]);
-        return { q: `Le triangle ABC est rectangle en A, avec BC = ${c} cm et AB = ${g} cm. Calcule AC.`, unit: 'cm', ans: x, digits: 1,
+        return { q: `Le triangle ABC est rectangle en A, avec BC = ${c} cm et AB = ${g} cm.\nCalcule AC.`, unit: 'cm', ans: x, digits: 1,
           traps: [[Math.sqrt(c * c + g * g), 'hypotenuse'], [c - g, 'soustraction'], [c * c - g * g, 'oubliracine']] }; } },
       { label: 'Niveau 3', make(R) { const a = R.int(3, 12), b = R.int(3, 12), c = Math.round(Math.sqrt(a * a + b * b) * 10) / 10;
-        return { q: `Le triangle ABC est rectangle en A, avec AB = ${a} cm et AC = ${b} cm. Calcule BC à la calculatrice, arrondi au dixième.`, unit: 'cm', ans: c, digits: 1,
+        return { q: `Le triangle ABC est rectangle en A, avec AB = ${a} cm et AC = ${b} cm.\nCalcule BC à la calculatrice, arrondi au dixième.`, unit: 'cm', ans: c, digits: 1,
           traps: [[a + b, 'somme'], [a * a + b * b, 'oubliracine'], [2 * a + 2 * b, 'double']] }; } },
       { label: 'Réciproque', make(R) { const [a, b, c] = R.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [12, 16, 20]]);
         const t = [a, b, c + R.pick([0, 0, 1, -1])], v = [...t].sort((x, y) => x - y), [p, q, L] = v, show = R.pick([[t[0], t[2], t[1]], [t[2], t[0], t[1]], [t[1], t[2], t[0]]]);
-        return { q: `Les côtés d'un triangle mesurent ${show[0]} cm, ${show[1]} cm et ${show[2]} cm. Calcule (plus grand côté)² − (somme des carrés des deux autres). Le triangle est rectangle si tu trouves 0.`, unit: 'cm²', ans: L * L - p * p - q * q, digits: 0,
+        return { q: `Les côtés d'un triangle mesurent ${show[0]} cm, ${show[1]} cm et ${show[2]} cm.\nCalcule (plus grand côté)² − (somme des carrés des deux autres). Le triangle est rectangle si tu trouves 0.`, unit: 'cm²', ans: L * L - p * p - q * q, digits: 0,
           traps: [[L - p - q, 'somme'], [p * p - q * q - L * L, 'plusgrand']] }; } }
     ]
   },
 
   check: [
-    { q: "Un triangle est rectangle. Les côtés de l'angle droit mesurent 6 cm et 8 cm. L'hypoténuse mesure :", ar: 'مثلث قائم الزاوية ضلعا زاويته القائمة 6 cm و 8 cm. طول الوتر هو:',
+    { q: "Un triangle est rectangle. Les côtés de l'angle droit mesurent 6 cm et 8 cm.\nL'hypoténuse mesure :", ar: 'مثلث قائم الزاوية ضلعا زاويته القائمة 6 cm و 8 cm.\nطول الوتر هو:',
       options: [['14 cm', 'somme'], ['10 cm', ''], ['100 cm', 'oubliracine']] },
-    { q: 'Un triangle a des côtés de 5 cm, 6 cm et 7 cm. Peut-on écrire 7² = 5² + 6² ?', ar: 'مثلث أضلاعه 5 cm و 6 cm و 7 cm. هل نكتب 7² = 5² + 6²؟',
+    { q: 'Un triangle a des côtés de 5 cm, 6 cm et 7 cm.\nPeut-on écrire 7² = 5² + 6² ?', ar: 'مثلث أضلاعه 5 cm و 6 cm و 7 cm.\nهل نكتب 7² = 5² + 6²؟',
       options: [['oui, c’est le théorème de Pythagore', 'nonrectangle'], ['non, car ce triangle n’est pas rectangle', ''], ['oui, car 7 est le plus grand côté', 'nonrectangle']] },
-    { q: 'Les côtés d’un triangle mesurent 9 cm, 12 cm et 15 cm. Ce triangle est :', ar: 'مثلث أضلاعه 9 cm و 12 cm و 15 cm. هذا المثلث:',
+    { q: 'Les côtés d’un triangle mesurent 9 cm, 12 cm et 15 cm.\nCe triangle est :', ar: 'مثلث أضلاعه 9 cm و 12 cm و 15 cm.\nهذا المثلث:',
       options: [['rectangle, car 15² = 9² + 12²', ''], ['impossible à dire sans rapporteur', 'reciproque'], ['rectangle, car 9 + 12 est plus grand que 15', 'inegalite']] }
   ]
 };

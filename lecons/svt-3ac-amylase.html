@@ -38,6 +38,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .opts button.pick{border-color:var(--blue);background:var(--card);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
 .opts button:disabled{cursor:default}
 .q{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+/* a "\n" in a lesson text puts the data and the question on separate lines */
+#m1>p,.q p,#exq,.missions li{white-space:pre-line}
 .q:first-child{border-top:0;margin-top:0;padding-top:0}
 .fig{width:100%;display:block}
 .ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -134,14 +136,14 @@ const LESSON = {
       <text x="420" y="104" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="24" fill="var(--glow-text)">sucré ?</text>
       <text x="420" y="140" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="20" fill="var(--ink)">après 2 à 3 min de mastication</text>
       <text x="420" y="190" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="20" fill="var(--heat-text)">et si la bouche était à 80 °C ?</text></svg>`,
-    text: "Mâche longtemps un morceau de pain sans l'avaler : il finit par avoir un goût légèrement sucré. Le pain contient de l'amidon, qui n'est pas sucré. Que se passe-t-il dans la bouche ? Et est-ce que ça marcherait mieux si la bouche était beaucoup plus chaude ?",
-    ar: 'امضغ قطعة خبز مدة طويلة دون أن تبلعها: يصبح طعمها حلوا قليلا. الخبز يحتوي على النشا وهو غير حلو. ماذا يحدث في الفم؟ وهل يكون ذلك أسرع لو كان الفم أكثر حرارة؟'
+    text: "Mâche longtemps un morceau de pain sans l'avaler : il finit par avoir un goût légèrement sucré. Le pain contient de l'amidon, qui n'est pas sucré.\nQue se passe-t-il dans la bouche ? Et est-ce que ça marcherait mieux si la bouche était beaucoup plus chaude ?",
+    ar: 'امضغ قطعة خبز مدة طويلة دون أن تبلعها: يصبح طعمها حلوا قليلا. الخبز يحتوي على النشا وهو غير حلو.\nماذا يحدث في الفم؟ وهل يكون ذلك أسرع لو كان الفم أكثر حرارة؟'
   },
 
   predict: [
-    { q: "On mélange de l'amidon et de la salive dans trois tubes, à 0 °C, 37 °C et 80 °C. Dans quel tube l'amidon disparaît-il le plus vite ?", ar: 'نخلط النشا واللعاب في ثلاثة أنابيب عند 0 °C و 37 °C و 80 °C. في أي أنبوب يختفي النشا بسرعة أكبر؟',
+    { q: "On mélange de l'amidon et de la salive dans trois tubes, à 0 °C, 37 °C et 80 °C.\nDans quel tube l'amidon disparaît-il le plus vite ?", ar: 'نخلط النشا واللعاب في ثلاثة أنابيب عند 0 °C و 37 °C و 80 °C.\nفي أي أنبوب يختفي النشا بسرعة أكبر؟',
       options: [['à 80 °C', 'chaleur'], ['à 37 °C', ''], ['à la même vitesse dans les trois', 'pareil']] },
-    { q: "Après 10 minutes, une goutte du mélange devient bleu-noir avec l'eau iodée. Cela signifie :", ar: 'بعد 10 دقائق تصبح قطرة من الخليط زرقاء داكنة مع الماء اليودي. هذا يعني:',
+    { q: "Après 10 minutes, une goutte du mélange devient bleu-noir avec l'eau iodée.\nCela signifie :", ar: 'بعد 10 دقائق تصبح قطرة من الخليط زرقاء داكنة مع الماء اليودي.\nهذا يعني:',
       options: [["qu'il reste de l'amidon", ''], ["qu'il s'est formé du sucre", 'iode'], ["que l'amylase a fini son travail", 'iode']] }
   ],
 
@@ -258,22 +260,22 @@ const LESSON = {
         const rows = set.map(T => { const a = act(T); return [T, a ? Math.round(4 / a * (0.92 + 0.16 * Math.random())) : null]; });
         const finite = rows.filter(r => r[1] !== null), slow = finite.reduce((x, y) => y[1] > x[1] ? y : x)[0];
         const txt = rows.map(([T, t]) => `${T} °C : ${t === null ? 'pas de changement en 30 min' : t + ' min'}`).join(' ; ');
-        return { q: `Durée pour que l'eau iodée ne bleuisse plus : ${txt}. À quelle température l'amylase agit-elle le plus vite ?`, unit: '°C', ans: 37, digits: 0,
+        return { q: `Durée pour que l'eau iodée ne bleuisse plus : ${txt}.\nÀ quelle température l'amylase agit-elle le plus vite ?`, unit: '°C', ans: 37, digits: 0,
           traps: [[Math.max(...set), 'chaleur'], [slow, 'lecture']] }; } },
       { label: 'Niveau 2', make(R) { const t1 = R.pick([3, 4, 5]), k = R.pick([2, 3, 4, 5]), t2 = t1 * k, T2 = R.pick([10, 15, 20]);
-        return { q: `À 37 °C, l'amidon disparaît en ${t1} min. À ${T2} °C, il disparaît en ${t2} min. Combien de fois l'amylase est-elle plus rapide à 37 °C ?`, unit: 'fois', ans: k, digits: 1,
+        return { q: `À 37 °C, l'amidon disparaît en ${t1} min. À ${T2} °C, il disparaît en ${t2} min.\nCombien de fois l'amylase est-elle plus rapide à 37 °C ?`, unit: 'fois', ans: k, digits: 1,
           traps: [[t2 - t1, 'difference'], [t1 / t2, 'inverse']] }; } },
       // Niveau 3: no 50 %, it would make « restant » equal the answer
       { label: 'Niveau 3', make(R) { const m0 = R.pick([2, 4, 5, 8, 10]), p = R.pick([20, 25, 40, 60, 75, 80]), mr = Math.round(m0 * (100 - p)) / 100;
-        return { q: `Un tube contient ${R.nf(m0)} g d'amidon. Après l'action de la salive, il en reste ${R.nf(mr, 2)} g. Quel pourcentage de l'amidon a été digéré ?`, unit: '%', ans: p, digits: 0,
+        return { q: `Un tube contient ${R.nf(m0)} g d'amidon. Après l'action de la salive, il en reste ${R.nf(mr, 2)} g.\nQuel pourcentage de l'amidon a été digéré ?`, unit: '%', ans: p, digits: 0,
           traps: [[100 - p, 'restant'], [m0 - mr, 'pourcent']] }; } }
     ]
   },
 
   check: [
-    { q: "De la salive a été chauffée à 90 °C, puis ramenée à 37 °C et mélangée à de l'amidon. Après 10 min, l'eau iodée est :", ar: 'سُخّن لعاب إلى 90 °C ثم أُرجع إلى 37 °C وخُلط مع النشا. بعد 10 دقائق يكون الماء اليودي:',
+    { q: "De la salive a été chauffée à 90 °C, puis ramenée à 37 °C et mélangée à de l'amidon.\nAprès 10 min, l'eau iodée est :", ar: 'سُخّن لعاب إلى 90 °C ثم أُرجع إلى 37 °C وخُلط مع النشا.\nبعد 10 دقائق يكون الماء اليودي:',
       options: [["bleu-noir : l'amylase a été détruite", ''], ["brun-jaune : l'amylase agit de nouveau", 'reversible'], ["brun-jaune : la chaleur a transformé l'amidon", 'seule']] },
-    { q: "Un tube amidon + salive à 5 °C ne change presque pas. On le place ensuite à 37 °C. L'amidon :", ar: 'أنبوب نشا ولعاب عند 5 °C لا يتغير تقريبا. نضعه بعد ذلك عند 37 °C. النشا:',
+    { q: "Un tube amidon + salive à 5 °C ne change presque pas. On le place ensuite à 37 °C.\nL'amidon :", ar: 'أنبوب نشا ولعاب عند 5 °C لا يتغير تقريبا. نضعه بعد ذلك عند 37 °C.\nالنشا:',
       options: [['disparaît : le froid avait seulement ralenti l’amylase', ''], ['reste : le froid a détruit l’amylase', 'froid'], ['reste : il faut une température bien plus haute que 37 °C', 'chaleur']] }
   ]
 };
