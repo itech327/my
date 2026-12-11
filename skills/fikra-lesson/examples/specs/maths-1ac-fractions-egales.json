@@ -1,0 +1,141 @@
+{
+ "meta": {
+  "kicker": "Mathématiques · 1re année collège · Le concept en main",
+  "title": "Les fractions égales",
+  "titleAr": "الكسور المتساوية",
+  "short": "Fractions égales",
+  "classes": ["1APIC"],
+  "footer": "Textes et valeurs originaux."
+ },
+ "misconceptions": {
+  "ajoute": {
+   "fr": "Ajouter le même nombre au numérateur et au dénominateur change la fraction : 2/3 n'est pas égal à 3/4. On multiplie (ou on divise) les deux par le même nombre.",
+   "ar": "إضافة نفس العدد إلى البسط والمقام تغيّر الكسر: نضرب أو نقسم الاثنين على نفس العدد."
+  },
+  "un_seul": {
+   "fr": "Il faut multiplier le numérateur ET le dénominateur par le même nombre ; en ne multipliant que l'un des deux, on change la fraction.",
+   "ar": "يجب ضرب البسط والمقام معا في نفس العدد، وإلا تغيّر الكسر."
+  },
+  "grand_denom": {
+   "fr": "Un dénominateur plus grand ne veut pas dire une fraction plus grande : 4/8 est égal à 1/2, les parts sont simplement plus petites.",
+   "ar": "مقام أكبر لا يعني كسرا أكبر: 4/8 يساوي 1/2، الأجزاء فقط أصغر."
+  },
+  "divise_mal": {
+   "fr": "Pour simplifier, on divise le numérateur et le dénominateur par un même diviseur commun.",
+   "ar": "للاختزال نقسم البسط والمقام على نفس القاسم المشترك."
+  }
+ },
+ "hook": {
+  "title": "Qui a mangé le plus ?",
+  "text": "Deux msemen identiques. Adam coupe le sien en 4 et mange 2 parts.\nNora coupe le sien en 8 et mange 4 parts.\nNora dit : « J'ai mangé plus, j'ai 4 parts ! »",
+  "ar": "مسمنتان متماثلتان. آدم قطع مسمنته إلى 4 وأكل جزأين.\nنورة قطعت مسمنتها إلى 8 وأكلت 4 أجزاء.\nقالت نورة: «أكلت أكثر، عندي 4 أجزاء!»",
+  "audio": "audio/maths-1ac-fractions-egales-question.mp3",
+  "audioText": "جوج مسمنات بحال بحال. آدم قطّع ديالو على ربعة وكلا جوج طرفات. ونورة قطعات ديالها على تمنية وكلات ربعة. نورة قالت: أنا كليت كتر، حيت عندي ربعة طرفات! واش عندها الحق؟ دير التوقع ديالك."
+ },
+ "predict": [
+  {
+   "q": "Adam mange 2/4 du msemen, Nora mange 4/8 du même msemen.\nQui a mangé le plus ?",
+   "ar": "آدم أكل 2/4 من المسمنة، ونورة أكلت 4/8 من مسمنة مماثلة.\nمن أكل أكثر؟",
+   "options": [["Ils ont mangé autant", ""], ["Nora, elle a plus de parts", "grand_denom"], ["Adam, ses parts sont plus grandes", "grand_denom"]]
+  },
+  {
+   "q": "Quelle fraction est égale à 2/3 ?",
+   "ar": "أي كسر يساوي 2/3؟",
+   "options": [["4/6", ""], ["3/4", "ajoute"], ["4/3", "un_seul"]]
+  }
+ ],
+ "experiment": {
+  "title": "Le msemen coupé autrement",
+  "intro": "Choisis une fraction n/d, puis coupe chaque part en k morceaux. La barre montre la part mangée, et la nouvelle fraction est recalculée à chaque mouvement.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {"id": "n", "label": "Parts mangées n", "min": 1, "max": 6, "step": 1, "value": 2},
+    {"id": "d", "label": "Parts en tout d", "min": 2, "max": 8, "step": 1, "value": 4},
+    {"id": "k", "label": "Chaque part coupée en", "min": 1, "max": 4, "step": 1, "value": 1}
+   ],
+   "outputs": [
+    {"id": "N", "label": "Nouveau numérateur n × k", "expr": "n*k", "digits": 0},
+    {"id": "D", "label": "Nouveau dénominateur d × k", "expr": "d*k", "digits": 0},
+    {"id": "part", "label": "Part du msemen", "unit": "%", "expr": "100*n/d", "digits": 1}
+   ],
+   "bars": [
+    {"id": "part", "label": "Part mangée, sur 100 %", "max": 100}
+   ]
+  },
+  "missions": [
+   {"id": "coupe", "type": "valeurs", "input": "k", "values": [1, 2, 4], "when": "n == 1 && d == 2", "text": "Avec 1/2, coupe chaque part en 1, puis 2, puis 4 morceaux.\nLa fraction s'écrit autrement : la part mangée change-t-elle ?"},
+   {"id": "nora", "type": "condition", "expr": "n == 2 && d == 4 && k == 2", "text": "Mets 2/4 (Adam), puis coupe chaque part en 2.\nRetrouves-tu la fraction de Nora ?"},
+   {"id": "piege", "type": "condition", "expr": "n == 3 && d == 4", "text": "Mets 3/4, la fraction obtenue en ajoutant 1 en haut et en bas de 2/3.\nSa part est-elle la même que celle de 2/3 ?"}
+  ],
+  "required": ["coupe", "nora"],
+  "note": "La part du msemen est n ÷ d, recalculée à chaque mouvement. Couper chaque part en k multiplie le nombre de parts mangées et le nombre de parts en tout par k : la part ne change pas."
+ },
+ "rule": {
+  "blocks": [
+   {"formula": "n/d = (n × k)/(d × k)", "text": "On ne change pas une fraction en multipliant son numérateur et son dénominateur par un même nombre non nul.", "ar": "لا يتغير الكسر إذا ضربنا بسطه ومقامه في نفس العدد غير المنعدم."},
+   {"formula": "8/12 = 2/3", "text": "On ne la change pas non plus en divisant le numérateur et le dénominateur par un même diviseur commun : c'est simplifier une fraction (8 ÷ 4 = 2 et 12 ÷ 4 = 3).", "ar": "ولا يتغير إذا قسمنا البسط والمقام على نفس القاسم المشترك: هذا هو الاختزال."},
+   {"formula": "2/3 ≠ 3/4", "text": "Ajouter le même nombre en haut et en bas change la fraction : 2/3 ≈ 0,67 mais 3/4 = 0,75.", "ar": "إضافة نفس العدد إلى البسط والمقام تغيّر الكسر."}
+  ],
+  "seen": "Avec 1/2, en coupant chaque part en 2 puis en 4, la fraction devient 2/4 puis 4/8, mais la barre reste à 50 % : c'est la même quantité de msemen.",
+  "audio": "audio/maths-1ac-fractions-egales-regle.mp3",
+  "audioText": "القاعدة هي: الكسر ما كيتبدلش إلا ضربنا البسط والمقام فنفس العدد، أو قسمناهم على نفس العدد. جوج على ربعة هي ربعة على تمنية، نفس الطرف ديال المسمنة. ولكن إلا زدنا نفس العدد لفوق ولتحت، الكسر كيتبدل."
+ },
+ "proof": {
+  "title": "Pourquoi multiplier les deux ?",
+  "firstIsFormula": true,
+  "paras": [
+   "2/4 : on coupe chaque quart en 2 → 4 parts mangées sur 8",
+   "Couper chaque part en k morceaux ne fait ni grossir ni maigrir le msemen. Chaque part mangée devient k morceaux, donc n × k morceaux mangés ; chaque part du msemen devient k morceaux, donc d × k morceaux en tout. La quantité mangée est la même, seule l'écriture change."
+  ],
+  "ar": "تقطيع كل جزء إلى k قطع لا يغيّر الكمية: البسط والمقام يُضربان معا في k."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [["n", "pick 1 2 3 5"], ["d", "pick 4 7 9"], ["k", "pick 3 4 6"], ["D", "d*k"]],
+    "q": "Complète : {n:0}/{d:0} = ?/{D:0}\nÉcris le numérateur manquant.",
+    "unit": " ",
+    "answer": "n*k",
+    "digits": 0,
+    "traps": [["n + D - d", "ajoute"], ["n", "un_seul"]]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [["n", "pick 2 3 5"], ["d", "pick 7 8 9"], ["k", "pick 2 3 5"], ["N", "n*k"]],
+    "q": "Complète : {n:0}/{d:0} = {N:0}/?\nÉcris le dénominateur manquant.",
+    "unit": " ",
+    "answer": "d*k",
+    "digits": 0,
+    "traps": [["d + N - n", "ajoute"], ["d", "un_seul"]]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [["a", "pick 1 2 3"], ["b", "pick 5 7"], ["k", "pick 3 4 6"], ["N", "a*k"], ["D", "b*k"]],
+    "q": "Simplifie la fraction {N:0}/{D:0} au maximum.\nÉcris le nouveau dénominateur.",
+    "unit": " ",
+    "answer": "b",
+    "digits": 0,
+    "traps": [["D - N + a", "divise_mal"], ["D", "un_seul"]]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "Quelle fraction est égale à 3/5 ?",
+   "ar": "أي كسر يساوي 3/5؟",
+   "options": [["9/15", ""], ["4/6", "ajoute"], ["9/5", "un_seul"]]
+  },
+  {
+   "q": "Un gâteau est coupé en 10 parts ; on en mange 5. Une autre fois, coupé en 2 parts, on en mange 1.\nLa quantité mangée :",
+   "ar": "كعكة مقطعة إلى 10 أجزاء أُكل منها 5. ومرة أخرى مقطعة إلى جزأين أُكل منه 1.\nالكمية المأكولة:",
+   "options": [["est la même", ""], ["est plus grande avec 5 parts", "grand_denom"], ["est plus petite avec 5 parts", "grand_denom"]]
+  },
+  {
+   "q": "On simplifie 12/18 au maximum. On obtient :",
+   "ar": "نختزل 12/18 إلى أقصى حد. نحصل على:",
+   "options": [["2/3", ""], ["6/9", "divise_mal"], ["10/16", "ajoute"]]
+  }
+ ]
+}
