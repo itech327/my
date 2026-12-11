@@ -46,6 +46,9 @@ CONTRAST_JS = r'''() => {
   return bad;
 }'''
 
+def plain(t):
+    return t.replace('\xa0', ' ')  # the engine ties French punctuation with a no-break space
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('lesson'); ap.add_argument('--shots'); ap.add_argument('--n', type=int, default=40)
     a = ap.parse_args(); path = os.path.abspath(a.lesson); fails = []
@@ -83,8 +86,8 @@ def main():
         pg.click('#m1 [data-next="2"]')
         # 2. predictions: pick the first wrong option when there is one
         picks = []
-        m2 = pg.inner_text('#m2')
-        check(not any(v['fr'][:30] in m2 for v in L['mis'].values()) and 'Juste' not in m2, 'answer leak: a verdict or a misconception is on screen before the prediction')
+        m2 = plain(pg.inner_text('#m2'))
+        check(not any(plain(v['fr'])[:30] in m2 for v in L['mis'].values()) and 'Juste' not in m2, 'answer leak: a verdict or a misconception is on screen before the prediction')
         for k, q in enumerate(L['predict']):
             check(pg.is_disabled('#next2'), 'moment 3 unlocked before all predictions')
             i = next((j for j, o in enumerate(q['options']) if o[1]), 0); picks.append(i)
@@ -106,10 +109,10 @@ def main():
         check(covered, 'answer leak: the proof shows through or around the flap before it is lifted')
         pg.click('#flap'); pg.wait_for_timeout(100)
         check('open' in (pg.get_attribute('#flap', 'class') or ''), 'proof flap did not open')
-        pv = pg.inner_text('#pv')
+        pv = plain(pg.inner_text('#pv'))
         for k, q in enumerate(L['predict']):
             code = q['options'][picks[k]][1]
-            if code: check(L['mis'][code]['fr'][:30] in pv, f'prediction {k}: misconception {code} not shown')
+            if code: check(plain(L['mis'][code]['fr'])[:30] in pv, f'prediction {k}: misconception {code} not shown')
         shot(5); pg.click('#m5 [data-next="6"]')
         # 5. exercises
         total = 0; firsts = 0
@@ -125,8 +128,8 @@ def main():
                 if not ex.get('traps'): firsts += 1
                 for v, code in ex.get('traps', []):
                     pg.fill('#exa', fmt(v)); pg.click('#exc')
-                    fb = pg.inner_text('#exf')
-                    check(L['mis'][code]['fr'][:30] in fb, f'{label}: trap {code} ({fmt(v)}) not diagnosed for « {ex["q"]} », got « {fb[:60]} »')
+                    fb = plain(pg.inner_text('#exf'))
+                    check(plain(L['mis'][code]['fr'])[:30] in fb, f'{label}: trap {code} ({fmt(v)}) not diagnosed for « {ex["q"]} », got « {fb[:60]} »')
                 pg.fill('#exa', fmt(ex['ans'])); pg.click('#exc')
                 fb = pg.inner_text('#exf'); check(fb.startswith('Juste'), f'{label}: right answer {fmt(ex["ans"])} refused for « {ex["q"]} »')
                 total += 1

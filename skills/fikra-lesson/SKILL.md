@@ -51,6 +51,7 @@ const LESSON = {
 - `mount(root, api)` draws the experiment inside `root` and calls `api.done(id)` when a mission is met. `api.nf` formats numbers with a decimal comma, `api.reduce` says whether to skip animations.
 - Every value shown in the experiment is computed from the equation each time an input changes. Nothing pre-animated.
 - Data and question go on two lines: write `\n` between them in `hook`, `predict`, `check`, mission and exercise `q` strings, in French and in Arabic.
+- French punctuation keeps a normal space (« ? », « ! », « : », « ; ») in the sources: the engine turns it into a no-break space on screen.
 - Arabic strings are plain text. The engine wraps Latin and numeric expressions in `<bdi dir="ltr">` so A', 50 km/h or 7² = 5² + 6² keep their order and stay on one line. `api.iso(text)` returns HTML: insert it with `innerHTML`.
 - A figure whose size changes with the inputs computes its own bounding box from its points and sets the SVG `viewBox`; `getBBox()` returns zero while the moment is still hidden.
 - Units: SI in physics, with conversions shown (km/h ÷ 3,6). Decimal comma.
