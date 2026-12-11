@@ -58,14 +58,17 @@ def load_tail(path, tail):
 
 
 def score(text, heard):
-    """Similarity of the text's last letters with the best spot near the end of what was heard."""
-    a = norm(text).replace(' ', '')[-16:]
-    b = norm(heard).replace(' ', '')[-40:]
+    """How well the LAST WORD of the text matches the very end of what was heard (0 to 1).
+
+    Only the end counts: a clip that lost its last word still matches most of the sentence,
+    so a whole-sentence comparison would pass it."""
+    a = norm(text).replace(' ', '')[-7:]
+    b = norm(heard).replace(' ', '')[-12:]
     if not a or not b:
         return 0.0
     best = 0.0
     for i in range(0, max(1, len(b) - len(a) + 1)):
-        best = max(best, difflib.SequenceMatcher(None, a, b[i:i + len(a) + 4]).ratio())
+        best = max(best, difflib.SequenceMatcher(None, a, b[i:i + len(a) + 2]).ratio())
     return best
 
 
@@ -83,20 +86,33 @@ def main():
     from faster_whisper import WhisperModel
     model = WhisperModel(model_name, device='cpu', compute_type='int8')
 
-    def heard(path, cut=0.0):
-        src = path
-        if cut:
-            tmp = tempfile.NamedTemporaryFile(suffix='.wav', delete=False).name
-            dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
-                                       capture_output=True, text=True).stdout)
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-t', str(max(0.5, dur - cut)), tmp], check=True)
-            src = tmp
-        segs, _ = model.transcribe(load_tail(src, tail), language='ar', beam_size=1, vad_filter=False)
-        return ' '.join(x.text for x in segs).strip()
+    def cut_copy(path, cut):
+        """A copy that loses `cut` seconds of SPEECH: trailing silence (Sada pads, we add 0,5 s) is ignored."""
+        dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
+                                   capture_output=True, text=True).stdout)
+        log = subprocess.run(['ffmpeg', '-nostdin', '-i', path, '-af', 'silencedetect=n=-40dB:d=0.2', '-f', 'null', '-'],
+                             capture_output=True, text=True).stderr
+        starts = [float(x) for x in re.findall(r'silence_start: ([0-9.]+)', log)]
+        ends = [float(x) for x in re.findall(r'silence_end: ([0-9.]+)', log)]
+        speech_end = starts[-1] if starts and len(starts) > len(ends) else dur
+        tmp = tempfile.NamedTemporaryFile(suffix='.wav', delete=False).name
+        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', path, '-t', str(max(0.5, speech_end - cut)), tmp], check=True)
+        return tmp
 
     def heard_tail(path, t):
         segs, _ = model.transcribe(load_tail(path, t), language='ar', beam_size=1, vad_filter=False)
         return ' '.join(x.text for x in segs).strip()
+
+    def judge(path, text):
+        """Best score over three windows (tail, tail + 3 s, whole clip): Whisper sometimes hears nothing in a short tail."""
+        h = heard_tail(path, tail); sc = score(text, h)
+        for t2 in (tail + 3, 0):
+            if sc >= 0.5:
+                break
+            h2 = heard_tail(path, t2); s2 = score(text, h2)
+            if s2 > sc:
+                h, sc = h2, s2
+        return sc, h
 
     bad = 0
     for page in args:
@@ -107,17 +123,12 @@ def main():
                 print(f'MISSING  {audio}'); bad += 1; continue
             if not text:
                 print(f'NO TEXT  {audio} (add audioText or text next to it)'); continue
-            h = heard(path); sc = score(text, h)
-            if sc < 0.5:  # Whisper sometimes hears nothing in a short tail: retry with more context
-                for t2 in (tail + 3, 0):
-                    h2 = heard_tail(path, t2); s2 = score(text, h2)
-                    if s2 > sc: h, sc = h2, s2
-                    if sc >= 0.5: break
+            sc, h = judge(path, text)
             ok = sc >= 0.5
             bad += 0 if ok else 1
             print(f"{'OK  ' if ok else 'CUT?'} {sc:.2f}  {os.path.basename(audio)}  | text …{norm(text)[-28:]} | heard …{norm(h)[-28:]}")
             if selftest:
-                sc2 = score(text, heard(path, 0.8))
+                sc2, _ = judge(cut_copy(path, 0.8), text)  # same three windows as the real check
                 print(f"     selftest cut 0,8 s → {sc2:.2f} {'(caught)' if sc2 < 0.5 else '(NOT caught)'}")
     print('RESULT:', 'OK' if not bad else f'{bad} clip(s) to listen to')
     sys.exit(1 if bad else 0)
