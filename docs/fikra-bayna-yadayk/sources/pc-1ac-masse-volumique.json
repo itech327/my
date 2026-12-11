@@ -4,7 +4,9 @@
   "title": "La masse volumique",
   "titleAr": "الكتلة الحجمية",
   "short": "Masse volumique",
-  "classes": ["1APIC"],
+  "classes": [
+   "1APIC"
+  ],
   "footer": "Textes et valeurs originaux."
  },
  "misconceptions": {
@@ -44,12 +46,38 @@
   {
    "q": "Le cube A a une masse de 100 g et un volume de 50 cm³.\nLe cube B, du même métal, a une masse de 200 g et un volume de 100 cm³.\nLequel est le plus dense ?",
    "ar": "المكعب A كتلته 100 g وحجمه 50 cm³.\nالمكعب B من نفس المعدن، كتلته 200 g وحجمه 100 cm³.\nأيهما أكثف؟",
-   "options": [["Aucun : ils ont la même masse volumique", ""], ["B, car il est plus lourd", "lourd"], ["A, car il est plus petit", "taille"]]
+   "options": [
+    [
+     "Aucun : ils ont la même masse volumique",
+     ""
+    ],
+    [
+     "B, car il est plus lourd",
+     "lourd"
+    ],
+    [
+     "A, car il est plus petit",
+     "taille"
+    ]
+   ]
   },
   {
    "q": "Une grosse bougie de 900 g (ρ = 0,9 g/cm³) est posée sur l'eau (ρ = 1 g/cm³).\nElle :",
    "ar": "شمعة كبيرة كتلتها 900 g (ρ = 0,9 g/cm³) توضع على الماء (ρ = 1 g/cm³).\nهي:",
-   "options": [["flotte", ""], ["coule, car elle est lourde", "flotte_masse"], ["coule, car elle est grosse", "taille"]]
+   "options": [
+    [
+     "flotte",
+     ""
+    ],
+    [
+     "coule, car elle est lourde",
+     "flotte_masse"
+    ],
+    [
+     "coule, car elle est grosse",
+     "taille"
+    ]
+   ]
   }
  ],
  "experiment": {
@@ -58,32 +86,110 @@
   "widget": "curseurs",
   "params": {
    "inputs": [
-    {"id": "m", "label": "Masse", "unit": "g", "min": 10, "max": 600, "step": 10, "value": 200},
-    {"id": "V", "label": "Volume", "unit": "cm³", "min": 10, "max": 600, "step": 10, "value": 100}
+    {
+     "id": "m",
+     "label": "Masse",
+     "unit": "g",
+     "min": 10,
+     "max": 600,
+     "step": 10,
+     "value": 200
+    },
+    {
+     "id": "V",
+     "label": "Volume",
+     "unit": "cm³",
+     "min": 10,
+     "max": 600,
+     "step": 10,
+     "value": 100
+    }
    ],
    "outputs": [
-    {"id": "rho", "label": "Masse volumique ρ", "unit": "g/cm³", "expr": "m/V", "digits": 2},
-    {"id": "eau", "label": "Eau (référence)", "unit": "g/cm³", "expr": "1", "digits": 2},
-    {"id": "un", "label": "Masse d'un seul cm³", "unit": "g", "expr": "m/V", "digits": 2}
+    {
+     "id": "rho",
+     "label": "Masse volumique ρ",
+     "unit": "g/cm³",
+     "expr": "m/V",
+     "digits": 2
+    },
+    {
+     "id": "eau",
+     "label": "Eau (référence)",
+     "unit": "g/cm³",
+     "expr": "1",
+     "digits": 2
+    },
+    {
+     "id": "un",
+     "label": "Masse d'un seul cm³",
+     "unit": "g",
+     "expr": "m/V",
+     "digits": 2
+    }
    ],
    "bars": [
-    {"id": "rho", "label": "ρ de l'objet, jusqu'à 10 g/cm³", "max": 10},
-    {"id": "eau", "label": "ρ de l'eau", "max": 10}
+    {
+     "id": "rho",
+     "label": "ρ de l'objet, jusqu'à 10 g/cm³",
+     "max": 10
+    },
+    {
+     "id": "eau",
+     "label": "ρ de l'eau",
+     "max": 10
+    }
    ]
   },
   "missions": [
-   {"id": "double", "type": "valeurs", "input": "V", "values": [50, 100, 200], "when": "m == 200", "text": "Garde m = 200 g et mets V = 50, puis 100, puis 200 cm³.\nQue devient la masse volumique quand le volume double ?"},
-   {"id": "eau", "type": "condition", "expr": "m == V && m >= 200", "text": "Règle un objet de 200 g ou plus qui a exactement la masse volumique de l'eau."},
-   {"id": "fer", "type": "condition", "expr": "m/V >= 7.8 && m/V <= 8", "text": "Règle un objet aussi dense que le fer (environ 7,9 g/cm³)."}
+   {
+    "id": "double",
+    "type": "valeurs",
+    "input": "V",
+    "values": [
+     50,
+     100,
+     200
+    ],
+    "when": "m == 200",
+    "text": "Garde m = 200 g et mets V = 50, puis 100, puis 200 cm³.\nQue devient la masse volumique quand le volume double ?"
+   },
+   {
+    "id": "eau",
+    "type": "condition",
+    "expr": "m == V && m >= 200",
+    "text": "Règle un objet de 200 g ou plus qui a exactement la masse volumique de l'eau."
+   },
+   {
+    "id": "fer",
+    "type": "condition",
+    "expr": "m/V >= 7.8 && m/V <= 8",
+    "text": "Règle un objet aussi dense que le fer (environ 7,9 g/cm³)."
+   }
   ],
-  "required": ["double", "eau"],
+  "required": [
+   "double",
+   "eau"
+  ],
   "note": "ρ = m ÷ V est recalculé à chaque mouvement. Quelques valeurs : liège 0,25 · bois de pin 0,5 · huile 0,92 · eau 1 · aluminium 2,7 · fer 7,9 g/cm³."
  },
  "rule": {
   "blocks": [
-   {"formula": "ρ = m ÷ V", "text": "La masse volumique ρ d'un corps est sa masse m divisée par son volume V. Avec m en grammes et V en cm³, ρ est en g/cm³ : c'est la masse d'un seul centimètre cube.", "ar": "الكتلة الحجمية هي الكتلة مقسومة على الحجم، أي كتلة سنتيمتر مكعب واحد."},
-   {"formula": "1 mL = 1 cm³ · 1 L = 1000 cm³", "text": "Le volume d'un liquide ou d'un solide se mesure à l'éprouvette graduée, en mL ; un millilitre est un centimètre cube.", "ar": "يقاس الحجم بالمخبار المدرج، والميليلتر يساوي سنتيمترا مكعبا."},
-   {"formula": "ρ < 1 g/cm³ → flotte", "text": "Un corps flotte sur l'eau si sa masse volumique est plus petite que celle de l'eau, 1 g/cm³ ; il coule si elle est plus grande. Sa masse seule ne décide pas.", "ar": "يطفو الجسم على الماء إذا كانت كتلته الحجمية أصغر من 1 g/cm³ ويغرق إذا كانت أكبر."}
+   {
+    "formula": "ρ = m ÷ V",
+    "text": "La masse volumique ρ d'un corps est sa masse m divisée par son volume V. Avec m en grammes et V en cm³, ρ est en g/cm³ : c'est la masse d'un seul centimètre cube.",
+    "ar": "الكتلة الحجمية هي الكتلة مقسومة على الحجم، أي كتلة سنتيمتر مكعب واحد."
+   },
+   {
+    "formula": "1 mL = 1 cm³ · 1 L = 1000 cm³",
+    "text": "Le volume d'un liquide ou d'un solide se mesure à l'éprouvette graduée, en mL ; un millilitre est un centimètre cube.",
+    "ar": "يقاس الحجم بالمخبار المدرج، والميليلتر يساوي سنتيمترا مكعبا."
+   },
+   {
+    "formula": "ρ < 1 g/cm³ → flotte",
+    "text": "Un corps flotte sur l'eau si sa masse volumique est plus petite que celle de l'eau, 1 g/cm³ ; il coule si elle est plus grande. Sa masse seule ne décide pas.",
+    "ar": "يطفو الجسم على الماء إذا كانت كتلته الحجمية أصغر من 1 g/cm³ ويغرق إذا كانت أكبر."
+   }
   ],
   "seen": "À m = 200 g, quand V double, ρ est divisée par deux. Un gros et un petit morceau du même métal ont la même ρ : la masse volumique caractérise la matière, pas l'objet.",
   "audio": "audio/pc-1ac-masse-volumique-regle.mp3",
@@ -102,48 +208,149 @@
   "levels": [
    {
     "label": "Niveau 1",
-    "vars": [["m", "pick 60 120 250 400 90 270"], ["V", "pick 20 50 100"]],
-    "q": "Un caillou a une masse de {m:0} g et un volume de {V:0} cm³.\nCalcule sa masse volumique en g/cm³.",
+    "vars": [
+     [
+      "r",
+      "pick 2.7 7.9 8.9 2.5"
+     ],
+     [
+      "V",
+      "pick 20 40 50 100"
+     ],
+     [
+      "m",
+      "r*V"
+     ]
+    ],
+    "q": "Un objet en métal ou en verre a une masse de {m:0} g et un volume de {V:0} cm³.\nCalcule sa masse volumique en g/cm³.",
     "unit": "g/cm³",
     "answer": "m/V",
     "digits": 2,
-    "traps": [["V/m", "inverse"], ["m*V", "multiplie"]]
+    "traps": [
+     [
+      "V/m",
+      "inverse"
+     ],
+     [
+      "m*V",
+      "multiplie"
+     ]
+    ]
    },
    {
     "label": "Niveau 2",
-    "vars": [["r", "pick 0.8 2.7 7.9 0.5"], ["V", "pick 10 20 40 50"]],
+    "vars": [
+     [
+      "r",
+      "pick 0.8 2.7 7.9 0.5"
+     ],
+     [
+      "V",
+      "pick 10 20 40 50"
+     ]
+    ],
     "q": "Un objet a une masse volumique de {r:1} g/cm³ et un volume de {V:0} cm³.\nCalcule sa masse en g.",
     "unit": "g",
     "answer": "r*V",
     "digits": 1,
-    "traps": [["V/r", "inverse"], ["r/V", "multiplie"]]
+    "traps": [
+     [
+      "V/r",
+      "inverse"
+     ],
+     [
+      "r/V",
+      "multiplie"
+     ]
+    ]
    },
    {
     "label": "Niveau 3",
-    "vars": [["m", "pick 460 920 1380 690"], ["L", "pick 0.5 1 1.5"]],
-    "q": "Une bouteille contient {L:1} L d'huile de masse {m:0} g.\nCalcule la masse volumique de l'huile en g/cm³.",
+    "vars": [
+     [
+      "r",
+      "pick 0.79 0.92 1.26"
+     ],
+     [
+      "L",
+      "pick 0.5 1 1.5"
+     ],
+     [
+      "m",
+      "r*L*1000"
+     ]
+    ],
+    "q": "Une bouteille contient {L:1} L d'un liquide de masse {m:0} g.\nCalcule la masse volumique du liquide en g/cm³.",
     "unit": "g/cm³",
     "answer": "m/(L*1000)",
     "digits": 2,
-    "traps": [["m/L", "litre"], ["L*1000/m", "inverse"]]
+    "traps": [
+     [
+      "m/L",
+      "litre"
+     ],
+     [
+      "L*1000/m",
+      "inverse"
+     ]
+    ]
    }
   ]
  },
  "check": [
   {
-   "q": "Une pierre de 150 g occupe 50 cm³. Sa masse volumique est :",
-   "ar": "حجر كتلته 150 g يشغل 50 cm³. كتلته الحجمية:",
-   "options": [["3 g/cm³", ""], ["0,33 g/cm³", "inverse"], ["7500 g/cm³", "multiplie"]]
+   "q": "Une pierre de 150 g occupe 50 cm³.\nSa masse volumique est :",
+   "ar": "حجر كتلته 150 g يشغل 50 cm³.\nكتلته الحجمية:",
+   "options": [
+    [
+     "3 g/cm³",
+     ""
+    ],
+    [
+     "0,33 g/cm³",
+     "inverse"
+    ],
+    [
+     "7500 g/cm³",
+     "multiplie"
+    ]
+   ]
   },
   {
    "q": "On coupe un lingot d'aluminium (2,7 g/cm³) en deux morceaux égaux.\nChaque morceau a une masse volumique de :",
    "ar": "نقطع سبيكة ألومنيوم (2,7 g/cm³) إلى قطعتين متساويتين.\nالكتلة الحجمية لكل قطعة:",
-   "options": [["2,7 g/cm³", ""], ["1,35 g/cm³", "taille"], ["5,4 g/cm³", "lourd"]]
+   "options": [
+    [
+     "2,7 g/cm³",
+     ""
+    ],
+    [
+     "1,35 g/cm³",
+     "taille"
+    ],
+    [
+     "5,4 g/cm³",
+     "lourd"
+    ]
+   ]
   },
   {
    "q": "Une poutre de chêne de 30 kg a une masse volumique de 0,7 g/cm³.\nPosée sur l'eau, elle :",
    "ar": "عارضة من البلوط كتلتها 30 kg وكتلتها الحجمية 0,7 g/cm³.\nعلى الماء:",
-   "options": [["flotte", ""], ["coule, car 30 kg c'est lourd", "flotte_masse"], ["coule, car elle est longue", "taille"]]
+   "options": [
+    [
+     "flotte",
+     ""
+    ],
+    [
+     "coule, car 30 kg c'est lourd",
+     "flotte_masse"
+    ],
+    [
+     "coule, car elle est longue",
+     "taille"
+    ]
+   ]
   }
  ]
 }

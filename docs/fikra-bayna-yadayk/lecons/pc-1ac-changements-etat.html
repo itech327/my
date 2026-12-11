@@ -564,8 +564,8 @@ const SPEC = {
    "ar": "أثناء انصهار الماء الخالص أو غليانه تبقى درجة الحرارة ثابتة ما دام التحول مستمرا: هذا هو المستوى الثابت."
   },
   "stop": {
-   "fr": "Pendant un palier on chauffe toujours : l'énergie reçue sert à changer l'état, pas à faire monter la température.",
-   "ar": "أثناء المستوى الثابت نستمر في التسخين: الطاقة تُستعمل لتغيير الحالة لا لرفع درجة الحرارة."
+   "fr": "Pendant un palier on chauffe toujours : la chaleur reçue sert à changer l'état, pas à faire monter la température.",
+   "ar": "أثناء المستوى الثابت نستمر في التسخين: الحرارة تُستعمل لتغيير الحالة لا لرفع درجة الحرارة."
   },
   "feu": {
    "fr": "Chauffer plus fort fait bouillir plus vite, mais l'eau pure bout toujours à 100 °C : le feu ne change pas la température du palier.",
@@ -579,13 +579,13 @@ const SPEC = {
    "fr": "L'eau pure gèle à la même température que celle où la glace fond : 0 °C.",
    "ar": "الماء الخالص يتجمد عند نفس درجة انصهار الجليد: 0 °C."
   },
-  "kj": {
-   "fr": "1 kJ = 1000 J : pour passer des joules aux kilojoules, on divise par 1000.",
-   "ar": "1 kJ = 1000 J: للتحويل من الجول إلى الكيلوجول نقسم على 1000."
+  "proportion": {
+   "fr": "Avec le même feu, deux fois plus de glace demande deux fois plus de chaleur, donc deux fois plus de temps pour fondre.",
+   "ar": "بنفس النار، ضعف كمية الجليد يحتاج ضعف الحرارة، أي ضعف المدة للانصهار."
   },
-  "duree": {
-   "fr": "La durée est l'énergie nécessaire divisée par l'énergie fournie chaque seconde : durée = énergie ÷ puissance.",
-   "ar": "المدة تساوي الطاقة اللازمة مقسومة على الطاقة المقدمة في كل ثانية."
+  "lecture": {
+   "fr": "La durée d'un palier est l'heure de fin moins l'heure de début, lues sur l'axe du temps.",
+   "ar": "مدة المستوى الثابت هي وقت النهاية ناقص وقت البداية."
   }
  },
  "hook": {
@@ -635,25 +635,24 @@ const SPEC = {
  ],
  "experiment": {
   "title": "La courbe de chauffage",
-  "intro": "De la glace à −20 °C est chauffée par un réchaud. Choisis la puissance du réchaud et la masse de glace, puis avance le temps. La température est calculée à partir de l'énergie reçue.",
+  "intro": "De la glace à −20 °C est chauffée sur un réchaud. Choisis le feu (doux, moyen ou fort) et la masse de glace, puis avance le temps. La température est calculée avec les vraies valeurs de la chaleur reçue.",
   "widget": "graphe",
   "params": {
    "inputs": [
     {
-     "id": "P",
-     "label": "Puissance du réchaud",
-     "unit": "W",
-     "min": 250,
-     "max": 750,
-     "step": 250,
-     "value": 500
+     "id": "f",
+     "label": "Feu (1 doux · 2 moyen · 3 fort)",
+     "min": 1,
+     "max": 3,
+     "step": 1,
+     "value": 2
     },
     {
      "id": "m",
      "label": "Masse de glace",
      "unit": "g",
-     "min": 100,
-     "max": 300,
+     "min": 200,
+     "max": 400,
      "step": 50,
      "value": 200
     },
@@ -672,24 +671,17 @@ const SPEC = {
      "id": "T",
      "label": "Température",
      "unit": "°C",
-     "expr": "min(130, (P*60*t < m*42)*(-20 + P*60*t/(m*2.1)) + (P*60*t >= m*376 && P*60*t < m*794)*((P*60*t - m*376)/(m*4.18)) + (P*60*t >= m*794 && P*60*t < m*3051)*100 + (P*60*t >= m*3051)*(100 + (P*60*t - m*3051)/(m*2.01)))",
-     "digits": 1
-    },
-    {
-     "id": "E",
-     "label": "Énergie reçue",
-     "unit": "kJ",
-     "expr": "P*60*t/1000",
+     "expr": "((250 + 125*(f-1))*60*t < m*42)*(-20 + (250 + 125*(f-1))*60*t/(m*2.1)) + ((250 + 125*(f-1))*60*t >= m*376 && (250 + 125*(f-1))*60*t < m*794)*(((250 + 125*(f-1))*60*t - m*376)/(m*4.18)) + ((250 + 125*(f-1))*60*t >= m*794)*100",
      "digits": 1
     }
    ],
    "curve": {
     "var": "t",
-    "expr": "min(130, (P*60*t < m*42)*(-20 + P*60*t/(m*2.1)) + (P*60*t >= m*376 && P*60*t < m*794)*((P*60*t - m*376)/(m*4.18)) + (P*60*t >= m*794 && P*60*t < m*3051)*100 + (P*60*t >= m*3051)*(100 + (P*60*t - m*3051)/(m*2.01)))",
+    "expr": "((250 + 125*(f-1))*60*t < m*42)*(-20 + (250 + 125*(f-1))*60*t/(m*2.1)) + ((250 + 125*(f-1))*60*t >= m*376 && (250 + 125*(f-1))*60*t < m*794)*(((250 + 125*(f-1))*60*t - m*376)/(m*4.18)) + ((250 + 125*(f-1))*60*t >= m*794)*100",
     "xmin": 0,
     "xmax": 20,
     "ymin": -30,
-    "ymax": 130,
+    "ymax": 110,
     "xlabel": "t (min)",
     "ylabel": "T (°C)",
     "label": "Température de l'eau en fonction du temps"
@@ -699,27 +691,27 @@ const SPEC = {
    {
     "id": "fusion",
     "type": "condition",
-    "expr": "P*60*t > m*42 && P*60*t < m*376",
+    "expr": "(250 + 125*(f-1))*60*t > m*42 && (250 + 125*(f-1))*60*t < m*376",
     "text": "Trouve un instant où le réchaud chauffe, mais où la température reste bloquée à 0 °C.\nQue se passe-t-il alors dans la casserole ?"
    },
    {
     "id": "ebull",
     "type": "condition",
-    "expr": "P == 750 && P*60*t > m*794 && P*60*t < m*3051",
-    "text": "Mets le réchaud au maximum (750 W) et trouve le palier de l'ébullition.\nLa température dépasse-t-elle 100 °C ?"
+    "expr": "f == 3 && (250 + 125*(f-1))*60*t > m*794",
+    "text": "Mets le feu au fort et trouve le palier de l'ébullition.\nLa température dépasse-t-elle 100 °C ?"
    },
    {
     "id": "masse",
     "type": "condition",
-    "expr": "m == 300 && P*60*t > m*42 && P*60*t < m*376",
-    "text": "Avec 300 g de glace, retrouve le palier de fusion.\nEst-il à la même température ? Dure-t-il plus longtemps ?"
+    "expr": "m == 400 && (250 + 125*(f-1))*60*t > m*42 && (250 + 125*(f-1))*60*t < m*376",
+    "text": "Avec 400 g de glace, retrouve le palier de fusion.\nEst-il à la même température ? Dure-t-il plus longtemps ?"
    }
   ],
   "required": [
    "fusion",
    "ebull"
   ],
-  "note": "Valeurs réelles pour 1 g : 2,1 J pour chauffer la glace de 1 °C, 334 J pour la fondre, 4,18 J pour chauffer l'eau de 1 °C, 2257 J pour la vaporiser. Le réchaud fournit P joules chaque seconde."
+  "note": "APPRO · le calcul utilise les valeurs réelles pour 1 g : 2,1 J pour chauffer la glace de 1 °C, 334 J pour la fondre, 4,18 J pour chauffer l'eau de 1 °C. Feu doux, moyen et fort : 250, 375 et 500 joules par seconde. La courbe s'arrête avant que toute l'eau soit vaporisée."
  },
  "rule": {
   "blocks": [
@@ -735,7 +727,7 @@ const SPEC = {
    },
    {
     "formula": "palier : l'énergie change l'état",
-    "text": "Pendant un palier, le corps reçoit toujours de l'énergie : elle sert à changer l'état (solide → liquide, liquide → gaz), pas à élever la température. Un palier de température caractérise un corps pur.",
+    "text": "Pendant un palier, le corps reçoit toujours de la chaleur : elle sert à changer l'état (solide → liquide, liquide → gaz), pas à élever la température. Un palier de température caractérise un corps pur.",
     "ar": "أثناء المستوى الثابت تُستعمل الطاقة لتغيير الحالة، والمستوى الثابت يميز الجسم الخالص."
    }
   ],
@@ -747,8 +739,8 @@ const SPEC = {
   "title": "Où passe l'énergie ?",
   "firstIsFormula": true,
   "paras": [
-   "Fondre 1 g de glace : 334 J · chauffer 1 g d'eau de 0 à 100 °C : 418 J",
-   "Pour fondre la glace, il faut défaire l'ordre de ses molécules, bien rangées dans le solide. Toute l'énergie du réchaud y passe : la température ne peut pas monter avant que la dernière parcelle de glace ait fondu. C'est la même chose à 100 °C, où il faut séparer les molécules du liquide pour en faire de la vapeur."
+   "APPRO · fondre 1 g de glace : 334 J · chauffer 1 g d'eau de 0 à 100 °C : 418 J",
+   "Pour fondre la glace, il faut défaire l'ordre de ses molécules, bien rangées dans le solide. Toute la chaleur du réchaud y passe : la température ne peut pas monter avant que la dernière parcelle de glace ait fondu. C'est la même chose à 100 °C, où il faut séparer les molécules du liquide pour en faire de la vapeur."
   ],
   "ar": "الطاقة أثناء الانصهار تُستعمل لتفكيك ترتيب الجزيئات، لذلك لا ترتفع الحرارة حتى ينصهر كل الجليد."
  },
@@ -758,22 +750,26 @@ const SPEC = {
     "label": "Niveau 1",
     "vars": [
      [
-      "m",
-      "pick 50 100 150 250 400"
-     ]
-    ],
-    "q": "Il faut 334 J pour faire fondre 1 g de glace à 0 °C.\nQuelle énergie faut-il, en kJ, pour faire fondre {m:0} g de glace ?",
-    "unit": "kJ",
-    "answer": "m*334/1000",
-    "digits": 1,
-    "traps": [
-     [
-      "m*334",
-      "kj"
+      "a",
+      "pick 1 2 3"
      ],
      [
-      "m*334/100",
-      "kj"
+      "b",
+      "pick 6 7 9 10"
+     ]
+    ],
+    "q": "Sur une courbe de chauffage, le palier à 0 °C commence à {a:0} min et se termine à {b:0} min.\nCombien de minutes dure la fusion ?",
+    "unit": "min",
+    "answer": "b - a",
+    "digits": 0,
+    "traps": [
+     [
+      "b",
+      "lecture"
+     ],
+     [
+      "a + b",
+      "lecture"
      ]
     ]
    },
@@ -813,25 +809,33 @@ const SPEC = {
     "vars": [
      [
       "m",
-      "pick 100 150 200 300"
+      "pick 100 150 200"
      ],
      [
-      "P",
-      "pick 250 500 1000"
+      "d",
+      "pick 3 4 5"
+     ],
+     [
+      "k",
+      "pick 2 3"
+     ],
+     [
+      "M",
+      "m*k"
      ]
     ],
-    "q": "Un réchaud fournit {P:0} J chaque seconde (puissance {P:0} W).\nIl faut 334 J pour fondre 1 g de glace.\nCombien de secondes dure la fusion de {m:0} g de glace ?",
-    "unit": "s",
-    "answer": "m*334/P",
+    "q": "Sur le même feu, {m:0} g de glace fondent en {d:0} min.\nCombien de minutes faut-il pour faire fondre {M:0} g de glace ?",
+    "unit": "min",
+    "answer": "d*k",
     "digits": 0,
     "traps": [
      [
-      "m*P/334",
-      "duree"
+      "d",
+      "masse"
      ],
      [
-      "m*334",
-      "duree"
+      "d + k",
+      "proportion"
      ]
     ]
    }
@@ -839,8 +843,8 @@ const SPEC = {
  },
  "check": [
   {
-   "q": "Un congélateur refroidit de l'eau pure. Elle commence à geler à :",
-   "ar": "مجمد يبرد ماء خالصا. يبدأ في التجمد عند:",
+   "q": "Un congélateur refroidit de l'eau pure.\nElle commence à geler à :",
+   "ar": "مجمد يبرد ماء خالصا.\nيبدأ في التجمد عند:",
    "options": [
     [
      "0 °C",
@@ -852,13 +856,13 @@ const SPEC = {
     ],
     [
      "100 °C",
-     "feu"
+     "solidif"
     ]
    ]
   },
   {
-   "q": "On double la masse de glace, avec le même réchaud.\nLe palier de fusion :",
-   "ar": "نضاعف كتلة الجليد بنفس الموقد.\nالمستوى الثابت للانصهار:",
+   "q": "On double la masse de glace, avec le même feu.\nLe palier de fusion :",
+   "ar": "نضاعف كتلة الجليد بنفس النار.\nالمستوى الثابت للانصهار:",
    "options": [
     [
      "reste à 0 °C mais dure plus longtemps",
@@ -875,8 +879,8 @@ const SPEC = {
    ]
   },
   {
-   "q": "Pendant l'ébullition, le réchaud continue de chauffer.\nCette énergie sert à :",
-   "ar": "أثناء الغليان يستمر الموقد في التسخين.\nهذه الطاقة تُستعمل في:",
+   "q": "Pendant l'ébullition, le feu reste allumé.\nCette chaleur sert à :",
+   "ar": "أثناء الغليان تبقى النار مشتعلة.\nهذه الحرارة تُستعمل في:",
    "options": [
     [
      "transformer l'eau liquide en vapeur",
@@ -887,7 +891,7 @@ const SPEC = {
      "feu"
     ],
     [
-     "rien : l'eau ne reçoit plus d'énergie",
+     "rien : l'eau ne reçoit plus de chaleur",
      "stop"
     ]
    ]

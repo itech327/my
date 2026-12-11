@@ -571,9 +571,13 @@ const SPEC = {
    "fr": "Un dénominateur plus grand ne veut pas dire une fraction plus grande : 4/8 est égal à 1/2, les parts sont simplement plus petites.",
    "ar": "مقام أكبر لا يعني كسرا أكبر: 4/8 يساوي 1/2، الأجزاء فقط أصغر."
   },
-  "divise_mal": {
-   "fr": "Pour simplifier, on divise le numérateur et le dénominateur par un même diviseur commun.",
-   "ar": "للاختزال نقسم البسط والمقام على نفس القاسم المشترك."
+  "petites_parts": {
+   "fr": "Des parts plus grandes mais moins nombreuses peuvent faire la même quantité : 2/4 et 4/8 représentent la même part.",
+   "ar": "أجزاء أكبر لكن أقل عددا قد تعطي نفس الكمية: 2/4 و4/8 نفس الجزء."
+  },
+  "simplifie_pas_assez": {
+   "fr": "Simplifier « au maximum », c'est diviser par le plus grand diviseur commun : 6/9 se simplifie encore par 3 en 2/3.",
+   "ar": "الاختزال إلى أقصى حد يعني القسمة على أكبر قاسم مشترك: 6/9 يُختزل أيضا إلى 2/3."
   }
  },
  "hook": {
@@ -598,7 +602,7 @@ const SPEC = {
     ],
     [
      "Adam, ses parts sont plus grandes",
-     "grand_denom"
+     "petites_parts"
     ]
    ]
   },
@@ -629,7 +633,7 @@ const SPEC = {
    "inputs": [
     {
      "id": "n",
-     "label": "Parts mangées n",
+     "label": "Parts mangées n (au plus d)",
      "min": 1,
      "max": 6,
      "step": 1,
@@ -655,8 +659,8 @@ const SPEC = {
    "outputs": [
     {
      "id": "N",
-     "label": "Nouveau numérateur n × k",
-     "expr": "n*k",
+     "label": "Nouveau numérateur",
+     "expr": "min(n, d)*k",
      "digits": 0
     },
     {
@@ -669,7 +673,7 @@ const SPEC = {
      "id": "part",
      "label": "Part du msemen",
      "unit": "%",
-     "expr": "100*n/d",
+     "expr": "100*min(n, d)/d",
      "digits": 1
     }
    ],
@@ -711,7 +715,7 @@ const SPEC = {
    "coupe",
    "nora"
   ],
-  "note": "La part du msemen est n ÷ d, recalculée à chaque mouvement. Couper chaque part en k multiplie le nombre de parts mangées et le nombre de parts en tout par k : la part ne change pas."
+  "note": "La part du msemen est n ÷ d, recalculée à chaque mouvement. Couper chaque part en k multiplie le nombre de parts mangées et le nombre de parts en tout par k : la part ne change pas. Si n dépasse d, on garde n = d : on ne mange pas plus qu'un msemen."
  },
  "rule": {
   "blocks": [
@@ -847,7 +851,7 @@ const SPEC = {
     "traps": [
      [
       "D - N + a",
-      "divise_mal"
+      "ajoute"
      ],
      [
       "D",
@@ -877,8 +881,8 @@ const SPEC = {
    ]
   },
   {
-   "q": "Un gâteau est coupé en 10 parts ; on en mange 5. Une autre fois, coupé en 2 parts, on en mange 1.\nLa quantité mangée :",
-   "ar": "كعكة مقطعة إلى 10 أجزاء أُكل منها 5. ومرة أخرى مقطعة إلى جزأين أُكل منه 1.\nالكمية المأكولة:",
+   "q": "Un gâteau coupé en 10 parts : on en mange 5.\nUn autre gâteau pareil, coupé en 2 parts : on en mange 1.\nLa quantité mangée :",
+   "ar": "كعكة مقطعة إلى 10 أجزاء أُكل منها 5.\nكعكة مماثلة مقطعة إلى جزأين أُكل منها 1.\nالكمية المأكولة:",
    "options": [
     [
      "est la même",
@@ -890,13 +894,13 @@ const SPEC = {
     ],
     [
      "est plus petite avec 5 parts",
-     "grand_denom"
+     "petites_parts"
     ]
    ]
   },
   {
-   "q": "On simplifie 12/18 au maximum. On obtient :",
-   "ar": "نختزل 12/18 إلى أقصى حد. نحصل على:",
+   "q": "On simplifie 12/18 au maximum.\nOn obtient :",
+   "ar": "نختزل 12/18 إلى أقصى حد.\nنحصل على:",
    "options": [
     [
      "2/3",
@@ -904,7 +908,7 @@ const SPEC = {
     ],
     [
      "6/9",
-     "divise_mal"
+     "simplifie_pas_assez"
     ],
     [
      "10/16",
