@@ -1,0 +1,345 @@
+{
+ "meta": {
+  "kicker": "Mathématiques · 3e année collège · Le concept en main",
+  "title": "Les identités remarquables",
+  "titleAr": "المتطابقات الهامة",
+  "short": "Identités remarquables",
+  "classes": [
+   "3APIC"
+  ],
+  "footer": "Textes et valeurs originaux. Non relu par un professeur de mathématiques."
+ },
+ "misconceptions": {
+  "carre_somme": {
+   "fr": "Le carré d'une somme n'est pas la somme des carrés : (a + b)² = a² + 2ab + b². Il ne faut pas oublier le double produit 2ab.",
+   "ar": "مربع مجموع ليس مجموع المربعين: (a + b)² = a² + 2ab + b². لا ننسى ضعف الجداء 2ab."
+  },
+  "double": {
+   "fr": "Le terme du milieu est le double produit 2ab, pas ab : il y a deux rectangles de côtés a et b.",
+   "ar": "الحد الأوسط هو ضعف الجداء 2ab وليس ab: هناك مستطيلان بعداهما a و b."
+  },
+  "signe": {
+   "fr": "(a − b)² = a² − 2ab + b² : seul le double produit est négatif, b² reste positif.",
+   "ar": "(a − b)² = a² − 2ab + b²: ضعف الجداء وحده سالب، و b² يبقى موجبا."
+  },
+  "produit": {
+   "fr": "(a + b)(a − b) = a² − b² : les deux doubles produits s'annulent, et le signe moins reste devant b².",
+   "ar": "(a + b)(a − b) = a² − b²: ضعفا الجداء يحذف أحدهما الآخر."
+  },
+  "coef": {
+   "fr": "Le carré porte sur tout le terme : (3x)² = 3x × 3x = 9x², pas 3x².",
+   "ar": "المربع يشمل الحد كله: (3x)² = 9x² وليس 3x²."
+  }
+ },
+ "hook": {
+  "title": "Le zellige qui manque",
+  "text": "Une cour carrée de 5 m de côté est couverte de zellige. On agrandit la cour : 7 m de côté.\nKarim dit : « 5² + 2² = 29 m², il faut 29 m² de zellige en tout. » Le carreleur répond : « Non, il en faut 49. »\nQui a raison, et d'où viennent les mètres carrés qui manquent ?",
+  "ar": "ساحة مربعة طول ضلعها 5 m مغطاة بالزليج. نوسعها إلى 7 m.\nقال كريم: 5² + 2² = 29 m². وقال المبلّط: بل 49.\nمن المحق، ومن أين تأتي الأمتار المربعة الناقصة؟",
+  "audio": "audio/maths-3ac-identites-remarquables-question.mp3",
+  "audioText": "واحد الساحة مربعة، الضلع ديالها خمسة ميترو، مغطية بالزليج. كبّرناها ولّى الضلع سبعة ميترو. كريم قال: خمسة مربع زايد جوج مربع، تسعة وعشرين ميترو مربع. والزلايجي قال: لا، خاصنا تسعة وربعين. شكون اللي عندو الحق؟ ومنين جاو الميترات اللي ناقصين؟ دير التوقع ديالك."
+ },
+ "predict": [
+  {
+   "q": "(5 + 2)² est égal à :",
+   "ar": "(5 + 2)² يساوي:",
+   "options": [
+    [
+     "49",
+     ""
+    ],
+    [
+     "29, c'est 5² + 2²",
+     "carre_somme"
+    ],
+    [
+     "39, c'est 5² + 5 × 2 + 2²",
+     "double"
+    ]
+   ]
+  },
+  {
+   "q": "(x + 3)² est égal à :",
+   "ar": "(x + 3)² يساوي:",
+   "options": [
+    [
+     "x² + 6x + 9",
+     ""
+    ],
+    [
+     "x² + 9",
+     "carre_somme"
+    ],
+    [
+     "x² + 3x + 9",
+     "double"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "Le carré et ses morceaux",
+  "intro": "Choisis a et b. La machine calcule (a + b)², puis a² + 2ab + b², puis le calcul faux a² + b². Avec b négatif, (a + b)² devient le carré d'une différence.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "a",
+     "label": "Nombre a",
+     "min": 1,
+     "max": 9,
+     "step": 1,
+     "value": 5
+    },
+    {
+     "id": "b",
+     "label": "Nombre b",
+     "min": -5,
+     "max": 6,
+     "step": 1,
+     "value": 2
+    }
+   ],
+   "outputs": [
+    {
+     "id": "L",
+     "label": "(a + b)²",
+     "expr": "(a+b)^2",
+     "digits": 0
+    },
+    {
+     "id": "R",
+     "label": "a² + 2ab + b²",
+     "expr": "a^2+2*a*b+b^2",
+     "digits": 0
+    },
+    {
+     "id": "T",
+     "label": "a² + b² (piège)",
+     "expr": "a^2+b^2",
+     "digits": 0
+    },
+    {
+     "id": "D",
+     "label": "ce qui manque au piège : 2ab",
+     "expr": "2*a*b",
+     "digits": 0
+    }
+   ]
+  },
+  "missions": [
+   {
+    "id": "egal",
+    "type": "valeurs",
+    "input": "a",
+    "values": [
+     2,
+     5,
+     8
+    ],
+    "when": "b == 3",
+    "text": "Avec b = 3, essaie a = 2, 5 puis 8. Les deux premières lignes sont-elles toujours égales ? Et le piège ?"
+   },
+   {
+    "id": "negatif",
+    "type": "condition",
+    "expr": "b < 0",
+    "text": "Mets b négatif : c'est le carré d'une différence. Quel est le signe du double produit ?"
+   },
+   {
+    "id": "zero",
+    "type": "condition",
+    "expr": "b == 0",
+    "text": "Mets b = 0. Pourquoi le piège devient-il juste ?"
+   }
+  ],
+  "required": [
+   "egal",
+   "negatif"
+  ],
+  "note": "Les trois lignes sont recalculées à chaque mouvement. L'écart entre (a + b)² et le piège vaut toujours 2ab."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "(a + b)² = a² + 2ab + b²",
+    "text": "Le carré d'une somme : le carré du premier, plus le double produit, plus le carré du second.",
+    "ar": "مربع مجموع: مربع الأول زائد ضعف الجداء زائد مربع الثاني."
+   },
+   {
+    "formula": "(a − b)² = a² − 2ab + b²",
+    "text": "Le carré d'une différence : seul le double produit change de signe.",
+    "ar": "مربع فرق: ضعف الجداء وحده يتغير إشارته."
+   },
+   {
+    "formula": "(a + b)(a − b) = a² − b²",
+    "text": "Le produit d'une somme par une différence : les doubles produits s'annulent.",
+    "ar": "جداء مجموع في فرق: يبقى فرق المربعين."
+   }
+  ],
+  "seen": "avec a = 5 et b = 2, (a + b)² = 49 et a² + 2ab + b² = 49, mais le piège donne 29 : il manque 2ab = 20. Avec b = 0, il ne manque rien, car 2ab = 0.",
+  "audio": "audio/maths-3ac-identites-remarquables-regle.mp3",
+  "audioText": "القاعدة هي: آ زائد بي الكلّ أس اثنان، كيساوي آ أس اثنان، زائد جوج آ بي، زائد بي أس اثنان. ماشي غير آ أس اثنان زائد بي أس اثنان: كاين جوج مستطيلات فالوسط. وآ ناقص بي الكلّ أس اثنان، غير الحد ديال الوسط اللي كيولي ناقص. وآ زائد بي، ضرب آ ناقص بي، كيعطي آ أس اثنان ناقص بي أس اثنان."
+ },
+ "proof": {
+  "title": "Pourquoi le double produit ?",
+  "firstIsFormula": true,
+  "paras": [
+   "(a + b)² = a² + ab + ab + b²",
+   "Découpe un carré de côté a + b : on y trouve un carré de côté a, un carré de côté b, et deux rectangles de côtés a et b. Pour la cour de Karim : 25 m² + 4 m² + 10 m² + 10 m² = 49 m². Ses 20 m² manquants sont les deux bandes le long des bords."
+  ],
+  "ar": "مربع ضلعه a + b يتكون من مربع ضلعه a ومربع ضلعه b ومستطيلين بعداهما a و b، ولهذا يظهر 2ab."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "b",
+      "pick 3 4 5 6 7 8 9"
+     ],
+     [
+      "bb",
+      "b*b"
+     ]
+    ],
+    "q": "Développe : (x + {b:0})² = x² + □x + {bb:0}.\nQuel nombre faut-il écrire à la place du carré ?",
+    "unit": " ",
+    "answer": "2*b",
+    "digits": 0,
+    "traps": [
+     [
+      "b",
+      "double"
+     ],
+     [
+      "0",
+      "carre_somme"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "a",
+      "pick 3 4 5"
+     ],
+     [
+      "b",
+      "pick 2 5 7"
+     ],
+     [
+      "aa",
+      "a*a"
+     ],
+     [
+      "bb",
+      "b*b"
+     ]
+    ],
+    "q": "Développe : ({a:0}x − {b:0})² = {aa:0}x² − □x + {bb:0}.\nQuel nombre faut-il écrire à la place du carré ?",
+    "unit": " ",
+    "answer": "2*a*b",
+    "digits": 0,
+    "traps": [
+     [
+      "a*b",
+      "double"
+     ],
+     [
+      "2*b",
+      "coef"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "s",
+      "pick 60 80 100"
+     ],
+     [
+      "d",
+      "pick 2 4 6 8"
+     ],
+     [
+      "p",
+      "(s+d)/2"
+     ],
+     [
+      "q",
+      "(s-d)/2"
+     ]
+    ],
+    "q": "Calcule {p:0}² − {q:0}² sans calculatrice, avec (a + b)(a − b) = a² − b².",
+    "unit": " ",
+    "answer": "s*d",
+    "digits": 0,
+    "traps": [
+     [
+      "d^2",
+      "produit"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "(x − 5)² est égal à :",
+   "ar": "(x − 5)² يساوي:",
+   "options": [
+    [
+     "x² − 10x + 25",
+     ""
+    ],
+    [
+     "x² − 25",
+     "signe"
+    ],
+    [
+     "x² + 25",
+     "carre_somme"
+    ]
+   ]
+  },
+  {
+   "q": "(x + 4)(x − 4) est égal à :",
+   "ar": "(x + 4)(x − 4) يساوي:",
+   "options": [
+    [
+     "x² − 16",
+     ""
+    ],
+    [
+     "x² + 16",
+     "produit"
+    ],
+    [
+     "x² − 8x + 16",
+     "produit"
+    ]
+   ]
+  },
+  {
+   "q": "(3x)² est égal à :",
+   "ar": "(3x)² يساوي:",
+   "options": [
+    [
+     "9x²",
+     ""
+    ],
+    [
+     "3x²",
+     "coef"
+    ],
+    [
+     "6x²",
+     "coef"
+    ]
+   ]
+  }
+ ]
+}

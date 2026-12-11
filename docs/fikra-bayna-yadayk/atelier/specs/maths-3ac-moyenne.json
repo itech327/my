@@ -1,0 +1,386 @@
+{
+ "meta": {
+  "kicker": "Mathématiques · 3e année collège · Statistiques · Le concept en main",
+  "title": "La moyenne d'une série statistique",
+  "titleAr": "المعدل الحسابي لمتسلسلة إحصائية",
+  "short": "Moyenne",
+  "classes": [
+   "3APIC"
+  ],
+  "footer": "Textes et valeurs originaux ; données inventées. Non relu par un professeur de mathématiques."
+ },
+ "misconceptions": {
+  "moyenne_simple": {
+   "fr": "On ne fait pas la moyenne des valeurs seules : chaque valeur compte autant de fois que son effectif.",
+   "ar": "لا نحسب معدل القيم وحدها: كل قيمة تُحسب بعدد مرات تكرارها (الحصيص)."
+  },
+  "divise_valeurs": {
+   "fr": "On divise par l'effectif total (le nombre d'individus), pas par le nombre de valeurs différentes.",
+   "ar": "نقسم على الحصيص الإجمالي، وليس على عدد القيم المختلفة."
+  },
+  "mode_moyenne": {
+   "fr": "La valeur la plus fréquente s'appelle le mode. Ce n'est pas la moyenne.",
+   "ar": "القيمة الأكثر تكرارا هي المنوال، وليست المعدل."
+  },
+  "extreme": {
+   "fr": "Une seule valeur très grande ou très petite suffit à déplacer la moyenne. Une valeur égale à la moyenne, elle, ne la change pas.",
+   "ar": "قيمة واحدة كبيرة جدا أو صغيرة جدا تكفي لتغيير المعدل."
+  },
+  "inverse_moy": {
+   "fr": "Pour retrouver une valeur, on part de la somme totale : moyenne × nombre de valeurs.",
+   "ar": "لإيجاد قيمة ناقصة ننطلق من المجموع: المعدل × عدد القيم."
+  }
+ },
+ "hook": {
+  "title": "Les heures d'écran du samedi",
+  "text": "On a demandé à 20 élèves combien d'heures ils passent sur leur téléphone le samedi : 1 h pour 2 élèves, 2 h pour 5 élèves, 3 h pour 8 élèves, 6 h pour 5 élèves.\nYassine calcule : (1 + 2 + 3 + 6) ÷ 4 = 3 h en moyenne.\nA-t-il raison ?",
+  "ar": "سألنا 20 تلميذا كم ساعة يقضون على الهاتف يوم السبت: 1 h لتلميذين، 2 h لـ 5، 3 h لـ 8، 6 h لـ 5.\nحسب ياسين: (1 + 2 + 3 + 6) ÷ 4 = 3 h كمعدل.\nهل هو محق؟",
+  "audio": "audio/maths-3ac-moyenne-question.mp3",
+  "audioText": "سولنا عشرين تلميذ: شحال من ساعة كدوزو فالتيليفون نهار السبت؟ جوج قالو ساعة، خمسة قالو جوج سوايع، تمنية قالو تلت سوايع، وخمسة قالو ستة سوايع. ياسين جمع واحد وجوج وتلاتة وستة، وقسم على ربعة، وقال: المعدل تلت سوايع. واش عندو الحق؟ دير التوقع ديالك."
+ },
+ "predict": [
+  {
+   "q": "La vraie moyenne des 20 élèves est :",
+   "ar": "المعدل الحقيقي للتلاميذ العشرين هو:",
+   "options": [
+    [
+     "plus de 3 h : 6 h compte pour 5 élèves, 1 h pour 2 seulement",
+     ""
+    ],
+    [
+     "3 h : Yassine a raison",
+     "moyenne_simple"
+    ],
+    [
+     "3 h, car c'est la réponse la plus fréquente",
+     "mode_moyenne"
+    ]
+   ]
+  },
+  {
+   "q": "Un 21e élève répond 12 h. La moyenne :",
+   "ar": "تلميذ رقم 21 أجاب 12 h. المعدل:",
+   "options": [
+    [
+     "augmente",
+     ""
+    ],
+    [
+     "ne change pas : un seul élève ne compte pas",
+     "extreme"
+    ],
+    [
+     "ne change pas : 3 h reste la réponse la plus fréquente",
+     "mode_moyenne"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "Le tableau des effectifs",
+  "intro": "Change le nombre d'élèves (l'effectif) de chaque réponse. La machine calcule l'effectif total, la somme des heures de tous les élèves et la moyenne.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "n1",
+     "label": "Élèves qui répondent 1 h",
+     "min": 1,
+     "max": 10,
+     "step": 1,
+     "value": 2
+    },
+    {
+     "id": "n2",
+     "label": "Élèves qui répondent 2 h",
+     "min": 1,
+     "max": 10,
+     "step": 1,
+     "value": 5
+    },
+    {
+     "id": "n3",
+     "label": "Élèves qui répondent 3 h",
+     "min": 1,
+     "max": 10,
+     "step": 1,
+     "value": 8
+    },
+    {
+     "id": "n4",
+     "label": "Élèves qui répondent 6 h",
+     "min": 1,
+     "max": 10,
+     "step": 1,
+     "value": 5
+    }
+   ],
+   "outputs": [
+    {
+     "id": "N",
+     "label": "Effectif total",
+     "expr": "n1+n2+n3+n4",
+     "digits": 0
+    },
+    {
+     "id": "S",
+     "label": "Somme des heures",
+     "unit": "h",
+     "expr": "1*n1+2*n2+3*n3+6*n4",
+     "digits": 0
+    },
+    {
+     "id": "M",
+     "label": "Moyenne",
+     "unit": "h",
+     "expr": "(1*n1+2*n2+3*n3+6*n4)/(n1+n2+n3+n4)",
+     "digits": 2
+    },
+    {
+     "id": "Y",
+     "label": "Calcul de Yassine (piège)",
+     "unit": "h",
+     "expr": "(1+2+3+6)/4",
+     "digits": 2
+    }
+   ],
+   "bars": [
+    {
+     "id": "M",
+     "label": "Moyenne, sur une échelle de 0 à 6 h",
+     "max": 6
+    }
+   ]
+  },
+  "missions": [
+   {
+    "id": "egaux",
+    "type": "condition",
+    "expr": "n1 == n2 && n2 == n3 && n3 == n4",
+    "text": "Donne le même effectif aux quatre réponses. Compare la moyenne au calcul de Yassine."
+   },
+   {
+    "id": "six",
+    "type": "valeurs",
+    "input": "n4",
+    "values": [
+     1,
+     5,
+     10
+    ],
+    "text": "Change seulement le nombre d'élèves qui répondent 6 h : 1, 5 puis 10. Que fait la moyenne ?"
+   },
+   {
+    "id": "deux",
+    "type": "condition",
+    "expr": "abs(M - 2) < 0.001",
+    "text": "Défi : trouve des effectifs qui donnent une moyenne de 2 h exactement."
+   }
+  ],
+  "required": [
+   "egaux",
+   "six"
+  ],
+  "note": "Moyenne = (1 × n₁ + 2 × n₂ + 3 × n₃ + 6 × n₄) ÷ (n₁ + n₂ + n₃ + n₄), recalculée à chaque mouvement. Le calcul de Yassine ne change jamais : il ignore les effectifs."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "moyenne = (x₁n₁ + x₂n₂ + … ) ÷ (n₁ + n₂ + …)",
+    "text": "On multiplie chaque valeur par son effectif, on additionne, puis on divise par l'effectif total.",
+    "ar": "نضرب كل قيمة في حصيصها، ثم نجمع، ثم نقسم على الحصيص الإجمالي."
+   },
+   {
+    "formula": "effectifs égaux ⇒ moyenne des valeurs",
+    "text": "Le calcul de Yassine n'est juste que si toutes les valeurs ont le même effectif.",
+    "ar": "حساب ياسين صحيح فقط إذا كان لكل القيم نفس الحصيص."
+   },
+   {
+    "formula": "mode ≠ moyenne",
+    "text": "La valeur la plus fréquente est le mode. La moyenne bouge dès qu'une valeur ou un effectif change, surtout pour les valeurs éloignées.",
+    "ar": "القيمة الأكثر تكرارا هي المنوال. والمعدل يتغير كلما تغيرت قيمة أو حصيص."
+   }
+  ],
+  "seen": "avec 2, 5, 8 et 5 élèves, la somme vaut 66 h pour 20 élèves : la moyenne est 3,3 h, pas 3 h. Avec des effectifs égaux, la moyenne vaut 3 h comme chez Yassine. Plus il y a d'élèves à 6 h, plus la moyenne monte.",
+  "audio": "audio/maths-3ac-moyenne-regle.mp3",
+  "audioText": "القاعدة هي: باش نحسبو المعدل، كنضربو كل قيمة فعدد التلاميذ اللي جاوبو بيها، كنجمعو كلشي، ومن بعد كنقسمو على العدد الكامل ديال التلاميذ. هنا: ستة وستين ساعة على عشرين تلميذ، يعني تلت سوايع وتلت أعشار. الحساب ديال ياسين ما كيصدقش غير إلا كان نفس العدد ديال التلاميذ فكل جواب. والجواب اللي تكرر كتر، سميتو المنوال، ماشي هو المعدل."
+ },
+ "proof": {
+  "title": "Pourquoi multiplier par l'effectif ?",
+  "firstIsFormula": true,
+  "paras": [
+   "1 + 1 + 2 + 2 + 2 + 2 + 2 + 3 + … = 1 × 2 + 2 × 5 + 3 × 8 + 6 × 5",
+   "La moyenne, c'est le partage égal : on met en commun les heures de tous les élèves, puis on les répartit entre eux. Chaque élève apporte ses heures une fois ; regrouper les élèves qui ont la même réponse revient à multiplier la valeur par l'effectif. On divise ensuite par le nombre d'élèves, 20, et non par le nombre de réponses différentes, 4."
+  ],
+  "ar": "المعدل هو تقسيم بالتساوي: نجمع ساعات كل التلاميذ ثم نوزعها عليهم. تجميع التلاميذ ذوي الجواب نفسه يعني ضرب القيمة في الحصيص، ثم نقسم على عدد التلاميذ."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "v1",
+      "pick 8 10"
+     ],
+     [
+      "v2",
+      "pick 16 18"
+     ],
+     [
+      "a",
+      "pick 1 2 3"
+     ],
+     [
+      "b",
+      "pick 5 6 7 8"
+     ]
+    ],
+    "q": "Dans un groupe, {a:0} élèves ont obtenu {v1:0} et {b:0} élèves ont obtenu {v2:0}.\nQuelle est la note moyenne du groupe ?",
+    "unit": " ",
+    "answer": "(a*v1+b*v2)/(a+b)",
+    "digits": 2,
+    "traps": [
+     [
+      "(v1+v2)/2",
+      "moyenne_simple"
+     ],
+     [
+      "(a*v1+b*v2)/2",
+      "divise_valeurs"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "a",
+      "pick 6 8"
+     ],
+     [
+      "b",
+      "pick 5 7"
+     ],
+     [
+      "c",
+      "pick 3 4"
+     ],
+     [
+      "d",
+      "pick 1 2"
+     ]
+    ],
+    "q": "Buts marqués par une équipe de quartier sur une saison : 0 but lors de {a:0} matchs, 1 but lors de {b:0} matchs, 2 buts lors de {c:0} matchs, 3 buts lors de {d:0} matchs.\nQuel est le nombre moyen de buts par match ?",
+    "unit": "buts",
+    "answer": "(b+2*c+3*d)/(a+b+c+d)",
+    "digits": 2,
+    "traps": [
+     [
+      "1.5",
+      "moyenne_simple"
+     ],
+     [
+      "(b+2*c+3*d)/4",
+      "divise_valeurs"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "x",
+      "pick 9 10 11"
+     ],
+     [
+      "y",
+      "pick 12 13"
+     ],
+     [
+      "z",
+      "pick 14 15"
+     ],
+     [
+      "w",
+      "pick 6 7 18 19"
+     ],
+     [
+      "m",
+      "(x+y+z+w)/4"
+     ]
+    ],
+    "q": "La moyenne de quatre notes est {m:2}. Trois de ces notes sont {x:0}, {y:0} et {z:0}.\nQuelle est la quatrième note ?",
+    "unit": " ",
+    "answer": "w",
+    "digits": 0,
+    "traps": [
+     [
+      "m",
+      "inverse_moy"
+     ],
+     [
+      "3*m-x-y-z",
+      "inverse_moy"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "1 élève dort 10 h, 9 élèves dorment 8 h.\nLa durée moyenne de sommeil est :",
+   "ar": "تلميذ واحد ينام 10 h و 9 تلاميذ ينامون 8 h.\nمتوسط مدة النوم هو:",
+   "options": [
+    [
+     "8,2 h",
+     ""
+    ],
+    [
+     "9 h",
+     "moyenne_simple"
+    ],
+    [
+     "8 h, la durée la plus fréquente",
+     "mode_moyenne"
+    ]
+   ]
+  },
+  {
+   "q": "La moyenne de 5 nombres est 12. Leur somme vaut :",
+   "ar": "معدل 5 أعداد هو 12. مجموعها يساوي:",
+   "options": [
+    [
+     "60",
+     ""
+    ],
+    [
+     "12",
+     "inverse_moy"
+    ],
+    [
+     "2,4",
+     "inverse_moy"
+    ]
+   ]
+  },
+  {
+   "q": "On ajoute à une série une valeur égale à sa moyenne. La moyenne :",
+   "ar": "نضيف إلى متسلسلة قيمة تساوي معدلها. المعدل:",
+   "options": [
+    [
+     "ne change pas",
+     ""
+    ],
+    [
+     "augmente, car il y a une valeur de plus",
+     "extreme"
+    ],
+    [
+     "diminue, car on divise par un nombre plus grand",
+     "extreme"
+    ]
+   ]
+  }
+ ]
+}
