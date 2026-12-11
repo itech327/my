@@ -15,6 +15,7 @@
   .row::-webkit-scrollbar{display:none}
   .chip,.btn{flex:none;font:700 15px "Noto Naskh Arabic","Geeza Pro",Arial,sans-serif;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:6px 12px;min-height:44px;box-shadow:2px 2px 0 rgba(0,0,0,.3);cursor:pointer;white-space:nowrap}
   .chip.on{background:var(--ink);color:var(--paper)}
+  .chip.voice.on{background:var(--blue);border-color:var(--blue);color:#fff}
   .sub .chip{font-size:14px;min-height:44px;padding:4px 10px;border-width:1.5px}
   .btn.acc{background:var(--red);border-color:var(--red);color:#fff}
   .chip:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -77,6 +78,7 @@ window.addEventListener('error', e => { if (window.__noWebGL) return; const el =
    2D plane: x to the right, z toward the reader.
    ========================================================= */
 const PAGE_Y = 1.2;
+const VOICE = { q: { audio: 'audio/maths-2ac-symetrie-axiale-3d-question.mp3', text: "شوف المثلث وصورتو فالمرآة. إلا حرّكتي المحور، فين غادي تمشي الصورة؟ والأطوال، واش غادي تبقى كيف هي؟ دير التوقع ديالك." }, r: { audio: 'audio/maths-2ac-symetrie-axiale-3d-regle.mp3', text: "القاعدة هي: النقطة وصورتها كيكونو على نفس البعد من المحور، والمحور هو واسط القطعة اللي كتجمعهم. والتماثل المحوري كيحافظ على الأطوال والزوايا والمساحات، ولكن كيقلب الاتجاه." } };
 const RECT = { x0: 2, x1: 19, z0: -11.5, z1: 5.5 };
 const P0 = new THREE.Vector2(11, -3);          // a grid node on the axis (d)
 const H_SHAPE = 0.3, Y0 = PAGE_Y + 0.01, YA = Y0 + H_SHAPE / 2;
@@ -708,6 +710,17 @@ const noticeEl = document.getElementById('notice'); let lastNotice = '';
 function notice(t) { const h = `<b>${tr('لاحظ: ', 'Observe : ')}</b>` + t; if (h !== lastNotice) { noticeEl.innerHTML = h; lastNotice = h; } }
 const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+/* Darija voice: one clip for the question (first mode), one for the rule (other modes) */
+let player = null;
+function playVoice() {
+  const b = document.getElementById('voice'), src = (S.mode === 'tri' ? VOICE.q : VOICE.r).audio;
+  if (player && !player.paused) { player.pause(); return; }
+  player = new Audio(src); b.classList.add('on');
+  player.onended = player.onpause = () => b.classList.remove('on');
+  player.onerror = () => { b.classList.remove('on'); notice(tr('الملف الصوتي غير موجود بجانب الصفحة.', 'Fichier audio introuvable à côté de la page.')); };
+  player.play().catch(() => b.classList.remove('on'));
+}
+
 const MODE_LIST = [['tri', 'المثلث', 'Triangle'], ['pred', "توقّع A'", "Prédire A'"], ['shp', 'أشكال', 'Figures'], ['med', 'الواسط', 'Médiatrice'], ['axes', 'محاور التماثل', 'Axes de symétrie'], ['con', 'الإنشاء', 'Construction']];
 const SHP_LIST = [['seg', 'قطعة', 'Segment'], ['line', 'مستقيم', 'Droite'], ['circle', 'دائرة', 'Cercle'], ['angle', 'زاوية', 'Angle']];
 const FIG_LIST = [['square', 'مربع', 'Carré', 4], ['rect', 'مستطيل', 'Rectangle', 2], ['equi', 'مثلث متساوي الأضلاع', 'Triangle équilatéral', 3], ['iso', 'مثلث متساوي الساقين', 'Triangle isocèle', 1], ['para', 'متوازي الأضلاع', 'Parallélogramme', 0], ['hex', 'سداسي منتظم', 'Hexagone régulier', 6], ['circle', 'دائرة', 'Cercle', Infinity]];
@@ -716,10 +729,12 @@ function buildHUD() {
   document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
   const modes = document.getElementById('modes');
   modes.innerHTML = MODE_LIST.map(([k, a, f]) => `<button class="chip${S.mode === k ? ' on' : ''}" data-m="${k}">${esc(tr(a, f))}</button>`).join('')
+    + `<button class="chip voice" id="voice" aria-label="${tr('استمع بالدارجة', 'Écouter en darija')}">🔊 ${tr('استمع', 'Écouter')}</button>`
     + `<button class="chip" id="lang">${S.lang === 'ar' ? 'Français' : 'العربية'}</button><button class="chip" id="reset">${tr('إعادة', 'Réinitialiser')}</button>`;
   modes.querySelectorAll('[data-m]').forEach(b => b.onclick = () => setMode(b.dataset.m));
   document.getElementById('lang').onclick = () => { S.lang = S.lang === 'ar' ? 'fr' : 'ar'; refreshPages(); buildHUD(); cards.forEach(c => c.key = ''); };
   document.getElementById('reset').onclick = () => { const m = S.mode, l = S.lang; initState(); S.mode = m; S.lang = l; MODES[m].enter && MODES[m].enter(); buildHUD(); startIntro(); };
+  document.getElementById('voice').onclick = playVoice;
   const subs = document.getElementById('subs');
   const list = S.mode === 'shp' ? SHP_LIST : S.mode === 'axes' ? FIG_LIST : null, cur = S.mode === 'shp' ? S.shp.kind : S.fig.kind;
   subs.innerHTML = list ? list.map(([k, a, f]) => `<button class="chip${cur === k ? ' on' : ''}" data-k="${k}">${esc(tr(a, f))}</button>`).join('') : '';

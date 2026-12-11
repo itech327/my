@@ -15,6 +15,7 @@ Files (GitHub `itech327/my`, branch `skills`, folder `skills/fikra-lesson/`):
 - `spec/fikra-spec.js`, `tools/build_spec.py`, `examples/specs/*.json`: the second route, a lesson from a JSON spec with no code (section 2b).
 - `tools/build_atelier.py` and `spec/atelier-src.html`: the teacher atelier, one HTML page to fill a spec, check it and preview the lesson.
 - `tools/flow_test.py`: the test every lesson must pass before delivery.
+- `tools/check_audio_end.py`: after any new voice, transcribes the end of each clip with faster-whisper and compares it with `audioText` (or `text` in a 3D page's `VOICE`). Sada sometimes cuts the last words since 10 Dec 2026; a clip marked `CUT?` is regenerated. `--selftest` proves the check catches a 0,8 s cut.
 
 Use the 3D skill `pop-up-3d-lesson` instead only when the concept is spatial or needs several modes.
 
