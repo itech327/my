@@ -1,0 +1,378 @@
+{
+ "meta": {
+  "kicker": "Mathématiques · 1re année collège · Le concept en main",
+  "title": "Comparer des nombres décimaux",
+  "titleAr": "مقارنة الأعداد العشرية",
+  "short": "Nombres décimaux",
+  "classes": [
+   "1APIC"
+  ],
+  "footer": "Textes et valeurs originaux."
+ },
+ "misconceptions": {
+  "longueur": {
+   "fr": "Le nombre qui a le plus de chiffres après la virgule n'est pas forcément le plus grand : on compare d'abord les dixièmes, puis les centièmes.",
+   "ar": "العدد الذي له أرقام أكثر بعد الفاصلة ليس بالضرورة الأكبر: نقارن الأعشار أولا ثم الأجزاء من مائة."
+  },
+  "entier": {
+   "fr": "On ne compare pas la partie après la virgule comme un nombre entier : 0,3 = 0,30 et 30 centièmes dépassent 15 centièmes.",
+   "ar": "لا نقارن ما بعد الفاصلة كعدد صحيح: 0,3 = 0,30، و30 جزءا من مائة أكبر من 15."
+  },
+  "zero": {
+   "fr": "Un zéro à la fin de la partie décimale ne change pas le nombre : 2,5 = 2,50 = 2,500.",
+   "ar": "الصفر في آخر الجزء العشري لا يغيّر العدد: 2,5 = 2,50."
+  },
+  "virgule": {
+   "fr": "On compare d'abord les parties entières : 3,1 est plus grand que 2,99, même si 99 est plus grand que 1.",
+   "ar": "نقارن أولا الأجزاء الصحيحة: 3,1 أكبر من 2,99."
+  },
+  "ecart": {
+   "fr": "Pour l'écart, on soustrait le plus petit du plus grand en alignant les virgules (centièmes sous centièmes).",
+   "ar": "لحساب الفرق نطرح الأصغر من الأكبر مع محاذاة الفاصلتين."
+  }
+ },
+ "hook": {
+  "title": "Le saut le plus long",
+  "text": "Au saut en longueur, Yasmine saute 3,5 m et Hiba saute 3,45 m.\nHiba crie : « J'ai gagné, 45 c'est plus que 5 ! »\nA-t-elle raison ?",
+  "ar": "في القفز الطويل، قفزت ياسمين 3,5 m وقفزت هبة 3,45 m.\nصاحت هبة: «ربحت، 45 أكبر من 5!»\nهل هي محقة؟",
+  "audio": "audio/maths-1ac-nombres-decimaux-question.mp3",
+  "audioText": "فالقفز الطويل، ياسمين قفزات تلاتة متر ونص، وهبة قفزات تلاتة فاصلة خمسة وأربعين. هبة غوّتات: ربحت، حيت خمسة وأربعين كبر من خمسة! واش عندها الحق؟ دير التوقع ديالك."
+ },
+ "predict": [
+  {
+   "q": "Quel nombre est le plus grand ?\n3,5 ou 3,45",
+   "ar": "أي العددين أكبر؟\n3,5 أم 3,45",
+   "options": [
+    [
+     "3,5",
+     ""
+    ],
+    [
+     "3,45",
+     "longueur"
+    ],
+    [
+     "ils sont égaux",
+     "zero"
+    ]
+   ]
+  },
+  {
+   "q": "Quel nombre est le plus grand ?\n2,99 ou 3,1",
+   "ar": "أي العددين أكبر؟\n2,99 أم 3,1",
+   "options": [
+    [
+     "3,1",
+     ""
+    ],
+    [
+     "2,99",
+     "virgule"
+    ],
+    [
+     "on ne peut pas savoir",
+     "entier"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "Les deux sauts sur la règle",
+  "intro": "Construis deux longueurs A et B chiffre par chiffre : unités, dixièmes, centièmes. Les barres les montrent à la même échelle, et l'écart est recalculé à chaque mouvement.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "au",
+     "label": "A · unités",
+     "unit": "m",
+     "min": 0,
+     "max": 9,
+     "step": 1,
+     "value": 3
+    },
+    {
+     "id": "ad",
+     "label": "A · dixièmes",
+     "min": 0,
+     "max": 9,
+     "step": 1,
+     "value": 5
+    },
+    {
+     "id": "ac",
+     "label": "A · centièmes",
+     "min": 0,
+     "max": 9,
+     "step": 1,
+     "value": 0
+    },
+    {
+     "id": "bu",
+     "label": "B · unités",
+     "unit": "m",
+     "min": 0,
+     "max": 9,
+     "step": 1,
+     "value": 3
+    },
+    {
+     "id": "bd",
+     "label": "B · dixièmes",
+     "min": 0,
+     "max": 9,
+     "step": 1,
+     "value": 4
+    },
+    {
+     "id": "bc",
+     "label": "B · centièmes",
+     "min": 0,
+     "max": 9,
+     "step": 1,
+     "value": 5
+    }
+   ],
+   "outputs": [
+    {
+     "id": "A",
+     "label": "Longueur A",
+     "unit": "m",
+     "expr": "au + ad/10 + ac/100",
+     "digits": 2
+    },
+    {
+     "id": "B",
+     "label": "Longueur B",
+     "unit": "m",
+     "expr": "bu + bd/10 + bc/100",
+     "digits": 2
+    },
+    {
+     "id": "D",
+     "label": "Écart A − B",
+     "unit": "m",
+     "expr": "(100*au + 10*ad + ac - 100*bu - 10*bd - bc)/100",
+     "digits": 2
+    }
+   ],
+   "bars": [
+    {
+     "id": "A",
+     "label": "A, jusqu'à 10 m",
+     "max": 10
+    },
+    {
+     "id": "B",
+     "label": "B, jusqu'à 10 m",
+     "max": 10
+    }
+   ]
+  },
+  "missions": [
+   {
+    "id": "saut",
+    "type": "condition",
+    "expr": "au == 3 && ad == 5 && ac == 0 && bu == 3 && bd == 4 && bc == 5",
+    "text": "Garde A = 3,50 m (Yasmine) et B = 3,45 m (Hiba).\nRegarde les barres et l'écart : qui a sauté le plus loin ?"
+   },
+   {
+    "id": "virg",
+    "type": "condition",
+    "expr": "au == 2 && ad == 9 && ac == 9 && bu == 3 && bd == 1 && bc == 0",
+    "text": "Construis A = 2,99 et B = 3,1.\nLequel est le plus grand ?"
+   },
+   {
+    "id": "proche",
+    "type": "condition",
+    "expr": "100*au + 10*ad + ac - 100*bu - 10*bd - bc == 1",
+    "text": "Construis deux nombres différents dont l'écart A − B vaut exactement 0,01."
+   }
+  ],
+  "required": [
+   "saut",
+   "virg"
+  ],
+  "note": "A et B sont recalculés à chaque mouvement : unités + dixièmes ÷ 10 + centièmes ÷ 100. L'écart est calculé en centièmes, puis divisé par 100."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "parties entières d'abord",
+    "text": "Pour comparer deux nombres décimaux, on compare d'abord leurs parties entières. Si elles sont égales, on compare les dixièmes, puis les centièmes, puis les millièmes.",
+    "ar": "نقارن أولا الأجزاء الصحيحة، فإن تساوت نقارن الأعشار ثم الأجزاء من مائة."
+   },
+   {
+    "formula": "3,5 = 3,50 > 3,45",
+    "text": "On peut ajouter des zéros à la fin de la partie décimale sans changer le nombre. Avec le même nombre de chiffres après la virgule, la comparaison devient facile : 50 centièmes dépassent 45 centièmes.",
+    "ar": "يمكن إضافة أصفار في آخر الجزء العشري دون تغيير العدد، فتسهل المقارنة."
+   },
+   {
+    "formula": "plus de chiffres ≠ plus grand",
+    "text": "La longueur de l'écriture ne dit rien : 3,45 a plus de chiffres que 3,5 mais il est plus petit.",
+    "ar": "طول الكتابة لا يدل على شيء: 3,45 له أرقام أكثر من 3,5 لكنه أصغر."
+   }
+  ],
+  "seen": "Yasmine a sauté 3,50 m, Hiba 3,45 m : la barre de A dépasse de 0,05 m. Et 3,1 dépasse 2,99 de 0,11 : la partie entière décide d'abord.",
+  "audio": "audio/maths-1ac-nombres-decimaux-regle.mp3",
+  "audioText": "القاعدة هي: كنقارنو الجزء الصحيح الأول. إلا تساوا، كنقارنو الأعشار، ومن بعد الأجزاء من مية. والزيرو فالآخر ما كيبدل والو، تلاتة ونص هي تلاتة فاصلة خمسين. وعدد الأرقام بعد الفاصلة ما كيقول لينا شكون الكبير."
+ },
+ "proof": {
+  "title": "Pourquoi ajouter un zéro ?",
+  "firstIsFormula": true,
+  "paras": [
+   "3,5 = 3 + 5 dixièmes = 3 + 50 centièmes = 3,50",
+   "Un dixième, c'est dix centièmes : couper chaque dixième de mètre en dix morceaux ne change pas la longueur. En écrivant 3,5 sous la forme 3,50, on compte les deux longueurs en centièmes : 350 centièmes contre 345 centièmes, et la comparaison se fait comme pour des nombres entiers."
+  ],
+  "ar": "العُشر يساوي عشرة أجزاء من مائة، لذلك 3,5 = 3,50، ونقارن 350 جزءا من مائة بـ 345."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "u",
+      "pick 1 2 4 7"
+     ],
+     [
+      "d",
+      "pick 3 5 6 8"
+     ]
+    ],
+    "q": "Combien de centièmes y a-t-il dans {u:0},{d:0} ?",
+    "unit": "centièmes",
+    "answer": "u*100 + d*10",
+    "digits": 0,
+    "traps": [
+     [
+      "u*100 + d",
+      "zero"
+     ],
+     [
+      "u*10 + d",
+      "entier"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "u",
+      "pick 2 3 5 6"
+     ],
+     [
+      "c",
+      "pick 11 23 45 67 88"
+     ],
+     [
+      "w",
+      "u + 1"
+     ]
+    ],
+    "q": "Quel est le plus grand des deux nombres : {u:0},{c:0} ou {w:0},1 ?\nÉcris-le en centièmes.",
+    "unit": "centièmes",
+    "answer": "w*100 + 10",
+    "digits": 0,
+    "traps": [
+     [
+      "u*100 + c",
+      "virgule"
+     ],
+     [
+      "w*10 + 1",
+      "entier"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "u",
+      "pick 2 3 4 6"
+     ],
+     [
+      "d",
+      "pick 4 6 7 8"
+     ],
+     [
+      "k",
+      "pick 12 25 35"
+     ]
+    ],
+    "q": "Calcule l'écart entre {u:0},{d:0} et {u:0},{k:0}, en centièmes.\n(Soustrais le plus petit du plus grand.)",
+    "unit": "centièmes",
+    "answer": "abs(d*10 - k)",
+    "digits": 0,
+    "traps": [
+     [
+      "abs(d - k)",
+      "entier"
+     ],
+     [
+      "abs(d - k)*10",
+      "ecart"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "Range du plus petit au plus grand : 0,7 · 0,65 · 0,8",
+   "ar": "رتّب من الأصغر إلى الأكبر: 0,7 · 0,65 · 0,8",
+   "options": [
+    [
+     "0,65 < 0,7 < 0,8",
+     ""
+    ],
+    [
+     "0,7 < 0,8 < 0,65",
+     "longueur"
+    ],
+    [
+     "0,8 < 0,7 < 0,65",
+     "entier"
+    ]
+   ]
+  },
+  {
+   "q": "Quel nombre est égal à 4,2 ?",
+   "ar": "أي عدد يساوي 4,2؟",
+   "options": [
+    [
+     "4,20",
+     ""
+    ],
+    [
+     "4,02",
+     "zero"
+    ],
+    [
+     "42",
+     "virgule"
+    ]
+   ]
+  },
+  {
+   "q": "Un sac pèse 1,9 kg, un autre 1,85 kg. Le plus lourd est :",
+   "ar": "كيس يزن 1,9 kg وآخر 1,85 kg. الأثقل هو:",
+   "options": [
+    [
+     "celui de 1,9 kg",
+     ""
+    ],
+    [
+     "celui de 1,85 kg",
+     "longueur"
+    ],
+    [
+     "ils pèsent pareil",
+     "zero"
+    ]
+   ]
+  }
+ ]
+}
