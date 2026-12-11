@@ -1198,6 +1198,18 @@ $('#copy').onclick = async () => {
   try { await navigator.clipboard.writeText(t); $('#cpn').textContent = 'Copié.'; } catch (e) { $('#cpn').textContent = t; }
 };
 L.experiment.mount($('#exp'), { done, nf, iso, reduce });
+/* French punctuation never starts a line: the space before ? ! : ; » and after « does not break */
+const tie = n => {
+  const w = n.nodeType === 3 ? null : document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+  for (let t = w ? w.nextNode() : n; t; t = w && w.nextNode()) {
+    if (t.parentNode && /^(SCRIPT|STYLE|TEXTAREA)$/.test(t.parentNode.nodeName)) continue;
+    const s = t.data.replace(/ (?=[?!:;»])/g, ' ').replace(/« /g, '« ');
+    if (s !== t.data) t.data = s;
+  }
+};
+tie(document.body);
+new MutationObserver(ms => ms.forEach(m => m.type === 'characterData' ? tie(m.target) : m.addedNodes.forEach(tie)))
+  .observe(document.body, { subtree: true, childList: true, characterData: true });
 const problems = validate(), testMode = /[?&]test\b/.test(location.search);
 if (problems.length) { console.error('Leçon invalide :\n' + problems.join('\n')); $('#main').insertAdjacentHTML('afterbegin', `<div id="problems"><b>À corriger avant publication :</b><ul>${problems.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`); }
 if (testMode) window.__fikra = { S, L, done, openStep, problems, newEx };
