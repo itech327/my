@@ -181,7 +181,7 @@ const LESSON = {
       { id: 'paroi', text: 'Rends la paroi 3 ou 4 fois plus épaisse et regarde ce que contient le sang à la sortie.' }
     ],
     required: ['entree', 'sortie'],
-    note: "Modèle simplifié, recalculé à chaque mouvement : O₂ = 15 + 5 × (1 − e^(−6u/p)) et CO₂ = 52 − 4 × (1 − e^(−6u/p)), où u est la position (0 à l'entrée, 1 à la sortie) et p l'épaisseur relative de la paroi. Les gaz passent tant que l'air de l'alvéole et le sang ne sont pas au même niveau.",
+    note: "Modèle simplifié, recalculé à chaque mouvement : O₂ = 15 + 5 × (1 − e^(−6u/p)) et CO₂ = 52 − 4 × (1 − e^(−6u/p)), où s est la part de l'alvéole déjà longée (0 avant l'alvéole, 1 après) et p l'épaisseur relative de la paroi. Hors de l'alvéole, rien ne change. Les gaz passent tant que l'air de l'alvéole et le sang ne sont pas au même niveau.",
     mount(root, api) {
       const $ = s => root.querySelector(s), nf = api.nf;
       const O2 = (u, p) => 15 + 5 * (1 - Math.exp(-6 * u / p)), CO2 = (u, p) => 52 - 4 * (1 - Math.exp(-6 * u / p));
@@ -190,17 +190,19 @@ const LESSON = {
       const bz = (A, t) => { const m = 1 - t; return [0, 1].map(k => m * m * m * A[0][k] + 3 * m * m * t * A[1][k] + 3 * m * t * t * A[2][k] + t * t * t * A[3][k]); };
       const at = u => u < .5 ? bz(P, u * 2) : bz(Q, u * 2 - 1);
       const col = o => { const t = Math.max(0, Math.min(1, (o - 15) / 5)), a = [107, 31, 58], b = [224, 50, 42]; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`; };
+      const sx = x => Math.max(0, Math.min(1, (x - 150) / 350)); // contact with the alveolus: x = 150 to 500
+      const S = u => sx(at(u)[0]);
       const N = 30;
       $('#cap').innerHTML = Array.from({ length: N }, (_, i) => { const [x1, y1] = at(i / N), [x2, y2] = at((i + 1) / N); return `<line id="s${i}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke-width="28" stroke-linecap="butt" opacity=".6"/>`; }).join('');
       let anim = null;
       const show = () => {
-        const u = +$('#U').value / 100, p = +$('#E').value, o = O2(u, p), c = CO2(u, p);
-        for (let i = 0; i < N; i++) $('#s' + i).setAttribute('stroke', col(O2((i + .5) / N, p)));
+        const u = +$('#U').value / 100, p = +$('#E').value, s = S(u), o = O2(s, p), c = CO2(s, p);
+        for (let i = 0; i < N; i++) $('#s' + i).setAttribute('stroke', col(O2(S((i + .5) / N), p)));
         $('#wall').setAttribute('stroke-width', 2 + (p - 1) * 3);
         const [x, y] = at(u); const g = $('#gr'); g.setAttribute('cx', x.toFixed(1)); g.setAttribute('cy', y.toFixed(1)); g.setAttribute('fill', col(o));
         const left = (20 - o) / 5; // how much the blood still lacks: drives the flux arrows
         $('#fo').setAttribute('x', x - 34); $('#fo').setAttribute('y', 176); $('#fc').setAttribute('x', x + 40); $('#fc').setAttribute('y', 176);
-        $('#flux').setAttribute('opacity', (0.15 + 0.85 * Math.min(1, left * 1.4)).toFixed(2));
+        $('#flux').setAttribute('opacity', s <= 0 || s >= 1 ? '0' : (0.15 + 0.85 * Math.min(1, left * 1.4)).toFixed(2));
         $('#xo').textContent = nf(o, 1); $('#xc').textContent = nf(c, 1);
         $('#xk').textContent = o < 16.5 ? 'rouge sombre' : o < 19.5 ? 'rouge' : 'rouge vif';
         $('#xe').textContent = p === 1 ? 'fine (normale)' : p + ' fois plus épaisse';
@@ -230,13 +232,13 @@ const LESSON = {
       { formula: 'CO₂ : 52 → 48 mL pour 100 mL', text: "Le sang perd une partie de son dioxyde de carbone, qui passe dans l'air de l'alvéole et sera expiré. Il en garde la plus grande partie.", ar: 'يفقد الدم جزءا من ثنائي أكسيد الكربون الذي ينتقل إلى هواء السنخ ثم يُزفر، ويحتفظ بأغلبه.' },
       { formula: 'paroi très fine + capillaires', text: "Ces échanges se font dans les alvéoles pulmonaires : leur paroi très fine est collée à un réseau de capillaires. Les poumons échangent les gaz ; ce sont les cellules des organes qui consomment O₂ et produisent CO₂.", ar: 'تتم هذه التبادلات في الأسناخ الرئوية لأن جدارها رقيق جدا وملتصق بشبكة من الشعيرات الدموية.' }
     ],
-    seen: "à l'entrée, le globule porte 15 mL de O₂ et 52 mL de CO₂ pour 100 mL de sang ; à la sortie, 20 mL de O₂ et 48 mL de CO₂. L'essentiel se passe dans le premier tiers du capillaire. Avec une paroi 4 fois plus épaisse, le sang ressort avec moins de 19 mL de O₂."
+    seen: "à l'entrée, le globule porte 15 mL de O₂ et 52 mL de CO₂ pour 100 mL de sang ; à la sortie, 20 mL de O₂ et 48 mL de CO₂. Rien ne change avant et après l'alvéole ; l'essentiel se passe sous le premier tiers de l'alvéole. Avec une paroi 4 fois plus épaisse, le sang ressort avec moins de 19 mL de O₂."
   },
 
   proof: {
     title: 'Pourquoi les gaz vont-ils dans ce sens, et pourquoi ça s’arrête ?',
     html: `<p>Un gaz passe toujours de l'endroit où il est le plus abondant vers celui où il l'est le moins : c'est la <b>diffusion</b>. L'air de l'alvéole est plus riche en O₂ que le sang qui arrive : O₂ passe donc dans le sang. Le sang qui arrive est plus riche en CO₂ que l'air de l'alvéole : CO₂ passe dans l'air.</p>
-      <p>Au fil du capillaire, le sang se rapproche de l'air de l'alvéole. Quand ils sont presque au même niveau, plus rien ne passe : c'est pour cela que les valeurs ne bougent presque plus après le premier tiers.</p>
+      <p>Au fil du capillaire, le sang se rapproche de l'air de l'alvéole. Quand ils sont presque au même niveau, plus rien ne passe : c'est pour cela que les valeurs ne bougent presque plus après le premier tiers de l'alvéole.</p>
       <p>Une paroi épaisse ralentit la diffusion : le sang n'a pas le temps de se charger avant la sortie. D'où l'importance d'une paroi très fine et d'une très grande surface d'alvéoles.</p>`,
     ar: 'ينتقل الغاز دائما من حيث يكون أوفر إلى حيث يكون أقل: هذا هو الانتشار. هواء السنخ أغنى بالأكسجين من الدم الوارد فينتقل O2 إلى الدم، والدم الوارد أغنى بـ CO2 فينتقل إلى الهواء. وحين يتقارب الدم والهواء يتوقف التبادل. والجدار السميك يبطئ الانتشار.'
   },
