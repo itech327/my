@@ -2,7 +2,7 @@
 
 Pas de musique. Voix Sada (Nour, Younes) + effets de la bibliothèque CC0 de la compétence sound-effects.
 
-Mesures sur episode.mp4 : stéréo -16.2 LUFS, crête vraie -5.0 dBFS ; mono -16.2 LUFS, crête -5.0 dBFS.
+Mesures sur episode.mp4 : stéréo -16.1 LUFS, crête vraie -5.0 dBFS ; mono -16.1 LUFS, crête -5.0 dBFS.
 
 | # | t (s) | repère | catégorie | fichier | licence | crédit |
 |---|---|---|---|---|---|---|
