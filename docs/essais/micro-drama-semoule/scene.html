@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cairo;font-weight:600;src:url(fonts/cairo-arabic-600-normal.woff2)format('woff2');unicode-range:U+0600-06FF,U+200C-200E,U+2066-2069}
+@font-face{font-family:Cairo;font-weight:700;src:url(fonts/cairo-arabic-700-normal.woff2)format('woff2');unicode-range:U+0600-06FF,U+200C-200E,U+2066-2069}
+@font-face{font-family:Cairo;font-weight:600;src:url(fonts/cairo-latin-600-normal.woff2)format('woff2')}
+@font-face{font-family:Cairo;font-weight:700;src:url(fonts/cairo-latin-700-normal.woff2)format('woff2')}
+@font-face{font-family:Mono;font-weight:500;src:url(fonts/geist-mono-latin-500-normal.woff2)format('woff2')}
+html,body{margin:0;background:#111}
+svg{display:block}
+text{font-family:Cairo}
+.lcd{font-family:Mono;direction:ltr}
+</style></head><body>
+<svg id="v" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const EP = /*EP*/null;
+const W = 1080, H = 1920;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => ease((t - a) / (b - a));
+const nf = (x, d) => x.toFixed(d).replace('.', ',');
+const iso = s => s.replace(/([0-9][0-9,×=+ ]*[0-9]( ?(kg|N))?|[0-9]+ ?(kg|N)|\bN\b|kg)/g, m => '⁦' + m + '⁩');
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const C = { wall: '#ecdcc2', wall2: '#e2cfb0', shelf: '#8a5a36', wood: '#6e4325', wood2: '#5a361e', top: '#a8713f', ink: '#2b2118',
+  sack: '#d7b47a', sack2: '#c39a5c', lcd: '#c9d8b4', lcdInk: '#1f2a17', dev: '#3c4650', dev2: '#2b333b', scale: '#9aa3ab',
+  hind: '#1f8f8a', larbi: '#c2731c', sugar: '#2f63b8' };
+
+// ---- objects -------------------------------------------------------------
+function lcd(x, y, w, h, val, unit, opts = {}) {
+  const fs = h * .62;
+  return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h * .12}" fill="${C.lcd}" stroke="${C.dev2}" stroke-width="${h * .05}"/>
+    <text class="lcd" x="${x + w * .70}" y="${y + h * .74}" text-anchor="end" font-size="${fs}" font-weight="500" fill="${C.lcdInk}">${val}</text>
+    <text class="lcd" x="${x + w * .76}" y="${y + h * .74}" font-size="${fs * .62}" font-weight="500" fill="${C.lcdInk}" opacity="${opts.unitOp ?? 1}">${unit}</text></g>`;
+}
+function background(t, night) {
+  let s = `<rect x="-600" y="-600" width="2280" height="3200" fill="${C.wall}"/>`;
+  // window
+  const sky = night ? '#1d2a4a' : '#bfe0f0';
+  s += `<rect x="80" y="170" width="320" height="320" rx="8" fill="${sky}" stroke="${C.shelf}" stroke-width="14"/>
+        <line x1="240" y1="170" x2="240" y2="490" stroke="${C.shelf}" stroke-width="8"/><line x1="80" y1="330" x2="400" y2="330" stroke="${C.shelf}" stroke-width="8"/>`;
+  if (night) { const k = seg(t, 40.2, 42.6); const my = lerp(470, 260, k);
+    s += `<clipPath id="win"><rect x="87" y="177" width="306" height="306"/></clipPath><g clip-path="url(#win)">
+      <circle cx="300" cy="${my}" r="46" fill="#f1ead2"/><circle cx="285" cy="${my - 12}" r="8" fill="#d9d0b4"/><circle cx="318" cy="${my + 14}" r="11" fill="#d9d0b4"/>
+      ${[[120, 210], [170, 400], [360, 220], [130, 300]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="3" fill="#fff"/>`).join('')}</g>`; }
+  // shelves with jars and tins
+  for (const y of [300, 520]) {
+    s += `<rect x="470" y="${y}" width="560" height="18" fill="${C.shelf}"/>`;
+    const cols = ['#b94a32', '#d9a441', '#6d8a4c', '#8b5e8c', '#3f7aa6', '#c7773c'];
+    for (let i = 0; i < 8; i++) { const x = 490 + i * 66, hh = 70 + ((i * 37 + y) % 50);
+      s += i % 3 === 0 ? `<rect x="${x}" y="${y - hh}" width="48" height="${hh}" rx="6" fill="${cols[(i + y / 100) % 6 | 0]}" opacity=".75"/>`
+        : `<rect x="${x}" y="${y - hh}" width="50" height="${hh}" rx="18" fill="#f3efe6" stroke="${C.wall2}" stroke-width="3"/><rect x="${x}" y="${y - hh * .55}" width="50" height="${hh * .55}" rx="14" fill="${cols[(i * 5 + y) % 6]}" opacity=".55"/>`; }
+  }
+  // counter
+  s += `<rect x="-600" y="1150" width="2280" height="56" fill="${C.top}"/><rect x="-600" y="1206" width="2280" height="1400" fill="${C.wood}"/>`;
+  // zellige strip: simple eight-point stars
+  let z = '';
+  for (let i = -6; i < 18; i++) { const cx = 45 + i * 90, cy = 1290;
+    z += `<rect x="${cx - 26}" y="${cy - 26}" width="52" height="52" fill="#2f7d6d" transform="rotate(45 ${cx} ${cy})"/><rect x="${cx - 26}" y="${cy - 26}" width="52" height="52" fill="#2f7d6d"/><circle cx="${cx}" cy="${cy}" r="12" fill="#e9dcc0"/>`; }
+  s += `<rect x="-600" y="1240" width="2280" height="100" fill="#e9dcc0"/>${z}`;
+  return s;
+}
+function dynamometer(t, val, unit) {
+  return `<g><rect x="590" y="430" width="20" height="170" fill="${C.dev2}"/><rect x="520" y="400" width="160" height="36" rx="8" fill="${C.shelf}"/>
+    <rect x="510" y="590" width="180" height="270" rx="26" fill="${C.dev}"/><rect x="520" y="600" width="160" height="250" rx="20" fill="none" stroke="#56626e" stroke-width="3"/>
+    ${lcd(535, 640, 130, 92, val, unit)}
+    <rect x="540" y="760" width="120" height="58" rx="6" fill="#f4f1e8"/>
+    <text x="600" y="786" text-anchor="middle" font-size="19" font-weight="700" fill="${C.ink}">مختبر</text>
+    <text class="lcd" x="600" y="808" text-anchor="middle" font-size="15" fill="${C.ink}">0–500 N</text>
+    <path d="M600 860 v40 a24 24 0 1 1 -24 24" fill="none" stroke="${C.dev2}" stroke-width="9" stroke-linecap="round"/></g>`;
+}
+function sack(x, y, sc = 1) { // top centre at x,y
+  return `<g transform="translate(${x} ${y}) scale(${sc})">
+    <path d="M-30 0 h60 l18 26 c80 30 100 120 92 210 c-8 70 -40 98 -110 98 h-60 c-70 0 -102 -28 -110 -98 c-8 -90 12 -180 92 -210 Z" fill="${C.sack}" stroke="${C.sack2}" stroke-width="5"/>
+    <path d="M-34 18 q34 14 68 0" fill="none" stroke="${C.sack2}" stroke-width="6"/>
+    <rect x="-80" y="120" width="160" height="118" rx="10" fill="#fbf7ee" stroke="${C.sack2}" stroke-width="3"/>
+    <text x="0" y="168" text-anchor="middle" font-size="32" font-weight="700" fill="${C.ink}">سميد ممتاز</text>
+    <text class="lcd" x="0" y="218" text-anchor="middle" font-size="40" font-weight="500" fill="#a13a22">25 kg</text></g>`;
+}
+function sugar(x, y, sc = 1) { // bottom centre
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><rect x="-55" y="-140" width="110" height="140" rx="6" fill="#f6f8fc" stroke="${C.sugar}" stroke-width="5"/>
+    <rect x="-55" y="-140" width="110" height="38" fill="${C.sugar}"/><text x="0" y="-112" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">سكر</text>
+    <text class="lcd" x="0" y="-45" text-anchor="middle" font-size="34" font-weight="500" fill="${C.sugar}">1 kg</text></g>`;
+}
+function platform(val) {
+  return `<g><rect x="140" y="1120" width="300" height="30" rx="6" fill="${C.scale}"/><rect x="160" y="1100" width="260" height="22" rx="6" fill="#c3c9ce"/>
+    <rect x="200" y="1150" width="180" height="0" fill="none"/>${lcd(215, 1158, 150, 40, val, 'kg')}</g>`;
+}
+
+// ---- state ---------------------------------------------------------------
+function state(t) {
+  const st = {};
+  // sack: hanging until 13.6, travels to the scale 13.6–15.2
+  const k = seg(t, 13.6, 15.2);
+  st.sack = t < 13.6 ? [600, 948] : [lerp(600, 290, k), lerp(948, 1100 - 338 * .62, k) - Math.sin(Math.PI * k) * 60];
+  st.sackSc = t < 13.6 ? 1 : lerp(1, .62, k);
+  // dynamometer value
+  if (t < 13.6) st.dyn = '245';
+  else if (t < 25.0) st.dyn = nf(Math.max(0, 245 * (1 - seg(t, 13.6, 14.1))), t < 14.1 ? 0 : 1);
+  else st.dyn = nf(9.8 * seg(t, 25.0, 26.2), 1);
+  if (t >= 40) st.dyn = (Math.floor(t * 2.5) % 2) ? '???' : '';
+  // scale value
+  st.scale = t < 15.2 ? '0,0' : nf(25 * seg(t, 15.2, 16.8), 1);
+  // sugar: on counter; slides 21.8–23.6; hung 24.5–25.0
+  const ks = seg(t, 21.8, 23.6), kh = seg(t, 24.5, 25.0);
+  st.sugar = t < 24.5 ? [lerp(860, 760, ks), 1150] : [lerp(760, 600, kh), lerp(1150, 1080, kh)];
+  st.sugarSc = t < 24.5 ? 1 : lerp(1, .9, kh);
+  return st;
+}
+// camera keyframes per shot: [focusX, focusY, zoom] at start and end
+const CAM = { s1: [[600, 686, 2.6], [600, 686, 2.85]], s2: [[580, 860, 1.25], [560, 900, 1.0]], s3: [[560, 980, 1.12], [520, 990, 1.2]],
+  s4: [[600, 790, 2.5], [600, 790, 2.7]], s5: [[540, 900, 1.0], [540, 900, 1.05]], s6: [[560, 1000, 1.15], [330, 1030, 1.3]],
+  s7: [[290, 1150, 2.6], [290, 1150, 2.8]], s9: [[820, 1060, 1.8], [740, 1060, 1.8]], s10: [[600, 860, 1.5], [600, 800, 1.7]],
+  s11: [[600, 686, 2.8], [600, 686, 3.0]], s12: [[642, 694, 4.2], [642, 694, 5.0]], s15: [[260, 360, 1.55], [260, 340, 1.75]] };
+
+function shotAt(t) { return EP.shots.find(s => t >= s.start && t < s.end) || EP.shots[EP.shots.length - 1]; }
+
+function world(t, sh) {
+  const st = state(t), night = t >= 40;
+  let s = background(t, night);
+  s += platform(st.scale);
+  s += dynamometer(t, st.dyn, 'N');
+  s += sack(st.sack[0], st.sack[1], st.sackSc);
+  s += sugar(st.sugar[0], st.sugar[1], st.sugarSc);
+  if (sh.id === 's12' && t >= 31.5) { const r = lerp(60, 22, seg(t, 31.5, 32.1));
+    s += `<circle cx="642" cy="696" r="${r}" fill="none" stroke="#d2402b" stroke-width="4"/>`; }
+  return s;
+}
+function camera(t, sh) {
+  const k = CAM[sh.id]; if (!k) return '';
+  const u = seg(t, sh.start, sh.end), fx = lerp(k[0][0], k[1][0], u), fy = lerp(k[0][1], k[1][1], u), z = lerp(k[0][2], k[1][2], u);
+  return `translate(${540 - fx * z} ${700 - fy * z}) scale(${z})`;
+}
+function card(x, y, w, h, body, fill = '#fbf7ee') { return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="28" fill="${fill}" stroke="#00000020" stroke-width="3"/>${body}`; }
+function overlay(t, sh) {
+  let s = '';
+  if (sh.id === 's8') { // versus
+    const a = seg(t, 17.8, 18.3), b = seg(t, 18.2, 18.7);
+    s += `<rect width="1080" height="1920" fill="#20160f" opacity=".82"/>`;
+    s += `<g opacity="${a}" transform="translate(0 ${lerp(40, 0, a)})">${card(170, 300, 740, 360, `<text x="540" y="380" text-anchor="middle" font-size="44" font-weight="700" fill="${C.ink}">ميزان الحانوت</text>${lcd(270, 420, 540, 190, '25,0', 'kg')}`)}</g>`;
+    s += `<text x="540" y="790" text-anchor="middle" font-size="90" font-weight="700" fill="#fbf7ee" opacity="${b}">؟</text>`;
+    s += `<g opacity="${b}" transform="translate(0 ${lerp(40, 0, b)})">${card(170, 860, 740, 360, `<text x="540" y="940" text-anchor="middle" font-size="44" font-weight="700" fill="${C.ink}">جهاز المختبر</text>${lcd(270, 980, 540, 190, '245', 'N')}`)}</g>`;
+  }
+  if (sh.id === 's13') {
+    s += `<rect width="1080" height="1920" fill="#20160f" opacity=".85"/>`;
+    const p = [seg(t, 33.9, 34.3), seg(t, 34.9, 35.3), seg(t, 35.9, 36.3)];
+    s += card(90, 420, 900, 520, `
+      <g class="lcd" font-size="104" font-weight="500" fill="${C.ink}">
+      <text x="160" y="600" direction="ltr" opacity="${p[0]}">25 kg</text>
+      <text x="520" y="600" direction="ltr" opacity="${p[1]}">× 9,8</text>
+      <text x="540" y="800" direction="ltr" text-anchor="middle" fill="#a13a22" opacity="${p[2]}">= 245 N</text></g>`);
+  }
+  if (sh.id === 's14') {
+    s += `<rect width="1080" height="1920" fill="#20160f" opacity=".85"/>`;
+    const a = seg(t, 37.3, 37.8), b = seg(t, 38.0, 38.5);
+    s += `<g opacity="${a}">${card(110, 330, 860, 300, `<text x="540" y="420" text-anchor="middle" font-size="46" font-weight="700" fill="${C.ink}">الميزان كيعطي</text><text class="lcd" x="540" y="540" text-anchor="middle" font-size="96" fill="${C.ink}" direction="ltr">25 kg</text>`)}</g>`;
+    s += `<g opacity="${b}">${card(110, 690, 860, 300, `<text x="540" y="780" text-anchor="middle" font-size="46" font-weight="700" fill="${C.ink}">الجهاز كيعطي</text><text class="lcd" x="540" y="900" text-anchor="middle" font-size="96" fill="#a13a22" direction="ltr">245 N</text>`)}</g>`;
+    s += `<text x="540" y="1110" text-anchor="middle" font-size="56" font-weight="700" fill="#fbf7ee" opacity="${b}">${esc(iso('بجوج صحاح'))}</text>`;
+  }
+  if (sh.id === 's15') { // LCD inset with ?
+    s += card(600, 760, 380, 230, lcd(630, 800, 320, 150, (Math.floor(t * 2.5) % 2) ? '???' : '', 'N'), '#3c4650');
+  }
+  if (sh.id === 's16') {
+    s += `<rect width="1080" height="1920" fill="#1b2438"/>`;
+    s += `<circle cx="820" cy="330" r="110" fill="#f1ead2"/><circle cx="790" cy="300" r="18" fill="#d9d0b4"/><circle cx="860" cy="370" r="24" fill="#d9d0b4"/>`;
+    s += `<text x="540" y="680" text-anchor="middle" font-size="64" font-weight="700" fill="#fbf7ee">${esc(iso('فالقمر، الشكارة'))}</text>`;
+    s += `<text x="540" y="770" text-anchor="middle" font-size="64" font-weight="700" fill="#fbf7ee">${esc(iso('غادي تبقى 245 N؟'))}</text>`;
+  }
+  return s;
+}
+function topText(t) {
+  const st = EP.screen_text.find(x => t >= x.start && t < x.end); if (!st) return '';
+  const y = st.start === 0 ? 210 : 1020, op = clamp((t - st.start) / .2) * clamp((st.end - t) / .2);
+  const fs = st.start === 0 ? 62 : 56;
+  return `<g opacity="${op}"><rect x="70" y="${y - 70}" width="940" height="104" rx="20" fill="#20160fe6"/>
+    <text x="540" y="${y + 4}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#ffd27a">${esc(iso(st.text))}</text></g>` +
+    (st.start > 0 ? `<text x="540" y="1150" text-anchor="middle" font-size="40" font-weight="600" fill="#cfd6e6" opacity="${op}">${esc(iso('الفيزياء · السنة التالتة إعدادي'))}</text>` : '');
+}
+function wrap(text, max) { const w = text.split(' '), out = []; let cur = '';
+  for (const x of w) { if ((cur + ' ' + x).trim().length > max && cur) { out.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); }
+  if (cur) out.push(cur); return out; }
+function subtitle(t) {
+  const l = EP.lines.find(x => t >= x.start - .05 && t < x.end + .25); if (!l) return '';
+  const ch = EP.characters.find(c => c.id === l.who), col = l.who === 'hi' ? C.hind : C.larbi;
+  const rows = wrap(l.text, 22), y0 = 1480;
+  let s = `<rect x="70" y="${y0 - 70}" width="820" height="${rows.length * 74 + 90}" rx="24" fill="#120c08d9"/>
+    <rect x="${890 - 40 - ch.name.length * 26}" y="${y0 - 100}" width="${ch.name.length * 26 + 40}" height="56" rx="14" fill="${col}"/>
+    <text x="${870}" y="${y0 - 60}" text-anchor="start" font-size="34" font-weight="700" fill="#fff">${ch.name}</text>`;
+  rows.forEach((r, i) => { s += `<text x="480" y="${y0 + 22 + i * 74}" text-anchor="middle" font-size="54" font-weight="600" fill="#fff">${esc(iso(r))}</text>`; });
+  return s;
+}
+window.render = t => {
+  const sh = shotAt(t);
+  const cam = camera(t, sh);
+  let s = '';
+  if (sh.id !== 's16') s += `<g transform="${cam}">${world(t, sh)}</g>`;
+  s += overlay(t, sh) + topText(t) + subtitle(t);
+  document.getElementById('v').innerHTML = s;
+};
+window.ready = document.fonts.ready;
+</script></body></html>
