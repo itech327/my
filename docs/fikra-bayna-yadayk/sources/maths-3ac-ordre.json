@@ -1,0 +1,411 @@
+{
+ "meta": {
+  "kicker": "Mathématiques · 3e année collège · Le concept en main",
+  "title": "Ordre et opérations",
+  "titleAr": "الترتيب والعمليات",
+  "short": "Ordre et opérations",
+  "classes": [
+   "3APIC"
+  ],
+  "footer": "Addition, multiplication et carrés dans l'ordre des nombres. Textes et valeurs originaux."
+ },
+ "misconceptions": {
+  "ajout_inverse": {
+   "fr": "Ajouter le même nombre aux deux côtés ne change pas l'ordre : a < b donne a + c < b + c.",
+   "ar": "إضافة نفس العدد للطرفين لا تغيّر الترتيب."
+  },
+  "neg_garde": {
+   "fr": "Multiplier par un nombre négatif inverse l'ordre : a < b et c < 0 donnent a × c > b × c.",
+   "ar": "الضرب في عدد سالب يعكس الترتيب."
+  },
+  "carre_negatif": {
+   "fr": "Comparer les carrés ne marche que pour des nombres positifs : −5 < 2, mais (−5)² = 25 est plus grand que 2² = 4.",
+   "ar": "مقارنة المربعات تصح فقط للأعداد الموجبة."
+  },
+  "devine": {
+   "fr": "Une valeur approchée ne prouve rien quand deux nombres sont proches : on compare leurs carrés, ici 50 et 49.",
+   "ar": "التقريب لا يبرهن حين يتقارب العددان: نقارن مربعيهما."
+  },
+  "facteurs": {
+   "fr": "On ne compare pas facteur par facteur : 5 < 7 et √2 > 1 ne disent pas lequel est le plus grand. On compare les carrés.",
+   "ar": "لا نقارن عاملا بعامل: نقارن المربعين."
+  },
+  "carre_partiel": {
+   "fr": "(k√m)² = k² × m : le facteur k est aussi élevé au carré. Ici (5√2)² = 25 × 2 = 50, et non 5 × 2.",
+   "ar": "عند تربيع k√m نربّع k أيضا."
+  },
+  "un_cote": {
+   "fr": "Il faut comparer les carrés des deux nombres : le carré de 7 est 49, pas 7.",
+   "ar": "نربّع العددين معا."
+  },
+  "additionne": {
+   "fr": "On multiplie par c, on n'additionne pas : b × c − a × c = (b − a) × c.",
+   "ar": "نضرب في c ولا نجمع."
+  },
+  "constante": {
+   "fr": "N'oublie pas la constante : la valeur de u − v x commence par u.",
+   "ar": "لا تنس الحد الثابت."
+  }
+ },
+ "hook": {
+  "title": "La diagonale de la terrasse",
+  "text": "Une terrasse carrée a 5 m de côté. Sa diagonale mesure 5√2 m.\nUne barre de 7 m entre-t-elle le long de la diagonale ? Comment comparer 5√2 et 7 sans calculatrice ?",
+  "ar": "تيراس مربع ضلعه 5 m، وقطره 5√2 m.\nهل تدخل عصا طولها 7 m على طول القطر؟ كيف نقارن 5√2 و 7 دون آلة حاسبة؟",
+  "audio": "audio/maths-3ac-ordre-question.mp3",
+  "audioText": "عندنا تيراس مربع، الضلع ديالو خمسة ميترو. القطر ديالو هو خمسة في جدر جوج. واش عصا ديال سبعة ميترو كتدخل فالقطر ولا لا؟ بلا آلة حاسبة، كيفاش تثبت هادشي؟ دير التوقع ديالك."
+ },
+ "predict": [
+  {
+   "q": "5√2 et 7 sont deux nombres positifs, très proches.\nPour savoir lequel est le plus grand, on peut :",
+   "ar": "العددان 5√2 و 7 موجبان ومتقاربان جدا.\nلمعرفة الأكبر منهما يمكن:",
+   "options": [
+    [
+     "comparer leurs carrés, (5√2)² et 7²",
+     ""
+    ],
+    [
+     "les deviner : √2 vaut à peu près 1,4, donc 5√2 « fait à peu près 7 »",
+     "devine"
+    ],
+    [
+     "comparer 5 et 7, puis √2 et 1",
+     "facteurs"
+    ]
+   ]
+  },
+  {
+   "q": "On sait que −5 < 2.\nLes carrés (−5)² et 2² sont :",
+   "ar": "نعلم أن −5 < 2.\nالمربعان (−5)² و 2²:",
+   "options": [
+    [
+     "rangés à l'envers : (−5)² est plus grand",
+     ""
+    ],
+    [
+     "rangés dans le même ordre : (−5)² est plus petit",
+     "carre_negatif"
+    ],
+    [
+     "égaux",
+     "carre_negatif"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "Deux nombres a et b, un multiplicateur c",
+  "intro": "Les cases montrent ce que deviennent les écarts quand on ajoute c, quand on multiplie par c, et quand on passe aux carrés. Les barres montrent a² et b².",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "a",
+     "label": "Nombre a",
+     "unit": "",
+     "min": -6,
+     "max": 6,
+     "step": 1,
+     "value": 2
+    },
+    {
+     "id": "b",
+     "label": "Nombre b",
+     "unit": "",
+     "min": -6,
+     "max": 8,
+     "step": 1,
+     "value": 5
+    },
+    {
+     "id": "c",
+     "label": "Nombre c",
+     "unit": "",
+     "min": -4,
+     "max": 4,
+     "step": 1,
+     "value": 2
+    }
+   ],
+   "outputs": [
+    {
+     "id": "d",
+     "label": "Écart b − a",
+     "unit": "",
+     "expr": "b-a",
+     "digits": 0
+    },
+    {
+     "id": "ds",
+     "label": "(b + c) − (a + c)",
+     "unit": "",
+     "expr": "(b+c)-(a+c)",
+     "digits": 0
+    },
+    {
+     "id": "dm",
+     "label": "b × c − a × c",
+     "unit": "",
+     "expr": "b*c-a*c",
+     "digits": 0
+    },
+    {
+     "id": "A2",
+     "label": "a²",
+     "unit": "",
+     "expr": "a*a",
+     "digits": 0
+    },
+    {
+     "id": "B2",
+     "label": "b²",
+     "unit": "",
+     "expr": "b*b",
+     "digits": 0
+    },
+    {
+     "id": "dq",
+     "label": "b² − a²",
+     "unit": "",
+     "expr": "b*b-a*a",
+     "digits": 0
+    }
+   ],
+   "bars": [
+    {
+     "id": "A2",
+     "label": "a²",
+     "max": 64
+    },
+    {
+     "id": "B2",
+     "label": "b²",
+     "max": 64
+    }
+   ]
+  },
+  "missions": [
+   {
+    "id": "ajout",
+    "type": "valeurs",
+    "input": "c",
+    "values": [
+     -3,
+     0,
+     3
+    ],
+    "when": "a == 2 && b == 5",
+    "text": "Garde a = 2 et b = 5.\nMets c = −3, 0 puis 3 : que devient (b + c) − (a + c) ?"
+   },
+   {
+    "id": "negatif",
+    "type": "condition",
+    "expr": "c < 0 && b > a",
+    "text": "Garde b plus grand que a, et mets c négatif.\nLe signe de b × c − a × c change-t-il ?"
+   },
+   {
+    "id": "carres",
+    "type": "condition",
+    "expr": "a < 0 && b > a && b*b < a*a",
+    "text": "Mets a négatif et b plus grand que a, avec b² plus petit que a².\nLes carrés suivent-ils encore l'ordre ?"
+   }
+  ],
+  "required": [
+   "ajout",
+   "negatif",
+   "carres"
+  ],
+  "note": "Tous les écarts sont recalculés à chaque mouvement."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "a < b ⇒ a + c < b + c",
+    "text": "Ajouter le même nombre aux deux côtés ne change pas l'ordre.",
+    "ar": "إضافة نفس العدد للطرفين لا تغيّر الترتيب."
+   },
+   {
+    "formula": "c > 0 : a × c < b × c    c < 0 : a × c > b × c",
+    "text": "Multiplier par un nombre positif garde l'ordre. Multiplier par un nombre négatif l'inverse.",
+    "ar": "الضرب في موجب يحفظ الترتيب، وفي سالب يعكسه."
+   },
+   {
+    "formula": "0 ≤ a et 0 ≤ b : a < b ⇔ a² < b²",
+    "text": "Pour deux nombres positifs, on compare leurs carrés. C'est faux avec des négatifs : −5 < 2 mais 25 > 4.",
+    "ar": "للعددين الموجبين نقارن مربعيهما، ولا يصح هذا مع السالبين."
+   }
+  ],
+  "seen": "Avec a = 2 et b = 5, (b + c) − (a + c) vaut toujours 3, quel que soit c. Avec c négatif, b × c − a × c devient négatif : l'ordre s'inverse. Avec a = −5 et b = 2, on a a < b mais a² = 25 est plus grand que b² = 4. Pour la diagonale : (5√2)² = 50 et 7² = 49, donc 5√2 > 7.",
+  "audio": "audio/maths-3ac-ordre-regle.mp3",
+  "audioText": "القاعدة هي هادي. إلى زدنا نفس العدد فجوج أعداد، الترتيب ما كيتبدلش. وإلى ضربناهم فعدد موجب، الترتيب كيبقى هو هو. ولكن إلى ضربناهم فعدد ناقص، الترتيب كيتقلب. وباش نقارنو جوج أعداد موجبين، كنقارنو المربعات ديالهم. هادي ما كتصحش مع الأعداد الناقصين. دابا نرجعو للقطر: مربع خمسة في جدر جوج هو خمسين، ومربع سبعة هو تسعة وربعين. إذن القطر أكبر."
+ },
+ "proof": {
+  "title": "Pourquoi comparer les carrés ?",
+  "firstIsFormula": true,
+  "paras": [
+   "si 0 ≤ a < b : a × a ≤ a × b < b × b",
+   "On multiplie l'inégalité a < b par a, puis par b, deux nombres positifs : l'ordre est gardé. On obtient a² ≤ ab et ab < b², donc a² < b². Avec un nombre négatif, le sens s'inverse, et la règle tombe."
+  ],
+  "ar": "نضرب المتفاوتة في عددين موجبين فيبقى الترتيب، فنحصل على a² < b²."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "a",
+      "pick -6 -5 -4 -3"
+     ],
+     [
+      "g",
+      "pick 2 3 4 5"
+     ],
+     [
+      "b",
+      "a+g"
+     ],
+     [
+      "c",
+      "pick -2 -3 -4 -5"
+     ]
+    ],
+    "q": "On a a = {a:0} et b = {b:0}, donc a < b.\nOn multiplie les deux nombres par c = {c:0}. Calcule b × c − a × c.",
+    "unit": "",
+    "answer": "(b-a)*c",
+    "digits": 0,
+    "traps": [
+     [
+      "(b-a)*(0-c)",
+      "neg_garde"
+     ],
+     [
+      "(b-a)+c",
+      "additionne"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "k",
+      "pick 2 3 4 5 6"
+     ],
+     [
+      "m",
+      "pick 2 3 5 7"
+     ],
+     [
+      "n",
+      "round(k*sqrt(m))"
+     ]
+    ],
+    "q": "Pour comparer {k:0}√{m:0} et {n:0}, on compare leurs carrés.\nCalcule ({k:0}√{m:0})² − {n:0}².",
+    "unit": "",
+    "answer": "k*k*m-n*n",
+    "digits": 0,
+    "traps": [
+     [
+      "k*m-n*n",
+      "carre_partiel"
+     ],
+     [
+      "k*k*m-n",
+      "un_cote"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "p",
+      "pick 1 2 3"
+     ],
+     [
+      "q",
+      "pick 5 6 7 8"
+     ],
+     [
+      "u",
+      "pick 10 12 15 20"
+     ],
+     [
+      "v",
+      "pick 2 3 4"
+     ]
+    ],
+    "q": "On sait que {p:0} ≤ x ≤ {q:0}.\nQuelle est la plus petite valeur possible de {u:0} − {v:0}x ?",
+    "unit": "",
+    "answer": "u-v*q",
+    "digits": 0,
+    "traps": [
+     [
+      "u-v*p",
+      "neg_garde"
+     ],
+     [
+      "0-v*q",
+      "constante"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "On sait que a < b et c < 0.\nAlors :",
+   "ar": "نعلم أن a < b و c < 0.\nإذن:",
+   "options": [
+    [
+     "a × c > b × c",
+     ""
+    ],
+    [
+     "a × c < b × c",
+     "neg_garde"
+    ],
+    [
+     "a × c = b × c",
+     "neg_garde"
+    ]
+   ]
+  },
+  {
+   "q": "Quel est le plus grand : 4√3 ou 7 ?",
+   "ar": "أيهما أكبر: 4√3 أم 7؟",
+   "options": [
+    [
+     "7, car 7² = 49 et (4√3)² = 48",
+     ""
+    ],
+    [
+     "4√3, car (4√3)² = 4 × 3 = 12",
+     "carre_partiel"
+    ],
+    [
+     "Ils sont égaux, car √3 vaut environ 1,75",
+     "devine"
+    ]
+   ]
+  },
+  {
+   "q": "On a a = −7 et b = −3, donc a < b.\nAlors a² et b² sont :",
+   "ar": "a = −7 و b = −3، إذن a < b.\nالمربعان a² و b²:",
+   "options": [
+    [
+     "rangés à l'envers : a² > b²",
+     ""
+    ],
+    [
+     "rangés dans le même ordre : a² < b²",
+     "carre_negatif"
+    ],
+    [
+     "égaux",
+     "carre_negatif"
+    ]
+   ]
+  }
+ ]
+}
