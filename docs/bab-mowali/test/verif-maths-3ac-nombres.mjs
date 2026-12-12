@@ -21,7 +21,8 @@ for (const a of [10, 25, 50]) chk('prix ' + a + ' m²', 120 * a, { 10: 1200, 25:
 // Liens et structure.
 chk('porte 2 : leçon Pro racine carrée', (!D[1].url && D[1].id === 'maths-3ac-racine-carree') ? 1 : 0, 1);
 chk('coffre : leçon Pro fonction linéaire', (!D[3].url && D[3].id === 'maths-3ac-fonction-lineaire') ? 1 : 0, 1);
-chk('portes 1 et 3 : site public', (/^https:\/\/maths\.taalim\.men\/3ac-/.test(D[0].url) && /^https:\/\/maths\.taalim\.men\/3ac-/.test(D[2].url)) ? 1 : 0, 1);
+chk('porte 1 : leçon Pro identités remarquables', (!D[0].url && D[0].id === 'maths-3ac-identites-remarquables') ? 1 : 0, 1);
+chk('porte 3 : site public', /^https:\/\/maths\.taalim\.men\/3ac-/.test(D[2].url) ? 1 : 0, 1);
 for (const d of D) for (const f of d.frags || []) { if (f.t === 'num') chk(d.id + ' réponse positive', f.ans > 0 ? 1 : 0, 1); if (f.t === 'qcm') chk(d.id + ' qcm 3 options', f.o.length, 3); }
 chk('4 portes', D.length, 4); chk('4 audios', C.audio.length, 4);
 let bad = 0; for (const [n, ok, p, q] of R) if (!ok) { bad++; console.log('ECHEC', n, p, q); }
