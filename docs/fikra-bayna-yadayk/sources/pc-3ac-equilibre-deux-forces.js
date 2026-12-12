@@ -40,7 +40,7 @@ const LESSON = {
   predict: [
     { q: "La force exercée par le fil sur la lampe a une intensité de :", ar: 'شدة القوة التي يطبقها الخيط على المصباح:',
       options: [['exactement 6 N', ''], ['plus de 6 N, sinon la lampe tomberait', 'plus_fort'], ['moins de 6 N, le fil aide seulement un peu', 'moins']] },
-    { q: "Deux fils tirent une plaque très légère, chacun avec une force de 4 N. La plaque reste-t-elle forcément immobile ?", ar: 'خيطان يسحبان صفيحة خفيفة جدا، كل منهما بقوة 4 N. هل تبقى الصفيحة ساكنة بالضرورة؟',
+    { q: "Deux fils tirent une plaque très légère, chacun avec une force de 4 N.\nLa plaque reste-t-elle forcément immobile ?", ar: 'خيطان يسحبان صفيحة خفيفة جدا، كل منهما بقوة 4 N.\nهل تبقى الصفيحة ساكنة بالضرورة؟',
       options: [['non, cela dépend aussi de la direction et de la position des fils', ''], ['oui, puisque les deux forces sont égales', 'intensite_seule'], ['oui, surtout si les deux fils tirent du même côté', 'meme_sens']] }
   ],
 
@@ -64,8 +64,8 @@ const LESSON = {
       <div><label for="D">Point d'attache de F₂ (décalage vertical) <span id="Do"></span></label><input id="D" type="range" min="-2" max="2" step="0.5" value="0"></div></div>`,
     missions: [
       { id: 'equilibre', text: 'Trouve les réglages de F₂ pour que la plaque reste immobile.' },
-      { id: 'angle', text: 'Garde F₂ = 4 N et le point d’attache au centre, mais incline F₂. Que se passe-t-il ?' },
-      { id: 'decale', text: 'Garde F₂ = 4 N et horizontale, mais décale le point d’attache vers le haut ou le bas. Que se passe-t-il ?' }
+      { id: 'angle', text: 'Garde F₂ = 4 N et le point d’attache au centre, mais incline F₂.\nQue se passe-t-il ?' },
+      { id: 'decale', text: 'Garde F₂ = 4 N et horizontale, mais décale le point d’attache vers le haut ou le bas.\nQue se passe-t-il ?' }
     ],
     required: ['equilibre', 'angle', 'decale'],
     note: "Calculé à chaque mouvement : somme des forces F₁ + F₂ (comme des flèches mises bout à bout) et effet de rotation de F₂ autour du centre de la plaque. La plaque n'est en équilibre que si les deux sont nuls. La flèche verte au centre montre la somme des forces, l'arc vert le sens dans lequel la plaque tournerait.",
@@ -149,9 +149,9 @@ const LESSON = {
   check: [
     { q: "Un livre est posé sur une table, immobile. Quelles forces s'exercent sur lui ?", ar: 'كتاب موضوع فوق طاولة وساكن. ما القوى المطبقة عليه؟',
       options: [['son poids et la réaction de la table, égales et opposées', ''], ['seulement son poids : la table ne fait rien', 'table_passive'], ['aucune, puisqu’il ne bouge pas', 'aucune']] },
-    { q: "Une plaque légère est tirée par deux fils de 5 N, de sens opposés, sur deux droites parallèles différentes. La plaque :", ar: 'صفيحة خفيفة يسحبها خيطان بقوة 5 N في منحيين متعاكسين، على مستقيمين متوازيين مختلفين. الصفيحة:',
+    { q: "Une plaque légère est tirée par deux fils de 5 N, de sens opposés, sur deux droites parallèles différentes.\nLa plaque :", ar: 'صفيحة خفيفة يسحبها خيطان بقوة 5 N في منحيين متعاكسين، على مستقيمين متوازيين مختلفين.\nالصفيحة:',
       options: [['tourne sur elle-même', ''], ['reste immobile, car les forces sont égales et opposées', 'decalage'], ['reste immobile, car elles ont la même intensité', 'intensite_seule']] },
-    { q: "Une lampe de poids 6 N pend au bout d'un fil, immobile. La tension du fil est :", ar: 'مصباح وزنه 6 N معلق بخيط وساكن. توتر الخيط:',
+    { q: "Une lampe de poids 6 N pend au bout d'un fil, immobile.\nLa tension du fil est :", ar: 'مصباح وزنه 6 N معلق بخيط وساكن.\nتوتر الخيط:',
       options: [['verticale, vers le haut, 6 N', ''], ['verticale, vers le bas, 6 N', 'meme_sens'], ['verticale, vers le haut, plus de 6 N', 'plus_fort']] }
   ]
 };
