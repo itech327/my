@@ -60,27 +60,36 @@ function background(t, night) {
   s += `<rect x="-600" y="1240" width="2280" height="100" fill="#e9dcc0"/>${z}`;
   return s;
 }
-function dynamometer(t, val, unit) {
-  return `<g><rect x="590" y="430" width="20" height="170" fill="${C.dev2}"/><rect x="520" y="400" width="160" height="36" rx="8" fill="${C.shelf}"/>
-    <rect x="510" y="590" width="180" height="270" rx="26" fill="${C.dev}"/><rect x="520" y="600" width="160" height="250" rx="20" fill="none" stroke="#56626e" stroke-width="3"/>
-    ${lcd(535, 640, 130, 92, val, unit)}
-    <rect x="540" y="760" width="120" height="58" rx="6" fill="#f4f1e8"/>
-    <text x="600" y="786" text-anchor="middle" font-size="19" font-weight="700" fill="${C.ink}">مختبر</text>
-    <text class="lcd" x="600" y="808" text-anchor="middle" font-size="15" fill="${C.ink}">0–500 N</text>
-    <path d="M600 860 v40 a24 24 0 1 1 -24 24" fill="none" stroke="${C.dev2}" stroke-width="9" stroke-linecap="round"/></g>`;
+function dynamometer(t, v) { // ressort de laboratoire 0-20 N : 15 px par newton
+  const py = 440 + v * 15, hy = 800 + v * 15;
+  let g = '';
+  for (let k = 0; k <= 20; k++) { const y = 440 + k * 15, L = k % 2 ? 10 : 18;
+    g += `<line x1="626" y1="${y}" x2="${626 + L}" y2="${y}" stroke="${C.ink}" stroke-width="${k % 2 ? 1.5 : 2.5}"/>` + (k % 2 ? '' : `<text class="lcd" x="650" y="${y + 6}" font-size="15" fill="${C.ink}">${k}</text>`); }
+  return `<g><rect x="380" y="372" width="420" height="22" rx="6" fill="${C.shelf}"/><circle cx="600" cy="400" r="16" fill="none" stroke="${C.dev2}" stroke-width="6"/>
+    <rect x="592" y="${hy - 380}" width="16" height="380" rx="4" fill="#8a3b2e"/>
+    <rect x="574" y="414" width="104" height="372" rx="14" fill="#eef1f3" stroke="${C.dev2}" stroke-width="4" opacity=".96"/>
+    <text class="lcd" x="652" y="432" text-anchor="middle" font-size="20" font-weight="500" fill="${C.ink}">N</text>
+    ${g}<rect x="580" y="${py - 3}" width="44" height="6" fill="#d2402b"/>
+    <rect x="582" y="700" width="40" height="70" rx="4" fill="#fbf7ee" stroke="${C.dev2}" stroke-width="1.5"/>
+    <text x="602" y="726" text-anchor="middle" font-size="13" font-weight="700" fill="${C.ink}">مختبر</text>
+    <text class="lcd" x="602" y="748" text-anchor="middle" font-size="10" fill="${C.ink}">0–20 N</text>
+    <line x1="600" y1="786" x2="600" y2="${hy}" stroke="${C.dev2}" stroke-width="5"/>
+    <path d="M600 ${hy} v18 a18 18 0 1 1 -18 18" fill="none" stroke="${C.dev2}" stroke-width="6" stroke-linecap="round"/></g>`;
 }
-function sack(x, y, sc = 1) { // top centre at x,y
+function reading(x, y, txt, op = 1) { // étiquette de lecture dessinée en code
+  return `<g opacity="${op}"><rect x="${x}" y="${y - 24}" width="112" height="44" rx="9" fill="#20160fe6"/><text class="lcd" x="${x + 56}" y="${y + 6}" text-anchor="middle" font-size="25" font-weight="500" fill="#ffd27a">${txt}</text></g>`;
+}
+function sack(x, y, sc = 1) { // sachet de 1 kg, haut au centre (x, y)
   return `<g transform="translate(${x} ${y}) scale(${sc})">
-    <path d="M-30 0 h60 l18 26 c80 30 100 120 92 210 c-8 70 -40 98 -110 98 h-60 c-70 0 -102 -28 -110 -98 c-8 -90 12 -180 92 -210 Z" fill="${C.sack}" stroke="${C.sack2}" stroke-width="5"/>
-    <path d="M-34 18 q34 14 68 0" fill="none" stroke="${C.sack2}" stroke-width="6"/>
-    <rect x="-80" y="120" width="160" height="118" rx="10" fill="#fbf7ee" stroke="${C.sack2}" stroke-width="3"/>
-    <text x="0" y="168" text-anchor="middle" font-size="32" font-weight="700" fill="${C.ink}">سميد ممتاز</text>
-    <text class="lcd" x="0" y="218" text-anchor="middle" font-size="40" font-weight="500" fill="#a13a22">25 kg</text></g>`;
+    <path d="M-8 0 h16 v14 h44 l14 136 h-132 l14 -136 h44 Z" fill="#f1e3c4" stroke="#c9a96b" stroke-width="4"/>
+    <rect x="-56" y="44" width="112" height="86" rx="6" fill="#fbf7ee" stroke="#c9a96b" stroke-width="2"/>
+    <text x="0" y="78" text-anchor="middle" font-size="26" font-weight="700" fill="${C.ink}">سميد</text>
+    <text class="lcd" x="0" y="116" text-anchor="middle" font-size="30" font-weight="500" fill="#a13a22">1 kg</text></g>`;
 }
-function sugar(x, y, sc = 1) { // bottom centre
-  return `<g transform="translate(${x} ${y}) scale(${sc})"><rect x="-55" y="-140" width="110" height="140" rx="6" fill="#f6f8fc" stroke="${C.sugar}" stroke-width="5"/>
-    <rect x="-55" y="-140" width="110" height="38" fill="${C.sugar}"/><text x="0" y="-112" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">سكر</text>
-    <text class="lcd" x="0" y="-45" text-anchor="middle" font-size="34" font-weight="500" fill="${C.sugar}">1 kg</text></g>`;
+function sugar(x, y, sc = 1) { // paquet de thé 500 g, bas au centre
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><rect x="-48" y="-120" width="96" height="120" rx="6" fill="#2f7d4e" stroke="#1f5a37" stroke-width="4"/>
+    <rect x="-40" y="-104" width="80" height="34" rx="4" fill="#f4efe0"/><text x="0" y="-79" text-anchor="middle" font-size="24" font-weight="700" fill="#1f5a37">أتاي</text>
+    <text class="lcd" x="0" y="-30" text-anchor="middle" font-size="28" font-weight="500" fill="#f4efe0">500 g</text></g>`;
 }
 function platform(val) {
   return `<g><rect x="140" y="1120" width="300" height="30" rx="6" fill="${C.scale}"/><rect x="160" y="1100" width="260" height="22" rx="6" fill="#c3c9ce"/>
@@ -90,28 +99,22 @@ function platform(val) {
 // ---- state ---------------------------------------------------------------
 function state(t) {
   const st = {};
-  // sack: hanging until 13.6, travels to the scale 13.6–15.2
   const k = seg(t, 13.6, 15.2);
-  st.sack = t < 13.6 ? [600, 948] : [lerp(600, 290, k), lerp(948, 1100 - 338 * .62, k) - Math.sin(Math.PI * k) * 60];
-  st.sackSc = t < 13.6 ? 1 : lerp(1, .62, k);
-  // dynamometer value
-  if (t < 13.6) st.dyn = '245';
-  else if (t < 25.0) st.dyn = nf(Math.max(0, 245 * (1 - seg(t, 13.6, 14.1))), t < 14.1 ? 0 : 1);
-  else st.dyn = nf(9.8 * seg(t, 25.0, 26.2), 1);
-  if (t >= 40) st.dyn = (Math.floor(t * 2.5) % 2) ? '???' : '';
-  // scale value
-  st.scale = t < 15.2 ? '0,0' : nf(25 * seg(t, 15.2, 16.8), 1);
-  // sugar: on counter; slides 21.8–23.6; hung 24.5–25.0
+  const hang = v => 800 + v * 15 + 52;
+  st.sack = t < 13.6 ? [600, hang(9.8)] : [lerp(600, 290, k), lerp(hang(9.8), 1100 - 150 * .9, k) - Math.sin(Math.PI * k) * 60];
+  st.sackSc = t < 13.6 ? 1 : lerp(1, .9, k);
+  if (t < 13.6) st.dyn = 9.8; else if (t < 25.0) st.dyn = 9.8 * (1 - seg(t, 13.6, 14.1)); else st.dyn = 4.9 * seg(t, 25.0, 25.8);
+  st.scale = t < 15.2 ? '0,000' : nf(seg(t, 15.2, 16.8), 3);
   const ks = seg(t, 21.8, 23.6), kh = seg(t, 24.5, 25.0);
-  st.sugar = t < 24.5 ? [lerp(860, 760, ks), 1150] : [lerp(760, 600, kh), lerp(1150, 1080, kh)];
-  st.sugarSc = t < 24.5 ? 1 : lerp(1, .9, kh);
+  st.sugar = t < 24.5 ? [lerp(860, 760, ks), 1150] : [lerp(760, 600, kh), lerp(1150, hang(st.dyn) + 120, kh)];
+  st.sugarSc = 1;
   return st;
 }
 // camera keyframes per shot: [focusX, focusY, zoom] at start and end
-const CAM = { s1: [[600, 686, 2.6], [600, 686, 2.85]], s2: [[580, 860, 1.25], [560, 900, 1.0]], s3: [[560, 980, 1.12], [520, 990, 1.2]],
-  s4: [[600, 790, 2.5], [600, 790, 2.7]], s5: [[540, 900, 1.0], [540, 900, 1.05]], s6: [[560, 1000, 1.15], [330, 1030, 1.3]],
-  s7: [[290, 1150, 2.6], [290, 1150, 2.8]], s9: [[820, 1060, 1.8], [740, 1060, 1.8]], s10: [[600, 860, 1.5], [600, 800, 1.7]],
-  s11: [[600, 686, 2.8], [600, 686, 3.0]], s12: [[642, 694, 4.2], [642, 694, 5.0]], s15: [[260, 360, 1.55], [260, 340, 1.75]] };
+const CAM = { s1: [[610, 560, 2.6], [610, 560, 2.8]], s2: [[600, 760, 1.25], [560, 860, 1.0]], s3: [[560, 980, 1.12], [520, 990, 1.2]],
+  s4: [[602, 735, 3.2], [602, 735, 3.5]], s5: [[540, 860, 1.0], [540, 860, 1.05]], s6: [[560, 1000, 1.15], [330, 1030, 1.3]],
+  s7: [[290, 1150, 2.6], [290, 1150, 2.8]], s9: [[820, 1060, 1.8], [740, 1060, 1.8]], s10: [[600, 760, 1.4], [600, 700, 1.6]],
+  s11: [[620, 520, 2.9], [620, 520, 3.1]], s12: [[652, 440, 4.6], [652, 436, 5.4]], s15: [[260, 360, 1.55], [260, 340, 1.75]] };
 
 function shotAt(t) { return EP.shots.find(s => t >= s.start && t < s.end) || EP.shots[EP.shots.length - 1]; }
 
@@ -119,11 +122,12 @@ function world(t, sh) {
   const st = state(t), night = t >= 40;
   let s = background(t, night);
   s += platform(st.scale);
-  s += dynamometer(t, st.dyn, 'N');
+  s += dynamometer(t, st.dyn);
   s += sack(st.sack[0], st.sack[1], st.sackSc);
   s += sugar(st.sugar[0], st.sugar[1], st.sugarSc);
-  if (sh.id === 's12' && t >= 31.5) { const r = lerp(60, 22, seg(t, 31.5, 32.1));
-    s += `<circle cx="642" cy="696" r="${r}" fill="none" stroke="#d2402b" stroke-width="4"/>`; }
+  if (['s1', 's2', 's10', 's11'].includes(sh.id) && st.dyn > .05) s += reading(456, 440 + st.dyn * 15, nf(st.dyn, 1) + ' N', sh.id === 's10' ? seg(t, 25.0, 25.4) : 1);
+  if (sh.id === 's12' && t >= 31.5) { const r = lerp(40, 16, seg(t, 31.5, 32.1));
+    s += `<circle cx="652" cy="426" r="${r}" fill="none" stroke="#d2402b" stroke-width="3"/>`; }
   return s;
 }
 function camera(t, sh) {
@@ -137,34 +141,34 @@ function overlay(t, sh) {
   if (sh.id === 's8') { // versus
     const a = seg(t, 17.8, 18.3), b = seg(t, 18.2, 18.7);
     s += `<rect width="1080" height="1920" fill="#20160f" opacity=".82"/>`;
-    s += `<g opacity="${a}" transform="translate(0 ${lerp(40, 0, a)})">${card(170, 300, 740, 360, `<text x="540" y="380" text-anchor="middle" font-size="44" font-weight="700" fill="${C.ink}">ميزان الحانوت</text>${lcd(270, 420, 540, 190, '25,0', 'kg')}`)}</g>`;
+    s += `<g opacity="${a}" transform="translate(0 ${lerp(40, 0, a)})">${card(170, 300, 740, 360, `<text x="540" y="380" text-anchor="middle" font-size="44" font-weight="700" fill="${C.ink}">ميزان الحانوت</text>${lcd(250, 420, 580, 190, '1,000', 'kg')}`)}</g>`;
     s += `<text x="540" y="790" text-anchor="middle" font-size="90" font-weight="700" fill="#fbf7ee" opacity="${b}">؟</text>`;
-    s += `<g opacity="${b}" transform="translate(0 ${lerp(40, 0, b)})">${card(170, 860, 740, 360, `<text x="540" y="940" text-anchor="middle" font-size="44" font-weight="700" fill="${C.ink}">جهاز المختبر</text>${lcd(270, 980, 540, 190, '245', 'N')}`)}</g>`;
+    s += `<g opacity="${b}" transform="translate(0 ${lerp(40, 0, b)})">${card(170, 860, 740, 360, `<text x="540" y="940" text-anchor="middle" font-size="44" font-weight="700" fill="${C.ink}">دينامومتر المختبر</text>${lcd(270, 980, 540, 190, '9,8', 'N')}`)}</g>`;
   }
   if (sh.id === 's13') {
     s += `<rect width="1080" height="1920" fill="#20160f" opacity=".85"/>`;
     const p = [seg(t, 33.9, 34.3), seg(t, 34.9, 35.3), seg(t, 35.9, 36.3)];
     s += card(90, 420, 900, 520, `
       <g class="lcd" font-size="104" font-weight="500" fill="${C.ink}">
-      <text x="160" y="600" direction="ltr" opacity="${p[0]}">25 kg</text>
-      <text x="520" y="600" direction="ltr" opacity="${p[1]}">× 9,8</text>
-      <text x="540" y="800" direction="ltr" text-anchor="middle" fill="#a13a22" opacity="${p[2]}">= 245 N</text></g>`);
+      <text x="540" y="580" direction="ltr" text-anchor="middle" opacity="${p[0]}">1 kg × 9,8</text>
+      <text x="540" y="690" direction="ltr" text-anchor="middle" fill="#a13a22" opacity="${p[0]}">= 9,8 N</text>
+      <text x="540" y="810" direction="ltr" text-anchor="middle" font-size="70" opacity="${p[1]}">0,5 kg × 9,8 = 4,9 N</text></g>`);
   }
   if (sh.id === 's14') {
     s += `<rect width="1080" height="1920" fill="#20160f" opacity=".85"/>`;
     const a = seg(t, 37.3, 37.8), b = seg(t, 38.0, 38.5);
-    s += `<g opacity="${a}">${card(110, 330, 860, 300, `<text x="540" y="420" text-anchor="middle" font-size="46" font-weight="700" fill="${C.ink}">الميزان كيعطي</text><text class="lcd" x="540" y="540" text-anchor="middle" font-size="96" fill="${C.ink}" direction="ltr">25 kg</text>`)}</g>`;
-    s += `<g opacity="${b}">${card(110, 690, 860, 300, `<text x="540" y="780" text-anchor="middle" font-size="46" font-weight="700" fill="${C.ink}">الجهاز كيعطي</text><text class="lcd" x="540" y="900" text-anchor="middle" font-size="96" fill="#a13a22" direction="ltr">245 N</text>`)}</g>`;
+    s += `<g opacity="${a}">${card(110, 330, 860, 300, `<text x="540" y="420" text-anchor="middle" font-size="46" font-weight="700" fill="${C.ink}">الميزان كيعطي</text><text class="lcd" x="540" y="540" text-anchor="middle" font-size="96" fill="${C.ink}" direction="ltr">1 kg</text>`)}</g>`;
+    s += `<g opacity="${b}">${card(110, 690, 860, 300, `<text x="540" y="780" text-anchor="middle" font-size="46" font-weight="700" fill="${C.ink}">الجهاز كيعطي</text><text class="lcd" x="540" y="900" text-anchor="middle" font-size="96" fill="#a13a22" direction="ltr">9,8 N</text>`)}</g>`;
     s += `<text x="540" y="1110" text-anchor="middle" font-size="56" font-weight="700" fill="#fbf7ee" opacity="${b}">${esc(iso('بجوج صحاح'))}</text>`;
   }
   if (sh.id === 's15') { // LCD inset with ?
-    s += card(600, 760, 380, 230, lcd(630, 800, 320, 150, (Math.floor(t * 2.5) % 2) ? '???' : '', 'N'), '#3c4650');
+    s += card(600, 760, 380, 230, `<text class="lcd" x="790" y="905" text-anchor="middle" font-size="96" fill="#ffd27a" opacity="${(Math.floor(t * 2.5) % 2) ? 1 : .25}">? N</text>`, '#20160fe6');
   }
   if (sh.id === 's16') {
     s += `<rect width="1080" height="1920" fill="#1b2438"/>`;
     s += `<circle cx="820" cy="330" r="110" fill="#f1ead2"/><circle cx="790" cy="300" r="18" fill="#d9d0b4"/><circle cx="860" cy="370" r="24" fill="#d9d0b4"/>`;
-    s += `<text x="540" y="680" text-anchor="middle" font-size="64" font-weight="700" fill="#fbf7ee">${esc(iso('فالقمر، الشكارة'))}</text>`;
-    s += `<text x="540" y="770" text-anchor="middle" font-size="64" font-weight="700" fill="#fbf7ee">${esc(iso('غادي تبقى 245 N؟'))}</text>`;
+    s += `<text x="540" y="680" text-anchor="middle" font-size="64" font-weight="700" fill="#fbf7ee">${esc(iso('فالقمر، هاد الكيلو'))}</text>`;
+    s += `<text x="540" y="770" text-anchor="middle" font-size="64" font-weight="700" fill="#fbf7ee">${esc(iso('غادي يبقى 9,8 N؟'))}</text>`;
   }
   return s;
 }
