@@ -1,5 +1,5 @@
 /* Carte de chapitre « الباب الموالي » · Maths 3AC · Les nombres (identités remarquables, racine carrée, ordre et opérations, fonction linéaire).
-   Porte 2 et coffre : leçons Pro (racine carrée, fonction linéaire). Portes 1 et 3 : leçons du site public maths.taalim.men (pas encore de leçon Pro), via « url ».
+   Portes 1 et 2, et coffre : leçons Pro (identités remarquables depuis le 12 décembre, racine carrée, fonction linéaire). Porte 3 : leçon du site public maths.taalim.men (pas encore de leçon Pro), via « url ».
    Fil rouge : 101² de tête, puis le côté d’une terrasse de 50 m², puis comparer 5√2 et 7, puis le prix du carrelage.
    Valeurs vérifiées par test/verif-maths-3ac-nombres.mjs. Réponses numériques positives. */
 window.BAB_CHAPTER = {
@@ -36,7 +36,7 @@ window.BAB_CHAPTER = {
   T(270,148,'m²','#aaa3bf',11)+T(160,24,'120 DH le m²','#6ccdb6',13,1)+T(240,90,'prix = f(aire) ?','#f27b60',13,1)+'</svg>'
 }; })(),
   doors: [
-{id:'3ac-identites',url:'https://maths.taalim.men/3ac-identites/',title:'Les identités remarquables',ar:'المتطابقات الهامة',ill:'carre101',
+{id:'maths-3ac-identites-remarquables',title:'Les identités remarquables',ar:'المتطابقات الهامة',ill:'carre101',
  hook:'Ton ami calcule 101 × 101 de tête en cinq secondes, sans poser l’opération. Il dit : 10 201. Est-ce un hasard ? Quel est son truc ?',
  hookAr:'صديقك يحسب 101 × 101 ذهنيا في خمس ثوان، دون وضع العملية. يقول: 10 201. هل هي صدفة؟ ما هي حيلته؟',
  frags:[
