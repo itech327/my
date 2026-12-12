@@ -1,5 +1,5 @@
 /* Carte de chapitre « الباب الموالي » · PC 3AC · La mécanique (vitesse moyenne, équilibre sous deux forces, masse et poids, énergie cinétique).
-   Portes 1 et 3, et coffre : leçons Pro (vitesse moyenne depuis le 10 décembre, masse et poids, énergie cinétique). Porte 2 : leçon du site public pc.taalim.men (pas encore de leçon Pro), via « url ».
+   Les quatre portes et le coffre ouvrent des leçons Pro (vitesse moyenne depuis le 10 décembre, équilibre sous deux forces depuis le 12 décembre, masse et poids, énergie cinétique). Toutes sans « url » : courseBase + id.
    g = 9,8 N/kg comme dans la leçon Pro. Valeurs vérifiées par test/verif-pc-3ac-mecanique.mjs. Réponses numériques positives. */
 window.BAB_CHAPTER = {
   id: 'pc-3ac-mecanique',
@@ -55,7 +55,7 @@ window.BAB_CHAPTER = {
  revealAr:'السرعة المتوسطة = 240 km ÷ 3 h = 80 km/h. ربما لم تسر الحافلة أبدا بـ 80 km/h بالضبط: إنها السرعة الثابتة التي تقطع نفس المسافة في نفس المدة. الـ 120 km/h تعوّض التوقفات.',
  cliff:'Une lampe pend au plafond, au bout d’un fil. La Terre l’attire vers le bas, et pourtant elle ne tombe pas. Qui la retient, et avec quelle force ?',
  cliffAr:'مصباح معلق في السقف بخيط. الأرض تجذبه نحو الأسفل، ومع ذلك لا يسقط. من يمسكه، وبأي قوة؟'},
-{id:'3ac-equilibre-forces',url:'https://pc.taalim.men/3ac-equilibre-forces/',title:'Équilibre sous deux forces',ar:'توازن جسم خاضع لقوتين',ill:'lampe',
+{id:'pc-3ac-equilibre-deux-forces',title:'Équilibre sous deux forces',ar:'توازن جسم خاضع لقوتين',ill:'lampe',
  key:{q:'240 km en 3 h : la vitesse moyenne est :',o:['80 km/h','120 km/h','720 km/h'],a:0,h:'v = d ÷ t.'},
  hook:'Une lampe pend au plafond, au bout d’un fil. La Terre l’attire vers le bas, et pourtant elle reste immobile. Qui la retient ? Et si son poids est de 6 N, avec quelle force ?',
  hookAr:'مصباح معلق في السقف بخيط. الأرض تجذبه نحو الأسفل، ومع ذلك يبقى ساكنا. من يمسكه؟ وإذا كان وزنه 6 N، فبأي قوة؟',
