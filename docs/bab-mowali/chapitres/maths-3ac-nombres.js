@@ -1,5 +1,5 @@
 /* Carte de chapitre « الباب الموالي » · Maths 3AC · Les nombres (identités remarquables, racine carrée, ordre et opérations, fonction linéaire).
-   Portes 1 et 2, et coffre : leçons Pro (identités remarquables depuis le 12 décembre, racine carrée, fonction linéaire). Porte 3 : leçon du site public maths.taalim.men (pas encore de leçon Pro), via « url ».
+   Les trois portes et le coffre : leçons Pro (identités remarquables et ordre et opérations depuis le 12 décembre, racine carrée, fonction linéaire), sans « url ».
    Fil rouge : 101² de tête, puis le côté d’une terrasse de 50 m², puis comparer 5√2 et 7, puis le prix du carrelage.
    Valeurs vérifiées par test/verif-maths-3ac-nombres.mjs. Réponses numériques positives. */
 window.BAB_CHAPTER = {
@@ -69,7 +69,7 @@ window.BAB_CHAPTER = {
  revealAr:'الضلع المضبوط هو √50 = √(25 × 2) = 5√2 m، أي حوالي 7,07 m. البلاط ليس محقا تماما: 7² = 49 وليس 50. ينقصه 1 m² من البلاط.',
  cliff:'Sans calculatrice, qui est le plus grand : 5√2 ou 7 ?',
  cliffAr:'دون آلة حاسبة، أيهما أكبر: 5√2 أم 7؟'},
-{id:'3ac-ordre',url:'https://maths.taalim.men/3ac-ordre/',title:'Ordre et opérations',ar:'الترتيب والعمليات',ill:'balance',
+{id:'maths-3ac-ordre',title:'Ordre et opérations',ar:'الترتيب والعمليات',ill:'balance',
  key:{q:'La racine carrée de 144 est :',o:['12','72','14'],a:0,h:'12 × 12 = 144.'},
  hook:'Sans calculatrice, qui est le plus grand : 5√2 ou 7 ? Les deux sont proches. Comment le prouver, et pas seulement le deviner ?',
  hookAr:'دون آلة حاسبة، أيهما أكبر: 5√2 أم 7؟ العددان متقاربان. كيف نبرهن على ذلك، لا أن نخمّن فقط؟',

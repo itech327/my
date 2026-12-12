@@ -19,7 +19,7 @@ chk('angle du secteur ≈ 138°', Math.round(360 * 5 / 13), 138);
 chk('hauteur du chapeau = 12 cm', Math.sqrt(13 ** 2 - 5 ** 2), 12);
 // Liens et structure.
 chk('portes 1 et 3 : leçon Pro patrons', (!D[0].url && !D[2].url && D[0].id === 'maths-2ac-patrons-3d' && D[2].id === 'maths-2ac-patrons-3d') ? 1 : 0, 1);
-chk('porte 2 : site public', /^https:\/\/maths\.taalim\.men\/2ac-pyramides-cones\/$/.test(D[1].url) ? 1 : 0, 1);
+chk('porte 2 : leçon Pro pyramides et cônes', (!D[1].url && D[1].id === 'maths-2ac-pyramides-cones') ? 1 : 0, 1);
 chk('coffre : leçon Pro Pythagore 3D', (!D[3].url && D[3].id === 'maths-3ac-pythagore-3d') ? 1 : 0, 1);
 for (const d of D) for (const f of d.frags || []) { if (f.t === 'num') chk(d.title + ' réponse positive', f.ans > 0 ? 1 : 0, 1); if (f.t === 'qcm') chk(d.title + ' qcm 3 options', f.o.length, 3); }
 chk('4 portes', D.length, 4); chk('4 audios', C.audio.length, 4);

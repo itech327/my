@@ -1,5 +1,5 @@
 /* Carte de chapitre « الباب الموالي » · Maths 2AC · Le triangle (symétrie axiale, droites remarquables, triangle rectangle et cercle, cosinus).
-   Porte 1 et coffre : leçons Pro (symétrie axiale 3D, cosinus). Portes 2 et 3 : leçons du site public maths.taalim.men (pas encore de leçon Pro), via « url ».
+   Les trois portes et le coffre : leçons Pro (symétrie axiale 3D ; droites remarquables et triangle rectangle et cercle depuis le 12 décembre ; cosinus), sans « url ».
    Fil rouge : un puits à égale distance de deux, puis de trois points ; puis le triangle rectangle ; puis l’angle d’une planche.
    Valeurs vérifiées par test/verif-maths-2ac-triangle.mjs. Réponses numériques positives. */
 window.BAB_CHAPTER = {
@@ -57,7 +57,7 @@ window.BAB_CHAPTER = {
  revealAr:'ليس هناك مكان واحد: كل نقط واسط القطعة [AB] تبعد بنفس المسافة عن A و B. هذا الواسط هو محور التماثل الذي يبادل A و B. يمكن وضع الكرسي في أي مكان على هذا المستقيم.',
  cliff:'Trois villages A, B et C veulent creuser un seul puits, à la même distance des trois. Où le creuser ? Et cette place existe-t-elle toujours ?',
  cliffAr:'ثلاثة دواوير A و B و C تريد حفر بئر واحدة، على نفس المسافة من الثلاثة. أين نحفرها؟ وهل هذا المكان موجود دائما؟'},
-{id:'2ac-droites-remarquables',url:'https://maths.taalim.men/2ac-droites-remarquables/',title:'Les droites remarquables',ar:'المستقيمات الهامة في مثلث',ill:'villages',
+{id:'maths-2ac-droites-remarquables',title:'Les droites remarquables',ar:'المستقيمات الهامة في مثلث',ill:'villages',
  key:{q:'A est à 3,5 cm de l’axe. La distance AA′ est :',o:['3,5 cm','7 cm','1,75 cm'],a:1,h:'A′ est à 3,5 cm de l’autre côté.'},
  hook:'Trois villages A, B et C veulent creuser un seul puits, à la même distance des trois villages. Où faut-il le creuser ? Cette place existe-t-elle toujours ?',
  hookAr:'ثلاثة دواوير A و B و C تريد حفر بئر واحدة، على نفس المسافة من الدواوير الثلاثة. أين يجب حفرها؟ وهل هذا المكان موجود دائما؟',
@@ -75,7 +75,7 @@ window.BAB_CHAPTER = {
  revealAr:'البئر في النقطة O حيث تتقاطع الواسطات: OA = OB = OC. بواسطين نجدها، والواسط الثالث يمر أيضا من O. النقطة O هي مركز الدائرة التي تمر من الدواوير الثلاثة. المكان موجود دائما، لكن إذا كانت إحدى زوايا المثلث منفرجة فهو خارج المثلث.',
  cliff:'Cette fois, les trois maisons forment un triangle rectangle, et le grand côté mesure 10 km. Où tombe le puits ? À quelle distance de chaque maison ?',
  cliffAr:'هذه المرة تكوّن المنازل الثلاثة مثلثا قائم الزاوية، والضلع الأطول طوله 10 km. أين تقع البئر؟ وعلى أي مسافة من كل منزل؟'},
-{id:'2ac-triangle-rectangle-cercle',url:'https://maths.taalim.men/2ac-triangle-rectangle-cercle/',title:'Triangle rectangle et cercle',ar:'المثلث القائم الزاوية والدائرة',ill:'maisons',
+{id:'maths-2ac-triangle-rectangle-cercle',title:'Triangle rectangle et cercle',ar:'المثلث القائم الزاوية والدائرة',ill:'maisons',
  key:{q:'Le point à égale distance des trois sommets est l’intersection des :',o:['hauteurs','médiatrices','médianes'],a:1,h:'Pense au puits des trois villages.'},
  hook:'Trois maisons forment un triangle rectangle. Le grand côté, l’hypoténuse, mesure 10 km. On veut un puits à la même distance des trois maisons. Où tombe-t-il ? Et à combien de kilomètres de chaque maison ?',
  hookAr:'ثلاثة منازل تكوّن مثلثا قائم الزاوية. الضلع الأطول، أي الوتر، طوله 10 km. نريد بئرا على نفس المسافة من المنازل الثلاثة. أين تقع؟ وكم كيلومترا تبعد عن كل منزل؟',

@@ -29,7 +29,7 @@ chk('sommet sur le cercle', Math.round(Math.hypot(128 - 160, 29 - 98)), 76);
 // Liens et structure.
 chk('porte 1 : leçon Pro symétrie', (!D[0].url && D[0].id === 'maths-2ac-symetrie-axiale-3d') ? 1 : 0, 1);
 chk('coffre : leçon Pro cosinus', (!D[3].url && D[3].id === 'maths-2ac-cosinus') ? 1 : 0, 1);
-chk('portes 2 et 3 : site public', (/^https:\/\/maths\.taalim\.men\/2ac-/.test(D[1].url) && /^https:\/\/maths\.taalim\.men\/2ac-/.test(D[2].url)) ? 1 : 0, 1);
+chk('portes 2 et 3 : leçons Pro', (!D[1].url && D[1].id === 'maths-2ac-droites-remarquables' && !D[2].url && D[2].id === 'maths-2ac-triangle-rectangle-cercle') ? 1 : 0, 1);
 for (const d of D) for (const f of d.frags || []) { if (f.t === 'num') chk(d.id + ' réponse positive', f.ans > 0 ? 1 : 0, 1); if (f.t === 'qcm') chk(d.id + ' qcm 3 options', f.o.length, 3); }
 chk('4 portes', D.length, 4); chk('4 audios', C.audio.length, 4);
 let bad = 0; for (const [n, g, p, q] of R) if (!g) { bad++; console.log('ECHEC', n, p, q); }
