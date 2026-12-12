@@ -1,5 +1,5 @@
 /* Carte de chapitre « الباب الموالي » · Maths 2AC · L’espace (patron du prisme, pyramides et cônes, patron du cône, Pythagore dans l’espace).
-   Portes 1 et 3 : leçon Pro « Patrons du prisme et du cône » (modes prisme et cône). Porte 2 : leçon du site public maths.taalim.men (pas encore de leçon Pro), via « url ».
+   Portes 1 et 3 : leçon Pro « Patrons du prisme et du cône » (modes prisme et cône). Porte 2 : leçon Pro « Pyramides et cônes » (depuis le 12 décembre).
    Coffre : leçon Pro 3AC « Pythagore dans l’espace », un aperçu de l’année suivante.
    Fil rouge : une boîte qu’on déplie, un cornet qu’on remplit, un chapeau qu’on découpe, puis sa hauteur.
    Valeurs vérifiées par test/verif-maths-2ac-espace.mjs. Réponses numériques positives. */
@@ -58,7 +58,7 @@ window.BAB_CHAPTER = {
  revealAr:'الكرتون المبسوط هو نشر متوازي المستطيلات: 6 مستطيلات، كل اثنين متطابقان. المساحة = 2 × (10 × 6 + 10 × 4 + 6 × 4) = 2 × (60 + 40 + 24) = 248 cm². إذا طويناه يعود علبة.',
  cliff:'Un cornet de glace et un pot ont la même base et la même hauteur. Combien de cornets pleins faut-il pour remplir le pot ?',
  cliffAr:'قمع مثلجات وكأس لهما نفس القاعدة ونفس الارتفاع. كم قمعا مملوءا يلزم لملء الكأس؟'},
-{id:'2ac-pyramides-cones',url:'https://maths.taalim.men/2ac-pyramides-cones/',title:'Pyramides et cônes',ar:'الهرم والمخروط الدوراني',ill:'cornet',
+{id:'maths-2ac-pyramides-cones',title:'Pyramides et cônes',ar:'الهرم والمخروط الدوراني',ill:'cornet',
  key:{q:'Un cube d’arête 3 cm : l’aire de son patron est :',o:['54 cm²','27 cm²','9 cm²'],a:0,h:'6 faces de 9 cm².'},
  hook:'Un cornet de glace (un cône) et un pot (un cylindre) ont la même base et la même hauteur. On remplit le cornet de sable et on le verse dans le pot. Combien de cornets faut-il pour remplir le pot ?',
  hookAr:'قمع مثلجات (مخروط) وكأس (أسطوانة) لهما نفس القاعدة ونفس الارتفاع. نملأ القمع بالرمل ونفرغه في الكأس. كم قمعا يلزم لملء الكأس؟',
