@@ -1,0 +1,390 @@
+{
+ "meta": {
+  "kicker": "Mathématiques · 2e année collège · Le concept en main",
+  "title": "Triangle rectangle et cercle",
+  "titleAr": "المثلث القائم والدائرة",
+  "short": "Triangle rectangle et cercle",
+  "classes": [
+   "2APIC"
+  ],
+  "footer": "Cercle circonscrit à un triangle rectangle, médiane relative à l'hypoténuse et réciproque. Textes et valeurs originaux."
+ },
+ "misconceptions": {
+  "diametre_cote_droit": {
+   "fr": "Le diamètre du cercle circonscrit est l'hypoténuse, le côté opposé à l'angle droit, pas un côté de l'angle droit.",
+   "ar": "القطر هو الوتر المقابل للزاوية القائمة."
+  },
+  "isocele": {
+   "fr": "Un point d'un cercle de diamètre [AB] donne un triangle rectangle, pas forcément isocèle : CA et CB peuvent être différents.",
+   "ar": "المثلث قائم وليس بالضرورة متساوي الساقين."
+  },
+  "equilateral": {
+   "fr": "Un triangle rectangle ne peut pas être équilatéral : ses angles ne sont pas tous égaux à 60°.",
+   "ar": "المثلث القائم لا يمكن أن يكون متساوي الأضلاع."
+  },
+  "moitie_oubliee": {
+   "fr": "La médiane issue de l'angle droit mesure la moitié de l'hypoténuse, pas l'hypoténuse entière.",
+   "ar": "المتوسط يساوي نصف الوتر."
+  },
+  "double_moitie": {
+   "fr": "Il suffit de diviser l'hypoténuse par 2 une seule fois.",
+   "ar": "نقسم الوتر على 2 مرة واحدة."
+  },
+  "diametre_pour_rayon": {
+   "fr": "Cette valeur est le diamètre, c'est-à-dire l'hypoténuse : le rayon en est la moitié.",
+   "ar": "هذه القيمة هي القطر والمطلوب نصف القطر."
+  },
+  "somme_cotes": {
+   "fr": "Le rayon ne se calcule pas avec la somme des côtés de l'angle droit : on calcule d'abord l'hypoténuse avec Pythagore.",
+   "ar": "نحسب الوتر أولا بفيثاغورس."
+  },
+  "somme_au_lieu_diff": {
+   "fr": "AB est l'hypoténuse : CB² = AB² − CA², on soustrait et on n'additionne pas.",
+   "ar": "CB² = AB² − CA²."
+  },
+  "difference_simple": {
+   "fr": "On soustrait les carrés, pas les longueurs : CB² = AB² − CA².",
+   "ar": "نطرح المربعات لا الأطوال."
+  }
+ },
+ "hook": {
+  "title": "Un puits pour un triangle rectangle",
+  "text": "Trois villages forment un triangle rectangle. Son hypoténuse mesure 10 km.\nOn creuse un puits à la même distance des trois villages. Quelle est cette distance ?",
+  "ar": "ثلاث قرى تشكل مثلثا قائما وتره 10 km.\nنحفر بئرا على نفس المسافة من القرى الثلاث. كم هذه المسافة؟",
+  "audio": "audio/maths-2ac-triangle-rectangle-cercle-question.mp3",
+  "audioText": "عندنا تلات قرى كيكونو مثلث قائم الزاوية، والوتر ديالو عشرة كيلومترات. بغاو يحفرو بئر بعيد على القرى التلاتة بنفس المسافة. شحال غادي تكون هاد المسافة؟ دير التوقع ديالك."
+ },
+ "predict": [
+  {
+   "q": "Un triangle ABC est rectangle en C.\nLe diamètre de son cercle circonscrit est :",
+   "ar": "مثلث ABC قائم في C.\nقطر دائرته المحيطة هو:",
+   "options": [
+    [
+     "le côté [AB]",
+     ""
+    ],
+    [
+     "le côté [AC]",
+     "diametre_cote_droit"
+    ],
+    [
+     "le côté [BC]",
+     "diametre_cote_droit"
+    ]
+   ]
+  },
+  {
+   "q": "Les points A, B et C sont sur un cercle de diamètre [AB].\nLe triangle ABC est :",
+   "ar": "النقط A وB وC على دائرة قطرها [AB].\nالمثلث ABC:",
+   "options": [
+    [
+     "rectangle en C",
+     ""
+    ],
+    [
+     "toujours isocèle en C",
+     "isocele"
+    ],
+    [
+     "équilatéral",
+     "equilateral"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "Un point qui se promène sur le cercle",
+  "intro": "Le cercle a pour centre O et pour rayon R. [AB] est un diamètre. Le point C est sur le cercle : déplace-le avec u, de gauche à droite.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "R",
+     "label": "Rayon R",
+     "unit": "km",
+     "min": 2,
+     "max": 10,
+     "step": 1,
+     "value": 5
+    },
+    {
+     "id": "u",
+     "label": "Position de C (u)",
+     "unit": "",
+     "min": -9,
+     "max": 9,
+     "step": 1,
+     "value": 4
+    }
+   ],
+   "outputs": [
+    {
+     "id": "cx",
+     "label": "Abscisse de C",
+     "unit": "km",
+     "expr": "R*u/10",
+     "digits": 2
+    },
+    {
+     "id": "cy",
+     "label": "Ordonnée de C",
+     "unit": "km",
+     "expr": "sqrt(R*R-cx*cx)",
+     "digits": 2
+    },
+    {
+     "id": "S",
+     "label": "CA² + CB²",
+     "unit": "km²",
+     "expr": "(R+cx)*(R+cx)+cy*cy+(R-cx)*(R-cx)+cy*cy",
+     "digits": 2
+    },
+    {
+     "id": "AB2",
+     "label": "AB²",
+     "unit": "km²",
+     "expr": "(2*R)*(2*R)",
+     "digits": 2
+    },
+    {
+     "id": "CO",
+     "label": "CO, médiane issue de C",
+     "unit": "km",
+     "expr": "sqrt(cx*cx+cy*cy)",
+     "digits": 2
+    },
+    {
+     "id": "H",
+     "label": "AB ÷ 2",
+     "unit": "km",
+     "expr": "(2*R)/2",
+     "digits": 2
+    }
+   ],
+   "bars": [
+    {
+     "id": "CO",
+     "label": "CO",
+     "max": 10
+    },
+    {
+     "id": "H",
+     "label": "AB ÷ 2",
+     "max": 10
+    }
+   ]
+  },
+  "missions": [
+   {
+    "id": "pythagore",
+    "type": "valeurs",
+    "input": "u",
+    "values": [
+     -8,
+     0,
+     8
+    ],
+    "when": "R == 5",
+    "text": "Garde R = 5 km.\nMets u = -8, 0 puis 8 : que remarques-tu entre CA² + CB² et AB² ?"
+   },
+   {
+    "id": "mediane",
+    "type": "valeurs",
+    "input": "R",
+    "values": [
+     4,
+     6,
+     10
+    ],
+    "when": "u == 4",
+    "text": "Garde u = 4.\nMets R = 4, 6 puis 10 : compare CO et AB ÷ 2."
+   },
+   {
+    "id": "defi",
+    "type": "condition",
+    "expr": "u == 0",
+    "text": "Défi : place C juste au-dessus du centre O.\nQue peux-tu dire de CA et de CB ?"
+   }
+  ],
+  "required": [
+   "pythagore",
+   "mediane"
+  ],
+  "note": "Toutes les valeurs sont recalculées à chaque mouvement."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "ABC rectangle en C  ⇒  O milieu de [AB]    R = AB ÷ 2",
+    "text": "Dans un triangle rectangle, le centre du cercle circonscrit est le milieu de l'hypoténuse, qui est un diamètre. Le rayon est la moitié de l'hypoténuse.",
+    "ar": "في المثلث القائم مركز الدائرة المحيطة هو منتصف الوتر."
+   },
+   {
+    "formula": "CM = AB ÷ 2",
+    "text": "La médiane issue de l'angle droit mesure la moitié de l'hypoténuse.",
+    "ar": "المتوسط المتعلق بالوتر يساوي نصفه."
+   },
+   {
+    "formula": "C sur le cercle de diamètre [AB]  ⇒  ABC rectangle en C",
+    "text": "Réciproque : si un côté est un diamètre du cercle qui passe par les trois sommets, le triangle est rectangle au troisième sommet. De même, si la médiane relative à un côté mesure la moitié de ce côté, le triangle est rectangle.",
+    "ar": "العكس صحيح: إذا كان الضلع قطرا فالمثلث قائم في الرأس الثالث."
+   }
+  ],
+  "seen": "Quels que soient R et u, CA² + CB² est égal à AB² : le triangle est bien rectangle en C. La distance CO reste égale à AB ÷ 2, c'est-à-dire à R.",
+  "audio": "audio/maths-2ac-triangle-rectangle-cercle-regle.mp3",
+  "audioText": "القاعدة هي هادي. فالمثلث القائم الزاوية، مركز الدائرة المحيطة هو وسط الوتر. يعني الوتر هو قطر هاد الدائرة، ونصف القطر هو نصف الوتر. والمتوسط اللي خارج من الزاوية القائمة طولو هو نصف الوتر، والعكس صحيح. إلى كان ضلع ديال مثلث قطر فالدائرة اللي كتدوز من رؤوسو، المثلث كيكون قائم الزاوية فالرأس اللخر. وإلى كان المتوسط طولو نصف الضلع اللي كيوصل ليه، المثلث قائم."
+ },
+ "proof": {
+  "title": "Pourquoi la médiane vaut-elle la moitié de l'hypoténuse ?",
+  "firstIsFormula": false,
+  "paras": [
+   "Soit ABC rectangle en C et D le symétrique de C par rapport au milieu M de [AB]. Les diagonales [AB] et [CD] se coupent en leur milieu : ACBD est un parallélogramme. Il a un angle droit, c'est donc un rectangle. Ses diagonales sont égales : CD = AB, donc CM = AB ÷ 2."
+  ],
+  "ar": "نكمل المثلث إلى مستطيل، قطراه متساويان."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "c",
+      "pick 6 8 10 12 14 16"
+     ]
+    ],
+    "q": "Le triangle ABC est rectangle en C et AB = {c:0} cm.\nM est le milieu de [AB]. Calcule la longueur CM, en cm.",
+    "unit": "cm",
+    "answer": "c/2",
+    "digits": 1,
+    "traps": [
+     [
+      "c",
+      "moitie_oubliee"
+     ],
+     [
+      "c/4",
+      "double_moitie"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "k",
+      "pick 2 4 6 8"
+     ],
+     [
+      "a",
+      "3*k"
+     ],
+     [
+      "b",
+      "4*k"
+     ]
+    ],
+    "q": "Le triangle ABC est rectangle en C, avec CA = {a:0} cm et CB = {b:0} cm.\nQuel est le rayon de son cercle circonscrit, en cm ?",
+    "unit": "cm",
+    "answer": "sqrt(a*a+b*b)/2",
+    "digits": 1,
+    "traps": [
+     [
+      "sqrt(a*a+b*b)",
+      "diametre_pour_rayon"
+     ],
+     [
+      "(a+b)/2",
+      "somme_cotes"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "k",
+      "pick 2 4 6 8"
+     ],
+     [
+      "c",
+      "5*k"
+     ],
+     [
+      "a",
+      "3*k"
+     ]
+    ],
+    "q": "Le point C est sur le cercle de diamètre [AB], avec AB = {c:0} cm et CA = {a:0} cm.\nCalcule CB, en cm, au dixième près.",
+    "unit": "cm",
+    "answer": "sqrt(c*c-a*a)",
+    "digits": 1,
+    "traps": [
+     [
+      "sqrt(c*c+a*a)",
+      "somme_au_lieu_diff"
+     ],
+     [
+      "c-a",
+      "difference_simple"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "Le triangle ABC est rectangle en C et AB = 10 km.\nLa médiane issue de C mesure :",
+   "ar": "مثلث ABC قائم في C وAB = 10 km.\nالمتوسط الخارج من C طوله:",
+   "options": [
+    [
+     "5 km",
+     ""
+    ],
+    [
+     "10 km",
+     "moitie_oubliee"
+    ],
+    [
+     "2,5 km",
+     "double_moitie"
+    ]
+   ]
+  },
+  {
+   "q": "Le triangle ABC est rectangle en C.\nLe centre de son cercle circonscrit est :",
+   "ar": "مثلث ABC قائم في C.\nمركز دائرته المحيطة:",
+   "options": [
+    [
+     "le milieu de [AB]",
+     ""
+    ],
+    [
+     "le point C",
+     "diametre_cote_droit"
+    ],
+    [
+     "le milieu de [AC]",
+     "diametre_cote_droit"
+    ]
+   ]
+  },
+  {
+   "q": "Le côté [AB] est un diamètre du cercle qui passe par A, B et C.\nLe triangle ABC est :",
+   "ar": "الضلع [AB] قطر الدائرة المارة من A وB وC.\nالمثلث ABC:",
+   "options": [
+    [
+     "rectangle en C",
+     ""
+    ],
+    [
+     "isocèle en C",
+     "isocele"
+    ],
+    [
+     "équilatéral",
+     "equilateral"
+    ]
+   ]
+  }
+ ]
+}
