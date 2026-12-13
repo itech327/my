@@ -1,0 +1,323 @@
+{
+ "meta": {
+  "kicker": "Physique-chimie · 3e année collège · Le concept en main",
+  "title": "Solutions acides et basiques : le pH et la dilution",
+  "titleAr": "المحاليل الحمضية والقاعدية: pH والتخفيف",
+  "short": "pH et dilution",
+  "classes": [
+   "3APIC"
+  ],
+  "footer": "Textes et valeurs originaux. La règle « +1 par dilution par 10 » vaut pour un acide ou une base forte (APPRO). Non relu par un professeur."
+ },
+ "misconceptions": {
+  "depasse7": {
+   "fr": "Diluer un acide rapproche son pH de 7 sans jamais le dépasser : de l'eau ajoutée ne rend pas une solution basique.",
+   "ar": "تخفيف الحمض يقرّب pH من 7 دون أن يتجاوزه: إضافة الماء لا تجعل المحلول قاعديا."
+  },
+  "reste": {
+   "fr": "La dilution change le pH : la solution devient moins acide (ou moins basique).",
+   "ar": "التخفيف يغيّر pH: يصير المحلول أقل حمضية أو أقل قاعدية."
+  },
+  "sens_ph": {
+   "fr": "Plus le pH est petit, plus la solution est acide ; plus il est grand (au-dessus de 7), plus elle est basique.",
+   "ar": "كلما صغر pH زادت الحمضية، وكلما كبر فوق 7 زادت القاعدية."
+  },
+  "securite": {
+   "fr": "On verse toujours l'acide dans l'eau, lentement, jamais l'eau dans l'acide : la chaleur dégagée peut projeter de l'acide.",
+   "ar": "نصب دائما الحمض في الماء ببطء، ولا نصب الماء في الحمض: الحرارة قد تقذف الحمض."
+  },
+  "volume": {
+   "fr": "Diluer F fois, c'est obtenir un volume final F fois plus grand. L'eau à ajouter vaut volume final − volume initial.",
+   "ar": "التخفيف F مرة يعني حجما نهائيا أكبر بـ F مرة. الماء المضاف = الحجم النهائي − الحجم البدئي."
+  }
+ },
+ "hook": {
+  "title": "Du citron à l'infini",
+  "text": "Le jus de citron a un pH d'environ 2 : il est acide.\nSi on lui ajoute de l'eau, encore et encore, peut-on finir par obtenir une solution basique ?",
+  "ar": "عصير الليمون pH حوالي 2: إنه حمضي.\nإذا أضفنا إليه الماء مرة بعد مرة، هل نحصل في النهاية على محلول قاعدي؟",
+  "audio": "audio/pc-3ac-ph-question.mp3",
+  "audioText": "عصير الليمون، البي آش ديالو تقريبا جوج، يعني حامض. إلا زدنا عليه الما، وزدنا، وزدنا، واش غادي نوصلو لمحلول قاعدي؟ دير التوقع ديالك."
+ },
+ "predict": [
+  {
+   "q": "En diluant beaucoup un jus de citron (pH 2), on obtient :",
+   "ar": "بتخفيف عصير الليمون (pH 2) كثيرا نحصل على:",
+   "options": [
+    [
+     "une solution de moins en moins acide, dont le pH s'approche de 7",
+     ""
+    ],
+    [
+     "une solution basique, si l'on ajoute assez d'eau",
+     "depasse7"
+    ],
+    [
+     "une solution toujours de pH 2",
+     "reste"
+    ]
+   ]
+  },
+  {
+   "q": "Quelle solution est la plus acide ?",
+   "ar": "أي محلول أكثر حمضية؟",
+   "options": [
+    [
+     "celle de pH 2",
+     ""
+    ],
+    [
+     "celle de pH 5 : son nombre est plus grand",
+     "sens_ph"
+    ],
+    [
+     "les deux : elles sont toutes deux acides",
+     "sens_ph"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "Diluer par 10, encore et encore",
+  "intro": "Choisis le pH de départ, puis le nombre de dilutions par 10 (on part de 10 mL). Modèle d'acide ou de base forte.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "p",
+     "label": "pH de départ",
+     "min": 1,
+     "max": 13,
+     "step": 1,
+     "value": 2
+    },
+    {
+     "id": "n",
+     "label": "Nombre de dilutions par 10",
+     "min": 0,
+     "max": 5,
+     "step": 1,
+     "value": 0
+    }
+   ],
+   "outputs": [
+    {
+     "id": "ph",
+     "label": "pH après dilution",
+     "expr": "(p<7)*min(7,p+n) + (p>7)*max(7,p-n) + (p==7)*7",
+     "digits": 0
+    },
+    {
+     "id": "v",
+     "label": "Volume final pour 10 mL au départ",
+     "unit": "L",
+     "expr": "10*pow(10,n)/1000",
+     "digits": 2
+    }
+   ],
+   "bars": [
+    {
+     "id": "ph",
+     "label": "pH sur l'échelle de 0 à 14",
+     "max": 14
+    }
+   ]
+  },
+  "missions": [
+   {
+    "id": "acide",
+    "type": "valeurs",
+    "input": "n",
+    "values": [
+     0,
+     2,
+     5
+    ],
+    "when": "p == 2",
+    "text": "Pars d'un pH 2 et dilue 0, 2 puis 5 fois par 10. Le pH dépasse-t-il 7 ?"
+   },
+   {
+    "id": "base",
+    "type": "condition",
+    "expr": "p >= 11 && n >= 2",
+    "text": "Fais de même avec une solution basique (pH 11 ou plus). Dans quel sens bouge le pH ?"
+   }
+  ],
+  "required": [
+   "acide",
+   "base"
+  ],
+  "note": "Recalculé à chaque mouvement. Pour un acide fort, chaque dilution par 10 augmente le pH de 1 ; pour une base forte, elle le diminue de 1 ; dans les deux cas le pH s'arrête à 7, celui de l'eau pure (APPRO). Regarde aussi le volume : 5 dilutions de 10 mL donnent 1000 L."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "pH < 7 acide · pH = 7 neutre · pH > 7 basique",
+    "text": "Plus le pH est petit, plus la solution est acide ; plus il est grand, plus elle est basique. On le mesure avec du papier pH ou un pH-mètre.",
+    "ar": "كلما صغر pH زادت الحمضية، وكلما كبر زادت القاعدية."
+   },
+   {
+    "formula": "dilution : le pH se rapproche de 7",
+    "text": "Ajouter de l'eau rend un acide moins acide et une base moins basique, sans jamais franchir 7.",
+    "ar": "إضافة الماء تقرّب pH من 7 دون تجاوزه."
+   },
+   {
+    "formula": "acide dans l'eau, jamais l'inverse",
+    "text": "Gants et lunettes, et on verse lentement l'acide dans l'eau. Une solution diluée peut rester dangereuse.",
+    "ar": "قفازات ونظارات، ونصب الحمض في الماء ببطء."
+   }
+  ],
+  "seen": "de pH 2, une dilution par 10 donne 3, deux donnent 4, cinq donnent 7 : jamais plus, et il faut déjà 1000 L d'eau. De pH 12, le pH descend vers 7 : 11, 10, 9…",
+  "audio": "audio/pc-3ac-ph-regle.mp3",
+  "audioText": "القاعدة هي: إلا كان البي آش صغر من سبعة، المحلول حمضي. إلا كان سبعة، محايد. وإلا كان كبر من سبعة، قاعدي. وكلما كان البي آش صغير، كلما كان المحلول حمضي كتر. الما كيقرب البي آش من سبعة، ولكن عمرو ما كيفوتها. ودايما كنصبو الحمض فالما بشوية، ماشي الما فالحمض."
+ },
+ "proof": {
+  "title": "Pourquoi l'eau ne peut pas rendre un acide basique ?",
+  "firstIsFormula": true,
+  "paras": [
+   "eau pure : pH = 7",
+   "Un acide doit son acidité aux ions H⁺ qu'il contient. En ajoutant de l'eau, on ne retire pas ces ions : on les disperse dans un plus grand volume. La solution ressemble de plus en plus à de l'eau pure, mais l'eau ne peut lui donner que son propre pH, 7. Pour rendre la solution basique, il faudrait ajouter une base, pas de l'eau."
+  ],
+  "ar": "حمضية المحلول سببها أيونات H⁺. الماء لا يزيلها بل ينشرها في حجم أكبر، فيقترب المحلول من الماء الخالص الذي pH له 7، ولا يتجاوزه."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "v",
+      "pick 10 20 25 50"
+     ],
+     [
+      "f",
+      "pick 10 20 50"
+     ]
+    ],
+    "q": "On veut diluer {f:0} fois {v:0} mL d'une solution.\nQuel volume d'eau faut-il ajouter ?",
+    "unit": "mL",
+    "answer": "v*(f-1)",
+    "digits": 0,
+    "traps": [
+     [
+      "v*f",
+      "volume"
+     ],
+     [
+      "v/f",
+      "volume"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "p",
+      "pick 1 2 3"
+     ],
+     [
+      "k",
+      "pick 1 2 3"
+     ]
+    ],
+    "q": "Une solution d'acide fort a un pH de {p:0}. On la dilue {k:0} fois de suite par 10 (APPRO).\nQuel est son nouveau pH ?",
+    "unit": " ",
+    "answer": "p+k",
+    "digits": 0,
+    "traps": [
+     [
+      "p",
+      "reste"
+     ],
+     [
+      "p-k",
+      "sens_ph"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "p",
+      "pick 11 12 13"
+     ],
+     [
+      "k",
+      "pick 1 2 3"
+     ]
+    ],
+    "q": "Une solution de base forte a un pH de {p:0}. On la dilue {k:0} fois de suite par 10 (APPRO).\nQuel est son nouveau pH ?",
+    "unit": " ",
+    "answer": "p-k",
+    "digits": 0,
+    "traps": [
+     [
+      "p+k",
+      "sens_ph"
+     ],
+     [
+      "p",
+      "reste"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "Pour diluer un acide, on verse :",
+   "ar": "لتخفيف حمض نصب:",
+   "options": [
+    [
+     "l'acide dans l'eau, lentement",
+     ""
+    ],
+    [
+     "l'eau dans l'acide",
+     "securite"
+    ],
+    [
+     "l'un ou l'autre, peu importe",
+     "securite"
+    ]
+   ]
+  },
+  {
+   "q": "Quelle solution est la plus basique ?",
+   "ar": "أي محلول أكثر قاعدية؟",
+   "options": [
+    [
+     "celle de pH 12",
+     ""
+    ],
+    [
+     "celle de pH 9",
+     "sens_ph"
+    ],
+    [
+     "aucune : basique veut dire pH 7",
+     "sens_ph"
+    ]
+   ]
+  },
+  {
+   "q": "On dilue 100 fois une base forte de pH 13 (APPRO). Son pH devient :",
+   "ar": "نخفف قاعدة قوية pH لها 13 مئة مرة. يصير pH:",
+   "options": [
+    [
+     "11",
+     ""
+    ],
+    [
+     "15",
+     "sens_ph"
+    ],
+    [
+     "6",
+     "depasse7"
+    ]
+   ]
+  }
+ ]
+}
