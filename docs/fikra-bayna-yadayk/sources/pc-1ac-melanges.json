@@ -1,0 +1,377 @@
+{
+ "meta": {
+  "kicker": "Physique-chimie · 1re année collège · Le concept en main",
+  "title": "Les mélanges",
+  "titleAr": "الخلائط",
+  "short": "Les mélanges",
+  "classes": [
+   "1APIC"
+  ],
+  "footer": "Mélanges homogènes et hétérogènes, conservation de la masse, masse volumique d'une huile. Textes et valeurs originaux."
+ },
+ "misconceptions": {
+  "sel_disparait": {
+   "fr": "Le sel dissous ne disparaît pas : il est répandu dans l'eau, et sa masse compte toujours.",
+   "ar": "الملح المذاب لا يختفي: كتلته تبقى محسوبة."
+  },
+  "soustrait": {
+   "fr": "On ne retire pas la masse du sel : on l'ajoute, car la masse se conserve.",
+   "ar": "نضيف كتلة الملح ولا نطرحها."
+  },
+  "masse_totale": {
+   "fr": "Cette valeur est la masse totale du mélange, pas la masse du soluté : on retire la masse de l'eau.",
+   "ar": "هذه هي الكتلة الكلية للخليط."
+  },
+  "additionne": {
+   "fr": "On ne cherche pas la somme : le mélange a déjà la masse totale, il faut retirer la masse de l'eau.",
+   "ar": "نطرح كتلة الماء من الكتلة الكلية."
+  },
+  "huile_bas": {
+   "fr": "Le liquide le moins dense reste au-dessus : l'huile (0,92 g/cm³) flotte sur l'eau (1 g/cm³).",
+   "ar": "السائل الأقل كثافة يبقى فوق."
+  },
+  "miscible": {
+   "fr": "L'huile et l'eau ne sont pas miscibles : on voit toujours deux couches.",
+   "ar": "الزيت والماء لا يمتزجان."
+  },
+  "sable_dissout": {
+   "fr": "Le sable ne se dissout pas : on le voit se déposer, le mélange est hétérogène.",
+   "ar": "الرمل لا يذوب والخليط غير متجانس."
+  },
+  "divise_rho": {
+   "fr": "La masse est m = ρ × V : on multiplie la masse volumique par le volume, on ne divise pas.",
+   "ar": "m = ρ × V."
+  },
+  "oublie_rho": {
+   "fr": "Un volume de 1 cm³ d'huile ne pèse pas 1 g : il pèse 0,92 g, donc il faut multiplier par la masse volumique.",
+   "ar": "نضرب في الكتلة الحجمية."
+  },
+  "eau_salee_homogene": {
+   "fr": "L'eau salée est homogène : on ne distingue plus le sel à l'œil nu.",
+   "ar": "الماء المملح خليط متجانس."
+  }
+ },
+ "hook": {
+  "title": "Deux mélanges qui ne se comportent pas pareil",
+  "text": "Dans la vinaigrette, on secoue l'huile et le vinaigre, et une minute après l'huile remonte.\nDans le thé, le sucre disparaît et ne revient jamais. Pourquoi ?",
+  "ar": "في الصلصة نرج الزيت والخل وبعد دقيقة يعود الزيت إلى الأعلى.\nفي الشاي يختفي السكر ولا يعود. لماذا؟",
+  "audio": "audio/pc-1ac-melanges-question.mp3",
+  "audioText": "فالصلصة كنرجو الزيت والخل، وبعد دقيقة الزيت كيرجع للفوق. وفالأتاي السكر كيدوب وما كيرجعش. علاش هاد جوج ديال الخلائط ما كيتصرفوش بحال بحال؟ دير التوقع ديالك."
+ },
+ "predict": [
+  {
+   "q": "On dissout du sel dans de l'eau et on remue : le sel n'est plus visible.\nLa masse de l'eau salée est :",
+   "ar": "نذيب الملح في الماء ولا يعود مرئيا.\nكتلة الماء المملح:",
+   "options": [
+    [
+     "la masse de l'eau plus celle du sel",
+     ""
+    ],
+    [
+     "la masse de l'eau seule",
+     "sel_disparait"
+    ],
+    [
+     "plus petite que celle de l'eau seule",
+     "sel_disparait"
+    ]
+   ]
+  },
+  {
+   "q": "On verse de l'huile sur de l'eau, sans remuer.\nL'huile se place :",
+   "ar": "نصب الزيت فوق الماء دون رج.\nيستقر الزيت:",
+   "options": [
+    [
+     "au-dessus de l'eau",
+     ""
+    ],
+    [
+     "au-dessous de l'eau",
+     "huile_bas"
+    ],
+    [
+     "on obtient un seul liquide",
+     "miscible"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "Dissoudre et peser",
+  "intro": "Tu dissous du sel dans de l'eau : la balance donne la masse de l'eau salée. À droite, tu compares 1 cm³ d'huile et 1 cm³ d'eau.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "ms",
+     "label": "Masse de sel",
+     "unit": "g",
+     "min": 5,
+     "max": 50,
+     "step": 5,
+     "value": 20
+    },
+    {
+     "id": "me",
+     "label": "Masse d'eau",
+     "unit": "g",
+     "min": 100,
+     "max": 400,
+     "step": 50,
+     "value": 200
+    },
+    {
+     "id": "V",
+     "label": "Volume d'huile",
+     "unit": "cm³",
+     "min": 50,
+     "max": 200,
+     "step": 50,
+     "value": 100
+    }
+   ],
+   "outputs": [
+    {
+     "id": "M",
+     "label": "Masse de l'eau salée",
+     "unit": "g",
+     "expr": "ms+me",
+     "digits": 0
+    },
+    {
+     "id": "mh",
+     "label": "Masse de l'huile",
+     "unit": "g",
+     "expr": "0.92*V",
+     "digits": 0
+    },
+    {
+     "id": "mV",
+     "label": "Masse du même volume d'eau",
+     "unit": "g",
+     "expr": "1*V",
+     "digits": 0
+    }
+   ],
+   "bars": [
+    {
+     "id": "mh",
+     "label": "Huile",
+     "max": 200
+    },
+    {
+     "id": "mV",
+     "label": "Eau",
+     "max": 200
+    }
+   ]
+  },
+  "missions": [
+   {
+    "id": "conserve",
+    "type": "valeurs",
+    "input": "ms",
+    "values": [
+     10,
+     30,
+     50
+    ],
+    "when": "me == 200",
+    "text": "Garde 200 g d'eau.\nDissous 10, 30 puis 50 g de sel : que fait la masse de l'eau salée ?"
+   },
+   {
+    "id": "huile",
+    "type": "valeurs",
+    "input": "V",
+    "values": [
+     50,
+     100,
+     200
+    ],
+    "text": "Prends 50, 100 puis 200 cm³.\nCompare la masse de l'huile et celle du même volume d'eau."
+   },
+   {
+    "id": "defi",
+    "type": "condition",
+    "expr": "M == 300",
+    "text": "Défi : trouve la masse de sel et la masse d'eau qui donnent 300 g d'eau salée.\nQuelle est la seule combinaison ?"
+   }
+  ],
+  "required": [
+   "conserve",
+   "huile"
+  ],
+  "note": "Les masses sont recalculées à chaque mouvement."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "homogène : un seul aspect    hétérogène : plusieurs",
+    "text": "Un mélange est homogène si l'on ne distingue pas ses composants à l'œil nu (eau salée). Il est hétérogène si l'on voit plusieurs couches ou grains (huile et eau, sable et eau).",
+    "ar": "الخليط المتجانس لا نميز مكوناته بالعين، وغير المتجانس نرى فيه طبقتين أو أكثر."
+   },
+   {
+    "formula": "m(mélange) = m(eau) + m(sel)",
+    "text": "La masse se conserve : en dissolvant du sel, la masse totale est la somme des masses.",
+    "ar": "تنحفظ الكتلة عند الإذابة."
+   },
+   {
+    "formula": "ρ = m ÷ V    m = ρ × V",
+    "text": "Le liquide de plus petite masse volumique reste au-dessus : l'huile (0,92 g/cm³) flotte sur l'eau (1 g/cm³).",
+    "ar": "السائل الأقل كتلة حجمية يبقى فوق."
+   }
+  ],
+  "seen": "Quand le sel passe de 10 à 30 puis 50 g, la masse de l'eau salée augmente de la même quantité. Pour chaque volume, 1 cm³ d'huile pèse 0,92 g contre 1 g pour l'eau.",
+  "audio": "audio/pc-1ac-melanges-regle.mp3",
+  "audioText": "القاعدة هي هادي. الخليط المتجانس ما كنقدروش نفرقو فيه المكونات بالعين، بحال الماء المملح. والخليط غير المتجانس كنشوفو فيه طبقتين، بحال الزيت والماء. الكتلة كتبقى هي هي ما كتضيع. فإلى ذوبنا عشرين غرام ديال الملح فميتين غرام ديال الماء، كتولي كتلة الماء المملح ميتين وعشرين غرام. والسائل اللي الكتلة الحجمية ديالو قليلة كيبقى فوق. الزيت كتلتو الحجمية صفر فاصلة جوج وتسعين، والماء واحد، علاش الزيت كيطفو."
+ },
+ "proof": {
+  "title": "Le sel est-il perdu ?",
+  "firstIsFormula": false,
+  "paras": [
+   "Si l'on fait évaporer l'eau salée, l'eau part et le sel réapparaît : il n'avait pas disparu, il était dispersé dans l'eau. Sa masse faisait donc toujours partie de la masse totale."
+  ],
+  "ar": "عند تبخير الماء المملح يظهر الملح من جديد."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "s",
+      "pick 10 20 30 40 50"
+     ],
+     [
+      "e",
+      "pick 100 150 200 250 300"
+     ]
+    ],
+    "q": "On dissout {s:0} g de sel dans {e:0} g d'eau.\nQuelle est la masse de l'eau salée, en g ?",
+    "unit": "g",
+    "answer": "s+e",
+    "digits": 0,
+    "traps": [
+     [
+      "e",
+      "sel_disparait"
+     ],
+     [
+      "e-s",
+      "soustrait"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "e",
+      "pick 150 200 250 300"
+     ],
+     [
+      "s",
+      "pick 10 20 30 40"
+     ],
+     [
+      "M",
+      "e+s"
+     ]
+    ],
+    "q": "Un sirop pèse {M:0} g et il contient {e:0} g d'eau.\nQuelle masse de sucre a été dissoute, en g ?",
+    "unit": "g",
+    "answer": "M-e",
+    "digits": 0,
+    "traps": [
+     [
+      "M+e",
+      "additionne"
+     ],
+     [
+      "M",
+      "masse_totale"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "V",
+      "pick 50 100 150 200"
+     ]
+    ],
+    "q": "La masse volumique de l'huile est 0,92 g/cm³.\nQuelle est la masse de {V:0} cm³ d'huile, en g ?",
+    "unit": "g",
+    "answer": "0.92*V",
+    "digits": 1,
+    "traps": [
+     [
+      "V/0.92",
+      "divise_rho"
+     ],
+     [
+      "V",
+      "oublie_rho"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "On mélange du sable et de l'eau.\nLe mélange obtenu est :",
+   "ar": "نخلط الرمل بالماء.\nالخليط الناتج:",
+   "options": [
+    [
+     "hétérogène",
+     ""
+    ],
+    [
+     "homogène",
+     "sable_dissout"
+    ],
+    [
+     "homogène car on remue",
+     "sable_dissout"
+    ]
+   ]
+  },
+  {
+   "q": "On dissout 30 g de sucre dans 270 g d'eau.\nLa masse du sirop est :",
+   "ar": "نذيب 30 g من السكر في 270 g من الماء.\nكتلة الشراب:",
+   "options": [
+    [
+     "300 g",
+     ""
+    ],
+    [
+     "270 g",
+     "sel_disparait"
+    ],
+    [
+     "240 g",
+     "soustrait"
+    ]
+   ]
+  },
+  {
+   "q": "L'huile (0,92 g/cm³) flotte sur l'eau (1 g/cm³) parce que :",
+   "ar": "يطفو الزيت (0,92 g/cm³) فوق الماء (1 g/cm³) لأن:",
+   "options": [
+    [
+     "sa masse volumique est plus petite",
+     ""
+    ],
+    [
+     "sa masse volumique est plus grande",
+     "huile_bas"
+    ],
+    [
+     "l'huile et l'eau se dissolvent",
+     "miscible"
+    ]
+   ]
+  }
+ ]
+}
