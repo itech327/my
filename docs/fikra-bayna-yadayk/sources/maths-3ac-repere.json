@@ -1,0 +1,396 @@
+{
+ "meta": {
+  "kicker": "Maths · 3e année collège · Repère · Le concept en main",
+  "title": "Le repère : milieu, distance, droite",
+  "titleAr": "المعلم والمستقيم",
+  "short": "Repère et droite",
+  "classes": [
+   "3APIC"
+  ],
+  "footer": "Repère orthonormé : milieu de [AB], distance AB, coefficient directeur et équation y = ax + b. Valeurs arrondies, non relu par un professeur."
+ },
+ "misconceptions": {
+  "milieu_somme": {
+   "fr": "Le milieu est à la moitié de la somme des coordonnées : on divise la somme par 2, on ne s'arrête pas à la somme.",
+   "ar": "المنتصف هو نصف المجموع."
+  },
+  "ecart_pour_milieu": {
+   "fr": "L'écart entre les coordonnées n'est pas le milieu : le milieu est la moitié de la somme.",
+   "ar": "المنتصف هو نصف المجموع وليس الفرق."
+  },
+  "distance_diff": {
+   "fr": "La distance n'est pas la somme des deux écarts : on utilise le théorème de Pythagore, soit la racine carrée de la somme des carrés des écarts.",
+   "ar": "المسافة هي الجذر المربع لمجموع مربعي الفرقين."
+  },
+  "distance_sans_racine": {
+   "fr": "Cette valeur est la distance au carré : il faut encore prendre la racine carrée.",
+   "ar": "هذه المسافة مربعة، ونأخذ جذرها المربع."
+  },
+  "pente_inverse": {
+   "fr": "Le coefficient se calcule en divisant l'écart vertical par l'écart horizontal, et non l'inverse.",
+   "ar": "المعامل = الفرق العمودي ÷ الفرق الأفقي."
+  },
+  "difference_seule": {
+   "fr": "L'écart vertical seul n'est pas le coefficient : il faut le diviser par l'écart horizontal.",
+   "ar": "نقسم الفرق العمودي على الفرق الأفقي."
+  }
+ },
+ "hook": {
+  "title": "Sur la carte du quartier",
+  "text": "Sur le plan du quartier, l'école est au point A et la mosquée au point B.\nQuelle est la distance entre A et B ? Où se trouve le point au milieu ?",
+  "ar": "على خريطة الحي المدرسة في النقطة A والمسجد في النقطة B.\nما المسافة بين A وB؟ وأين توجد النقطة التي في الوسط؟",
+  "audio": "audio/maths-3ac-repere-question.mp3",
+  "audioText": "فخريطة الحومة، المدرسة فالنقطة آ والمسجد فالنقطة بي. بغينا نعرفو المسافة بينهوم، وفين كاينة النقطة اللي فالوسط. دير التوقع ديالك."
+ },
+ "predict": [
+  {
+   "q": "A a pour abscisse 2 et B a pour abscisse 6.\nQuelle est l'abscisse du milieu de [AB] ?",
+   "ar": "أفصول A هو 2 وأفصول B هو 6.\nما أفصول منتصف [AB]؟",
+   "options": [
+    [
+     "4",
+     ""
+    ],
+    [
+     "8",
+     "milieu_somme"
+    ],
+    [
+     "2",
+     "ecart_pour_milieu"
+    ]
+   ]
+  },
+  {
+   "q": "Dans un repère orthonormé, A(0 ; 0) et B(3 ; 4).\nQuelle est la distance AB ?",
+   "ar": "في معلم متعامد ممنظم، A(0 ; 0) وB(3 ; 4).\nما المسافة AB؟",
+   "options": [
+    [
+     "5",
+     ""
+    ],
+    [
+     "7",
+     "distance_diff"
+    ],
+    [
+     "25",
+     "distance_sans_racine"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "Deux points dans un repère",
+  "intro": "Place A(xA ; yA) et B(xB ; yB). Le milieu, la distance AB, le coefficient directeur et l'ordonnée à l'origine sont recalculés à chaque réglage. B est toujours à droite de A.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "xa",
+     "label": "Abscisse de A",
+     "unit": "",
+     "min": -4,
+     "max": 0,
+     "step": 1,
+     "value": -2
+    },
+    {
+     "id": "ya",
+     "label": "Ordonnée de A",
+     "unit": "",
+     "min": -4,
+     "max": 4,
+     "step": 1,
+     "value": 1
+    },
+    {
+     "id": "xb",
+     "label": "Abscisse de B",
+     "unit": "",
+     "min": 1,
+     "max": 6,
+     "step": 1,
+     "value": 4
+    },
+    {
+     "id": "yb",
+     "label": "Ordonnée de B",
+     "unit": "",
+     "min": -4,
+     "max": 8,
+     "step": 1,
+     "value": 5
+    }
+   ],
+   "outputs": [
+    {
+     "id": "xm",
+     "label": "Abscisse du milieu",
+     "unit": "",
+     "expr": "(xa+xb)/2",
+     "digits": 1
+    },
+    {
+     "id": "ym",
+     "label": "Ordonnée du milieu",
+     "unit": "",
+     "expr": "(ya+yb)/2",
+     "digits": 1
+    },
+    {
+     "id": "d",
+     "label": "Distance AB",
+     "unit": "",
+     "expr": "sqrt((xb-xa)^2+(yb-ya)^2)",
+     "digits": 2
+    },
+    {
+     "id": "m",
+     "label": "Coefficient directeur",
+     "unit": "",
+     "expr": "(yb-ya)/(xb-xa)",
+     "digits": 2
+    },
+    {
+     "id": "p",
+     "label": "Ordonnée à l'origine",
+     "unit": "",
+     "expr": "ya-m*xa",
+     "digits": 2
+    }
+   ],
+   "bars": [
+    {
+     "id": "d",
+     "label": "Distance AB, échelle de 0 à 15",
+     "max": 15
+    }
+   ]
+  },
+  "missions": [
+   {
+    "id": "milieu",
+    "type": "condition",
+    "expr": "(xa+xb)/2 == 0 && (ya+yb)/2 == 0",
+    "text": "Place A et B pour que le milieu soit l'origine (0 ; 0).\nQue valent les coordonnées de B par rapport à celles de A ?"
+   },
+   {
+    "id": "distance",
+    "type": "condition",
+    "expr": "abs(sqrt((xb-xa)^2+(yb-ya)^2) - 5) < 0.001",
+    "text": "Place A et B pour que la distance AB soit exactement 5.\nQuels écarts horizontal et vertical trouves-tu ?"
+   },
+   {
+    "id": "plat",
+    "type": "condition",
+    "expr": "ya == yb",
+    "text": "Défi : place A et B à la même hauteur.\nQue devient le coefficient directeur ?"
+   }
+  ],
+  "required": [
+   "milieu",
+   "distance"
+  ],
+  "note": "Recalculé à chaque mouvement : milieu = moitié de la somme ; AB = racine de (écart horizontal)² + (écart vertical)² ; coefficient = écart vertical ÷ écart horizontal ; ordonnée à l'origine = yA − coefficient × xA."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "milieu : ((xA + xB) ÷ 2 ; (yA + yB) ÷ 2)",
+    "text": "Le milieu de [AB] a pour coordonnées la moitié de la somme des coordonnées, pour chaque axe.",
+    "ar": "إحداثيات المنتصف هي نصف مجموع الإحداثيات."
+   },
+   {
+    "formula": "AB = √((xB − xA)² + (yB − yA)²)",
+    "text": "La distance AB vient du théorème de Pythagore, dans un repère orthonormé.",
+    "ar": "المسافة من مبرهنة فيثاغورس."
+   },
+   {
+    "formula": "coefficient = (yB − yA) ÷ (xB − xA)",
+    "text": "Le coefficient directeur est l'écart vertical divisé par l'écart horizontal. Avec un point de la droite, on trouve l'équation y = ax + b.",
+    "ar": "المعامل هو الفرق العمودي ÷ الفرق الأفقي."
+   }
+  ],
+  "seen": "Avec A(-2 ; 1) et B(4 ; 5) : milieu (1 ; 3), AB ≈ 8,49, coefficient 4 ÷ 6 ≈ 0,67 et ordonnée à l'origine ≈ 2,33.",
+  "audio": "audio/maths-3ac-repere-regle.mp3",
+  "audioText": "القاعدة هي هادي. منتصف القطعة هو نصف مجموع الإحداثيات، فالأفقي وفالعمودي. المسافة بين نقطتين هي الجذر المربع د مربع الفرق الأفقي زائد مربع الفرق العمودي. ومعامل المستقيم هو الفرق العمودي مقسوم على الفرق الأفقي. ومن معامل المستقيم ونقطة منو، كنلقاو معادلتو."
+ },
+ "proof": {
+  "title": "Pourquoi la distance utilise-t-elle une racine carrée ?",
+  "firstIsFormula": false,
+  "paras": [
+   "Entre A et B, on peut dessiner un triangle rectangle dont les côtés de l'angle droit sont l'écart horizontal et l'écart vertical. AB en est l'hypoténuse. Par le théorème de Pythagore, AB au carré vaut la somme des carrés des deux écarts : on prend la racine carrée pour revenir à la distance."
+  ],
+  "ar": "AB وتر مثلث قائم، ومن مبرهنة فيثاغورس نأخذ الجذر المربع."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "a",
+      "pick 2 4"
+     ],
+     [
+      "b",
+      "pick 10 14 18"
+     ]
+    ],
+    "q": "Les points A et B ont pour abscisses {a:0} et {b:0}.\nQuelle est l'abscisse du milieu de [AB] ?",
+    "unit": "",
+    "answer": "(a+b)/2",
+    "digits": 0,
+    "traps": [
+     [
+      "a+b",
+      "milieu_somme"
+     ],
+     [
+      "b-a",
+      "ecart_pour_milieu"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "k",
+      "pick 1 2 3"
+     ],
+     [
+      "xa",
+      "pick -2 1 3"
+     ],
+     [
+      "ya",
+      "pick 1 2"
+     ],
+     [
+      "xb",
+      "xa+3*k"
+     ],
+     [
+      "yb",
+      "ya+4*k"
+     ]
+    ],
+    "q": "Dans un repère orthonormé, A({xa:0} ; {ya:0}) et B({xb:0} ; {yb:0}).\nQuelle est la distance AB ?",
+    "unit": "",
+    "answer": "5*k",
+    "digits": 0,
+    "traps": [
+     [
+      "7*k",
+      "distance_diff"
+     ],
+     [
+      "25*k*k",
+      "distance_sans_racine"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "dx",
+      "pick 2 3 4"
+     ],
+     [
+      "m",
+      "pick 2 3 4 -2 -3"
+     ],
+     [
+      "xa",
+      "pick -1 0 1"
+     ],
+     [
+      "ya",
+      "pick 1 2"
+     ],
+     [
+      "xb",
+      "xa+dx"
+     ],
+     [
+      "yb",
+      "ya+m*dx"
+     ]
+    ],
+    "q": "Une droite passe par A({xa:0} ; {ya:0}) et B({xb:0} ; {yb:0}).\nQuel est son coefficient directeur ?",
+    "unit": "",
+    "answer": "m",
+    "digits": 2,
+    "traps": [
+     [
+      "1/m",
+      "pente_inverse"
+     ],
+     [
+      "m*dx",
+      "difference_seule"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "A(2 ; 6) et B(8 ; 4).\nQuelle est l'ordonnée du milieu de [AB] ?",
+   "ar": "A(2 ; 6) وB(8 ; 4).\nما أرتوب منتصف [AB]؟",
+   "options": [
+    [
+     "5",
+     ""
+    ],
+    [
+     "10",
+     "milieu_somme"
+    ],
+    [
+     "2",
+     "ecart_pour_milieu"
+    ]
+   ]
+  },
+  {
+   "q": "A(0 ; 0) et B(6 ; 8).\nQuelle est la distance AB ?",
+   "ar": "A(0 ; 0) وB(6 ; 8).\nما المسافة AB؟",
+   "options": [
+    [
+     "10",
+     ""
+    ],
+    [
+     "14",
+     "distance_diff"
+    ],
+    [
+     "100",
+     "distance_sans_racine"
+    ]
+   ]
+  },
+  {
+   "q": "Une droite passe par A(0 ; 1) et B(2 ; 5).\nSon coefficient directeur est :",
+   "ar": "مستقيم يمر من A(0 ; 1) وB(2 ; 5).\nمعامله هو:",
+   "options": [
+    [
+     "2",
+     ""
+    ],
+    [
+     "0,5",
+     "pente_inverse"
+    ],
+    [
+     "4",
+     "difference_seule"
+    ]
+   ]
+  }
+ ]
+}
