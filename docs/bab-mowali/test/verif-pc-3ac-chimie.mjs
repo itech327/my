@@ -10,9 +10,7 @@ chk('neutre pH 7', D[1].frags[1].ans, 7); const p = D[1].frags[2].o.map(num); ch
 chk('dilution : pH du vinaigre ≤ 7', [3, 4, 5, 6.9].every(x => x < 7) ? 1 : 0, 1);
 chk('mot de passe porte 3 = 7', num(D[2].key.o[D[2].key.a]), 7);
 chk('3 Fe ⇒ 6 H⁺', 3 * 2, D[2].frags[1].ans); chk('mot de passe coffre = dihydrogène', D[3].key.a, 0);
-['pc-3ac-metaux-oxydation', 'pc-3ac-ph'].forEach((id, i) => chk('porte ' + (i + 1) + ' : leçon Pro', (!D[i].url && D[i].id === id) ? 1 : 0, 1));
-chk('porte 3 : site public', /^https:\/\/pc\.taalim\.men\/3ac-metaux-acides\/$/.test(D[2].url) ? 1 : 0, 1);
-chk('coffre : site public', /^https:\/\/pc\.taalim\.men\/3ac-tests-ions\/$/.test(D[3].url) ? 1 : 0, 1);
+['pc-3ac-metaux-oxydation', 'pc-3ac-ph', 'pc-3ac-metaux-acides', 'pc-3ac-tests-ions'].forEach((id, i) => chk('porte ' + (i + 1) + ' : leçon Pro', (!D[i].url && D[i].id === id) ? 1 : 0, 1));
 for (const d of D) for (const f of d.frags || []) { if (f.t === 'num') chk(d.id + ' réponse positive', f.ans > 0 ? 1 : 0, 1); if (f.t === 'qcm') chk(d.id + ' qcm 3 options', f.o.length, 3); }
 chk('4 portes', D.length, 4); chk('4 audios', C.audio.length, 4);
 let bad = 0; for (const [n2, ok, p2, q] of R) if (!ok) { bad++; console.log('ECHEC', n2, p2, q); }

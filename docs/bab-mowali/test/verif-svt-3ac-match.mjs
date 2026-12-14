@@ -10,8 +10,7 @@ chk('jour 4,9 × 1440 ≈ 7 000 L', Math.round(4.9 * 1440 / 1000) * 1000, num(D[
 chk('mot de passe porte 3 = 4,9', num(D[2].key.o[D[2].key.a]), 4.9);
 chk('réabsorbé 180 − 1,5', 180 - 1.5, D[2].frags[1].ans); chk('≈ 99 %', Math.round(178.5 / 180 * 100), 99);
 chk('mot de passe coffre = 178,5', num(D[3].key.o[D[3].key.a]), 178.5);
-['svt-3ac-alveoles', 'svt-3ac-circulation', 'svt-3ac-excretion'].forEach((id, i) => chk('porte ' + (i + 1) + ' : leçon Pro', (!D[i].url && D[i].id === id) ? 1 : 0, 1));
-chk('coffre : site public immunité', /^https:\/\/svt\.taalim\.men\/3ac-immunite\/$/.test(D[3].url) ? 1 : 0, 1);
+['svt-3ac-alveoles', 'svt-3ac-circulation', 'svt-3ac-excretion', 'svt-3ac-immunite'].forEach((id, i) => chk('porte ' + (i + 1) + ' : leçon Pro', (!D[i].url && D[i].id === id) ? 1 : 0, 1));
 for (const d of D) for (const f of d.frags || []) { if (f.t === 'num') chk(d.id + ' réponse positive', f.ans > 0 ? 1 : 0, 1); if (f.t === 'qcm') chk(d.id + ' qcm 3 options', f.o.length, 3); }
 chk('4 portes', D.length, 4); chk('4 audios', C.audio.length, 4);
 let bad = 0; for (const [n2, ok, p, q] of R) if (!ok) { bad++; console.log('ECHEC', n2, p, q); }

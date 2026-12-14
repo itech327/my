@@ -1,5 +1,5 @@
 /* Carte de chapitre « الباب الموالي » · SVT 3AC · Le corps pendant le match (alvéoles, circulation, excrétion, puis l’immunité).
-   Les trois portes : leçons Pro (créée le 14 décembre). Coffre : leçon du site public svt.taalim.men (pas encore de leçon Pro), via « url ».
+   Les trois portes et le coffre : leçons Pro (créées le 14 décembre ; coffre depuis le 14 décembre), sans « url ».
    Fil rouge : le match de Yassine : le sang dans les poumons, le cœur qui accélère, la sueur et les reins, puis le genou écorché.
    Valeurs vérifiées par test/verif-svt-3ac-match.mjs (chiffres des leçons Pro). Réponses numériques positives. */
 window.BAB_CHAPTER = {
@@ -87,7 +87,7 @@ window.BAB_CHAPTER = {
  revealAr:'تعيد الكليتان امتصاص 178,5 L من 180، أي تقريبا 99 % من الماء المصفى. وبعد المباراة فقد الجسم ماء بالعرق: فتسترجع الكليتان قدرا أكبر. لذلك يكون البول قليلا وغامقا، لأن البولة فيه أكثر تركيزا.',
  cliff:'Pendant le match, Yassine s’écorche le genou sur le terrain. Le lendemain, la plaie est rouge, chaude et gonflée. Que se passe-t-il sous la peau ?',
  cliffAr:'أثناء المباراة جُرحت ركبة ياسين على أرض الملعب. في الغد صار الجرح أحمر وساخنا ومنتفخا. ماذا يحدث تحت الجلد؟'},
-{id:'3ac-immunite',url:'https://svt.taalim.men/3ac-immunite/',chest:true,title:'Chapitre suivant : l’immunité',ar:'الفصل الموالي: المناعة',ill:'genou',
+{id:'svt-3ac-immunite',chest:true,title:'Chapitre suivant : l’immunité',ar:'الفصل الموالي: المناعة',ill:'genou',
  key:{q:'Sur 180 L de plasma filtrés par jour, le rein réabsorbe environ :',o:['178,5 L','1,5 L','180 L'],a:0,h:'180 − 1,5.'},
  hook:'Pendant le match, Yassine s’écorche le genou sur le terrain plein de poussière. Le lendemain, la plaie est rouge, chaude et gonflée, mais elle ne s’infecte pas. Qui, dans son corps, a combattu les microbes entrés par la plaie ?',
  hookAr:'أثناء المباراة جُرحت ركبة ياسين على أرض ملعب مليئة بالغبار. في الغد صار الجرح أحمر وساخنا ومنتفخا، لكنه لم يتعفن. من في جسمه قاوم الميكروبات التي دخلت من الجرح؟'}
