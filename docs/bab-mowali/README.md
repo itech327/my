@@ -197,3 +197,4 @@
 - **PC 2AC «La chambre de Salma»** (`pc-2ac-chambre`): انتشار الضوء، المرآة 3D، الظل وشبه الظل 3D؛ الصندوق: العدسات. الصوت `mi2ac-*`.
 - **SVT 2AC «Le Maroc bouge»** (`svt-2ac-maroc`): تكتونية الصفائح 3D، الزلازل، السلاسل الجبلية؛ الصندوق: الطيات والصدوع. الصوت `ma2ac-*`.
 - بقي درس Pro واحد بلا باب: `maths-3ac-vecteurs-translation` (ينتظر `maths-3ac-repere`).
+- **Maths 3AC «Le plan de la médina»** (`maths-3ac-plan`): المتجهات والإزاحة، المعلم، الدالة التآلفية؛ الصندوق: النظمات. الصوت `pl3ac-*`. بها صار لكل دروس Pro باب.
