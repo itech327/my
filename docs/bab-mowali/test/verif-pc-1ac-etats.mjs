@@ -12,7 +12,7 @@ chk('caillou 60/20 = 3', 60 / 20, D[1].frags[1].ans); chk('mot de passe porte 3'
 const mats = D[1].frags[2].o.map(o => num(o.match(/\d+(?:,\d+)?/)[0])); chk('qcm : seul le liège flotte', mats.map(r => r < 1 ? 1 : 0).join('') === '100' ? 1 : 0, 1);
 // Porte 3 : mélanges.
 chk('20 g + 200 g = 220 g', 20 + 200, D[2].frags[1].ans); chk('huile 0,92 < eau 1', 0.92 < 1 ? 1 : 0, 1); chk('qcm : huile en haut', D[2].frags[2].a, 0);
-chk('porte 3 : site public', /^https:\/\/pc\.taalim\.men\/1ac-melanges\/$/.test(D[2].url) ? 1 : 0, 1);
+chk('porte 3 : leçon Pro', (!D[2].url && D[2].id === 'pc-1ac-melanges') ? 1 : 0, 1);
 chk('mot de passe coffre = huile', D[3].key.a, 0);
 // Liens Pro.
 chk('porte 1 : leçon Pro', (!D[0].url && D[0].id === 'pc-1ac-changements-etat') ? 1 : 0, 1);

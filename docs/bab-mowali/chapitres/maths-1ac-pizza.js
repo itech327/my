@@ -1,5 +1,5 @@
 /* Carte de chapitre « الباب الموالي » · Maths 1AC · La pizza de la classe (nombres décimaux, fractions égales, angles, puis la somme des angles du triangle).
-   Portes 1 et 2, et coffre : leçons Pro (créée le 13 décembre). Porte 3 : leçon du site public maths.taalim.men (pas encore de leçon Pro), via « url ».
+   Les trois portes et le coffre : leçons Pro (créée le 13 décembre ; porte 3, les angles, depuis le 14 décembre), sans « url ».
    Fil rouge : la fête de la classe : deux bouteilles de jus, deux pizzas, les parts égales, puis une part triangulaire.
    Valeurs vérifiées par test/verif-maths-1ac-pizza.mjs. Réponses numériques positives. */
 window.BAB_CHAPTER = {
@@ -69,7 +69,7 @@ window.BAB_CHAPTER = {
  revealAr:'أكلا القدر نفسه. 3/6 = 1/2، لأن 3 ÷ 3 = 1 و 6 ÷ 3 = 2. عند آدم أجزاء أكثر، لكن كل جزء أصغر بثلاث مرات.',
  cliff:'La troisième pizza est coupée en 8 parts égales, depuis le centre. Quel angle fait chaque part au centre ?',
  cliffAr:'البيتزا الثالثة مقطوعة إلى 8 أجزاء متساوية انطلاقا من المركز. ما قياس زاوية كل جزء عند المركز؟'},
-{id:'1ac-angles',url:'https://maths.taalim.men/1ac-angles/',title:'Les angles',ar:'الزوايا',ill:'parts',
+{id:'maths-1ac-angles',title:'Les angles',ar:'الزوايا',ill:'parts',
  key:{q:'Complète : 3/4 = ?/12.',o:['9','3','12'],a:0,h:'On multiplie 3 et 4 par 3.'},
  hook:'La troisième pizza est coupée en 8 parts égales, toutes depuis le centre. Le tour complet fait 360°. Quel angle fait chaque part au centre ? Est-ce un angle aigu, droit ou obtus ?',
  hookAr:'البيتزا الثالثة مقطوعة إلى 8 أجزاء متساوية، كلها من المركز. الدورة الكاملة 360°. ما قياس زاوية كل جزء عند المركز؟ هل هي حادة أم قائمة أم منفرجة؟',

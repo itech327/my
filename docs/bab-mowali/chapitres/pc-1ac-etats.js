@@ -1,5 +1,5 @@
 /* Carte de chapitre « الباب الموالي » · PC 1AC · La matière (changements d’état, masse volumique, mélanges, puis l’électricité).
-   Portes 1 et 2, et coffre : leçons Pro (créée le 13 décembre). Porte 3 : leçon du site public pc.taalim.men (pas encore de leçon Pro), via « url ».
+   Les trois portes et le coffre : leçons Pro (créée le 13 décembre ; porte 3, les mélanges, depuis le 14 décembre), sans « url ».
    Différente du prototype pc-1ac-matiere.js (index.html), qui reste hors de Pro.
    Fil rouge : la cuisine de la maison : l’eau qui bout, la bouteille oubliée au congélateur, la vinaigrette, puis la guirlande du balcon.
    Valeurs vérifiées par test/verif-pc-1ac-etats.mjs. Réponses numériques positives. */
@@ -76,7 +76,7 @@ window.BAB_CHAPTER = {
  revealAr:'الكتلة لا تتغير: 1 000 g من الماء تعطي 1 000 g من الجليد. لكن الحجم يصير 1 090 cm³، فلا تجد القنينة مكانا كافيا وتنفجر. الكتلة الحجمية للجليد هي 1 000 ÷ 1 090 ≈ 0,92 g/cm³، أقل من كتلة الماء الحجمية: لذلك يطفو الجليد.',
  cliff:'Dans la vinaigrette de maman, on secoue l’huile et le vinaigre. Une minute après, l’huile est de nouveau en haut. Pourquoi ne se mélangent-ils pas comme le sucre dans le thé ?',
  cliffAr:'في صلصة الأم، نرج الزيت والخل. بعد دقيقة يعود الزيت إلى الأعلى. لماذا لا يختلطان مثل السكر في الشاي؟'},
-{id:'1ac-melanges',url:'https://pc.taalim.men/1ac-melanges/',title:'Les mélanges',ar:'الخلائط',ill:'vinaigrette',
+{id:'pc-1ac-melanges',title:'Les mélanges',ar:'الخلائط',ill:'vinaigrette',
  key:{q:'Un caillou de 60 g et de 20 cm³ a une masse volumique de :',o:['3 g/cm³','1 200 g/cm³','0,33 g/cm³'],a:0,h:'ρ = m ÷ V = 60 ÷ 20.'},
  hook:'Dans la vinaigrette, on secoue l’huile et le vinaigre. Une minute après, l’huile est de nouveau en haut. Dans le thé, le sucre disparaît et ne revient jamais. Pourquoi ces deux mélanges ne se comportent-ils pas pareil ?',
  hookAr:'في الصلصة نرج الزيت والخل. بعد دقيقة يعود الزيت إلى الأعلى. أما في الشاي فيختفي السكر ولا يعود أبدا. لماذا لا يتصرف هذان الخليطان بالطريقة نفسها؟',

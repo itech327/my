@@ -14,7 +14,7 @@ chk('8/12 = 2/3', 8 / 12, 2 / 3); chk('2/3 ≠ 3/4', 2 / 3 === 3 / 4 ? 1 : 0, 0)
 // Porte 3 : angles.
 chk('360/8 = 45', 360 / 8, 45); chk('360/6 = 60', 360 / 6, D[2].frags[1].ans); chk('mot de passe coffre = 45°', num(D[3].key.o[D[3].key.a]), 45);
 chk('120° obtus', (120 > 90 && 120 < 180) ? 1 : 0, 1);
-chk('porte 3 : site public', /^https:\/\/maths\.taalim\.men\/1ac-angles\/$/.test(D[2].url) ? 1 : 0, 1);
+chk('porte 3 : leçon Pro', (!D[2].url && D[2].id === 'maths-1ac-angles') ? 1 : 0, 1);
 // Coffre : (180 − 45) ÷ 2.
 chk('angles du bord = 67,5°', (180 - 45) / 2, 67.5);
 // Liens Pro.
