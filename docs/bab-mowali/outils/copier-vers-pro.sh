@@ -5,8 +5,8 @@
 set -eu
 SRC=$(cd "$(dirname "$0")/.." && pwd); DST=${1:?dossier jeu/ de pro-site}
 mkdir -p "$DST/chapitres" "$DST/audio"
-cp "$SRC/bab.js" "$DST/"
+cp "$SRC/bab.js" "$SRC/retour.js" "$DST/"
 node -e '
 const c=require(process.argv[1]);
 for(const k of c.cartes){console.log([k.page,k.carte].concat(k.audio).join("\n"))}' "$SRC/cartes.json" | while read -r f; do cp "$SRC/$f" "$DST/$f"; done
-node -e 'const c=require(process.argv[1]);console.log("Copié : bab.js + "+c.cartes.length+" cartes. Liens pour la bibliothèque :");for(const k of c.cartes)console.log("  "+k.niveau+" · "+k.titre+" → "+k.lien)' "$SRC/cartes.json"
+node -e 'const c=require(process.argv[1]);console.log("Copié : bab.js, retour.js + "+c.cartes.length+" cartes. Liens pour la bibliothèque :");for(const k of c.cartes)console.log("  "+k.niveau+" · "+k.titre+" → "+k.lien)' "$SRC/cartes.json"

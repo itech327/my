@@ -187,3 +187,10 @@
   - الصندوق: «التيار المتناوب»، 50 Hz أي 100 تغيير للمنحى في الثانية، درس Pro `pc-2ac-courant-alternatif` (منذ 30 نوفمبر).
 - صوت فانوس: `audio/l2ac-*.mp3`. المعاينة: https://claude.ai/artifact/Jun73MxGW9nfK5qCXeaAsv. التحققات: 19، منها نسب الشمس إلى القمر من القيم الحقيقية.
 - أضيفت إلى `cartes.json`، فصار العدد 8 بطاقات لـ Pro.
+
+## زر «العودة إلى الباب» وبطاقتان جديدتان (14 دجنبر 2026)
+
+- **العودة إلى الباب:** رابط كل درس Pro صار يحمل `?bab=<البطاقة>&porte=<n>`. يحقن `functions/_middleware.js` في pro-site السكريبت `jeu/retour.js` في صفحات `/lecons/` فقط، فيظهر في أسفل الدرس زر «← Retour à la porte N / العودة إلى الباب» يرجع إلى اللعبة مع رمز القسم. الدرس المفتوح من المكتبة لا يظهر فيه الزر.
+- **SVT 3AC «Le corps pendant le match»** (`svt-3ac-match`): الحويصلات، الدورة الدموية، الإطراح (Pro)؛ الصندوق: درس المناعة في الموقع العمومي. الصوت `m3sv-*` (يونس).
+- **PC 3AC «La maison d’Essaouira»** (`pc-3ac-chimie`): أكسدة الفلزات، pH (Pro)؛ الباب 3 والصندوق: `3ac-metaux-acides` و`3ac-tests-ions` في الموقع العمومي. الصوت `ch3ac-*` (يونس).
+- دروس Pro بلا باب بعد: `pc-2ac-propagation-lumiere`، `pc-2ac-reflexion-miroir-3d`، `svt-2ac-tectonique-3d`، `maths-3ac-vecteurs-translation`.
