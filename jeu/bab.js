@@ -159,7 +159,8 @@ function isoText(el){[].slice.call(el.childNodes).forEach(function(n){
   else if(n.nodeType===1&&n.tagName!=='BDI')isoText(n)})}
 new MutationObserver(function(){[].forEach.call(document.querySelectorAll('.ar:not([data-iso])'),function(el){el.setAttribute('data-iso','');isoText(el)})}).observe(document.body,{childList:true,subtree:true});
 /* Lien du cours d'une porte : d.url (adresse complète, par ex. une leçon du site public) sinon courseBase + id. */
-function courseUrl(d){return d.url||(C.courseBase+d.id)}
+/* Leçon Pro : ?bab=<carte>&porte=<n> permet à la leçon d’afficher « Retour à la porte » (jeu/retour.js, injecté par pro-site). Un lien « url » externe reste tel quel. */
+function courseUrl(d){if(d.url)return d.url;var i=C.doors.indexOf(d);return C.courseBase+d.id+'?bab='+encodeURIComponent(C.id)+'&porte='+(i+1)}
 /* un coffre sans leçon propre (course:false) n’a pas de lien « cours » */
 function hasCourse(d){return d.course!==false}
 var ILL=C.ill,DOORS=C.doors,AUD=C.audio,BONUS_AT=C.bonusAt||70,ALERT_MIN=C.alertMin||3,SIM=C.sim||{donePct:[0,0,0],stuck:[0,0,0]};

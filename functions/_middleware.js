@@ -58,7 +58,11 @@ export async function onRequest({ request, env, next }) {
 
   if (await validPass(request, code)) {
     const res = await next();
-    const out = new Response(res.body, res);
+    let out = new Response(res.body, res);
+    // Leçons : bouton « Retour à la porte » du jeu (jeu/retour.js), seulement si la page est du HTML.
+    if (url.pathname.startsWith('/lecons/') && (out.headers.get('Content-Type') || '').includes('text/html') && typeof HTMLRewriter !== 'undefined') {
+      try { out = new HTMLRewriter().on('body', { element(e) { e.append('<script src="/jeu/retour.js" defer></script>', { html: true }); } }).transform(out); } catch (e) {}
+    }
     out.headers.set('X-Robots-Tag', 'noindex, nofollow');
     out.headers.set('Cache-Control', 'private, no-store');
     return out;
