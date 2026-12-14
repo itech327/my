@@ -194,3 +194,6 @@
 - **SVT 3AC «Le corps pendant le match»** (`svt-3ac-match`): الحويصلات، الدورة الدموية، الإطراح (Pro)؛ الصندوق: درس المناعة في الموقع العمومي. الصوت `m3sv-*` (يونس).
 - **PC 3AC «La maison d’Essaouira»** (`pc-3ac-chimie`): أكسدة الفلزات، pH (Pro)؛ الباب 3 والصندوق: `3ac-metaux-acides` و`3ac-tests-ions` في الموقع العمومي. الصوت `ch3ac-*` (يونس).
 - دروس Pro بلا باب بعد: `pc-2ac-propagation-lumiere`، `pc-2ac-reflexion-miroir-3d`، `svt-2ac-tectonique-3d`، `maths-3ac-vecteurs-translation`.
+- **PC 2AC «La chambre de Salma»** (`pc-2ac-chambre`): انتشار الضوء، المرآة 3D، الظل وشبه الظل 3D؛ الصندوق: العدسات. الصوت `mi2ac-*`.
+- **SVT 2AC «Le Maroc bouge»** (`svt-2ac-maroc`): تكتونية الصفائح 3D، الزلازل، السلاسل الجبلية؛ الصندوق: الطيات والصدوع. الصوت `ma2ac-*`.
+- بقي درس Pro واحد بلا باب: `maths-3ac-vecteurs-translation` (ينتظر `maths-3ac-repere`).
