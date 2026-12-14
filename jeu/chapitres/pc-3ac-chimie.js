@@ -1,5 +1,5 @@
 /* Carte de chapitre « الباب الموالي » · PC 3AC · La maison d’Essaouira (oxydation des métaux, pH, métaux et acides, puis les tests d’ions).
-   Portes 1 et 2 : leçons Pro (créée le 14 décembre). Porte 3 et coffre : leçons du site public pc.taalim.men (pas encore de leçon Pro), via « url ».
+   Les trois portes et le coffre : leçons Pro (créées le 14 décembre ; porte 3 et coffre depuis le 14 décembre), sans « url ».$
    Fil rouge : la maison au bord de la mer : le portail qui rouille, le vinaigre pour le nettoyer, les bulles sur le clou, puis la solution qui verdit.
    Valeurs vérifiées par test/verif-pc-3ac-chimie.mjs. Réponses numériques positives. */
 window.BAB_CHAPTER = {
@@ -75,7 +75,7 @@ window.BAB_CHAPTER = {
  revealAr:'لا. بإضافة الماء يرتفع pH الخل: 3 ثم 4 ثم 5… يقترب من 7 لكنه لا يتجاوزه أبدا. الحمض المخفف يبقى حمضيا ولا يصير قاعديا أبدا.',
  cliff:'Le voisin plonge un clou de fer dans de l’acide chlorhydrique. Des bulles apparaissent, et une flamme approchée fait « pop ». Quel est ce gaz ?',
  cliffAr:'يغمر الجار مسمارا من الحديد في حمض الكلوريدريك. تظهر فقاعات، وعند تقريب لهب يُسمع «بوب». ما هذا الغاز؟'},
-{id:'3ac-metaux-acides',url:'https://pc.taalim.men/3ac-metaux-acides/',title:'Les métaux et les acides',ar:'تأثير المحاليل الحمضية على الفلزات',ill:'bulles',
+{id:'pc-3ac-metaux-acides',title:'Les métaux et les acides',ar:'تأثير المحاليل الحمضية على الفلزات',ill:'bulles',
  key:{q:'La valeur du pH d’une solution neutre est :',o:['7','0','14'],a:0,h:'pH = 7 : neutre.'},
  hook:'Le voisin plonge un clou de fer dans de l’acide chlorhydrique. Des bulles apparaissent autour du clou. Quand il approche une flamme du tube, on entend un petit « pop ». Quel est ce gaz, et d’où vient-il ?',
  hookAr:'يغمر الجار مسمارا من الحديد في حمض الكلوريدريك. تظهر فقاعات حول المسمار. وحين يقرب لهبا من الأنبوب نسمع «بوب» صغيرا. ما هذا الغاز، ومن أين جاء؟',
@@ -92,7 +92,7 @@ window.BAB_CHAPTER = {
  revealAr:'إنه ثنائي الهيدروجين H₂: يحدث «بوب» عند اللهب. مصدره أيونات H⁺ في الحمض: Fe + 2 H⁺ → Fe²⁺ + H₂. يتآكل الحديد ويدخل المحلول على شكل أيونات Fe²⁺.',
  cliff:'Après la réaction, la solution est légèrement verte. Le voisin y ajoute quelques gouttes de soude : un précipité vert apparaît. Quel ion vient-il de mettre en évidence ?',
  cliffAr:'بعد التفاعل يصير المحلول مخضرا قليلا. يضيف إليه الجار قطرات من الصودا: يظهر راسب أخضر. أي أيون كشف عنه؟'},
-{id:'3ac-tests-ions',url:'https://pc.taalim.men/3ac-tests-ions/',chest:true,title:'Chapitre suivant : les tests d’ions',ar:'الفصل الموالي: الكشف عن الأيونات',ill:'ions',
+{id:'pc-3ac-tests-ions',chest:true,title:'Chapitre suivant : les tests d’ions',ar:'الفصل الموالي: الكشف عن الأيونات',ill:'ions',
  key:{q:'Le gaz qui fait « pop » à la flamme est :',o:['le dihydrogène','le dioxygène','le dioxyde de carbone'],a:0,h:'H₂.'},
  hook:'Après la réaction du clou, la solution est légèrement verte. Le voisin y ajoute quelques gouttes de soude : un précipité vert apparaît. Avec une autre solution, le précipité serait rouille, ou bleu. Comment reconnaît-on un ion par sa couleur ?',
  hookAr:'بعد تفاعل المسمار يصير المحلول مخضرا قليلا. يضيف إليه الجار قطرات من الصودا: يظهر راسب أخضر. ومع محلول آخر قد يكون الراسب بلون الصدأ أو أزرق. كيف نتعرف على أيون من لونه؟'}
