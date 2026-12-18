@@ -52,7 +52,88 @@
   "text": "Ton cœur bat environ 70 fois par minute. À chaque battement, il envoie à peu près 70 mL de sang : un petit verre.\nCombien de litres de sang fait-il circuler en une journée : une bouteille, une baignoire, ou un camion-citerne ?",
   "ar": "قلبك ينبض حوالي 70 مرة في الدقيقة، ويدفع في كل نبضة حوالي 70 mL من الدم، أي كأسا صغيرة.\nكم لترا من الدم يدير في يوم كامل: قارورة، حوض استحمام، أم شاحنة صهريج؟",
   "audio": "audio/svt-3ac-circulation-question.mp3",
-  "audioText": "القلب ديالك كيضرب تقريبا سبعين مرة فالدقيقة، وفكل ضربة كيدفع شي سبعين ميليلتر ديال الدم، بحال كاس صغير. شحال من لتر ديال الدم كيدوز فيه فنهار كامل؟ قرعة ديال الما، بانيو، ولا كاميو صهريج؟ دير التوقع ديالك."
+  "audioText": "القلب ديالك كيضرب تقريبا سبعين مرة فالدقيقة، وفكل ضربة كيدفع شي سبعين ميليلتر ديال الدم، بحال كاس صغير. شحال من لتر ديال الدم كيدوز فيه فنهار كامل؟ قرعة ديال الما، بانيو، ولا كاميو صهريج؟ دير التوقع ديالك.",
+  "scene": {
+   "w": 330,
+   "h": 150,
+   "items": [
+    {
+     "type": "circle",
+     "cx": 105,
+     "cy": 70,
+     "r": 22,
+     "fill": "red",
+     "stroke": "heat-text"
+    },
+    {
+     "type": "circle",
+     "cx": 141,
+     "cy": 70,
+     "r": 22,
+     "fill": "red",
+     "stroke": "heat-text"
+    },
+    {
+     "type": "poly",
+     "points": [
+      [
+       83,
+       75
+      ],
+      [
+       163,
+       75
+      ],
+      [
+       123,
+       120
+      ]
+     ],
+     "fill": "red",
+     "stroke": "none"
+    },
+    {
+     "type": "poly",
+     "points": [
+      [
+       210,
+       40
+      ],
+      [
+       215,
+       120
+      ],
+      [
+       255,
+       120
+      ],
+      [
+       260,
+       40
+      ]
+     ],
+     "fill": "none"
+    },
+    {
+     "type": "rect",
+     "x": 213,
+     "y": 70,
+     "w": 44,
+     "h": 48,
+     "fill": "red",
+     "stroke": "none",
+     "op": 0.6
+    },
+    {
+     "type": "text",
+     "x": 235,
+     "y": 140,
+     "text": "70 mL × 70",
+     "size": 12,
+     "bold": true
+    }
+   ]
+  }
  },
  "predict": [
   {
@@ -144,7 +225,90 @@
      "label": "Débit, sur une échelle de 0 à 22 L/min",
      "max": 22
     }
-   ]
+   ],
+   "scene": {
+    "w": 330,
+    "h": 205,
+    "anim": true,
+    "items": [
+     {
+      "type": "rect",
+      "x": 40,
+      "y": 30,
+      "w": 250,
+      "h": 130,
+      "rx": 40,
+      "fill": "none",
+      "stroke": "red",
+      "sw": 8,
+      "op": 0.5
+     },
+     {
+      "type": "circle",
+      "cx": "165+(-18)*(1+0.09*max(0,sind(sec*fc*6)))",
+      "cy": "95-6*(1+0.09*max(0,sind(sec*fc*6)))",
+      "r": "22*(1+0.09*max(0,sind(sec*fc*6)))",
+      "fill": "red",
+      "stroke": "heat-text"
+     },
+     {
+      "type": "circle",
+      "cx": "165+18*(1+0.09*max(0,sind(sec*fc*6)))",
+      "cy": "95-6*(1+0.09*max(0,sind(sec*fc*6)))",
+      "r": "22*(1+0.09*max(0,sind(sec*fc*6)))",
+      "fill": "red",
+      "stroke": "heat-text"
+     },
+     {
+      "type": "poly",
+      "points": [
+       [
+        "165-40*(1+0.09*max(0,sind(sec*fc*6)))",
+        "98"
+       ],
+       [
+        "165+40*(1+0.09*max(0,sind(sec*fc*6)))",
+        98
+       ],
+       [
+        165,
+        "98+44*(1+0.09*max(0,sind(sec*fc*6)))"
+       ]
+      ],
+      "fill": "red",
+      "stroke": "none"
+     },
+     {
+      "type": "circle",
+      "cx": "40+125*(1+cosd(360*(sec*d/30+k/10)))",
+      "cy": "95-65*sind(360*(sec*d/30+k/10))",
+      "r": 5,
+      "fill": "red",
+      "stroke": "white",
+      "sw": 1,
+      "repeat": {
+       "n": 10,
+       "as": "k"
+      }
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 180,
+      "text": "Débit : {d:1} L/min",
+      "size": 14,
+      "bold": true
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 198,
+      "text": "Les 5 L font le tour en {t:0} s",
+      "size": 11,
+      "fill": "soft"
+     }
+    ]
+   }
   },
   "missions": [
    {

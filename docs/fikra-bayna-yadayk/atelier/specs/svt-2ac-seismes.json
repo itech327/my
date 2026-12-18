@@ -45,10 +45,117 @@
  },
  "hook": {
   "title": "Deux stations, un séisme",
-  "text": "Deux stations enregistrent le même séisme. À la première, les ondes S arrivent 12 s après les ondes P ; à la seconde, 40 s après. Laquelle est la plus proche de l'épicentre ? Et à quelle distance ?",
-  "ar": "محطتان تسجلان نفس الزلزال: في الأولى تصل الموجات S بعد 12 ثانية من P، وفي الثانية بعد 40 ثانية. أيهما أقرب إلى المركز السطحي؟",
+  "text": "Deux stations enregistrent le même séisme. À la première, les ondes S arrivent 12 s après les ondes P ; à la seconde, 40 s après.\nLaquelle est la plus proche de l'épicentre ? Et à quelle distance ?",
+  "ar": "محطتان تسجلان نفس الزلزال: في الأولى تصل الموجات S بعد 12 ثانية من P، وفي الثانية بعد 40 ثانية.\nأيهما أقرب إلى المركز السطحي؟",
   "audio": "audio/svt-2ac-seismes-question.mp3",
-  "audioText": "جوج ديال المحطات كيسجلو نفس الزلزال. فالأولى، الموجات إس كيوصلو اثناش ثانية من بعد الموجات بي. وفالتانية، كيوصلو ربعين ثانية من بعد. شكون فيهم اللي قريبة للمركز، وشحال بعيدة؟ دير التوقع ديالك."
+  "audioText": "جوج ديال المحطات كيسجلو نفس الزلزال. فالأولى، الموجات إس كيوصلو اثناش ثانية من بعد الموجات بي. وفالتانية، كيوصلو ربعين ثانية من بعد. شكون فيهم اللي قريبة للمركز، وشحال بعيدة؟ دير التوقع ديالك.",
+  "scene": {
+   "w": 330,
+   "h": 150,
+   "items": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 330,
+     "h": 150,
+     "fill": "sand",
+     "op": 0.3,
+     "stroke": "none"
+    },
+    {
+     "type": "poly",
+     "points": [
+      [
+       100,
+       75
+      ],
+      [
+       110,
+       65
+      ],
+      [
+       120,
+       75
+      ],
+      [
+       110,
+       85
+      ]
+     ],
+     "fill": "red",
+     "stroke": "heat-text"
+    },
+    {
+     "type": "circle",
+     "cx": 110,
+     "cy": 75,
+     "r": 30,
+     "fill": "none",
+     "stroke": "heat-text",
+     "dash": true
+    },
+    {
+     "type": "circle",
+     "cx": 110,
+     "cy": 75,
+     "r": 60,
+     "fill": "none",
+     "stroke": "heat-text",
+     "dash": true
+    },
+    {
+     "type": "poly",
+     "points": [
+      [
+       193,
+       90
+      ],
+      [
+       200,
+       76
+      ],
+      [
+       207,
+       90
+      ]
+     ],
+     "fill": "indigo"
+    },
+    {
+     "type": "poly",
+     "points": [
+      [
+       273,
+       120
+      ],
+      [
+       280,
+       106
+      ],
+      [
+       287,
+       120
+      ]
+     ],
+     "fill": "indigo"
+    },
+    {
+     "type": "text",
+     "x": 200,
+     "y": 110,
+     "text": "12 s",
+     "size": 11
+    },
+    {
+     "type": "text",
+     "x": 280,
+     "y": 140,
+     "text": "40 s",
+     "size": 11
+    }
+   ]
+  }
  },
  "predict": [
   {
@@ -70,8 +177,8 @@
    ]
   },
   {
-   "q": "Une station est à 100 km de l'épicentre, une autre à 400 km. L'écart entre l'arrivée des ondes P et S est :",
-   "ar": "محطة على بعد 100 km وأخرى على بعد 400 km. الفرق بين وصول الموجتين:",
+   "q": "Une station est à 100 km de l'épicentre, une autre à 400 km.\nL'écart entre l'arrivée des ondes P et S est :",
+   "ar": "محطة على بعد 100 km وأخرى على بعد 400 km.\nالفرق بين وصول الموجتين:",
    "options": [
     [
      "plus grand à 400 km",
@@ -154,7 +261,390 @@
      "label": "Ondes S",
      "max": 180
     }
-   ]
+   ],
+   "scene": {
+    "w": 330,
+    "h": 205,
+    "anim": true,
+    "items": [
+     {
+      "type": "rect",
+      "x": 5,
+      "y": 5,
+      "w": 320,
+      "h": 120,
+      "rx": 10,
+      "fill": "sand",
+      "op": 0.35,
+      "stroke": "none"
+     },
+     {
+      "type": "circle",
+      "cx": 25,
+      "cy": 65,
+      "r": "(t*80-floor(t*80/300)*300)",
+      "fill": "none",
+      "stroke": "blue",
+      "sw": 1.6,
+      "op": 0.8
+     },
+     {
+      "type": "circle",
+      "cx": 25,
+      "cy": 65,
+      "r": "(t*80-floor(t*80/300)*300)*3.5/6",
+      "fill": "none",
+      "stroke": "heat-text",
+      "sw": 1.6,
+      "op": 0.8
+     },
+     {
+      "type": "poly",
+      "points": [
+       [
+        17,
+        65
+       ],
+       [
+        25,
+        57
+       ],
+       [
+        33,
+        65
+       ],
+       [
+        25,
+        73
+       ]
+      ],
+      "fill": "red",
+      "stroke": "heat-text"
+     },
+     {
+      "type": "poly",
+      "points": [
+       [
+        "25+d*0.48-7",
+        72
+       ],
+       [
+        "25+d*0.48",
+        58
+       ],
+       [
+        "25+d*0.48+7",
+        72
+       ]
+      ],
+      "fill": "indigo",
+      "stroke": "ink"
+     },
+     {
+      "type": "text",
+      "x": "25+d*0.48",
+      "y": 90,
+      "text": "station",
+      "size": 10
+     },
+     {
+      "type": "text",
+      "x": 300,
+      "y": 20,
+      "text": "P",
+      "size": 12,
+      "fill": "blue",
+      "bold": true
+     },
+     {
+      "type": "text",
+      "x": 315,
+      "y": 20,
+      "text": "S",
+      "size": 12,
+      "fill": "heat-text",
+      "bold": true
+     },
+     {
+      "type": "line",
+      "x1": 25,
+      "y1": 178,
+      "x2": 313,
+      "y2": 178,
+      "stroke": "line",
+      "sw": 1
+     },
+     {
+      "type": "poly",
+      "points": [
+       [
+        25.0,
+        "178-(0>tP)*(0<tS)*4*sind(0*100)-(0>=tS)*min(14,3+M*1.6)*sind(0*130)"
+       ],
+       [
+        29.8,
+        "178-(3>tP)*(3<tS)*4*sind(1*100)-(3>=tS)*min(14,3+M*1.6)*sind(1*130)"
+       ],
+       [
+        34.6,
+        "178-(6>tP)*(6<tS)*4*sind(2*100)-(6>=tS)*min(14,3+M*1.6)*sind(2*130)"
+       ],
+       [
+        39.4,
+        "178-(9>tP)*(9<tS)*4*sind(3*100)-(9>=tS)*min(14,3+M*1.6)*sind(3*130)"
+       ],
+       [
+        44.2,
+        "178-(12>tP)*(12<tS)*4*sind(4*100)-(12>=tS)*min(14,3+M*1.6)*sind(4*130)"
+       ],
+       [
+        49.0,
+        "178-(15>tP)*(15<tS)*4*sind(5*100)-(15>=tS)*min(14,3+M*1.6)*sind(5*130)"
+       ],
+       [
+        53.8,
+        "178-(18>tP)*(18<tS)*4*sind(6*100)-(18>=tS)*min(14,3+M*1.6)*sind(6*130)"
+       ],
+       [
+        58.6,
+        "178-(21>tP)*(21<tS)*4*sind(7*100)-(21>=tS)*min(14,3+M*1.6)*sind(7*130)"
+       ],
+       [
+        63.4,
+        "178-(24>tP)*(24<tS)*4*sind(8*100)-(24>=tS)*min(14,3+M*1.6)*sind(8*130)"
+       ],
+       [
+        68.19999999999999,
+        "178-(27>tP)*(27<tS)*4*sind(9*100)-(27>=tS)*min(14,3+M*1.6)*sind(9*130)"
+       ],
+       [
+        73.0,
+        "178-(30>tP)*(30<tS)*4*sind(10*100)-(30>=tS)*min(14,3+M*1.6)*sind(10*130)"
+       ],
+       [
+        77.8,
+        "178-(33>tP)*(33<tS)*4*sind(11*100)-(33>=tS)*min(14,3+M*1.6)*sind(11*130)"
+       ],
+       [
+        82.6,
+        "178-(36>tP)*(36<tS)*4*sind(12*100)-(36>=tS)*min(14,3+M*1.6)*sind(12*130)"
+       ],
+       [
+        87.4,
+        "178-(39>tP)*(39<tS)*4*sind(13*100)-(39>=tS)*min(14,3+M*1.6)*sind(13*130)"
+       ],
+       [
+        92.2,
+        "178-(42>tP)*(42<tS)*4*sind(14*100)-(42>=tS)*min(14,3+M*1.6)*sind(14*130)"
+       ],
+       [
+        97.0,
+        "178-(45>tP)*(45<tS)*4*sind(15*100)-(45>=tS)*min(14,3+M*1.6)*sind(15*130)"
+       ],
+       [
+        101.8,
+        "178-(48>tP)*(48<tS)*4*sind(16*100)-(48>=tS)*min(14,3+M*1.6)*sind(16*130)"
+       ],
+       [
+        106.6,
+        "178-(51>tP)*(51<tS)*4*sind(17*100)-(51>=tS)*min(14,3+M*1.6)*sind(17*130)"
+       ],
+       [
+        111.39999999999999,
+        "178-(54>tP)*(54<tS)*4*sind(18*100)-(54>=tS)*min(14,3+M*1.6)*sind(18*130)"
+       ],
+       [
+        116.2,
+        "178-(57>tP)*(57<tS)*4*sind(19*100)-(57>=tS)*min(14,3+M*1.6)*sind(19*130)"
+       ],
+       [
+        121.0,
+        "178-(60>tP)*(60<tS)*4*sind(20*100)-(60>=tS)*min(14,3+M*1.6)*sind(20*130)"
+       ],
+       [
+        125.8,
+        "178-(63>tP)*(63<tS)*4*sind(21*100)-(63>=tS)*min(14,3+M*1.6)*sind(21*130)"
+       ],
+       [
+        130.6,
+        "178-(66>tP)*(66<tS)*4*sind(22*100)-(66>=tS)*min(14,3+M*1.6)*sind(22*130)"
+       ],
+       [
+        135.39999999999998,
+        "178-(69>tP)*(69<tS)*4*sind(23*100)-(69>=tS)*min(14,3+M*1.6)*sind(23*130)"
+       ],
+       [
+        140.2,
+        "178-(72>tP)*(72<tS)*4*sind(24*100)-(72>=tS)*min(14,3+M*1.6)*sind(24*130)"
+       ],
+       [
+        145.0,
+        "178-(75>tP)*(75<tS)*4*sind(25*100)-(75>=tS)*min(14,3+M*1.6)*sind(25*130)"
+       ],
+       [
+        149.8,
+        "178-(78>tP)*(78<tS)*4*sind(26*100)-(78>=tS)*min(14,3+M*1.6)*sind(26*130)"
+       ],
+       [
+        154.6,
+        "178-(81>tP)*(81<tS)*4*sind(27*100)-(81>=tS)*min(14,3+M*1.6)*sind(27*130)"
+       ],
+       [
+        159.4,
+        "178-(84>tP)*(84<tS)*4*sind(28*100)-(84>=tS)*min(14,3+M*1.6)*sind(28*130)"
+       ],
+       [
+        164.2,
+        "178-(87>tP)*(87<tS)*4*sind(29*100)-(87>=tS)*min(14,3+M*1.6)*sind(29*130)"
+       ],
+       [
+        169.0,
+        "178-(90>tP)*(90<tS)*4*sind(30*100)-(90>=tS)*min(14,3+M*1.6)*sind(30*130)"
+       ],
+       [
+        173.79999999999998,
+        "178-(93>tP)*(93<tS)*4*sind(31*100)-(93>=tS)*min(14,3+M*1.6)*sind(31*130)"
+       ],
+       [
+        178.6,
+        "178-(96>tP)*(96<tS)*4*sind(32*100)-(96>=tS)*min(14,3+M*1.6)*sind(32*130)"
+       ],
+       [
+        183.4,
+        "178-(99>tP)*(99<tS)*4*sind(33*100)-(99>=tS)*min(14,3+M*1.6)*sind(33*130)"
+       ],
+       [
+        188.2,
+        "178-(102>tP)*(102<tS)*4*sind(34*100)-(102>=tS)*min(14,3+M*1.6)*sind(34*130)"
+       ],
+       [
+        193.0,
+        "178-(105>tP)*(105<tS)*4*sind(35*100)-(105>=tS)*min(14,3+M*1.6)*sind(35*130)"
+       ],
+       [
+        197.79999999999998,
+        "178-(108>tP)*(108<tS)*4*sind(36*100)-(108>=tS)*min(14,3+M*1.6)*sind(36*130)"
+       ],
+       [
+        202.6,
+        "178-(111>tP)*(111<tS)*4*sind(37*100)-(111>=tS)*min(14,3+M*1.6)*sind(37*130)"
+       ],
+       [
+        207.4,
+        "178-(114>tP)*(114<tS)*4*sind(38*100)-(114>=tS)*min(14,3+M*1.6)*sind(38*130)"
+       ],
+       [
+        212.2,
+        "178-(117>tP)*(117<tS)*4*sind(39*100)-(117>=tS)*min(14,3+M*1.6)*sind(39*130)"
+       ],
+       [
+        217.0,
+        "178-(120>tP)*(120<tS)*4*sind(40*100)-(120>=tS)*min(14,3+M*1.6)*sind(40*130)"
+       ],
+       [
+        221.79999999999998,
+        "178-(123>tP)*(123<tS)*4*sind(41*100)-(123>=tS)*min(14,3+M*1.6)*sind(41*130)"
+       ],
+       [
+        226.6,
+        "178-(126>tP)*(126<tS)*4*sind(42*100)-(126>=tS)*min(14,3+M*1.6)*sind(42*130)"
+       ],
+       [
+        231.4,
+        "178-(129>tP)*(129<tS)*4*sind(43*100)-(129>=tS)*min(14,3+M*1.6)*sind(43*130)"
+       ],
+       [
+        236.2,
+        "178-(132>tP)*(132<tS)*4*sind(44*100)-(132>=tS)*min(14,3+M*1.6)*sind(44*130)"
+       ],
+       [
+        241.0,
+        "178-(135>tP)*(135<tS)*4*sind(45*100)-(135>=tS)*min(14,3+M*1.6)*sind(45*130)"
+       ],
+       [
+        245.79999999999998,
+        "178-(138>tP)*(138<tS)*4*sind(46*100)-(138>=tS)*min(14,3+M*1.6)*sind(46*130)"
+       ],
+       [
+        250.6,
+        "178-(141>tP)*(141<tS)*4*sind(47*100)-(141>=tS)*min(14,3+M*1.6)*sind(47*130)"
+       ],
+       [
+        255.39999999999998,
+        "178-(144>tP)*(144<tS)*4*sind(48*100)-(144>=tS)*min(14,3+M*1.6)*sind(48*130)"
+       ],
+       [
+        260.2,
+        "178-(147>tP)*(147<tS)*4*sind(49*100)-(147>=tS)*min(14,3+M*1.6)*sind(49*130)"
+       ],
+       [
+        265.0,
+        "178-(150>tP)*(150<tS)*4*sind(50*100)-(150>=tS)*min(14,3+M*1.6)*sind(50*130)"
+       ],
+       [
+        269.79999999999995,
+        "178-(153>tP)*(153<tS)*4*sind(51*100)-(153>=tS)*min(14,3+M*1.6)*sind(51*130)"
+       ],
+       [
+        274.6,
+        "178-(156>tP)*(156<tS)*4*sind(52*100)-(156>=tS)*min(14,3+M*1.6)*sind(52*130)"
+       ],
+       [
+        279.4,
+        "178-(159>tP)*(159<tS)*4*sind(53*100)-(159>=tS)*min(14,3+M*1.6)*sind(53*130)"
+       ],
+       [
+        284.2,
+        "178-(162>tP)*(162<tS)*4*sind(54*100)-(162>=tS)*min(14,3+M*1.6)*sind(54*130)"
+       ],
+       [
+        289.0,
+        "178-(165>tP)*(165<tS)*4*sind(55*100)-(165>=tS)*min(14,3+M*1.6)*sind(55*130)"
+       ],
+       [
+        293.8,
+        "178-(168>tP)*(168<tS)*4*sind(56*100)-(168>=tS)*min(14,3+M*1.6)*sind(56*130)"
+       ],
+       [
+        298.59999999999997,
+        "178-(171>tP)*(171<tS)*4*sind(57*100)-(171>=tS)*min(14,3+M*1.6)*sind(57*130)"
+       ],
+       [
+        303.4,
+        "178-(174>tP)*(174<tS)*4*sind(58*100)-(174>=tS)*min(14,3+M*1.6)*sind(58*130)"
+       ],
+       [
+        308.2,
+        "178-(177>tP)*(177<tS)*4*sind(59*100)-(177>=tS)*min(14,3+M*1.6)*sind(59*130)"
+       ],
+       [
+        313.0,
+        "178-(180>tP)*(180<tS)*4*sind(60*100)-(180>=tS)*min(14,3+M*1.6)*sind(60*130)"
+       ]
+      ],
+      "fill": "none",
+      "open": true,
+      "stroke": "ink",
+      "sw": 1.6
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 145,
+      "text": "Écart S − P : {dt:1} s",
+      "size": 13,
+      "bold": true
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 200,
+      "text": "0 → 180 s",
+      "size": 10,
+      "fill": "soft"
+     }
+    ]
+   }
   },
   "missions": [
    {
@@ -166,13 +656,13 @@
      200,
      400
     ],
-    "text": "Compare d = 100, 200 et 400 km. Comment varie l'écart S − P ?"
+    "text": "Compare d = 100, 200 et 400 km.\nComment varie l'écart S − P ?"
    },
    {
     "id": "station",
     "type": "condition",
     "expr": "d == 210",
-    "text": "Une station mesure un écart de 25 s. Trouve sa distance à l'épicentre avec le curseur."
+    "text": "Une station mesure un écart de 25 s.\nTrouve sa distance à l'épicentre avec le curseur."
    },
    {
     "id": "magnitude",
@@ -183,7 +673,7 @@
      6,
      7
     ],
-    "text": "Compare les magnitudes 5, 6 et 7 : par combien l'amplitude est-elle multipliée à chaque degré ?"
+    "text": "Compare les magnitudes 5, 6 et 7 :\npar combien l'amplitude est-elle multipliée à chaque degré ?"
    }
   ],
   "required": [
@@ -233,7 +723,7 @@
       "pick 60 120 180 240 300"
      ]
     ],
-    "q": "Une station est à {d:0} km de l'épicentre. Les ondes P vont à 6 km/s. Au bout de combien de secondes arrivent-elles ?",
+    "q": "Une station est à {d:0} km de l'épicentre. Les ondes P vont à 6 km/s.\nAu bout de combien de secondes arrivent-elles ?",
     "unit": "s",
     "answer": "d/6",
     "digits": 1,
@@ -256,7 +746,7 @@
       "pick 84 168 252 420"
      ]
     ],
-    "q": "Une station est à {d:0} km de l'épicentre (vP = 6 km/s, vS = 3,5 km/s). Quel est l'écart entre l'arrivée des ondes S et celle des ondes P, en s ?",
+    "q": "Une station est à {d:0} km de l'épicentre (vP = 6 km/s, vS = 3,5 km/s).\nQuel est l'écart entre l'arrivée des ondes S et celle des ondes P, en s ?",
     "unit": "s",
     "answer": "d/3.5-d/6",
     "digits": 1,
@@ -279,7 +769,7 @@
       "pick 10 15 25 40"
      ]
     ],
-    "q": "Une station mesure un écart de {t:0} s entre les ondes S et P. Sachant que d ≈ 8,4 × écart, à quelle distance de l'épicentre est-elle, en km ?",
+    "q": "Une station mesure un écart de {t:0} s entre les ondes S et P.\nSachant que d ≈ 8,4 × écart, à quelle distance de l'épicentre est-elle, en km ?",
     "unit": "km",
     "answer": "t*8.4",
     "digits": 0,
@@ -334,8 +824,8 @@
    ]
   },
   {
-   "q": "Deux villes ressentent le même séisme, l'une près de l'épicentre, l'autre loin. Elles ont :",
-   "ar": "مدينتان تحسان بنفس الزلزال، إحداهما قريبة من المركز السطحي والأخرى بعيدة. لهما:",
+   "q": "Deux villes ressentent le même séisme, l'une près de l'épicentre, l'autre loin.\nElles ont :",
+   "ar": "مدينتان تحسان بنفس الزلزال، إحداهما قريبة من المركز السطحي والأخرى بعيدة.\nلهما:",
    "options": [
     [
      "la même magnitude, mais des intensités différentes",

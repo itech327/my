@@ -44,7 +44,64 @@
   "text": "Pose une bande de pâte à modeler entre tes deux mains et rapproche-les : la bande raccourcit mais devient plus épaisse.\nUne chaîne de montagnes naît-elle ainsi ? Que devient l'épaisseur de la croûte quand la zone se raccourcit ?",
   "ar": "ضع شريطاً من العجين بين يديك وقرّبهما: يقصر الشريط لكنه يزداد سمكاً.\nهل تتكون السلسلة الجبلية هكذا؟ ماذا يحدث لسمك القشرة عندما تقصر المنطقة؟",
   "audio": "audio/svt-2ac-chaines-montagnes-question.mp3",
-  "audioText": "حط عجينة بين يديك وقرّب يديك من بعضهم. العجينة كتولي أقصر ولكن كتولي أغلظ. واش هكذا كتتكوّن السلاسل الجبلية؟ شنو كيوقع لسُمْك القشرة الأرضية ملي المنطقة كتتقصّر؟ دير التوقع ديالك."
+  "audioText": "حط عجينة بين يديك وقرّب يديك من بعضهم. العجينة كتولي أقصر ولكن كتولي أغلظ. واش هكذا كتتكوّن السلاسل الجبلية؟ شنو كيوقع لسُمْك القشرة الأرضية ملي المنطقة كتتقصّر؟ دير التوقع ديالك.",
+  "scene": {
+   "w": 330,
+   "h": 150,
+   "items": [
+    {
+     "type": "rect",
+     "x": 80,
+     "y": 70,
+     "w": 170,
+     "h": 26,
+     "rx": 8,
+     "fill": "pink",
+     "op": 0.7
+    },
+    {
+     "type": "circle",
+     "cx": 45,
+     "cy": 83,
+     "r": 26,
+     "fill": "sand",
+     "stroke": "brown"
+    },
+    {
+     "type": "circle",
+     "cx": 285,
+     "cy": 83,
+     "r": 26,
+     "fill": "sand",
+     "stroke": "brown"
+    },
+    {
+     "type": "arrow",
+     "x1": 75,
+     "y1": 83,
+     "x2": 100,
+     "y2": 83,
+     "stroke": "heat-text",
+     "sw": 3
+    },
+    {
+     "type": "arrow",
+     "x1": 255,
+     "y1": 83,
+     "x2": 230,
+     "y2": 83,
+     "stroke": "heat-text",
+     "sw": 3
+    },
+    {
+     "type": "text",
+     "x": 165,
+     "y": 135,
+     "text": "Plus courte… et plus épaisse ?",
+     "size": 12
+    }
+   ]
+  }
  },
  "predict": [
   {
@@ -124,7 +181,98 @@
      "expr": "35*L0/(L0-c)",
      "digits": 1
     }
-   ]
+   ],
+   "scene": {
+    "w": 330,
+    "h": 225,
+    "items": [
+     {
+      "type": "rect",
+      "x": "(165-(L*0.5)/2)",
+      "y": "70",
+      "w": "(L*0.5)",
+      "h": "(e*0.8)",
+      "fill": "brown",
+      "op": 0.55
+     },
+     {
+      "type": "poly",
+      "points": [
+       [
+        "(165-(L*0.5)/2)+(L*0.5)*0.3",
+        70
+       ],
+       [
+        165,
+        "70-((e*0.8)-28)*1.5"
+       ],
+       [
+        "(165-(L*0.5)/2)+(L*0.5)*0.7",
+        70
+       ]
+      ],
+      "fill": "rock",
+      "op": 0.9,
+      "show": "e>35.5"
+     },
+     {
+      "type": "poly",
+      "points": [
+       [
+        "(165-(L*0.5)/2)+(L*0.5)*0.3",
+        "70+(e*0.8)"
+       ],
+       [
+        165,
+        "70+(e*0.8)+((e*0.8)-28)*0.8"
+       ],
+       [
+        "(165-(L*0.5)/2)+(L*0.5)*0.7",
+        "70+(e*0.8)"
+       ]
+      ],
+      "fill": "brown",
+      "op": 0.55,
+      "show": "e>35.5"
+     },
+     {
+      "type": "arrow",
+      "x1": 10,
+      "y1": "70+16",
+      "x2": "(165-(L*0.5)/2)-4",
+      "y2": "70+16",
+      "stroke": "heat-text",
+      "sw": 3,
+      "show": "c>0"
+     },
+     {
+      "type": "arrow",
+      "x1": 320,
+      "y1": "70+16",
+      "x2": "(165-(L*0.5)/2)+(L*0.5)+4",
+      "y2": "70+16",
+      "stroke": "heat-text",
+      "sw": 3,
+      "show": "c>0"
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 205,
+      "text": "Épaisseur de la croûte : {e:0} km",
+      "size": 13,
+      "bold": true
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 221,
+      "text": "Largeur : {L:0} km",
+      "size": 11,
+      "fill": "soft"
+     }
+    ]
+   }
   },
   "missions": [
    {
