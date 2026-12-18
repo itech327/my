@@ -47,6 +47,7 @@ const LESSON = {
   experiment: {
     title: 'Une plaque tirée par deux fils',
     intro: "Le fil de gauche tire la plaque avec une force F₁ de 4 N vers la gauche. Règle le fil de droite : l'intensité de F₂, sa direction et l'endroit où il est accroché. Échelle : 1 cm pour 1 N.",
+    introAr: 'الخيط الأيسر يجر الصفيحة بقوة F₁ شدتها 4 N نحو اليسار. اضبط الخيط الأيمن: شدة F₂ واتجاهها والموضع الذي ثُبت فيه. السلم: 1 cm لكل 1 N.',
     html: `<svg class="fig" viewBox="0 0 640 300" role="img" aria-label="Plaque tirée par deux forces F1 et F2">
       <g id="lines"></g>
       <g id="plate"><rect x="240" y="100" width="160" height="100" rx="10" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
@@ -63,9 +64,9 @@ const LESSON = {
       <div><label for="A">Direction de F₂ (angle avec l'horizontale) <span id="Ao"></span></label><input id="A" type="range" min="-60" max="60" step="10" value="20"></div>
       <div><label for="D">Point d'attache de F₂ (décalage vertical) <span id="Do"></span></label><input id="D" type="range" min="-2" max="2" step="0.5" value="0"></div></div>`,
     missions: [
-      { id: 'equilibre', text: 'Trouve les réglages de F₂ pour que la plaque reste immobile.' },
-      { id: 'angle', text: 'Garde F₂ = 4 N et le point d’attache au centre, mais incline F₂.\nQue se passe-t-il ?' },
-      { id: 'decale', text: 'Garde F₂ = 4 N et horizontale, mais décale le point d’attache vers le haut ou le bas.\nQue se passe-t-il ?' }
+      { id: 'equilibre', text: 'Trouve les réglages de F₂ pour que la plaque reste immobile.', ar: 'جد ضبط F₂ لتبقى الصفيحة ساكنة.' },
+      { id: 'angle', text: 'Garde F₂ = 4 N et le point d’attache au centre, mais incline F₂.\nQue se passe-t-il ?', ar: 'احتفظ بـ F₂ = 4 N ونقطة التثبيت في المركز، لكن أمِل F₂.\nماذا يحدث؟' },
+      { id: 'decale', text: 'Garde F₂ = 4 N et horizontale, mais décale le point d’attache vers le haut ou le bas.\nQue se passe-t-il ?', ar: 'احتفظ بـ F₂ = 4 N أفقية، لكن أزح نقطة التثبيت نحو الأعلى أو الأسفل.\nماذا يحدث؟' }
     ],
     required: ['equilibre', 'angle', 'decale'],
     note: "Calculé à chaque mouvement : somme des forces F₁ + F₂ (comme des flèches mises bout à bout) et effet de rotation de F₂ autour du centre de la plaque. La plaque n'est en équilibre que si les deux sont nuls. La flèche verte au centre montre la somme des forces, l'arc vert le sens dans lequel la plaque tournerait.",
@@ -135,13 +136,13 @@ const LESSON = {
   exercises: {
     levels: [
       { label: 'Niveau 1', make(R) { const P = R.int(3, 25);
-        return { q: `Un carton de poids ${P} N est posé sur une table horizontale. Il est immobile.\nQuelle est l'intensité de la réaction R de la table sur le carton ?`, unit: 'N', ans: P, digits: 0,
+        return { q: `Un carton de poids ${P} N est posé sur une table horizontale. Il est immobile.\nQuelle est l'intensité de la réaction R de la table sur le carton ?`, ar: `صندوق وزنه ${P} N موضوع على طاولة أفقية. وهو ساكن.\nما شدة تأثير الطاولة R على الصندوق؟`, unit: 'N', ans: P, digits: 0,
           traps: [[0, 'table_passive'], [2 * P, 'plus_fort']] }; } },
       { label: 'Niveau 2', make(R) { const m = R.pick([200, 300, 400, 500, 600, 800]);
-        return { q: `Une lampe de masse ${m} g est suspendue à un fil. Elle est immobile. On prend g = 10 N/kg.\nQuelle est l'intensité de la tension du fil ?`, unit: 'N', ans: m / 100, digits: 1,
+        return { q: `Une lampe de masse ${m} g est suspendue à un fil. Elle est immobile. On prend g = 10 N/kg.\nQuelle est l'intensité de la tension du fil ?`, ar: `مصباح كتلته ${m} g معلق بخيط. وهو ساكن. نأخذ g = 10 N/kg.\nما شدة توتر الخيط؟`, unit: 'N', ans: m / 100, digits: 1,
           traps: [[m * 10, 'masse_g'], [m / 1000, 'poids_masse']] }; } },
       { label: 'Niveau 3', make(R) { const e = R.pick([2, 5, 10]), k = R.int(2, 6), P = e * k;
-        return { q: `Un sac de poids ${P} N est suspendu à un crochet, immobile. On représente la force du crochet avec l'échelle : 1 cm pour ${e} N.\nQuelle est la longueur du vecteur qui représente cette force ?`, unit: 'cm', ans: k, digits: 1,
+        return { q: `Un sac de poids ${P} N est suspendu à un crochet, immobile. On représente la force du crochet avec l'échelle : 1 cm pour ${e} N.\nQuelle est la longueur du vecteur qui représente cette force ?`, ar: `كيس وزنه ${P} N معلق بخطاف، وهو ساكن. نمثل قوة الخطاف بالسلم: 1 cm لكل ${e} N.\nما طول المتجهة التي تمثل هذه القوة؟`, unit: 'cm', ans: k, digits: 1,
           traps: [[P * e, 'echelle'], [P, 'echelle']] }; } }
     ]
   },

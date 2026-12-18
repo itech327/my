@@ -40,7 +40,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .opts button:disabled{cursor:default}
 .q{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
 /* a "\n" in a lesson text puts the data and the question on separate lines */
-#m1>p,.q p,#exq,.missions li{white-space:pre-line}
+#m1>p,.q p,#exq,#exqa,.missions li{white-space:pre-line}
 .q:first-child{border-top:0;margin-top:0;padding-top:0}
 .fig{width:100%;display:block}
 .ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -102,13 +102,21 @@ footer{padding:20px 0 40px}
 
 <script>
 /* LESSON:BEGIN · built from a JSON spec by tools/build_spec.py. Edit the spec, not this block. */
-/* fikra-spec v1.5 · turns a lesson SPEC (pure JSON, no code) into the LESSON object the engine expects.
+/* fikra-spec v1.5.3 (labels, choices, Arabic in the experiment and exercises) · turns a lesson SPEC (pure JSON, no code) into the LESSON object the engine expects.
    A SPEC can come from a teacher form or from an AI proposal: it never contains JavaScript or HTML.
    Every text is escaped, every formula goes through a small safe expression parser (no eval),
    and the experiment is one widget from a closed library. Exposes one global: FikraSpec. */
 var FikraSpec = (function () {
   'use strict';
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  /* Arabic line (v1.5.3): escaped, Latin runs isolated by the engine's iso() when it is there */
+  // same rule as the engine's iso(), kept here because the widget HTML is built before the engine script runs
+  const isoS = t => { /* Latin runs go into an LTR isolate; works on escaped text, < and > included */
+    const raw = String(t).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&'); let out = '', i = 0;
+    raw.replace(/[A-Za-z0-9√(−αδπρΩ][A-Za-z0-9'/²³¹⁰-⁹⁺⁻₀-₉·=+\-−×÷√,.();°αδπρΩ∥→≈≤≥<>≠ ]*[A-Za-z0-9'²³¹⁰-⁹⁺⁻₀-₉)°αδπρΩ]/g, (m, at) => { out += esc(raw.slice(i, at)) + `<bdi dir="ltr" class="lt">${esc(m)}</bdi>`; i = at + m.length; return m; });
+    return out + esc(raw.slice(i)); };
+  const arT = t => isoS(esc(t));
+  const AR = 'font-family:\'Noto Naskh Arabic\',serif;direction:rtl;display:block;color:var(--soft)';
 
   /* ---------- safe expressions: + - * / ^, comparisons, && ||, ( ), functions, variables ---------- */
   const FN = { sqrt: Math.sqrt, abs: Math.abs, floor: Math.floor, ceil: Math.ceil, min: Math.min, max: Math.max, pow: Math.pow,
@@ -180,7 +188,7 @@ var FikraSpec = (function () {
      scene = { w, h, anim, items: [ { type, ...attrs, show, repeat: { n, as }, fill, stroke, sw, op, dash, text, size, anchor, ar } ] }
      type: rect (x y w h rx) · circle (cx cy r) · ellipse (cx cy rx ry) · line / arrow (x1 y1 x2 y2) · poly (points [[x,y]…], closed)
            · text (x y text size anchor ar) · arc (cx cy r a1 a2 in degrees, sector) .
-     Every number may be an expression of the sliders, the outputs, i (repeat index) and t (seconds, when anim is true).
+     Every number may be an expression of the sliders, the outputs, i (repeat index, or the name given in repeat.as) and t or sec (seconds, when anim is true; use sec when the lesson already has a value named t).
      Colours are names from a closed list, never CSS. Texts are templates {x} or {x:1}, inserted as plain text. */
   const COL = { ink: 'var(--ink)', soft: 'var(--soft)', line: 'var(--line)', card: 'var(--card)', bg: 'var(--bg)', blue: 'var(--blue)', ok: 'var(--ok)', bad: 'var(--bad)',
     glow: 'var(--glow)', heat: 'var(--heat)', 'glow-text': 'var(--glow-text)', 'heat-text': 'var(--heat-text)', none: 'none',
@@ -190,7 +198,7 @@ var FikraSpec = (function () {
   const SVGNS = 'http://www.w3.org/2000/svg';
   function sceneOf(sc, names) {
     if (!sc) return null;
-    const known = names.concat(['t', 'i', 'j']);
+    const known = names.concat(['t', 'sec', 'i', 'j', 'k']);
     const num = v => typeof v === 'number' ? () => v : compile(String(v), known);
     const items = (sc.items || []).map((it, k) => {
       const where = `scene.items[${k}]`;
@@ -244,16 +252,40 @@ var FikraSpec = (function () {
 
   /* ---------- widgets ---------- */
   const WIDGETS = {};
+  /* an input is a slider, or a row of buttons when it has choices: [[value, label, ar?], …] */
   function sliders(ins) {
-    return ins.map(s => `<label for="w-${s.id}">${esc(s.label)} <span id="w-${s.id}-o"></span></label>
-      <input id="w-${s.id}" type="range" min="${+s.min}" max="${+s.max}" step="${+(s.step || 1)}" value="${+(s.value ?? s.min)}">`).join('');
+    return ins.map(s => {
+      const lab = `${esc(s.label)} <span id="w-${s.id}-o"></span>${s.ar ? `<small style="${AR}">${arT(s.ar)}</small>` : ''}`;
+      if (s.choices) {
+        const v0 = +(s.value ?? s.choices[0][0]);
+        return `<div class="wlab" id="w-${s.id}-l">${lab}</div><div class="seg wch" role="group" aria-labelledby="w-${s.id}-l">${s.choices.map(([v, l, a]) =>
+          `<button type="button" data-v="${+v}" data-for="${esc(s.id)}" aria-pressed="${+v === v0}" class="${+v === v0 ? 'on' : ''}">${esc(l)}${a && a !== l ? `<small style="font-family:'Noto Naskh Arabic',serif;direction:rtl;display:block;font-weight:400">${arT(a)}</small>` : ''}</button>`).join('')}</div>
+          <input id="w-${s.id}" type="hidden" value="${v0}">`;
+      }
+      return `<label for="w-${s.id}">${lab}</label>
+      <input id="w-${s.id}" type="range" min="${+s.min}" max="${+s.max}" step="${+(s.step || 1)}" value="${+(s.value ?? s.min)}">`;
+    }).join('');
   }
+  function wireChoices(root) {
+    root.querySelectorAll('.wch button').forEach(b => b.addEventListener('click', () => {
+      const inp = root.querySelector('#w-' + b.dataset.for); inp.value = b.dataset.v;
+      b.parentNode.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+      inp.dispatchEvent(new Event('input'));
+    }));
+  }
+  const choiceText = (s, v) => { const c = s.choices && s.choices.find(c => Math.abs(c[0] - v) < 1e-9); return c ? c[1] : null; };
   function cards(outs) {
-    return `<div class="readout">${outs.map(o => `<div class="card"><small>${esc(o.label)}</small>${o.ar ? `<small style="font-family:'Noto Naskh Arabic',serif;direction:rtl">${o.ar}</small>` : ''}<b id="w-${o.id}"></b></div>`).join('')}</div>`;
+    return `<div class="readout">${outs.map(o => `<div class="card"><small>${esc(o.label)}</small>${o.arHtml || o.ar ? `<small style="font-family:'Noto Naskh Arabic',serif;direction:rtl">${o.arHtml || arT(o.ar)}</small>` : ''}<b id="w-${o.id}"></b></div>`).join('')}</div>`;
   }
   const carnet = (ins, outs) => `<div class="row"><button type="button" class="b" id="w-note">Noter dans mon carnet</button></div>
     <div class="scroll"><table><thead><tr>${ins.concat(outs).map(c => `<th>${esc(c.label)}${c.unit ? ` (${esc(c.unit)})` : ''}</th>`).join('')}</tr></thead><tbody id="w-log"></tbody></table></div>`;
 
+  /* an output with labels shows a word ({"0": "non", "1": "oui"}) instead of the number; labelsAr adds the Arabic word */
+  function outText(o, v, api) {
+    if (!isFinite(v)) return '—';
+    if (o.labels) { const k = String(Math.round(v)), w = o.labels[k]; if (w != null) return esc(w) + (o.labelsAr && o.labelsAr[k] ? ` <small style="font-family:'Noto Naskh Arabic',serif">${arT(o.labelsAr[k])}</small>` : ''); }
+    return api.nf(v, o.digits ?? 2) + (o.unit ? ' ' + esc(o.unit) : '');
+  }
   function core(p, extraDraw) {
     const ins = p.inputs || [], outs = p.outputs || [], names = ins.map(s => s.id);
     const fx = []; outs.forEach(o => { fx.push([o, compile(o.expr, names.concat(fx.map(f => f[0].id)))]); });
@@ -262,22 +294,23 @@ var FikraSpec = (function () {
       const $ = s => root.querySelector(s);
       let host = null, last = null, t0 = performance.now();
       if (SC) { host = document.createElement('div'); host.className = 'fscene-host'; root.prepend(host); }
-      const paint = env => { if (!host) return; last = env; const e = Object.assign({ t: SC.anim && !api.reduce ? (performance.now() - t0) / 1000 : 0 }, env); host.replaceChildren(sceneSvg(SC, e, api.nf)); };
+      const paint = env => { if (!host) return; last = env; const tm = SC.anim && !api.reduce ? (performance.now() - t0) / 1000 : 0, e = Object.assign({ t: tm, sec: tm }, env); host.replaceChildren(sceneSvg(SC, e, api.nf)); };
       if (SC && SC.anim && !api.reduce) { const loop = () => { if (last && host.isConnected && host.offsetParent !== null) paint(last); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
       const read = () => { const env = {}; ins.forEach(s => env[s.id] = +$('#w-' + s.id).value); fx.forEach(([o, f]) => env[o.id] = f(env)); return env; };
       const unit = u => u ? ' ' + esc(u) : '';
       const draw = () => {
         const env = read();
-        ins.forEach(s => $(`#w-${s.id}-o`).textContent = '= ' + api.nf(env[s.id], 2) + (s.unit ? ' ' + s.unit : ''));
-        outs.forEach(o => $('#w-' + o.id).innerHTML = (isFinite(env[o.id]) ? api.nf(env[o.id], o.digits ?? 2) : '—') + unit(o.unit));
+        ins.forEach(s => { const ct = choiceText(s, env[s.id]); $(`#w-${s.id}-o`).textContent = ct != null ? '' : '= ' + api.nf(env[s.id], 2) + (s.unit ? ' ' + s.unit : ''); });
+        outs.forEach(o => $('#w-' + o.id).innerHTML = outText(o, env[o.id], api));
         if (extraDraw) extraDraw(root, env, api);
         paint(env);
         missions.forEach(m => m.step(env));
       };
       ins.forEach(s => $('#w-' + s.id).addEventListener('input', draw));
+      wireChoices(root);
       $('#w-note').addEventListener('click', () => {
         const env = read(), tr = document.createElement('tr');
-        tr.innerHTML = ins.concat(outs).map(c => `<td>${api.nf(env[c.id], c.digits ?? 2)}</td>`).join(''); $('#w-log').prepend(tr);
+        tr.innerHTML = ins.concat(outs).map(c => `<td>${c.choices ? esc(choiceText(c, env[c.id]) ?? '') : c.labels ? outText(c, env[c.id], api) : api.nf(env[c.id], c.digits ?? 2)}</td>`).join(''); $('#w-log').prepend(tr);
         if (extraDraw && extraDraw.note) extraDraw.note(root, env);
       });
       draw();
@@ -289,7 +322,7 @@ var FikraSpec = (function () {
     const c = core(p, (root, env) => (p.bars || []).forEach(b => {
       const el = root.querySelector('#w-bar-' + b.id); el.style.width = Math.max(0, Math.min(100, 100 * env[b.id] / b.max)) + '%';
     }));
-    const bars = (p.bars || []).map(b => `<div class="wbar"><small>${esc(b.label || b.id)}</small><div><i id="w-bar-${b.id}"></i></div></div>`).join('');
+    const bars = (p.bars || []).map(b => `<div class="wbar"><small>${esc(b.label || b.id)}</small>${b.ar ? `<small style="${AR};display:inline;margin-left:10px">${arT(b.ar)}</small>` : ''}<div><i id="w-bar-${b.id}"></i></div></div>`).join('');
     return { names: c.names, mount: c.mount,
       html: SCENE_CSS + `<style>.wbar{margin:6px 0}.wbar div{height:14px;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--card)}.wbar i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}</style>`
         + cards(c.outs) + bars + sliders(c.ins) + carnet(c.ins, c.outs) };
@@ -369,6 +402,7 @@ var FikraSpec = (function () {
         missions.forEach(m => m.step(env));
       };
       ins.forEach(s => $('#w-' + s.id).addEventListener('input', draw));
+      wireChoices(root);
       root.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { cur = +b.dataset.r; root.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); }));
       draw();
     } };
@@ -379,7 +413,7 @@ var FikraSpec = (function () {
      and parallel rules. Names usable in missions and exercises: U (V), montage (0 = série, 1 = dérivation),
      ferme (1 = interrupteur fermé), I, Rtot, and for each dipole <id>: R_<id>, U_<id>, I_<id>, P_<id>. */
   WIDGETS.circuit = p => {
-    const D = p.dipoles || [], src = p.source || { id: 'U', label: 'Tension du générateur', min: 1, max: 12, step: 1, value: 6, unit: 'V' };
+    const D = p.dipoles || [], src = p.source || { id: 'U', label: 'Tension du générateur', ar: 'توتر المولد', min: 1, max: 12, step: 1, value: 6, unit: 'V' };
     if (D.length < 2 || D.length > 3) throw new Error('circuit : il faut 2 ou 3 dipôles');
     const ids = D.map(d => String(d.id)); if (new Set(ids).size !== ids.length || ids.some(i => !/^\w+$/.test(i))) throw new Error('circuit : identifiants de dipôles invalides');
     const sl = D.filter(d => d.R && typeof d.R === 'object'), mont = p.montages && p.montages.length ? p.montages : ['serie', 'derivation'];
@@ -439,10 +473,10 @@ var FikraSpec = (function () {
       <svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(p.label || 'Circuit électrique')}">${battery}${[0, 1].filter(m => mont.includes(m ? 'derivation' : 'serie')).map(layout).join('')}
       <text id="w-am" class="wmeter" x="${W - 12}" y="${H - 10}" text-anchor="end"></text></svg>`;
     const montBtns = mont.length > 1 ? `<div class="row"><button type="button" class="b" data-m="0">En série<span style="display:block;font:400 14px 'Noto Naskh Arabic',serif;direction:rtl">على التوالي</span></button><button type="button" class="b" data-m="1">En dérivation<span style="display:block;font:400 14px 'Noto Naskh Arabic',serif;direction:rtl">على التفرع</span></button></div>` : '';
-    const sliderIns = [{ id: src.id || 'U', label: src.label, min: src.min, max: src.max, step: src.step || 1, value: src.value ?? src.min, unit: src.unit || 'V' }]
-      .concat(sl.map(d => ({ id: 'R_' + d.id, label: 'Résistance de ' + (d.label || d.id), min: d.R.min, max: d.R.max, step: d.R.step || 1, value: d.R.value ?? d.R.min, unit: 'Ω' })));
-    const cardsOf = [{ id: 'I', label: 'Courant dans la pile', ar: 'التيار في المولد', unit: 'A' }, { id: 'Rtot', label: 'Résistance équivalente', ar: 'المقاومة المكافئة', unit: 'Ω' }]
-      .concat(...D.map(d => [{ id: 'U_' + d.id, label: 'Tension aux bornes de ' + (d.short || d.id), ar: 'التوتر بين مربطي <bdi dir="ltr">' + esc(d.short || d.id) + '</bdi>', unit: 'V' }, { id: 'I_' + d.id, label: 'Courant dans ' + (d.short || d.id), ar: 'التيار في <bdi dir="ltr">' + esc(d.short || d.id) + '</bdi>', unit: 'A' }]));
+    const sliderIns = [{ id: src.id || 'U', label: src.label, ar: src.ar || 'توتر المولد', min: src.min, max: src.max, step: src.step || 1, value: src.value ?? src.min, unit: src.unit || 'V' }]
+      .concat(sl.map(d => ({ id: 'R_' + d.id, label: 'Résistance de ' + (d.label || d.id), ar: 'مقاومة ' + (d.labelAr || d.label || d.id), min: d.R.min, max: d.R.max, step: d.R.step || 1, value: d.R.value ?? d.R.min, unit: 'Ω' })));
+    const cardsOf = [{ id: 'I', label: 'Courant dans la pile', arHtml: 'التيار في المولد', unit: 'A' }, { id: 'Rtot', label: 'Résistance équivalente', arHtml: 'المقاومة المكافئة', unit: 'Ω' }]
+      .concat(...D.map(d => [{ id: 'U_' + d.id, label: 'Tension aux bornes de ' + (d.short || d.id), arHtml: 'التوتر بين مربطي <bdi dir="ltr">' + esc(d.short || d.id) + '</bdi>', unit: 'V' }, { id: 'I_' + d.id, label: 'Courant dans ' + (d.short || d.id), arHtml: 'التيار في <bdi dir="ltr">' + esc(d.short || d.id) + '</bdi>', unit: 'A' }]));
     const carnetCols = sliderIns.map(s => ({ ...s, digits: 1 })).concat(cardsOf.map(c => ({ ...c, digits: c.unit === 'A' ? 3 : 2 })));
     const html = svg + `<div class="row"><button type="button" class="b" id="w-sw-btn" aria-pressed="true"></button></div>` + montBtns + cards(cardsOf) + sliders(sliderIns) + carnet([], carnetCols).replace('<th>', '<th>');
     return { names: names.concat(['I']).filter((v, i, a) => a.indexOf(v) === i), html, mount(root, api, missions) {
@@ -488,16 +522,16 @@ var FikraSpec = (function () {
   WIDGETS.thales = p => {
     const A = +(p.angle || 55), c = Math.cos(A * Math.PI / 180), sn = Math.sin(A * Math.PI / 180);
     const ins = p.inputs || [
-      { id: 'AB', label: 'Longueur AB', min: 4, max: 10, step: 1, value: 8, unit: 'cm' },
-      { id: 'AC', label: 'Longueur AC', min: 4, max: 10, step: 1, value: 6, unit: 'cm' },
-      { id: 'k', label: 'Position de M : AM ÷ AB', min: .2, max: .8, step: .1, value: .5 },
-      { id: 't', label: 'Position de N : AN ÷ AC', min: .2, max: .8, step: .1, value: .3 }];
+      { id: 'AB', label: 'Longueur AB', ar: 'الطول AB', min: 4, max: 10, step: 1, value: 8, unit: 'cm' },
+      { id: 'AC', label: 'Longueur AC', ar: 'الطول AC', min: 4, max: 10, step: 1, value: 6, unit: 'cm' },
+      { id: 'k', label: 'Position de M : AM ÷ AB', ar: 'موضع M: AM ÷ AB', min: .2, max: .8, step: .1, value: .5 },
+      { id: 't', label: 'Position de N : AN ÷ AC', ar: 'موضع N: AN ÷ AC', min: .2, max: .8, step: .1, value: .3 }];
     const f = `${c.toFixed(6)}`;
     const outs = [
       { id: 'AM', label: 'AM', expr: 'k*AB', unit: 'cm', digits: 2 }, { id: 'AN', label: 'AN', expr: 't*AC', unit: 'cm', digits: 2 },
       { id: 'BC', label: 'BC', expr: `sqrt(AB^2+AC^2-2*AB*AC*${f})`, unit: 'cm', digits: 2 },
       { id: 'MN', label: 'MN', expr: `sqrt(AM^2+AN^2-2*AM*AN*${f})`, unit: 'cm', digits: 2 },
-      { id: 'para', label: '(MN) ∥ (BC) ? 1 = oui, 0 = non', expr: 'abs(k-t) < 0.001', digits: 0 },
+      { id: 'para', label: '(MN) ∥ (BC) ?', ar: 'هل (MN) ∥ (BC)؟', expr: 'abs(k-t) < 0.001', digits: 0, labels: { 0: 'non', 1: 'oui' }, labelsAr: { 0: 'لا', 1: 'نعم' } },
       { id: 'rBC', label: 'MN ÷ BC', expr: 'MN/BC', digits: 2 }];
     const cc = core({ inputs: ins, outputs: outs }, (root, env) => {
       const g = id => root.querySelector('#w-' + id);
@@ -525,17 +559,17 @@ var FikraSpec = (function () {
      sab (a2 + b2), droit (1 when C = 90 degrees). The right angle mark turns green when C = 90. */
   WIDGETS.triangle = p => {
     const ins = p.inputs || [
-      { id: 'a', label: 'Côté a = CB', min: 3, max: 10, step: 1, value: 6, unit: 'cm' },
-      { id: 'b', label: 'Côté b = CA', min: 3, max: 10, step: 1, value: 8, unit: 'cm' },
-      { id: 'C', label: 'Angle en C', min: 30, max: 150, step: 5, value: 60, unit: '°' }];
+      { id: 'a', label: 'Côté a = CB', ar: 'الضلع a = CB', min: 3, max: 10, step: 1, value: 6, unit: 'cm' },
+      { id: 'b', label: 'Côté b = CA', ar: 'الضلع b = CA', min: 3, max: 10, step: 1, value: 8, unit: 'cm' },
+      { id: 'C', label: 'Angle en C', ar: 'الزاوية في C', min: 30, max: 150, step: 5, value: 60, unit: '°' }];
     const outs = [
-      { id: 'c', label: 'Côté c = AB', expr: 'sqrt(a^2+b^2-2*a*b*cosd(C))', unit: 'cm', digits: 2 },
-      { id: 'A', label: 'Angle en A', expr: 'acosd((b^2+c^2-a^2)/(2*b*c))', unit: '°', digits: 1 },
-      { id: 'B', label: 'Angle en B', expr: 'acosd((a^2+c^2-b^2)/(2*a*c))', unit: '°', digits: 1 },
-      { id: 'somme', label: 'A + B + C', expr: 'A+B+C', unit: '°', digits: 1 },
+      { id: 'c', label: 'Côté c = AB', ar: 'الضلع c = AB', expr: 'sqrt(a^2+b^2-2*a*b*cosd(C))', unit: 'cm', digits: 2 },
+      { id: 'A', label: 'Angle en A', ar: 'الزاوية في A', expr: 'acosd((b^2+c^2-a^2)/(2*b*c))', unit: '°', digits: 1 },
+      { id: 'B', label: 'Angle en B', ar: 'الزاوية في B', expr: 'acosd((a^2+c^2-b^2)/(2*a*c))', unit: '°', digits: 1 },
+      { id: 'somme', label: 'A + B + C', ar: 'مجموع الزوايا', expr: 'A+B+C', unit: '°', digits: 1 },
       { id: 'a2', label: 'a²', expr: 'a^2', digits: 1 }, { id: 'b2', label: 'b²', expr: 'b^2', digits: 1 },
       { id: 'sab', label: 'a² + b²', expr: 'a^2+b^2', digits: 1 }, { id: 'c2', label: 'c²', expr: 'c^2', digits: 1 },
-      { id: 'droit', label: 'Angle droit en C ? 1 = oui, 0 = non', expr: 'abs(C-90) < 0.5', digits: 0 }];
+      { id: 'droit', label: 'Angle droit en C ?', ar: 'هل الزاوية في C قائمة؟', expr: 'abs(C-90) < 0.5', digits: 0, labels: { 0: 'non', 1: 'oui' }, labelsAr: { 0: 'لا', 1: 'نعم' } }];
     const cc = core({ inputs: ins, outputs: outs }, (root, env) => {
       const g = id => root.querySelector('#w-' + id), r = Math.PI / 180;
       const pts = { C: [0, 0], B: [env.a, 0], A: [env.b * Math.cos(env.C * r), env.b * Math.sin(env.C * r)] };
@@ -585,7 +619,8 @@ var FikraSpec = (function () {
     const ans = compile(lv.answer, names), traps = (lv.traps || []).map(([e, c]) => [compile(e, names), c]);
     return { label: lv.label, make(R) {
       const env = {}; gens.forEach(([k, g]) => env[k] = g(R, env));
-      return { q: fill(lv.q, env, R.nf).replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>'),
+      const un = t => t.replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+      return { q: un(fill(lv.q, env, R.nf)), ar: lv.ar ? un(fill(lv.ar, env, R.nf)) : '',
         unit: lv.unit || ' ', ans: ans(env), digits: lv.digits ?? 2, traps: traps.map(([f, c]) => [f(env), c]) };
     } };
   }
@@ -596,7 +631,7 @@ var FikraSpec = (function () {
     if (!sc) return '';
     const S = sceneOf(sc, []);
     if (typeof document === 'undefined') return '';
-    const svg = sceneSvg(S, { t: 0 }, nfPlain);
+    const svg = sceneSvg(S, { t: 0, sec: 0 }, nfPlain);
     return SCENE_CSS + svg.outerHTML;
   }
 
@@ -617,8 +652,8 @@ var FikraSpec = (function () {
       misconceptions: mis,
       hook: { title: esc(S.hook.title), svg: hookSvg(S.hook.scene), text: esc(S.hook.text), ar: String(S.hook.ar || ''), ...voice(S.hook) },
       predict: q(S.predict),
-      experiment: { title: esc(x.title), intro: esc(x.intro || ''), html: w.html,
-        missions: (x.missions || []).map(m => ({ id: String(m.id), text: esc(m.text) })), required: x.required && x.required.length ? x.required.map(String) : undefined, note: esc(x.note || ''),
+      experiment: { title: esc(x.title), titleAr: String(x.titleAr || ''), intro: esc(x.intro || ''), introAr: String(x.introAr || ''), html: w.html,
+        missions: (x.missions || []).map(m => ({ id: String(m.id), text: esc(m.text), ar: String(m.ar || '') })), required: x.required && x.required.length ? x.required.map(String) : undefined, note: esc(x.note || ''),
         mount(root, api) { w.mount(root, api, missionRunners(x.missions || [], w.names, api)); } },
       rule: { blocks: S.rule.blocks.map(b => ({ formula: esc(b.formula), text: esc(b.text || ''), ar: String(b.ar || '') })), seen: esc(S.rule.seen || ''), ...voice(S.rule) },
       proof: { title: esc(S.proof.title), html: (S.proof.paras || []).map((p, i) => `<p${i === 0 && S.proof.firstIsFormula ? ' class="hand" style="font-size:20px"' : ''}>${esc(p)}</p>`).join(''), ar: String(S.proof.ar || '') },
@@ -627,7 +662,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.5.0' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.5.3' };
 })();
 
 const SPEC = {
@@ -834,7 +869,8 @@ const SPEC = {
      "max": 200,
      "step": 10,
      "value": 60,
-     "unit": "km"
+     "unit": "km",
+     "ar": "المسافة المقطوعة"
     },
     {
      "id": "t",
@@ -843,7 +879,8 @@ const SPEC = {
      "max": 240,
      "step": 15,
      "value": 60,
-     "unit": "min"
+     "unit": "min",
+     "ar": "مدة الرحلة"
     }
    ],
    "outputs": [
@@ -852,28 +889,32 @@ const SPEC = {
      "label": "Durée en heures",
      "expr": "t/60",
      "unit": "h",
-     "digits": 2
+     "digits": 2,
+     "ar": "المدة بالساعات"
     },
     {
      "id": "v",
      "label": "Vitesse moyenne",
      "expr": "d/th",
      "unit": "km/h",
-     "digits": 1
+     "digits": 1,
+     "ar": "السرعة المتوسطة"
     },
     {
      "id": "vms",
      "label": "Vitesse moyenne",
      "expr": "v/3.6",
      "unit": "m/s",
-     "digits": 1
+     "digits": 1,
+     "ar": "السرعة المتوسطة"
     }
    ],
    "bars": [
     {
      "id": "v",
      "label": "Vitesse (km/h)",
-     "max": 300
+     "max": 300,
+     "ar": "السرعة (km/h)"
     }
    ],
    "scene": {
@@ -1006,7 +1047,8 @@ const SPEC = {
      120
     ],
     "when": "t == 60",
-    "text": "Garde 60 min et passe la distance de 60 km à 120 km :\nque devient la vitesse ?"
+    "text": "Garde 60 min et passe la distance de 60 km à 120 km :\nque devient la vitesse ?",
+    "ar": "احتفظ بـ 60 min وانقل المسافة من 60 km إلى 120 km:\nماذا يحدث للسرعة؟"
    },
    {
     "id": "duree",
@@ -1017,13 +1059,15 @@ const SPEC = {
      120
     ],
     "when": "d == 120",
-    "text": "Garde 120 km et passe la durée de 60 min à 120 min :\nque devient la vitesse ?"
+    "text": "Garde 120 km et passe la durée de 60 min à 120 min :\nque devient la vitesse ?",
+    "ar": "احتفظ بـ 120 km وانقل المدة من 60 min إلى 120 min:\nماذا يحدث للسرعة؟"
    },
    {
     "id": "conv",
     "type": "condition",
     "expr": "d == 90 && t == 75",
-    "text": "Mets 90 km en 75 min : lis la vitesse en km/h et en m/s."
+    "text": "Mets 90 km en 75 min : lis la vitesse en km/h et en m/s.",
+    "ar": "ضع 90 km في 75 min: اقرأ السرعة بـ km/h وبـ m/s."
    }
   ],
   "required": [
@@ -1031,7 +1075,9 @@ const SPEC = {
    "duree",
    "conv"
   ],
-  "note": "v = d ÷ t avec t en heures, puis v en m/s = v en km/h ÷ 3,6."
+  "note": "v = d ÷ t avec t en heures, puis v en m/s = v en km/h ÷ 3,6.",
+  "titleAr": "طاولة القياس",
+  "introAr": "اختر المسافة المقطوعة والمدة. تُحسب السرعة المتوسطة بـ km/h ثم بـ m/s."
  },
  "rule": {
   "blocks": [
@@ -1091,7 +1137,8 @@ const SPEC = {
       "h/d",
       "inverse"
      ]
-    ]
+    ],
+    "ar": "مركبة تقطع {d:0} km في {h:0} h.\nاحسب سرعتها المتوسطة."
    },
    {
     "label": "Niveau 2",
@@ -1114,7 +1161,8 @@ const SPEC = {
       "v",
       "sans_conv"
      ]
-    ]
+    ],
+    "ar": "سيارة تسير بـ {v:0} km/h.\nعبّر عن سرعتها بـ m/s."
    },
    {
     "label": "Niveau 3",
@@ -1141,7 +1189,8 @@ const SPEC = {
       "d*t/60",
       "produit"
      ]
-    ]
+    ],
+    "ar": "عدّاء يقطع {d:0} km في {t:0} دقيقة.\nاحسب سرعته المتوسطة بـ km/h."
    }
   ]
  },
@@ -1231,7 +1280,10 @@ const L = LESSON, $ = s => document.querySelector(s), $$ = s => [...document.que
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const nf = (x, d = 1) => Number(x).toLocaleString('fr-FR', { maximumFractionDigits: d });
 // Arabic text: keep each Latin or numeric expression left-to-right and on one line (returns HTML)
-const iso = t => String(t).replace(/[A-Za-z0-9√(−α][A-Za-z0-9'/²³·=+\-−×÷√,.();°α ]*[A-Za-z0-9'²³)°α]/g, m => `<bdi dir="ltr" class="lt">${m}</bdi>`);
+const iso = t => { /* Latin runs go into an LTR isolate; works on escaped text, < and > included */
+  const raw = String(t).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&'); let out = '', i = 0;
+  raw.replace(/[A-Za-z0-9√(−αδπρΩ][A-Za-z0-9'/²³¹⁰-⁹⁺⁻₀-₉·=+\-−×÷√,.();°αδπρΩ∥→≈≤≥<>≠ ]*[A-Za-z0-9'²³¹⁰-⁹⁺⁻₀-₉)°αδπρΩ]/g, (m, at) => { out += esc(raw.slice(i, at)) + `<bdi dir="ltr" class="lt">${esc(m)}</bdi>`; i = at + m.length; return m; });
+  return out + esc(raw.slice(i)); };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const R = { int: (a, b, st = 1) => a + st * Math.floor(Math.random() * ((b - a) / st + 1)), pick: a => a[Math.floor(Math.random() * a.length)], nf };
 const MIS = L.misconceptions || {};
@@ -1306,8 +1358,8 @@ function render() {
   <section class="moment" id="m2" hidden><div class="num">2 · Je prédis</div><h2>Avant toute explication, choisis</h2>
     <p class="note">Il n'y a pas de piège : ta prédiction sert à voir ce que tu penses maintenant.</p>${qBlock(L.predict, 'p')}
     <div class="row"><button class="b primary" data-next="3" id="next2" disabled>Je teste</button></div></section>
-  <section class="moment" id="m3" hidden><div class="num">3 · Je teste</div><h2>${x.title}</h2><p>${x.intro || ''}</p><div id="exp">${x.html}</div>
-    <h3>Mes missions</h3><ul class="missions">${x.missions.map(mi => `<li data-m="${mi.id}">${mi.text}</li>`).join('')}</ul>
+  <section class="moment" id="m3" hidden><div class="num">3 · Je teste</div><h2>${x.title}</h2>${x.titleAr ? `<p class="ar">${iso(esc(x.titleAr))}</p>` : ''}<p>${x.intro || ''}</p>${x.introAr ? `<p class="ar">${iso(esc(x.introAr))}</p>` : ''}<div id="exp">${x.html}</div>
+    <h3>Mes missions <span class="ar" style="display:inline;font-size:16px">${iso('مهامي')}</span></h3><ul class="missions">${x.missions.map(mi => `<li data-m="${mi.id}">${mi.text}${mi.ar ? `<span class="ar" style="display:block">${iso(esc(mi.ar))}</span>` : ''}</li>`).join('')}</ul>
     ${x.note ? `<p class="note">${x.note}</p>` : ''}
     <div class="row"><button class="b primary" data-next="4" id="next3" disabled>J'ai observé, je nomme la règle</button><span class="note" id="next3n">Termine les missions marquées comme nécessaires.</span></div></section>
   <section class="moment" id="m4" hidden><div class="num">4 · Je nomme la règle</div><h2>La règle</h2>
@@ -1321,7 +1373,7 @@ function render() {
   <section class="moment" id="m6" hidden><div class="num">6 · Je m'entraîne</div><h2>Exercices sans fin</h2>
     <p class="ar">${iso('كل تمرين جديد بأعداد مختلفة.')}</p>
     <div class="seg" id="lv">${L.exercises.levels.map((lv, i) => `<button data-l="${i}" class="${i ? '' : 'on'}">${lv.label}</button>`).join('')}</div>
-    <div class="ex"><p id="exq"></p><div class="row"><input id="exa" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span id="exu" class="hand" style="font-size:20px"></span><button class="b" id="exc">Vérifier</button><button class="b" id="exn">Nouvel exercice</button></div><div class="fb" id="exf" aria-live="polite"></div></div>
+    <div class="ex"><p id="exq"></p><p id="exqa" class="ar" hidden></p><div class="row"><input id="exa" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span id="exu" class="hand" style="font-size:20px"></span><button class="b" id="exc">Vérifier</button><button class="b" id="exn">Nouvel exercice</button></div><div class="fb" id="exf" aria-live="polite"></div></div>
     <p class="note" id="exs"></p>
     <div class="row"><button class="b primary" data-next="7">Je vérifie ce que j'ai compris</button></div></section>
   <section class="moment" id="m7" hidden><div class="num">7 · Je vérifie</div><h2>Pour finir</h2>${qBlock(L.check, 'c')}
@@ -1383,7 +1435,7 @@ function done(id) {
 /* exercises */
 function newEx() {
   const lv = L.exercises.levels[S.lvl]; S.cur = lv.make(R);
-  $('#exq').textContent = S.cur.q; $('#exu').textContent = S.cur.unit; $('#exa').value = ''; $('#exf').textContent = ''; $('#exf').className = 'fb'; $('#exc').disabled = false;
+  $('#exq').textContent = S.cur.q; $('#exqa').hidden = !S.cur.ar; $('#exqa').innerHTML = S.cur.ar ? iso(esc(S.cur.ar)) : ''; $('#exu').textContent = S.cur.unit; $('#exa').value = ''; $('#exf').textContent = ''; $('#exf').className = 'fb'; $('#exc').disabled = false;
 }
 function checkEx() {
   const x = parseFloat($('#exa').value.replace(/[\s ]/g, '').replace(',', '.')), c = S.cur;

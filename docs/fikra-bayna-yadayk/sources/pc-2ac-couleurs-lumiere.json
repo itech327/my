@@ -183,7 +183,7 @@
  ],
  "experiment": {
   "title": "Trois projecteurs",
-  "intro": "Allume ou éteins les projecteurs rouge, vert et bleu (1 allumé, 0 éteint). Le code de la couleur obtenue est recalculé : 0 noir, 1 rouge, 2 vert, 3 jaune, 4 bleu, 5 magenta, 6 cyan, 7 blanc.",
+  "intro": "Allume ou éteins les projecteurs rouge, vert et bleu. La couleur obtenue sur l'écran est recalculée à chaque changement.",
   "widget": "curseurs",
   "params": {
    "inputs": [
@@ -194,7 +194,20 @@
      "min": 0,
      "max": 1,
      "step": 1,
-     "value": 1
+     "value": 1,
+     "choices": [
+      [
+       0,
+       "Éteint",
+       "مطفأ"
+      ],
+      [
+       1,
+       "Allumé",
+       "مشتعل"
+      ]
+     ],
+     "ar": "المسلاط الأحمر"
     },
     {
      "id": "g",
@@ -203,7 +216,20 @@
      "min": 0,
      "max": 1,
      "step": 1,
-     "value": 0
+     "value": 0,
+     "choices": [
+      [
+       0,
+       "Éteint",
+       "مطفأ"
+      ],
+      [
+       1,
+       "Allumé",
+       "مشتعل"
+      ]
+     ],
+     "ar": "المسلاط الأخضر"
     },
     {
      "id": "b",
@@ -212,7 +238,20 @@
      "min": 0,
      "max": 1,
      "step": 1,
-     "value": 0
+     "value": 0,
+     "choices": [
+      [
+       0,
+       "Éteint",
+       "مطفأ"
+      ],
+      [
+       1,
+       "Allumé",
+       "مشتعل"
+      ]
+     ],
+     "ar": "المسلاط الأزرق"
     }
    ],
    "outputs": [
@@ -221,23 +260,39 @@
      "label": "Projecteurs allumés",
      "unit": "",
      "expr": "r+g+b",
-     "digits": 0
+     "digits": 0,
+     "ar": "المسلاط المشتعلة"
     },
     {
      "id": "code",
-     "label": "Code de la couleur obtenue",
+     "label": "Couleur obtenue",
      "unit": "",
      "expr": "r+2*g+4*b",
-     "digits": 0
+     "digits": 0,
+     "labels": {
+      "0": "noir",
+      "1": "rouge",
+      "2": "vert",
+      "3": "jaune",
+      "4": "bleu",
+      "5": "magenta",
+      "6": "cyan",
+      "7": "blanc"
+     },
+     "labelsAr": {
+      "0": "أسود",
+      "1": "أحمر",
+      "2": "أخضر",
+      "3": "أصفر",
+      "4": "أزرق",
+      "5": "أرجواني",
+      "6": "سماوي",
+      "7": "أبيض"
+     },
+     "ar": "اللون المحصل عليه"
     }
    ],
-   "bars": [
-    {
-     "id": "code",
-     "label": "Code de la couleur, échelle de 0 à 7",
-     "max": 7
-    }
-   ],
+   "bars": [],
    "scene": {
     "w": 330,
     "h": 215,
@@ -496,26 +551,31 @@
     "id": "jaune",
     "type": "condition",
     "expr": "r == 1 && g == 1 && b == 0",
-    "text": "Obtiens du jaune.\nQuels projecteurs sont allumés ?"
+    "text": "Obtiens du jaune.\nQuels projecteurs sont allumés ?",
+    "ar": "احصل على الأصفر.\nأي المسلاط مشتعلة؟"
    },
    {
     "id": "blanc",
     "type": "condition",
     "expr": "r == 1 && g == 1 && b == 1",
-    "text": "Obtiens du blanc.\nCombien de projecteurs faut-il ?"
+    "text": "Obtiens du blanc.\nCombien de projecteurs faut-il ?",
+    "ar": "احصل على الأبيض.\nكم مسلاطاً يلزم؟"
    },
    {
     "id": "cyan",
     "type": "condition",
     "expr": "r == 0 && g == 1 && b == 1",
-    "text": "Défi : obtiens du cyan."
+    "text": "Défi : obtiens du cyan.",
+    "ar": "تحدٍّ: احصل على السماوي."
    }
   ],
   "required": [
    "jaune",
    "blanc"
   ],
-  "note": "Synthèse additive : rouge + vert = jaune ; rouge + bleu = magenta ; vert + bleu = cyan ; les trois = blanc. Code = rouge + 2 × vert + 4 × bleu."
+  "note": "Synthèse additive : rouge + vert = jaune ; rouge + bleu = magenta ; vert + bleu = cyan ; les trois = blanc.",
+  "titleAr": "ثلاثة مسلاط",
+  "introAr": "أشعل أو أطفئ المسلاط الأحمر والأخضر والأزرق. يُحسب اللون المحصل عليه على الشاشة مع كل تغيير."
  },
  "rule": {
   "blocks": [
@@ -570,7 +630,8 @@
       "2*I/3",
       "deux_couleurs"
      ]
-    ]
+    ],
+    "ar": "ضوء أبيض من {I:0} وحدة يتكون من ثلاثة أجزاء متساوية: أحمر وأخضر وأزرق.\nكم وحدة يمررها مرشح أحمر؟"
    },
    {
     "label": "Niveau 2",
@@ -601,7 +662,8 @@
       "a+b+c",
       "somme"
      ]
-    ]
+    ],
+    "ar": "المسلاط الأحمر والأخضر والأزرق تضيء نفس الشاشة بـ {a:0} و {b:0} و {c:0} وحدة.\nكم وحدة منها ضوء أبيض؟ (أصغر الثلاثة)"
    },
    {
     "label": "Niveau 3",
@@ -624,7 +686,8 @@
       "I",
       "filtre_laisse_tout"
      ]
-    ]
+    ],
+    "ar": "حزمة بيضاء من {I:0} وحدة تعبر مرشحاً أصفر يمرر الأحمر والأخضر.\nكم وحدة تمر؟"
    }
   ]
  },

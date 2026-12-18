@@ -154,7 +154,8 @@
      "min": 400,
      "max": 600,
      "step": 100,
-     "value": 400
+     "value": 400,
+     "ar": "العرض الأصلي L0"
     },
     {
      "id": "c",
@@ -163,7 +164,8 @@
      "min": 0,
      "max": 250,
      "step": 50,
-     "value": 0
+     "value": 0,
+     "ar": "التقلص c"
     }
    ],
    "outputs": [
@@ -172,14 +174,16 @@
      "label": "Largeur finale L0 − c",
      "unit": "km",
      "expr": "L0-c",
-     "digits": 0
+     "digits": 0,
+     "ar": "العرض النهائي L0 − c"
     },
     {
      "id": "e",
      "label": "Épaisseur de la croûte",
      "unit": "km",
      "expr": "35*L0/(L0-c)",
-     "digits": 1
+     "digits": 1,
+     "ar": "سمك القشرة"
     }
    ],
    "scene": {
@@ -285,13 +289,15 @@
      200
     ],
     "when": "L0 == 400",
-    "text": "Avec L0 = 400 km, essaie c = 0, 100 puis 200 km :\nque devient l'épaisseur ?"
+    "text": "Avec L0 = 400 km, essaie c = 0, 100 puis 200 km :\nque devient l'épaisseur ?",
+    "ar": "مع L0 = 400 km، جرّب c = 0 ثم 100 ثم 200 km:\nماذا يحدث للسمك؟"
    },
    {
     "id": "double",
     "type": "condition",
     "expr": "L0/(L0-c) >= 2",
-    "text": "Trouve un raccourcissement qui divise la largeur par 2 :\nde combien l'épaisseur est-elle multipliée ?"
+    "text": "Trouve un raccourcissement qui divise la largeur par 2 :\nde combien l'épaisseur est-elle multipliée ?",
+    "ar": "جد تقلصاً يقسم العرض على 2:\nفي كم يُضرب السمك؟"
    },
    {
     "id": "meme",
@@ -302,7 +308,8 @@
      600
     ],
     "when": "c == 200",
-    "text": "Garde c = 200 km et essaie L0 = 400 puis 600 km :\nmême raccourcissement, même épaississement ?"
+    "text": "Garde c = 200 km et essaie L0 = 400 puis 600 km :\nmême raccourcissement, même épaississement ?",
+    "ar": "احتفظ بـ c = 200 km وجرّب L0 = 400 ثم 600 km:\nنفس التقلص، فهل هو نفس الزيادة في السمك؟"
    }
   ],
   "required": [
@@ -310,7 +317,9 @@
    "double",
    "meme"
   ],
-  "note": "Plus la largeur finale est petite devant la largeur initiale, plus la croûte est épaisse. L'épaisseur finale = 35 × L0 ÷ L. Pour c = 200 km : 70 km si L0 = 400 km, 52,5 km si L0 = 600 km."
+  "note": "Plus la largeur finale est petite devant la largeur initiale, plus la croûte est épaisse. L'épaisseur finale = 35 × L0 ÷ L. Pour c = 200 km : 70 km si L0 = 400 km, 52,5 km si L0 = 600 km.",
+  "titleAr": "القشرة التي نقلّص طولها",
+  "introAr": "قشرة سمكها 35 km وعرضها L0. اختر التقلص c: يصير العرض L0 − c ويزداد السمك (مساحة المقطع ثابتة)."
  },
  "rule": {
   "blocks": [
@@ -370,7 +379,8 @@
       "100*v*t",
       "unite2"
      ]
-    ]
+    ],
+    "ar": "صفيحتان تتقاربان بـ {v:0} cm في السنة لمدة {t:0} مليون سنة (1 cm/an = 10 km/Ma).\nما التقلص بـ km؟"
    },
    {
     "label": "Niveau 2",
@@ -401,7 +411,8 @@
       "e0+c",
       "ajout"
      ]
-    ]
+    ],
+    "ar": "قشرة سمكها {e0:0} km وعرضها {L0:0} km تقلصت بـ {c:0} km (المساحة ثابتة).\nما سمكها النهائي بـ km؟"
    },
    {
     "label": "Niveau 3",
@@ -432,7 +443,8 @@
       "e-e0",
       "ajout"
      ]
-    ]
+    ],
+    "ar": "قشرة سمكها {e0:0} km بلغ سمكها {e:0} km بعد التقلص.\nعلى أي عدد قُسم عرض المنطقة؟"
    }
   ]
  },

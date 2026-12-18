@@ -205,18 +205,41 @@
  ],
  "experiment": {
   "title": "Ions, soude et précipité",
-  "intro": "Un ion métallique M²⁺ ou M³⁺ précipite avec les ions OH⁻ de la soude. Choisis l'ion : 1 Fe²⁺ (vert), 2 Fe³⁺ (rouille), 3 Cu²⁺ (bleu), 4 Zn²⁺ (blanc). Les quantités sont en millimoles.",
+  "intro": "Un ion métallique M²⁺ ou M³⁺ précipite avec les ions OH⁻ de la soude. Choisis l'ion : Fe²⁺ (précipité vert), Fe³⁺ (rouille), Cu²⁺ (bleu) ou Zn²⁺ (blanc). Les quantités sont en millimoles.",
   "widget": "curseurs",
   "params": {
    "inputs": [
     {
      "id": "i",
-     "label": "Ion (1 Fe²⁺, 2 Fe³⁺, 3 Cu²⁺, 4 Zn²⁺)",
+     "label": "Ion",
      "unit": "",
      "min": 1,
      "max": 4,
      "step": 1,
-     "value": 1
+     "value": 1,
+     "choices": [
+      [
+       1,
+       "Fe²⁺ (vert)",
+       "أخضر"
+      ],
+      [
+       2,
+       "Fe³⁺ (rouille)",
+       "بلون الصدأ"
+      ],
+      [
+       3,
+       "Cu²⁺ (bleu)",
+       "أزرق"
+      ],
+      [
+       4,
+       "Zn²⁺ (blanc)",
+       "أبيض"
+      ]
+     ],
+     "ar": "الأيون"
     },
     {
      "id": "n",
@@ -225,7 +248,8 @@
      "min": 1,
      "max": 6,
      "step": 1,
-     "value": 3
+     "value": 3,
+     "ar": "الأيونات في المحلول"
     },
     {
      "id": "O",
@@ -234,7 +258,8 @@
      "min": 1,
      "max": 18,
      "step": 1,
-     "value": 6
+     "value": 6,
+     "ar": "أيونات OH⁻ المضافة (الصودا)"
     }
    ],
    "outputs": [
@@ -243,40 +268,46 @@
      "label": "Charge de l'ion",
      "unit": "",
      "expr": "2+max(0,1-abs(i-2))",
-     "digits": 0
+     "digits": 0,
+     "ar": "شحنة الأيون"
     },
     {
      "id": "B",
      "label": "OH⁻ nécessaires pour tout précipiter",
      "unit": "mmol",
      "expr": "z*n",
-     "digits": 0
+     "digits": 0,
+     "ar": "OH⁻ اللازمة لترسيب الكل"
     },
     {
      "id": "P",
      "label": "Ions précipités",
      "unit": "mmol",
      "expr": "min(n,O/z)",
-     "digits": 1
+     "digits": 1,
+     "ar": "الأيونات المترسبة"
     },
     {
      "id": "R",
      "label": "Ions restant en solution",
      "unit": "mmol",
      "expr": "n-P",
-     "digits": 1
+     "digits": 1,
+     "ar": "الأيونات المتبقية في المحلول"
     }
    ],
    "bars": [
     {
      "id": "P",
      "label": "Précipité",
-     "max": 6
+     "max": 6,
+     "ar": "الراسب"
     },
     {
      "id": "R",
      "label": "Restant",
-     "max": 6
+     "max": 6,
+     "ar": "المتبقي"
     }
    ],
    "scene": {
@@ -464,26 +495,31 @@
     "values": [
      2
     ],
-    "text": "Choisis Fe³⁺ (précipité rouille).\nCombien d'OH⁻ faut-il par ion, comparé à Fe²⁺ ?"
+    "text": "Choisis Fe³⁺ (précipité rouille).\nCombien d'OH⁻ faut-il par ion, comparé à Fe²⁺ ?",
+    "ar": "اختر Fe³⁺ (راسب بلون الصدأ).\nكم OH⁻ يلزم لكل أيون، مقارنة بـ Fe²⁺؟"
    },
    {
     "id": "complet",
     "type": "condition",
     "expr": "min(n,O/(2+max(0,1-abs(i-2)))) == n",
-    "text": "Règle la soude pour que tous les ions précipitent.\nQuel est le minimum d'ions OH⁻ ?"
+    "text": "Règle la soude pour que tous les ions précipitent.\nQuel est le minimum d'ions OH⁻ ?",
+    "ar": "اضبط الصودا لتترسب كل الأيونات.\nما أدنى عدد من أيونات OH⁻؟"
    },
    {
     "id": "defi",
     "type": "condition",
     "expr": "i == 2 && n == 4 && O == 12",
-    "text": "Défi : 4 mmol de Fe³⁺.\nCombien d'OH⁻ faut-il pour tout précipiter ?"
+    "text": "Défi : 4 mmol de Fe³⁺.\nCombien d'OH⁻ faut-il pour tout précipiter ?",
+    "ar": "تحدٍّ: 4 mmol من Fe³⁺.\nكم OH⁻ يلزم لترسيب الكل؟"
    }
   ],
   "required": [
    "rouille",
    "complet"
   ],
-  "note": "Recalculé à chaque mouvement : OH⁻ nécessaires = charge × nombre d'ions ; ions précipités = le plus petit entre n et OH⁻ ÷ charge. Couleurs : Fe²⁺ vert, Fe³⁺ rouille, Cu²⁺ bleu, Zn²⁺ blanc."
+  "note": "Recalculé à chaque mouvement : OH⁻ nécessaires = charge × nombre d'ions ; ions précipités = le plus petit entre n et OH⁻ ÷ charge. Couleurs : Fe²⁺ vert, Fe³⁺ rouille, Cu²⁺ bleu, Zn²⁺ blanc.",
+  "titleAr": "الأيونات والصودا والراسب",
+  "introAr": "أيون فلزي M²⁺ أو M³⁺ يترسب مع أيونات OH⁻ في الصودا. اختر الأيون: Fe²⁺ (راسب أخضر)، Fe³⁺ (بلون الصدأ)، Cu²⁺ (أزرق) أو Zn²⁺ (أبيض). الكميات بالميليمول."
  },
  "rule": {
   "blocks": [
@@ -538,7 +574,8 @@
       "n+2",
       "additionne"
      ]
-    ]
+    ],
+    "ar": "يترسب Cu²⁺ مع الصودا.\nكم mmol من أيونات OH⁻ يلزم لـ {n:0} mmol من أيونات Cu²⁺؟"
    },
    {
     "label": "Niveau 2",
@@ -561,7 +598,8 @@
       "n+3",
       "additionne"
      ]
-    ]
+    ],
+    "ar": "يترسب Fe³⁺ مع الصودا.\nكم mmol من أيونات OH⁻ يلزم لـ {n:0} mmol من أيونات Fe³⁺؟"
    },
    {
     "label": "Niveau 3",
@@ -588,7 +626,8 @@
       "O",
       "oh_tout"
      ]
-    ]
+    ],
+    "ar": "محلول يحتوي على {n:0} mmol من Fe²⁺. نضيف {O:0} mmol من أيونات OH⁻.\nكم mmol من Fe²⁺ تترسب؟"
    }
   ]
  },

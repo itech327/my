@@ -48,6 +48,7 @@ const LESSON = {
   experiment: {
     title: "Le banc d'essai",
     intro: 'Règle la voiture, puis appuie sur « Freiner ». Chaque essai s’ajoute au carnet.',
+    introAr: 'اضبط السيارة، ثم اضغط على « Freiner » (فرملة). تُضاف كل محاولة إلى الدفتر.',
     html: `<svg class="fig" viewBox="0 0 800 240" role="img" aria-label="Voiture sur une route avec distance de réaction et de freinage">
       <defs><radialGradient id="g"><stop offset="0" stop-color="#f5a300" stop-opacity=".75"/><stop offset=".55" stop-color="#f5a300" stop-opacity=".25"/><stop offset="1" stop-color="#f5a300" stop-opacity="0"/></radialGradient></defs>
       <path class="ink" style="stroke-width:1.3;opacity:.4" d="M0 110 Q90 74 180 102 T380 94 Q480 70 560 100 T800 92"/>
@@ -72,9 +73,9 @@ const LESSON = {
     <h3>Mon carnet d'essais</h3>
     <div class="scroll"><table><thead><tr><th>Essai</th><th>m (kg)</th><th>v (km/h)</th><th>Route</th><th>Ec (kJ)</th><th>DF (m)</th><th>DA (m)</th></tr></thead><tbody id="log"><tr><td colspan="7" class="note">Aucun essai pour l'instant.</td></tr></tbody></table></div>`,
     missions: [
-      { id: 'v', text: 'Freiner à 50 km/h puis à 100 km/h, avec la même masse et la même route.' },
-      { id: 'm', text: 'Freiner deux fois à la même vitesse, la seconde avec une masse double.' },
-      { id: 'route', text: 'Comparer route sèche et route mouillée à la même vitesse.' }
+      { id: 'v', text: 'Freiner à 50 km/h puis à 100 km/h, avec la même masse et la même route.', ar: 'فرمل عند 50 km/h ثم عند 100 km/h، بنفس الكتلة ونفس الطريق.' },
+      { id: 'm', text: 'Freiner deux fois à la même vitesse, la seconde avec une masse double.', ar: 'فرمل مرتين بنفس السرعة، والثانية بكتلة مضاعفة.' },
+      { id: 'route', text: 'Comparer route sèche et route mouillée à la même vitesse.', ar: 'قارن طريقاً جافة وطريقاً مبللة بنفس السرعة.' }
     ],
     required: ['v'],
     note: 'Modèle : décélération constante de 7 m/s² sur route sèche et 5 m/s² sur route mouillée. Les valeurs réelles dépendent des pneus, des freins et du véhicule.',
@@ -149,17 +150,17 @@ const LESSON = {
   exercises: {
     levels: [
       { label: 'Niveau 1', make(R) { const m = R.int(500, 2000, 100), v = R.int(5, 30), E = .5 * m * v * v;
-        return { q: `Une voiture de masse m = ${R.nf(m, 0)} kg roule à v = ${v} m/s.\nCalcule son énergie cinétique.`, unit: 'J', ans: E, digits: 0,
+        return { q: `Une voiture de masse m = ${R.nf(m, 0)} kg roule à v = ${v} m/s.\nCalcule son énergie cinétique.`, ar: `سيارة كتلتها m = ${R.nf(m, 0)} kg تسير بـ v = ${v} m/s.\nاحسب طاقتها الحركية.`, unit: 'J', ans: E, digits: 0,
           traps: [[2 * E, 'demi'], [.5 * m * v, 'carre'], [E / 1000, 'unite']] }; } },
       { label: 'Niveau 2', make(R) { const m = R.int(600, 2000, 100), k = R.pick([36, 54, 72, 90, 108]), v = k / 3.6, E = .5 * m * v * v / 1000;
-        return { q: `Une voiture de masse ${R.nf(m, 0)} kg roule à ${k} km/h.\nCalcule son énergie cinétique en kilojoules.`, unit: 'kJ', ans: E, digits: 2,
+        return { q: `Une voiture de masse ${R.nf(m, 0)} kg roule à ${k} km/h.\nCalcule son énergie cinétique en kilojoules.`, ar: `سيارة كتلتها ${R.nf(m, 0)} kg تسير بـ ${k} km/h.\nاحسب طاقتها الحركية بالكيلوجول.`, unit: 'kJ', ans: E, digits: 2,
           traps: [[.5 * m * k * k / 1000, 'conversion'], [.5 * m * (k * 3.6) ** 2 / 1000, 'conv36'], [m * v * v / 1000, 'demi'], [E * 1000, 'unite'], [.5 * m * v / 1000, 'carre']] }; } },
       { label: 'Niveau 3', make(R) {
         if (Math.random() < .5) { const k = R.pick([36, 54, 72, 90]), v = k / 3.6, tr = R.pick([1, 1.5, 2]), df = Math.round(v * v / 14);
-          return { q: `Un conducteur roule à ${k} km/h. Son temps de réaction est ${R.nf(tr)} s et la distance de freinage est ${df} m.\nCalcule la distance d'arrêt.`, unit: 'm', ans: v * tr + df, digits: 1,
+          return { q: `Un conducteur roule à ${k} km/h. Son temps de réaction est ${R.nf(tr)} s et la distance de freinage est ${df} m.\nCalcule la distance d'arrêt.`, ar: `سائق يسير بـ ${k} km/h. مدة رد فعله ${R.nf(tr)} s ومسافة الفرملة ${df} m.\nاحسب مسافة التوقف.`, unit: 'm', ans: v * tr + df, digits: 1,
             traps: [[df, 'reaction'], [k * tr + df, 'conversion']] }; }
         const m = R.int(5, 20) * 100, v = R.int(6, 30), E = .5 * m * v * v;
-        return { q: `Un véhicule de masse ${R.nf(m, 0)} kg possède une énergie cinétique de ${R.nf(E, 0)} J.\nCalcule sa vitesse en m/s.`, unit: 'm/s', ans: v, digits: 1,
+        return { q: `Un véhicule de masse ${R.nf(m, 0)} kg possède une énergie cinétique de ${R.nf(E, 0)} J.\nCalcule sa vitesse en m/s.`, ar: `مركبة كتلتها ${R.nf(m, 0)} kg لها طاقة حركية قدرها ${R.nf(E, 0)} J.\nاحسب سرعتها بـ m/s.`, unit: 'm/s', ans: v, digits: 1,
           traps: [[v * v, 'racine'], [Math.sqrt(E / m), 'demi']] }; } }
     ]
   },

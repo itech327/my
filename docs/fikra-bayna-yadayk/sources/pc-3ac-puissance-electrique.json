@@ -139,7 +139,7 @@
  ],
  "experiment": {
   "title": "Le tableau électrique de la maison",
-  "intro": "La maison est alimentée sous 220 V et protégée par un disjoncteur de 16 A. Allume les appareils (0 = éteint, 1 = allumé) et regarde la puissance totale et l'intensité.",
+  "intro": "La maison est alimentée sous 220 V et protégée par un disjoncteur de 16 A. Allume les appareils et regarde la puissance totale et l'intensité.",
   "widget": "curseurs",
   "params": {
    "inputs": [
@@ -150,7 +150,8 @@
      "min": 0,
      "max": 10,
      "step": 1,
-     "value": 2
+     "value": 2,
+     "ar": "مصابيح من 60 W"
     },
     {
      "id": "b",
@@ -159,7 +160,20 @@
      "min": 0,
      "max": 1,
      "step": 1,
-     "value": 0
+     "value": 0,
+     "choices": [
+      [
+       0,
+       "Éteinte",
+       "مطفأة"
+      ],
+      [
+       1,
+       "Allumée",
+       "مشغّلة"
+      ]
+     ],
+     "ar": "غلاية 2000 W"
     },
     {
      "id": "r",
@@ -168,7 +182,8 @@
      "min": 0,
      "max": 2,
      "step": 1,
-     "value": 0
+     "value": 0,
+     "ar": "مدفآت من 1500 W"
     },
     {
      "id": "f",
@@ -177,7 +192,20 @@
      "min": 0,
      "max": 1,
      "step": 1,
-     "value": 0
+     "value": 0,
+     "choices": [
+      [
+       0,
+       "Éteint",
+       "مطفأ"
+      ],
+      [
+       1,
+       "Allumé",
+       "مشغّل"
+      ]
+     ],
+     "ar": "فرن 2400 W"
     }
    ],
    "outputs": [
@@ -186,21 +214,24 @@
      "label": "Puissance totale",
      "unit": "W",
      "expr": "60*n+2000*b+1500*r+2400*f",
-     "digits": 0
+     "digits": 0,
+     "ar": "القدرة الإجمالية"
     },
     {
      "id": "I",
      "label": "Intensité totale",
      "unit": "A",
      "expr": "P/220",
-     "digits": 1
+     "digits": 1,
+     "ar": "الشدة الإجمالية"
     }
    ],
    "bars": [
     {
      "id": "I",
      "label": "Intensité, le disjoncteur coupe au-delà de 16 A",
-     "max": 16
+     "max": 16,
+     "ar": "الشدة، يقطع الفاصل فوق 16 A"
     }
    ],
    "scene": {
@@ -321,7 +352,8 @@
     "id": "seule",
     "type": "condition",
     "expr": "b == 1 && n == 0 && r == 0 && f == 0",
-    "text": "N'allume que la bouilloire (220 V – 2000 W). Lis P et I : I = 2000 ÷ 220."
+    "text": "N'allume que la bouilloire (220 V – 2000 W). Lis P et I : I = 2000 ÷ 220.",
+    "ar": "شغّل الغلاية وحدها (220 V – 2000 W). اقرأ P و I: I = 2000 ÷ 220."
    },
    {
     "id": "ajout",
@@ -333,20 +365,24 @@
      2
     ],
     "when": "b == 0 && n == 0 && f == 0",
-    "text": "Sans autre appareil, compare 0, 1 et 2 radiateurs."
+    "text": "Sans autre appareil, compare 0, 1 et 2 radiateurs.",
+    "ar": "بدون جهاز آخر، قارن 0 و 1 و 2 مدفأة."
    },
    {
     "id": "coupe",
     "type": "condition",
     "expr": "60*n+2000*b+1500*r+2400*f > 3520",
-    "text": "Refais la cuisine de l'accroche : bouilloire, radiateur, puis four.\nL'intensité dépasse-t-elle 16 A ?"
+    "text": "Refais la cuisine de l'accroche : bouilloire, radiateur, puis four.\nL'intensité dépasse-t-elle 16 A ?",
+    "ar": "أعد مطبخ البداية: الغلاية، ثم المدفأة، ثم الفرن.\nهل تتجاوز الشدة 16 A؟"
    }
   ],
   "required": [
    "seule",
    "ajout"
   ],
-  "note": "P = 60 n + 2000 b + 1500 r + 2400 f, puis I = P ÷ 220, recalculés à chaque mouvement. Au-delà de 16 A, soit 3520 W, le disjoncteur coupe."
+  "note": "P = 60 n + 2000 b + 1500 r + 2400 f, puis I = P ÷ 220, recalculés à chaque mouvement. Au-delà de 16 A, soit 3520 W, le disjoncteur coupe.",
+  "titleAr": "اللوحة الكهربائية للمنزل",
+  "introAr": "المنزل مغذّى تحت 220 V ومحمي بفاصل من 16 A. شغّل الأجهزة وانظر إلى القدرة الإجمالية وشدة التيار."
  },
  "rule": {
   "blocks": [
@@ -406,7 +442,8 @@
       "U/I",
       "divise"
      ]
-    ]
+    ],
+    "ar": "جهاز يشتغل تحت {U:0} V ويعبره تيار شدته {I:1} A.\nاحسب قدرته."
    },
    {
     "label": "Niveau 2",
@@ -429,7 +466,8 @@
       "P*220",
       "multiplie"
      ]
-    ]
+    ],
+    "ar": "جهاز يحمل الإشارة 220 V – {P:0} W.\nاحسب شدة التيار الذي يعبره حين يشتغل بشكل عادي."
    },
    {
     "label": "Niveau 3",
@@ -456,7 +494,8 @@
       "220/(60*n+2000+F)",
       "inverse"
      ]
-    ]
+    ],
+    "ar": "تحت 220 V، نشغّل معاً {n:0} مصابيح من 60 W وغلاية من 2000 W وجهازاً من {F:0} W.\nاحسب الشدة الإجمالية."
    }
   ]
  },

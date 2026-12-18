@@ -40,7 +40,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .opts button:disabled{cursor:default}
 .q{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
 /* a "\n" in a lesson text puts the data and the question on separate lines */
-#m1>p,.q p,#exq,.missions li{white-space:pre-line}
+#m1>p,.q p,#exq,#exqa,.missions li{white-space:pre-line}
 .q:first-child{border-top:0;margin-top:0;padding-top:0}
 .fig{width:100%;display:block}
 .ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -152,6 +152,7 @@ const LESSON = {
   experiment: {
     title: 'Un globule rouge le long d’une alvéole',
     intro: "Déplace le globule rouge dans le capillaire, de l'entrée (à gauche) à la sortie (à droite), ou fais circuler le sang. Les quantités de gaz sont données pour 100 mL de sang.",
+    introAr: 'حرّك الكرية الحمراء في الشعيرة الدموية، من المدخل (يساراً) إلى المخرج (يميناً)، أو اجعل الدم يدور. كميات الغازات معطاة لكل 100 mL من الدم.',
     html: `<svg class="fig" viewBox="0 0 640 300" role="img" aria-label="Alvéole pulmonaire et capillaire sanguin ; un globule rouge le parcourt">
       <path class="ink" d="M262 70 C250 40 220 20 170 14" style="stroke-width:22;stroke:var(--line);fill:none;stroke-linecap:round"/>
       <path class="ink" d="M262 70 C250 40 220 20 170 14" style="fill:none;stroke-width:1.5"/>
@@ -176,9 +177,9 @@ const LESSON = {
       <div><label for="E">Épaisseur de la paroi (APPRO) <span id="Eo"></span></label><input id="E" type="range" min="1" max="4" step="1" value="1"></div></div>
     <div class="row"><button class="b primary" id="go">Faire circuler le sang</button></div>`,
     missions: [
-      { id: 'entree', text: "Paroi normale : place le globule à l'entrée du capillaire et note ses quantités de O₂ et de CO₂." },
-      { id: 'sortie', text: 'Paroi normale : place-le à la sortie. Qu’a-t-il gagné, qu’a-t-il perdu ? Garde-t-il du CO₂ ?' },
-      { id: 'paroi', text: 'Rends la paroi 3 ou 4 fois plus épaisse et regarde ce que contient le sang à la sortie.' }
+      { id: 'entree', text: "Paroi normale : place le globule à l'entrée du capillaire et note ses quantités de O₂ et de CO₂.", ar: 'جدار عادي: ضع الكرية عند مدخل الشعيرة وسجّل كميتي O₂ و CO₂.' },
+      { id: 'sortie', text: 'Paroi normale : place-le à la sortie. Qu’a-t-il gagné, qu’a-t-il perdu ? Garde-t-il du CO₂ ?', ar: 'جدار عادي: ضعها عند المخرج. ماذا اكتسبت، وماذا فقدت؟ هل تحتفظ بـ CO₂؟' },
+      { id: 'paroi', text: 'Rends la paroi 3 ou 4 fois plus épaisse et regarde ce que contient le sang à la sortie.', ar: 'اجعل الجدار أسمك بـ 3 أو 4 مرات وانظر إلى ما يحتويه الدم عند المخرج.' }
     ],
     required: ['entree', 'sortie'],
     note: "Modèle simplifié, recalculé à chaque mouvement : O₂ = 15 + 5 × (1 − e^(−6u/p)) et CO₂ = 52 − 4 × (1 − e^(−6u/p)), où s est la part de l'alvéole déjà longée (0 avant l'alvéole, 1 après) et p l'épaisseur relative de la paroi. Hors de l'alvéole, rien ne change. Les gaz passent tant que l'air de l'alvéole et le sang ne sont pas au même niveau.",
@@ -246,13 +247,13 @@ const LESSON = {
   exercises: {
     levels: [
       { label: 'Niveau 1', make(R) { const a = R.pick([14, 15, 16]), b = R.pick([19, 20, 21]);
-        return { q: `100 mL de sang arrivent aux poumons avec ${a} mL de dioxygène et en repartent avec ${b} mL.\nCombien de mL de dioxygène ces 100 mL de sang ont-ils fixés ?`, unit: 'mL', ans: b - a, digits: 0,
+        return { q: `100 mL de sang arrivent aux poumons avec ${a} mL de dioxygène et en repartent avec ${b} mL.\nCombien de mL de dioxygène ces 100 mL de sang ont-ils fixés ?`, ar: `100 mL من الدم تصل إلى الرئتين بـ ${a} mL من ثنائي الأكسجين وتغادرهما بـ ${b} mL.\nكم mL من ثنائي الأكسجين ثبّتت هذه 100 mL من الدم؟`, unit: 'mL', ans: b - a, digits: 0,
           traps: [[b, 'valeur'], [a + b, 'somme'], [a - b, 'sens']] }; } },
       { label: 'Niveau 2', make(R) { const V = R.int(4, 8), d = R.pick([4, 5, 6]);
-        return { q: `Au repos, ${V} L de sang traversent les poumons chaque minute. Chaque 100 mL de ce sang y fixe ${d} mL de dioxygène.\nQuel volume de dioxygène le sang fixe-t-il en une minute ?`, unit: 'mL', ans: V * 10 * d, digits: 0,
+        return { q: `Au repos, ${V} L de sang traversent les poumons chaque minute. Chaque 100 mL de ce sang y fixe ${d} mL de dioxygène.\nQuel volume de dioxygène le sang fixe-t-il en une minute ?`, ar: `في الراحة، تعبر ${V} L من الدم الرئتين كل دقيقة. وكل 100 mL من هذا الدم تثبّت فيهما ${d} mL من ثنائي الأكسجين.\nما حجم ثنائي الأكسجين الذي يثبّته الدم في دقيقة واحدة؟`, unit: 'mL', ans: V * 10 * d, digits: 0,
           traps: [[V * d, 'litres'], [V * 1000 * d, 'par100']] }; } },
       { label: 'Niveau 3', make(R) { const V = R.int(4, 8), c1 = R.pick([52, 53, 54]), c2 = R.pick([47, 48, 49]);
-        return { q: `${V} L de sang traversent les poumons chaque minute. Ils arrivent avec ${c1} mL de CO₂ pour 100 mL de sang et repartent avec ${c2} mL pour 100 mL.\nQuel volume de CO₂ passe dans l'air des alvéoles en une minute ?`, unit: 'mL', ans: V * 10 * (c1 - c2), digits: 0,
+        return { q: `${V} L de sang traversent les poumons chaque minute. Ils arrivent avec ${c1} mL de CO₂ pour 100 mL de sang et repartent avec ${c2} mL pour 100 mL.\nQuel volume de CO₂ passe dans l'air des alvéoles en une minute ?`, ar: `${V} L من الدم تعبر الرئتين كل دقيقة. تصل بـ ${c1} mL من CO₂ لكل 100 mL من الدم وتغادر بـ ${c2} mL لكل 100 mL.\nما حجم CO₂ الذي يمر إلى هواء الأسناخ في دقيقة واحدة؟`, unit: 'mL', ans: V * 10 * (c1 - c2), digits: 0,
           traps: [[V * (c1 - c2), 'litres'], [V * 10 * c2, 'valeur'], [V * 10 * (c1 + c2), 'somme']] }; } }
     ]
   },
@@ -276,7 +277,10 @@ const L = LESSON, $ = s => document.querySelector(s), $$ = s => [...document.que
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const nf = (x, d = 1) => Number(x).toLocaleString('fr-FR', { maximumFractionDigits: d });
 // Arabic text: keep each Latin or numeric expression left-to-right and on one line (returns HTML)
-const iso = t => String(t).replace(/[A-Za-z0-9√(−α][A-Za-z0-9'/²³·=+\-−×÷√,.();°α ]*[A-Za-z0-9'²³)°α]/g, m => `<bdi dir="ltr" class="lt">${m}</bdi>`);
+const iso = t => { /* Latin runs go into an LTR isolate; works on escaped text, < and > included */
+  const raw = String(t).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&'); let out = '', i = 0;
+  raw.replace(/[A-Za-z0-9√(−αδπρΩ][A-Za-z0-9'/²³¹⁰-⁹⁺⁻₀-₉·=+\-−×÷√,.();°αδπρΩ∥→≈≤≥<>≠ ]*[A-Za-z0-9'²³¹⁰-⁹⁺⁻₀-₉)°αδπρΩ]/g, (m, at) => { out += esc(raw.slice(i, at)) + `<bdi dir="ltr" class="lt">${esc(m)}</bdi>`; i = at + m.length; return m; });
+  return out + esc(raw.slice(i)); };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const R = { int: (a, b, st = 1) => a + st * Math.floor(Math.random() * ((b - a) / st + 1)), pick: a => a[Math.floor(Math.random() * a.length)], nf };
 const MIS = L.misconceptions || {};
@@ -351,8 +355,8 @@ function render() {
   <section class="moment" id="m2" hidden><div class="num">2 · Je prédis</div><h2>Avant toute explication, choisis</h2>
     <p class="note">Il n'y a pas de piège : ta prédiction sert à voir ce que tu penses maintenant.</p>${qBlock(L.predict, 'p')}
     <div class="row"><button class="b primary" data-next="3" id="next2" disabled>Je teste</button></div></section>
-  <section class="moment" id="m3" hidden><div class="num">3 · Je teste</div><h2>${x.title}</h2><p>${x.intro || ''}</p><div id="exp">${x.html}</div>
-    <h3>Mes missions</h3><ul class="missions">${x.missions.map(mi => `<li data-m="${mi.id}">${mi.text}</li>`).join('')}</ul>
+  <section class="moment" id="m3" hidden><div class="num">3 · Je teste</div><h2>${x.title}</h2>${x.titleAr ? `<p class="ar">${iso(esc(x.titleAr))}</p>` : ''}<p>${x.intro || ''}</p>${x.introAr ? `<p class="ar">${iso(esc(x.introAr))}</p>` : ''}<div id="exp">${x.html}</div>
+    <h3>Mes missions <span class="ar" style="display:inline;font-size:16px">${iso('مهامي')}</span></h3><ul class="missions">${x.missions.map(mi => `<li data-m="${mi.id}">${mi.text}${mi.ar ? `<span class="ar" style="display:block">${iso(esc(mi.ar))}</span>` : ''}</li>`).join('')}</ul>
     ${x.note ? `<p class="note">${x.note}</p>` : ''}
     <div class="row"><button class="b primary" data-next="4" id="next3" disabled>J'ai observé, je nomme la règle</button><span class="note" id="next3n">Termine les missions marquées comme nécessaires.</span></div></section>
   <section class="moment" id="m4" hidden><div class="num">4 · Je nomme la règle</div><h2>La règle</h2>
@@ -366,7 +370,7 @@ function render() {
   <section class="moment" id="m6" hidden><div class="num">6 · Je m'entraîne</div><h2>Exercices sans fin</h2>
     <p class="ar">${iso('كل تمرين جديد بأعداد مختلفة.')}</p>
     <div class="seg" id="lv">${L.exercises.levels.map((lv, i) => `<button data-l="${i}" class="${i ? '' : 'on'}">${lv.label}</button>`).join('')}</div>
-    <div class="ex"><p id="exq"></p><div class="row"><input id="exa" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span id="exu" class="hand" style="font-size:20px"></span><button class="b" id="exc">Vérifier</button><button class="b" id="exn">Nouvel exercice</button></div><div class="fb" id="exf" aria-live="polite"></div></div>
+    <div class="ex"><p id="exq"></p><p id="exqa" class="ar" hidden></p><div class="row"><input id="exa" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span id="exu" class="hand" style="font-size:20px"></span><button class="b" id="exc">Vérifier</button><button class="b" id="exn">Nouvel exercice</button></div><div class="fb" id="exf" aria-live="polite"></div></div>
     <p class="note" id="exs"></p>
     <div class="row"><button class="b primary" data-next="7">Je vérifie ce que j'ai compris</button></div></section>
   <section class="moment" id="m7" hidden><div class="num">7 · Je vérifie</div><h2>Pour finir</h2>${qBlock(L.check, 'c')}
@@ -428,7 +432,7 @@ function done(id) {
 /* exercises */
 function newEx() {
   const lv = L.exercises.levels[S.lvl]; S.cur = lv.make(R);
-  $('#exq').textContent = S.cur.q; $('#exu').textContent = S.cur.unit; $('#exa').value = ''; $('#exf').textContent = ''; $('#exf').className = 'fb'; $('#exc').disabled = false;
+  $('#exq').textContent = S.cur.q; $('#exqa').hidden = !S.cur.ar; $('#exqa').innerHTML = S.cur.ar ? iso(esc(S.cur.ar)) : ''; $('#exu').textContent = S.cur.unit; $('#exa').value = ''; $('#exf').textContent = ''; $('#exf').className = 'fb'; $('#exc').disabled = false;
 }
 function checkEx() {
   const x = parseFloat($('#exa').value.replace(/[\s ]/g, '').replace(',', '.')), c = S.cur;

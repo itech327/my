@@ -48,6 +48,7 @@ const LESSON = {
   experiment: {
     title: 'Le bain-marie et la plaque à godets',
     intro: "Choisis le tube et la température du bain-marie, puis lance 10 minutes. Chaque minute, une goutte est déposée sur la plaque avec de l'eau iodée.",
+    introAr: 'اختر الأنبوب ودرجة حرارة الحمام المائي، ثم شغّل 10 دقائق. في كل دقيقة، توضع قطرة على اللوحة مع الماء اليودي.',
     html: `<svg class="fig" viewBox="0 0 640 280" role="img" aria-label="Tube au bain-marie et plaque à godets d'eau iodée">
       <rect id="bath" x="30" y="110" width="200" height="150" rx="14" fill="var(--blue)" opacity=".18"/><rect x="30" y="110" width="200" height="150" rx="14" class="ink" fill="none"/>
       <rect x="110" y="40" width="40" height="180" rx="20" class="ink" fill="var(--card)"/><rect id="liq" x="114" y="120" width="32" height="96" rx="16" fill="#f3ead2"/>
@@ -70,9 +71,9 @@ const LESSON = {
     <h3>Mon carnet</h3>
     <div class="scroll"><table><thead><tr><th>Essai</th><th>Tube</th><th>T (°C)</th><th>Amidon restant</th><th>Eau iodée</th><th>Fehling</th></tr></thead><tbody id="log"><tr><td colspan="6" class="note">Aucun essai pour l'instant.</td></tr></tbody></table></div>`,
     missions: [
-      { id: 'temp', text: "Avec de la salive, compare 37 °C et une température de 10 °C ou moins." },
-      { id: 'chaud', text: "Chauffe la salive à 70 °C ou plus, puis refais l'essai à 37 °C avec la même salive." },
-      { id: 'temoin', text: 'Fais le tube témoin, sans salive, à 37 °C.' }
+      { id: 'temp', text: "Avec de la salive, compare 37 °C et une température de 10 °C ou moins.", ar: 'مع اللعاب، قارن 37 °C ودرجة حرارة 10 °C أو أقل.' },
+      { id: 'chaud', text: "Chauffe la salive à 70 °C ou plus, puis refais l'essai à 37 °C avec la même salive.", ar: 'سخّن اللعاب إلى 70 °C أو أكثر، ثم أعد التجربة عند 37 °C بنفس اللعاب.' },
+      { id: 'temoin', text: 'Fais le tube témoin, sans salive, à 37 °C.', ar: 'أنجز الأنبوب الشاهد، بدون لعاب، عند 37 °C.' }
     ],
     required: ['temp'],
     note: "Modèle simplifié : activité maximale à 37 °C, divisée par deux tous les 10 °C en dessous, en baisse au-dessus, nulle à partir de 65 °C. À 37 °C, l'amidon disparaît en 4 minutes environ. Les durées réelles dépendent de la salive et de la quantité d'amidon.",
@@ -158,14 +159,14 @@ const LESSON = {
         const rows = set.map(T => { const a = act(T); return [T, a ? Math.round(4 / a * (0.92 + 0.16 * Math.random())) : null]; });
         const finite = rows.filter(r => r[1] !== null), slow = finite.reduce((x, y) => y[1] > x[1] ? y : x)[0];
         const txt = rows.map(([T, t]) => `${T} °C : ${t === null ? 'pas de changement en 30 min' : t + ' min'}`).join(' ; ');
-        return { q: `Durée pour que l'eau iodée ne bleuisse plus : ${txt}.\nÀ quelle température l'amylase agit-elle le plus vite ?`, unit: '°C', ans: 37, digits: 0,
+        return { q: `Durée pour que l'eau iodée ne bleuisse plus : ${txt}.\nÀ quelle température l'amylase agit-elle le plus vite ?`, ar: `المدة اللازمة لكي لا يزرقّ الماء اليودي: ${txt}.\nفي أي درجة حرارة يعمل الأميلاز بأسرع ما يمكن؟`, unit: '°C', ans: 37, digits: 0,
           traps: [[Math.max(...set), 'chaleur'], [slow, 'lecture']] }; } },
       { label: 'Niveau 2', make(R) { const t1 = R.pick([3, 4, 5]), k = R.pick([2, 3, 4, 5]), t2 = t1 * k, T2 = R.pick([10, 15, 20]);
-        return { q: `À 37 °C, l'amidon disparaît en ${t1} min. À ${T2} °C, il disparaît en ${t2} min.\nCombien de fois l'amylase est-elle plus rapide à 37 °C ?`, unit: 'fois', ans: k, digits: 1,
+        return { q: `À 37 °C, l'amidon disparaît en ${t1} min. À ${T2} °C, il disparaît en ${t2} min.\nCombien de fois l'amylase est-elle plus rapide à 37 °C ?`, ar: `عند 37 °C، يختفي النشا في ${t1} min. وعند ${T2} °C، يختفي في ${t2} min.\nكم مرة يكون الأميلاز أسرع عند 37 °C؟`, unit: 'fois', ans: k, digits: 1,
           traps: [[t2 - t1, 'difference'], [t1 / t2, 'inverse']] }; } },
       // Niveau 3: no 50 %, it would make « restant » equal the answer
       { label: 'Niveau 3', make(R) { const m0 = R.pick([2, 4, 5, 8, 10]), p = R.pick([20, 25, 40, 60, 75, 80]), mr = Math.round(m0 * (100 - p)) / 100;
-        return { q: `Un tube contient ${R.nf(m0)} g d'amidon. Après l'action de la salive, il en reste ${R.nf(mr, 2)} g.\nQuel pourcentage de l'amidon a été digéré ?`, unit: '%', ans: p, digits: 0,
+        return { q: `Un tube contient ${R.nf(m0)} g d'amidon. Après l'action de la salive, il en reste ${R.nf(mr, 2)} g.\nQuel pourcentage de l'amidon a été digéré ?`, ar: `أنبوب يحتوي على ${R.nf(m0)} g من النشا. بعد تأثير اللعاب، يبقى منه ${R.nf(mr, 2)} g.\nما النسبة المئوية للنشا المهضوم؟`, unit: '%', ans: p, digits: 0,
           traps: [[100 - p, 'restant'], [m0 - mr, 'pourcent']] }; } }
     ]
   },

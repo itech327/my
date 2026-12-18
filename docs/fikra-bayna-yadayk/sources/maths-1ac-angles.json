@@ -233,7 +233,8 @@
      "min": 3,
      "max": 12,
      "step": 1,
-     "value": 8
+     "value": 8,
+     "ar": "عدد الأجزاء n"
     },
     {
      "id": "k",
@@ -242,7 +243,8 @@
      "min": 1,
      "max": 6,
      "step": 1,
-     "value": 1
+     "value": 1,
+     "ar": "الأجزاء المأخوذة k"
     }
    ],
    "outputs": [
@@ -251,35 +253,40 @@
      "label": "Angle d'une part : 360 ÷ n",
      "unit": "°",
      "expr": "360/n",
-     "digits": 1
+     "digits": 1,
+     "ar": "زاوية جزء واحد: 360 ÷ n"
     },
     {
      "id": "Ak",
      "label": "Angle de k parts",
      "unit": "°",
      "expr": "k*360/n",
-     "digits": 1
+     "digits": 1,
+     "ar": "زاوية k جزءاً"
     },
     {
      "id": "d90",
-     "label": "Écart avec l'angle droit (Ak - 90)",
+     "label": "Écart avec l'angle droit (90°)",
      "unit": "°",
-     "expr": "k*360/n-90",
-     "digits": 1
+     "expr": "abs(k*360/n-90)",
+     "digits": 1,
+     "ar": "الفرق مع الزاوية القائمة (90°)"
     },
     {
      "id": "d180",
-     "label": "Écart avec l'angle plat (Ak - 180)",
+     "label": "Écart avec l'angle plat (180°)",
      "unit": "°",
-     "expr": "k*360/n-180",
-     "digits": 1
+     "expr": "abs(k*360/n-180)",
+     "digits": 1,
+     "ar": "الفرق مع الزاوية المستقيمة (180°)"
     }
    ],
    "bars": [
     {
      "id": "Ak",
      "label": "Angle",
-     "max": 360
+     "max": 360,
+     "ar": "الزاوية"
     }
    ],
    "scene": {
@@ -399,26 +406,31 @@
      8
     ],
     "when": "k == 1",
-    "text": "Prends une seule part.\nMets n = 4, 6 puis 8 : que devient l'angle d'une part ?"
+    "text": "Prends une seule part.\nMets n = 4, 6 puis 8 : que devient l'angle d'une part ?",
+    "ar": "خذ جزءاً واحداً فقط.\nضع n = 4 ثم 6 ثم 8: ماذا يحدث لزاوية الجزء؟"
    },
    {
     "id": "droit",
     "type": "condition",
     "expr": "Ak == 90",
-    "text": "Trouve n et k pour que l'angle soit exactement droit.\nQue vaut l'écart avec 90° ?"
+    "text": "Trouve n et k pour que l'angle soit exactement droit.\nQue vaut l'écart avec 90° ?",
+    "ar": "جد n و k لتكون الزاوية قائمة تماماً.\nكم يساوي الفرق مع 90°؟"
    },
    {
     "id": "plat",
     "type": "condition",
     "expr": "Ak == 180",
-    "text": "Défi : trouve n et k pour obtenir un angle plat.\nCombien de parts faut-il, par rapport à n ?"
+    "text": "Défi : trouve n et k pour obtenir un angle plat.\nCombien de parts faut-il, par rapport à n ?",
+    "ar": "تحدٍّ: جد n و k لتحصل على زاوية مستقيمة.\nكم جزءاً يلزم مقارنة مع n؟"
    }
   ],
   "required": [
    "partage",
    "droit"
   ],
-  "note": "Les angles sont recalculés à chaque mouvement."
+  "note": "Les angles sont recalculés à chaque mouvement.",
+  "titleAr": "تقطيع بيتزا",
+  "introAr": "n عدد الأجزاء المتساوية، و k عدد الأجزاء التي تأخذها. قارن الزاوية المحصل عليها بالزاوية القائمة (90°) وبالزاوية المستقيمة (180°)."
  },
  "rule": {
   "blocks": [
@@ -474,7 +486,8 @@
       "n",
       "n_pour_angle"
      ]
-    ]
+    ],
+    "ar": "قُطعت بيتزا إلى {n:0} أجزاء متساوية من المركز.\nما قياس زاوية كل جزء بالدرجات؟"
    },
    {
     "label": "Niveau 2",
@@ -501,7 +514,8 @@
       "a-n",
       "soustrait"
      ]
-    ]
+    ],
+    "ar": "قُسمت زاوية قياسها {a:0}° إلى {n:0} زوايا متساوية.\nما قياس كل واحدة بالدرجات؟"
    },
    {
     "label": "Niveau 3",
@@ -528,7 +542,8 @@
       "k+360/n",
       "additionne"
      ]
-    ]
+    ],
+    "ar": "قُطعت بيتزا إلى {n:0} أجزاء متساوية من المركز.\nما قياس زاوية {k:0} أجزاء معاً بالدرجات؟"
    }
   ]
  },

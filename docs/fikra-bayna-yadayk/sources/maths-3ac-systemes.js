@@ -49,6 +49,7 @@ const LESSON = {
   experiment: {
     title: 'Deux droites, un point commun ?',
     intro: 'La droite bleue est fixe : x + y = 6. Règle la droite orange y = m·x + p et observe où elles se coupent.',
+    introAr: 'المستقيم الأزرق ثابت: x + y = 6. اضبط المستقيم البرتقالي y = m·x + p ولاحظ أين يتقاطعان.',
     html: `<svg class="fig" id="plot" viewBox="0 0 420 330" role="img" aria-label="Repère avec deux droites et leur point d'intersection">
       <defs><clipPath id="box"><rect x="20" y="10" width="380" height="300"/></clipPath></defs>
       <g id="grid"></g>
@@ -64,9 +65,9 @@ const LESSON = {
       <div><label for="m">Pente m <span id="mo"></span></label><input id="m" type="range" min="-3" max="3" step="0.5" value="2"></div>
       <div><label for="p">Ordonnée à l'origine p <span id="po"></span></label><input id="p" type="range" min="-4" max="8" step="1" value="-3"></div></div>`,
     missions: [
-      { id: 'sol', text: 'Règle la droite orange pour que la solution du système soit x = 2 et y = 4.' },
-      { id: 'aucune', text: 'Trouve un réglage où le système n’a aucune solution.' },
-      { id: 'infini', text: 'Trouve un réglage où le système a une infinité de solutions.' }
+      { id: 'sol', text: 'Règle la droite orange pour que la solution du système soit x = 2 et y = 4.', ar: 'اضبط المستقيم البرتقالي ليكون حل النظمة x = 2 و y = 4.' },
+      { id: 'aucune', text: 'Trouve un réglage où le système n’a aucune solution.', ar: 'جد ضبطاً لا يكون فيه للنظمة أي حل.' },
+      { id: 'infini', text: 'Trouve un réglage où le système a une infinité de solutions.', ar: 'جد ضبطاً يكون فيه للنظمة عدد لا نهائي من الحلول.' }
     ],
     required: ['sol'],
     note: 'Le point commun est calculé à chaque mouvement : x = (6 − p) ÷ (1 + m) et y = m·x + p, sauf si m = −1 (droites parallèles ou confondues).',
@@ -133,7 +134,7 @@ const LESSON = {
     levels: [
       { label: 'Niveau 1 · combinaison directe', make(R) {
         const x = R.int(3, 12), y = R.int(1, x - 1), S = x + y, D = x - y;
-        return { q: `Résous le système { x + y = ${S} ; x − y = ${D} }.\nDonne la valeur de x.`, unit: '(x)', ans: x, digits: 0,
+        return { q: `Résous le système { x + y = ${S} ; x − y = ${D} }.\nDonne la valeur de x.`, ar: `حل النظمة { x + y = ${S} ; x − y = ${D} }.\nأعط قيمة x.`, unit: '(x)', ans: x, digits: 0,
           traps: [[y, 'partiel'], [S + D, 'divise']] }; } },
       { label: 'Niveau 2 · substitution', make(R) {
         for (let k = 0; k < 60; k++) {
@@ -142,20 +143,20 @@ const LESSON = {
           const vals = [y0, x0, ys, yd];
           if (new Set(vals.map(v => Math.round(v * 100))).size < 4) continue;
           const bt = b > 0 ? `+ ${b}` : `− ${-b}`;
-          return { q: `Résous le système { y = ${a}x ${bt} ; x + y = ${S} } par substitution.\nDonne la valeur de y.`, unit: '(y)', ans: y0, digits: 2,
+          return { q: `Résous le système { y = ${a}x ${bt} ; x + y = ${S} } par substitution.\nDonne la valeur de y.`, ar: `حل النظمة { y = ${a}x ${bt} ; x + y = ${S} } بالتعويض.\nأعط قيمة y.`, unit: '(y)', ans: y0, digits: 2,
             traps: [[x0, 'partiel'], [ys, 'signe'], [yd, 'divise']] };
         }
-        return { q: 'Résous le système { y = 2x + 1 ; x + y = 7 } par substitution.\nDonne la valeur de y.', unit: '(y)', ans: 5, digits: 2, traps: [[2, 'partiel'], [7, 'divise']] }; } },
+        return { q: 'Résous le système { y = 2x + 1 ; x + y = 7 } par substitution.\nDonne la valeur de y.', ar: 'حل النظمة { y = 2x + 1 ; x + y = 7 } بالتعويض.\nأعط قيمة y.', unit: '(y)', ans: 5, digits: 2, traps: [[2, 'partiel'], [7, 'divise']] }; } },
       { label: 'Niveau 3 · problème', make(R) {
         for (let k = 0; k < 60; k++) {
           const t = R.pick([4, 5, 6, 7, 8, 9]), p = R.pick([3, 4, 5, 6]);
           if (t === p) continue;
           const A = 2 * t + 3 * p, B = t + 2 * p, tc = A - B, ts = 5 * B - 2 * A;
           if (new Set([t, p, tc, ts]).size < 4) continue;
-          return { q: `Au marché, 2 kg de tomates et 3 kg de pommes de terre coûtent ${A} DH. 1 kg de tomates et 2 kg de pommes de terre coûtent ${B} DH.\nQuel est le prix d'un kilogramme de tomates ?`, unit: 'DH', ans: t, digits: 2,
+          return { q: `Au marché, 2 kg de tomates et 3 kg de pommes de terre coûtent ${A} DH. 1 kg de tomates et 2 kg de pommes de terre coûtent ${B} DH.\nQuel est le prix d'un kilogramme de tomates ?`, ar: `في السوق، 2 kg من الطماطم و 3 kg من البطاطس ثمنها ${A} DH. و 1 kg من الطماطم و 2 kg من البطاطس ثمنها ${B} DH.\nما ثمن كيلوغرام واحد من الطماطم؟`, unit: 'DH', ans: t, digits: 2,
             traps: [[p, 'partiel'], [tc, 'combinaison'], [ts, 'signe']] };
         }
-        return { q: "Au marché, 2 kg de tomates et 3 kg de pommes de terre coûtent 24 DH. 1 kg de tomates et 2 kg de pommes de terre coûtent 14 DH.\nQuel est le prix d'un kilogramme de tomates ?", unit: 'DH', ans: 6, digits: 2, traps: [[4, 'partiel'], [10, 'combinaison']] }; } }
+        return { q: "Au marché, 2 kg de tomates et 3 kg de pommes de terre coûtent 24 DH. 1 kg de tomates et 2 kg de pommes de terre coûtent 14 DH.\nQuel est le prix d'un kilogramme de tomates ?", ar: 'في السوق، 2 kg من الطماطم و 3 kg من البطاطس ثمنها 24 DH. و 1 kg من الطماطم و 2 kg من البطاطس ثمنها 14 DH.\nما ثمن كيلوغرام واحد من الطماطم؟', unit: 'DH', ans: 6, digits: 2, traps: [[4, 'partiel'], [10, 'combinaison']] }; } }
     ]
   },
 

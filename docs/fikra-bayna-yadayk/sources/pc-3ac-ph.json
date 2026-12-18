@@ -175,7 +175,8 @@
      "min": 1,
      "max": 13,
      "step": 1,
-     "value": 2
+     "value": 2,
+     "ar": "pH البداية"
     },
     {
      "id": "n",
@@ -183,7 +184,8 @@
      "min": 0,
      "max": 5,
      "step": 1,
-     "value": 0
+     "value": 0,
+     "ar": "عدد مرات التخفيف 10 مرات"
     }
    ],
    "outputs": [
@@ -191,21 +193,24 @@
      "id": "ph",
      "label": "pH après dilution",
      "expr": "(p<7)*min(7,p+n) + (p>7)*max(7,p-n) + (p==7)*7",
-     "digits": 0
+     "digits": 0,
+     "ar": "pH بعد التخفيف"
     },
     {
      "id": "v",
      "label": "Volume final pour 10 mL au départ",
      "unit": "L",
      "expr": "10*pow(10,n)/1000",
-     "digits": 2
+     "digits": 2,
+     "ar": "الحجم النهائي انطلاقاً من 10 mL"
     }
    ],
    "bars": [
     {
      "id": "ph",
      "label": "pH sur l'échelle de 0 à 14",
-     "max": 14
+     "max": 14,
+     "ar": "pH على السلم من 0 إلى 14"
     }
    ],
    "scene": {
@@ -473,20 +478,24 @@
      5
     ],
     "when": "p == 2",
-    "text": "Pars d'un pH 2 et dilue 0, 2 puis 5 fois par 10. Le pH dépasse-t-il 7 ?"
+    "text": "Pars d'un pH 2 et dilue 0, 2 puis 5 fois par 10. Le pH dépasse-t-il 7 ?",
+    "ar": "ابدأ من pH 2 وخفّف 0 ثم 2 ثم 5 مرات بعامل 10. هل يتجاوز pH القيمة 7؟"
    },
    {
     "id": "base",
     "type": "condition",
     "expr": "p >= 11 && n >= 2",
-    "text": "Fais de même avec une solution basique (pH 11 ou plus). Dans quel sens bouge le pH ?"
+    "text": "Fais de même avec une solution basique (pH 11 ou plus). Dans quel sens bouge le pH ?",
+    "ar": "افعل نفس الشيء مع محلول قاعدي (pH 11 أو أكثر). في أي اتجاه يتحرك pH؟"
    }
   ],
   "required": [
    "acide",
    "base"
   ],
-  "note": "Recalculé à chaque mouvement. Pour un acide fort, chaque dilution par 10 augmente le pH de 1 ; pour une base forte, elle le diminue de 1 ; dans les deux cas le pH s'arrête à 7, celui de l'eau pure (APPRO). Regarde aussi le volume : 5 dilutions de 10 mL donnent 1000 L."
+  "note": "Recalculé à chaque mouvement. Pour un acide fort, chaque dilution par 10 augmente le pH de 1 ; pour une base forte, elle le diminue de 1 ; dans les deux cas le pH s'arrête à 7, celui de l'eau pure (APPRO). Regarde aussi le volume : 5 dilutions de 10 mL donnent 1000 L.",
+  "titleAr": "نخفف 10 مرات، مرة بعد مرة",
+  "introAr": "اختر pH البداية، ثم عدد مرات التخفيف 10 مرات (نبدأ بـ 10 mL). نموذج حمض أو قاعدة قوية."
  },
  "rule": {
   "blocks": [
@@ -546,7 +555,8 @@
       "v/f",
       "volume"
      ]
-    ]
+    ],
+    "ar": "نريد تخفيف {v:0} mL من محلول {f:0} مرات.\nما حجم الماء الذي يجب إضافته؟"
    },
    {
     "label": "Niveau 2",
@@ -573,7 +583,8 @@
       "p-k",
       "sens_ph"
      ]
-    ]
+    ],
+    "ar": "محلول حمض قوي قيمة pH فيه {p:0}. نخففه {k:0} مرات متتالية بعامل 10 (تعمّق).\nما القيمة الجديدة لـ pH؟"
    },
    {
     "label": "Niveau 3",
@@ -600,7 +611,8 @@
       "p",
       "reste"
      ]
-    ]
+    ],
+    "ar": "محلول قاعدة قوية قيمة pH فيه {p:0}. نخففه {k:0} مرات متتالية بعامل 10 (تعمّق).\nما القيمة الجديدة لـ pH؟"
    }
   ]
  },

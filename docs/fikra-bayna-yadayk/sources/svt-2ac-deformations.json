@@ -317,7 +317,8 @@
      "min": 100,
      "max": 300,
      "step": 50,
-     "value": 100
+     "value": 100,
+     "ar": "الطول الأصلي L0"
     },
     {
      "id": "D",
@@ -326,7 +327,8 @@
      "min": -40,
      "max": 40,
      "step": 10,
-     "value": 20
+     "value": 20,
+     "ar": "الإزاحة D (انضغاط إذا كانت موجبة)"
     }
    ],
    "outputs": [
@@ -335,14 +337,16 @@
      "label": "Longueur finale L0 − D",
      "unit": "km",
      "expr": "L0-D",
-     "digits": 0
+     "digits": 0,
+     "ar": "الطول النهائي L0 − D"
     },
     {
      "id": "P",
      "label": "Variation de longueur",
      "unit": "%",
      "expr": "-D/L0*100",
-     "digits": 1
+     "digits": 1,
+     "ar": "تغير الطول"
     }
    ],
    "scene": {
@@ -1205,13 +1209,15 @@
      40
     ],
     "when": "L0 == 100",
-    "text": "Avec L0 = 100 km, essaie D = 10, 20 puis 40 :\nque devient la longueur ? Quel est le signe de la variation ?"
+    "text": "Avec L0 = 100 km, essaie D = 10, 20 puis 40 :\nque devient la longueur ? Quel est le signe de la variation ?",
+    "ar": "مع L0 = 100 km، جرّب D = 10 ثم 20 ثم 40:\nماذا يحدث للطول؟ ما إشارة التغير؟"
    },
    {
     "id": "ext",
     "type": "condition",
     "expr": "D < 0",
-    "text": "Choisis un déplacement négatif (extension) :\nla zone s'allonge-t-elle ou se raccourcit-elle ?"
+    "text": "Choisis un déplacement négatif (extension) :\nla zone s'allonge-t-elle ou se raccourcit-elle ?",
+    "ar": "اختر إزاحة سالبة (تمدد):\nهل تطول المنطقة أم تقصر؟"
    },
    {
     "id": "rel",
@@ -1222,7 +1228,8 @@
      200
     ],
     "when": "D == 20",
-    "text": "Garde D = 20 km et essaie L0 = 100 puis 200 km :\nle raccourcissement est le même, mais la variation en % change-t-elle ?"
+    "text": "Garde D = 20 km et essaie L0 = 100 puis 200 km :\nle raccourcissement est le même, mais la variation en % change-t-elle ?",
+    "ar": "احتفظ بـ D = 20 km وجرّب L0 = 100 ثم 200 km:\nالتقلص هو نفسه، لكن هل يتغير التغير بالنسبة المئوية؟"
    }
   ],
   "required": [
@@ -1230,7 +1237,9 @@
    "ext",
    "rel"
   ],
-  "note": "D positif = compression, la zone se raccourcit (plis, failles inverses). D négatif = extension, la zone s'allonge (failles normales). La variation en % = raccourcissement ÷ longueur initiale × 100."
+  "note": "D positif = compression, la zone se raccourcit (plis, failles inverses). D négatif = extension, la zone s'allonge (failles normales). La variation en % = raccourcissement ÷ longueur initiale × 100.",
+  "titleAr": "المنطقة التي ندفعها أو نسحبها",
+  "introAr": "طول منطقة في البداية L0 km. اختر الإزاحة D: موجبة للانضغاط، وسالبة للتمدد. اقرأ الطول النهائي والتغير بالنسبة المئوية."
  },
  "rule": {
   "blocks": [
@@ -1294,7 +1303,8 @@
       "L0+Lf",
       "somme"
      ]
-    ]
+    ],
+    "ar": "منطقة طولها {L0:0} km انضغطت حتى {Lf:0} km.\nما التقلص بـ km؟"
    },
    {
     "label": "Niveau 2",
@@ -1321,7 +1331,8 @@
       "(L0-c)/L0*100",
       "reste"
      ]
-    ]
+    ],
+    "ar": "منطقة طولها {L0:0} km تقلصت بـ {c:0} km.\nما التقلص النسبي بـ %؟"
    },
    {
     "label": "Niveau 3",
@@ -1348,7 +1359,8 @@
       "Lf",
       "reste"
      ]
-    ]
+    ],
+    "ar": "طول منطقة {Lf:0} km بعد تقلص بـ {c:0} km.\nكم كان طولها الأصلي بـ km؟"
    }
   ]
  },

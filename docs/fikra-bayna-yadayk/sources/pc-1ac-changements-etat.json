@@ -292,11 +292,29 @@
    "inputs": [
     {
      "id": "f",
-     "label": "Feu (1 doux · 2 moyen · 3 fort)",
+     "label": "Feu",
      "min": 1,
      "max": 3,
      "step": 1,
-     "value": 2
+     "value": 2,
+     "choices": [
+      [
+       1,
+       "Feu doux",
+       "نار هادئة"
+      ],
+      [
+       2,
+       "Feu moyen",
+       "نار متوسطة"
+      ],
+      [
+       3,
+       "Feu fort",
+       "نار قوية"
+      ]
+     ],
+     "ar": "النار"
     },
     {
      "id": "m",
@@ -305,7 +323,8 @@
      "min": 200,
      "max": 400,
      "step": 50,
-     "value": 200
+     "value": 200,
+     "ar": "كتلة الجليد"
     },
     {
      "id": "t",
@@ -314,7 +333,8 @@
      "min": 0,
      "max": 20,
      "step": 0.25,
-     "value": 0
+     "value": 0,
+     "ar": "الزمن"
     }
    ],
    "outputs": [
@@ -323,7 +343,8 @@
      "label": "Température",
      "unit": "°C",
      "expr": "((250 + 125*(f-1))*60*t < m*42)*(-20 + (250 + 125*(f-1))*60*t/(m*2.1)) + ((250 + 125*(f-1))*60*t >= m*376 && (250 + 125*(f-1))*60*t < m*794)*(((250 + 125*(f-1))*60*t - m*376)/(m*4.18)) + ((250 + 125*(f-1))*60*t >= m*794)*100",
-     "digits": 1
+     "digits": 1,
+     "ar": "درجة الحرارة"
     }
    ],
    "curve": {
@@ -343,26 +364,31 @@
     "id": "fusion",
     "type": "condition",
     "expr": "(250 + 125*(f-1))*60*t > m*42 && (250 + 125*(f-1))*60*t < m*376",
-    "text": "Trouve un instant où le réchaud chauffe, mais où la température reste bloquée à 0 °C.\nQue se passe-t-il alors dans la casserole ?"
+    "text": "Trouve un instant où le réchaud chauffe, mais où la température reste bloquée à 0 °C.\nQue se passe-t-il alors dans la casserole ?",
+    "ar": "جد لحظة يسخّن فيها الموقد لكن درجة الحرارة تبقى ثابتة عند 0 °C.\nماذا يحدث حينها في القدر؟"
    },
    {
     "id": "ebull",
     "type": "condition",
     "expr": "f == 3 && (250 + 125*(f-1))*60*t > m*794",
-    "text": "Mets le feu au fort et trouve le palier de l'ébullition.\nLa température dépasse-t-elle 100 °C ?"
+    "text": "Mets le feu au fort et trouve le palier de l'ébullition.\nLa température dépasse-t-elle 100 °C ?",
+    "ar": "اجعل النار قوية وجد مرحلة الغليان.\nهل تتجاوز درجة الحرارة 100 °C؟"
    },
    {
     "id": "masse",
     "type": "condition",
     "expr": "m == 400 && (250 + 125*(f-1))*60*t > m*42 && (250 + 125*(f-1))*60*t < m*376",
-    "text": "Avec 400 g de glace, retrouve le palier de fusion.\nEst-il à la même température ? Dure-t-il plus longtemps ?"
+    "text": "Avec 400 g de glace, retrouve le palier de fusion.\nEst-il à la même température ? Dure-t-il plus longtemps ?",
+    "ar": "مع 400 g من الجليد، جد مرحلة الانصهار من جديد.\nهل هي عند نفس درجة الحرارة؟ هل تدوم أطول؟"
    }
   ],
   "required": [
    "fusion",
    "ebull"
   ],
-  "note": "APPRO · le calcul utilise les valeurs réelles pour 1 g : 2,1 J pour chauffer la glace de 1 °C, 334 J pour la fondre, 4,18 J pour chauffer l'eau de 1 °C. Feu doux, moyen et fort : 250, 375 et 500 joules par seconde. La courbe s'arrête avant que toute l'eau soit vaporisée."
+  "note": "APPRO · le calcul utilise les valeurs réelles pour 1 g : 2,1 J pour chauffer la glace de 1 °C, 334 J pour la fondre, 4,18 J pour chauffer l'eau de 1 °C. Feu doux, moyen et fort : 250, 375 et 500 joules par seconde. La courbe s'arrête avant que toute l'eau soit vaporisée.",
+  "titleAr": "منحنى التسخين",
+  "introAr": "جليد عند −20 °C يُسخَّن على موقد. اختر النار (هادئة أو متوسطة أو قوية) وكتلة الجليد، ثم قدّم الزمن. تُحسب درجة الحرارة بالقيم الحقيقية للحرارة المكتسبة."
  },
  "rule": {
   "blocks": [
@@ -422,7 +448,8 @@
       "a + b",
       "lecture"
      ]
-    ]
+    ],
+    "ar": "على منحنى تسخين، تبدأ المرحلة الثابتة عند 0 °C في الدقيقة {a:0} وتنتهي في الدقيقة {b:0}.\nكم دقيقة يدوم الانصهار؟"
    },
    {
     "label": "Niveau 2",
@@ -453,7 +480,8 @@
       "d*v",
       "monte"
      ]
-    ]
+    ],
+    "ar": "نسخّن جليداً عند 0 °C على نار منتظمة. يدوم انصهاره {d:0} min.\nقبل المرحلة الثابتة، كانت درجة الحرارة ترتفع بـ {v:0} °C في الدقيقة.\nماذا يشير المحرار بعد {t:0} min من بداية الانصهار؟"
    },
    {
     "label": "Niveau 3",
@@ -488,7 +516,8 @@
       "d + k",
       "proportion"
      ]
-    ]
+    ],
+    "ar": "على نفس النار، تنصهر {m:0} g من الجليد في {d:0} min.\nكم دقيقة تلزم لصهر {M:0} g من الجليد؟"
    }
   ]
  },

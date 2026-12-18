@@ -185,7 +185,8 @@
      "min": 50,
      "max": 180,
      "step": 10,
-     "value": 70
+     "value": 70,
+     "ar": "تردد القلب (نبضة في الدقيقة)"
     },
     {
      "id": "ves",
@@ -193,7 +194,8 @@
      "min": 50,
      "max": 120,
      "step": 10,
-     "value": 70
+     "value": 70,
+     "ar": "الحجم المطرود في كل نبضة (mL)"
     }
    ],
    "outputs": [
@@ -202,28 +204,32 @@
      "label": "Débit cardiaque",
      "unit": "L/min",
      "expr": "fc*ves/1000",
-     "digits": 1
+     "digits": 1,
+     "ar": "صبيب القلب"
     },
     {
      "id": "t",
      "label": "Temps pour que les 5 L passent une fois",
      "unit": "s",
      "expr": "5/(fc*ves/1000)*60",
-     "digits": 0
+     "digits": 0,
+     "ar": "الزمن اللازم لتمر 5 L مرة واحدة"
     },
     {
      "id": "j",
      "label": "Sang pompé en une journée",
      "unit": "L",
      "expr": "fc*ves/1000*60*24",
-     "digits": 0
+     "digits": 0,
+     "ar": "الدم المضخوخ في يوم"
     }
    ],
    "bars": [
     {
      "id": "d",
      "label": "Débit, sur une échelle de 0 à 22 L/min",
-     "max": 22
+     "max": 22,
+     "ar": "الصبيب، على سلم من 0 إلى 22 L/min"
     }
    ],
    "scene": {
@@ -320,20 +326,24 @@
      140
     ],
     "when": "ves == 70",
-    "text": "Avec 70 mL par battement, compare le débit à 70 puis à 140 battements par minute."
+    "text": "Avec 70 mL par battement, compare le débit à 70 puis à 140 battements par minute.",
+    "ar": "مع 70 mL في كل نبضة، قارن الصبيب عند 70 ثم 140 نبضة في الدقيقة."
    },
    {
     "id": "effort",
     "type": "condition",
     "expr": "fc*ves/1000 >= 15",
-    "text": "Pendant un effort, le débit peut dépasser 15 L/min. Trouve des réglages qui y arrivent."
+    "text": "Pendant un effort, le débit peut dépasser 15 L/min. Trouve des réglages qui y arrivent.",
+    "ar": "أثناء المجهود، قد يتجاوز الصبيب 15 L/min. جد ضبطاً يصل إلى ذلك."
    }
   ],
   "required": [
    "repos",
    "effort"
   ],
-  "note": "Recalculé à chaque mouvement : débit = fréquence × volume éjecté. Au repos, chez un adolescent, environ 70 battements et 70 mL ; à l'effort, jusqu'à 180 battements et plus de 100 mL."
+  "note": "Recalculé à chaque mouvement : débit = fréquence × volume éjecté. Au repos, chez un adolescent, environ 70 battements et 70 mL ; à l'effort, jusqu'à 180 battements et plus de 100 mL.",
+  "titleAr": "المضخة بالأرقام",
+  "introAr": "اضبط تردد القلب والحجم المطرود في كل نبضة. يحتوي الجسم على حوالي 5 L من الدم."
  },
  "rule": {
   "blocks": [
@@ -393,7 +403,8 @@
       "f+v",
       "debit_somme"
      ]
-    ]
+    ],
+    "ar": "قلب تلميذ ينبض {f:0} مرة في الدقيقة ويطرد {v:0} mL في كل نبضة.\nما صبيب قلبه؟"
    },
    {
     "label": "Niveau 2",
@@ -424,7 +435,8 @@
       "f2*v/1000",
       "debit_somme"
      ]
-    ]
+    ],
+    "ar": "أثناء الجري، ينتقل التردد من {f1:0} إلى {f2:0} نبضة في الدقيقة، ويبقى الحجم المطرود {v:0} mL.\nبكم يزداد صبيب القلب؟"
    },
    {
     "label": "Niveau 3",
@@ -447,7 +459,8 @@
       "d/5*60",
       "inverse"
      ]
-    ]
+    ],
+    "ar": "يحتوي الجسم على 5 L من الدم وصبيب القلب {d:0} L/min.\nفي كم ثانية يمر كل الدم مرة واحدة عبر القلب؟"
    }
   ]
  },

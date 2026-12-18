@@ -155,7 +155,8 @@
      "min": 98,
      "max": 99.8,
      "step": 0.1,
-     "value": 98.5
+     "value": 98.5,
+     "ar": "الماء المصفى المعاد امتصاصه (%)"
     }
    ],
    "outputs": [
@@ -164,28 +165,32 @@
      "label": "Volume d'urine",
      "unit": "L/jour",
      "expr": "180*(100-r)/100",
-     "digits": 2
+     "digits": 2,
+     "ar": "حجم البول"
     },
     {
      "id": "ra",
      "label": "Eau rendue au sang",
      "unit": "L/jour",
      "expr": "180*r/100",
-     "digits": 1
+     "digits": 1,
+     "ar": "الماء المعاد إلى الدم"
     },
     {
      "id": "c",
      "label": "Concentration de l'urée dans l'urine",
      "unit": "g/L",
      "expr": "25/(180*(100-r)/100)",
-     "digits": 1
+     "digits": 1,
+     "ar": "تركيز البولة في البول"
     }
    ],
    "bars": [
     {
      "id": "u",
      "label": "Urine, sur une échelle de 0 à 4 L/jour",
-     "max": 4
+     "max": 4,
+     "ar": "البول، على سلم من 0 إلى 4 L في اليوم"
     }
    ],
    "scene": {
@@ -279,7 +284,8 @@
     "id": "normal",
     "type": "condition",
     "expr": "abs(180*(100-r)/100 - 1.5) < 0.1",
-    "text": "Trouve le pourcentage réabsorbé qui donne environ 1,5 L d'urine par jour."
+    "text": "Trouve le pourcentage réabsorbé qui donne environ 1,5 L d'urine par jour.",
+    "ar": "جد النسبة المعاد امتصاصها التي تعطي حوالي 1,5 L من البول في اليوم."
    },
    {
     "id": "compare",
@@ -289,14 +295,17 @@
      98.5,
      99.5
     ],
-    "text": "Compare 98,5 % (on a beaucoup bu) et 99,5 % (on a beaucoup transpiré) : volume et concentration de l'urée."
+    "text": "Compare 98,5 % (on a beaucoup bu) et 99,5 % (on a beaucoup transpiré) : volume et concentration de l'urée.",
+    "ar": "قارن 98,5 % (شربنا كثيراً) و 99,5 % (عرقنا كثيراً): الحجم وتركيز البولة."
    }
   ],
   "required": [
    "normal",
    "compare"
   ],
-  "note": "Recalculé à chaque mouvement : urine = 180 L × (100 − r) ÷ 100 ; concentration de l'urée = 25 g ÷ volume d'urine. Dans l'urine primitive, l'urée est à environ 0,3 g/L, comme dans le plasma."
+  "note": "Recalculé à chaque mouvement : urine = 180 L × (100 − r) ÷ 100 ; concentration de l'urée = 25 g ÷ volume d'urine. Dans l'urine primitive, l'urée est à environ 0,3 g/L, comme dans le plasma.",
+  "titleAr": "الكلية بالأرقام",
+  "introAr": "تصفي الكلية 180 L في اليوم، ثم تعيد امتصاص جزء من هذا الماء. اضبط النسبة المعاد امتصاصها. تبقى البولة المطروحة حوالي 25 g في اليوم."
  },
  "rule": {
   "blocks": [
@@ -356,7 +365,8 @@
       "f-u",
       "rapport"
      ]
-    ]
+    ],
+    "ar": "شخص بالغ يصفي {f:0} L من البلازما في اليوم وينتج {u:1} L من البول.\nكم مرة يكون الحجم المصفى أكبر من حجم البول؟"
    },
    {
     "label": "Niveau 2",
@@ -383,7 +393,8 @@
       "f*(100-r)",
       "pourcent"
      ]
-    ]
+    ],
+    "ar": "تصفي الكليتان {f:0} L في اليوم وتعيدان امتصاص {r:1} % من هذا الماء.\nما حجم البول الذي تنتجانه في اليوم؟"
    },
    {
     "label": "Niveau 3",
@@ -410,7 +421,8 @@
       "u/m",
       "rapport"
      ]
-    ]
+    ],
+    "ar": "شخص يطرح {m:0} g من البولة في اليوم في {u:1} L من البول.\nما تركيز البولة في هذا البول؟"
    }
   ]
  },

@@ -184,18 +184,31 @@
  ],
  "experiment": {
   "title": "Fer, acide et ions H⁺",
-  "intro": "Fe + 2 H⁺ → Fe²⁺ + H₂. Un atome de fer consomme deux ions H⁺ et libère une molécule de dihydrogène. Les quantités sont en millimoles (mmol). Métal : 1 pour le fer, 2 pour le cuivre.",
+  "intro": "Fe + 2 H⁺ → Fe²⁺ + H₂. Un atome de fer consomme deux ions H⁺ et libère une molécule de dihydrogène. Les quantités sont en millimoles (mmol).",
   "widget": "curseurs",
   "params": {
    "inputs": [
     {
      "id": "m",
-     "label": "Métal (1 fer, 2 cuivre)",
+     "label": "Métal",
      "unit": "",
      "min": 1,
      "max": 2,
      "step": 1,
-     "value": 1
+     "value": 1,
+     "choices": [
+      [
+       1,
+       "Fer",
+       "الحديد"
+      ],
+      [
+       2,
+       "Cuivre",
+       "النحاس"
+      ]
+     ],
+     "ar": "الفلز"
     },
     {
      "id": "F",
@@ -204,7 +217,8 @@
      "min": 1,
      "max": 10,
      "step": 1,
-     "value": 2
+     "value": 2,
+     "ar": "الحديد المتوفر"
     },
     {
      "id": "H",
@@ -213,7 +227,8 @@
      "min": 2,
      "max": 20,
      "step": 2,
-     "value": 8
+     "value": 8,
+     "ar": "أيونات H⁺ في الحمض"
     }
    ],
    "outputs": [
@@ -222,40 +237,46 @@
      "label": "Fer attaqué",
      "unit": "mmol",
      "expr": "max(0,2-m)*min(F,H/2)",
-     "digits": 0
+     "digits": 0,
+     "ar": "الحديد المتفاعل"
     },
     {
      "id": "D",
      "label": "Dihydrogène formé",
      "unit": "mmol",
      "expr": "A",
-     "digits": 0
+     "digits": 0,
+     "ar": "ثنائي الهيدروجين المتكون"
     },
     {
      "id": "C",
      "label": "Ions H⁺ consommés",
      "unit": "mmol",
      "expr": "2*A",
-     "digits": 0
+     "digits": 0,
+     "ar": "أيونات H⁺ المستهلكة"
     },
     {
      "id": "R",
      "label": "Ions H⁺ restants",
      "unit": "mmol",
      "expr": "H-C",
-     "digits": 0
+     "digits": 0,
+     "ar": "أيونات H⁺ المتبقية"
     }
    ],
    "bars": [
     {
      "id": "C",
      "label": "H⁺ consommés",
-     "max": 20
+     "max": 20,
+     "ar": "H⁺ المستهلكة"
     },
     {
      "id": "R",
      "label": "H⁺ restants",
-     "max": 20
+     "max": 20,
+     "ar": "H⁺ المتبقية"
     }
    ],
    "scene": {
@@ -374,7 +395,8 @@
     "id": "epuise",
     "type": "condition",
     "expr": "m == 1 && H - 2*min(F,H/2) == 0",
-    "text": "Avec du fer, règle les quantités pour que tous les ions H⁺ soient consommés.\nQue devient le pH de la solution ?"
+    "text": "Avec du fer, règle les quantités pour que tous les ions H⁺ soient consommés.\nQue devient le pH de la solution ?",
+    "ar": "مع الحديد، اضبط الكميات لتُستهلك كل أيونات H⁺.\nماذا يحدث لـ pH المحلول؟"
    },
    {
     "id": "cuivre",
@@ -383,20 +405,24 @@
     "values": [
      2
     ],
-    "text": "Remplace le fer par du cuivre.\nQue deviennent les quantités formées ?"
+    "text": "Remplace le fer par du cuivre.\nQue deviennent les quantités formées ?",
+    "ar": "عوّض الحديد بالنحاس.\nماذا يحدث للكميات المتكونة؟"
    },
    {
     "id": "defi",
     "type": "condition",
     "expr": "m == 1 && F == 5 && H == 6",
-    "text": "Défi : 5 mmol de fer et 6 mmol d'ions H⁺.\nCombien de fer est attaqué ?"
+    "text": "Défi : 5 mmol de fer et 6 mmol d'ions H⁺.\nCombien de fer est attaqué ?",
+    "ar": "تحدٍّ: 5 mmol من الحديد و 6 mmol من أيونات H⁺.\nكم من الحديد يتفاعل؟"
    }
   ],
   "required": [
    "epuise",
    "cuivre"
   ],
-  "note": "Recalculé à chaque mouvement : fer attaqué = le plus petit entre F et H ÷ 2 ; H⁺ consommés = 2 × fer attaqué. Quand les ions H⁺ disparaissent, la solution est moins acide : son pH monte."
+  "note": "Recalculé à chaque mouvement : fer attaqué = le plus petit entre F et H ÷ 2 ; H⁺ consommés = 2 × fer attaqué. Quand les ions H⁺ disparaissent, la solution est moins acide : son pH monte.",
+  "titleAr": "الحديد والحمض وأيونات H⁺",
+  "introAr": "Fe + 2 H⁺ → Fe²⁺ + H₂. ذرة حديد تستهلك أيونين H⁺ وتحرر جزيئة ثنائي الهيدروجين. الكميات بالميليمول (mmol)."
  },
  "rule": {
   "blocks": [
@@ -451,7 +477,8 @@
       "a+2",
       "additionne"
      ]
-    ]
+    ],
+    "ar": "Fe + 2 H⁺ → Fe²⁺ + H₂\nكم أيون H⁺ تستهلكه {a:0} ذرات حديد؟"
    },
    {
     "label": "Niveau 2",
@@ -478,7 +505,8 @@
       "H+2*a",
       "additionne"
      ]
-    ]
+    ],
+    "ar": "محلول يحتوي على {H:0} أيون H⁺ في البداية. تتفاعل {a:0} ذرات حديد حسب Fe + 2 H⁺ → Fe²⁺ + H₂.\nكم أيون H⁺ يتبقى؟"
    },
    {
     "label": "Niveau 3",
@@ -505,7 +533,8 @@
       "H",
       "h_tout"
      ]
-    ]
+    ],
+    "ar": "لدينا {F:0} mmol من الحديد و {H:0} mmol من أيونات H⁺. Fe + 2 H⁺ → Fe²⁺ + H₂.\nكم mmol من الحديد تتفاعل؟"
    }
   ]
  },

@@ -47,6 +47,7 @@ const LESSON = {
   experiment: {
     title: 'Le tube à essai',
     intro: "Choisis le métal et ce qu'il y a dans le tube, puis laisse passer les jours. La balance indique la masse gagnée par le clou ou la lame.",
+    introAr: 'اختر الفلز وما يوجد في الأنبوب، ثم دع الأيام تمر. يشير الميزان إلى الكتلة التي اكتسبها المسمار أو الصفيحة.',
     html: `<svg class="fig" viewBox="0 0 640 280" role="img" aria-label="Tube à essai contenant un clou">
       <rect x="250" y="20" width="140" height="230" rx="60" fill="none" stroke="var(--ink)" stroke-width="3"/>
       <rect id="water" x="253" y="150" width="134" height="97" rx="0" fill="var(--blue)" opacity=".25"/>
@@ -64,9 +65,9 @@ const LESSON = {
       <button class="b" data-k="sel" aria-pressed="false">Sel</button><button class="b" data-k="peint" aria-pressed="false">Peinture</button></div>
     <div class="ctl"><div><label for="J">Durée <span id="Jo"></span></label><input id="J" type="range" min="0" max="20" step="1" value="0"></div></div>`,
     missions: [
-      { id: 'rouille', text: 'Fer, air et eau : laisse passer au moins 10 jours. Que devient la masse ?' },
-      { id: 'sec', text: 'Fer avec de l’air mais sans eau, puis avec de l’eau mais sans air, au moins 10 jours chacun.' },
-      { id: 'alu', text: 'Mets l’aluminium dans l’air et l’eau pendant 20 jours. Compare avec le fer.' }
+      { id: 'rouille', text: 'Fer, air et eau : laisse passer au moins 10 jours. Que devient la masse ?', ar: 'حديد وهواء وماء: دع 10 أيام على الأقل تمر. ماذا يحدث للكتلة؟' },
+      { id: 'sec', text: 'Fer avec de l’air mais sans eau, puis avec de l’eau mais sans air, au moins 10 jours chacun.', ar: 'حديد مع الهواء وبدون ماء، ثم مع الماء وبدون هواء، 10 أيام على الأقل لكل منهما.' },
+      { id: 'alu', text: 'Mets l’aluminium dans l’air et l’eau pendant 20 jours. Compare avec le fer.', ar: 'ضع الألومنيوم في الهواء والماء لمدة 20 يوماً. قارن مع الحديد.' }
     ],
     required: ['rouille', 'sec'],
     note: "Modèle simplifié, recalculé à chaque changement. Fer : il gagne de la masse seulement avec le dioxygène ET l'eau, sans peinture ; le sel triple la vitesse ; la rouille poreuse laisse l'air atteindre le fer, donc la masse continue d'augmenter. Aluminium : une couche d'oxyde compacte se forme en un jour ou deux, puis plus rien.",
@@ -132,13 +133,13 @@ const LESSON = {
   exercises: {
     levels: [
       { label: 'Niveau 1', make(R) { const k = R.pick([1, 2, 4]), mf = 5.6 * k, mr = 8 * k;
-        return { q: `Un objet contenant ${R.nf(mf, 1)} g de fer rouille complètement et donne ${R.nf(mr, 1)} g de rouille.\nQuelle masse de dioxygène a-t-il fixée ?`, unit: 'g', ans: mr - mf, digits: 1,
+        return { q: `Un objet contenant ${R.nf(mf, 1)} g de fer rouille complètement et donne ${R.nf(mr, 1)} g de rouille.\nQuelle masse de dioxygène a-t-il fixée ?`, ar: `جسم يحتوي على ${R.nf(mf, 1)} g من الحديد صدئ كلياً وأعطى ${R.nf(mr, 1)} g من الصدأ.\nما كتلة ثنائي الأكسجين التي ثبّتها؟`, unit: 'g', ans: mr - mf, digits: 1,
           traps: [[mr + mf, 'somme_masse'], [mf, 'conservation']] }; } },
       { label: 'Niveau 2', make(R) { const k = R.pick([1, 2, 3]), ma = 2.7 * k, mo = 2.4 * k;
-        return { q: `${R.nf(ma, 1)} g d'aluminium réagissent avec ${R.nf(mo, 1)} g de dioxygène : 4 Al + 3 O₂ → 2 Al₂O₃.\nQuelle masse d'oxyde d'aluminium obtient-on ?`, unit: 'g', ans: ma + mo, digits: 1,
+        return { q: `${R.nf(ma, 1)} g d'aluminium réagissent avec ${R.nf(mo, 1)} g de dioxygène : 4 Al + 3 O₂ → 2 Al₂O₃.\nQuelle masse d'oxyde d'aluminium obtient-on ?`, ar: `${R.nf(ma, 1)} g من الألومنيوم تتفاعل مع ${R.nf(mo, 1)} g من ثنائي الأكسجين: 4 Al + 3 O₂ → 2 Al₂O₃.\nما كتلة أكسيد الألومنيوم المحصل عليها؟`, unit: 'g', ans: ma + mo, digits: 1,
           traps: [[ma, 'conservation'], [ma - mo, 'somme_masse']] }; } },
       { label: 'Niveau 3', make(R) { const g = R.pick([3, 6, 9, 12]);
-        return { q: `Quand le fer rouille, 7 g de fer fixent 3 g de dioxygène.\nUne grille a fixé ${g} g de dioxygène. Quelle masse de fer a rouillé ?`, unit: 'g', ans: g * 7 / 3, digits: 1,
+        return { q: `Quand le fer rouille, 7 g de fer fixent 3 g de dioxygène.\nUne grille a fixé ${g} g de dioxygène. Quelle masse de fer a rouillé ?`, ar: `حين يصدأ الحديد، تثبّت 7 g من الحديد 3 g من ثنائي الأكسجين.\nشبكة ثبّتت ${g} g من ثنائي الأكسجين. ما كتلة الحديد التي صدئت؟`, unit: 'g', ans: g * 7 / 3, digits: 1,
           traps: [[g * 3 / 7, 'proportion'], [g * 7, 'proportion']] }; } }
     ]
   },

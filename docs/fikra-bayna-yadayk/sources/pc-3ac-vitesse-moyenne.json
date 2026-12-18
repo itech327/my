@@ -202,7 +202,8 @@
      "max": 200,
      "step": 10,
      "value": 60,
-     "unit": "km"
+     "unit": "km",
+     "ar": "المسافة المقطوعة"
     },
     {
      "id": "t",
@@ -211,7 +212,8 @@
      "max": 240,
      "step": 15,
      "value": 60,
-     "unit": "min"
+     "unit": "min",
+     "ar": "مدة الرحلة"
     }
    ],
    "outputs": [
@@ -220,28 +222,32 @@
      "label": "Durée en heures",
      "expr": "t/60",
      "unit": "h",
-     "digits": 2
+     "digits": 2,
+     "ar": "المدة بالساعات"
     },
     {
      "id": "v",
      "label": "Vitesse moyenne",
      "expr": "d/th",
      "unit": "km/h",
-     "digits": 1
+     "digits": 1,
+     "ar": "السرعة المتوسطة"
     },
     {
      "id": "vms",
      "label": "Vitesse moyenne",
      "expr": "v/3.6",
      "unit": "m/s",
-     "digits": 1
+     "digits": 1,
+     "ar": "السرعة المتوسطة"
     }
    ],
    "bars": [
     {
      "id": "v",
      "label": "Vitesse (km/h)",
-     "max": 300
+     "max": 300,
+     "ar": "السرعة (km/h)"
     }
    ],
    "scene": {
@@ -374,7 +380,8 @@
      120
     ],
     "when": "t == 60",
-    "text": "Garde 60 min et passe la distance de 60 km à 120 km :\nque devient la vitesse ?"
+    "text": "Garde 60 min et passe la distance de 60 km à 120 km :\nque devient la vitesse ?",
+    "ar": "احتفظ بـ 60 min وانقل المسافة من 60 km إلى 120 km:\nماذا يحدث للسرعة؟"
    },
    {
     "id": "duree",
@@ -385,13 +392,15 @@
      120
     ],
     "when": "d == 120",
-    "text": "Garde 120 km et passe la durée de 60 min à 120 min :\nque devient la vitesse ?"
+    "text": "Garde 120 km et passe la durée de 60 min à 120 min :\nque devient la vitesse ?",
+    "ar": "احتفظ بـ 120 km وانقل المدة من 60 min إلى 120 min:\nماذا يحدث للسرعة؟"
    },
    {
     "id": "conv",
     "type": "condition",
     "expr": "d == 90 && t == 75",
-    "text": "Mets 90 km en 75 min : lis la vitesse en km/h et en m/s."
+    "text": "Mets 90 km en 75 min : lis la vitesse en km/h et en m/s.",
+    "ar": "ضع 90 km في 75 min: اقرأ السرعة بـ km/h وبـ m/s."
    }
   ],
   "required": [
@@ -399,7 +408,9 @@
    "duree",
    "conv"
   ],
-  "note": "v = d ÷ t avec t en heures, puis v en m/s = v en km/h ÷ 3,6."
+  "note": "v = d ÷ t avec t en heures, puis v en m/s = v en km/h ÷ 3,6.",
+  "titleAr": "طاولة القياس",
+  "introAr": "اختر المسافة المقطوعة والمدة. تُحسب السرعة المتوسطة بـ km/h ثم بـ m/s."
  },
  "rule": {
   "blocks": [
@@ -459,7 +470,8 @@
       "h/d",
       "inverse"
      ]
-    ]
+    ],
+    "ar": "مركبة تقطع {d:0} km في {h:0} h.\nاحسب سرعتها المتوسطة."
    },
    {
     "label": "Niveau 2",
@@ -482,7 +494,8 @@
       "v",
       "sans_conv"
      ]
-    ]
+    ],
+    "ar": "سيارة تسير بـ {v:0} km/h.\nعبّر عن سرعتها بـ m/s."
    },
    {
     "label": "Niveau 3",
@@ -509,7 +522,8 @@
       "d*t/60",
       "produit"
      ]
-    ]
+    ],
+    "ar": "عدّاء يقطع {d:0} km في {t:0} دقيقة.\nاحسب سرعته المتوسطة بـ km/h."
    }
   ]
  },

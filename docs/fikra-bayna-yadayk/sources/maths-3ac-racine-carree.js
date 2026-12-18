@@ -49,6 +49,7 @@ const LESSON = {
   experiment: {
     title: 'Le banc des carrés',
     intro: 'Choisis les aires a et b de deux carrés. Le troisième carré a pour aire a + b. Compare les côtés.',
+    introAr: 'اختر المساحتين a و b لمربعين. مساحة المربع الثالث a + b. قارن الأضلاع.',
     html: `<svg class="fig" id="sq" viewBox="0 0 540 230" role="img" aria-label="Deux carrés d'aires a et b, et un troisième carré d'aire a plus b">
       <line class="ink" x1="10" y1="200" x2="2000" y2="200" style="opacity:.4"/>
       <rect id="A" class="ink" fill="var(--card)" style="stroke:var(--blue)"/><rect id="B" class="ink" fill="var(--card)" style="stroke:var(--blue)"/>
@@ -66,9 +67,9 @@ const LESSON = {
       <div><label for="a">Aire a <span id="ao"></span></label><input id="a" type="range" min="0" max="50" step="1" value="4"></div>
       <div><label for="b">Aire b <span id="bo"></span></label><input id="b" type="range" min="0" max="50" step="1" value="9"></div></div>`,
     missions: [
-      { id: 'somme', text: 'Mets a = 9 et b = 16 : compare √a + √b et √(a + b).' },
-      { id: 'zero', text: 'Trouve un réglage où √a + √b est égal à √(a + b).' },
-      { id: 'produit', text: 'Trouve deux aires dont les racines ne sont pas entières, mais dont le produit a une racine entière (par exemple a = 2).' }
+      { id: 'somme', text: 'Mets a = 9 et b = 16 : compare √a + √b et √(a + b).', ar: 'ضع a = 9 و b = 16: قارن √a + √b و √(a + b).' },
+      { id: 'zero', text: 'Trouve un réglage où √a + √b est égal à √(a + b).', ar: 'جد ضبطاً يكون فيه √a + √b مساوياً لـ √(a + b).' },
+      { id: 'produit', text: 'Trouve deux aires dont les racines ne sont pas entières, mais dont le produit a une racine entière (par exemple a = 2).', ar: 'جد مساحتين جذراهما ليسا عددين صحيحين، لكن جذر جدائهما عدد صحيح (مثلاً a = 2).' }
     ],
     required: ['somme'],
     note: 'Côtés calculés à chaque mouvement : √a, √b et √(a + b). Les barres du bas comparent √a + √b (bleu) et √(a + b) (orange). Échelle : 1 m = 20 px.',
@@ -125,20 +126,20 @@ const LESSON = {
       { label: 'Niveau 1 · calculer', make(R) {
         let p = R.int(2, 9), q = R.int(2, 9); while (q === p) q = R.int(2, 9);
         const x = p * p, y = q * q;
-        return { q: `Calcule √${x} + √${y}.`, unit: '(nombre)', ans: p + q, digits: 2,
+        return { q: `Calcule √${x} + √${y}.`, ar: `احسب √${x} + √${y}.`, unit: '(nombre)', ans: p + q, digits: 2,
           traps: [[Math.sqrt(x + y), 'somme'], [(x + y) / 2, 'moitie']] }; } },
       { label: 'Niveau 2 · simplifier', make(R) {
         for (;;) {
           const a = R.int(2, 9), b = R.pick([2, 3, 5, 6, 7]);
           if (a === b) continue;
-          return { q: `Écris √${a * a * b} sous la forme a√b, avec b le plus petit possible.\nDonne a.`, unit: '(a)', ans: a, digits: 0,
+          return { q: `Écris √${a * a * b} sous la forme a√b, avec b le plus petit possible.\nDonne a.`, ar: `اكتب √${a * a * b} على شكل a√b، مع b أصغر ما يمكن.\nأعط a.`, unit: '(a)', ans: a, digits: 0,
             traps: [[a * a, 'simplif'], [b, 'partie']] };
         } } },
       { label: 'Niveau 3 · Pythagore', make(R) {
         for (;;) {
           const p = R.int(3, 12), q = R.int(3, 12), h = Math.sqrt(p * p + q * q);
           if (p === q) continue;
-          return { q: `Un triangle rectangle a des côtés de l'angle droit de ${p} cm et ${q} cm.\nCalcule la longueur de l'hypoténuse, arrondie au centième.`, unit: 'cm', ans: h, digits: 2,
+          return { q: `Un triangle rectangle a des côtés de l'angle droit de ${p} cm et ${q} cm.\nCalcule la longueur de l'hypoténuse, arrondie au centième.`, ar: `ضلعا الزاوية القائمة في مثلث قائم الزاوية هما ${p} cm و ${q} cm.\nاحسب طول الوتر، مقرّباً إلى جزء من مائة.`, unit: 'cm', ans: h, digits: 2,
             traps: [[p + q, 'somme'], [p * p + q * q, 'racine']] };
         } } }
     ]

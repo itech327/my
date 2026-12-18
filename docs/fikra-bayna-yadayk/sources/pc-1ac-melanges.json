@@ -231,7 +231,8 @@
      "min": 5,
      "max": 50,
      "step": 5,
-     "value": 20
+     "value": 20,
+     "ar": "كتلة الملح"
     },
     {
      "id": "me",
@@ -240,7 +241,8 @@
      "min": 100,
      "max": 400,
      "step": 50,
-     "value": 200
+     "value": 200,
+     "ar": "كتلة الماء"
     },
     {
      "id": "V",
@@ -249,7 +251,8 @@
      "min": 50,
      "max": 200,
      "step": 50,
-     "value": 100
+     "value": 100,
+     "ar": "حجم الزيت"
     }
    ],
    "outputs": [
@@ -258,33 +261,38 @@
      "label": "Masse de l'eau salée",
      "unit": "g",
      "expr": "ms+me",
-     "digits": 0
+     "digits": 0,
+     "ar": "كتلة الماء المالح"
     },
     {
      "id": "mh",
      "label": "Masse de l'huile",
      "unit": "g",
      "expr": "0.92*V",
-     "digits": 0
+     "digits": 0,
+     "ar": "كتلة الزيت"
     },
     {
      "id": "mV",
      "label": "Masse du même volume d'eau",
      "unit": "g",
      "expr": "1*V",
-     "digits": 0
+     "digits": 0,
+     "ar": "كتلة نفس الحجم من الماء"
     }
    ],
    "bars": [
     {
      "id": "mh",
      "label": "Huile",
-     "max": 200
+     "max": 200,
+     "ar": "الزيت"
     },
     {
      "id": "mV",
      "label": "Eau",
-     "max": 200
+     "max": 200,
+     "ar": "الماء"
     }
    ],
    "scene": {
@@ -434,7 +442,8 @@
      50
     ],
     "when": "me == 200",
-    "text": "Garde 200 g d'eau.\nDissous 10, 30 puis 50 g de sel : que fait la masse de l'eau salée ?"
+    "text": "Garde 200 g d'eau.\nDissous 10, 30 puis 50 g de sel : que fait la masse de l'eau salée ?",
+    "ar": "احتفظ بـ 200 g من الماء.\nأذب 10 ثم 30 ثم 50 g من الملح: ماذا يحدث لكتلة الماء المالح؟"
    },
    {
     "id": "huile",
@@ -445,20 +454,24 @@
      100,
      200
     ],
-    "text": "Prends 50, 100 puis 200 cm³.\nCompare la masse de l'huile et celle du même volume d'eau."
+    "text": "Prends 50, 100 puis 200 cm³.\nCompare la masse de l'huile et celle du même volume d'eau.",
+    "ar": "خذ 50 ثم 100 ثم 200 cm³.\nقارن كتلة الزيت بكتلة نفس الحجم من الماء."
    },
    {
     "id": "defi",
     "type": "condition",
     "expr": "M == 300",
-    "text": "Défi : trouve la masse de sel et la masse d'eau qui donnent 300 g d'eau salée.\nQuelle est la seule combinaison ?"
+    "text": "Défi : trouve la masse de sel et la masse d'eau qui donnent 300 g d'eau salée.\nQuelle est la seule combinaison ?",
+    "ar": "تحدٍّ: جد كتلة الملح وكتلة الماء اللتين تعطيان 300 g من الماء المالح.\nما التركيبة الوحيدة؟"
    }
   ],
   "required": [
    "conserve",
    "huile"
   ],
-  "note": "Les masses sont recalculées à chaque mouvement."
+  "note": "Les masses sont recalculées à chaque mouvement.",
+  "titleAr": "نذيب ونزن",
+  "introAr": "تذيب الملح في الماء: يعطي الميزان كتلة الماء المالح. على اليمين، تقارن 1 cm³ من الزيت و1 cm³ من الماء."
  },
  "rule": {
   "blocks": [
@@ -517,7 +530,8 @@
       "e-s",
       "soustrait"
      ]
-    ]
+    ],
+    "ar": "نذيب {s:0} g من الملح في {e:0} g من الماء.\nما كتلة الماء المالح بـ g؟"
    },
    {
     "label": "Niveau 2",
@@ -548,7 +562,8 @@
       "M",
       "masse_totale"
      ]
-    ]
+    ],
+    "ar": "شراب كتلته {M:0} g ويحتوي على {e:0} g من الماء.\nما كتلة السكر المذاب بـ g؟"
    },
    {
     "label": "Niveau 3",
@@ -571,7 +586,8 @@
       "V",
       "oublie_rho"
      ]
-    ]
+    ],
+    "ar": "الكتلة الحجمية للزيت 0,92 g/cm³.\nما كتلة {V:0} cm³ من الزيت بـ g؟"
    }
   ]
  },

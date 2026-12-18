@@ -122,7 +122,8 @@
      "min": 1,
      "max": 10,
      "step": 1,
-     "value": 2
+     "value": 2,
+     "ar": "تلاميذ أجابوا 1 h"
     },
     {
      "id": "n2",
@@ -130,7 +131,8 @@
      "min": 1,
      "max": 10,
      "step": 1,
-     "value": 5
+     "value": 5,
+     "ar": "تلاميذ أجابوا 2 h"
     },
     {
      "id": "n3",
@@ -138,7 +140,8 @@
      "min": 1,
      "max": 10,
      "step": 1,
-     "value": 8
+     "value": 8,
+     "ar": "تلاميذ أجابوا 3 h"
     },
     {
      "id": "n4",
@@ -146,7 +149,8 @@
      "min": 1,
      "max": 10,
      "step": 1,
-     "value": 5
+     "value": 5,
+     "ar": "تلاميذ أجابوا 6 h"
     }
    ],
    "outputs": [
@@ -154,35 +158,40 @@
      "id": "N",
      "label": "Effectif total",
      "expr": "n1+n2+n3+n4",
-     "digits": 0
+     "digits": 0,
+     "ar": "الحصيص الإجمالي"
     },
     {
      "id": "S",
      "label": "Somme des heures",
      "unit": "h",
      "expr": "1*n1+2*n2+3*n3+6*n4",
-     "digits": 0
+     "digits": 0,
+     "ar": "مجموع الساعات"
     },
     {
      "id": "M",
      "label": "Moyenne",
      "unit": "h",
      "expr": "(1*n1+2*n2+3*n3+6*n4)/(n1+n2+n3+n4)",
-     "digits": 2
+     "digits": 2,
+     "ar": "المعدل"
     },
     {
      "id": "Y",
      "label": "Calcul de Yassine (piège)",
      "unit": "h",
      "expr": "(1+2+3+6)/4",
-     "digits": 2
+     "digits": 2,
+     "ar": "حساب ياسين (فخ)"
     }
    ],
    "bars": [
     {
      "id": "M",
      "label": "Moyenne, sur une échelle de 0 à 6 h",
-     "max": 6
+     "max": 6,
+     "ar": "المعدل، على سلم من 0 إلى 6 h"
     }
    ],
    "scene": {
@@ -358,7 +367,8 @@
     "id": "egaux",
     "type": "condition",
     "expr": "n1 == n2 && n2 == n3 && n3 == n4",
-    "text": "Donne le même effectif aux quatre réponses. Compare la moyenne au calcul de Yassine."
+    "text": "Donne le même effectif aux quatre réponses. Compare la moyenne au calcul de Yassine.",
+    "ar": "أعط نفس الحصيص للأجوبة الأربعة. قارن المعدل بحساب ياسين."
    },
    {
     "id": "six",
@@ -369,20 +379,24 @@
      5,
      10
     ],
-    "text": "Change seulement le nombre d'élèves qui répondent 6 h : 1, 5 puis 10.\nQue fait la moyenne ?"
+    "text": "Change seulement le nombre d'élèves qui répondent 6 h : 1, 5 puis 10.\nQue fait la moyenne ?",
+    "ar": "غيّر فقط عدد التلاميذ الذين أجابوا 6 h: 1 ثم 5 ثم 10.\nماذا يحدث للمعدل؟"
    },
    {
     "id": "deux",
     "type": "condition",
     "expr": "abs(M - 2) < 0.001",
-    "text": "Défi : trouve des effectifs qui donnent une moyenne de 2 h exactement."
+    "text": "Défi : trouve des effectifs qui donnent une moyenne de 2 h exactement.",
+    "ar": "تحدٍّ: جد حصيصات تعطي معدلاً قدره 2 h تماماً."
    }
   ],
   "required": [
    "egaux",
    "six"
   ],
-  "note": "Moyenne = (1 × n₁ + 2 × n₂ + 3 × n₃ + 6 × n₄) ÷ (n₁ + n₂ + n₃ + n₄), recalculée à chaque mouvement. Le calcul de Yassine ne change jamais : il ignore les effectifs."
+  "note": "Moyenne = (1 × n₁ + 2 × n₂ + 3 × n₃ + 6 × n₄) ÷ (n₁ + n₂ + n₃ + n₄), recalculée à chaque mouvement. Le calcul de Yassine ne change jamais : il ignore les effectifs.",
+  "titleAr": "جدول الحصيصات",
+  "introAr": "غيّر عدد التلاميذ (الحصيص) لكل جواب. الآلة تحسب الحصيص الإجمالي، ومجموع ساعات كل التلاميذ، والمعدل."
  },
  "rule": {
   "blocks": [
@@ -450,7 +464,8 @@
       "(a*v1+b*v2)/2",
       "divise_valeurs"
      ]
-    ]
+    ],
+    "ar": "في مجموعة، حصل {a:0} تلاميذ على {v1:0} وحصل {b:0} تلاميذ على {v2:0}.\nما معدل نقط المجموعة؟"
    },
    {
     "label": "Niveau 2",
@@ -485,7 +500,8 @@
       "(b+2*c+3*d)/4",
       "divise_valeurs"
      ]
-    ]
+    ],
+    "ar": "أهداف فريق الحي خلال موسم: 0 هدف في {a:0} مباريات، وهدف واحد في {b:0} مباريات، وهدفان في {c:0} مباريات، و3 أهداف في {d:0} مباريات.\nما متوسط عدد الأهداف في المباراة؟"
    },
    {
     "label": "Niveau 3",
@@ -524,7 +540,8 @@
       "3*m-x-y-z",
       "inverse_moy"
      ]
-    ]
+    ],
+    "ar": "معدل أربع نقط هو {m:2}. ثلاث منها هي {x:0} و {y:0} و {z:0}.\nما النقطة الرابعة؟"
    }
   ]
  },

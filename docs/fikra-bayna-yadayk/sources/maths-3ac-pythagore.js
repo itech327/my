@@ -49,6 +49,7 @@ const LESSON = {
   experiment: {
     title: 'Les trois carrés',
     intro: "Sur chaque côté du triangle, on construit un carré. Change les côtés et l'angle en A, puis compare les aires.",
+    introAr: 'على كل ضلع من أضلاع المثلث، نبني مربعاً. غيّر الضلعين والزاوية في A، ثم قارن المساحات.',
     html: `<svg class="fig" id="py" viewBox="0 0 640 560" role="img" aria-label="Triangle ABC et les carrés construits sur ses côtés">
       <polygon id="sAB" fill="var(--blue)" fill-opacity=".16" stroke="var(--blue)" stroke-width="2"/>
       <polygon id="sAC" fill="var(--glow)" fill-opacity=".2" stroke="var(--glow)" stroke-width="2"/>
@@ -83,10 +84,10 @@ const LESSON = {
       <div><label for="t2">Côté 2 <span id="o2"></span></label><input id="t2" type="range" min="1" max="15" step="1" value="7"></div>
       <div><label for="t3">Côté 3 <span id="o3"></span></label><input id="t3" type="range" min="1" max="15" step="1" value="9"></div></div>`,
     missions: [
-      { id: 'droit', text: 'Avec un angle droit en A, compare AB² + AC² et BC² pour deux triangles différents.' },
-      { id: 'pasdroit', text: "Change l'angle en A :\nl'égalité tient-elle encore ?" },
-      { id: 'trois', text: 'Trouve le triangle rectangle où AB = 3 cm, AC = 4 cm.\nCombien mesure BC ?' },
-      { id: 'recip', text: 'Avec le testeur, trouve un triangle rectangle autre que 3, 4, 5, et un triangle qui ne l’est pas.' }
+      { id: 'droit', text: 'Avec un angle droit en A, compare AB² + AC² et BC² pour deux triangles différents.', ar: 'مع زاوية قائمة في A، قارن AB² + AC² و BC² لمثلثين مختلفين.' },
+      { id: 'pasdroit', text: "Change l'angle en A :\nl'égalité tient-elle encore ?", ar: 'غيّر الزاوية في A:\nهل تبقى المساواة صحيحة؟' },
+      { id: 'trois', text: 'Trouve le triangle rectangle où AB = 3 cm, AC = 4 cm.\nCombien mesure BC ?', ar: 'جد المثلث القائم الزاوية حيث AB = 3 cm و AC = 4 cm.\nكم يقيس BC؟' },
+      { id: 'recip', text: 'Avec le testeur, trouve un triangle rectangle autre que 3, 4, 5, et un triangle qui ne l’est pas.', ar: 'بالمختبِر، جد مثلثاً قائم الزاوية غير 3 و 4 و 5، ومثلثاً غير قائم.' }
     ],
     required: ['droit'],
     note: "BC² est calculé à partir des coordonnées des sommets à chaque mouvement. Les aires sont en cm².",
@@ -186,18 +187,18 @@ const LESSON = {
   exercises: {
     levels: [
       { label: 'Niveau 1', make(R) { const [a, b, c] = R.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [12, 16, 20], [7, 24, 25], [15, 20, 25]]);
-        return { q: `Le triangle ABC est rectangle en A, avec AB = ${a} cm et AC = ${b} cm.\nCalcule BC.`, unit: 'cm', ans: c, digits: 1,
+        return { q: `Le triangle ABC est rectangle en A, avec AB = ${a} cm et AC = ${b} cm.\nCalcule BC.`, ar: `المثلث ABC قائم الزاوية في A، مع AB = ${a} cm و AC = ${b} cm.\nاحسب BC.`, unit: 'cm', ans: c, digits: 1,
           traps: [[a + b, 'somme'], [c * c, 'oubliracine'], [2 * a + 2 * b, 'double']] }; } },
       { label: 'Niveau 2', make(R) { const [a, b, c] = R.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [12, 16, 20], [7, 24, 25]]);
         const [g, x] = R.pick([[a, b], [b, a]]);
-        return { q: `Le triangle ABC est rectangle en A, avec BC = ${c} cm et AB = ${g} cm.\nCalcule AC.`, unit: 'cm', ans: x, digits: 1,
+        return { q: `Le triangle ABC est rectangle en A, avec BC = ${c} cm et AB = ${g} cm.\nCalcule AC.`, ar: `المثلث ABC قائم الزاوية في A، مع BC = ${c} cm و AB = ${g} cm.\nاحسب AC.`, unit: 'cm', ans: x, digits: 1,
           traps: [[Math.sqrt(c * c + g * g), 'hypotenuse'], [c - g, 'soustraction'], [c * c - g * g, 'oubliracine']] }; } },
       { label: 'Niveau 3', make(R) { const a = R.int(3, 12), b = R.int(3, 12), c = Math.round(Math.sqrt(a * a + b * b) * 10) / 10;
-        return { q: `Le triangle ABC est rectangle en A, avec AB = ${a} cm et AC = ${b} cm.\nCalcule BC à la calculatrice, arrondi au dixième.`, unit: 'cm', ans: c, digits: 1,
+        return { q: `Le triangle ABC est rectangle en A, avec AB = ${a} cm et AC = ${b} cm.\nCalcule BC à la calculatrice, arrondi au dixième.`, ar: `المثلث ABC قائم الزاوية في A، مع AB = ${a} cm و AC = ${b} cm.\nاحسب BC بالآلة الحاسبة، مقرّباً إلى العُشر.`, unit: 'cm', ans: c, digits: 1,
           traps: [[a + b, 'somme'], [a * a + b * b, 'oubliracine'], [2 * a + 2 * b, 'double']] }; } },
       { label: 'Réciproque', make(R) { const [a, b, c] = R.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [12, 16, 20]]);
         const t = [a, b, c + R.pick([0, 0, 1, -1])], v = [...t].sort((x, y) => x - y), [p, q, L] = v, show = R.pick([[t[0], t[2], t[1]], [t[2], t[0], t[1]], [t[1], t[2], t[0]]]);
-        return { q: `Les côtés d'un triangle mesurent ${show[0]} cm, ${show[1]} cm et ${show[2]} cm.\nCalcule (plus grand côté)² − (somme des carrés des deux autres). Le triangle est rectangle si tu trouves 0.`, unit: 'cm²', ans: L * L - p * p - q * q, digits: 0,
+        return { q: `Les côtés d'un triangle mesurent ${show[0]} cm, ${show[1]} cm et ${show[2]} cm.\nCalcule (plus grand côté)² − (somme des carrés des deux autres). Le triangle est rectangle si tu trouves 0.`, ar: `أضلاع مثلث تقيس ${show[0]} cm و ${show[1]} cm و ${show[2]} cm.\nاحسب (الضلع الأكبر)² − (مجموع مربعي الضلعين الآخرين). يكون المثلث قائماً إذا وجدت 0.`, unit: 'cm²', ans: L * L - p * p - q * q, digits: 0,
           traps: [[L - p - q, 'somme'], [p * p - q * q - L * L, 'plusgrand']] }; } }
     ]
   },

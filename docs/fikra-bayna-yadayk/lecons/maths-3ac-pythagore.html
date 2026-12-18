@@ -40,7 +40,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .opts button:disabled{cursor:default}
 .q{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
 /* a "\n" in a lesson text puts the data and the question on separate lines */
-#m1>p,.q p,#exq,.missions li{white-space:pre-line}
+#m1>p,.q p,#exq,#exqa,.missions li{white-space:pre-line}
 .q:first-child{border-top:0;margin-top:0;padding-top:0}
 .fig{width:100%;display:block}
 .ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -152,6 +152,7 @@ const LESSON = {
   experiment: {
     title: 'Les trois carrés',
     intro: "Sur chaque côté du triangle, on construit un carré. Change les côtés et l'angle en A, puis compare les aires.",
+    introAr: 'على كل ضلع من أضلاع المثلث، نبني مربعاً. غيّر الضلعين والزاوية في A، ثم قارن المساحات.',
     html: `<svg class="fig" id="py" viewBox="0 0 640 560" role="img" aria-label="Triangle ABC et les carrés construits sur ses côtés">
       <polygon id="sAB" fill="var(--blue)" fill-opacity=".16" stroke="var(--blue)" stroke-width="2"/>
       <polygon id="sAC" fill="var(--glow)" fill-opacity=".2" stroke="var(--glow)" stroke-width="2"/>
@@ -186,10 +187,10 @@ const LESSON = {
       <div><label for="t2">Côté 2 <span id="o2"></span></label><input id="t2" type="range" min="1" max="15" step="1" value="7"></div>
       <div><label for="t3">Côté 3 <span id="o3"></span></label><input id="t3" type="range" min="1" max="15" step="1" value="9"></div></div>`,
     missions: [
-      { id: 'droit', text: 'Avec un angle droit en A, compare AB² + AC² et BC² pour deux triangles différents.' },
-      { id: 'pasdroit', text: "Change l'angle en A :\nl'égalité tient-elle encore ?" },
-      { id: 'trois', text: 'Trouve le triangle rectangle où AB = 3 cm, AC = 4 cm.\nCombien mesure BC ?' },
-      { id: 'recip', text: 'Avec le testeur, trouve un triangle rectangle autre que 3, 4, 5, et un triangle qui ne l’est pas.' }
+      { id: 'droit', text: 'Avec un angle droit en A, compare AB² + AC² et BC² pour deux triangles différents.', ar: 'مع زاوية قائمة في A، قارن AB² + AC² و BC² لمثلثين مختلفين.' },
+      { id: 'pasdroit', text: "Change l'angle en A :\nl'égalité tient-elle encore ?", ar: 'غيّر الزاوية في A:\nهل تبقى المساواة صحيحة؟' },
+      { id: 'trois', text: 'Trouve le triangle rectangle où AB = 3 cm, AC = 4 cm.\nCombien mesure BC ?', ar: 'جد المثلث القائم الزاوية حيث AB = 3 cm و AC = 4 cm.\nكم يقيس BC؟' },
+      { id: 'recip', text: 'Avec le testeur, trouve un triangle rectangle autre que 3, 4, 5, et un triangle qui ne l’est pas.', ar: 'بالمختبِر، جد مثلثاً قائم الزاوية غير 3 و 4 و 5، ومثلثاً غير قائم.' }
     ],
     required: ['droit'],
     note: "BC² est calculé à partir des coordonnées des sommets à chaque mouvement. Les aires sont en cm².",
@@ -289,18 +290,18 @@ const LESSON = {
   exercises: {
     levels: [
       { label: 'Niveau 1', make(R) { const [a, b, c] = R.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [12, 16, 20], [7, 24, 25], [15, 20, 25]]);
-        return { q: `Le triangle ABC est rectangle en A, avec AB = ${a} cm et AC = ${b} cm.\nCalcule BC.`, unit: 'cm', ans: c, digits: 1,
+        return { q: `Le triangle ABC est rectangle en A, avec AB = ${a} cm et AC = ${b} cm.\nCalcule BC.`, ar: `المثلث ABC قائم الزاوية في A، مع AB = ${a} cm و AC = ${b} cm.\nاحسب BC.`, unit: 'cm', ans: c, digits: 1,
           traps: [[a + b, 'somme'], [c * c, 'oubliracine'], [2 * a + 2 * b, 'double']] }; } },
       { label: 'Niveau 2', make(R) { const [a, b, c] = R.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [12, 16, 20], [7, 24, 25]]);
         const [g, x] = R.pick([[a, b], [b, a]]);
-        return { q: `Le triangle ABC est rectangle en A, avec BC = ${c} cm et AB = ${g} cm.\nCalcule AC.`, unit: 'cm', ans: x, digits: 1,
+        return { q: `Le triangle ABC est rectangle en A, avec BC = ${c} cm et AB = ${g} cm.\nCalcule AC.`, ar: `المثلث ABC قائم الزاوية في A، مع BC = ${c} cm و AB = ${g} cm.\nاحسب AC.`, unit: 'cm', ans: x, digits: 1,
           traps: [[Math.sqrt(c * c + g * g), 'hypotenuse'], [c - g, 'soustraction'], [c * c - g * g, 'oubliracine']] }; } },
       { label: 'Niveau 3', make(R) { const a = R.int(3, 12), b = R.int(3, 12), c = Math.round(Math.sqrt(a * a + b * b) * 10) / 10;
-        return { q: `Le triangle ABC est rectangle en A, avec AB = ${a} cm et AC = ${b} cm.\nCalcule BC à la calculatrice, arrondi au dixième.`, unit: 'cm', ans: c, digits: 1,
+        return { q: `Le triangle ABC est rectangle en A, avec AB = ${a} cm et AC = ${b} cm.\nCalcule BC à la calculatrice, arrondi au dixième.`, ar: `المثلث ABC قائم الزاوية في A، مع AB = ${a} cm و AC = ${b} cm.\nاحسب BC بالآلة الحاسبة، مقرّباً إلى العُشر.`, unit: 'cm', ans: c, digits: 1,
           traps: [[a + b, 'somme'], [a * a + b * b, 'oubliracine'], [2 * a + 2 * b, 'double']] }; } },
       { label: 'Réciproque', make(R) { const [a, b, c] = R.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [12, 16, 20]]);
         const t = [a, b, c + R.pick([0, 0, 1, -1])], v = [...t].sort((x, y) => x - y), [p, q, L] = v, show = R.pick([[t[0], t[2], t[1]], [t[2], t[0], t[1]], [t[1], t[2], t[0]]]);
-        return { q: `Les côtés d'un triangle mesurent ${show[0]} cm, ${show[1]} cm et ${show[2]} cm.\nCalcule (plus grand côté)² − (somme des carrés des deux autres). Le triangle est rectangle si tu trouves 0.`, unit: 'cm²', ans: L * L - p * p - q * q, digits: 0,
+        return { q: `Les côtés d'un triangle mesurent ${show[0]} cm, ${show[1]} cm et ${show[2]} cm.\nCalcule (plus grand côté)² − (somme des carrés des deux autres). Le triangle est rectangle si tu trouves 0.`, ar: `أضلاع مثلث تقيس ${show[0]} cm و ${show[1]} cm و ${show[2]} cm.\nاحسب (الضلع الأكبر)² − (مجموع مربعي الضلعين الآخرين). يكون المثلث قائماً إذا وجدت 0.`, unit: 'cm²', ans: L * L - p * p - q * q, digits: 0,
           traps: [[L - p - q, 'somme'], [p * p - q * q - L * L, 'plusgrand']] }; } }
     ]
   },
@@ -324,7 +325,10 @@ const L = LESSON, $ = s => document.querySelector(s), $$ = s => [...document.que
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const nf = (x, d = 1) => Number(x).toLocaleString('fr-FR', { maximumFractionDigits: d });
 // Arabic text: keep each Latin or numeric expression left-to-right and on one line (returns HTML)
-const iso = t => String(t).replace(/[A-Za-z0-9√(−α][A-Za-z0-9'/²³·=+\-−×÷√,.();°α ]*[A-Za-z0-9'²³)°α]/g, m => `<bdi dir="ltr" class="lt">${m}</bdi>`);
+const iso = t => { /* Latin runs go into an LTR isolate; works on escaped text, < and > included */
+  const raw = String(t).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&'); let out = '', i = 0;
+  raw.replace(/[A-Za-z0-9√(−αδπρΩ][A-Za-z0-9'/²³¹⁰-⁹⁺⁻₀-₉·=+\-−×÷√,.();°αδπρΩ∥→≈≤≥<>≠ ]*[A-Za-z0-9'²³¹⁰-⁹⁺⁻₀-₉)°αδπρΩ]/g, (m, at) => { out += esc(raw.slice(i, at)) + `<bdi dir="ltr" class="lt">${esc(m)}</bdi>`; i = at + m.length; return m; });
+  return out + esc(raw.slice(i)); };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const R = { int: (a, b, st = 1) => a + st * Math.floor(Math.random() * ((b - a) / st + 1)), pick: a => a[Math.floor(Math.random() * a.length)], nf };
 const MIS = L.misconceptions || {};
@@ -399,8 +403,8 @@ function render() {
   <section class="moment" id="m2" hidden><div class="num">2 · Je prédis</div><h2>Avant toute explication, choisis</h2>
     <p class="note">Il n'y a pas de piège : ta prédiction sert à voir ce que tu penses maintenant.</p>${qBlock(L.predict, 'p')}
     <div class="row"><button class="b primary" data-next="3" id="next2" disabled>Je teste</button></div></section>
-  <section class="moment" id="m3" hidden><div class="num">3 · Je teste</div><h2>${x.title}</h2><p>${x.intro || ''}</p><div id="exp">${x.html}</div>
-    <h3>Mes missions</h3><ul class="missions">${x.missions.map(mi => `<li data-m="${mi.id}">${mi.text}</li>`).join('')}</ul>
+  <section class="moment" id="m3" hidden><div class="num">3 · Je teste</div><h2>${x.title}</h2>${x.titleAr ? `<p class="ar">${iso(esc(x.titleAr))}</p>` : ''}<p>${x.intro || ''}</p>${x.introAr ? `<p class="ar">${iso(esc(x.introAr))}</p>` : ''}<div id="exp">${x.html}</div>
+    <h3>Mes missions <span class="ar" style="display:inline;font-size:16px">${iso('مهامي')}</span></h3><ul class="missions">${x.missions.map(mi => `<li data-m="${mi.id}">${mi.text}${mi.ar ? `<span class="ar" style="display:block">${iso(esc(mi.ar))}</span>` : ''}</li>`).join('')}</ul>
     ${x.note ? `<p class="note">${x.note}</p>` : ''}
     <div class="row"><button class="b primary" data-next="4" id="next3" disabled>J'ai observé, je nomme la règle</button><span class="note" id="next3n">Termine les missions marquées comme nécessaires.</span></div></section>
   <section class="moment" id="m4" hidden><div class="num">4 · Je nomme la règle</div><h2>La règle</h2>
@@ -414,7 +418,7 @@ function render() {
   <section class="moment" id="m6" hidden><div class="num">6 · Je m'entraîne</div><h2>Exercices sans fin</h2>
     <p class="ar">${iso('كل تمرين جديد بأعداد مختلفة.')}</p>
     <div class="seg" id="lv">${L.exercises.levels.map((lv, i) => `<button data-l="${i}" class="${i ? '' : 'on'}">${lv.label}</button>`).join('')}</div>
-    <div class="ex"><p id="exq"></p><div class="row"><input id="exa" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span id="exu" class="hand" style="font-size:20px"></span><button class="b" id="exc">Vérifier</button><button class="b" id="exn">Nouvel exercice</button></div><div class="fb" id="exf" aria-live="polite"></div></div>
+    <div class="ex"><p id="exq"></p><p id="exqa" class="ar" hidden></p><div class="row"><input id="exa" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span id="exu" class="hand" style="font-size:20px"></span><button class="b" id="exc">Vérifier</button><button class="b" id="exn">Nouvel exercice</button></div><div class="fb" id="exf" aria-live="polite"></div></div>
     <p class="note" id="exs"></p>
     <div class="row"><button class="b primary" data-next="7">Je vérifie ce que j'ai compris</button></div></section>
   <section class="moment" id="m7" hidden><div class="num">7 · Je vérifie</div><h2>Pour finir</h2>${qBlock(L.check, 'c')}
@@ -476,7 +480,7 @@ function done(id) {
 /* exercises */
 function newEx() {
   const lv = L.exercises.levels[S.lvl]; S.cur = lv.make(R);
-  $('#exq').textContent = S.cur.q; $('#exu').textContent = S.cur.unit; $('#exa').value = ''; $('#exf').textContent = ''; $('#exf').className = 'fb'; $('#exc').disabled = false;
+  $('#exq').textContent = S.cur.q; $('#exqa').hidden = !S.cur.ar; $('#exqa').innerHTML = S.cur.ar ? iso(esc(S.cur.ar)) : ''; $('#exu').textContent = S.cur.unit; $('#exa').value = ''; $('#exf').textContent = ''; $('#exf').className = 'fb'; $('#exc').disabled = false;
 }
 function checkEx() {
   const x = parseFloat($('#exa').value.replace(/[\s ]/g, '').replace(',', '.')), c = S.cur;

@@ -229,7 +229,8 @@
      "min": 1,
      "max": 6,
      "step": 1,
-     "value": 2
+     "value": 2,
+     "ar": "الأجزاء المأكولة n (على الأكثر d)"
     },
     {
      "id": "d",
@@ -237,7 +238,8 @@
      "min": 2,
      "max": 8,
      "step": 1,
-     "value": 4
+     "value": 4,
+     "ar": "عدد الأجزاء كلها d"
     },
     {
      "id": "k",
@@ -245,7 +247,8 @@
      "min": 1,
      "max": 4,
      "step": 1,
-     "value": 1
+     "value": 1,
+     "ar": "كل جزء مقطوع إلى"
     }
    ],
    "outputs": [
@@ -253,27 +256,31 @@
      "id": "N",
      "label": "Nouveau numérateur",
      "expr": "min(n, d)*k",
-     "digits": 0
+     "digits": 0,
+     "ar": "البسط الجديد"
     },
     {
      "id": "D",
      "label": "Nouveau dénominateur d × k",
      "expr": "d*k",
-     "digits": 0
+     "digits": 0,
+     "ar": "المقام الجديد d × k"
     },
     {
      "id": "part",
      "label": "Part du msemen",
      "unit": "%",
      "expr": "100*min(n, d)/d",
-     "digits": 1
+     "digits": 1,
+     "ar": "نصيب المسمن"
     }
    ],
    "bars": [
     {
      "id": "part",
      "label": "Part mangée, sur 100 %",
-     "max": 100
+     "max": 100,
+     "ar": "الجزء المأكول من 100 %"
     }
    ],
    "scene": {
@@ -394,26 +401,31 @@
      4
     ],
     "when": "n == 1 && d == 2",
-    "text": "Avec 1/2, coupe chaque part en 1, puis 2, puis 4 morceaux.\nLa fraction s'écrit autrement : la part mangée change-t-elle ?"
+    "text": "Avec 1/2, coupe chaque part en 1, puis 2, puis 4 morceaux.\nLa fraction s'écrit autrement : la part mangée change-t-elle ?",
+    "ar": "مع 1/2، اقطع كل جزء إلى 1 ثم 2 ثم 4 قطع.\nالكسر يُكتب بشكل آخر: هل يتغير الجزء المأكول؟"
    },
    {
     "id": "nora",
     "type": "condition",
     "expr": "n == 2 && d == 4 && k == 2",
-    "text": "Mets 2/4 (Adam), puis coupe chaque part en 2.\nRetrouves-tu la fraction de Nora ?"
+    "text": "Mets 2/4 (Adam), puis coupe chaque part en 2.\nRetrouves-tu la fraction de Nora ?",
+    "ar": "ضع 2/4 (آدم)، ثم اقطع كل جزء إلى اثنين.\nهل تجد كسر نورة؟"
    },
    {
     "id": "piege",
     "type": "condition",
     "expr": "n == 3 && d == 4",
-    "text": "Mets 3/4, la fraction obtenue en ajoutant 1 en haut et en bas de 2/3.\nSa part est-elle la même que celle de 2/3 ?"
+    "text": "Mets 3/4, la fraction obtenue en ajoutant 1 en haut et en bas de 2/3.\nSa part est-elle la même que celle de 2/3 ?",
+    "ar": "ضع 3/4، وهو الكسر الناتج عن إضافة 1 إلى البسط والمقام في 2/3.\nهل نصيبه هو نفس نصيب 2/3؟"
    }
   ],
   "required": [
    "coupe",
    "nora"
   ],
-  "note": "La part du msemen est n ÷ d, recalculée à chaque mouvement. Couper chaque part en k multiplie le nombre de parts mangées et le nombre de parts en tout par k : la part ne change pas. Si n dépasse d, on garde n = d : on ne mange pas plus qu'un msemen."
+  "note": "La part du msemen est n ÷ d, recalculée à chaque mouvement. Couper chaque part en k multiplie le nombre de parts mangées et le nombre de parts en tout par k : la part ne change pas. Si n dépasse d, on garde n = d : on ne mange pas plus qu'un msemen.",
+  "titleAr": "المسمن مقطوع بطريقة أخرى",
+  "introAr": "اختر كسراً n/d، ثم اقطع كل جزء إلى k قطع. الشريط يبيّن الجزء المأكول، والكسر الجديد يُحسب مع كل حركة."
  },
  "rule": {
   "blocks": [
@@ -481,7 +493,8 @@
       "n",
       "un_seul"
      ]
-    ]
+    ],
+    "ar": "أتمم: {n:0}/{d:0} = ?/{D:0}\nاكتب البسط الناقص."
    },
    {
     "label": "Niveau 2",
@@ -516,7 +529,8 @@
       "d",
       "un_seul"
      ]
-    ]
+    ],
+    "ar": "أتمم: {n:0}/{d:0} = {N:0}/?\nاكتب المقام الناقص."
    },
    {
     "label": "Niveau 3",
@@ -555,7 +569,8 @@
       "D",
       "un_seul"
      ]
-    ]
+    ],
+    "ar": "اختزل الكسر {N:0}/{D:0} إلى أقصى حد.\nاكتب المقام الجديد."
    }
   ]
  },

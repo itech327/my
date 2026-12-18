@@ -49,6 +49,7 @@ const LESSON = {
   experiment: {
     title: 'Un globule rouge le long d’une alvéole',
     intro: "Déplace le globule rouge dans le capillaire, de l'entrée (à gauche) à la sortie (à droite), ou fais circuler le sang. Les quantités de gaz sont données pour 100 mL de sang.",
+    introAr: 'حرّك الكرية الحمراء في الشعيرة الدموية، من المدخل (يساراً) إلى المخرج (يميناً)، أو اجعل الدم يدور. كميات الغازات معطاة لكل 100 mL من الدم.',
     html: `<svg class="fig" viewBox="0 0 640 300" role="img" aria-label="Alvéole pulmonaire et capillaire sanguin ; un globule rouge le parcourt">
       <path class="ink" d="M262 70 C250 40 220 20 170 14" style="stroke-width:22;stroke:var(--line);fill:none;stroke-linecap:round"/>
       <path class="ink" d="M262 70 C250 40 220 20 170 14" style="fill:none;stroke-width:1.5"/>
@@ -73,9 +74,9 @@ const LESSON = {
       <div><label for="E">Épaisseur de la paroi (APPRO) <span id="Eo"></span></label><input id="E" type="range" min="1" max="4" step="1" value="1"></div></div>
     <div class="row"><button class="b primary" id="go">Faire circuler le sang</button></div>`,
     missions: [
-      { id: 'entree', text: "Paroi normale : place le globule à l'entrée du capillaire et note ses quantités de O₂ et de CO₂." },
-      { id: 'sortie', text: 'Paroi normale : place-le à la sortie. Qu’a-t-il gagné, qu’a-t-il perdu ? Garde-t-il du CO₂ ?' },
-      { id: 'paroi', text: 'Rends la paroi 3 ou 4 fois plus épaisse et regarde ce que contient le sang à la sortie.' }
+      { id: 'entree', text: "Paroi normale : place le globule à l'entrée du capillaire et note ses quantités de O₂ et de CO₂.", ar: 'جدار عادي: ضع الكرية عند مدخل الشعيرة وسجّل كميتي O₂ و CO₂.' },
+      { id: 'sortie', text: 'Paroi normale : place-le à la sortie. Qu’a-t-il gagné, qu’a-t-il perdu ? Garde-t-il du CO₂ ?', ar: 'جدار عادي: ضعها عند المخرج. ماذا اكتسبت، وماذا فقدت؟ هل تحتفظ بـ CO₂؟' },
+      { id: 'paroi', text: 'Rends la paroi 3 ou 4 fois plus épaisse et regarde ce que contient le sang à la sortie.', ar: 'اجعل الجدار أسمك بـ 3 أو 4 مرات وانظر إلى ما يحتويه الدم عند المخرج.' }
     ],
     required: ['entree', 'sortie'],
     note: "Modèle simplifié, recalculé à chaque mouvement : O₂ = 15 + 5 × (1 − e^(−6u/p)) et CO₂ = 52 − 4 × (1 − e^(−6u/p)), où s est la part de l'alvéole déjà longée (0 avant l'alvéole, 1 après) et p l'épaisseur relative de la paroi. Hors de l'alvéole, rien ne change. Les gaz passent tant que l'air de l'alvéole et le sang ne sont pas au même niveau.",
@@ -143,13 +144,13 @@ const LESSON = {
   exercises: {
     levels: [
       { label: 'Niveau 1', make(R) { const a = R.pick([14, 15, 16]), b = R.pick([19, 20, 21]);
-        return { q: `100 mL de sang arrivent aux poumons avec ${a} mL de dioxygène et en repartent avec ${b} mL.\nCombien de mL de dioxygène ces 100 mL de sang ont-ils fixés ?`, unit: 'mL', ans: b - a, digits: 0,
+        return { q: `100 mL de sang arrivent aux poumons avec ${a} mL de dioxygène et en repartent avec ${b} mL.\nCombien de mL de dioxygène ces 100 mL de sang ont-ils fixés ?`, ar: `100 mL من الدم تصل إلى الرئتين بـ ${a} mL من ثنائي الأكسجين وتغادرهما بـ ${b} mL.\nكم mL من ثنائي الأكسجين ثبّتت هذه 100 mL من الدم؟`, unit: 'mL', ans: b - a, digits: 0,
           traps: [[b, 'valeur'], [a + b, 'somme'], [a - b, 'sens']] }; } },
       { label: 'Niveau 2', make(R) { const V = R.int(4, 8), d = R.pick([4, 5, 6]);
-        return { q: `Au repos, ${V} L de sang traversent les poumons chaque minute. Chaque 100 mL de ce sang y fixe ${d} mL de dioxygène.\nQuel volume de dioxygène le sang fixe-t-il en une minute ?`, unit: 'mL', ans: V * 10 * d, digits: 0,
+        return { q: `Au repos, ${V} L de sang traversent les poumons chaque minute. Chaque 100 mL de ce sang y fixe ${d} mL de dioxygène.\nQuel volume de dioxygène le sang fixe-t-il en une minute ?`, ar: `في الراحة، تعبر ${V} L من الدم الرئتين كل دقيقة. وكل 100 mL من هذا الدم تثبّت فيهما ${d} mL من ثنائي الأكسجين.\nما حجم ثنائي الأكسجين الذي يثبّته الدم في دقيقة واحدة؟`, unit: 'mL', ans: V * 10 * d, digits: 0,
           traps: [[V * d, 'litres'], [V * 1000 * d, 'par100']] }; } },
       { label: 'Niveau 3', make(R) { const V = R.int(4, 8), c1 = R.pick([52, 53, 54]), c2 = R.pick([47, 48, 49]);
-        return { q: `${V} L de sang traversent les poumons chaque minute. Ils arrivent avec ${c1} mL de CO₂ pour 100 mL de sang et repartent avec ${c2} mL pour 100 mL.\nQuel volume de CO₂ passe dans l'air des alvéoles en une minute ?`, unit: 'mL', ans: V * 10 * (c1 - c2), digits: 0,
+        return { q: `${V} L de sang traversent les poumons chaque minute. Ils arrivent avec ${c1} mL de CO₂ pour 100 mL de sang et repartent avec ${c2} mL pour 100 mL.\nQuel volume de CO₂ passe dans l'air des alvéoles en une minute ?`, ar: `${V} L من الدم تعبر الرئتين كل دقيقة. تصل بـ ${c1} mL من CO₂ لكل 100 mL من الدم وتغادر بـ ${c2} mL لكل 100 mL.\nما حجم CO₂ الذي يمر إلى هواء الأسناخ في دقيقة واحدة؟`, unit: 'mL', ans: V * 10 * (c1 - c2), digits: 0,
           traps: [[V * (c1 - c2), 'litres'], [V * 10 * c2, 'valeur'], [V * 10 * (c1 + c2), 'somme']] }; } }
     ]
   },

@@ -172,7 +172,8 @@
      "min": 0,
      "max": 9,
      "step": 1,
-     "value": 3
+     "value": 3,
+     "ar": "A · الوحدات"
     },
     {
      "id": "ad",
@@ -180,7 +181,8 @@
      "min": 0,
      "max": 9,
      "step": 1,
-     "value": 5
+     "value": 5,
+     "ar": "A · الأعشار"
     },
     {
      "id": "ac",
@@ -188,7 +190,8 @@
      "min": 0,
      "max": 9,
      "step": 1,
-     "value": 0
+     "value": 0,
+     "ar": "A · الأجزاء من مائة"
     },
     {
      "id": "bu",
@@ -197,7 +200,8 @@
      "min": 0,
      "max": 9,
      "step": 1,
-     "value": 3
+     "value": 3,
+     "ar": "B · الوحدات"
     },
     {
      "id": "bd",
@@ -205,7 +209,8 @@
      "min": 0,
      "max": 9,
      "step": 1,
-     "value": 4
+     "value": 4,
+     "ar": "B · الأعشار"
     },
     {
      "id": "bc",
@@ -213,7 +218,8 @@
      "min": 0,
      "max": 9,
      "step": 1,
-     "value": 5
+     "value": 5,
+     "ar": "B · الأجزاء من مائة"
     }
    ],
    "outputs": [
@@ -222,33 +228,38 @@
      "label": "Longueur A",
      "unit": "m",
      "expr": "au + ad/10 + ac/100",
-     "digits": 2
+     "digits": 2,
+     "ar": "الطول A"
     },
     {
      "id": "B",
      "label": "Longueur B",
      "unit": "m",
      "expr": "bu + bd/10 + bc/100",
-     "digits": 2
+     "digits": 2,
+     "ar": "الطول B"
     },
     {
      "id": "D",
      "label": "Écart A − B",
      "unit": "m",
      "expr": "(100*au + 10*ad + ac - 100*bu - 10*bd - bc)/100",
-     "digits": 2
+     "digits": 2,
+     "ar": "الفرق A − B"
     }
    ],
    "bars": [
     {
      "id": "A",
      "label": "A, jusqu'à 10 m",
-     "max": 10
+     "max": 10,
+     "ar": "A، حتى 10 m"
     },
     {
      "id": "B",
      "label": "B, jusqu'à 10 m",
-     "max": 10
+     "max": 10,
+     "ar": "B، حتى 10 m"
     }
    ],
    "scene": {
@@ -381,26 +392,31 @@
     "id": "saut",
     "type": "condition",
     "expr": "au == 3 && ad == 5 && ac == 0 && bu == 3 && bd == 4 && bc == 5",
-    "text": "Garde A = 3,50 m (Yasmine) et B = 3,45 m (Hiba).\nRegarde les barres et l'écart : qui a sauté le plus loin ?"
+    "text": "Garde A = 3,50 m (Yasmine) et B = 3,45 m (Hiba).\nRegarde les barres et l'écart : qui a sauté le plus loin ?",
+    "ar": "احتفظ بـ A = 3,50 m (ياسمين) و B = 3,45 m (هبة).\nانظر إلى الشريطين والفرق: من قفز أبعد؟"
    },
    {
     "id": "virg",
     "type": "condition",
     "expr": "au == 2 && ad == 9 && ac == 9 && bu == 3 && bd == 1 && bc == 0",
-    "text": "Construis A = 2,99 et B = 3,1.\nLequel est le plus grand ?"
+    "text": "Construis A = 2,99 et B = 3,1.\nLequel est le plus grand ?",
+    "ar": "كوّن A = 2,99 و B = 3,1.\nأيهما أكبر؟"
    },
    {
     "id": "proche",
     "type": "condition",
     "expr": "100*au + 10*ad + ac - 100*bu - 10*bd - bc == 1",
-    "text": "Construis deux nombres différents dont l'écart A − B vaut exactement 0,01."
+    "text": "Construis deux nombres différents dont l'écart A − B vaut exactement 0,01.",
+    "ar": "كوّن عددين مختلفين يكون الفرق بينهما A − B مساوياً تماماً لـ 0,01."
    }
   ],
   "required": [
    "saut",
    "virg"
   ],
-  "note": "A et B sont recalculés à chaque mouvement : unités + dixièmes ÷ 10 + centièmes ÷ 100. L'écart est calculé en centièmes, puis divisé par 100."
+  "note": "A et B sont recalculés à chaque mouvement : unités + dixièmes ÷ 10 + centièmes ÷ 100. L'écart est calculé en centièmes, puis divisé par 100.",
+  "titleAr": "القفزتان على المسطرة",
+  "introAr": "كوّن طولين A و B رقماً رقماً: الوحدات ثم الأعشار ثم الأجزاء من مائة. الشريطان يبيّنانهما بنفس السلم، والفرق يُحسب مع كل حركة."
  },
  "rule": {
   "blocks": [
@@ -460,7 +476,8 @@
       "u*10 + d",
       "entier"
      ]
-    ]
+    ],
+    "ar": "كم جزءاً من مائة يوجد في {u:0},{d:0}؟"
    },
    {
     "label": "Niveau 2",
@@ -491,7 +508,8 @@
       "w*10 + 1",
       "entier"
      ]
-    ]
+    ],
+    "ar": "ما أكبر العددين: {u:0},{c:0} أم {w:0},1؟\nاكتبه بالأجزاء من مائة."
    },
    {
     "label": "Niveau 3",
@@ -522,7 +540,8 @@
       "abs(d - k)*10",
       "ecart"
      ]
-    ]
+    ],
+    "ar": "احسب الفرق بين {u:0},{d:0} و {u:0},{k:0} بالأجزاء من مائة.\n(اطرح الأصغر من الأكبر.)"
    }
   ]
  },

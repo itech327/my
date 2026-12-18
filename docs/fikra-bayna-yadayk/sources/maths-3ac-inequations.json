@@ -261,11 +261,24 @@
    "inputs": [
     {
      "id": "sg",
-     "label": "Signe de a (−1 ou +1)",
+     "label": "Signe de a",
      "min": -1,
      "max": 1,
      "step": 2,
-     "value": -1
+     "value": -1,
+     "choices": [
+      [
+       -1,
+       "a négatif",
+       "a سالب"
+      ],
+      [
+       1,
+       "a positif",
+       "a موجب"
+      ]
+     ],
+     "ar": "إشارة a"
     },
     {
      "id": "m",
@@ -273,7 +286,8 @@
      "min": 1,
      "max": 4,
      "step": 1,
-     "value": 2
+     "value": 2,
+     "ar": "قيمة a المطلقة m"
     },
     {
      "id": "b",
@@ -281,7 +295,8 @@
      "min": -6,
      "max": 6,
      "step": 1,
-     "value": 0
+     "value": 0,
+     "ar": "b"
     },
     {
      "id": "c",
@@ -289,7 +304,8 @@
      "min": -8,
      "max": 8,
      "step": 1,
-     "value": 6
+     "value": 6,
+     "ar": "c"
     },
     {
      "id": "x",
@@ -297,7 +313,8 @@
      "min": -8,
      "max": 8,
      "step": 0.5,
-     "value": 0
+     "value": 0,
+     "ar": "x"
     }
    ],
    "outputs": [
@@ -305,25 +322,37 @@
      "id": "av",
      "label": "a = signe × m",
      "expr": "sg*m",
-     "digits": 0
+     "digits": 0,
+     "ar": "a = الإشارة × m"
     },
     {
      "id": "G",
      "label": "a·x + b",
      "expr": "sg*m*x+b",
-     "digits": 1
+     "digits": 1,
+     "ar": "a·x + b"
     },
     {
      "id": "f",
      "label": "frontière (c − b) ÷ a",
      "expr": "(c-b)/(sg*m)",
-     "digits": 2
+     "digits": 2,
+     "ar": "الحد (c − b) ÷ a"
     },
     {
      "id": "ok",
-     "label": "x solution ? (1 oui, 0 non)",
+     "label": "x est-il solution ?",
      "expr": "sg*m*x+b < c",
-     "digits": 0
+     "digits": 0,
+     "labels": {
+      "0": "non",
+      "1": "oui"
+     },
+     "labelsAr": {
+      "0": "لا",
+      "1": "نعم"
+     },
+     "ar": "هل x حل؟"
     }
    ],
    "scene": {
@@ -539,19 +568,22 @@
     "id": "pos",
     "type": "condition",
     "expr": "sg == 1 && ok == 1",
-    "text": "Avec a positif, trouve une valeur de x solution. Est-elle avant ou après la frontière ?"
+    "text": "Avec a positif, trouve une valeur de x solution. Est-elle avant ou après la frontière ?",
+    "ar": "مع a موجب، جد قيمة لـ x تكون حلاً. هل هي قبل الحد أم بعده؟"
    },
    {
     "id": "neg",
     "type": "condition",
     "expr": "sg == -1 && ok == 1 && x > f",
-    "text": "Avec a négatif, trouve une solution. Est-elle avant ou après la frontière, cette fois ?"
+    "text": "Avec a négatif, trouve une solution. Est-elle avant ou après la frontière, cette fois ?",
+    "ar": "مع a سالب، جد حلاً. هل هو قبل الحد أم بعده هذه المرة؟"
    },
    {
     "id": "bord",
     "type": "condition",
     "expr": "abs(x - f) < 0.01",
-    "text": "Place x exactement sur la frontière. Est-il solution de a·x + b < c ?"
+    "text": "Place x exactement sur la frontière. Est-il solution de a·x + b < c ?",
+    "ar": "ضع x على الحد تماماً. هل هو حل لـ a·x + b < c؟"
    }
   ],
   "required": [
@@ -559,7 +591,9 @@
    "neg",
    "bord"
   ],
-  "note": "Recalculé à chaque mouvement. Avec a > 0, les solutions sont x < (c − b) ÷ a ; avec a < 0, ce sont x > (c − b) ÷ a. La frontière n'est jamais solution d'une inégalité stricte."
+  "note": "Recalculé à chaque mouvement. Avec a > 0, les solutions sont x < (c − b) ÷ a ; avec a < 0, ce sont x > (c − b) ÷ a. La frontière n'est jamais solution d'une inégalité stricte.",
+  "titleAr": "ميزان الطرفين",
+  "introAr": "ندرس a·x + b < c، مع a = الإشارة × m. اختر إشارة a و m و b و c، ثم حرّك x. الآلة تقول هل x حل، وتحسب الحد (c − b) ÷ a."
  },
  "rule": {
   "blocks": [
@@ -627,7 +661,8 @@
       "(c+b)/a",
       "transpose"
      ]
-    ]
+    ],
+    "ar": "حل {a:0}x + {b:0} < {c:0}.\nما أكبر عدد صحيح يكون حلاً؟"
    },
    {
     "label": "Niveau 2",
@@ -662,7 +697,8 @@
       "-x0-1",
       "signe_div"
      ]
-    ]
+    ],
+    "ar": "حل −{a:0}x + {b:0} > {c:0}.\nما أكبر عدد صحيح يكون حلاً؟"
    },
    {
     "label": "Niveau 3",
@@ -701,7 +737,8 @@
       "B/p",
       "oubli"
      ]
-    ]
+    ],
+    "ar": "اشتراك الإنترنت يكلف {f:0} DH في الشهر، زائد {p:0} DH لكل Go مستهلك. ميزانيتك {B:0} DH.\nكم Go كاملاً يمكنك أن تستهلك على الأكثر؟"
    }
   ]
  },
