@@ -56,7 +56,97 @@
   "text": "Le voisin plonge un clou de fer dans de l'acide chlorhydrique.\nDes bulles apparaissent. Près du tube, une flamme fait un petit pop. Quel est ce gaz ?",
   "ar": "يغمر الجار مسمارا من الحديد في حمض الكلوريدريك.\nتظهر فقاعات. عند تقريب لهب من الأنبوب نسمع بوب صغيرا. ما هذا الغاز؟",
   "audio": "audio/pc-3ac-metaux-acides-question.mp3",
-  "audioText": "الجار غمر مسمار د الحديد فحمض الكلوريدريك. خرجو فقاعات حدا المسمار. ملي قرب لهب للأنبوب، سمعنا بوب صغير. شنو هو هاد الغاز؟ ومن فين جا؟ دير التوقع ديالك."
+  "audioText": "الجار غمر مسمار د الحديد فحمض الكلوريدريك. خرجو فقاعات حدا المسمار. ملي قرب لهب للأنبوب، سمعنا بوب صغير. شنو هو هاد الغاز؟ ومن فين جا؟ دير التوقع ديالك.",
+  "scene": {
+   "w": 330,
+   "h": 150,
+   "items": [
+    {
+     "type": "poly",
+     "points": [
+      [
+       120,
+       20
+      ],
+      [
+       120,
+       140
+      ],
+      [
+       200,
+       140
+      ],
+      [
+       200,
+       20
+      ]
+     ],
+     "fill": "none",
+     "open": true,
+     "sw": 2.5
+    },
+    {
+     "type": "rect",
+     "x": 121,
+     "y": 60,
+     "w": 78,
+     "h": 79,
+     "fill": "sky",
+     "stroke": "none",
+     "op": 0.3
+    },
+    {
+     "type": "rect",
+     "x": 155,
+     "y": 70,
+     "w": 10,
+     "h": 65,
+     "fill": "grey"
+    },
+    {
+     "type": "circle",
+     "cx": 150,
+     "cy": 110,
+     "r": 4,
+     "fill": "white",
+     "stroke": "soft"
+    },
+    {
+     "type": "circle",
+     "cx": 170,
+     "cy": 95,
+     "r": 4,
+     "fill": "white",
+     "stroke": "soft"
+    },
+    {
+     "type": "circle",
+     "cx": 160,
+     "cy": 75,
+     "r": 4,
+     "fill": "white",
+     "stroke": "soft"
+    },
+    {
+     "type": "ellipse",
+     "cx": 230,
+     "cy": 25,
+     "rx": 7,
+     "ry": 12,
+     "fill": "orange",
+     "stroke": "glow-text"
+    },
+    {
+     "type": "text",
+     "x": 270,
+     "y": 30,
+     "text": "pop !",
+     "size": 14,
+     "bold": true,
+     "fill": "heat-text"
+    }
+   ]
+  }
  },
  "predict": [
   {
@@ -167,7 +257,117 @@
      "label": "H⁺ restants",
      "max": 20
     }
-   ]
+   ],
+   "scene": {
+    "w": 330,
+    "h": 205,
+    "anim": true,
+    "items": [
+     {
+      "type": "poly",
+      "points": [
+       [
+        120,
+        30
+       ],
+       [
+        120,
+        170
+       ],
+       [
+        210,
+        170
+       ],
+       [
+        210,
+        30
+       ]
+      ],
+      "fill": "none",
+      "open": true,
+      "sw": 2.5
+     },
+     {
+      "type": "rect",
+      "x": 121,
+      "y": 70,
+      "w": 88,
+      "h": 99,
+      "fill": "sky",
+      "stroke": "none",
+      "op": 0.3
+     },
+     {
+      "type": "circle",
+      "cx": "130+i*9-floor(i/9)*81",
+      "cy": "80+18*floor(i/9)+3*sind(t*90+i*40)",
+      "r": 2.6,
+      "fill": "blue",
+      "stroke": "none",
+      "repeat": {
+       "n": "R"
+      }
+     },
+     {
+      "type": "rect",
+      "x": 158,
+      "y": "95+(A/F)*0",
+      "w": 10,
+      "h": "70*(F-A)/max(F,1)+2",
+      "fill": "grey",
+      "show": "m<1.5"
+     },
+     {
+      "type": "rect",
+      "x": 158,
+      "y": 95,
+      "w": 10,
+      "h": 72,
+      "fill": "brown",
+      "show": "m>=1.5"
+     },
+     {
+      "type": "circle",
+      "cx": "150+20*(i-2*floor(i/2))",
+      "cy": "160-(t*35+i*23-floor((t*35+i*23)/95)*95)",
+      "r": 4,
+      "fill": "white",
+      "stroke": "soft",
+      "sw": 1,
+      "repeat": {
+       "n": "min(D*2,10)"
+      },
+      "show": "m<1.5"
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 22,
+      "text": "pop !",
+      "size": 14,
+      "bold": true,
+      "fill": "heat-text",
+      "show": "D>0"
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 190,
+      "text": "H₂ formé : {D:1} · H⁺ restants : {R:0}",
+      "size": 12,
+      "bold": true
+     },
+     {
+      "type": "text",
+      "x": 260,
+      "y": 110,
+      "text": "cuivre : rien",
+      "size": 11,
+      "fill": "soft",
+      "show": "m>=1.5"
+     }
+    ]
+   }
   },
   "missions": [
    {

@@ -40,7 +40,63 @@
   "text": "Un four de 2000 W chauffe un plat pendant 30 minutes. Une lampe de 100 W reste allumée toute une soirée de 10 heures.\nLequel des deux fait le plus tourner le compteur ?",
   "ar": "فرن قدرته 2000 W يشتغل 30 دقيقة، ومصباح قدرته 100 W يبقى مشتعلا 10 ساعات.\nأيهما يستهلك طاقة أكبر؟",
   "audio": "audio/pc-3ac-energie-electrique-question.mp3",
-  "audioText": "فران قوتو ألفين واط، خدم نص ساعة باش يطيب طاجين. ولامبة قوتها مية واط، بقات شاعلة عشر سوايع فالليل. شكون فيهم اللي دوّر الكونتور كتر؟ الفران حيت قوي، ولا اللامبة حيت طولات، ولا بجوج بحال بحال؟ دير التوقع ديالك."
+  "audioText": "فران قوتو ألفين واط، خدم نص ساعة باش يطيب طاجين. ولامبة قوتها مية واط، بقات شاعلة عشر سوايع فالليل. شكون فيهم اللي دوّر الكونتور كتر؟ الفران حيت قوي، ولا اللامبة حيت طولات، ولا بجوج بحال بحال؟ دير التوقع ديالك.",
+  "scene": {
+   "w": 330,
+   "h": 150,
+   "items": [
+    {
+     "type": "rect",
+     "x": 30,
+     "y": 40,
+     "w": 110,
+     "h": 80,
+     "rx": 8,
+     "fill": "card"
+    },
+    {
+     "type": "rect",
+     "x": 42,
+     "y": 55,
+     "w": 86,
+     "h": 45,
+     "rx": 4,
+     "fill": "orange",
+     "op": 0.6,
+     "stroke": "none"
+    },
+    {
+     "type": "text",
+     "x": 85,
+     "y": 140,
+     "text": "Four 2000 W · 30 min",
+     "size": 11
+    },
+    {
+     "type": "circle",
+     "cx": 240,
+     "cy": 60,
+     "r": 22,
+     "fill": "yellow",
+     "stroke": "glow-text"
+    },
+    {
+     "type": "rect",
+     "x": 230,
+     "y": 82,
+     "w": 20,
+     "h": 18,
+     "fill": "grey"
+    },
+    {
+     "type": "text",
+     "x": 240,
+     "y": 140,
+     "text": "Lampe 100 W · 10 h",
+     "size": 11
+    }
+   ]
+  }
  },
  "predict": [
   {
@@ -127,7 +183,119 @@
      "label": "Compteur, jusqu'à 20 kWh",
      "max": 20000
     }
-   ]
+   ],
+   "scene": {
+    "w": 330,
+    "h": 205,
+    "items": [
+     {
+      "type": "circle",
+      "cx": 70,
+      "cy": 80,
+      "r": 46,
+      "fill": "card"
+     },
+     {
+      "type": "arc",
+      "cx": 70,
+      "cy": 80,
+      "r": 46,
+      "a1": 90,
+      "a2": "90-36*min(t,9.95)",
+      "fill": "glow",
+      "stroke": "none",
+      "op": 0.55
+     },
+     {
+      "type": "line",
+      "x1": 70,
+      "y1": 80,
+      "x2": 70,
+      "y2": 40,
+      "stroke": "ink",
+      "sw": 2.5
+     },
+     {
+      "type": "line",
+      "x1": 70,
+      "y1": 80,
+      "x2": "70+40*sind(36*t)",
+      "y2": "80-40*cosd(36*t)",
+      "stroke": "heat-text",
+      "sw": 2.5
+     },
+     {
+      "type": "text",
+      "x": 70,
+      "y": 145,
+      "text": "Durée : {t:1} h",
+      "size": 12
+     },
+     {
+      "type": "rect",
+      "x": 160,
+      "y": 30,
+      "w": 140,
+      "h": 26,
+      "rx": 6,
+      "fill": "card"
+     },
+     {
+      "type": "rect",
+      "x": 160,
+      "y": 30,
+      "w": "140*min(P,2000)/2000",
+      "h": 26,
+      "rx": 6,
+      "fill": "heat",
+      "stroke": "none",
+      "op": 0.8
+     },
+     {
+      "type": "text",
+      "x": 230,
+      "y": 72,
+      "text": "P = {P:0} W",
+      "size": 12
+     },
+     {
+      "type": "rect",
+      "x": 160,
+      "y": 95,
+      "w": 140,
+      "h": 26,
+      "rx": 6,
+      "fill": "card"
+     },
+     {
+      "type": "rect",
+      "x": 160,
+      "y": 95,
+      "w": "140*min(E,20000)/20000",
+      "h": 26,
+      "rx": 6,
+      "fill": "blue",
+      "stroke": "none",
+      "op": 0.8
+     },
+     {
+      "type": "text",
+      "x": 230,
+      "y": 137,
+      "text": "E = {E:0} Wh",
+      "size": 12,
+      "bold": true
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 185,
+      "text": "E = P × t = {kWh:2} kWh",
+      "size": 15,
+      "bold": true
+     }
+    ]
+   }
   },
   "missions": [
    {

@@ -56,7 +56,61 @@
   "text": "Samir lit bien son cahier, mais depuis le fond de la classe le tableau est flou.\nSon œil se comporte comme une lentille : où se forme l'image du tableau ? Et comment une paire de lunettes remet-elle l'image à sa place ?",
   "ar": "سمير يقرأ دفتره جيداً، لكن السبورة تبدو غير واضحة من آخر القسم.\nالعين تعمل كعدسة: أين تتكوّن صورة السبورة؟ وكيف تعيدها النظارات إلى مكانها؟",
   "audio": "audio/pc-2ac-loupe-oeil-question.mp3",
-  "audioText": "سمير كيقرا الكناش ديالو مزيان، ولكن من آخر القسم السبورة كتبان ليه مضببة. العين بحال العدسة. فين كتتكون صورة السبورة؟ وكيفاش النظارات كترجعها لبلاصتها؟ دير التوقع ديالك."
+  "audioText": "سمير كيقرا الكناش ديالو مزيان، ولكن من آخر القسم السبورة كتبان ليه مضببة. العين بحال العدسة. فين كتتكون صورة السبورة؟ وكيفاش النظارات كترجعها لبلاصتها؟ دير التوقع ديالك.",
+  "scene": {
+   "w": 330,
+   "h": 150,
+   "items": [
+    {
+     "type": "rect",
+     "x": 200,
+     "y": 20,
+     "w": 120,
+     "h": 70,
+     "fill": "leaf",
+     "op": 0.7,
+     "stroke": "ink"
+    },
+    {
+     "type": "circle",
+     "cx": 60,
+     "cy": 90,
+     "r": 30,
+     "fill": "white"
+    },
+    {
+     "type": "circle",
+     "cx": 75,
+     "cy": 90,
+     "r": 10,
+     "fill": "brown"
+    },
+    {
+     "type": "circle",
+     "cx": 78,
+     "cy": 90,
+     "r": 4,
+     "fill": "black",
+     "stroke": "none"
+    },
+    {
+     "type": "line",
+     "x1": 100,
+     "y1": 90,
+     "x2": 195,
+     "y2": 60,
+     "stroke": "soft",
+     "dash": true
+    },
+    {
+     "type": "text",
+     "x": 150,
+     "y": 140,
+     "text": "Le tableau est flou",
+     "size": 13
+    }
+   ]
+  }
  },
  "predict": [
   {
@@ -150,7 +204,142 @@
      "label": "Image",
      "max": 30
     }
-   ]
+   ],
+   "scene": {
+    "w": 330,
+    "h": 200,
+    "items": [
+     {
+      "type": "circle",
+      "cx": 155,
+      "cy": 95,
+      "r": 62,
+      "fill": "white",
+      "stroke": "ink",
+      "op": 0.9
+     },
+     {
+      "type": "arc",
+      "cx": 155,
+      "cy": 95,
+      "r": 62,
+      "a1": -55,
+      "a2": 55,
+      "open": true,
+      "fill": "none",
+      "stroke": "heat-text",
+      "sw": 4
+     },
+     {
+      "type": "ellipse",
+      "cx": 100,
+      "cy": 95,
+      "rx": 7,
+      "ry": 26,
+      "fill": "sky",
+      "stroke": "blue"
+     },
+     {
+      "type": "ellipse",
+      "cx": 35,
+      "cy": 95,
+      "rx": "2+abs(Cl)*1.2",
+      "ry": 30,
+      "fill": "sky",
+      "stroke": "indigo",
+      "op": 0.7,
+      "show": "Cl!=0"
+     },
+     {
+      "type": "line",
+      "x1": 5,
+      "y1": 73,
+      "x2": 100,
+      "y2": 73,
+      "stroke": "glow-text",
+      "sw": 1.8
+     },
+     {
+      "type": "line",
+      "x1": 5,
+      "y1": 117,
+      "x2": 100,
+      "y2": 117,
+      "stroke": "glow-text",
+      "sw": 1.8
+     },
+     {
+      "type": "line",
+      "x1": 100,
+      "y1": 73,
+      "x2": "(100+I*5.5)+((100+I*5.5)-100)*0.25",
+      "y2": "95+22*0.25",
+      "stroke": "glow-text",
+      "sw": 1.8
+     },
+     {
+      "type": "line",
+      "x1": 100,
+      "y1": 117,
+      "x2": "(100+I*5.5)+((100+I*5.5)-100)*0.25",
+      "y2": "95-22*0.25",
+      "stroke": "glow-text",
+      "sw": 1.8
+     },
+     {
+      "type": "circle",
+      "cx": "(100+I*5.5)",
+      "cy": 95,
+      "r": 4,
+      "fill": "heat"
+     },
+     {
+      "type": "text",
+      "x": 255,
+      "y": 40,
+      "text": "rétine",
+      "size": 11,
+      "fill": "heat-text",
+      "anchor": "start"
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 180,
+      "text": "Image nette sur la rétine",
+      "size": 13,
+      "bold": true,
+      "fill": "ok",
+      "show": "abs(G)<=0.3"
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 180,
+      "text": "Image devant la rétine (écart {G:1} mm) : flou",
+      "size": 12,
+      "fill": "heat-text",
+      "show": "G<-0.3"
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 180,
+      "text": "Image derrière la rétine : flou",
+      "size": 12,
+      "fill": "heat-text",
+      "show": "G>0.3"
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 197,
+      "text": "Vergence totale : {Ct:0} δ",
+      "size": 11,
+      "fill": "soft"
+     }
+    ]
+   }
   },
   "missions": [
    {

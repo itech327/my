@@ -40,7 +40,98 @@
   "text": "Un autocar fait Casablanca–Marrakech (environ 240 km) en 3 h. Un taxi le fait en 2 h 30.\nLequel a roulé le plus vite en moyenne ? Fais ton pronostic.",
   "ar": "حافلة تقطع الدار البيضاء ـ مراكش (حوالي 240 km) في 3 ساعات، وطاكسي يقطعها في ساعتين ونصف.\nأيهما كان أسرع في المتوسط؟ ضع توقعك.",
   "audio": "audio/pc-3ac-vitesse-moyenne-question.mp3",
-  "audioText": "الحافلة كتقطع الدار البيضاء مراكش، حوالي مئتين وأربعين كيلومتر، فتلات ساعات. والطاكسي كيديرها فساعتين ونص. شكون اللي مشا بسرعة أكبر فالمعدل؟ دير التوقع ديالك."
+  "audioText": "الحافلة كتقطع الدار البيضاء مراكش، حوالي مئتين وأربعين كيلومتر، فتلات ساعات. والطاكسي كيديرها فساعتين ونص. شكون اللي مشا بسرعة أكبر فالمعدل؟ دير التوقع ديالك.",
+  "scene": {
+   "w": 330,
+   "h": 150,
+   "items": [
+    {
+     "type": "line",
+     "x1": 20,
+     "y1": 100,
+     "x2": 310,
+     "y2": 100,
+     "stroke": "soft",
+     "sw": 6
+    },
+    {
+     "type": "text",
+     "x": 25,
+     "y": 125,
+     "text": "Casablanca",
+     "size": 11,
+     "anchor": "start"
+    },
+    {
+     "type": "text",
+     "x": 305,
+     "y": 125,
+     "text": "Marrakech",
+     "size": 11,
+     "anchor": "end"
+    },
+    {
+     "type": "rect",
+     "x": 60,
+     "y": 70,
+     "w": 60,
+     "h": 22,
+     "rx": 4,
+     "fill": "yellow"
+    },
+    {
+     "type": "circle",
+     "cx": 72,
+     "cy": 94,
+     "r": 5,
+     "fill": "black"
+    },
+    {
+     "type": "circle",
+     "cx": 108,
+     "cy": 94,
+     "r": 5,
+     "fill": "black"
+    },
+    {
+     "type": "text",
+     "x": 90,
+     "y": 60,
+     "text": "autocar 3 h",
+     "size": 10
+    },
+    {
+     "type": "rect",
+     "x": 200,
+     "y": 76,
+     "w": 36,
+     "h": 16,
+     "rx": 4,
+     "fill": "red"
+    },
+    {
+     "type": "circle",
+     "cx": 208,
+     "cy": 94,
+     "r": 4,
+     "fill": "black"
+    },
+    {
+     "type": "circle",
+     "cx": 228,
+     "cy": 94,
+     "r": 4,
+     "fill": "black"
+    },
+    {
+     "type": "text",
+     "x": 218,
+     "y": 66,
+     "text": "taxi 2 h 30",
+     "size": 10
+    }
+   ]
+  }
  },
  "predict": [
   {
@@ -152,7 +243,126 @@
      "label": "Vitesse (km/h)",
      "max": 300
     }
-   ]
+   ],
+   "scene": {
+    "w": 330,
+    "h": 205,
+    "items": [
+     {
+      "type": "line",
+      "x1": 20,
+      "y1": 60,
+      "x2": 310,
+      "y2": 60,
+      "stroke": "soft",
+      "sw": 6
+     },
+     {
+      "type": "line",
+      "x1": 20,
+      "y1": 60,
+      "x2": "20+290*d/200",
+      "y2": 60,
+      "stroke": "blue",
+      "sw": 6
+     },
+     {
+      "type": "rect",
+      "x": "20+290*d/200-14",
+      "y": 44,
+      "w": 28,
+      "h": 12,
+      "rx": 4,
+      "fill": "red"
+     },
+     {
+      "type": "circle",
+      "cx": "20+290*d/200-8",
+      "cy": 58,
+      "r": 3,
+      "fill": "black"
+     },
+     {
+      "type": "circle",
+      "cx": "20+290*d/200+8",
+      "cy": 58,
+      "r": 3,
+      "fill": "black"
+     },
+     {
+      "type": "text",
+      "x": 20,
+      "y": 82,
+      "text": "0 km",
+      "size": 10,
+      "anchor": "start"
+     },
+     {
+      "type": "text",
+      "x": 310,
+      "y": 82,
+      "text": "200 km",
+      "size": 10,
+      "anchor": "end"
+     },
+     {
+      "type": "text",
+      "x": "20+290*d/200",
+      "y": 36,
+      "text": "{d:0} km",
+      "size": 11
+     },
+     {
+      "type": "arc",
+      "cx": 165,
+      "cy": 175,
+      "r": 70,
+      "a1": 180,
+      "a2": 0,
+      "open": true,
+      "fill": "none",
+      "stroke": "line",
+      "sw": 10
+     },
+     {
+      "type": "arc",
+      "cx": 165,
+      "cy": 175,
+      "r": 70,
+      "a1": 180,
+      "a2": "180-180*min(v,200)/200",
+      "open": true,
+      "fill": "none",
+      "stroke": "heat",
+      "sw": 10
+     },
+     {
+      "type": "line",
+      "x1": 165,
+      "y1": 175,
+      "x2": "165-60*cosd(180*min(v,200)/200)",
+      "y2": "175-60*sind(180*min(v,200)/200)",
+      "stroke": "ink",
+      "sw": 3
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 200,
+      "text": "v = {v:0} km/h = {vms:1} m/s",
+      "size": 13,
+      "bold": true
+     },
+     {
+      "type": "text",
+      "x": 290,
+      "y": 140,
+      "text": "durée {th:2} h",
+      "size": 10,
+      "fill": "soft"
+     }
+    ]
+   }
   },
   "missions": [
    {

@@ -40,7 +40,93 @@
   "text": "Un tronc d'arbre de 20 kg flotte sur l'oued.\nUn petit clou de 5 g tombe au fond.\nPourquoi le plus lourd flotte-t-il ?",
   "ar": "جذع شجرة كتلته 20 kg يطفو على الوادي.\nومسمار صغير كتلته 5 g يغرق.\nلماذا يطفو الأثقل؟",
   "audio": "audio/pc-1ac-masse-volumique-question.mp3",
-  "audioText": "جذع ديال شجرة، عشرين كيلو، كيعوم فوق الواد. ومسمار صغير، خمسة غرامات، كيطيح للقاع. علاش الثقيل كيعوم والخفيف كيغرق؟ دير التوقع ديالك."
+  "audioText": "جذع ديال شجرة، عشرين كيلو، كيعوم فوق الواد. ومسمار صغير، خمسة غرامات، كيطيح للقاع. علاش الثقيل كيعوم والخفيف كيغرق؟ دير التوقع ديالك.",
+  "scene": {
+   "w": 330,
+   "h": 150,
+   "items": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 60,
+     "w": 330,
+     "h": 90,
+     "fill": "water",
+     "stroke": "none",
+     "op": 0.55
+    },
+    {
+     "type": "line",
+     "x1": 0,
+     "y1": 60,
+     "x2": 330,
+     "y2": 60,
+     "stroke": "blue"
+    },
+    {
+     "type": "rect",
+     "x": 60,
+     "y": 40,
+     "w": 150,
+     "h": 32,
+     "rx": 14,
+     "fill": "brown"
+    },
+    {
+     "type": "circle",
+     "cx": 80,
+     "cy": 56,
+     "r": 7,
+     "fill": "sand",
+     "stroke": "brown"
+    },
+    {
+     "type": "poly",
+     "points": [
+      [
+       262,
+       140
+      ],
+      [
+       270,
+       108
+      ],
+      [
+       274,
+       108
+      ],
+      [
+       278,
+       140
+      ]
+     ],
+     "fill": "grey"
+    },
+    {
+     "type": "rect",
+     "x": 262,
+     "y": 104,
+     "w": 16,
+     "h": 5,
+     "fill": "grey",
+     "rx": 2
+    },
+    {
+     "type": "text",
+     "x": 135,
+     "y": 30,
+     "text": "Tronc : 20 kg, il flotte",
+     "size": 12
+    },
+    {
+     "type": "text",
+     "x": 270,
+     "y": 96,
+     "text": "Clou : 5 g",
+     "size": 12
+    }
+   ]
+  }
  },
  "predict": [
   {
@@ -139,7 +225,96 @@
      "label": "ρ de l'eau",
      "max": 10
     }
-   ]
+   ],
+   "scene": {
+    "w": 330,
+    "h": 205,
+    "anim": true,
+    "items": [
+     {
+      "type": "rect",
+      "x": 40,
+      "y": 90,
+      "w": 250,
+      "h": 100,
+      "fill": "water",
+      "stroke": "none",
+      "op": 0.55
+     },
+     {
+      "type": "rect",
+      "x": 40,
+      "y": 45,
+      "w": 250,
+      "h": 145,
+      "fill": "none",
+      "stroke": "soft"
+     },
+     {
+      "type": "rect",
+      "x": "165-(12*pow(V,1/3))/2",
+      "y": "90-(12*pow(V,1/3))*(1-rho)+1.5*sind(t*90)",
+      "w": "(12*pow(V,1/3))",
+      "h": "(12*pow(V,1/3))",
+      "fill": "brown",
+      "show": "rho<1",
+      "rx": 3
+     },
+     {
+      "type": "rect",
+      "x": "165-(12*pow(V,1/3))/2",
+      "y": "188-(12*pow(V,1/3))",
+      "w": "(12*pow(V,1/3))",
+      "h": "(12*pow(V,1/3))",
+      "fill": "grey",
+      "show": "rho>=1",
+      "rx": 3
+     },
+     {
+      "type": "line",
+      "x1": 40,
+      "y1": 90,
+      "x2": 290,
+      "y2": 90,
+      "stroke": "blue",
+      "sw": 2
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 22,
+      "text": "ρ = {rho:2} g/cm³",
+      "size": 15,
+      "bold": true
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 40,
+      "text": "Il flotte : ρ < 1 g/cm³",
+      "size": 12,
+      "fill": "ok",
+      "show": "rho<1"
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 40,
+      "text": "Il coule : ρ ≥ 1 g/cm³",
+      "size": 12,
+      "fill": "heat-text",
+      "show": "rho>=1"
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 202,
+      "text": "m = {m:0} g · V = {V:0} cm³",
+      "size": 12,
+      "fill": "soft"
+     }
+    ]
+   }
   },
   "missions": [
    {

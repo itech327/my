@@ -107,7 +107,7 @@ var FikraSpec = (function () {
     S.items.forEach(({ it, f, show, n, as, pts }) => {
       const count = n ? Math.max(0, Math.min(200, Math.floor(n(env)))) : 1;
       for (let i = 0; i < count; i++) {
-        const e2 = n ? Object.assign({}, env, { [as]: i, i }) : env;
+        const e2 = n ? Object.assign({}, env, { [as]: i }) : env;
         if (show && !show(e2)) continue;
         const g = k => f[k] ? f[k](e2) : undefined, a = {};
         const fill = COL[it.fill || (it.type === 'line' || it.type === 'arrow' ? 'none' : it.type === 'text' ? 'ink' : 'none')];

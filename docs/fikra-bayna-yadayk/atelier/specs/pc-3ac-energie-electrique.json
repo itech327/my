@@ -4,7 +4,9 @@
   "title": "L'énergie électrique consommée",
   "titleAr": "الطاقة الكهربائية المستهلكة",
   "short": "Énergie électrique",
-  "classes": ["3APIC"],
+  "classes": [
+   "3APIC"
+  ],
   "footer": "Textes et valeurs originaux."
  },
  "misconceptions": {
@@ -35,15 +37,71 @@
  },
  "hook": {
   "title": "Le four ou la lampe ?",
-  "text": "Un four de 2000 W chauffe un plat pendant 30 minutes. Une lampe de 100 W reste allumée toute une soirée de 10 heures. Lequel des deux fait le plus tourner le compteur ?",
-  "ar": "فرن قدرته 2000 W يشتغل 30 دقيقة، ومصباح قدرته 100 W يبقى مشتعلا 10 ساعات. أيهما يستهلك طاقة أكبر؟",
+  "text": "Un four de 2000 W chauffe un plat pendant 30 minutes. Une lampe de 100 W reste allumée toute une soirée de 10 heures.\nLequel des deux fait le plus tourner le compteur ?",
+  "ar": "فرن قدرته 2000 W يشتغل 30 دقيقة، ومصباح قدرته 100 W يبقى مشتعلا 10 ساعات.\nأيهما يستهلك طاقة أكبر؟",
   "audio": "audio/pc-3ac-energie-electrique-question.mp3",
-  "audioText": "فران قوتو ألفين واط، خدم نص ساعة باش يطيب طاجين. ولامبة قوتها مية واط، بقات شاعلة عشر سوايع فالليل. شكون فيهم اللي دوّر الكونتور كتر؟ الفران حيت قوي، ولا اللامبة حيت طولات، ولا بجوج بحال بحال؟ دير التوقع ديالك."
+  "audioText": "فران قوتو ألفين واط، خدم نص ساعة باش يطيب طاجين. ولامبة قوتها مية واط، بقات شاعلة عشر سوايع فالليل. شكون فيهم اللي دوّر الكونتور كتر؟ الفران حيت قوي، ولا اللامبة حيت طولات، ولا بجوج بحال بحال؟ دير التوقع ديالك.",
+  "scene": {
+   "w": 330,
+   "h": 150,
+   "items": [
+    {
+     "type": "rect",
+     "x": 30,
+     "y": 40,
+     "w": 110,
+     "h": 80,
+     "rx": 8,
+     "fill": "card"
+    },
+    {
+     "type": "rect",
+     "x": 42,
+     "y": 55,
+     "w": 86,
+     "h": 45,
+     "rx": 4,
+     "fill": "orange",
+     "op": 0.6,
+     "stroke": "none"
+    },
+    {
+     "type": "text",
+     "x": 85,
+     "y": 140,
+     "text": "Four 2000 W · 30 min",
+     "size": 11
+    },
+    {
+     "type": "circle",
+     "cx": 240,
+     "cy": 60,
+     "r": 22,
+     "fill": "yellow",
+     "stroke": "glow-text"
+    },
+    {
+     "type": "rect",
+     "x": 230,
+     "y": 82,
+     "w": 20,
+     "h": 18,
+     "fill": "grey"
+    },
+    {
+     "type": "text",
+     "x": 240,
+     "y": 140,
+     "text": "Lampe 100 W · 10 h",
+     "size": 11
+    }
+   ]
+  }
  },
  "predict": [
   {
-   "q": "Un appareil fonctionne 2 h au lieu de 1 h. L'énergie qu'il consomme :",
-   "ar": "جهاز يشتغل ساعتين بدل ساعة. الطاقة التي يستهلكها:",
+   "q": "Un appareil fonctionne 2 h au lieu de 1 h.\nL'énergie qu'il consomme :",
+   "ar": "جهاز يشتغل ساعتين بدل ساعة.\nالطاقة التي يستهلكها:",
    "options": [
     [
      "double",
@@ -60,7 +118,7 @@
    ]
   },
   {
-   "q": "Four de 2000 W pendant 30 min, lampe de 100 W pendant 10 h : qui consomme le plus ?",
+   "q": "Four de 2000 W pendant 30 min, lampe de 100 W pendant 10 h :\nqui consomme le plus ?",
    "ar": "فرن 2000 W لمدة 30 دقيقة ومصباح 100 W لمدة 10 ساعات: أيهما يستهلك أكثر؟",
    "options": [
     [
@@ -125,7 +183,119 @@
      "label": "Compteur, jusqu'à 20 kWh",
      "max": 20000
     }
-   ]
+   ],
+   "scene": {
+    "w": 330,
+    "h": 205,
+    "items": [
+     {
+      "type": "circle",
+      "cx": 70,
+      "cy": 80,
+      "r": 46,
+      "fill": "card"
+     },
+     {
+      "type": "arc",
+      "cx": 70,
+      "cy": 80,
+      "r": 46,
+      "a1": 90,
+      "a2": "90-36*min(t,9.95)",
+      "fill": "glow",
+      "stroke": "none",
+      "op": 0.55
+     },
+     {
+      "type": "line",
+      "x1": 70,
+      "y1": 80,
+      "x2": 70,
+      "y2": 40,
+      "stroke": "ink",
+      "sw": 2.5
+     },
+     {
+      "type": "line",
+      "x1": 70,
+      "y1": 80,
+      "x2": "70+40*sind(36*t)",
+      "y2": "80-40*cosd(36*t)",
+      "stroke": "heat-text",
+      "sw": 2.5
+     },
+     {
+      "type": "text",
+      "x": 70,
+      "y": 145,
+      "text": "Durée : {t:1} h",
+      "size": 12
+     },
+     {
+      "type": "rect",
+      "x": 160,
+      "y": 30,
+      "w": 140,
+      "h": 26,
+      "rx": 6,
+      "fill": "card"
+     },
+     {
+      "type": "rect",
+      "x": 160,
+      "y": 30,
+      "w": "140*min(P,2000)/2000",
+      "h": 26,
+      "rx": 6,
+      "fill": "heat",
+      "stroke": "none",
+      "op": 0.8
+     },
+     {
+      "type": "text",
+      "x": 230,
+      "y": 72,
+      "text": "P = {P:0} W",
+      "size": 12
+     },
+     {
+      "type": "rect",
+      "x": 160,
+      "y": 95,
+      "w": 140,
+      "h": 26,
+      "rx": 6,
+      "fill": "card"
+     },
+     {
+      "type": "rect",
+      "x": 160,
+      "y": 95,
+      "w": "140*min(E,20000)/20000",
+      "h": 26,
+      "rx": 6,
+      "fill": "blue",
+      "stroke": "none",
+      "op": 0.8
+     },
+     {
+      "type": "text",
+      "x": 230,
+      "y": 137,
+      "text": "E = {E:0} Wh",
+      "size": 12,
+      "bold": true
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 185,
+      "text": "E = P × t = {kWh:2} kWh",
+      "size": 15,
+      "bold": true
+     }
+    ]
+   }
   },
   "missions": [
    {
@@ -202,7 +372,7 @@
       "pick 2 3 4 5 8"
      ]
     ],
-    "q": "Un appareil de {P:0} W fonctionne pendant {t:0} h. Calcule l'énergie consommée en Wh.",
+    "q": "Un appareil de {P:0} W fonctionne pendant {t:0} h.\nCalcule l'énergie consommée en Wh.",
     "unit": "Wh",
     "answer": "P*t",
     "digits": 0,
@@ -229,7 +399,7 @@
       "pick 10 20 40 45 50"
      ]
     ],
-    "q": "Une bouilloire de {P:0} W fonctionne pendant {m:0} minutes. Calcule l'énergie consommée en Wh.",
+    "q": "Une bouilloire de {P:0} W fonctionne pendant {m:0} minutes.\nCalcule l'énergie consommée en Wh.",
     "unit": "Wh",
     "answer": "P*m/60",
     "digits": 0,
@@ -256,7 +426,7 @@
       "pick 3 4 6 8 12"
      ]
     ],
-    "q": "Un appareil de {P:0} W fonctionne {t:0} h par jour. Calcule l'énergie consommée en une journée, en kWh.",
+    "q": "Un appareil de {P:0} W fonctionne {t:0} h par jour.\nCalcule l'énergie consommée en une journée, en kWh.",
     "unit": "kWh",
     "answer": "P*t/1000",
     "digits": 2,
@@ -275,8 +445,8 @@
  },
  "check": [
   {
-   "q": "Un chauffe-eau de 1500 W marche 2 h. Une bouilloire de 2000 W marche 6 min. Qui consomme le plus ?",
-   "ar": "سخان ماء 1500 W يشتغل ساعتين، وغلاية 2000 W تشتغل 6 دقائق. أيهما يستهلك أكثر؟",
+   "q": "Un chauffe-eau de 1500 W marche 2 h. Une bouilloire de 2000 W marche 6 min.\nQui consomme le plus ?",
+   "ar": "سخان ماء 1500 W يشتغل ساعتين، وغلاية 2000 W تشتغل 6 دقائق.\nأيهما يستهلك أكثر؟",
    "options": [
     [
      "le chauffe-eau",
@@ -293,8 +463,8 @@
    ]
   },
   {
-   "q": "Une lampe de 60 W reste allumée 5 h. Elle consomme :",
-   "ar": "مصباح 60 W يبقى مشتعلا 5 ساعات. يستهلك:",
+   "q": "Une lampe de 60 W reste allumée 5 h.\nElle consomme :",
+   "ar": "مصباح 60 W يبقى مشتعلا 5 ساعات.\nيستهلك:",
    "options": [
     [
      "0,3 kWh",

@@ -48,7 +48,81 @@
   "text": "Une bougie brûle sous une cloche posée sur l'eau, puis s'éteint. L'eau monte dans la cloche.\nDe combien monte-t-elle, et pourquoi la bougie s'éteint-elle ?",
   "ar": "شمعة تحترق تحت ناقوس موضوع على الماء ثم تنطفئ، ويرتفع الماء داخل الناقوس.\nكم يرتفع الماء؟ ولماذا انطفأت الشمعة؟",
   "audioText": "شمعة كتحرق تحت ناقوس محطوط فوق الما، موراها كتطفا، والما كيطلع فالناقوس. شحال كيطلع الما؟ وعلاش طفات الشمعة؟ دير التوقع ديالك.",
-  "audio": "audio/pc-2ac-air-composition-question.mp3"
+  "audio": "audio/pc-2ac-air-composition-question.mp3",
+  "scene": {
+   "w": 330,
+   "h": 150,
+   "items": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 110,
+     "w": 330,
+     "h": 40,
+     "fill": "water",
+     "stroke": "none",
+     "op": 0.5
+    },
+    {
+     "type": "poly",
+     "points": [
+      [
+       110,
+       130
+      ],
+      [
+       110,
+       20
+      ],
+      [
+       220,
+       20
+      ],
+      [
+       220,
+       130
+      ]
+     ],
+     "fill": "none",
+     "open": true,
+     "sw": 2.5
+    },
+    {
+     "type": "rect",
+     "x": 155,
+     "y": 80,
+     "w": 20,
+     "h": 30,
+     "fill": "white",
+     "rx": 3
+    },
+    {
+     "type": "ellipse",
+     "cx": 165,
+     "cy": 70,
+     "rx": 6,
+     "ry": 11,
+     "fill": "orange",
+     "stroke": "glow-text",
+     "sw": 1.2
+    },
+    {
+     "type": "arrow",
+     "x1": 250,
+     "y1": 100,
+     "x2": 225,
+     "y2": 100,
+     "stroke": "blue"
+    },
+    {
+     "type": "text",
+     "x": 285,
+     "y": 104,
+     "text": "l'eau monte ?",
+     "size": 12
+    }
+   ]
+  }
  },
  "predict": [
   {
@@ -142,7 +216,113 @@
      "label": "Part de dioxygène, échelle de 0 à 25 %",
      "max": 25
     }
-   ]
+   ],
+   "scene": {
+    "w": 330,
+    "h": 205,
+    "items": [
+     {
+      "type": "rect",
+      "x": 20,
+      "y": 150,
+      "w": 290,
+      "h": 45,
+      "fill": "water",
+      "stroke": "none",
+      "op": 0.5
+     },
+     {
+      "type": "rect",
+      "x": 95,
+      "y": "150-(min(c,o2)/v*130)",
+      "w": 140,
+      "h": "(min(c,o2)/v*130)",
+      "fill": "water",
+      "stroke": "none",
+      "op": 0.5
+     },
+     {
+      "type": "poly",
+      "points": [
+       [
+        95,
+        170
+       ],
+       [
+        95,
+        20
+       ],
+       [
+        235,
+        20
+       ],
+       [
+        235,
+        170
+       ]
+      ],
+      "fill": "none",
+      "open": true,
+      "sw": 2.5
+     },
+     {
+      "type": "rect",
+      "x": 155,
+      "y": 105,
+      "w": 20,
+      "h": 45,
+      "fill": "white",
+      "rx": 3
+     },
+     {
+      "type": "ellipse",
+      "cx": 165,
+      "cy": "95-6*reste/max(o2,1)",
+      "rx": "3+5*reste/max(o2,1)",
+      "ry": "2+12*reste/max(o2,1)",
+      "fill": "orange",
+      "stroke": "glow-text",
+      "sw": 1.2,
+      "show": "reste>0.5"
+     },
+     {
+      "type": "line",
+      "x1": 165,
+      "y1": 100,
+      "x2": 170,
+      "y2": 80,
+      "stroke": "soft",
+      "dash": true,
+      "show": "reste<=0.5"
+     },
+     {
+      "type": "line",
+      "x1": 170,
+      "y1": 80,
+      "x2": 162,
+      "y2": 62,
+      "stroke": "soft",
+      "dash": true,
+      "show": "reste<=0.5"
+     },
+     {
+      "type": "text",
+      "x": 285,
+      "y": 40,
+      "text": "O₂ : {reste:0} mL",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 192,
+      "text": "Dioxygène dans l'air restant : {pc:0} %",
+      "size": 12,
+      "bold": true
+     }
+    ]
+   }
   },
   "missions": [
    {

@@ -48,7 +48,103 @@
   "text": "Yassine habite à côté d'une grande avenue. Le soir, quand la circulation est dense, l'air lui paraît lourd, et le matin, après le vent, il est plus léger.\nQu'est-ce qui change dans l'air, et comment le mesurer ?",
   "ar": "ياسين يسكن بجوار شارع كبير. في المساء، حين تكثر السيارات، يبدو الهواء ثقيلاً، وفي الصباح بعد الرياح يصير أخفّ.\nما الذي يتغير في الهواء؟ وكيف نقيسه؟",
   "audio": "audio/pc-2ac-pollution-air-question.mp3",
-  "audioText": "ياسين ساكن حدا شارع كبير. فالعشية، منين كتكثر الطوموبيلات، الهواء كيبان ليه تقيل. وفالصباح، من بعد الريح، كيولي أخف. شنو لي بدل فالهواء؟ وكيفاش نقيسوه؟ دير التوقع ديالك."
+  "audioText": "ياسين ساكن حدا شارع كبير. فالعشية، منين كتكثر الطوموبيلات، الهواء كيبان ليه تقيل. وفالصباح، من بعد الريح، كيولي أخف. شنو لي بدل فالهواء؟ وكيفاش نقيسوه؟ دير التوقع ديالك.",
+  "scene": {
+   "w": 330,
+   "h": 150,
+   "items": [
+    {
+     "type": "rect",
+     "x": 30,
+     "y": 85,
+     "w": 110,
+     "h": 35,
+     "rx": 10,
+     "fill": "red"
+    },
+    {
+     "type": "circle",
+     "cx": 55,
+     "cy": 122,
+     "r": 11,
+     "fill": "black"
+    },
+    {
+     "type": "circle",
+     "cx": 115,
+     "cy": 122,
+     "r": 11,
+     "fill": "black"
+    },
+    {
+     "type": "rect",
+     "x": 55,
+     "y": 65,
+     "w": 55,
+     "h": 22,
+     "rx": 6,
+     "fill": "red"
+    },
+    {
+     "type": "circle",
+     "cx": 160,
+     "cy": 105,
+     "r": 10,
+     "fill": "grey",
+     "stroke": "none",
+     "op": 0.6
+    },
+    {
+     "type": "circle",
+     "cx": 185,
+     "cy": 95,
+     "r": 14,
+     "fill": "grey",
+     "stroke": "none",
+     "op": 0.45
+    },
+    {
+     "type": "circle",
+     "cx": 215,
+     "cy": 85,
+     "r": 18,
+     "fill": "grey",
+     "stroke": "none",
+     "op": 0.3
+    },
+    {
+     "type": "rect",
+     "x": 255,
+     "y": 30,
+     "w": 50,
+     "h": 90,
+     "fill": "sand"
+    },
+    {
+     "type": "rect",
+     "x": 265,
+     "y": 45,
+     "w": 12,
+     "h": 12,
+     "fill": "sky"
+    },
+    {
+     "type": "rect",
+     "x": 283,
+     "y": 45,
+     "w": 12,
+     "h": 12,
+     "fill": "sky"
+    },
+    {
+     "type": "text",
+     "x": 250,
+     "y": 140,
+     "text": "La maison de Yassine",
+     "size": 11
+    }
+   ]
+  }
  },
  "predict": [
   {
@@ -135,7 +231,51 @@
      "label": "Concentration",
      "max": 20
     }
-   ]
+   ],
+   "scene": {
+    "w": 330,
+    "h": 200,
+    "anim": true,
+    "items": [
+     {
+      "type": "rect",
+      "x": "165-(10*sqrt(V))/2",
+      "y": "95-(10*sqrt(V))/2",
+      "w": "(10*sqrt(V))",
+      "h": "(10*sqrt(V))",
+      "fill": "sky",
+      "op": 0.15,
+      "rx": 6
+     },
+     {
+      "type": "circle",
+      "cx": "165-(10*sqrt(V))/2+(10*sqrt(V))*(0.5+0.44*sind(i*137.5+t*20))",
+      "cy": "95-(10*sqrt(V))/2+(10*sqrt(V))*(0.5+0.44*cosd(i*97.3+t*15))",
+      "r": 2.6,
+      "fill": "brown",
+      "stroke": "none",
+      "repeat": {
+       "n": "round(m/4)"
+      }
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 180,
+      "text": "c = m ÷ V = {c:1}",
+      "size": 14,
+      "bold": true
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 197,
+      "text": "{r:1} fois le repère",
+      "size": 11,
+      "fill": "soft"
+     }
+    ]
+   }
   },
   "missions": [
    {
