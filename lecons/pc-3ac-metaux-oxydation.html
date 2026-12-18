@@ -39,7 +39,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .opts button:disabled{cursor:default}
 .q{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
 /* a "\n" in a lesson text puts the data and the question on separate lines */
-#m1>p,.q p,#exq,.missions li{white-space:pre-line}
+#m1>p,.q p,#exq,#exqa,.missions li{white-space:pre-line}
 .q:first-child{border-top:0;margin-top:0;padding-top:0}
 .fig{width:100%;display:block}
 .ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -149,6 +149,7 @@ const LESSON = {
   experiment: {
     title: 'Le tube à essai',
     intro: "Choisis le métal et ce qu'il y a dans le tube, puis laisse passer les jours. La balance indique la masse gagnée par le clou ou la lame.",
+    introAr: 'اختر الفلز وما يوجد في الأنبوب، ثم دع الأيام تمر. يشير الميزان إلى الكتلة التي اكتسبها المسمار أو الصفيحة.',
     html: `<svg class="fig" viewBox="0 0 640 280" role="img" aria-label="Tube à essai contenant un clou">
       <rect x="250" y="20" width="140" height="230" rx="60" fill="none" stroke="var(--ink)" stroke-width="3"/>
       <rect id="water" x="253" y="150" width="134" height="97" rx="0" fill="var(--blue)" opacity=".25"/>
@@ -166,9 +167,9 @@ const LESSON = {
       <button class="b" data-k="sel" aria-pressed="false">Sel</button><button class="b" data-k="peint" aria-pressed="false">Peinture</button></div>
     <div class="ctl"><div><label for="J">Durée <span id="Jo"></span></label><input id="J" type="range" min="0" max="20" step="1" value="0"></div></div>`,
     missions: [
-      { id: 'rouille', text: 'Fer, air et eau : laisse passer au moins 10 jours. Que devient la masse ?' },
-      { id: 'sec', text: 'Fer avec de l’air mais sans eau, puis avec de l’eau mais sans air, au moins 10 jours chacun.' },
-      { id: 'alu', text: 'Mets l’aluminium dans l’air et l’eau pendant 20 jours. Compare avec le fer.' }
+      { id: 'rouille', text: 'Fer, air et eau : laisse passer au moins 10 jours. Que devient la masse ?', ar: 'حديد وهواء وماء: دع 10 أيام على الأقل تمر. ماذا يحدث للكتلة؟' },
+      { id: 'sec', text: 'Fer avec de l’air mais sans eau, puis avec de l’eau mais sans air, au moins 10 jours chacun.', ar: 'حديد مع الهواء وبدون ماء، ثم مع الماء وبدون هواء، 10 أيام على الأقل لكل منهما.' },
+      { id: 'alu', text: 'Mets l’aluminium dans l’air et l’eau pendant 20 jours. Compare avec le fer.', ar: 'ضع الألومنيوم في الهواء والماء لمدة 20 يوماً. قارن مع الحديد.' }
     ],
     required: ['rouille', 'sec'],
     note: "Modèle simplifié, recalculé à chaque changement. Fer : il gagne de la masse seulement avec le dioxygène ET l'eau, sans peinture ; le sel triple la vitesse ; la rouille poreuse laisse l'air atteindre le fer, donc la masse continue d'augmenter. Aluminium : une couche d'oxyde compacte se forme en un jour ou deux, puis plus rien.",
@@ -234,13 +235,13 @@ const LESSON = {
   exercises: {
     levels: [
       { label: 'Niveau 1', make(R) { const k = R.pick([1, 2, 4]), mf = 5.6 * k, mr = 8 * k;
-        return { q: `Un objet contenant ${R.nf(mf, 1)} g de fer rouille complètement et donne ${R.nf(mr, 1)} g de rouille.\nQuelle masse de dioxygène a-t-il fixée ?`, unit: 'g', ans: mr - mf, digits: 1,
+        return { q: `Un objet contenant ${R.nf(mf, 1)} g de fer rouille complètement et donne ${R.nf(mr, 1)} g de rouille.\nQuelle masse de dioxygène a-t-il fixée ?`, ar: `جسم يحتوي على ${R.nf(mf, 1)} g من الحديد صدئ كلياً وأعطى ${R.nf(mr, 1)} g من الصدأ.\nما كتلة ثنائي الأكسجين التي ثبّتها؟`, unit: 'g', ans: mr - mf, digits: 1,
           traps: [[mr + mf, 'somme_masse'], [mf, 'conservation']] }; } },
       { label: 'Niveau 2', make(R) { const k = R.pick([1, 2, 3]), ma = 2.7 * k, mo = 2.4 * k;
-        return { q: `${R.nf(ma, 1)} g d'aluminium réagissent avec ${R.nf(mo, 1)} g de dioxygène : 4 Al + 3 O₂ → 2 Al₂O₃.\nQuelle masse d'oxyde d'aluminium obtient-on ?`, unit: 'g', ans: ma + mo, digits: 1,
+        return { q: `${R.nf(ma, 1)} g d'aluminium réagissent avec ${R.nf(mo, 1)} g de dioxygène : 4 Al + 3 O₂ → 2 Al₂O₃.\nQuelle masse d'oxyde d'aluminium obtient-on ?`, ar: `${R.nf(ma, 1)} g من الألومنيوم تتفاعل مع ${R.nf(mo, 1)} g من ثنائي الأكسجين: 4 Al + 3 O₂ → 2 Al₂O₃.\nما كتلة أكسيد الألومنيوم المحصل عليها؟`, unit: 'g', ans: ma + mo, digits: 1,
           traps: [[ma, 'conservation'], [ma - mo, 'somme_masse']] }; } },
       { label: 'Niveau 3', make(R) { const g = R.pick([3, 6, 9, 12]);
-        return { q: `Quand le fer rouille, 7 g de fer fixent 3 g de dioxygène.\nUne grille a fixé ${g} g de dioxygène. Quelle masse de fer a rouillé ?`, unit: 'g', ans: g * 7 / 3, digits: 1,
+        return { q: `Quand le fer rouille, 7 g de fer fixent 3 g de dioxygène.\nUne grille a fixé ${g} g de dioxygène. Quelle masse de fer a rouillé ?`, ar: `حين يصدأ الحديد، تثبّت 7 g من الحديد 3 g من ثنائي الأكسجين.\nشبكة ثبّتت ${g} g من ثنائي الأكسجين. ما كتلة الحديد التي صدئت؟`, unit: 'g', ans: g * 7 / 3, digits: 1,
           traps: [[g * 3 / 7, 'proportion'], [g * 7, 'proportion']] }; } }
     ]
   },
@@ -264,7 +265,10 @@ const L = LESSON, $ = s => document.querySelector(s), $$ = s => [...document.que
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const nf = (x, d = 1) => Number(x).toLocaleString('fr-FR', { maximumFractionDigits: d });
 // Arabic text: keep each Latin or numeric expression left-to-right and on one line (returns HTML)
-const iso = t => String(t).replace(/[A-Za-z0-9√(−α][A-Za-z0-9'/²³·=+\-−×÷√,.();°α ]*[A-Za-z0-9'²³)°α]/g, m => `<bdi dir="ltr" class="lt">${m}</bdi>`);
+const iso = t => { /* Latin runs go into an LTR isolate; works on escaped text, < and > included */
+  const raw = String(t).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&'); let out = '', i = 0;
+  raw.replace(/[A-Za-z0-9√(−αδπρΩ][A-Za-z0-9'/²³¹⁰-⁹⁺⁻₀-₉·=+\-−×÷√,.();°αδπρΩ∥→≈≤≥<>≠ ]*[A-Za-z0-9'²³¹⁰-⁹⁺⁻₀-₉)°αδπρΩ]/g, (m, at) => { out += esc(raw.slice(i, at)) + `<bdi dir="ltr" class="lt">${esc(m)}</bdi>`; i = at + m.length; return m; });
+  return out + esc(raw.slice(i)); };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const R = { int: (a, b, st = 1) => a + st * Math.floor(Math.random() * ((b - a) / st + 1)), pick: a => a[Math.floor(Math.random() * a.length)], nf };
 const MIS = L.misconceptions || {};
@@ -339,8 +343,8 @@ function render() {
   <section class="moment" id="m2" hidden><div class="num">2 · Je prédis</div><h2>Avant toute explication, choisis</h2>
     <p class="note">Il n'y a pas de piège : ta prédiction sert à voir ce que tu penses maintenant.</p>${qBlock(L.predict, 'p')}
     <div class="row"><button class="b primary" data-next="3" id="next2" disabled>Je teste</button></div></section>
-  <section class="moment" id="m3" hidden><div class="num">3 · Je teste</div><h2>${x.title}</h2><p>${x.intro || ''}</p><div id="exp">${x.html}</div>
-    <h3>Mes missions</h3><ul class="missions">${x.missions.map(mi => `<li data-m="${mi.id}">${mi.text}</li>`).join('')}</ul>
+  <section class="moment" id="m3" hidden><div class="num">3 · Je teste</div><h2>${x.title}</h2>${x.titleAr ? `<p class="ar">${iso(esc(x.titleAr))}</p>` : ''}<p>${x.intro || ''}</p>${x.introAr ? `<p class="ar">${iso(esc(x.introAr))}</p>` : ''}<div id="exp">${x.html}</div>
+    <h3>Mes missions <span class="ar" style="display:inline;font-size:16px">${iso('مهامي')}</span></h3><ul class="missions">${x.missions.map(mi => `<li data-m="${mi.id}">${mi.text}${mi.ar ? `<span class="ar" style="display:block">${iso(esc(mi.ar))}</span>` : ''}</li>`).join('')}</ul>
     ${x.note ? `<p class="note">${x.note}</p>` : ''}
     <div class="row"><button class="b primary" data-next="4" id="next3" disabled>J'ai observé, je nomme la règle</button><span class="note" id="next3n">Termine les missions marquées comme nécessaires.</span></div></section>
   <section class="moment" id="m4" hidden><div class="num">4 · Je nomme la règle</div><h2>La règle</h2>
@@ -354,7 +358,7 @@ function render() {
   <section class="moment" id="m6" hidden><div class="num">6 · Je m'entraîne</div><h2>Exercices sans fin</h2>
     <p class="ar">${iso('كل تمرين جديد بأعداد مختلفة.')}</p>
     <div class="seg" id="lv">${L.exercises.levels.map((lv, i) => `<button data-l="${i}" class="${i ? '' : 'on'}">${lv.label}</button>`).join('')}</div>
-    <div class="ex"><p id="exq"></p><div class="row"><input id="exa" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span id="exu" class="hand" style="font-size:20px"></span><button class="b" id="exc">Vérifier</button><button class="b" id="exn">Nouvel exercice</button></div><div class="fb" id="exf" aria-live="polite"></div></div>
+    <div class="ex"><p id="exq"></p><p id="exqa" class="ar" hidden></p><div class="row"><input id="exa" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span id="exu" class="hand" style="font-size:20px"></span><button class="b" id="exc">Vérifier</button><button class="b" id="exn">Nouvel exercice</button></div><div class="fb" id="exf" aria-live="polite"></div></div>
     <p class="note" id="exs"></p>
     <div class="row"><button class="b primary" data-next="7">Je vérifie ce que j'ai compris</button></div></section>
   <section class="moment" id="m7" hidden><div class="num">7 · Je vérifie</div><h2>Pour finir</h2>${qBlock(L.check, 'c')}
@@ -416,7 +420,7 @@ function done(id) {
 /* exercises */
 function newEx() {
   const lv = L.exercises.levels[S.lvl]; S.cur = lv.make(R);
-  $('#exq').textContent = S.cur.q; $('#exu').textContent = S.cur.unit; $('#exa').value = ''; $('#exf').textContent = ''; $('#exf').className = 'fb'; $('#exc').disabled = false;
+  $('#exq').textContent = S.cur.q; $('#exqa').hidden = !S.cur.ar; $('#exqa').innerHTML = S.cur.ar ? iso(esc(S.cur.ar)) : ''; $('#exu').textContent = S.cur.unit; $('#exa').value = ''; $('#exf').textContent = ''; $('#exf').className = 'fb'; $('#exc').disabled = false;
 }
 function checkEx() {
   const x = parseFloat($('#exa').value.replace(/[\s ]/g, '').replace(',', '.')), c = S.cur;

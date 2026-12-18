@@ -43,7 +43,11 @@ export async function onRequest({ request, env, next }) {
     if (request.method !== 'POST') return Response.redirect(url.origin + '/', 303);
     const form = await request.formData().catch(() => null);
     const given = String((form && form.get('code')) || '').trim();
-    if (!given || given.length > 128 || !(await same(given, code))) return new Response(page('wrong'), { status: 401, headers: HTML_HEADERS });
+    if (!given || given.length > 128 || !(await same(given, code))) {
+      // a wrong code waits 2 s before the answer: guessing the code one try after another becomes very slow
+      await new Promise(r => setTimeout(r, 2000));
+      return new Response(page('wrong'), { status: 401, headers: HTML_HEADERS });
+    }
     const exp = Date.now() + DAYS * 864e5;
     return new Response(null, { status: 303, headers: {
       Location: '/',

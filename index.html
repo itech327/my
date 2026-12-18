@@ -79,6 +79,11 @@ section.subject h3 span[lang=ar]{font:500 16px/1 "Cairo",sans-serif;color:var(--
 .legend{margin:6px 0 26px;font-size:14.5px;color:var(--mute)}
 .legend b{color:var(--ink);font-weight:600}
 section.subject[hidden],.row[hidden]{display:none}
+.search{display:block;margin:0 0 10px}
+.search input{width:100%;box-sizing:border-box;min-height:48px;padding:0 16px;border:1px solid var(--grid);border-radius:999px;background:var(--panel);color:var(--ink);font:500 16px "Figtree","Cairo",sans-serif}
+.search input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.none{color:var(--mute);margin:10px 0 24px}
 </style>
 </head>
 <body>
@@ -107,7 +112,10 @@ section.subject[hidden],.row[hidden]{display:none}
       <p>Environ 15 minutes par leçon, sur téléphone ou ordinateur. Voix en darija au début et à la règle.</p>
     </div>
     <div>
+      <label class="search"><span class="sr">Chercher une leçon · ابحث عن درس</span><input type="search" id="q" placeholder="Chercher une leçon · ابحث عن درس" autocomplete="off" enterkeyhint="search"></label>
       <div class="filters" id="filters" role="group" aria-label="Filtrer par niveau"></div>
+      <div class="filters" id="subjects" role="group" aria-label="Filtrer par matière"></div>
+      <p class="none" id="none" hidden>Aucune leçon ne correspond. · لا يوجد درس مطابق.</p>
       <p class="legend"><b>Léger</b> leçon d'une page · <b>3D</b> maquette à manipuler · <b>Labo</b> expérience libre · <b>Jeu</b> la porte suivante · <b>Voix</b> explication en darija</p>
       <div id="list"></div>
     </div>
@@ -225,27 +233,52 @@ const GLYPH = { maths: 'π', pc: 'H₂O', svt: 'ADN' };
 const TIPS = { 'Léger': 'Leçon d’une page', '3D': 'Maquette 3D à manipuler', 'Labo': 'Expérience libre', 'Jeu': 'Jeu : la porte suivante' };
 const SUBJECTS = { maths: ['Mathématiques', 'الرياضيات'], pc: ['Physique-chimie', 'الفيزياء والكيمياء'], svt: ['Sciences de la vie et de la Terre', 'علوم الحياة والأرض'] };
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/* Ordre du programme dans chaque niveau (proposé, à valider par un professeur) ; les labos puis les jeux viennent après les leçons du niveau. */
+const ORDER = ('maths-1ac-nombres-decimaux maths-1ac-fractions-egales maths-1ac-angles maths-1ac-somme-angles '
+  + 'maths-2ac-puissances maths-2ac-calcul-litteral maths-2ac-equations maths-2ac-proportionnalite maths-2ac-droites-remarquables maths-2ac-triangle-rectangle-cercle maths-2ac-cosinus maths-2ac-symetrie-axiale-3d maths-2ac-pyramides-cones maths-2ac-patrons-3d '
+  + 'maths-3ac-identites-remarquables maths-3ac-racine-carree maths-3ac-ordre maths-3ac-pythagore maths-3ac-pythagore-reciproque maths-3ac-pythagore-3d maths-3ac-thales maths-3ac-trigonometrie-3d maths-3ac-inequations maths-3ac-systemes maths-3ac-fonction-lineaire maths-3ac-fonction-affine maths-3ac-repere maths-3ac-vecteurs-translation maths-3ac-moyenne maths-3ac-agrandissement-3d '
+  + 'pc-1ac-changements-etat pc-1ac-masse-volumique pc-1ac-melanges pc-1ac-serie-derivation '
+  + 'pc-2ac-air-composition pc-2ac-combustions pc-2ac-pollution-air pc-2ac-molecules-atomes pc-2ac-conservation-masse pc-2ac-propagation-lumiere pc-2ac-ombre-penombre-3d pc-2ac-reflexion-miroir-3d pc-2ac-refraction pc-2ac-couleurs-lumiere pc-2ac-lentilles pc-2ac-loupe-oeil pc-2ac-courant-alternatif pc-2ac-tension-efficace '
+  + 'pc-3ac-metaux-oxydation pc-3ac-ph pc-3ac-metaux-acides pc-3ac-tests-ions pc-3ac-vitesse-moyenne pc-3ac-poids-masse pc-3ac-equilibre-deux-forces pc-3ac-energie-cinetique pc-3ac-loi-ohm pc-3ac-puissance-electrique pc-3ac-energie-electrique '
+  + 'svt-2ac-tectonique svt-2ac-tectonique-3d svt-2ac-seismes svt-2ac-deformations svt-2ac-chaines-montagnes '
+  + 'svt-3ac-digestion svt-3ac-amylase svt-3ac-echanges-gazeux svt-3ac-alveoles svt-3ac-circulation svt-3ac-excretion svt-3ac-immunite').split(' ');
+const KIND = { 'Léger': 0, '3D': 0, Labo: 1, Jeu: 2 }, LV = { '1AC': 0, '2AC': 1, '3AC': 2 };
+const rank = l => { const i = ORDER.indexOf(l.f); return [LV[l.lv] ?? 9, KIND[l.k] ?? 3, i < 0 ? 999 : i]; };
+const SORTED = LESSONS.map((l, i) => [l, i]).sort((a, b) => { const x = rank(a[0]), y = rank(b[0]); for (let k = 0; k < 3; k++) if (x[k] !== y[k]) return x[k] - y[k]; return a[1] - b[1]; }).map(p => p[0]);
+const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
 document.getElementById('list').innerHTML = Object.keys(SUBJECTS).map(s => {
-  const rows = LESSONS.filter(l => l.s === s).map(l => `
-    <a class="row ${s}" data-lv="${l.lv}" href="${l.href || 'lecons/' + l.f}">
+  const rows = SORTED.filter(l => l.s === s).map(l => `
+    <a class="row ${s}" data-lv="${l.lv}" data-s="${s}" data-q="${esc(norm(l.t + ' ' + l.ar + ' ' + l.lv + ' ' + l.k))}" href="${l.href || 'lecons/' + l.f}">
       <span><span class="t">${esc(l.t)}</span><span class="t-ar" lang="ar" dir="rtl">${esc(l.ar)}</span></span>
       <span class="meta"><span class="tag lvl">${l.lv}</span><span class="tag" title="${TIPS[l.k] || ''}">${l.k}</span>${l.mute ? '' : '<span class="tag" title="Explication en darija">Voix</span>'}</span>
     </a>`).join('');
   return `<section class="subject ${s}"><h3><span><i class="glyph" aria-hidden="true">${GLYPH[s]}</i>${SUBJECTS[s][0]}</span><span lang="ar" dir="rtl">${SUBJECTS[s][1]}</span></h3>${rows}</section>`;
 }).join('');
 
-/* Filtre par niveau : « Tous » par défaut ; les matières sans leçon dans ce niveau se cachent. */
+/* Filtres : niveau, matière et recherche (sans accents ni voyelles arabes) ; les matières vides se cachent.
+   Le choix est gardé dans l'adresse (#3AC/maths) pour revenir au même endroit. */
 (() => {
   const levels = ['3AC', '2AC', '1AC'].filter(l => LESSONS.some(x => x.lv === l));
-  const box = document.getElementById('filters'), rows = [...document.querySelectorAll('#list .row')], secs = [...document.querySelectorAll('#list section.subject')];
-  function pick(l) {
-    rows.forEach(r => { r.hidden = l !== 'all' && r.dataset.lv !== l; });
+  const box = document.getElementById('filters'), sbox = document.getElementById('subjects'), q = document.getElementById('q'), none = document.getElementById('none');
+  const rows = [...document.querySelectorAll('#list .row')], secs = [...document.querySelectorAll('#list section.subject')];
+  let lv = 'all', sj = 'all';
+  const h = decodeURIComponent(location.hash.slice(1)).split('/');
+  if (levels.includes(h[0])) lv = h[0]; if (SUBJECTS[h[1]]) sj = h[1];
+  function apply() {
+    const words = norm(q.value.trim()).split(/\s+/).filter(Boolean);
+    rows.forEach(r => { r.hidden = (lv !== 'all' && r.dataset.lv !== lv) || (sj !== 'all' && r.dataset.s !== sj) || !words.every(w => r.dataset.q.includes(w)); });
     secs.forEach(s => { s.hidden = !s.querySelector('.row:not([hidden])'); });
-    [...box.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+    none.hidden = rows.some(r => !r.hidden);
+    [...box.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === lv)));
+    [...sbox.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === sj)));
+    try { history.replaceState(null, '', lv === 'all' && sj === 'all' ? location.pathname : '#' + lv + '/' + sj); } catch (e) {}
   }
   box.innerHTML = ['all'].concat(levels).map(l => `<button type="button" data-l="${l}" aria-pressed="false">${l === 'all' ? 'Tous' : l}</button>`).join('');
-  box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.l); });
-  pick('all');
+  sbox.innerHTML = [['all', 'Toutes'], ['maths', 'Maths'], ['pc', 'PC'], ['svt', 'SVT']].map(([k, t]) => `<button type="button" data-s="${k}" aria-pressed="false">${t}</button>`).join('');
+  box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { lv = b.dataset.l; apply(); } });
+  sbox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sj = b.dataset.s; apply(); } });
+  q.addEventListener('input', apply);
+  apply();
 })();
 
 /* L'ouverture : x + y = 6 est fixe ; la droite bleue passe par (0 ; −1) et sa pente suit le pointeur.

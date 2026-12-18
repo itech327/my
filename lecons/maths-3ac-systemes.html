@@ -39,7 +39,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .opts button:disabled{cursor:default}
 .q{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
 /* a "\n" in a lesson text puts the data and the question on separate lines */
-#m1>p,.q p,#exq,.missions li{white-space:pre-line}
+#m1>p,.q p,#exq,#exqa,.missions li{white-space:pre-line}
 .q:first-child{border-top:0;margin-top:0;padding-top:0}
 .fig{width:100%;display:block}
 .ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -151,6 +151,7 @@ const LESSON = {
   experiment: {
     title: 'Deux droites, un point commun ?',
     intro: 'La droite bleue est fixe : x + y = 6. Règle la droite orange y = m·x + p et observe où elles se coupent.',
+    introAr: 'المستقيم الأزرق ثابت: x + y = 6. اضبط المستقيم البرتقالي y = m·x + p ولاحظ أين يتقاطعان.',
     html: `<svg class="fig" id="plot" viewBox="0 0 420 330" role="img" aria-label="Repère avec deux droites et leur point d'intersection">
       <defs><clipPath id="box"><rect x="20" y="10" width="380" height="300"/></clipPath></defs>
       <g id="grid"></g>
@@ -166,9 +167,9 @@ const LESSON = {
       <div><label for="m">Pente m <span id="mo"></span></label><input id="m" type="range" min="-3" max="3" step="0.5" value="2"></div>
       <div><label for="p">Ordonnée à l'origine p <span id="po"></span></label><input id="p" type="range" min="-4" max="8" step="1" value="-3"></div></div>`,
     missions: [
-      { id: 'sol', text: 'Règle la droite orange pour que la solution du système soit x = 2 et y = 4.' },
-      { id: 'aucune', text: 'Trouve un réglage où le système n’a aucune solution.' },
-      { id: 'infini', text: 'Trouve un réglage où le système a une infinité de solutions.' }
+      { id: 'sol', text: 'Règle la droite orange pour que la solution du système soit x = 2 et y = 4.', ar: 'اضبط المستقيم البرتقالي ليكون حل النظمة x = 2 و y = 4.' },
+      { id: 'aucune', text: 'Trouve un réglage où le système n’a aucune solution.', ar: 'جد ضبطاً لا يكون فيه للنظمة أي حل.' },
+      { id: 'infini', text: 'Trouve un réglage où le système a une infinité de solutions.', ar: 'جد ضبطاً يكون فيه للنظمة عدد لا نهائي من الحلول.' }
     ],
     required: ['sol'],
     note: 'Le point commun est calculé à chaque mouvement : x = (6 − p) ÷ (1 + m) et y = m·x + p, sauf si m = −1 (droites parallèles ou confondues).',
@@ -235,7 +236,7 @@ const LESSON = {
     levels: [
       { label: 'Niveau 1 · combinaison directe', make(R) {
         const x = R.int(3, 12), y = R.int(1, x - 1), S = x + y, D = x - y;
-        return { q: `Résous le système { x + y = ${S} ; x − y = ${D} }.\nDonne la valeur de x.`, unit: '(x)', ans: x, digits: 0,
+        return { q: `Résous le système { x + y = ${S} ; x − y = ${D} }.\nDonne la valeur de x.`, ar: `حل النظمة { x + y = ${S} ; x − y = ${D} }.\nأعط قيمة x.`, unit: '(x)', ans: x, digits: 0,
           traps: [[y, 'partiel'], [S + D, 'divise']] }; } },
       { label: 'Niveau 2 · substitution', make(R) {
         for (let k = 0; k < 60; k++) {
@@ -244,20 +245,20 @@ const LESSON = {
           const vals = [y0, x0, ys, yd];
           if (new Set(vals.map(v => Math.round(v * 100))).size < 4) continue;
           const bt = b > 0 ? `+ ${b}` : `− ${-b}`;
-          return { q: `Résous le système { y = ${a}x ${bt} ; x + y = ${S} } par substitution.\nDonne la valeur de y.`, unit: '(y)', ans: y0, digits: 2,
+          return { q: `Résous le système { y = ${a}x ${bt} ; x + y = ${S} } par substitution.\nDonne la valeur de y.`, ar: `حل النظمة { y = ${a}x ${bt} ; x + y = ${S} } بالتعويض.\nأعط قيمة y.`, unit: '(y)', ans: y0, digits: 2,
             traps: [[x0, 'partiel'], [ys, 'signe'], [yd, 'divise']] };
         }
-        return { q: 'Résous le système { y = 2x + 1 ; x + y = 7 } par substitution.\nDonne la valeur de y.', unit: '(y)', ans: 5, digits: 2, traps: [[2, 'partiel'], [7, 'divise']] }; } },
+        return { q: 'Résous le système { y = 2x + 1 ; x + y = 7 } par substitution.\nDonne la valeur de y.', ar: 'حل النظمة { y = 2x + 1 ; x + y = 7 } بالتعويض.\nأعط قيمة y.', unit: '(y)', ans: 5, digits: 2, traps: [[2, 'partiel'], [7, 'divise']] }; } },
       { label: 'Niveau 3 · problème', make(R) {
         for (let k = 0; k < 60; k++) {
           const t = R.pick([4, 5, 6, 7, 8, 9]), p = R.pick([3, 4, 5, 6]);
           if (t === p) continue;
           const A = 2 * t + 3 * p, B = t + 2 * p, tc = A - B, ts = 5 * B - 2 * A;
           if (new Set([t, p, tc, ts]).size < 4) continue;
-          return { q: `Au marché, 2 kg de tomates et 3 kg de pommes de terre coûtent ${A} DH. 1 kg de tomates et 2 kg de pommes de terre coûtent ${B} DH.\nQuel est le prix d'un kilogramme de tomates ?`, unit: 'DH', ans: t, digits: 2,
+          return { q: `Au marché, 2 kg de tomates et 3 kg de pommes de terre coûtent ${A} DH. 1 kg de tomates et 2 kg de pommes de terre coûtent ${B} DH.\nQuel est le prix d'un kilogramme de tomates ?`, ar: `في السوق، 2 kg من الطماطم و 3 kg من البطاطس ثمنها ${A} DH. و 1 kg من الطماطم و 2 kg من البطاطس ثمنها ${B} DH.\nما ثمن كيلوغرام واحد من الطماطم؟`, unit: 'DH', ans: t, digits: 2,
             traps: [[p, 'partiel'], [tc, 'combinaison'], [ts, 'signe']] };
         }
-        return { q: "Au marché, 2 kg de tomates et 3 kg de pommes de terre coûtent 24 DH. 1 kg de tomates et 2 kg de pommes de terre coûtent 14 DH.\nQuel est le prix d'un kilogramme de tomates ?", unit: 'DH', ans: 6, digits: 2, traps: [[4, 'partiel'], [10, 'combinaison']] }; } }
+        return { q: "Au marché, 2 kg de tomates et 3 kg de pommes de terre coûtent 24 DH. 1 kg de tomates et 2 kg de pommes de terre coûtent 14 DH.\nQuel est le prix d'un kilogramme de tomates ?", ar: 'في السوق، 2 kg من الطماطم و 3 kg من البطاطس ثمنها 24 DH. و 1 kg من الطماطم و 2 kg من البطاطس ثمنها 14 DH.\nما ثمن كيلوغرام واحد من الطماطم؟', unit: 'DH', ans: 6, digits: 2, traps: [[4, 'partiel'], [10, 'combinaison']] }; } }
     ]
   },
 
@@ -280,7 +281,10 @@ const L = LESSON, $ = s => document.querySelector(s), $$ = s => [...document.que
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const nf = (x, d = 1) => Number(x).toLocaleString('fr-FR', { maximumFractionDigits: d });
 // Arabic text: keep each Latin or numeric expression left-to-right and on one line (returns HTML)
-const iso = t => String(t).replace(/[A-Za-z0-9√(−α][A-Za-z0-9'/²³·=+\-−×÷√,.();°α ]*[A-Za-z0-9'²³)°α]/g, m => `<bdi dir="ltr" class="lt">${m}</bdi>`);
+const iso = t => { /* Latin runs go into an LTR isolate; works on escaped text, < and > included */
+  const raw = String(t).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&'); let out = '', i = 0;
+  raw.replace(/[A-Za-z0-9√(−αδπρΩ][A-Za-z0-9'/²³¹⁰-⁹⁺⁻₀-₉·=+\-−×÷√,.();°αδπρΩ∥→≈≤≥<>≠ ]*[A-Za-z0-9'²³¹⁰-⁹⁺⁻₀-₉)°αδπρΩ]/g, (m, at) => { out += esc(raw.slice(i, at)) + `<bdi dir="ltr" class="lt">${esc(m)}</bdi>`; i = at + m.length; return m; });
+  return out + esc(raw.slice(i)); };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const R = { int: (a, b, st = 1) => a + st * Math.floor(Math.random() * ((b - a) / st + 1)), pick: a => a[Math.floor(Math.random() * a.length)], nf };
 const MIS = L.misconceptions || {};
@@ -355,8 +359,8 @@ function render() {
   <section class="moment" id="m2" hidden><div class="num">2 · Je prédis</div><h2>Avant toute explication, choisis</h2>
     <p class="note">Il n'y a pas de piège : ta prédiction sert à voir ce que tu penses maintenant.</p>${qBlock(L.predict, 'p')}
     <div class="row"><button class="b primary" data-next="3" id="next2" disabled>Je teste</button></div></section>
-  <section class="moment" id="m3" hidden><div class="num">3 · Je teste</div><h2>${x.title}</h2><p>${x.intro || ''}</p><div id="exp">${x.html}</div>
-    <h3>Mes missions</h3><ul class="missions">${x.missions.map(mi => `<li data-m="${mi.id}">${mi.text}</li>`).join('')}</ul>
+  <section class="moment" id="m3" hidden><div class="num">3 · Je teste</div><h2>${x.title}</h2>${x.titleAr ? `<p class="ar">${iso(esc(x.titleAr))}</p>` : ''}<p>${x.intro || ''}</p>${x.introAr ? `<p class="ar">${iso(esc(x.introAr))}</p>` : ''}<div id="exp">${x.html}</div>
+    <h3>Mes missions <span class="ar" style="display:inline;font-size:16px">${iso('مهامي')}</span></h3><ul class="missions">${x.missions.map(mi => `<li data-m="${mi.id}">${mi.text}${mi.ar ? `<span class="ar" style="display:block">${iso(esc(mi.ar))}</span>` : ''}</li>`).join('')}</ul>
     ${x.note ? `<p class="note">${x.note}</p>` : ''}
     <div class="row"><button class="b primary" data-next="4" id="next3" disabled>J'ai observé, je nomme la règle</button><span class="note" id="next3n">Termine les missions marquées comme nécessaires.</span></div></section>
   <section class="moment" id="m4" hidden><div class="num">4 · Je nomme la règle</div><h2>La règle</h2>
@@ -370,7 +374,7 @@ function render() {
   <section class="moment" id="m6" hidden><div class="num">6 · Je m'entraîne</div><h2>Exercices sans fin</h2>
     <p class="ar">${iso('كل تمرين جديد بأعداد مختلفة.')}</p>
     <div class="seg" id="lv">${L.exercises.levels.map((lv, i) => `<button data-l="${i}" class="${i ? '' : 'on'}">${lv.label}</button>`).join('')}</div>
-    <div class="ex"><p id="exq"></p><div class="row"><input id="exa" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span id="exu" class="hand" style="font-size:20px"></span><button class="b" id="exc">Vérifier</button><button class="b" id="exn">Nouvel exercice</button></div><div class="fb" id="exf" aria-live="polite"></div></div>
+    <div class="ex"><p id="exq"></p><p id="exqa" class="ar" hidden></p><div class="row"><input id="exa" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span id="exu" class="hand" style="font-size:20px"></span><button class="b" id="exc">Vérifier</button><button class="b" id="exn">Nouvel exercice</button></div><div class="fb" id="exf" aria-live="polite"></div></div>
     <p class="note" id="exs"></p>
     <div class="row"><button class="b primary" data-next="7">Je vérifie ce que j'ai compris</button></div></section>
   <section class="moment" id="m7" hidden><div class="num">7 · Je vérifie</div><h2>Pour finir</h2>${qBlock(L.check, 'c')}
@@ -432,7 +436,7 @@ function done(id) {
 /* exercises */
 function newEx() {
   const lv = L.exercises.levels[S.lvl]; S.cur = lv.make(R);
-  $('#exq').textContent = S.cur.q; $('#exu').textContent = S.cur.unit; $('#exa').value = ''; $('#exf').textContent = ''; $('#exf').className = 'fb'; $('#exc').disabled = false;
+  $('#exq').textContent = S.cur.q; $('#exqa').hidden = !S.cur.ar; $('#exqa').innerHTML = S.cur.ar ? iso(esc(S.cur.ar)) : ''; $('#exu').textContent = S.cur.unit; $('#exa').value = ''; $('#exf').textContent = ''; $('#exf').className = 'fb'; $('#exc').disabled = false;
 }
 function checkEx() {
   const x = parseFloat($('#exa').value.replace(/[\s ]/g, '').replace(',', '.')), c = S.cur;

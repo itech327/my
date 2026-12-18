@@ -39,7 +39,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .opts button:disabled{cursor:default}
 .q{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
 /* a "\n" in a lesson text puts the data and the question on separate lines */
-#m1>p,.q p,#exq,.missions li{white-space:pre-line}
+#m1>p,.q p,#exq,#exqa,.missions li{white-space:pre-line}
 .q:first-child{border-top:0;margin-top:0;padding-top:0}
 .fig{width:100%;display:block}
 .ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -151,6 +151,7 @@ const LESSON = {
   experiment: {
     title: 'Le banc des carrés',
     intro: 'Choisis les aires a et b de deux carrés. Le troisième carré a pour aire a + b. Compare les côtés.',
+    introAr: 'اختر المساحتين a و b لمربعين. مساحة المربع الثالث a + b. قارن الأضلاع.',
     html: `<svg class="fig" id="sq" viewBox="0 0 540 230" role="img" aria-label="Deux carrés d'aires a et b, et un troisième carré d'aire a plus b">
       <line class="ink" x1="10" y1="200" x2="2000" y2="200" style="opacity:.4"/>
       <rect id="A" class="ink" fill="var(--card)" style="stroke:var(--blue)"/><rect id="B" class="ink" fill="var(--card)" style="stroke:var(--blue)"/>
@@ -168,9 +169,9 @@ const LESSON = {
       <div><label for="a">Aire a <span id="ao"></span></label><input id="a" type="range" min="0" max="50" step="1" value="4"></div>
       <div><label for="b">Aire b <span id="bo"></span></label><input id="b" type="range" min="0" max="50" step="1" value="9"></div></div>`,
     missions: [
-      { id: 'somme', text: 'Mets a = 9 et b = 16 : compare √a + √b et √(a + b).' },
-      { id: 'zero', text: 'Trouve un réglage où √a + √b est égal à √(a + b).' },
-      { id: 'produit', text: 'Trouve deux aires dont les racines ne sont pas entières, mais dont le produit a une racine entière (par exemple a = 2).' }
+      { id: 'somme', text: 'Mets a = 9 et b = 16 : compare √a + √b et √(a + b).', ar: 'ضع a = 9 و b = 16: قارن √a + √b و √(a + b).' },
+      { id: 'zero', text: 'Trouve un réglage où √a + √b est égal à √(a + b).', ar: 'جد ضبطاً يكون فيه √a + √b مساوياً لـ √(a + b).' },
+      { id: 'produit', text: 'Trouve deux aires dont les racines ne sont pas entières, mais dont le produit a une racine entière (par exemple a = 2).', ar: 'جد مساحتين جذراهما ليسا عددين صحيحين، لكن جذر جدائهما عدد صحيح (مثلاً a = 2).' }
     ],
     required: ['somme'],
     note: 'Côtés calculés à chaque mouvement : √a, √b et √(a + b). Les barres du bas comparent √a + √b (bleu) et √(a + b) (orange). Échelle : 1 m = 20 px.',
@@ -227,20 +228,20 @@ const LESSON = {
       { label: 'Niveau 1 · calculer', make(R) {
         let p = R.int(2, 9), q = R.int(2, 9); while (q === p) q = R.int(2, 9);
         const x = p * p, y = q * q;
-        return { q: `Calcule √${x} + √${y}.`, unit: '(nombre)', ans: p + q, digits: 2,
+        return { q: `Calcule √${x} + √${y}.`, ar: `احسب √${x} + √${y}.`, unit: '(nombre)', ans: p + q, digits: 2,
           traps: [[Math.sqrt(x + y), 'somme'], [(x + y) / 2, 'moitie']] }; } },
       { label: 'Niveau 2 · simplifier', make(R) {
         for (;;) {
           const a = R.int(2, 9), b = R.pick([2, 3, 5, 6, 7]);
           if (a === b) continue;
-          return { q: `Écris √${a * a * b} sous la forme a√b, avec b le plus petit possible.\nDonne a.`, unit: '(a)', ans: a, digits: 0,
+          return { q: `Écris √${a * a * b} sous la forme a√b, avec b le plus petit possible.\nDonne a.`, ar: `اكتب √${a * a * b} على شكل a√b، مع b أصغر ما يمكن.\nأعط a.`, unit: '(a)', ans: a, digits: 0,
             traps: [[a * a, 'simplif'], [b, 'partie']] };
         } } },
       { label: 'Niveau 3 · Pythagore', make(R) {
         for (;;) {
           const p = R.int(3, 12), q = R.int(3, 12), h = Math.sqrt(p * p + q * q);
           if (p === q) continue;
-          return { q: `Un triangle rectangle a des côtés de l'angle droit de ${p} cm et ${q} cm.\nCalcule la longueur de l'hypoténuse, arrondie au centième.`, unit: 'cm', ans: h, digits: 2,
+          return { q: `Un triangle rectangle a des côtés de l'angle droit de ${p} cm et ${q} cm.\nCalcule la longueur de l'hypoténuse, arrondie au centième.`, ar: `ضلعا الزاوية القائمة في مثلث قائم الزاوية هما ${p} cm و ${q} cm.\nاحسب طول الوتر، مقرّباً إلى جزء من مائة.`, unit: 'cm', ans: h, digits: 2,
             traps: [[p + q, 'somme'], [p * p + q * q, 'racine']] };
         } } }
     ]
@@ -265,7 +266,10 @@ const L = LESSON, $ = s => document.querySelector(s), $$ = s => [...document.que
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const nf = (x, d = 1) => Number(x).toLocaleString('fr-FR', { maximumFractionDigits: d });
 // Arabic text: keep each Latin or numeric expression left-to-right and on one line (returns HTML)
-const iso = t => String(t).replace(/[A-Za-z0-9√(−α][A-Za-z0-9'/²³·=+\-−×÷√,.();°α ]*[A-Za-z0-9'²³)°α]/g, m => `<bdi dir="ltr" class="lt">${m}</bdi>`);
+const iso = t => { /* Latin runs go into an LTR isolate; works on escaped text, < and > included */
+  const raw = String(t).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&'); let out = '', i = 0;
+  raw.replace(/[A-Za-z0-9√(−αδπρΩ][A-Za-z0-9'/²³¹⁰-⁹⁺⁻₀-₉·=+\-−×÷√,.();°αδπρΩ∥→≈≤≥<>≠ ]*[A-Za-z0-9'²³¹⁰-⁹⁺⁻₀-₉)°αδπρΩ]/g, (m, at) => { out += esc(raw.slice(i, at)) + `<bdi dir="ltr" class="lt">${esc(m)}</bdi>`; i = at + m.length; return m; });
+  return out + esc(raw.slice(i)); };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const R = { int: (a, b, st = 1) => a + st * Math.floor(Math.random() * ((b - a) / st + 1)), pick: a => a[Math.floor(Math.random() * a.length)], nf };
 const MIS = L.misconceptions || {};
@@ -340,8 +344,8 @@ function render() {
   <section class="moment" id="m2" hidden><div class="num">2 · Je prédis</div><h2>Avant toute explication, choisis</h2>
     <p class="note">Il n'y a pas de piège : ta prédiction sert à voir ce que tu penses maintenant.</p>${qBlock(L.predict, 'p')}
     <div class="row"><button class="b primary" data-next="3" id="next2" disabled>Je teste</button></div></section>
-  <section class="moment" id="m3" hidden><div class="num">3 · Je teste</div><h2>${x.title}</h2><p>${x.intro || ''}</p><div id="exp">${x.html}</div>
-    <h3>Mes missions</h3><ul class="missions">${x.missions.map(mi => `<li data-m="${mi.id}">${mi.text}</li>`).join('')}</ul>
+  <section class="moment" id="m3" hidden><div class="num">3 · Je teste</div><h2>${x.title}</h2>${x.titleAr ? `<p class="ar">${iso(esc(x.titleAr))}</p>` : ''}<p>${x.intro || ''}</p>${x.introAr ? `<p class="ar">${iso(esc(x.introAr))}</p>` : ''}<div id="exp">${x.html}</div>
+    <h3>Mes missions <span class="ar" style="display:inline;font-size:16px">${iso('مهامي')}</span></h3><ul class="missions">${x.missions.map(mi => `<li data-m="${mi.id}">${mi.text}${mi.ar ? `<span class="ar" style="display:block">${iso(esc(mi.ar))}</span>` : ''}</li>`).join('')}</ul>
     ${x.note ? `<p class="note">${x.note}</p>` : ''}
     <div class="row"><button class="b primary" data-next="4" id="next3" disabled>J'ai observé, je nomme la règle</button><span class="note" id="next3n">Termine les missions marquées comme nécessaires.</span></div></section>
   <section class="moment" id="m4" hidden><div class="num">4 · Je nomme la règle</div><h2>La règle</h2>
@@ -355,7 +359,7 @@ function render() {
   <section class="moment" id="m6" hidden><div class="num">6 · Je m'entraîne</div><h2>Exercices sans fin</h2>
     <p class="ar">${iso('كل تمرين جديد بأعداد مختلفة.')}</p>
     <div class="seg" id="lv">${L.exercises.levels.map((lv, i) => `<button data-l="${i}" class="${i ? '' : 'on'}">${lv.label}</button>`).join('')}</div>
-    <div class="ex"><p id="exq"></p><div class="row"><input id="exa" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span id="exu" class="hand" style="font-size:20px"></span><button class="b" id="exc">Vérifier</button><button class="b" id="exn">Nouvel exercice</button></div><div class="fb" id="exf" aria-live="polite"></div></div>
+    <div class="ex"><p id="exq"></p><p id="exqa" class="ar" hidden></p><div class="row"><input id="exa" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span id="exu" class="hand" style="font-size:20px"></span><button class="b" id="exc">Vérifier</button><button class="b" id="exn">Nouvel exercice</button></div><div class="fb" id="exf" aria-live="polite"></div></div>
     <p class="note" id="exs"></p>
     <div class="row"><button class="b primary" data-next="7">Je vérifie ce que j'ai compris</button></div></section>
   <section class="moment" id="m7" hidden><div class="num">7 · Je vérifie</div><h2>Pour finir</h2>${qBlock(L.check, 'c')}
@@ -417,7 +421,7 @@ function done(id) {
 /* exercises */
 function newEx() {
   const lv = L.exercises.levels[S.lvl]; S.cur = lv.make(R);
-  $('#exq').textContent = S.cur.q; $('#exu').textContent = S.cur.unit; $('#exa').value = ''; $('#exf').textContent = ''; $('#exf').className = 'fb'; $('#exc').disabled = false;
+  $('#exq').textContent = S.cur.q; $('#exqa').hidden = !S.cur.ar; $('#exqa').innerHTML = S.cur.ar ? iso(esc(S.cur.ar)) : ''; $('#exu').textContent = S.cur.unit; $('#exa').value = ''; $('#exf').textContent = ''; $('#exf').className = 'fb'; $('#exc').disabled = false;
 }
 function checkEx() {
   const x = parseFloat($('#exa').value.replace(/[\s ]/g, '').replace(',', '.')), c = S.cur;
