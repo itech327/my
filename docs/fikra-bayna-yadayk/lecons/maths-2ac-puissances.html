@@ -102,7 +102,7 @@ footer{padding:20px 0 40px}
 
 <script>
 /* LESSON:BEGIN · built from a JSON spec by tools/build_spec.py. Edit the spec, not this block. */
-/* fikra-spec v0 · turns a lesson SPEC (pure JSON, no code) into the LESSON object the engine expects.
+/* fikra-spec v1.5 · turns a lesson SPEC (pure JSON, no code) into the LESSON object the engine expects.
    A SPEC can come from a teacher form or from an AI proposal: it never contains JavaScript or HTML.
    Every text is escaped, every formula goes through a small safe expression parser (no eval),
    and the experiment is one widget from a closed library. Exposes one global: FikraSpec. */
@@ -175,6 +175,73 @@ var FikraSpec = (function () {
     if (!(k in env)) throw new Error(`{${k}} sans valeur dans « ${tpl} »`); return nf(env[k], d == null ? 2 : +d);
   });
 
+
+  /* ---------- scene (v1.5): a live SVG picture bound to the sliders, no code ----------
+     scene = { w, h, anim, items: [ { type, ...attrs, show, repeat: { n, as }, fill, stroke, sw, op, dash, text, size, anchor, ar } ] }
+     type: rect (x y w h rx) · circle (cx cy r) · ellipse (cx cy rx ry) · line / arrow (x1 y1 x2 y2) · poly (points [[x,y]…], closed)
+           · text (x y text size anchor ar) · arc (cx cy r a1 a2 in degrees, sector) .
+     Every number may be an expression of the sliders, the outputs, i (repeat index, or the name given in repeat.as) and t or sec (seconds, when anim is true; use sec when the lesson already has a value named t).
+     Colours are names from a closed list, never CSS. Texts are templates {x} or {x:1}, inserted as plain text. */
+  const COL = { ink: 'var(--ink)', soft: 'var(--soft)', line: 'var(--line)', card: 'var(--card)', bg: 'var(--bg)', blue: 'var(--blue)', ok: 'var(--ok)', bad: 'var(--bad)',
+    glow: 'var(--glow)', heat: 'var(--heat)', 'glow-text': 'var(--glow-text)', 'heat-text': 'var(--heat-text)', none: 'none',
+    red: '#e5484d', orange: '#f28c28', yellow: '#f5c400', green: '#30a46c', teal: '#12a594', sky: '#4cb5f5', indigo: '#5b5bd6', violet: '#8e4ec6',
+    pink: '#d6409f', brown: '#a07553', grey: '#8b8d98', white: '#ffffff', black: '#1c1c1c', water: '#7cc4f2', sand: '#e7c98b', rock: '#9a8473', leaf: '#5fb35f' };
+  const NUM_KEYS = ['x', 'y', 'w', 'h', 'rx', 'ry', 'cx', 'cy', 'r', 'x1', 'y1', 'x2', 'y2', 'a1', 'a2', 'sw', 'op', 'size', 'rot', 'dx', 'dy'];
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  function sceneOf(sc, names) {
+    if (!sc) return null;
+    const known = names.concat(['t', 'sec', 'i', 'j', 'k']);
+    const num = v => typeof v === 'number' ? () => v : compile(String(v), known);
+    const items = (sc.items || []).map((it, k) => {
+      const where = `scene.items[${k}]`;
+      if (!['rect', 'circle', 'ellipse', 'line', 'arrow', 'poly', 'text', 'arc'].includes(it.type)) throw new Error(`${where} : type « ${it.type} » inconnu`);
+      ['fill', 'stroke'].forEach(c => { if (it[c] != null && !(it[c] in COL)) throw new Error(`${where} : couleur « ${it[c]} » inconnue (${Object.keys(COL).join(', ')})`); });
+      const f = {}; NUM_KEYS.forEach(key => { if (it[key] != null) f[key] = num(it[key]); });
+      return { it, f, show: it.show != null ? num(it.show) : null, n: it.repeat ? num(it.repeat.n) : null, as: (it.repeat && it.repeat.as) || 'i',
+        pts: it.points ? it.points.map(([a, b]) => [num(a), num(b)]) : null };
+    });
+    return { w: +sc.w || 320, h: +sc.h || 200, anim: !!sc.anim, items };
+  }
+  function sceneSvg(S, env, nf, doc) {
+    const d = doc || document, el = (n, a) => { const e = d.createElementNS(SVGNS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+    const svg = el('svg', { viewBox: `0 0 ${S.w} ${S.h}`, class: 'fscene', role: 'img' });
+    const defs = el('defs', {}), mk = el('marker', { id: 'fs-ar', viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' });
+    mk.appendChild(el('path', { d: 'M0 0L10 5L0 10z', fill: 'context-stroke' })); defs.appendChild(mk); svg.appendChild(defs);
+    const R = v => Math.round(v * 100) / 100;
+    S.items.forEach(({ it, f, show, n, as, pts }) => {
+      const count = n ? Math.max(0, Math.min(200, Math.floor(n(env)))) : 1;
+      for (let i = 0; i < count; i++) {
+        const e2 = n ? Object.assign({}, env, { [as]: i }) : env;
+        if (show && !show(e2)) continue;
+        const g = k => f[k] ? f[k](e2) : undefined, a = {};
+        const fill = COL[it.fill || (it.type === 'line' || it.type === 'arrow' ? 'none' : it.type === 'text' ? 'ink' : 'none')];
+        const stroke = COL[it.stroke || (it.type === 'text' ? 'none' : 'ink')];
+        a.fill = fill; a.stroke = stroke; a['stroke-width'] = R(g('sw') ?? 2); a['stroke-linecap'] = 'round'; a['stroke-linejoin'] = 'round';
+        if (f.op) a.opacity = R(Math.max(0, Math.min(1, g('op'))));
+        if (it.dash) a['stroke-dasharray'] = '6 5';
+        let node;
+        if (it.type === 'rect') { let w = g('w'), h = g('h'), x = g('x'), y = g('y'); if (w < 0) { x += w; w = -w; } if (h < 0) { y += h; h = -h; } node = el('rect', Object.assign(a, { x: R(x), y: R(y), width: R(w), height: R(h), rx: R(g('rx') || 0) })); }
+        else if (it.type === 'circle') node = el('circle', Object.assign(a, { cx: R(g('cx')), cy: R(g('cy')), r: R(Math.max(0, g('r'))) }));
+        else if (it.type === 'ellipse') node = el('ellipse', Object.assign(a, { cx: R(g('cx')), cy: R(g('cy')), rx: R(Math.max(0, g('rx'))), ry: R(Math.max(0, g('ry'))) }));
+        else if (it.type === 'line' || it.type === 'arrow') { node = el('line', Object.assign(a, { x1: R(g('x1')), y1: R(g('y1')), x2: R(g('x2')), y2: R(g('y2')) })); if (it.type === 'arrow') node.setAttribute('marker-end', 'url(#fs-ar)'); }
+        else if (it.type === 'poly') node = el(it.open ? 'polyline' : 'polygon', Object.assign(a, { points: pts.map(([px, py]) => R(px(e2)) + ',' + R(py(e2))).join(' ') }));
+        else if (it.type === 'arc') { const cx = g('cx'), cy = g('cy'), r = Math.max(0, g('r')), a1 = g('a1') * Math.PI / 180, a2 = g('a2') * Math.PI / 180;
+          const p1 = [cx + r * Math.cos(a1), cy - r * Math.sin(a1)], p2 = [cx + r * Math.cos(a2), cy - r * Math.sin(a2)], large = Math.abs(a2 - a1) % (2 * Math.PI) > Math.PI ? 1 : 0, sweep = a2 > a1 ? 0 : 1;
+          node = el('path', Object.assign(a, { d: `M${R(cx)} ${R(cy)}L${R(p1[0])} ${R(p1[1])}A${R(r)} ${R(r)} 0 ${large} ${sweep} ${R(p2[0])} ${R(p2[1])}${it.open ? '' : 'Z'}` })); if (it.open) node.setAttribute('d', `M${R(p1[0])} ${R(p1[1])}A${R(r)} ${R(r)} 0 ${large} ${sweep} ${R(p2[0])} ${R(p2[1])}`); }
+        else { node = el('text', Object.assign(a, { x: R(g('x')), y: R(g('y')), 'font-size': R(g('size') || 14), 'text-anchor': it.anchor || 'middle', 'font-weight': it.bold ? 700 : 400,
+          'font-family': it.ar ? "'Noto Naskh Arabic',serif" : '"Atkinson Hyperlegible",sans-serif' }));
+          if (it.ar) node.setAttribute('direction', 'rtl');
+          node.textContent = String(it.text || '').replace(/\{(\w+)(?::(\d))?\}/g, (m, k, dd) => k in e2 ? nf(e2[k], dd == null ? 2 : +dd) : m); }
+        const rot = g('rot'), dx = g('dx'), dy = g('dy');
+        if (rot || dx || dy) node.setAttribute('transform', `${dx || dy ? `translate(${R(dx || 0)} ${R(dy || 0)})` : ''}${rot ? ` rotate(${R(rot)} ${R(g('cx') ?? g('x') ?? 0)} ${R(g('cy') ?? g('y') ?? 0)})` : ''}`);
+        svg.appendChild(node);
+      }
+    });
+    return svg;
+  }
+  const SCENE_CSS = '<style>.fscene{display:block;width:100%;height:auto;max-height:58vh;margin:4px 0 10px;background:color-mix(in srgb,var(--blue) 5%,var(--card));border:1.5px solid var(--line);border-radius:14px}</style>';
+  const nfPlain = (x, d) => (Math.round(x * 10 ** d) / 10 ** d).toString().replace('.', ',');
+
   /* ---------- widgets ---------- */
   const WIDGETS = {};
   function sliders(ins) {
@@ -190,8 +257,13 @@ var FikraSpec = (function () {
   function core(p, extraDraw) {
     const ins = p.inputs || [], outs = p.outputs || [], names = ins.map(s => s.id);
     const fx = []; outs.forEach(o => { fx.push([o, compile(o.expr, names.concat(fx.map(f => f[0].id)))]); });
-    return { ins, outs, names: names.concat(outs.map(o => o.id)), mount(root, api, missions) {
+    const SC = sceneOf(p.scene, names.concat(outs.map(o => o.id)));
+    return { ins, outs, names: names.concat(outs.map(o => o.id)), scene: !!SC, mount(root, api, missions) {
       const $ = s => root.querySelector(s);
+      let host = null, last = null, t0 = performance.now();
+      if (SC) { host = document.createElement('div'); host.className = 'fscene-host'; root.prepend(host); }
+      const paint = env => { if (!host) return; last = env; const tm = SC.anim && !api.reduce ? (performance.now() - t0) / 1000 : 0, e = Object.assign({ t: tm, sec: tm }, env); host.replaceChildren(sceneSvg(SC, e, api.nf)); };
+      if (SC && SC.anim && !api.reduce) { const loop = () => { if (last && host.isConnected && host.offsetParent !== null) paint(last); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
       const read = () => { const env = {}; ins.forEach(s => env[s.id] = +$('#w-' + s.id).value); fx.forEach(([o, f]) => env[o.id] = f(env)); return env; };
       const unit = u => u ? ' ' + esc(u) : '';
       const draw = () => {
@@ -199,6 +271,7 @@ var FikraSpec = (function () {
         ins.forEach(s => $(`#w-${s.id}-o`).textContent = '= ' + api.nf(env[s.id], 2) + (s.unit ? ' ' + s.unit : ''));
         outs.forEach(o => $('#w-' + o.id).innerHTML = (isFinite(env[o.id]) ? api.nf(env[o.id], o.digits ?? 2) : '—') + unit(o.unit));
         if (extraDraw) extraDraw(root, env, api);
+        paint(env);
         missions.forEach(m => m.step(env));
       };
       ins.forEach(s => $('#w-' + s.id).addEventListener('input', draw));
@@ -218,7 +291,7 @@ var FikraSpec = (function () {
     }));
     const bars = (p.bars || []).map(b => `<div class="wbar"><small>${esc(b.label || b.id)}</small><div><i id="w-bar-${b.id}"></i></div></div>`).join('');
     return { names: c.names, mount: c.mount,
-      html: `<style>.wbar{margin:6px 0}.wbar div{height:14px;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--card)}.wbar i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}</style>`
+      html: SCENE_CSS + `<style>.wbar{margin:6px 0}.wbar div{height:14px;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--card)}.wbar i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}</style>`
         + cards(c.outs) + bars + sliders(c.ins) + carnet(c.ins, c.outs) };
   };
 
@@ -517,6 +590,16 @@ var FikraSpec = (function () {
     } };
   }
 
+
+  /* the opening picture: the same scene language, drawn once (numbers and t = 0 only) */
+  function hookSvg(sc) {
+    if (!sc) return '';
+    const S = sceneOf(sc, []);
+    if (typeof document === 'undefined') return '';
+    const svg = sceneSvg(S, { t: 0, sec: 0 }, nfPlain);
+    return SCENE_CSS + svg.outerHTML;
+  }
+
   /* ---------- the whole lesson ---------- */
   function lessonFromSpec(S) {
     const need = (o, k, where) => { if (o == null || o[k] == null || o[k] === '') throw new Error(`${where}.${k} manquant`); return o[k]; };
@@ -532,7 +615,7 @@ var FikraSpec = (function () {
     return {
       meta: { kicker: esc(S.meta.kicker), title: esc(need(S.meta, 'title', 'meta')), titleAr: String(S.meta.titleAr || ''), short: esc(S.meta.short || S.meta.title), classes: (S.meta.classes || []).map(String), footer: String(S.meta.footer || '') },
       misconceptions: mis,
-      hook: { title: esc(S.hook.title), svg: '', text: esc(S.hook.text), ar: String(S.hook.ar || ''), ...voice(S.hook) },
+      hook: { title: esc(S.hook.title), svg: hookSvg(S.hook.scene), text: esc(S.hook.text), ar: String(S.hook.ar || ''), ...voice(S.hook) },
       predict: q(S.predict),
       experiment: { title: esc(x.title), intro: esc(x.intro || ''), html: w.html,
         missions: (x.missions || []).map(m => ({ id: String(m.id), text: esc(m.text) })), required: x.required && x.required.length ? x.required.map(String) : undefined, note: esc(x.note || ''),
@@ -544,7 +627,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.4.2' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.5.0' };
 })();
 
 const SPEC = {
@@ -593,7 +676,120 @@ const SPEC = {
   "text": "On plie une feuille en deux, puis encore en deux, et ainsi de suite, dix fois.\nCombien d'épaisseurs de papier obtient-on ? Vingt ? Cent ? Plus ?",
   "ar": "نطوي ورقة إلى نصفين عشر مرات متتالية.\nكم طبقة نحصل عليها؟",
   "audio": "audio/maths-2ac-puissances-question.mp3",
-  "audioText": "خود ورقة وطويها على جوج. عاود طويها على جوج، وهكذا عشر مرات. شحال من طبقة غادي تولي عندك: عشرين، ولا مية، ولا كثر؟ دير التوقع ديالك."
+  "audioText": "خود ورقة وطويها على جوج. عاود طويها على جوج، وهكذا عشر مرات. شحال من طبقة غادي تولي عندك: عشرين، ولا مية، ولا كثر؟ دير التوقع ديالك.",
+  "scene": {
+   "w": 330,
+   "h": 150,
+   "items": [
+    {
+     "type": "rect",
+     "x": 105.0,
+     "y": 110,
+     "w": 120.0,
+     "h": 6,
+     "fill": "sand",
+     "stroke": "brown",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 122.57359312880715,
+     "y": 104,
+     "w": 84.8528137423857,
+     "h": 6,
+     "fill": "white",
+     "stroke": "brown",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 135.0,
+     "y": 98,
+     "w": 60.0,
+     "h": 6,
+     "fill": "sand",
+     "stroke": "brown",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 143.78679656440357,
+     "y": 92,
+     "w": 42.42640687119285,
+     "h": 6,
+     "fill": "white",
+     "stroke": "brown",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 150.0,
+     "y": 86,
+     "w": 30.0,
+     "h": 6,
+     "fill": "sand",
+     "stroke": "brown",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 154.3933982822018,
+     "y": 80,
+     "w": 21.213203435596427,
+     "h": 6,
+     "fill": "white",
+     "stroke": "brown",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 157.5,
+     "y": 74,
+     "w": 15.0,
+     "h": 6,
+     "fill": "sand",
+     "stroke": "brown",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 159.6966991411009,
+     "y": 68,
+     "w": 10.606601717798213,
+     "h": 6,
+     "fill": "white",
+     "stroke": "brown",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 161.25,
+     "y": 62,
+     "w": 7.5,
+     "h": 6,
+     "fill": "sand",
+     "stroke": "brown",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 162.34834957055045,
+     "y": 56,
+     "w": 5.303300858899107,
+     "h": 6,
+     "fill": "white",
+     "stroke": "brown",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 165,
+     "y": 140,
+     "text": "10 plis : quelle épaisseur ?",
+     "size": 12
+    }
+   ]
+  }
  },
  "predict": [
   {
@@ -708,7 +904,95 @@ const SPEC = {
      "label": "m × n",
      "max": 36
     }
-   ]
+   ],
+   "scene": {
+    "w": 330,
+    "h": 185,
+    "items": [
+     {
+      "type": "rect",
+      "x": "12+25*j",
+      "y": 30,
+      "w": 22,
+      "h": 30,
+      "rx": 5,
+      "fill": "blue",
+      "op": 0.7,
+      "repeat": {
+       "n": "m",
+       "as": "j"
+      }
+     },
+     {
+      "type": "rect",
+      "x": "12+25*(m+j)",
+      "y": 30,
+      "w": 22,
+      "h": 30,
+      "rx": 5,
+      "fill": "orange",
+      "op": 0.7,
+      "repeat": {
+       "n": "n",
+       "as": "j"
+      }
+     },
+     {
+      "type": "text",
+      "x": "23+25*j",
+      "y": 50,
+      "text": "{a:0}",
+      "size": 10,
+      "repeat": {
+       "n": "m+n",
+       "as": "j"
+      }
+     },
+     {
+      "type": "text",
+      "x": 20,
+      "y": 85,
+      "text": "{m:0} facteurs",
+      "size": 11,
+      "fill": "blue",
+      "anchor": "start",
+      "show": "m>0"
+     },
+     {
+      "type": "text",
+      "x": 310,
+      "y": 85,
+      "text": "{n:0} facteurs",
+      "size": 11,
+      "fill": "heat-text",
+      "anchor": "end",
+      "show": "n>0"
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 120,
+      "text": "{a:0} puissance {m:0} × {a:0} puissance {n:0} = {a:0} puissance {E1:0}",
+      "size": 12,
+      "bold": true
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 142,
+      "text": "= {P:0}",
+      "size": 13
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 170,
+      "text": "On additionne les exposants : {E1:0}, et non {E2:0}",
+      "size": 11,
+      "fill": "soft"
+     }
+    ]
+   }
   },
   "missions": [
    {

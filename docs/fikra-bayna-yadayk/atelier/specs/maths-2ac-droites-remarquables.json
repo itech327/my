@@ -1,0 +1,636 @@
+{
+ "meta": {
+  "kicker": "Mathématiques · 2e année collège · Le concept en main",
+  "title": "Droites remarquables du triangle",
+  "titleAr": "المستقيمات الخاصة في المثلث",
+  "short": "Droites remarquables",
+  "classes": [
+   "2APIC"
+  ],
+  "footer": "Médiatrices et centre du cercle circonscrit, hauteurs. Textes et valeurs originaux."
+ },
+ "misconceptions": {
+  "bissectrices": {
+   "fr": "Les bissectrices donnent un point à égale distance des côtés, pas des sommets : ici on cherche l'égale distance des trois villages.",
+   "ar": "منصّفات الزوايا تعطي نقطة متساوية البعد عن الأضلاع لا عن الرؤوس."
+  },
+  "medianes": {
+   "fr": "Les médianes se coupent au centre de gravité, qui n'est pas à égale distance des trois sommets.",
+   "ar": "المتوسطات تلتقي في مركز الثقل وليس متساوي البعد عن الرؤوس."
+  },
+  "toujours_dedans": {
+   "fr": "Le centre du cercle circonscrit n'est dans le triangle que s'il est acutangle ; il sort du triangle si un angle est obtus.",
+   "ar": "المركز يخرج من المثلث إذا كانت إحدى زواياه منفرجة."
+  },
+  "milieu_grand_cote": {
+   "fr": "Le milieu du plus grand côté n'est le centre que pour un triangle rectangle.",
+   "ar": "منتصف أكبر ضلع هو المركز فقط في المثلث القائم."
+  },
+  "cote_pour_dist": {
+   "fr": "MB n'est pas la longueur AB : M est équidistant de A et de B, donc MB = MA.",
+   "ar": "M على واسط [AB] إذن MB = MA."
+  },
+  "moitie_cote": {
+   "fr": "La moitié de AB est la distance de A au milieu de [AB], pas la distance MB.",
+   "ar": "نصف AB ليس هو المسافة MB."
+  },
+  "milieu_hauteur": {
+   "fr": "Le centre n'est pas au milieu de la hauteur : il est à égale distance des trois sommets, ce qui se calcule avec la distance au sommet A.",
+   "ar": "المركز ليس منتصف الارتفاع بل متساوي البعد عن الرؤوس."
+  },
+  "rayon_pour_distance": {
+   "fr": "Cette valeur est le rayon du cercle (distance au sommet), pas la distance du centre à la route (AB).",
+   "ar": "هذه القيمة هي نصف قطر الدائرة وليست المسافة إلى AB."
+  },
+  "distance_pour_rayon": {
+   "fr": "Cette valeur est la distance du centre à la route (AB), pas le rayon : le rayon est la distance du centre à un sommet.",
+   "ar": "هذه المسافة إلى AB وليست نصف القطر."
+  },
+  "orthocentre_milieu": {
+   "fr": "Dans un triangle rectangle, les hauteurs se coupent au sommet de l'angle droit, pas au milieu de l'hypoténuse.",
+   "ar": "في المثلث القائم تلتقي الارتفاعات في رأس الزاوية القائمة."
+  }
+ },
+ "hook": {
+  "title": "Un puits pour trois villages",
+  "text": "Trois villages A, B et C veulent creuser un seul puits.\nIl doit être à la même distance des trois villages. Où faut-il le creuser ?",
+  "ar": "ثلاث قرى A وB وC تريد حفر بئر واحدة.\nيجب أن تكون على نفس المسافة من القرى الثلاث. أين نحفرها؟",
+  "audio": "audio/maths-2ac-droites-remarquables-question.mp3",
+  "audioText": "عندنا تلات قرى، آ وبي وسي. بغاو يحفرو بئر واحد، يكون بعيد على القرى التلاتة بنفس المسافة. فين خاصنا نحفرو هاد البئر؟ دير التوقع ديالك.",
+  "scene": {
+   "w": 330,
+   "h": 150,
+   "items": [
+    {
+     "type": "rect",
+     "x": 50,
+     "y": 102,
+     "w": 20,
+     "h": 14,
+     "fill": "sand",
+     "stroke": "brown"
+    },
+    {
+     "type": "poly",
+     "points": [
+      [
+       48,
+       102
+      ],
+      [
+       60,
+       92
+      ],
+      [
+       72,
+       102
+      ]
+     ],
+     "fill": "red",
+     "op": 0.7
+    },
+    {
+     "type": "rect",
+     "x": 240,
+     "y": 107,
+     "w": 20,
+     "h": 14,
+     "fill": "sand",
+     "stroke": "brown"
+    },
+    {
+     "type": "poly",
+     "points": [
+      [
+       238,
+       107
+      ],
+      [
+       250,
+       97
+      ],
+      [
+       262,
+       107
+      ]
+     ],
+     "fill": "red",
+     "op": 0.7
+    },
+    {
+     "type": "rect",
+     "x": 160,
+     "y": 22,
+     "w": 20,
+     "h": 14,
+     "fill": "sand",
+     "stroke": "brown"
+    },
+    {
+     "type": "poly",
+     "points": [
+      [
+       158,
+       22
+      ],
+      [
+       170,
+       12
+      ],
+      [
+       182,
+       22
+      ]
+     ],
+     "fill": "red",
+     "op": 0.7
+    },
+    {
+     "type": "circle",
+     "cx": 160,
+     "cy": 80,
+     "r": 10,
+     "fill": "water",
+     "stroke": "blue",
+     "sw": 2
+    },
+    {
+     "type": "text",
+     "x": 160,
+     "y": 140,
+     "text": "Où creuser le puits ?",
+     "size": 12
+    }
+   ]
+  }
+ },
+ "predict": [
+  {
+   "q": "Le puits doit être à égale distance des trois villages.\nIl se trouve à l'intersection des :",
+   "ar": "البئر على نفس المسافة من القرى الثلاث.\nيوجد عند تقاطع:",
+   "options": [
+    [
+     "médiatrices des trois côtés",
+     ""
+    ],
+    [
+     "bissectrices des trois angles",
+     "bissectrices"
+    ],
+    [
+     "médianes du triangle",
+     "medianes"
+    ]
+   ]
+  },
+  {
+   "q": "Les trois villages forment un triangle avec un angle obtus.\nLe puits est :",
+   "ar": "القرى الثلاث تشكل مثلثا فيه زاوية منفرجة.\nالبئر:",
+   "options": [
+    [
+     "à l'extérieur du triangle",
+     ""
+    ],
+    [
+     "toujours à l'intérieur du triangle",
+     "toujours_dedans"
+    ],
+    [
+     "au milieu du plus grand côté",
+     "milieu_grand_cote"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "Trois villages, un puits",
+  "intro": "A est en (0 ; 0) et B en (b ; 0). Le village C est en (p ; q). Le puits O est à égale distance de A, de B et de C.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "b",
+     "label": "Position de B (b)",
+     "unit": "km",
+     "min": 4,
+     "max": 12,
+     "step": 1,
+     "value": 8
+    },
+    {
+     "id": "p",
+     "label": "Abscisse de C (p)",
+     "unit": "km",
+     "min": 0,
+     "max": 12,
+     "step": 1,
+     "value": 3
+    },
+    {
+     "id": "q",
+     "label": "Hauteur de C (q)",
+     "unit": "km",
+     "min": 2,
+     "max": 8,
+     "step": 1,
+     "value": 5
+    }
+   ],
+   "outputs": [
+    {
+     "id": "y0",
+     "label": "Hauteur du puits au-dessus de (AB)",
+     "unit": "km",
+     "expr": "(p*p+q*q-b*p)/(2*q)",
+     "digits": 2
+    },
+    {
+     "id": "OA",
+     "label": "Distance OA",
+     "unit": "km",
+     "expr": "sqrt((b/2)*(b/2)+y0*y0)",
+     "digits": 2
+    },
+    {
+     "id": "OB",
+     "label": "Distance OB",
+     "unit": "km",
+     "expr": "sqrt((b-b/2)*(b-b/2)+(0-y0)*(0-y0))",
+     "digits": 2
+    },
+    {
+     "id": "OC",
+     "label": "Distance OC",
+     "unit": "km",
+     "expr": "sqrt((p-b/2)*(p-b/2)+(q-y0)*(q-y0))",
+     "digits": 2
+    },
+    {
+     "id": "s",
+     "label": "Produit scalaire CA·CB (négatif : angle C obtus)",
+     "unit": "",
+     "expr": "p*(p-b)+q*q",
+     "digits": 0
+    }
+   ],
+   "bars": [
+    {
+     "id": "OA",
+     "label": "OA",
+     "max": 30
+    },
+    {
+     "id": "OB",
+     "label": "OB",
+     "max": 30
+    },
+    {
+     "id": "OC",
+     "label": "OC",
+     "max": 30
+    }
+   ],
+   "scene": {
+    "w": 330,
+    "h": 225,
+    "items": [
+     {
+      "type": "circle",
+      "cx": "(70+16*(b/2))",
+      "cy": "(170-16*(y0))",
+      "r": "16*OA",
+      "fill": "none",
+      "stroke": "blue",
+      "sw": 1.5,
+      "dash": true
+     },
+     {
+      "type": "poly",
+      "points": [
+       [
+        "(70+16*(0))",
+        "(170-16*(0))"
+       ],
+       [
+        "(70+16*(b))",
+        "(170-16*(0))"
+       ],
+       [
+        "(70+16*(p))",
+        "(170-16*(q))"
+       ]
+      ],
+      "fill": "sand",
+      "op": 0.35,
+      "stroke": "ink",
+      "sw": 1.5
+     },
+     {
+      "type": "line",
+      "x1": "(70+16*(b/2))",
+      "y1": "(170-16*(y0))",
+      "x2": "(70+16*(0))",
+      "y2": "(170-16*(0))",
+      "stroke": "soft"
+     },
+     {
+      "type": "line",
+      "x1": "(70+16*(b/2))",
+      "y1": "(170-16*(y0))",
+      "x2": "(70+16*(b))",
+      "y2": "(170-16*(0))",
+      "stroke": "soft"
+     },
+     {
+      "type": "line",
+      "x1": "(70+16*(b/2))",
+      "y1": "(170-16*(y0))",
+      "x2": "(70+16*(p))",
+      "y2": "(170-16*(q))",
+      "stroke": "soft"
+     },
+     {
+      "type": "circle",
+      "cx": "(70+16*(0))",
+      "cy": "(170-16*(0))",
+      "r": 5,
+      "fill": "ink"
+     },
+     {
+      "type": "circle",
+      "cx": "(70+16*(b))",
+      "cy": "(170-16*(0))",
+      "r": 5,
+      "fill": "ink"
+     },
+     {
+      "type": "circle",
+      "cx": "(70+16*(p))",
+      "cy": "(170-16*(q))",
+      "r": 5,
+      "fill": "ink"
+     },
+     {
+      "type": "circle",
+      "cx": "(70+16*(b/2))",
+      "cy": "(170-16*(y0))",
+      "r": 6,
+      "fill": "water",
+      "stroke": "blue",
+      "sw": 2
+     },
+     {
+      "type": "text",
+      "x": "(70+16*(0))",
+      "y": "184",
+      "text": "A",
+      "size": 11
+     },
+     {
+      "type": "text",
+      "x": "(70+16*(b))",
+      "y": "184",
+      "text": "B",
+      "size": 11
+     },
+     {
+      "type": "text",
+      "x": "(70+16*(p))",
+      "y": "(170-16*(q))-9",
+      "text": "C",
+      "size": 11
+     },
+     {
+      "type": "rect",
+      "x": 15,
+      "y": 196,
+      "w": 300,
+      "h": 22,
+      "rx": 6,
+      "fill": "card",
+      "op": 0.92,
+      "stroke": "none"
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 212,
+      "text": "OA = {OA:2}   OB = {OB:2}   OC = {OC:2} km",
+      "size": 12,
+      "bold": true
+     }
+    ]
+   }
+  },
+  "missions": [
+   {
+    "id": "egale",
+    "type": "valeurs",
+    "input": "p",
+    "values": [
+     2,
+     4,
+     6
+    ],
+    "when": "b == 8 && q == 5",
+    "text": "Garde b = 8 et q = 5.\nMets p = 2, 4 puis 6 : les trois distances sont-elles toujours égales ?"
+   },
+   {
+    "id": "obtus",
+    "type": "condition",
+    "expr": "s < 0",
+    "text": "Rends l'angle en C obtus.\nOù passe le puits quand CA·CB devient négatif ?"
+   },
+   {
+    "id": "defi",
+    "type": "condition",
+    "expr": "s == 0 && y0 == 0",
+    "text": "Défi : trouve un triangle rectangle en C.\nOù est alors le puits ?"
+   }
+  ],
+  "required": [
+   "egale",
+   "obtus"
+  ],
+  "note": "Les distances sont recalculées à chaque mouvement."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "M ∈ médiatrice de [AB]  ⇔  MA = MB",
+    "text": "La médiatrice d'un segment est l'ensemble des points à égale distance de ses extrémités.",
+    "ar": "واسط القطعة هو مجموعة النقط المتساوية البعد عن طرفيها."
+   },
+   {
+    "formula": "3 médiatrices → un point O    OA = OB = OC",
+    "text": "Les trois médiatrices d'un triangle se coupent en un point O, le centre du cercle circonscrit. Il est à l'intérieur du triangle s'il est acutangle, au milieu de l'hypoténuse s'il est rectangle, à l'extérieur s'il est obtusangle.",
+    "ar": "واسطات الأضلاع الثلاثة تلتقي في مركز الدائرة المحيطة بالمثلث."
+   },
+   {
+    "formula": "3 hauteurs → un point H",
+    "text": "Les trois hauteurs d'un triangle se coupent aussi en un point, l'orthocentre. Pour un triangle rectangle, c'est le sommet de l'angle droit.",
+    "ar": "الارتفاعات الثلاثة تلتقي في نقطة واحدة."
+   }
+  ],
+  "seen": "Pour tous les réglages, OA, OB et OC restent égales : le puits est le centre du cercle circonscrit. Quand CA·CB devient négatif, l'angle en C est obtus et le puits passe sous la droite (AB), hors du triangle.",
+  "audio": "audio/maths-2ac-droites-remarquables-regle.mp3",
+  "audioText": "القاعدة هي هادي. كل نقطة فواسط قطعة كتكون بعيدة بنفس المسافة على الطرفين ديالها. واسطات الأضلاع التلاتة ديال مثلث كيتلاقاو فنقطة وحدة. هاد النقطة هي مركز الدائرة اللي كتدوز من الرؤوس التلاتة. إلى كان المثلث حاد الزوايا، المركز كيكون داخلو. وإلى كان قائم الزاوية، كيكون فوسط الوتر. وإلى كان منفرج الزاوية، كيكون خارجو. أما الارتفاعات التلاتة ديال المثلث، حتى هوما كيتلاقاو فنقطة وحدة."
+ },
+ "proof": {
+  "title": "Pourquoi les trois médiatrices se coupent-elles ?",
+  "firstIsFormula": false,
+  "paras": [
+   "Soit O le point commun aux médiatrices de [AB] et de [BC]. Comme O est sur la médiatrice de [AB], OA = OB. Comme il est sur celle de [BC], OB = OC. Donc OA = OC, et O est aussi sur la médiatrice de [AC]."
+  ],
+  "ar": "إذا كان OA = OB وOB = OC فإن OA = OC."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "d",
+      "pick 4 6 8 10 12"
+     ],
+     [
+      "m",
+      "pick 7 9 11 13"
+     ]
+    ],
+    "q": "Le point M est sur la médiatrice de [AB].\nAB = {d:0} km et MA = {m:0} km. Calcule MB, en km.",
+    "unit": "km",
+    "answer": "m",
+    "digits": 0,
+    "traps": [
+     [
+      "d",
+      "cote_pour_dist"
+     ],
+     [
+      "d/2",
+      "moitie_cote"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "k",
+      "pick 3 4 5 6"
+     ],
+     [
+      "w",
+      "2*k"
+     ],
+     [
+      "h",
+      "pick 8 9 10 12"
+     ]
+    ],
+    "q": "Dans un repère en km, A(0 ; 0), B({w:0} ; 0) et C({k:0} ; {h:0}).\nUn puits est à égale distance des trois villages. À quelle distance de la route (AB) est-il, au centième près ?",
+    "unit": "km",
+    "answer": "(h*h-k*k)/(2*h)",
+    "digits": 2,
+    "traps": [
+     [
+      "h/2",
+      "milieu_hauteur"
+     ],
+     [
+      "(h*h+k*k)/(2*h)",
+      "rayon_pour_distance"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "k",
+      "pick 3 4 5 6"
+     ],
+     [
+      "w",
+      "2*k"
+     ],
+     [
+      "h",
+      "pick 8 9 10 12"
+     ]
+    ],
+    "q": "Dans un repère en km, A(0 ; 0), B({w:0} ; 0) et C({k:0} ; {h:0}).\nUn puits est à égale distance des trois villages. Quel est le rayon du cercle circonscrit, au centième près ?",
+    "unit": "km",
+    "answer": "(h*h+k*k)/(2*h)",
+    "digits": 2,
+    "traps": [
+     [
+      "h/2",
+      "milieu_hauteur"
+     ],
+     [
+      "(h*h-k*k)/(2*h)",
+      "distance_pour_rayon"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "Le point O est à égale distance de A, de B et de C.\nO est le point de rencontre des :",
+   "ar": "النقطة O على نفس المسافة من A وB وC.\nهي نقطة تقاطع:",
+   "options": [
+    [
+     "médiatrices",
+     ""
+    ],
+    [
+     "bissectrices",
+     "bissectrices"
+    ],
+    [
+     "médianes",
+     "medianes"
+    ]
+   ]
+  },
+  {
+   "q": "Un triangle ABC est rectangle en C.\nLe centre de son cercle circonscrit est :",
+   "ar": "مثلث ABC قائم في C.\nمركز دائرته المحيطة:",
+   "options": [
+    [
+     "le milieu de [AB]",
+     ""
+    ],
+    [
+     "le point C",
+     "orthocentre_milieu"
+    ],
+    [
+     "à l'extérieur du triangle",
+     "toujours_dedans"
+    ]
+   ]
+  },
+  {
+   "q": "Le point M est sur la médiatrice de [AB].\nMA = 5 cm. Alors MB vaut :",
+   "ar": "النقطة M على واسط [AB] وMA = 5 cm.\nإذن MB:",
+   "options": [
+    [
+     "5 cm",
+     ""
+    ],
+    [
+     "10 cm",
+     "cote_pour_dist"
+    ],
+    [
+     "2,5 cm",
+     "moitie_cote"
+    ]
+   ]
+  }
+ ]
+}

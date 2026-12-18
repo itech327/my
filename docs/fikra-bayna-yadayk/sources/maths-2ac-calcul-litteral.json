@@ -28,7 +28,56 @@
   "text": "Karim achète 3 paquets. Dans chaque paquet : un cahier à 12 DH et un stylo à 5 DH. Il peut calculer 3 × (12 + 5) ou bien 3 × 12 + 3 × 5.\nCes deux écritures donnent-elles toujours le même résultat ?",
   "ar": "كريم يشتري 3 حزم، في كل حزمة دفتر بـ 12 درهماً وقلم بـ 5 دراهم. يستطيع حساب 3 × (12 + 5) أو 3 × 12 + 3 × 5.\nهل تعطي الكتابتان دائماً النتيجة نفسها؟",
   "audio": "audio/maths-2ac-calcul-litteral-question.mp3",
-  "audioText": "كريم شرى تْلاتة د الحْزَم. فكل حزمة كُنّاش بتناعش درهم وقلم بخمسة دراهم. كيقدر يحسب الثمن بجوج طرق: ثلاثة ضرب المَجْموع، تناعش زائد خمسة، ولا ثلاثة ضرب تناعش، زائد ثلاثة ضرب خمسة. واش كيعطيو دايما نفس النتيجة؟ دير التوقع ديالك."
+  "audioText": "كريم شرى تْلاتة د الحْزَم. فكل حزمة كُنّاش بتناعش درهم وقلم بخمسة دراهم. كيقدر يحسب الثمن بجوج طرق: ثلاثة ضرب المَجْموع، تناعش زائد خمسة، ولا ثلاثة ضرب تناعش، زائد ثلاثة ضرب خمسة. واش كيعطيو دايما نفس النتيجة؟ دير التوقع ديالك.",
+  "scene": {
+   "w": 330,
+   "h": 150,
+   "items": [
+    {
+     "type": "rect",
+     "x": 30,
+     "y": 30,
+     "w": 120,
+     "h": 70,
+     "rx": 8,
+     "fill": "sky",
+     "op": 0.5
+    },
+    {
+     "type": "text",
+     "x": 90,
+     "y": 70,
+     "text": "3 × (5 + 2)",
+     "size": 14,
+     "bold": true
+    },
+    {
+     "type": "rect",
+     "x": 180,
+     "y": 30,
+     "w": 120,
+     "h": 70,
+     "rx": 8,
+     "fill": "orange",
+     "op": 0.4
+    },
+    {
+     "type": "text",
+     "x": 240,
+     "y": 70,
+     "text": "3×5 + 3×2",
+     "size": 14,
+     "bold": true
+    },
+    {
+     "type": "text",
+     "x": 165,
+     "y": 130,
+     "text": "Même prix ?",
+     "size": 12
+    }
+   ]
+  }
  },
  "predict": [
   {
@@ -124,7 +173,110 @@
      "expr": "k*a+b",
      "digits": 0
     }
-   ]
+   ],
+   "scene": {
+    "w": 330,
+    "h": 200,
+    "items": [
+     {
+      "type": "rect",
+      "x": 30,
+      "y": 20,
+      "w": "16*a",
+      "h": "16*abs(k)",
+      "fill": "blue",
+      "op": 0.55,
+      "stroke": "ink"
+     },
+     {
+      "type": "rect",
+      "x": "30+16*a",
+      "y": 20,
+      "w": "16*abs(b)",
+      "h": "16*abs(k)",
+      "fill": "orange",
+      "op": 0.55,
+      "stroke": "ink",
+      "show": "b!=0"
+     },
+     {
+      "type": "text",
+      "x": "30+16*a/2",
+      "y": "20+16*abs(k)/2+5",
+      "text": "k × a",
+      "size": 11,
+      "show": "k!=0",
+      "dx": 0
+     },
+     {
+      "type": "text",
+      "x": "30+16*a/2",
+      "y": 14,
+      "text": "a = {a:0}",
+      "size": 10,
+      "fill": "soft"
+     },
+     {
+      "type": "text",
+      "x": "30+16*a+16*abs(b)/2",
+      "y": 14,
+      "text": "b = {b:0}",
+      "size": 10,
+      "fill": "soft",
+      "show": "b!=0"
+     },
+     {
+      "type": "text",
+      "x": "30+16*a+16*abs(b)/2",
+      "y": "20+16*abs(k)/2+5",
+      "text": "{b:0}",
+      "size": 11,
+      "show": "b!=0 && k!=0"
+     },
+     {
+      "type": "text",
+      "x": 24,
+      "y": "20+16*abs(k)/2+4",
+      "text": "k = {k:0}",
+      "size": 10,
+      "anchor": "end",
+      "fill": "soft"
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 150,
+      "text": "k(a + b) = {L:0}",
+      "size": 14,
+      "bold": true
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 170,
+      "text": "ka + kb = {R:0}",
+      "size": 13
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 190,
+      "text": "ka + b = {T:0}  (oubli d'un produit)",
+      "size": 11,
+      "fill": "heat-text",
+      "show": "T!=L"
+     },
+     {
+      "type": "text",
+      "x": 165,
+      "y": 190,
+      "text": "ka + b donne ici le même nombre, par hasard",
+      "size": 11,
+      "fill": "soft",
+      "show": "T==L"
+     }
+    ]
+   }
   },
   "missions": [
    {
