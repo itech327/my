@@ -39,8 +39,8 @@
   "title": "L'autocar ou le taxi ?",
   "text": "Un autocar fait Casablanca–Marrakech (environ 240 km) en 3 h. Un taxi le fait en 2 h 30.\nLequel a roulé le plus vite en moyenne ? Fais ton pronostic.",
   "ar": "حافلة تقطع الدار البيضاء ـ مراكش (حوالي 240 km) في 3 ساعات، وطاكسي يقطعها في ساعتين ونصف.\nأيهما كان أسرع في المتوسط؟ ضع توقعك.",
-  "audio": "audio/pc-3ac-vitesse-moyenne-question.mp3",
-  "audioText": "الحافلة كتقطع الدار البيضاء مراكش، حوالي مئتين وأربعين كيلومتر، فتلات ساعات. والطاكسي كيديرها فساعتين ونص. شكون اللي مشا بسرعة أكبر فالمعدل؟ دير التوقع ديالك.",
+  "audio": "audio/pc-3ac-vitesse-moyenne-histoire.mp3",
+  "audioText": "كار كيدير كازا مراكش فتلت سوايع. وطاكسي كيديرها فجوج سوايع ونص. شكون فيهم مشى أسرع فالمعدل؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -131,7 +131,150 @@
      "size": 10
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "line",
+       "x1": 20,
+       "y1": 110,
+       "x2": 310,
+       "y2": 110,
+       "stroke": "soft",
+       "sw": 6
+      },
+      {
+       "type": "rect",
+       "x": 40,
+       "y": 80,
+       "w": 60,
+       "h": 24,
+       "rx": 4,
+       "fill": "yellow",
+       "fx": "drift"
+      },
+      {
+       "type": "circle",
+       "cx": 52,
+       "cy": 106,
+       "r": 5,
+       "fill": "black"
+      },
+      {
+       "type": "circle",
+       "cx": 88,
+       "cy": 106,
+       "r": 5,
+       "fill": "black"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 145,
+       "text": "Casablanca → Marrakech, 240 km",
+       "size": 12
+      }
+     ]
+    },
+    "text": "Un autocar fait Casablanca–Marrakech en 3 h.",
+    "ar": "حافلة تقطع الدار البيضاء–مراكش في 3 ساعات."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "line",
+       "x1": 20,
+       "y1": 110,
+       "x2": 310,
+       "y2": 110,
+       "stroke": "soft",
+       "sw": 6
+      },
+      {
+       "type": "rect",
+       "x": 180,
+       "y": 86,
+       "w": 40,
+       "h": 18,
+       "rx": 4,
+       "fill": "red",
+       "fx": "drift"
+      },
+      {
+       "type": "circle",
+       "cx": 188,
+       "cy": 106,
+       "r": 4,
+       "fill": "black"
+      },
+      {
+       "type": "circle",
+       "cx": 212,
+       "cy": 106,
+       "r": 4,
+       "fill": "black"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 145,
+       "text": "2 h 30",
+       "size": 14,
+       "bold": true
+      }
+     ]
+    },
+    "text": "Un taxi fait le même trajet en 2 h 30.",
+    "ar": "سيارة أجرة تقطع الطريق نفسه في ساعتين ونصف."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "arc",
+       "cx": 165,
+       "cy": 140,
+       "r": 80,
+       "a1": 180,
+       "a2": 0,
+       "fill": "none",
+       "stroke": "line",
+       "sw": 10,
+       "open": true
+      },
+      {
+       "type": "line",
+       "x1": 165,
+       "y1": 140,
+       "x2": 120,
+       "y2": 80,
+       "stroke": "ink",
+       "sw": 3,
+       "fx": "pulse"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 160,
+       "text": "Qui roule le plus vite en moyenne ?",
+       "size": 12,
+       "bold": true
+      }
+     ]
+    },
+    "text": "Lequel a roulé le plus vite en moyenne ?",
+    "ar": "أيهما سار أسرع في المتوسط؟"
+   }
+  ]
  },
  "predict": [
   {
@@ -202,8 +345,7 @@
      "max": 200,
      "step": 10,
      "value": 60,
-     "unit": "km",
-     "ar": "المسافة المقطوعة"
+     "unit": "km"
     },
     {
      "id": "t",
@@ -212,8 +354,7 @@
      "max": 240,
      "step": 15,
      "value": 60,
-     "unit": "min",
-     "ar": "مدة الرحلة"
+     "unit": "min"
     }
    ],
    "outputs": [
@@ -222,32 +363,28 @@
      "label": "Durée en heures",
      "expr": "t/60",
      "unit": "h",
-     "digits": 2,
-     "ar": "المدة بالساعات"
+     "digits": 2
     },
     {
      "id": "v",
      "label": "Vitesse moyenne",
      "expr": "d/th",
      "unit": "km/h",
-     "digits": 1,
-     "ar": "السرعة المتوسطة"
+     "digits": 1
     },
     {
      "id": "vms",
      "label": "Vitesse moyenne",
      "expr": "v/3.6",
      "unit": "m/s",
-     "digits": 1,
-     "ar": "السرعة المتوسطة"
+     "digits": 1
     }
    ],
    "bars": [
     {
      "id": "v",
      "label": "Vitesse (km/h)",
-     "max": 300,
-     "ar": "السرعة (km/h)"
+     "max": 300
     }
    ],
    "scene": {
@@ -367,7 +504,25 @@
       "size": 10,
       "fill": "soft"
      }
+    ],
+    "drag": [
+     {
+      "input": "d",
+      "axis": "x",
+      "p0": 34.5,
+      "p1": 310,
+      "hx": "20+290*d/200",
+      "hy": "50"
+     }
     ]
+   },
+   "defi": {
+    "text": "Roule à {cible} km/h de moyenne",
+    "output": "v",
+    "cible": "pick 40 60 80 120",
+    "tol": 0.5,
+    "time": 20,
+    "rounds": 4
    }
   },
   "missions": [
@@ -380,8 +535,7 @@
      120
     ],
     "when": "t == 60",
-    "text": "Garde 60 min et passe la distance de 60 km à 120 km :\nque devient la vitesse ?",
-    "ar": "احتفظ بـ 60 min وانقل المسافة من 60 km إلى 120 km:\nماذا يحدث للسرعة؟"
+    "text": "Garde 60 min et passe la distance de 60 km à 120 km :\nque devient la vitesse ?"
    },
    {
     "id": "duree",
@@ -392,15 +546,13 @@
      120
     ],
     "when": "d == 120",
-    "text": "Garde 120 km et passe la durée de 60 min à 120 min :\nque devient la vitesse ?",
-    "ar": "احتفظ بـ 120 km وانقل المدة من 60 min إلى 120 min:\nماذا يحدث للسرعة؟"
+    "text": "Garde 120 km et passe la durée de 60 min à 120 min :\nque devient la vitesse ?"
    },
    {
     "id": "conv",
     "type": "condition",
     "expr": "d == 90 && t == 75",
-    "text": "Mets 90 km en 75 min : lis la vitesse en km/h et en m/s.",
-    "ar": "ضع 90 km في 75 min: اقرأ السرعة بـ km/h وبـ m/s."
+    "text": "Mets 90 km en 75 min : lis la vitesse en km/h et en m/s."
    }
   ],
   "required": [
@@ -408,9 +560,7 @@
    "duree",
    "conv"
   ],
-  "note": "v = d ÷ t avec t en heures, puis v en m/s = v en km/h ÷ 3,6.",
-  "titleAr": "طاولة القياس",
-  "introAr": "اختر المسافة المقطوعة والمدة. تُحسب السرعة المتوسطة بـ km/h ثم بـ m/s."
+  "note": "v = d ÷ t avec t en heures, puis v en m/s = v en km/h ÷ 3,6."
  },
  "rule": {
   "blocks": [
@@ -470,8 +620,7 @@
       "h/d",
       "inverse"
      ]
-    ],
-    "ar": "مركبة تقطع {d:0} km في {h:0} h.\nاحسب سرعتها المتوسطة."
+    ]
    },
    {
     "label": "Niveau 2",
@@ -494,8 +643,7 @@
       "v",
       "sans_conv"
      ]
-    ],
-    "ar": "سيارة تسير بـ {v:0} km/h.\nعبّر عن سرعتها بـ m/s."
+    ]
    },
    {
     "label": "Niveau 3",
@@ -522,8 +670,7 @@
       "d*t/60",
       "produit"
      ]
-    ],
-    "ar": "عدّاء يقطع {d:0} km في {t:0} دقيقة.\nاحسب سرعته المتوسطة بـ km/h."
+    ]
    }
   ]
  },

@@ -39,8 +39,8 @@
   "title": "Le four ou la lampe ?",
   "text": "Un four de 2000 W chauffe un plat pendant 30 minutes. Une lampe de 100 W reste allumée toute une soirée de 10 heures.\nLequel des deux fait le plus tourner le compteur ?",
   "ar": "فرن قدرته 2000 W يشتغل 30 دقيقة، ومصباح قدرته 100 W يبقى مشتعلا 10 ساعات.\nأيهما يستهلك طاقة أكبر؟",
-  "audio": "audio/pc-3ac-energie-electrique-question.mp3",
-  "audioText": "فران قوتو ألفين واط، خدم نص ساعة باش يطيب طاجين. ولامبة قوتها مية واط، بقات شاعلة عشر سوايع فالليل. شكون فيهم اللي دوّر الكونتور كتر؟ الفران حيت قوي، ولا اللامبة حيت طولات، ولا بجوج بحال بحال؟ دير التوقع ديالك.",
+  "audio": "audio/pc-3ac-energie-electrique-histoire.mp3",
+  "audioText": "فران ديال جوج آلاف واط كيسخّن طبسيل نص ساعة. ولامبة ديال مية واط شاعلة عشر سوايع. شكون فيهم كيدوّر الكونتور كثر؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -96,7 +96,125 @@
      "size": 11
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 110,
+       "y": 40,
+       "w": 110,
+       "h": 80,
+       "rx": 8,
+       "fill": "card"
+      },
+      {
+       "type": "rect",
+       "x": 122,
+       "y": 55,
+       "w": 86,
+       "h": 45,
+       "rx": 4,
+       "fill": "orange",
+       "op": 0.6,
+       "stroke": "none",
+       "fx": "blink"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 140,
+       "text": "four 2000 W · 30 min",
+       "size": 12
+      }
+     ]
+    },
+    "text": "Un four de 2000 W chauffe un plat pendant 30 minutes.",
+    "ar": "فرن قدرته 2000 W يسخّن طبقا لمدة 30 دقيقة."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "circle",
+       "cx": 165,
+       "cy": 60,
+       "r": 26,
+       "fill": "yellow",
+       "stroke": "glow-text",
+       "fx": "pulse"
+      },
+      {
+       "type": "rect",
+       "x": 155,
+       "y": 86,
+       "w": 20,
+       "h": 20,
+       "fill": "grey"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 140,
+       "text": "lampe 100 W · 10 h",
+       "size": 12
+      },
+      {
+       "type": "circle",
+       "cx": 270,
+       "cy": 40,
+       "r": 14,
+       "fill": "white",
+       "stroke": "soft"
+      }
+     ]
+    },
+    "text": "Une lampe de 100 W reste allumée toute une soirée de 10 heures.",
+    "ar": "مصباح 100 W يبقى مشتعلا سهرة كاملة من 10 ساعات."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 60,
+       "y": 40,
+       "w": 210,
+       "h": 90,
+       "rx": 8,
+       "fill": "card"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 80,
+       "text": "facture ?",
+       "size": 18,
+       "bold": true,
+       "fx": "pulse"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 110,
+       "text": "kWh",
+       "size": 14,
+       "fill": "soft"
+      }
+     ]
+    },
+    "text": "Lequel fait le plus tourner le compteur ?",
+    "ar": "أيهما يُدير العدّاد أكثر؟"
+   }
+  ]
  },
  "predict": [
   {
@@ -295,6 +413,14 @@
       "bold": true
      }
     ]
+   },
+   "defi": {
+    "text": "Consomme exactement {cible} kWh",
+    "output": "kWh",
+    "cible": "pick 1 2 5 10",
+    "tol": 0.001,
+    "time": 20,
+    "rounds": 4
    }
   },
   "missions": [

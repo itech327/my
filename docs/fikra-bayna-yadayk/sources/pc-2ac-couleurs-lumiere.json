@@ -59,8 +59,8 @@
   "title": "La fleur sous le projecteur rouge",
   "text": "Sous un projecteur rouge, une fleur verte paraît presque noire.\nPourquoi la fleur change-t-elle de couleur ?",
   "ar": "تحت ضوء أحمر تبدو وردة خضراء سوداء تقريبا.\nلماذا تغيّر الوردة لونها؟",
-  "audioText": "تحت ضو أحمر، وردة خضراء كتبان تقريبا كحلة، علاش كتبان هاكا؟ دير التوقع ديالك.",
-  "audio": "audio/pc-2ac-couleurs-lumiere-question.mp3",
+  "audioText": "فالنهار، الوردة خضرا. تحت ضو حمر، كتبان كحلة تقريبا. علاش اللون ديال الحاجة كيتبدل مع الضو؟",
+  "audio": "audio/pc-2ac-couleurs-lumiere-histoire.mp3",
   "scene": {
    "w": 330,
    "h": 170,
@@ -141,7 +141,162 @@
      "bold": true
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 0,
+       "y": 0,
+       "w": 330,
+       "h": 170,
+       "fill": "sky",
+       "stroke": "none",
+       "op": 0.25
+      },
+      {
+       "type": "line",
+       "x1": 165,
+       "y1": 165,
+       "x2": 165,
+       "y2": 110,
+       "stroke": "leaf",
+       "sw": 4
+      },
+      {
+       "type": "circle",
+       "cx": 165,
+       "cy": 95,
+       "r": 18,
+       "fill": "leaf",
+       "stroke": "none",
+       "fx": "pulse"
+      }
+     ]
+    },
+    "text": "À la lumière du jour, la fleur est bien verte.",
+    "ar": "في ضوء النهار، الزهرة خضراء."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 0,
+       "y": 0,
+       "w": 330,
+       "h": 170,
+       "fill": "black",
+       "stroke": "none",
+       "op": 0.85
+      },
+      {
+       "type": "poly",
+       "points": [
+        [
+         40,
+         15
+        ],
+        [
+         80,
+         15
+        ],
+        [
+         90,
+         45
+        ],
+        [
+         30,
+         45
+        ]
+       ],
+       "fill": "red",
+       "fx": "blink"
+      },
+      {
+       "type": "arrow",
+       "x1": 60,
+       "y1": 50,
+       "x2": 150,
+       "y2": 95,
+       "stroke": "red",
+       "sw": 3
+      },
+      {
+       "type": "line",
+       "x1": 165,
+       "y1": 165,
+       "x2": 165,
+       "y2": 110,
+       "stroke": "grey",
+       "sw": 4
+      },
+      {
+       "type": "circle",
+       "cx": 165,
+       "cy": 95,
+       "r": 18,
+       "fill": "grey",
+       "stroke": "none"
+      }
+     ]
+    },
+    "text": "Sous un projecteur rouge, elle paraît presque noire.",
+    "ar": "تحت ضوء أحمر، تبدو سوداء تقريبا."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "circle",
+       "cx": 110,
+       "cy": 85,
+       "r": 30,
+       "fill": "red",
+       "op": 0.6,
+       "stroke": "none"
+      },
+      {
+       "type": "circle",
+       "cx": 150,
+       "cy": 85,
+       "r": 30,
+       "fill": "green",
+       "op": 0.6,
+       "stroke": "none"
+      },
+      {
+       "type": "circle",
+       "cx": 130,
+       "cy": 55,
+       "r": 30,
+       "fill": "indigo",
+       "op": 0.6,
+       "stroke": "none"
+      },
+      {
+       "type": "text",
+       "x": 250,
+       "y": 90,
+       "text": "?",
+       "size": 30,
+       "bold": true,
+       "fx": "pulse"
+      }
+     ]
+    },
+    "text": "Pourquoi la couleur d'un objet dépend-elle de la lumière ?",
+    "ar": "لماذا يتعلّق لون الجسم بالضوء؟"
+   }
+  ]
  },
  "predict": [
   {
@@ -183,7 +338,7 @@
  ],
  "experiment": {
   "title": "Trois projecteurs",
-  "intro": "Allume ou éteins les projecteurs rouge, vert et bleu. La couleur obtenue sur l'écran est recalculée à chaque changement.",
+  "intro": "Allume ou éteins les projecteurs rouge, vert et bleu (1 allumé, 0 éteint). Le code de la couleur obtenue est recalculé : 0 noir, 1 rouge, 2 vert, 3 jaune, 4 bleu, 5 magenta, 6 cyan, 7 blanc.",
   "widget": "curseurs",
   "params": {
    "inputs": [
@@ -194,20 +349,7 @@
      "min": 0,
      "max": 1,
      "step": 1,
-     "value": 1,
-     "choices": [
-      [
-       0,
-       "Éteint",
-       "مطفأ"
-      ],
-      [
-       1,
-       "Allumé",
-       "مشتعل"
-      ]
-     ],
-     "ar": "المسلاط الأحمر"
+     "value": 1
     },
     {
      "id": "g",
@@ -216,20 +358,7 @@
      "min": 0,
      "max": 1,
      "step": 1,
-     "value": 0,
-     "choices": [
-      [
-       0,
-       "Éteint",
-       "مطفأ"
-      ],
-      [
-       1,
-       "Allumé",
-       "مشتعل"
-      ]
-     ],
-     "ar": "المسلاط الأخضر"
+     "value": 0
     },
     {
      "id": "b",
@@ -238,20 +367,7 @@
      "min": 0,
      "max": 1,
      "step": 1,
-     "value": 0,
-     "choices": [
-      [
-       0,
-       "Éteint",
-       "مطفأ"
-      ],
-      [
-       1,
-       "Allumé",
-       "مشتعل"
-      ]
-     ],
-     "ar": "المسلاط الأزرق"
+     "value": 0
     }
    ],
    "outputs": [
@@ -260,39 +376,23 @@
      "label": "Projecteurs allumés",
      "unit": "",
      "expr": "r+g+b",
-     "digits": 0,
-     "ar": "المسلاط المشتعلة"
+     "digits": 0
     },
     {
      "id": "code",
-     "label": "Couleur obtenue",
+     "label": "Code de la couleur obtenue",
      "unit": "",
      "expr": "r+2*g+4*b",
-     "digits": 0,
-     "labels": {
-      "0": "noir",
-      "1": "rouge",
-      "2": "vert",
-      "3": "jaune",
-      "4": "bleu",
-      "5": "magenta",
-      "6": "cyan",
-      "7": "blanc"
-     },
-     "labelsAr": {
-      "0": "أسود",
-      "1": "أحمر",
-      "2": "أخضر",
-      "3": "أصفر",
-      "4": "أزرق",
-      "5": "أرجواني",
-      "6": "سماوي",
-      "7": "أبيض"
-     },
-     "ar": "اللون المحصل عليه"
+     "digits": 0
     }
    ],
-   "bars": [],
+   "bars": [
+    {
+     "id": "code",
+     "label": "Code de la couleur, échelle de 0 à 7",
+     "max": 7
+    }
+   ],
    "scene": {
     "w": 330,
     "h": 215,
@@ -551,31 +651,26 @@
     "id": "jaune",
     "type": "condition",
     "expr": "r == 1 && g == 1 && b == 0",
-    "text": "Obtiens du jaune.\nQuels projecteurs sont allumés ?",
-    "ar": "احصل على الأصفر.\nأي المسلاط مشتعلة؟"
+    "text": "Obtiens du jaune.\nQuels projecteurs sont allumés ?"
    },
    {
     "id": "blanc",
     "type": "condition",
     "expr": "r == 1 && g == 1 && b == 1",
-    "text": "Obtiens du blanc.\nCombien de projecteurs faut-il ?",
-    "ar": "احصل على الأبيض.\nكم مسلاطاً يلزم؟"
+    "text": "Obtiens du blanc.\nCombien de projecteurs faut-il ?"
    },
    {
     "id": "cyan",
     "type": "condition",
     "expr": "r == 0 && g == 1 && b == 1",
-    "text": "Défi : obtiens du cyan.",
-    "ar": "تحدٍّ: احصل على السماوي."
+    "text": "Défi : obtiens du cyan."
    }
   ],
   "required": [
    "jaune",
    "blanc"
   ],
-  "note": "Synthèse additive : rouge + vert = jaune ; rouge + bleu = magenta ; vert + bleu = cyan ; les trois = blanc.",
-  "titleAr": "ثلاثة مسلاط",
-  "introAr": "أشعل أو أطفئ المسلاط الأحمر والأخضر والأزرق. يُحسب اللون المحصل عليه على الشاشة مع كل تغيير."
+  "note": "Synthèse additive : rouge + vert = jaune ; rouge + bleu = magenta ; vert + bleu = cyan ; les trois = blanc. Code = rouge + 2 × vert + 4 × bleu."
  },
  "rule": {
   "blocks": [
@@ -630,8 +725,7 @@
       "2*I/3",
       "deux_couleurs"
      ]
-    ],
-    "ar": "ضوء أبيض من {I:0} وحدة يتكون من ثلاثة أجزاء متساوية: أحمر وأخضر وأزرق.\nكم وحدة يمررها مرشح أحمر؟"
+    ]
    },
    {
     "label": "Niveau 2",
@@ -662,8 +756,7 @@
       "a+b+c",
       "somme"
      ]
-    ],
-    "ar": "المسلاط الأحمر والأخضر والأزرق تضيء نفس الشاشة بـ {a:0} و {b:0} و {c:0} وحدة.\nكم وحدة منها ضوء أبيض؟ (أصغر الثلاثة)"
+    ]
    },
    {
     "label": "Niveau 3",
@@ -686,8 +779,7 @@
       "I",
       "filtre_laisse_tout"
      ]
-    ],
-    "ar": "حزمة بيضاء من {I:0} وحدة تعبر مرشحاً أصفر يمرر الأحمر والأخضر.\nكم وحدة تمر؟"
+    ]
    }
   ]
  },

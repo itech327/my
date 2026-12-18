@@ -39,8 +39,8 @@
   "title": "L'ombre de la balle sur le mur",
   "text": "Une petite lampe éclaire une balle, et son ombre apparaît sur le mur.\nSi tu rapproches la balle de la lampe, l'ombre devient-elle plus petite, plus grande, ou ne change-t-elle pas ? Et pourquoi une petite Lune peut-elle cacher le grand Soleil ?",
   "ar": "مصباح صغير يضيء كرة فيظهر ظلها على الجدار.\nإذا قرّبنا الكرة من المصباح فماذا يحدث للظل؟ ولماذا يستطيع القمر الصغير أن يحجب الشمس الكبيرة؟",
-  "audio": "audio/pc-2ac-propagation-lumiere-question.mp3",
-  "audioText": "واحد المصباح صغير، وكاينة كرة، وظلها كيبان فالحيط. إلا قربتي الكرة للمصباح، شنو غادي يوقع للظل؟ يكبر، ولا يصغر، ولا ما يتبدل؟ وعلاش القمر الصغير كيقدر يغطي الشمس الكبيرة؟ دير التوقع ديالك.",
+  "audio": "audio/pc-2ac-propagation-lumiere-histoire.mp3",
+  "audioText": "لامبة صغيرة كتضوي على كورة قدام حيط. كنقرّبو الكورة من اللامبة. واش الظل كيكبر، كيصغر، ولا كيبقى بحالو؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -105,7 +105,134 @@
      "size": 11
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "circle",
+       "cx": 60,
+       "cy": 85,
+       "r": 10,
+       "fill": "yellow",
+       "stroke": "glow-text",
+       "fx": "pulse"
+      },
+      {
+       "type": "circle",
+       "cx": 170,
+       "cy": 85,
+       "r": 16,
+       "fill": "red"
+      },
+      {
+       "type": "rect",
+       "x": 290,
+       "y": 10,
+       "w": 10,
+       "h": 150,
+       "fill": "card"
+      },
+      {
+       "type": "rect",
+       "x": 290,
+       "y": 60,
+       "w": 10,
+       "h": 50,
+       "fill": "black",
+       "stroke": "none"
+      }
+     ]
+    },
+    "text": "Une petite lampe éclaire une balle devant un mur.",
+    "ar": "مصباح صغير يضيء كرة أمام جدار."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "circle",
+       "cx": 60,
+       "cy": 85,
+       "r": 10,
+       "fill": "yellow",
+       "stroke": "glow-text"
+      },
+      {
+       "type": "circle",
+       "cx": 110,
+       "cy": 85,
+       "r": 16,
+       "fill": "red",
+       "fx": "drift"
+      },
+      {
+       "type": "rect",
+       "x": 290,
+       "y": 10,
+       "w": 10,
+       "h": 150,
+       "fill": "card"
+      },
+      {
+       "type": "rect",
+       "x": 290,
+       "y": 30,
+       "w": 10,
+       "h": 110,
+       "fill": "black",
+       "stroke": "none",
+       "fx": "appear",
+       "delay": 0.4
+      }
+     ]
+    },
+    "text": "On rapproche la balle de la lampe…",
+    "ar": "نقرّب الكرة من المصباح…"
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 130,
+       "y": 30,
+       "w": 10,
+       "h": 110,
+       "fill": "black",
+       "stroke": "none"
+      },
+      {
+       "type": "rect",
+       "x": 200,
+       "y": 60,
+       "w": 10,
+       "h": 50,
+       "fill": "black",
+       "stroke": "none"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 155,
+       "text": "plus grande, plus petite ou pareille ?",
+       "size": 13,
+       "bold": true,
+       "fx": "pulse"
+      }
+     ]
+    },
+    "text": "L'ombre devient-elle plus grande, plus petite ou reste-t-elle pareille ?",
+    "ar": "هل يكبر الظل أم يصغر أم يبقى كما هو؟"
+   }
+  ]
  },
  "predict": [
   {
@@ -158,8 +285,7 @@
      "min": 20,
      "max": 180,
      "step": 10,
-     "value": 60,
-     "ar": "المسافة مصباح – كرة d"
+     "value": 60
     },
     {
      "id": "L",
@@ -168,8 +294,7 @@
      "min": 200,
      "max": 300,
      "step": 50,
-     "value": 200,
-     "ar": "المسافة مصباح – شاشة L"
+     "value": 200
     },
     {
      "id": "a",
@@ -178,8 +303,7 @@
      "min": 5,
      "max": 20,
      "step": 5,
-     "value": 10,
-     "ar": "قطر الكرة a"
+     "value": 10
     }
    ],
    "outputs": [
@@ -188,24 +312,21 @@
      "label": "Rapport L ÷ d",
      "unit": "",
      "expr": "L/d",
-     "digits": 2,
-     "ar": "النسبة L ÷ d"
+     "digits": 2
     },
     {
      "id": "A",
      "label": "Diamètre de l'ombre portée",
      "unit": "cm",
      "expr": "a*L/d",
-     "digits": 1,
-     "ar": "قطر الظل المحمول"
+     "digits": 1
     }
    ],
    "bars": [
     {
      "id": "A",
      "label": "Ombre",
-     "max": 300,
-     "ar": "الظل"
+     "max": 300
     }
    ],
    "scene": {
@@ -228,7 +349,8 @@
       "y2": "100-min(A*0.95/2,95)",
       "stroke": "glow-text",
       "sw": 1.3,
-      "dash": true
+      "dash": true,
+      "show": "guess!=1"
      },
      {
       "type": "line",
@@ -238,7 +360,8 @@
       "y2": "100+min(A*0.95/2,95)",
       "stroke": "glow-text",
       "sw": 1.3,
-      "dash": true
+      "dash": true,
+      "show": "guess!=1"
      },
      {
       "type": "circle",
@@ -262,7 +385,8 @@
       "w": 8,
       "h": "2*min(A*0.95/2,95)",
       "fill": "black",
-      "stroke": "soft"
+      "stroke": "soft",
+      "show": "guess!=1"
      },
      {
       "type": "text",
@@ -270,9 +394,38 @@
       "y": 200,
       "text": "Ombre : {A:0} cm · L ÷ d = {k:1}",
       "size": 12,
-      "bold": true
+      "bold": true,
+      "show": "guess!=1"
+     }
+    ],
+    "drag": [
+     {
+      "input": "d",
+      "axis": "x",
+      "p0": 39,
+      "p1": 191,
+      "hx": "20+d*0.95",
+      "hy": "100"
      }
     ]
+   },
+   "guess": {
+    "text": "Jusqu'où monte le haut de l'ombre sur le mur ?",
+    "axis": "y",
+    "truth": "100-min(A*0.95/2,95)",
+    "a": 200,
+    "b": 325,
+    "scale": 0.475,
+    "unit": "cm",
+    "tol": 6
+   },
+   "defi": {
+    "text": "Projette une ombre de {cible} cm",
+    "output": "A",
+    "cible": "pick 20 30 50",
+    "tol": 0.5,
+    "time": 20,
+    "rounds": 3
    }
   },
   "missions": [
@@ -286,31 +439,26 @@
      160
     ],
     "when": "a == 10 && L == 200",
-    "text": "Balle de 10 cm, écran à 200 cm : place-la à 40, 80 puis 160 cm de la lampe.\nL'ombre grandit-elle quand la balle se rapproche ?",
-    "ar": "كرة من 10 cm، والشاشة على 200 cm: ضعها على 40 ثم 80 ثم 160 cm من المصباح.\nهل يكبر الظل حين تقترب الكرة؟"
+    "text": "Balle de 10 cm, écran à 200 cm : place-la à 40, 80 puis 160 cm de la lampe.\nL'ombre grandit-elle quand la balle se rapproche ?"
    },
    {
     "id": "milieu",
     "type": "condition",
     "expr": "d*2 == L",
-    "text": "Place la balle exactement au milieu entre la lampe et l'écran.\nCombien de fois l'ombre est-elle plus large que la balle ?",
-    "ar": "ضع الكرة في منتصف المسافة بين المصباح والشاشة تماماً.\nكم مرة يكون الظل أعرض من الكرة؟"
+    "text": "Place la balle exactement au milieu entre la lampe et l'écran.\nCombien de fois l'ombre est-elle plus large que la balle ?"
    },
    {
     "id": "geante",
     "type": "condition",
     "expr": "A > 4*a",
-    "text": "Fais une ombre plus de quatre fois plus large que la balle.\nOù faut-il la placer ?",
-    "ar": "اصنع ظلاً أعرض من الكرة بأكثر من أربع مرات.\nأين يجب أن تضعها؟"
+    "text": "Fais une ombre plus de quatre fois plus large que la balle.\nOù faut-il la placer ?"
    }
   ],
   "required": [
    "pres",
    "milieu"
   ],
-  "note": "Diamètre de l'ombre = a × L ÷ d (APPRO : triangles semblables de sommet la lampe), recalculé à chaque mouvement.",
-  "titleAr": "المصباح والكرة والشاشة",
-  "introAr": "مصباح نقطي، وكرة معتمة قطرها a، وشاشة على المسافة L من المصباح. ضع الكرة على المسافة d من المصباح واقرأ طول الظل المحمول."
+  "note": "Diamètre de l'ombre = a × L ÷ d (APPRO : triangles semblables de sommet la lampe), recalculé à chaque mouvement."
  },
  "rule": {
   "blocks": [
@@ -382,8 +530,7 @@
       "a+L-d",
       "additif"
      ]
-    ],
-    "ar": "كرة قطرها {a:0} cm على {d:0} cm من مصباح نقطي. الشاشة على {L:0} cm من المصباح.\nما قطر الظل المحمول؟"
+    ]
    },
    {
     "label": "Niveau 2",
@@ -418,8 +565,7 @@
       "A",
       "taille"
      ]
-    ],
-    "ar": "ظل كرة على شاشة يقيس {A:0} cm. الكرة على {d:0} cm من المصباح النقطي، والشاشة على {L:0} cm من المصباح.\nما قطر الكرة؟"
+    ]
    },
    {
     "label": "Niveau 3 · APPRO",
@@ -458,8 +604,7 @@
       "A/a",
       "taille"
      ]
-    ],
-    "ar": "قطعة نقدية من {a:0} cm على {d:0} cm من مصباح نقطي. ظلها على الحائط يقيس {A:0} cm.\nعلى أي مسافة من المصباح يوجد الحائط بـ cm؟"
+    ]
    }
   ]
  },
