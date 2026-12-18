@@ -48,6 +48,7 @@ const LESSON = {
 };
 ```
 
+- Arabic beside French everywhere the student reads: `experiment.introAr`, `ar` on each mission, and `ar` in the object `make(R)` returns (same numbers as `q`).
 - `mount(root, api)` draws the experiment inside `root` and calls `api.done(id)` when a mission is met. `api.nf` formats numbers with a decimal comma, `api.reduce` says whether to skip animations.
 - Every value shown in the experiment is computed from the equation each time an input changes. Nothing pre-animated.
 - Data and question go on two lines: write `\n` between them in `hook`, `predict`, `check`, mission and exercise `q` strings, in French and in Arabic.
@@ -67,6 +68,8 @@ Prefer this route when the experiment is sliders with computed values (`curseurs
 - `experiment.widget` and its `params`: `inputs` (sliders), `outputs` (computed with `expr`), `bars` for `curseurs`, `curve` for `graphe`; `tubes`, `reagents` and `plate` for `tubes` (mission names: the inputs, `reactif`, `<tube>_<reagent>`). `source`, `dipoles`, `montages` and `start` for `circuit` (names for missions and exercises: `U`, `montage`, `ferme`, `I`, `Rtot`, and `R_x`, `U_x`, `I_x`, `P_x` for each dipole `x`).
 - Missions: `{ type: 'valeurs', input, values, when? }` or `{ type: 'condition', expr }`.
 - Exercises: `vars` as `[name, 'int a b step' | 'pick v1 v2 …' | expression]`, `q` with `{x}` or `{x:0}`, `answer` and `traps` as expressions.
+- Arabic (v1.5.3): every text of the experiment and exercises takes an Arabic twin, shown under the French: `experiment.titleAr`, `experiment.introAr`, `ar` on each input, output, bar and mission, and `ar` on each exercise level (same `{x}` placeholders as `q`). Write them for every new lesson.
+- A choice is not a number: an input with `choices: [[value, label, ar], …]` shows a row of buttons instead of a slider (metal, ion, open or closed); an output with `labels: {"0": "non", "1": "oui"}` and `labelsAr` shows a word instead of 1 or 0. Never ask students to read a code like « 1 = fer, 2 = cuivre ».
 - Expressions accept numbers, declared names, `+ - * / ^`, comparisons, `&& ||`, and `sqrt abs round floor ceil min max pow pi`, plus trigonometry in degrees: `cosd sind tand acosd asind atand`. No `**`, no code: the adapter refuses it.
 - Texts are plain, never HTML; the adapter escapes them. `hook.svg` is not available on this route.
 - Build: `python3 tools/build_spec.py my-spec.json my-lesson.html`, then the same flow test.
