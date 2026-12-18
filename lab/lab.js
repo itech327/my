@@ -988,7 +988,9 @@
     });
     body.appendChild(opts); body.appendChild(fb);
     card.innerHTML = MASCOT; card.appendChild(body);
-    if (target) target.appendChild(card); else head.parentNode.insertBefore(card, head.nextSibling);
+    /* sous les chapitres, juste avant le pied de page : arrivant après le chargement, la carte ne pousse plus le contenu déjà affiché */
+    var foot = home && home.querySelector('footer');
+    if (target) target.appendChild(card); else if (foot && foot.parentNode) foot.parentNode.insertBefore(card, foot); else home.appendChild(card);
     if (saved && saved.day === day && saved.app === CFG.app && typeof saved.pick === 'number' && saved.pick >= 0 && saved.pick < r.o.length) reveal(saved.pick);
   }
   Lab.riddleCard = riddleCard;

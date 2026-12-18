@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--gen:head-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com 'sha256-/o2CJsPq5b1f5l9mUixals3tgov4eAqIVHrWzn1EsdI=' 'sha256-r+PTIn3Sjvg/bDKVxDF94ZliBPD1ahiA1OJWzfFR4NE=' 'sha256-+pEo70kZyvj5MF0kvdfmfVlDe+FW9Ru7O4jWMGFycNM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://relay.taalim.men https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com 'sha256-/o2CJsPq5b1f5l9mUixals3tgov4eAqIVHrWzn1EsdI=' 'sha256-2JKND4KqrgC2ApOpnXa7+VdnZ1QnLYi5NxGxDt88xEM=' 'sha256-+pEo70kZyvj5MF0kvdfmfVlDe+FW9Ru7O4jWMGFycNM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://relay.taalim.men https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="دروس علوم الحياة والأرض للسنة الثالثة إعدادي: التغذية والصحة، برسوم متحركة وملخصات بالعربية. Sciences de la vie et de la Terre, 3e année du collège : nutrition et santé, figures animées et résumés en arabe.">
 <link rel="canonical" href="https://taalim.men/svt">
@@ -1973,7 +1973,9 @@ document.addEventListener('click',function(e){
     });
     body.appendChild(opts); body.appendChild(fb);
     card.innerHTML = MASCOT; card.appendChild(body);
-    if (target) target.appendChild(card); else head.parentNode.insertBefore(card, head.nextSibling);
+    /* sous les chapitres, juste avant le pied de page : arrivant après le chargement, la carte ne pousse plus le contenu déjà affiché */
+    var foot = home && home.querySelector('footer');
+    if (target) target.appendChild(card); else if (foot && foot.parentNode) foot.parentNode.insertBefore(card, foot); else home.appendChild(card);
     if (saved && saved.day === day && saved.app === CFG.app && typeof saved.pick === 'number' && saved.pick >= 0 && saved.pick < r.o.length) reveal(saved.pick);
   }
   Lab.riddleCard = riddleCard;
