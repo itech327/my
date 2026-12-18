@@ -235,10 +235,24 @@ for name in ['index.html', 'maths.html', 'physique-chimie.html', 'svt.html', 'ta
     if name != 'teacher.html':
         urls.append(SITE if name == 'index.html' else SITE + name[:-5])
 # tâches explicites (taches/*.html) : pages autonomes, même politique, avec l'empreinte de leur script en ligne
+import html as _html
 _td = os.path.join(ROOT, 'taches')
+_TMETA = {}
+if os.path.isfile(os.path.join(_td, 'LECONS.json')):
+    for _ch in json.load(open(os.path.join(_td, 'LECONS.json'), encoding='utf-8')):
+        for _t in _ch.get('taches', []):
+            _TMETA[_t['id']] = {'fr': _t['fr'], 'ar': _t['ar'], 'chfr': _ch['fr'], 'char': _ch['ar'], 'niv': _t['id'].split('-')[1].upper()}
 for f in sorted(os.listdir(_td)) if os.path.isdir(_td) else []:
     if not f.endswith('.html'): continue
-    c = csp_for(rd('taches/' + f), True)
+    _th = rd('taches/' + f); _m = _TMETA.get(f[:-5])
+    if _m:
+        _desc = f"مهمة صريحة في الرياضيات ({_m['niv']}): {_m['ar']}، من درس «{_m['char']}». Tâche explicite de maths {_m['niv']} : {_m['fr']} ({_m['chfr']}). Gratuit, avec aide pas à pas."
+        _tags = (f'<!--seo:tache--><meta name="description" content="{_html.escape(_desc)}">'
+                 f'<link rel="canonical" href="{SITE}taches/{f[:-5]}"><!--/seo:tache-->')
+        _th = re.sub(r'<!--seo:tache-->.*?<!--/seo:tache-->', '', _th, flags=re.S)
+        _th = re.sub(r'<title>[^<]*</title>', '<title>' + _html.escape(f"{_m['fr'][:1].upper()}{_m['fr'][1:]} · {_m['chfr']} · Maths {_m['niv']} | {_m['ar']}") + '</title>' + _tags, _th, count=1)
+        wr('taches/' + f, _th)
+    c = csp_for(_th, True)
     for pth in ('/taches/' + f, '/taches/' + f[:-5]): hdr += [pth, '  Content-Security-Policy: ' + c]
     hdr.append('')
     urls.append(SITE + 'taches/' + f[:-5])
