@@ -256,6 +256,14 @@ for f in sorted(os.listdir(_td)) if os.path.isdir(_td) else []:
     for pth in ('/taches/' + f, '/taches/' + f[:-5]): hdr += [pth, '  Content-Security-Policy: ' + c]
     hdr.append('')
     urls.append(SITE + 'taches/' + f[:-5])
+# leçons Pro offertes à l'essai (essai-pro/*.html) : autonomes, avec leur son (media-src) et leurs polices
+_ed = os.path.join(ROOT, 'essai-pro')
+for f in sorted(os.listdir(_ed)) if os.path.isdir(_ed) else []:
+    if not f.endswith('.html'): continue
+    c = csp_for(rd('essai-pro/' + f), True) + "; media-src 'self'"
+    for pth in ('/essai-pro/' + f, '/essai-pro/' + f[:-5]): hdr += [pth, '  Content-Security-Policy: ' + c]
+    hdr.append('')
+    urls.append(SITE + 'essai-pro/' + f[:-5])
 hdr += ['/404.html', '  X-Robots-Tag: noindex', '  Cache-Control: no-cache', '']
 wr('_headers', '\n'.join(hdr))
 
