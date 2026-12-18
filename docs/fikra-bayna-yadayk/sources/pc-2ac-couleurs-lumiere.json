@@ -1,0 +1,354 @@
+{
+ "meta": {
+  "kicker": "Physique-chimie · 2e année collège · Lumière · Le concept en main",
+  "title": "Les couleurs de la lumière",
+  "titleAr": "ألوان الضوء",
+  "short": "Couleurs",
+  "classes": [
+   "2APIC"
+  ],
+  "footer": "Synthèse additive : rouge, vert, bleu ; objets colorés et filtres. Modèle simplifié (quantités en unités arbitraires). Contenu à vérifier avec le programme officiel, non relu par un professeur."
+ },
+ "misconceptions": {
+  "melange_peinture": {
+   "fr": "En lumière, les couleurs s'ajoutent : le mélange est plus lumineux, il ne devient pas plus sombre comme en peinture.",
+   "ar": "في الضوء تُجمع الألوان."
+  },
+  "tout_blanc": {
+   "fr": "Rouge plus vert donne du jaune ; il faut les trois couleurs, rouge, vert et bleu, pour obtenir du blanc.",
+   "ar": "أحمر + أخضر = أصفر، والأبيض يحتاج الألوان الثلاثة."
+  },
+  "prend_eclairage": {
+   "fr": "Un objet ne prend pas la couleur de l'éclairage : il ne renvoie que sa propre couleur, si elle est présente dans la lumière.",
+   "ar": "الجسم يعكس لونه فقط."
+  },
+  "garde_couleur": {
+   "fr": "Un objet vert éclairé en rouge ne reçoit pas de vert : il ne renvoie rien et paraît noir.",
+   "ar": "جسم أخضر تحت ضوء أحمر يبدو أسود."
+  },
+  "filtre_laisse_tout": {
+   "fr": "Un filtre coloré ne laisse passer que sa couleur : il retient le reste de la lumière.",
+   "ar": "المرشح الملوّن يمرّر لونه فقط."
+  },
+  "deux_couleurs": {
+   "fr": "Un filtre rouge ne laisse passer que le rouge : un tiers de la lumière blanche, pas deux tiers.",
+   "ar": "المرشح الأحمر يمرّر الثلث فقط."
+  },
+  "plus_grand": {
+   "fr": "Il faut les trois couleurs à égalité pour faire du blanc : la quantité de blanc est limitée par la plus faible.",
+   "ar": "الأبيض محدود بأضعف لون."
+  },
+  "somme": {
+   "fr": "Le blanc ne se calcule pas en additionnant les trois puissances : il est limité par la plus petite.",
+   "ar": "الأبيض محدود بأصغر قيمة."
+  },
+  "une_couleur": {
+   "fr": "Un filtre jaune laisse passer le rouge et le vert : deux tiers de la lumière blanche, pas un tiers.",
+   "ar": "المرشح الأصفر يمرّر الأحمر والأخضر."
+  },
+  "confond_secondaires": {
+   "fr": "Rouge plus bleu donne le magenta ; le cyan est vert plus bleu ; le jaune est rouge plus vert.",
+   "ar": "أحمر + أزرق = ماجنتا."
+  },
+  "melange_peinture2": {
+   "fr": "Le noir est l'absence de lumière, pas le mélange des trois lumières.",
+   "ar": "الأسود غياب الضوء."
+  }
+ },
+ "hook": {
+  "title": "La fleur sous le projecteur rouge",
+  "text": "Sous un projecteur rouge, une fleur verte paraît presque noire.\nPourquoi la fleur change-t-elle de couleur ?",
+  "ar": "تحت ضوء أحمر تبدو وردة خضراء سوداء تقريبا.\nلماذا تغيّر الوردة لونها؟",
+  "audioText": "تحت ضو أحمر، وردة خضراء كتبان تقريبا كحلة، علاش كتبان هاكا؟ دير التوقع ديالك.",
+  "audio": "audio/pc-2ac-couleurs-lumiere-question.mp3"
+ },
+ "predict": [
+  {
+   "q": "On superpose la lumière rouge et la lumière verte. On obtient :",
+   "ar": "نركّب ضوءا أحمر وضوءا أخضر. نحصل على:",
+   "options": [
+    [
+     "du jaune",
+     ""
+    ],
+    [
+     "du marron",
+     "melange_peinture"
+    ],
+    [
+     "du blanc",
+     "tout_blanc"
+    ]
+   ]
+  },
+  {
+   "q": "Un objet vert éclairé en lumière rouge paraît :",
+   "ar": "جسم أخضر مضاء بضوء أحمر يبدو:",
+   "options": [
+    [
+     "noir",
+     ""
+    ],
+    [
+     "rouge",
+     "prend_eclairage"
+    ],
+    [
+     "vert",
+     "garde_couleur"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "Trois projecteurs",
+  "intro": "Allume ou éteins les projecteurs rouge, vert et bleu (1 allumé, 0 éteint). Le code de la couleur obtenue est recalculé : 0 noir, 1 rouge, 2 vert, 3 jaune, 4 bleu, 5 magenta, 6 cyan, 7 blanc.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "r",
+     "label": "Projecteur rouge",
+     "unit": "",
+     "min": 0,
+     "max": 1,
+     "step": 1,
+     "value": 1
+    },
+    {
+     "id": "g",
+     "label": "Projecteur vert",
+     "unit": "",
+     "min": 0,
+     "max": 1,
+     "step": 1,
+     "value": 0
+    },
+    {
+     "id": "b",
+     "label": "Projecteur bleu",
+     "unit": "",
+     "min": 0,
+     "max": 1,
+     "step": 1,
+     "value": 0
+    }
+   ],
+   "outputs": [
+    {
+     "id": "n",
+     "label": "Projecteurs allumés",
+     "unit": "",
+     "expr": "r+g+b",
+     "digits": 0
+    },
+    {
+     "id": "code",
+     "label": "Code de la couleur obtenue",
+     "unit": "",
+     "expr": "r+2*g+4*b",
+     "digits": 0
+    }
+   ],
+   "bars": [
+    {
+     "id": "code",
+     "label": "Code de la couleur, échelle de 0 à 7",
+     "max": 7
+    }
+   ]
+  },
+  "missions": [
+   {
+    "id": "jaune",
+    "type": "condition",
+    "expr": "r == 1 && g == 1 && b == 0",
+    "text": "Obtiens du jaune.\nQuels projecteurs sont allumés ?"
+   },
+   {
+    "id": "blanc",
+    "type": "condition",
+    "expr": "r == 1 && g == 1 && b == 1",
+    "text": "Obtiens du blanc.\nCombien de projecteurs faut-il ?"
+   },
+   {
+    "id": "cyan",
+    "type": "condition",
+    "expr": "r == 0 && g == 1 && b == 1",
+    "text": "Défi : obtiens du cyan."
+   }
+  ],
+  "required": [
+   "jaune",
+   "blanc"
+  ],
+  "note": "Synthèse additive : rouge + vert = jaune ; rouge + bleu = magenta ; vert + bleu = cyan ; les trois = blanc. Code = rouge + 2 × vert + 4 × bleu."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "rouge + vert + bleu = blanc",
+    "text": "En lumière, les couleurs s'ajoutent. Les trois lumières rouge, verte et bleue donnent du blanc.",
+    "ar": "في الضوء تُجمع الألوان: أحمر وأخضر وأزرق يعطيان الأبيض."
+   },
+   {
+    "formula": "rouge + vert = jaune · rouge + bleu = magenta · vert + bleu = cyan",
+    "text": "Deux lumières donnent une couleur secondaire. L'absence de lumière donne du noir.",
+    "ar": "ضوءان يعطيان لونا ثانويا، وغياب الضوء يعطي الأسود."
+   },
+   {
+    "formula": "objet et filtre : seule sa couleur est renvoyée ou transmise",
+    "text": "Un objet vert renvoie seulement le vert ; éclairé en rouge, il paraît noir. Un filtre coloré ne laisse passer que sa couleur.",
+    "ar": "الجسم الأخضر يعكس الأخضر فقط، والمرشح الملوّن يمرّر لونه فقط."
+   }
+  ],
+  "seen": "Avec la lumière blanche de 90 unités, un filtre rouge laisse passer 30 unités : un tiers.",
+  "audioText": "القاعدة هي هادي. فالضو، الألوان كتجمع: الأحمر والأخضر والأزرق مجموعين كيعطيو الأبيض. الأحمر مع الأخضر كيعطيو الأصفر، والأحمر مع الأزرق كيعطيو الماجنتا، والأخضر مع الأزرق كيعطيو السيان. الجسم الأخضر كيرجع غير الأخضر، وإيلا ما كاينش الأخضر فالضو اللي جاه، كيبان كحل.",
+  "audio": "audio/pc-2ac-couleurs-lumiere-regle.mp3"
+ },
+ "proof": {
+  "title": "Pourquoi la fleur verte devient-elle noire ?",
+  "firstIsFormula": false,
+  "paras": [
+   "Un objet vert absorbe le rouge et le bleu et renvoie seulement le vert. Éclairé en lumière rouge, il ne reçoit pas de vert : il n'a donc rien à renvoyer, et il paraît noir."
+  ],
+  "ar": "الجسم الأخضر يمتص الأحمر والأزرق ويعكس الأخضر فقط، فلا يعكس شيئا تحت ضوء أحمر."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "I",
+      "pick 90 120 150"
+     ]
+    ],
+    "q": "Une lumière blanche de {I:0} unités contient trois parties égales : rouge, verte et bleue.\nUn filtre rouge laisse passer combien d'unités ?",
+    "unit": "unités",
+    "answer": "I/3",
+    "digits": 0,
+    "traps": [
+     [
+      "I",
+      "filtre_laisse_tout"
+     ],
+     [
+      "2*I/3",
+      "deux_couleurs"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "a",
+      "pick 20 40 60"
+     ],
+     [
+      "b",
+      "pick 30 50"
+     ],
+     [
+      "c",
+      "pick 25 45"
+     ]
+    ],
+    "q": "Les projecteurs rouge, vert et bleu éclairent le même écran avec {a:0}, {b:0} et {c:0} unités.\nQuelle part est de la lumière blanche ? (la plus petite des trois)",
+    "unit": "unités",
+    "answer": "min(a,min(b,c))",
+    "digits": 0,
+    "traps": [
+     [
+      "max(a,max(b,c))",
+      "plus_grand"
+     ],
+     [
+      "a+b+c",
+      "somme"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "I",
+      "pick 90 120 150"
+     ]
+    ],
+    "q": "Un faisceau blanc de {I:0} unités traverse un filtre jaune, qui laisse passer le rouge et le vert.\nCombien d'unités passent ?",
+    "unit": "unités",
+    "answer": "2*I/3",
+    "digits": 0,
+    "traps": [
+     [
+      "I/3",
+      "une_couleur"
+     ],
+     [
+      "I",
+      "filtre_laisse_tout"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "On superpose la lumière rouge et la lumière bleue. On obtient :",
+   "ar": "نركّب ضوءا أحمر وضوءا أزرق. نحصل على:",
+   "options": [
+    [
+     "du magenta",
+     ""
+    ],
+    [
+     "du cyan",
+     "confond_secondaires"
+    ],
+    [
+     "du jaune",
+     "confond_secondaires"
+    ]
+   ]
+  },
+  {
+   "q": "Un objet rouge éclairé en lumière verte paraît :",
+   "ar": "جسم أحمر مضاء بضوء أخضر يبدو:",
+   "options": [
+    [
+     "noir",
+     ""
+    ],
+    [
+     "rouge",
+     "garde_couleur"
+    ],
+    [
+     "vert",
+     "prend_eclairage"
+    ]
+   ]
+  },
+  {
+   "q": "Les trois projecteurs rouge, vert et bleu éclairent le même point.\nOn voit :",
+   "ar": "ثلاثة أضواء أحمر وأخضر وأزرق تضيء النقطة نفسها.\nنرى:",
+   "options": [
+    [
+     "du blanc",
+     ""
+    ],
+    [
+     "du noir",
+     "melange_peinture"
+    ],
+    [
+     "du jaune",
+     "tout_blanc"
+    ]
+   ]
+  }
+ ]
+}

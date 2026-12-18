@@ -1,0 +1,336 @@
+{
+ "meta": {
+  "kicker": "Physique-chimie · 2e année collège · Chimie · Le concept en main",
+  "title": "Le dioxygène de l'air",
+  "titleAr": "ثنائي الأوكسجين في الهواء",
+  "short": "Composition de l'air",
+  "classes": [
+   "2APIC"
+  ],
+  "footer": "Air : environ 78 % de diazote, 21 % de dioxygène, 1 % d'autres gaz. Pourcentages arrondis, modèle simplifié de la bougie sous la cloche. Non relu par un professeur."
+ },
+ "misconceptions": {
+  "oxygene_majoritaire": {
+   "fr": "Le gaz le plus abondant de l'air est le diazote (environ 78 %), pas le dioxygène (environ 21 %).",
+   "ar": "أكثر غاز في الهواء هو ثنائي الآزوت (78 %)."
+  },
+  "co2_majoritaire": {
+   "fr": "Le dioxyde de carbone est très rare dans l'air : moins de 1 %.",
+   "ar": "ثنائي أوكسيد الكربون نادر جدا في الهواء."
+  },
+  "tout_air_brule": {
+   "fr": "La bougie ne consomme que le dioxygène : le diazote reste, l'eau ne remplit pas toute la cloche.",
+   "ar": "الشمعة تستهلك ثنائي الأوكسجين فقط."
+  },
+  "moitie": {
+   "fr": "Le dioxygène représente environ un cinquième de l'air, pas la moitié.",
+   "ar": "ثنائي الأوكسجين حوالي خمس الهواء."
+  },
+  "diazote_pour_O2": {
+   "fr": "Cette valeur est celle du diazote (78 %) : le dioxygène représente environ 21 % de l'air.",
+   "ar": "هذه قيمة ثنائي الآزوت. ثنائي الأوكسجين 21 %."
+  },
+  "pourcentage_non_divise": {
+   "fr": "Un pourcentage se divise par 100 : 21 % de V s'écrit 0,21 × V.",
+   "ar": "21 % من V هي 0,21 × V."
+  },
+  "multiplie_au_lieu_diviser": {
+   "fr": "Pour retrouver le volume d'air à partir du dioxygène, on divise par 0,21 : on ne multiplie pas.",
+   "ar": "نقسم على 0,21 ولا نضرب."
+  },
+  "mauvais_pourcentage": {
+   "fr": "Le dioxygène est 21 % de l'air, pas 78 % : on divise par 0,21.",
+   "ar": "النسبة 21 % وليس 78 %."
+  }
+ },
+ "hook": {
+  "title": "La bougie sous la cloche",
+  "text": "Une bougie brûle sous une cloche posée sur l'eau, puis s'éteint. L'eau monte dans la cloche.\nDe combien monte-t-elle, et pourquoi la bougie s'éteint-elle ?",
+  "ar": "شمعة تحترق تحت ناقوس موضوع على الماء ثم تنطفئ، ويرتفع الماء داخل الناقوس.\nكم يرتفع الماء؟ ولماذا انطفأت الشمعة؟",
+  "audioText": "شمعة كتحرق تحت ناقوس محطوط فوق الما، موراها كتطفا، والما كيطلع فالناقوس. شحال كيطلع الما؟ وعلاش طفات الشمعة؟ دير التوقع ديالك.",
+  "audio": "audio/pc-2ac-air-composition-question.mp3"
+ },
+ "predict": [
+  {
+   "q": "Dans l'air, le gaz le plus abondant est :",
+   "ar": "أكثر غاز وفرة في الهواء هو:",
+   "options": [
+    [
+     "le diazote",
+     ""
+    ],
+    [
+     "le dioxygène",
+     "oxygene_majoritaire"
+    ],
+    [
+     "le dioxyde de carbone",
+     "co2_majoritaire"
+    ]
+   ]
+  },
+  {
+   "q": "Une bougie brûle sous une cloche posée sur l'eau, puis s'éteint.\nL'eau monte de :",
+   "ar": "شمعة تحترق تحت ناقوس على الماء ثم تنطفئ.\nيرتفع الماء بمقدار:",
+   "options": [
+    [
+     "environ un cinquième du volume d'air",
+     ""
+    ],
+    [
+     "tout le volume : la cloche se remplit",
+     "tout_air_brule"
+    ],
+    [
+     "environ la moitié du volume",
+     "moitie"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "La cloche et la bougie",
+  "intro": "Choisis le volume d'air sous la cloche et le volume de dioxygène que la bougie consomme. Le pourcentage de dioxygène qui reste est recalculé à chaque réglage.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "v",
+     "label": "Volume d'air sous la cloche",
+     "unit": "mL",
+     "min": 100,
+     "max": 500,
+     "step": 50,
+     "value": 200
+    },
+    {
+     "id": "c",
+     "label": "Dioxygène consommé",
+     "unit": "mL",
+     "min": 0,
+     "max": 100,
+     "step": 2,
+     "value": 0
+    }
+   ],
+   "outputs": [
+    {
+     "id": "o2",
+     "label": "Dioxygène au départ",
+     "unit": "mL",
+     "expr": "0.21*v",
+     "digits": 1
+    },
+    {
+     "id": "reste",
+     "label": "Dioxygène restant",
+     "unit": "mL",
+     "expr": "max(0, 0.21*v-c)",
+     "digits": 1
+    },
+    {
+     "id": "pc",
+     "label": "Part de dioxygène dans l'air restant",
+     "unit": "%",
+     "expr": "max(0, 0.21*v-c)/(v-c)*100",
+     "digits": 1
+    }
+   ],
+   "bars": [
+    {
+     "id": "pc",
+     "label": "Part de dioxygène, échelle de 0 à 25 %",
+     "max": 25
+    }
+   ]
+  },
+  "missions": [
+   {
+    "id": "depart",
+    "type": "condition",
+    "expr": "c == 0",
+    "text": "Ne consomme rien (0 mL).\nQuelle part de dioxygène trouves-tu dans l'air ?"
+   },
+   {
+    "id": "tout",
+    "type": "condition",
+    "expr": "abs(c - 0.21*v) < 1.1 && c > 0",
+    "text": "Règle la consommation pour qu'il ne reste presque plus de dioxygène.\nQuel pourcentage du volume d'air est-ce ?"
+   },
+   {
+    "id": "grand",
+    "type": "condition",
+    "expr": "v >= 400 && c >= 80",
+    "text": "Défi : une grande cloche (400 mL ou plus) et une consommation d'au moins 80 mL.\nIl reste du dioxygène ?"
+   }
+  ],
+  "required": [
+   "depart",
+   "tout"
+  ],
+  "note": "Air : dioxygène 21 % et diazote 78 %. Dioxygène au départ = 0,21 × volume. Il reste (0,21 × V − consommé) dans (V − consommé) d'air. Modèle simplifié."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "air ≈ 78 % diazote + 21 % dioxygène + 1 % autres gaz",
+    "text": "L'air est un mélange de gaz. Le plus abondant est le diazote, puis le dioxygène.",
+    "ar": "الهواء خليط غازات: أكثره ثنائي الآزوت ثم ثنائي الأوكسجين."
+   },
+   {
+    "formula": "volume de dioxygène = 0,21 × volume d'air",
+    "text": "Pour calculer le volume d'un gaz de l'air, on multiplie le volume d'air par son pourcentage divisé par 100.",
+    "ar": "حجم الغاز = النسبة × حجم الهواء."
+   },
+   {
+    "formula": "bougie : l'eau monte d'environ un cinquième",
+    "text": "Une combustion consomme le dioxygène. Quand il n'y en a presque plus, la flamme s'éteint ; le diazote reste dans la cloche.",
+    "ar": "الاحتراق يستهلك ثنائي الأوكسجين، وعندما ينفد تنطفئ الشعلة."
+   }
+  ],
+  "seen": "Avec 200 mL d'air : le dioxygène représente 42 mL, le diazote 156 mL.",
+  "audioText": "القاعدة هي هادي. الهوا خليط د الغازات: تقريبا ثمانية وسبعين فالمية د ثنائي الآزوت، وواحد وعشرين فالمية د ثنائي الأوكسجين. باش نعرفو حجم غاز، كنضربو حجم الهوا فالنسبة مقسومة على ميا. الاحتراق كيستهلك ثنائي الأوكسجين، وملي كيسالي الشعلة كتطفا، وثنائي الآزوت كيبقى.",
+  "audio": "audio/pc-2ac-air-composition-regle.mp3"
+ },
+ "proof": {
+  "title": "Pourquoi la bougie s'éteint-elle ?",
+  "firstIsFormula": false,
+  "paras": [
+   "La combustion a besoin de dioxygène. La flamme consomme celui de la cloche ; l'eau prend la place du gaz disparu, donc elle monte d'environ un cinquième. Quand il n'y a plus assez de dioxygène, la flamme s'éteint, même s'il reste beaucoup de diazote, qui n'entretient pas la combustion."
+  ],
+  "ar": "الاحتراق يحتاج إلى ثنائي الأوكسجين، وعندما ينفد تنطفئ الشعلة رغم بقاء ثنائي الآزوت."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "V",
+      "pick 40 60 80 100"
+     ]
+    ],
+    "q": "L'air d'une salle a un volume de {V:0} m³.\nQuel est le volume de dioxygène (21 %) ?",
+    "unit": "m³",
+    "answer": "0.21*V",
+    "digits": 1,
+    "traps": [
+     [
+      "0.78*V",
+      "diazote_pour_O2"
+     ],
+     [
+      "21*V",
+      "pourcentage_non_divise"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "V",
+      "pick 50 100 150 200"
+     ],
+     [
+      "o",
+      "0.21*V"
+     ]
+    ],
+    "q": "Une salle contient {o:1} m³ de dioxygène.\nQuel est le volume d'air de la salle ?",
+    "unit": "m³",
+    "answer": "V",
+    "digits": 0,
+    "traps": [
+     [
+      "o*0.21",
+      "multiplie_au_lieu_diviser"
+     ],
+     [
+      "o/0.78",
+      "mauvais_pourcentage"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "V",
+      "pick 200 300 400 500"
+     ]
+    ],
+    "q": "Sous une cloche, il y a {V:0} mL d'air. Une bougie consomme tout le dioxygène.\nDe combien monte l'eau ?",
+    "unit": "mL",
+    "answer": "0.21*V",
+    "digits": 0,
+    "traps": [
+     [
+      "0.78*V",
+      "diazote_pour_O2"
+     ],
+     [
+      "V",
+      "tout_air_brule"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "Quel pourcentage de l'air est du dioxygène ?",
+   "ar": "ما نسبة ثنائي الأوكسجين في الهواء؟",
+   "options": [
+    [
+     "environ 21 %",
+     ""
+    ],
+    [
+     "environ 78 %",
+     "diazote_pour_O2"
+    ],
+    [
+     "environ 50 %",
+     "moitie"
+    ]
+   ]
+  },
+  {
+   "q": "Une bougie s'éteint sous une cloche fermée. Il reste :",
+   "ar": "تنطفئ شمعة تحت ناقوس مغلق. يبقى:",
+   "options": [
+    [
+     "surtout du diazote",
+     ""
+    ],
+    [
+     "rien, tout l'air a brûlé",
+     "tout_air_brule"
+    ],
+    [
+     "surtout du dioxygène",
+     "oxygene_majoritaire"
+    ]
+   ]
+  },
+  {
+   "q": "Parmi ces gaz, lequel est le plus rare dans l'air ?",
+   "ar": "أي هذه الغازات أندر في الهواء؟",
+   "options": [
+    [
+     "le dioxyde de carbone",
+     ""
+    ],
+    [
+     "le diazote",
+     "oxygene_majoritaire"
+    ],
+    [
+     "le dioxygène",
+     "oxygene_majoritaire"
+    ]
+   ]
+  }
+ ]
+}
