@@ -43,8 +43,8 @@
   "title": "Le test qui ne marche pas",
   "text": "Amine résout −2x < 6. Il divise par −2 et écrit : x < −3.\nIl vérifie avec x = −4, qui est bien plus petit que −3 : −2 × (−4) = 8. Mais 8 n'est pas plus petit que 6 !\nOù est l'erreur ?",
   "ar": "حلّ أمين −2x < 6 فقسم على −2 وكتب x < −3.\nتحقق بـ x = −4: −2 × (−4) = 8، لكن 8 ليس أصغر من 6!\nأين الخطأ؟",
-  "audio": "audio/maths-3ac-inequations-question.mp3",
-  "audioText": "أمين بغا يحل: ناقص جوج إكس، صغر من ستة. قسم على ناقص جوج، وكتب: إكس صغر من ناقص تلاتة. جرّب بناقص ربعة، حيت ناقص ربعة صغر من ناقص تلاتة: ناقص جوج في ناقص ربعة كيعطي تمنية. ولكن تمنية ماشي صغر من ستة! فين الغلطة اللي دار أمين؟ دير التوقع ديالك.",
+  "audio": "audio/maths-3ac-inequations-histoire.mp3",
+  "audioText": "أمين كيحل ناقص جوج إكس أصغر من ستة. قسم على ناقص جوج وكتب: إكس أصغر من ناقص تلاتة. جرّب بناقص ربعة ولقا تمنية، وتمنية ماشي أصغر من ستة. فين الغلط؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -213,7 +213,122 @@
      "size": 12
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "text",
+       "x": 165,
+       "y": 70,
+       "text": "−2x < 6",
+       "size": 22,
+       "bold": true,
+       "fx": "appear"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 115,
+       "text": "donc x < −3 ?",
+       "size": 18,
+       "fx": "appear",
+       "delay": 0.5
+      }
+     ]
+    },
+    "text": "Amine résout −2x < 6. Il divise par −2 et écrit : x < −3.",
+    "ar": "أمين يحل −2x < 6. يقسم على −2 ويكتب: x < −3."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "text",
+       "x": 165,
+       "y": 70,
+       "text": "x = −4 : −2 × (−4) = 8",
+       "size": 16,
+       "bold": true
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 115,
+       "text": "8 < 6 ?",
+       "size": 20,
+       "bold": true,
+       "fill": "heat-text",
+       "fx": "pulse"
+      }
+     ]
+    },
+    "text": "Il vérifie avec x = −4 : −2 × (−4) = 8, et 8 n'est pas plus petit que 6.",
+    "ar": "يتحقق بـ x = −4: يجد 8، و8 ليس أصغر من 6."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "line",
+       "x1": 20,
+       "y1": 90,
+       "x2": 310,
+       "y2": 90,
+       "stroke": "ink",
+       "sw": 2
+      },
+      {
+       "type": "circle",
+       "cx": 165,
+       "cy": 90,
+       "r": 7,
+       "fill": "card",
+       "stroke": "ink",
+       "sw": 2
+      },
+      {
+       "type": "arrow",
+       "x1": 150,
+       "y1": 60,
+       "x2": 60,
+       "y2": 60,
+       "stroke": "heat-text",
+       "sw": 3,
+       "fx": "drift"
+      },
+      {
+       "type": "arrow",
+       "x1": 180,
+       "y1": 60,
+       "x2": 270,
+       "y2": 60,
+       "stroke": "blue",
+       "sw": 3,
+       "fx": "drift",
+       "delay": 0.5
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 130,
+       "text": "Dans quel sens ?",
+       "size": 14,
+       "bold": true
+      }
+     ]
+    },
+    "text": "Où est l'erreur ? Dans quel sens va la solution ?",
+    "ar": "أين الخطأ؟ وفي أي اتجاه يوجد الحل؟"
+   }
+  ]
  },
  "predict": [
   {
@@ -461,7 +576,7 @@
       "fill": "leaf",
       "op": 0.45,
       "stroke": "none",
-      "show": "av>0"
+      "show": "(av>0) && guess!=1"
      },
      {
       "type": "rect",
@@ -472,7 +587,7 @@
       "fill": "leaf",
       "op": 0.45,
       "stroke": "none",
-      "show": "av<0"
+      "show": "(av<0) && guess!=1"
      },
      {
       "type": "circle",
@@ -482,7 +597,7 @@
       "fill": "card",
       "stroke": "ink",
       "sw": 2,
-      "show": "abs(f)<=8.8"
+      "show": "(abs(f)<=8.8) && guess!=1"
      },
      {
       "type": "poly",
@@ -549,7 +664,8 @@
       "x": 165,
       "y": 170,
       "text": "Frontière : {f:2}",
-      "size": 12
+      "size": 12,
+      "show": "guess!=1"
      },
      {
       "type": "text",
@@ -558,9 +674,37 @@
       "text": "On divise par {av:0} < 0 : le sens s'inverse",
       "size": 11,
       "fill": "soft",
-      "show": "av<0"
+      "show": "(av<0) && guess!=1"
+     }
+    ],
+    "drag": [
+     {
+      "input": "x",
+      "axis": "x",
+      "p0": 29,
+      "p1": 301,
+      "hx": "(165+17*(x))",
+      "hy": "78"
      }
     ]
+   },
+   "guess": {
+    "text": "Où se trouve la frontière des solutions ?",
+    "axis": "x",
+    "truth": "(165+17*(f))",
+    "a": 95,
+    "b": 125,
+    "scale": 17,
+    "unit": "unité",
+    "tol": 6
+   },
+   "defi": {
+    "text": "Place la frontière en x = {cible}",
+    "output": "f",
+    "cible": "pick -3 2 4",
+    "tol": 0.01,
+    "time": 25,
+    "rounds": 3
    }
   },
   "missions": [

@@ -55,8 +55,8 @@
   "title": "Le pain qui devient sucré",
   "text": "Garde un morceau de pain dans la bouche trois minutes sans l'avaler : il prend un goût sucré.\nD'où vient ce sucre ? Et pourquoi la viande ne devient-elle pas sucrée ?",
   "ar": "نترك قطعة خبز في الفم ثلاث دقائق فتصير حلوة.\nمن أين يأتي السكر؟ ولماذا لا يصير اللحم حلوا؟",
-  "audio": "audio/svt-3ac-digestion-question.mp3",
-  "audioText": "خلّي طرف ديال الخبز فالفم ديالك شي ثلاث دقايق بلا ما تبلعو. غادي تحس بيه ولّا حلو. منين جات هاد الحلاوة؟ وعلاش اللحم ما كيوليش حلو؟ دير التوقع ديالك.",
+  "audio": "audio/svt-3ac-digestion-histoire.mp3",
+  "audioText": "خلّي طرف ديال الخبز ففمك تلت دقايق بلا ما تبلعو. غادي يولّي حلو. منين جا هاد السكر؟ وعلاش اللحم ما كيوليش حلو؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -121,7 +121,146 @@
      "bold": true
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "ellipse",
+       "cx": 165,
+       "cy": 85,
+       "rx": 80,
+       "ry": 50,
+       "fill": "pink",
+       "op": 0.6
+      },
+      {
+       "type": "rect",
+       "x": 130,
+       "y": 65,
+       "w": 70,
+       "h": 38,
+       "rx": 12,
+       "fill": "sand",
+       "fx": "pulse"
+      }
+     ]
+    },
+    "text": "Garde un morceau de pain dans la bouche, trois minutes, sans l'avaler.",
+    "ar": "احتفظ بقطعة خبز في فمك ثلاث دقائق دون أن تبلعها."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "ellipse",
+       "cx": 165,
+       "cy": 85,
+       "rx": 80,
+       "ry": 50,
+       "fill": "pink",
+       "op": 0.6
+      },
+      {
+       "type": "rect",
+       "x": 140,
+       "y": 72,
+       "w": 50,
+       "h": 26,
+       "rx": 10,
+       "fill": "sand",
+       "op": 0.6
+      },
+      {
+       "type": "circle",
+       "cx": 130,
+       "cy": 120,
+       "r": 5,
+       "fill": "sky",
+       "stroke": "blue",
+       "fx": "float",
+       "delay": 0.0
+      },
+      {
+       "type": "circle",
+       "cx": 150,
+       "cy": 112,
+       "r": 5,
+       "fill": "sky",
+       "stroke": "blue",
+       "fx": "float",
+       "delay": 0.2
+      },
+      {
+       "type": "circle",
+       "cx": 170,
+       "cy": 104,
+       "r": 5,
+       "fill": "sky",
+       "stroke": "blue",
+       "fx": "float",
+       "delay": 0.4
+      },
+      {
+       "type": "circle",
+       "cx": 190,
+       "cy": 96,
+       "r": 5,
+       "fill": "sky",
+       "stroke": "blue",
+       "fx": "float",
+       "delay": 0.6000000000000001
+      },
+      {
+       "type": "text",
+       "x": 260,
+       "y": 40,
+       "text": "sucré !",
+       "size": 15,
+       "bold": true,
+       "fx": "appear",
+       "delay": 0.6
+      }
+     ]
+    },
+    "text": "Il prend un goût sucré. D'où vient ce sucre ?",
+    "ar": "يصير طعمه حلوا. من أين جاء هذا السكر؟"
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 110,
+       "y": 60,
+       "w": 110,
+       "h": 50,
+       "rx": 12,
+       "fill": "red",
+       "op": 0.6
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 140,
+       "text": "et la viande ?",
+       "size": 14,
+       "bold": true,
+       "fx": "pulse"
+      }
+     ]
+    },
+    "text": "Et pourquoi la viande, elle, ne devient-elle pas sucrée ?",
+    "ar": "ولماذا لا يصير اللحم حلوا؟"
+   }
+  ]
  },
  "predict": [
   {
@@ -175,7 +314,8 @@
      "min": 0,
      "max": 40,
      "step": 5,
-     "value": 0
+     "value": 0,
+     "ar": "المدة"
     },
     {
      "id": "pH",
@@ -184,7 +324,8 @@
      "min": 1,
      "max": 8,
      "step": 1,
-     "value": 7
+     "value": 7,
+     "ar": "pH الوسط"
     }
    ],
    "tubes": [
@@ -313,26 +454,31 @@
     "id": "salive",
     "type": "condition",
     "expr": "t == 20 && pH == 7 && reactif == 1",
-    "text": "pH 7, 20 min : teste à l'eau iodée. Compare A et B."
+    "text": "pH 7, 20 min : teste à l'eau iodée. Compare A et B.",
+    "ar": "pH 7 و 20 min: اختبر بالماء اليودي. قارن A و B."
    },
    {
     "id": "sucre",
     "type": "condition",
     "expr": "t == 20 && pH == 7 && reactif == 2",
-    "text": "Même réglage, teste à la liqueur de Fehling.\nOù sont apparus des sucres ?"
+    "text": "Même réglage, teste à la liqueur de Fehling.\nOù sont apparus des sucres ?",
+    "ar": "نفس الضبط، اختبر بمحلول فهلنغ.\nأين ظهرت السكريات؟"
    },
    {
     "id": "estomac",
     "type": "condition",
     "expr": "t >= 30 && pH == 2 && reactif == 3",
-    "text": "Règle le pH à 2 comme dans l'estomac, attends 30 min et observe les flocons de C et D."
+    "text": "Règle le pH à 2 comme dans l'estomac, attends 30 min et observe les flocons de C et D.",
+    "ar": "اضبط pH على 2 كما في المعدة، انتظر 30 min ولاحظ ندف C و D."
    }
   ],
   "required": [
    "salive",
    "estomac"
   ],
-  "note": "Modèle simplifié, recalculé à chaque mouvement : l'amylase agit le mieux vers pH 7, la pepsine vers pH 2 ; à leur optimum, l'amidon est digéré en 20 min et le blanc d'œuf en 30 min."
+  "note": "Modèle simplifié, recalculé à chaque mouvement : l'amylase agit le mieux vers pH 7, la pepsine vers pH 2 ; à leur optimum, l'amidon est digéré en 20 min et le blanc d'œuf en 30 min.",
+  "titleAr": "أربعة أنابيب عند 37 °C",
+  "introAr": "اضبط المدة و pH الوسط، ثم اختبر الأنابيب: الماء اليودي (النشا)، أو محلول فهلنغ الساخن (السكريات)، أو ملاحظة ندف بياض البيض (البروتينات)."
  },
  "rule": {
   "blocks": [
@@ -388,7 +534,8 @@
       "100-t",
       "vitesse"
      ]
-    ]
+    ],
+    "ar": "يهضم الأميلاز 5 % من النشا في الدقيقة.\nما النسبة المئوية للنشا المتبقية بعد {t:0} min؟"
    },
    {
     "label": "Niveau 2",
@@ -415,7 +562,8 @@
       "m*d",
       "pourcent"
      ]
-    ]
+    ],
+    "ar": "أنبوب يحتوي على {m:0} g من النشا، هُضم منها {d:0} %.\nما كتلة النشا التي تحولت إلى سكريات بـ g؟"
    },
    {
     "label": "Niveau 3",
@@ -442,7 +590,8 @@
       "100/r",
       "ph"
      ]
-    ]
+    ],
+    "ar": "عند pH 7، يهضم الأميلاز {r:0} % من النشا في الدقيقة. في وسط أكثر حمضية، يصير أبطأ بـ {k:0} مرات.\nكم دقيقة تلزم لهضم كل النشا في هذا الوسط؟"
    }
   ]
  },

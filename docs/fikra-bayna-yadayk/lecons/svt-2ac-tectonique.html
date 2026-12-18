@@ -726,8 +726,12 @@ var FikraSpec = (function () {
     if (typeof document === 'undefined') return '';
     return SCENE_CSS + `<div class="fstory" tabindex="0" aria-label="Histoire en ${st.length} images, glisse pour avancer">` + st.map((p, i) => {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
-      return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${esc(p.ar)}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
+      return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +768,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -804,8 +808,8 @@ const SPEC = {
   "title": "L'ongle et la plaque",
   "text": "Une plaque tectonique avance à peu près aussi vite que pousse un ongle : quelques centimètres par an. Personne ne la voit bouger. Pourtant, sur de très longues durées, elle parcourt des centaines de kilomètres.\nComment est-ce possible ?",
   "ar": "تتحرك الصفيحة التكتونية تقريباً بسرعة نمو الظفر: بضعة سنتمترات في العام. لا أحد يراها تتحرك، ومع ذلك تقطع على مدى فترات طويلة جداً مئات الكيلومترات.\nكيف ذلك؟",
-  "audio": "audio/svt-2ac-tectonique-question.mp3",
-  "audioText": "الصَّفِيحَة التِّكْتُونِيَّة كتمشي بحال ما كيطلع الظفر، غير شي سنتمترات فالعام. حتى واحد ما كيشوفها كتتحرك. ولكن ملي كيدوز عليها ملايين السنين، كتقطع مئات الكيلومترات. كيفاش هادشي ممكن؟ دير التوقع ديالك.",
+  "audio": "audio/svt-2ac-tectonique-histoire.mp3",
+  "audioText": "الظفر ديالك كيطوال بشي سانتيمترات فالعام. والصفيحة التكتونية كتمشي تقريبا بنفس السرعة، وحتى واحد ما كيشوفها. ومع ذلك، ففشي ملايين ديال السنين، كتحل بحر كامل. كيفاش؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -846,7 +850,146 @@ const SPEC = {
      "size": 12
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 130,
+       "y": 30,
+       "w": 70,
+       "h": 100,
+       "rx": 25,
+       "fill": "sand"
+      },
+      {
+       "type": "rect",
+       "x": 142,
+       "y": 40,
+       "w": 46,
+       "h": 34,
+       "rx": 12,
+       "fill": "pink",
+       "op": 0.6,
+       "fx": "pulse"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 155,
+       "text": "quelques cm par an",
+       "size": 12
+      }
+     ]
+    },
+    "text": "Ton ongle pousse de quelques centimètres par an.",
+    "ar": "ظفرك ينمو بضعة سنتيمترات في السنة."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 0,
+       "y": 90,
+       "w": 330,
+       "h": 50,
+       "fill": "water",
+       "stroke": "none",
+       "op": 0.6
+      },
+      {
+       "type": "rect",
+       "x": 0,
+       "y": 80,
+       "w": 150,
+       "h": 40,
+       "fill": "sand",
+       "fx": "drift"
+      },
+      {
+       "type": "rect",
+       "x": 180,
+       "y": 80,
+       "w": 150,
+       "h": 40,
+       "fill": "sand"
+      },
+      {
+       "type": "arrow",
+       "x1": 130,
+       "y1": 60,
+       "x2": 90,
+       "y2": 60,
+       "stroke": "heat-text",
+       "sw": 2.5
+      },
+      {
+       "type": "arrow",
+       "x1": 200,
+       "y1": 60,
+       "x2": 240,
+       "y2": 60,
+       "stroke": "heat-text",
+       "sw": 2.5
+      }
+     ]
+    },
+    "text": "Une plaque tectonique avance à peu près à la même vitesse. Personne ne la voit bouger.",
+    "ar": "صفيحة تكتونية تتحرك بالسرعة نفسها تقريبا. لا أحد يراها تتحرك."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 0,
+       "y": 90,
+       "w": 330,
+       "h": 50,
+       "fill": "water",
+       "stroke": "none",
+       "op": 0.6
+      },
+      {
+       "type": "rect",
+       "x": 0,
+       "y": 80,
+       "w": 60,
+       "h": 40,
+       "fill": "sand"
+      },
+      {
+       "type": "rect",
+       "x": 270,
+       "y": 80,
+       "w": 60,
+       "h": 40,
+       "fill": "sand"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 70,
+       "text": "un océan entier ?",
+       "size": 15,
+       "bold": true,
+       "fx": "pulse"
+      }
+     ]
+    },
+    "text": "Pourtant, en quelques millions d'années, elle ouvre un océan. Comment ?",
+    "ar": "ومع ذلك، تفتح محيطا في بضعة ملايين من السنين. كيف؟"
+   }
+  ]
  },
  "predict": [
   {
@@ -1017,6 +1160,14 @@ const SPEC = {
       "fill": "soft"
      }
     ]
+   },
+   "defi": {
+    "text": "Ouvre un océan de {cible} km",
+    "output": "d",
+    "cible": "pick 300 1000 4000",
+    "tol": 0,
+    "time": 20,
+    "rounds": 3
    }
   },
   "missions": [

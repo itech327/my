@@ -726,8 +726,12 @@ var FikraSpec = (function () {
     if (typeof document === 'undefined') return '';
     return SCENE_CSS + `<div class="fstory" tabindex="0" aria-label="Histoire en ${st.length} images, glisse pour avancer">` + st.map((p, i) => {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
-      return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${esc(p.ar)}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
+      return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +768,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -804,8 +808,8 @@ const SPEC = {
   "title": "Déchirer les coins",
   "text": "Dessine un triangle sur une feuille, déchire ses trois coins et pose-les côte à côte, pointes réunies. Les trois angles forment une ligne droite.\nCela marche pour tous les triangles ? Fais ton pronostic.",
   "ar": "ارسم مثلثا على ورقة ومزّق زواياه الثلاث وضعها متجاورة ورؤوسها ملتقية، فتشكل خطا مستقيما.\nهل ينجح هذا مع كل المثلثات؟ ضع توقعك.",
-  "audio": "audio/maths-1ac-somme-angles-question.mp3",
-  "audioText": "رسم مثلث على ورقة، وقطع الزوايا التلاتة، وحطهم حدا بعضياتهم، وغادي تلقاهم كيوليو خط مستقيم. واش هادشي كيوقع مع كاع المثلثات؟ دير التوقع ديالك.",
+  "audio": "audio/maths-1ac-somme-angles-histoire.mp3",
+  "audioText": "رسم مثلث فورقة، قطّع الزوايا التلاتة ديالو، وحطهم حدا بعضياتهم والروس مجموعين. شنو كيشكلو؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -913,7 +917,144 @@ const SPEC = {
      "bold": true
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "poly",
+       "points": [
+        [
+         60,
+         140
+        ],
+        [
+         260,
+         140
+        ],
+        [
+         150,
+         30
+        ]
+       ],
+       "fill": "sand",
+       "stroke": "ink",
+       "sw": 2,
+       "fx": "appear"
+      }
+     ]
+    },
+    "text": "Dessine un triangle sur une feuille.",
+    "ar": "ارسم مثلثا على ورقة."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "arc",
+       "cx": 60,
+       "cy": 150,
+       "r": 30,
+       "a1": 0,
+       "a2": 48,
+       "fill": "red",
+       "op": 0.7,
+       "stroke": "none",
+       "fx": "float"
+      },
+      {
+       "type": "arc",
+       "cx": 260,
+       "cy": 150,
+       "r": 30,
+       "a1": 132,
+       "a2": 180,
+       "fill": "blue",
+       "op": 0.7,
+       "stroke": "none",
+       "fx": "float",
+       "delay": 0.3
+      },
+      {
+       "type": "arc",
+       "cx": 165,
+       "cy": 40,
+       "r": 30,
+       "a1": 228,
+       "a2": 312,
+       "fill": "leaf",
+       "op": 0.8,
+       "stroke": "none",
+       "fx": "float",
+       "delay": 0.6
+      }
+     ]
+    },
+    "text": "Déchire ses trois coins.",
+    "ar": "مزّق زواياه الثلاث."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "arc",
+       "cx": 165,
+       "cy": 140,
+       "r": 60,
+       "a1": 0,
+       "a2": 48,
+       "fill": "red",
+       "op": 0.7,
+       "stroke": "none",
+       "fx": "appear"
+      },
+      {
+       "type": "arc",
+       "cx": 165,
+       "cy": 140,
+       "r": 60,
+       "a1": 48,
+       "a2": 132,
+       "fill": "leaf",
+       "op": 0.8,
+       "stroke": "none",
+       "fx": "appear",
+       "delay": 0.3
+      },
+      {
+       "type": "arc",
+       "cx": 165,
+       "cy": 140,
+       "r": 60,
+       "a1": 132,
+       "a2": 180,
+       "fill": "blue",
+       "op": 0.7,
+       "stroke": "none",
+       "fx": "appear",
+       "delay": 0.6
+      },
+      {
+       "type": "line",
+       "x1": 90,
+       "y1": 140,
+       "x2": 240,
+       "y2": 140,
+       "stroke": "ink"
+      }
+     ]
+    },
+    "text": "Pose-les côte à côte, pointes réunies. Que forment-ils ?",
+    "ar": "ضعها جنبا إلى جنب والرؤوس مجتمعة. ماذا تشكّل؟"
+   }
+  ]
  },
  "predict": [
   {

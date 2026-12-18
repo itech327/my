@@ -726,8 +726,12 @@ var FikraSpec = (function () {
     if (typeof document === 'undefined') return '';
     return SCENE_CSS + `<div class="fstory" tabindex="0" aria-label="Histoire en ${st.length} images, glisse pour avancer">` + st.map((p, i) => {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
-      return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${esc(p.ar)}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
+      return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +768,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -824,8 +828,8 @@ const SPEC = {
   "title": "Un puits pour trois villages",
   "text": "Trois villages A, B et C veulent creuser un seul puits.\nIl doit être à la même distance des trois villages. Où faut-il le creuser ?",
   "ar": "ثلاث قرى A وB وC تريد حفر بئر واحدة.\nيجب أن تكون على نفس المسافة من القرى الثلاث. أين نحفرها؟",
-  "audio": "audio/maths-2ac-droites-remarquables-question.mp3",
-  "audioText": "عندنا تلات قرى، آ وبي وسي. بغاو يحفرو بئر واحد، يكون بعيد على القرى التلاتة بنفس المسافة. فين خاصنا نحفرو هاد البئر؟ دير التوقع ديالك.",
+  "audio": "audio/maths-2ac-droites-remarquables-histoire.mp3",
+  "audioText": "تلاتة ديال الدواور بغاو يحفرو بير واحد، ويكون على نفس المسافة من التلاتة. فين خاصهم يحفروه؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -931,7 +935,182 @@ const SPEC = {
      "size": 12
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 48,
+       "y": 120,
+       "w": 24,
+       "h": 16,
+       "fill": "sand",
+       "stroke": "brown",
+       "fx": "appear"
+      },
+      {
+       "type": "poly",
+       "points": [
+        [
+         46,
+         120
+        ],
+        [
+         60,
+         108
+        ],
+        [
+         74,
+         120
+        ]
+       ],
+       "fill": "red",
+       "op": 0.7
+      },
+      {
+       "type": "rect",
+       "x": 238,
+       "y": 125,
+       "w": 24,
+       "h": 16,
+       "fill": "sand",
+       "stroke": "brown",
+       "fx": "appear"
+      },
+      {
+       "type": "poly",
+       "points": [
+        [
+         236,
+         125
+        ],
+        [
+         250,
+         113
+        ],
+        [
+         264,
+         125
+        ]
+       ],
+       "fill": "red",
+       "op": 0.7
+      },
+      {
+       "type": "rect",
+       "x": 158,
+       "y": 30,
+       "w": 24,
+       "h": 16,
+       "fill": "sand",
+       "stroke": "brown",
+       "fx": "appear"
+      },
+      {
+       "type": "poly",
+       "points": [
+        [
+         156,
+         30
+        ],
+        [
+         170,
+         18
+        ],
+        [
+         184,
+         30
+        ]
+       ],
+       "fill": "red",
+       "op": 0.7
+      }
+     ]
+    },
+    "text": "Trois villages veulent creuser un seul puits.",
+    "ar": "ثلاث قرى تريد حفر بئر واحدة."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "circle",
+       "cx": 160,
+       "cy": 95,
+       "r": 12,
+       "fill": "water",
+       "stroke": "blue",
+       "sw": 2,
+       "fx": "pulse"
+      },
+      {
+       "type": "line",
+       "x1": 160,
+       "y1": 95,
+       "x2": 60,
+       "y2": 130,
+       "stroke": "soft",
+       "dash": true
+      },
+      {
+       "type": "line",
+       "x1": 160,
+       "y1": 95,
+       "x2": 250,
+       "y2": 135,
+       "stroke": "soft",
+       "dash": true
+      },
+      {
+       "type": "line",
+       "x1": 160,
+       "y1": 95,
+       "x2": 170,
+       "y2": 40,
+       "stroke": "soft",
+       "dash": true
+      }
+     ]
+    },
+    "text": "Il doit être à la même distance des trois villages.",
+    "ar": "يجب أن تكون على المسافة نفسها من القرى الثلاث."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "circle",
+       "cx": 160,
+       "cy": 95,
+       "r": 62,
+       "fill": "none",
+       "stroke": "blue",
+       "sw": 2,
+       "dash": true,
+       "fx": "spin"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 165,
+       "text": "Où le creuser ?",
+       "size": 14,
+       "bold": true
+      }
+     ]
+    },
+    "text": "Où faut-il le creuser ?",
+    "ar": "أين يجب حفرها؟"
+   }
+  ]
  },
  "predict": [
   {
@@ -1198,6 +1377,24 @@ const SPEC = {
       "text": "OA = {OA:2}   OB = {OB:2}   OC = {OC:2} km",
       "size": 12,
       "bold": true
+     }
+    ],
+    "drag": [
+     {
+      "input": "p",
+      "axis": "x",
+      "p0": 70,
+      "p1": 262,
+      "hx": "70+16*p",
+      "hy": "170-16*q"
+     },
+     {
+      "input": "q",
+      "axis": "y",
+      "p0": 138,
+      "p1": 42,
+      "hx": "70+16*p",
+      "hy": "170-16*q"
      }
     ]
    }

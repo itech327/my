@@ -726,8 +726,12 @@ var FikraSpec = (function () {
     if (typeof document === 'undefined') return '';
     return SCENE_CSS + `<div class="fstory" tabindex="0" aria-label="Histoire en ${st.length} images, glisse pour avancer">` + st.map((p, i) => {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
-      return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${esc(p.ar)}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
+      return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +768,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -804,8 +808,8 @@ const SPEC = {
   "title": "Mesurer sans toucher",
   "text": "Un arbre projette une ombre. Un bâton planté à côté projette une ombre plus courte.\nPeut-on trouver la hauteur de l'arbre sans le mesurer ?\nLes triangles formés ont la même forme, et c'est exactement ce que dit le théorème de Thalès.",
   "ar": "شجرة تُلقي ظلا وعصا مغروسة بجانبها تُلقي ظلا أقصر.\nهل يمكن معرفة ارتفاع الشجرة دون قياسها؟\nالمثلثان لهما الشكل نفسه، وهذا بالضبط ما تقوله مبرهنة طالس.",
-  "audio": "audio/maths-3ac-thales-question.mp3",
-  "audioText": "شجرة كتدير الضل، وعصا مغروسة حداها كتدير ضل أقصر. واش نقدرو نعرفو العلو ديال الشجرة بلا ما نقيسوها؟ المثلثات اللي تكونو عندهم نفس الشكل، وهادشي هو اللي كتقول مبرهنة طالس. دير التوقع ديالك.",
+  "audio": "audio/maths-3ac-thales-histoire.mp3",
+  "audioText": "شجرة كتلوح الظل ديالها، وعصا مغروسة حداها كتلوح ظل قصير. واش نقدرو نعرفو العلو ديال الشجرة بلا ما نطلعو ليها؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -875,7 +879,147 @@ const SPEC = {
      "fill": "ink"
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 0,
+       "y": 130,
+       "w": 330,
+       "h": 40,
+       "fill": "leaf",
+       "op": 0.4,
+       "stroke": "none"
+      },
+      {
+       "type": "rect",
+       "x": 240,
+       "y": 30,
+       "w": 16,
+       "h": 100,
+       "fill": "brown"
+      },
+      {
+       "type": "circle",
+       "cx": 248,
+       "cy": 30,
+       "r": 30,
+       "fill": "leaf",
+       "op": 0.8
+      },
+      {
+       "type": "circle",
+       "cx": 40,
+       "cy": 20,
+       "r": 14,
+       "fill": "yellow",
+       "stroke": "glow-text",
+       "fx": "pulse"
+      }
+     ]
+    },
+    "text": "Un arbre projette son ombre au soleil.",
+    "ar": "شجرة تُسقط ظلها في الشمس."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 0,
+       "y": 130,
+       "w": 330,
+       "h": 40,
+       "fill": "leaf",
+       "op": 0.4,
+       "stroke": "none"
+      },
+      {
+       "type": "rect",
+       "x": 240,
+       "y": 30,
+       "w": 16,
+       "h": 100,
+       "fill": "brown"
+      },
+      {
+       "type": "rect",
+       "x": 130,
+       "y": 95,
+       "w": 6,
+       "h": 35,
+       "fill": "ink",
+       "fx": "appear"
+      },
+      {
+       "type": "line",
+       "x1": 60,
+       "y1": 132,
+       "x2": 256,
+       "y2": 132,
+       "stroke": "ink",
+       "sw": 4,
+       "op": 0.5
+      },
+      {
+       "type": "line",
+       "x1": 100,
+       "y1": 132,
+       "x2": 136,
+       "y2": 132,
+       "stroke": "ink",
+       "sw": 4,
+       "op": 0.8
+      }
+     ]
+    },
+    "text": "Un bâton planté à côté projette une ombre plus courte.",
+    "ar": "عصا مغروسة بجانبها تُسقط ظلا أقصر."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 240,
+       "y": 30,
+       "w": 16,
+       "h": 100,
+       "fill": "brown"
+      },
+      {
+       "type": "text",
+       "x": 200,
+       "y": 80,
+       "text": "? m",
+       "size": 18,
+       "bold": true,
+       "fx": "pulse"
+      },
+      {
+       "type": "line",
+       "x1": 40,
+       "y1": 130,
+       "x2": 248,
+       "y2": 30,
+       "stroke": "soft",
+       "dash": true
+      }
+     ]
+    },
+    "text": "Peut-on trouver la hauteur de l'arbre sans y grimper ?",
+    "ar": "هل يمكن معرفة ارتفاع الشجرة دون تسلقها؟"
+   }
+  ]
  },
  "predict": [
   {

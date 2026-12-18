@@ -726,8 +726,12 @@ var FikraSpec = (function () {
     if (typeof document === 'undefined') return '';
     return SCENE_CSS + `<div class="fstory" tabindex="0" aria-label="Histoire en ${st.length} images, glisse pour avancer">` + st.map((p, i) => {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
-      return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${esc(p.ar)}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
+      return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +768,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -820,8 +824,8 @@ const SPEC = {
   "title": "Ce que nos poumons ajoutent à l'air",
   "text": "Souffle avec une paille dans de l'eau de chaux : elle devient laiteuse. Fais passer l'air de la salle avec une pompe à vélo : rien ne change.\nQu'est-ce que nos poumons ajoutent à l'air, et qu'est-ce qu'ils lui prennent ?",
   "ar": "ننفخ في ماء الجير فيتعكر، ونمرر هواء القاعة بمضخة فلا يتغير.\nماذا تضيف الرئتان إلى الهواء وماذا تأخذان منه؟",
-  "audio": "audio/svt-3ac-echanges-gazeux-question.mp3",
-  "audioText": "نفخ بواحد القصبة فالما ديال الجير، كيولي بحال الحليب. ولكن ملي كندخلو فيه هوا البيت بالبومبة، ما كيتبدل والو. شنو اللي كتزيد الرئة للهوا اللي كنخرجو، وشنو اللي كتاخد منو؟ دير التوقع ديالك.",
+  "audio": "audio/svt-3ac-echanges-gazeux-histoire.mp3",
+  "audioText": "نفخ بقصبة فما الجير: كيولّي بحال الحليب. وإلا دوزتي هوا القسم بالبومبة ديال البشكليط، والو ما كيتبدل. شنو كتزيد الرية ديالنا للهوا؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -932,7 +936,197 @@ const SPEC = {
      "size": 11
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "poly",
+       "points": [
+        [
+         130,
+         30
+        ],
+        [
+         130,
+         140
+        ],
+        [
+         200,
+         140
+        ],
+        [
+         200,
+         30
+        ]
+       ],
+       "fill": "none",
+       "open": true
+      },
+      {
+       "type": "rect",
+       "x": 131,
+       "y": 60,
+       "w": 68,
+       "h": 79,
+       "fill": "white",
+       "stroke": "none",
+       "op": 0.9,
+       "fx": "appear"
+      },
+      {
+       "type": "line",
+       "x1": 175,
+       "y1": 10,
+       "x2": 160,
+       "y2": 125,
+       "stroke": "brown",
+       "sw": 4
+      },
+      {
+       "type": "circle",
+       "cx": 160,
+       "cy": 120,
+       "r": 3,
+       "fill": "white",
+       "stroke": "soft",
+       "fx": "float",
+       "delay": 0.0
+      },
+      {
+       "type": "circle",
+       "cx": 163,
+       "cy": 105,
+       "r": 3,
+       "fill": "white",
+       "stroke": "soft",
+       "fx": "float",
+       "delay": 0.2
+      },
+      {
+       "type": "circle",
+       "cx": 166,
+       "cy": 90,
+       "r": 3,
+       "fill": "white",
+       "stroke": "soft",
+       "fx": "float",
+       "delay": 0.4
+      },
+      {
+       "type": "circle",
+       "cx": 169,
+       "cy": 75,
+       "r": 3,
+       "fill": "white",
+       "stroke": "soft",
+       "fx": "float",
+       "delay": 0.6000000000000001
+      }
+     ]
+    },
+    "text": "Tu souffles avec une paille dans de l'eau de chaux : elle devient laiteuse.",
+    "ar": "تنفخ بماصّة في ماء الجير: يصير حليبيا."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "poly",
+       "points": [
+        [
+         130,
+         30
+        ],
+        [
+         130,
+         140
+        ],
+        [
+         200,
+         140
+        ],
+        [
+         200,
+         30
+        ]
+       ],
+       "fill": "none",
+       "open": true
+      },
+      {
+       "type": "rect",
+       "x": 131,
+       "y": 60,
+       "w": 68,
+       "h": 79,
+       "fill": "sky",
+       "stroke": "none",
+       "op": 0.25
+      },
+      {
+       "type": "rect",
+       "x": 40,
+       "y": 90,
+       "w": 60,
+       "h": 20,
+       "rx": 4,
+       "fill": "grey"
+      },
+      {
+       "type": "line",
+       "x1": 100,
+       "y1": 100,
+       "x2": 160,
+       "y2": 125,
+       "stroke": "grey",
+       "sw": 3
+      },
+      {
+       "type": "text",
+       "x": 70,
+       "y": 130,
+       "text": "pompe",
+       "size": 11
+      }
+     ]
+    },
+    "text": "Avec l'air de la salle et une pompe à vélo, rien ne change.",
+    "ar": "بهواء القسم ومضخة دراجة، لا يتغير شيء."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "circle",
+       "cx": 165,
+       "cy": 80,
+       "r": 40,
+       "fill": "pink",
+       "op": 0.6,
+       "fx": "pulse"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 150,
+       "text": "Qu'ajoutent nos poumons à l'air ?",
+       "size": 13,
+       "bold": true
+      }
+     ]
+    },
+    "text": "Qu'ajoutent nos poumons à l'air qu'on respire ?",
+    "ar": "ماذا تضيف رئتانا إلى الهواء الذي نتنفسه؟"
+   }
+  ]
  },
  "predict": [
   {

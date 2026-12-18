@@ -328,7 +328,8 @@
      "min": 0,
      "max": 2,
      "step": 1,
-     "value": 0
+     "value": 0,
+     "ar": "ذرات C في الجزيئة"
     },
     {
      "id": "h",
@@ -337,7 +338,8 @@
      "min": 0,
      "max": 4,
      "step": 1,
-     "value": 2
+     "value": 2,
+     "ar": "ذرات H في الجزيئة"
     },
     {
      "id": "o",
@@ -346,7 +348,8 @@
      "min": 0,
      "max": 3,
      "step": 1,
-     "value": 1
+     "value": 1,
+     "ar": "ذرات O في الجزيئة"
     },
     {
      "id": "n",
@@ -355,7 +358,8 @@
      "min": 1,
      "max": 6,
      "step": 1,
-     "value": 1
+     "value": 1,
+     "ar": "عدد الجزيئات"
     }
    ],
    "outputs": [
@@ -364,47 +368,54 @@
      "label": "Atomicité (atomes par molécule)",
      "unit": "",
      "expr": "c+h+o",
-     "digits": 0
+     "digits": 0,
+     "ar": "الذرية (الذرات في الجزيئة)"
     },
     {
      "id": "e",
      "label": "Sortes d'atomes (éléments)",
      "unit": "",
      "expr": "(c>0)+(h>0)+(o>0)",
-     "digits": 0
+     "digits": 0,
+     "ar": "أنواع الذرات (العناصر)"
     },
     {
      "id": "nh",
      "label": "Atomes H au total",
      "unit": "",
      "expr": "n*h",
-     "digits": 0
+     "digits": 0,
+     "ar": "مجموع ذرات H"
     },
     {
      "id": "no",
      "label": "Atomes O au total",
      "unit": "",
      "expr": "n*o",
-     "digits": 0
+     "digits": 0,
+     "ar": "مجموع ذرات O"
     },
     {
      "id": "t",
      "label": "Atomes au total",
      "unit": "",
      "expr": "n*(c+h+o)",
-     "digits": 0
+     "digits": 0,
+     "ar": "مجموع الذرات"
     }
    ],
    "bars": [
     {
      "id": "nh",
      "label": "Atomes H, jusqu'à 24",
-     "max": 24
+     "max": 24,
+     "ar": "ذرات H، حتى 24"
     },
     {
      "id": "no",
      "label": "Atomes O, jusqu'à 18",
-     "max": 18
+     "max": 18,
+     "ar": "ذرات O، حتى 18"
     }
    ],
    "scene": {
@@ -507,19 +518,22 @@
     "id": "eau",
     "type": "condition",
     "expr": "c == 0 && h == 2 && o == 1 && n == 3",
-    "text": "Fabrique 3 molécules d'eau H₂O.\nCombien d'atomes d'hydrogène et d'oxygène au total ?"
+    "text": "Fabrique 3 molécules d'eau H₂O.\nCombien d'atomes d'hydrogène et d'oxygène au total ?",
+    "ar": "اصنع 3 جزيئات ماء H₂O.\nكم ذرة هيدروجين وأكسجين في المجموع؟"
    },
    {
     "id": "simple",
     "type": "condition",
     "expr": "c == 0 && h == 0 && o == 2",
-    "text": "Fabrique une molécule de dioxygène O₂.\nCombien de sortes d'atomes contient-elle ?"
+    "text": "Fabrique une molécule de dioxygène O₂.\nCombien de sortes d'atomes contient-elle ?",
+    "ar": "اصنع جزيئة ثنائي الأكسجين O₂.\nكم نوعاً من الذرات تحتوي؟"
    },
    {
     "id": "oxygenee",
     "type": "condition",
     "expr": "c == 0 && h == 2 && o == 2",
-    "text": "Fabrique l'eau oxygénée H₂O₂ et compare-la à l'eau H₂O."
+    "text": "Fabrique l'eau oxygénée H₂O₂ et compare-la à l'eau H₂O.",
+    "ar": "اصنع الماء الأكسجيني H₂O₂ وقارنه بالماء H₂O."
    },
    {
     "id": "methane",
@@ -531,14 +545,17 @@
      4
     ],
     "when": "c == 1 && h == 4 && o == 0",
-    "text": "Fabrique le méthane CH₄, puis compare 1, 2 et 4 molécules."
+    "text": "Fabrique le méthane CH₄, puis compare 1, 2 et 4 molécules.",
+    "ar": "اصنع الميثان CH₄، ثم قارن 1 و 2 و 4 جزيئات."
    }
   ],
   "required": [
    "eau",
    "simple"
   ],
-  "note": "Modèle : une molécule est décrite par le nombre d'atomes de chaque sorte. La forme réelle des molécules n'est pas représentée."
+  "note": "Modèle : une molécule est décrite par le nombre d'atomes de chaque sorte. La forme réelle des molécules n'est pas représentée.",
+  "titleAr": "ورشة الجزيئات",
+  "introAr": "اختر كم ذرة كربون (C) وهيدروجين (H) وأكسجين (O) تكوّن الجزيئة، ثم كم جزيئة متماثلة تصنع. اقرأ الذرات المعدودة."
  },
  "rule": {
   "blocks": [
@@ -594,7 +611,8 @@
       "n+2",
       "addition"
      ]
-    ]
+    ],
+    "ar": "كم ذرة هيدروجين توجد في {n:0} جزيئات ماء H₂O؟"
    },
    {
     "label": "Niveau 2",
@@ -617,7 +635,8 @@
       "4*n",
       "indice_suivant"
      ]
-    ]
+    ],
+    "ar": "كم ذرة توجد في المجموع في {n:0} جزيئات ثنائي أكسيد الكربون CO₂؟"
    },
    {
     "label": "Niveau 3",
@@ -644,7 +663,8 @@
       "2*a+2*b",
       "indice_suivant"
      ]
-    ]
+    ],
+    "ar": "خليط يحتوي على {a:0} جزيئات ماء H₂O و {b:0} جزيئات ثنائي الأكسجين O₂.\nكم ذرة أكسجين يحتوي في المجموع؟"
    }
   ]
  },

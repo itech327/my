@@ -267,7 +267,8 @@
      "min": 100,
      "max": 2000,
      "step": 100,
-     "value": 500
+     "value": 500,
+     "ar": "القدرة"
     },
     {
      "id": "t",
@@ -276,7 +277,8 @@
      "min": 0.5,
      "max": 10,
      "step": 0.5,
-     "value": 1
+     "value": 1,
+     "ar": "المدة"
     }
    ],
    "outputs": [
@@ -285,21 +287,24 @@
      "label": "Énergie",
      "unit": "Wh",
      "expr": "P*t",
-     "digits": 0
+     "digits": 0,
+     "ar": "الطاقة"
     },
     {
      "id": "kWh",
      "label": "Énergie",
      "unit": "kWh",
      "expr": "E/1000",
-     "digits": 2
+     "digits": 2,
+     "ar": "الطاقة"
     }
    ],
    "bars": [
     {
      "id": "E",
      "label": "Compteur, jusqu'à 20 kWh",
-     "max": 20000
+     "max": 20000,
+     "ar": "العداد، حتى 20 kWh"
     }
    ],
    "scene": {
@@ -433,7 +438,8 @@
      2
     ],
     "when": "P == 1000",
-    "text": "Mets P = 1000 W. Compare t = 1 h et t = 2 h."
+    "text": "Mets P = 1000 W. Compare t = 1 h et t = 2 h.",
+    "ar": "ضع P = 1000 W. قارن t = 1 h و t = 2 h."
    },
    {
     "id": "puiss",
@@ -444,19 +450,23 @@
      1000
     ],
     "when": "t == 1",
-    "text": "Mets t = 1 h. Compare P = 500 W et P = 1000 W."
+    "text": "Mets t = 1 h. Compare P = 500 W et P = 1000 W.",
+    "ar": "ضع t = 1 h. قارن P = 500 W و P = 1000 W."
    },
    {
     "id": "unkwh",
     "type": "condition",
     "expr": "P == 2000 && t == 0.5",
-    "text": "Règle le four de l'accroche : 2000 W pendant une demi-heure. Lis l'énergie en kWh."
+    "text": "Règle le four de l'accroche : 2000 W pendant une demi-heure. Lis l'énergie en kWh.",
+    "ar": "اضبط فرن البداية: 2000 W لمدة نصف ساعة. اقرأ الطاقة بـ kWh."
    }
   ],
   "required": [
    "duree"
   ],
-  "note": "E = P × t est recalculé à chaque mouvement, avec P en watts et t en heures."
+  "note": "E = P × t est recalculé à chaque mouvement, avec P en watts et t en heures.",
+  "titleAr": "عداد الطاقة",
+  "introAr": "اضبط قدرة الجهاز ومدة اشتغاله. سجّل محاولاتك في الدفتر لتقارن بينها."
  },
  "rule": {
   "blocks": [
@@ -511,7 +521,8 @@
       "P/t",
       "division"
      ]
-    ]
+    ],
+    "ar": "جهاز قدرته {P:0} W يشتغل لمدة {t:0} h.\nاحسب الطاقة المستهلكة بـ Wh."
    },
    {
     "label": "Niveau 2",
@@ -538,7 +549,8 @@
       "P/(m/60)",
       "division"
      ]
-    ]
+    ],
+    "ar": "غلاية قدرتها {P:0} W تشتغل لمدة {m:0} دقيقة.\nاحسب الطاقة المستهلكة بـ Wh."
    },
    {
     "label": "Niveau 3",
@@ -565,7 +577,8 @@
       "P+t",
       "addition"
      ]
-    ]
+    ],
+    "ar": "جهاز قدرته {P:0} W يشتغل {t:0} h في اليوم.\nاحسب الطاقة المستهلكة في يوم واحد بـ kWh."
    }
   ]
  },

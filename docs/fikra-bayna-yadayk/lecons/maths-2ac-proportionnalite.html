@@ -726,8 +726,12 @@ var FikraSpec = (function () {
     if (typeof document === 'undefined') return '';
     return SCENE_CSS + `<div class="fstory" tabindex="0" aria-label="Histoire en ${st.length} images, glisse pour avancer">` + st.map((p, i) => {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
-      return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${esc(p.ar)}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
+      return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +768,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -804,8 +808,8 @@ const SPEC = {
   "title": "Les oranges du souk",
   "text": "Au souk, 3 kg d'oranges coûtent 15 DH.\nCombien pour 6 kg ?\nMais si le vendeur ajoute 5 DH de livraison, 6 kg coûtent-ils le double de 3 kg ?",
   "ar": "في السوق، 3 كيلوغرامات من البرتقال بـ 15 درهماً.\nكم ثمن 6 كيلوغرامات؟\nلكن إذا أضاف البائع 5 دراهم للتوصيل، فهل يصير الثمن ضعف ثمن 3 كيلوغرامات؟",
-  "audio": "audio/maths-2ac-proportionnalite-question.mp3",
-  "audioText": "فالسوق، تلاتة كيلو د البرتقال بخمستاش درهم. شحال غادي نخلصو على ستة كيلو؟ ولكن إلى كان البياع كيزيد خمسة دراهم د التَّوْصِيل، واش ستة كيلو غادي تكلف ضعف الثمن؟ دير التوقع ديالك.",
+  "audio": "audio/maths-2ac-proportionnalite-histoire.mp3",
+  "audioText": "فالسوق، تلاتة كيلو ديال الليمون بخمسطاش درهم. شحال ستة كيلو؟ وإلا البياع زاد خمسة دراهم ديال التوصيل، واش ستة كيلو غادي تبقى بالضعف؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -893,7 +897,158 @@ const SPEC = {
      "size": 12
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "ellipse",
+       "cx": 165,
+       "cy": 100,
+       "rx": 90,
+       "ry": 35,
+       "fill": "brown",
+       "op": 0.5
+      },
+      {
+       "type": "circle",
+       "cx": 110,
+       "cy": 90,
+       "r": 12,
+       "fill": "orange",
+       "stroke": "brown",
+       "fx": "appear",
+       "delay": 0.0
+      },
+      {
+       "type": "circle",
+       "cx": 132,
+       "cy": 96,
+       "r": 12,
+       "fill": "orange",
+       "stroke": "brown",
+       "fx": "appear",
+       "delay": 0.1
+      },
+      {
+       "type": "circle",
+       "cx": 154,
+       "cy": 90,
+       "r": 12,
+       "fill": "orange",
+       "stroke": "brown",
+       "fx": "appear",
+       "delay": 0.2
+      },
+      {
+       "type": "circle",
+       "cx": 176,
+       "cy": 96,
+       "r": 12,
+       "fill": "orange",
+       "stroke": "brown",
+       "fx": "appear",
+       "delay": 0.30000000000000004
+      },
+      {
+       "type": "circle",
+       "cx": 198,
+       "cy": 90,
+       "r": 12,
+       "fill": "orange",
+       "stroke": "brown",
+       "fx": "appear",
+       "delay": 0.4
+      },
+      {
+       "type": "circle",
+       "cx": 220,
+       "cy": 96,
+       "r": 12,
+       "fill": "orange",
+       "stroke": "brown",
+       "fx": "appear",
+       "delay": 0.5
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 160,
+       "text": "3 kg → 15 DH",
+       "size": 14,
+       "bold": true
+      }
+     ]
+    },
+    "text": "Au souk, 3 kg d'oranges coûtent 15 DH.",
+    "ar": "في السوق، 3 kg من البرتقال بـ 15 DH."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "text",
+       "x": 165,
+       "y": 70,
+       "text": "6 kg → ? DH",
+       "size": 18,
+       "bold": true
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 110,
+       "text": "le double ?",
+       "size": 14,
+       "fx": "pulse"
+      }
+     ]
+    },
+    "text": "Combien pour 6 kg ?",
+    "ar": "كم ثمن 6 kg؟"
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 90,
+       "y": 50,
+       "w": 150,
+       "h": 70,
+       "rx": 8,
+       "fill": "card"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 80,
+       "text": "+ 5 DH livraison",
+       "size": 14,
+       "bold": true,
+       "fill": "heat-text"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 140,
+       "text": "Toujours le double ?",
+       "size": 13,
+       "fx": "pulse"
+      }
+     ]
+    },
+    "text": "Et si le vendeur ajoute 5 DH de livraison, 6 kg coûtent-ils encore le double ?",
+    "ar": "وإذا أضاف البائع 5 DH للتوصيل، هل يبقى ثمن 6 kg الضعف؟"
+   }
+  ]
  },
  "predict": [
   {
@@ -1170,7 +1325,25 @@ const SPEC = {
       "fill": "heat-text",
       "show": "f>0"
      }
+    ],
+    "drag": [
+     {
+      "input": "x",
+      "axis": "x",
+      "p0": 66,
+      "p1": 300,
+      "hx": "(40+26*(x))",
+      "hy": "(175-1.1*(P))"
+     }
     ]
+   },
+   "defi": {
+    "text": "Fais payer exactement {cible} DH",
+    "output": "P",
+    "cible": "pick 30 45 60",
+    "tol": 0,
+    "time": 20,
+    "rounds": 3
    }
   },
   "missions": [

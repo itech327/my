@@ -726,8 +726,12 @@ var FikraSpec = (function () {
     if (typeof document === 'undefined') return '';
     return SCENE_CSS + `<div class="fstory" tabindex="0" aria-label="Histoire en ${st.length} images, glisse pour avancer">` + st.map((p, i) => {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
-      return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${esc(p.ar)}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
+      return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +768,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -804,8 +808,8 @@ const SPEC = {
   "title": "Qui a mangé le plus ?",
   "text": "Deux msemen identiques. Adam coupe le sien en 4 et mange 2 parts.\nNora coupe le sien en 8 et mange 4 parts.\nNora dit : « J'ai mangé plus, j'ai 4 parts ! »",
   "ar": "مسمنتان متماثلتان. آدم قطع مسمنته إلى 4 وأكل جزأين.\nنورة قطعت مسمنتها إلى 8 وأكلت 4 أجزاء.\nقالت نورة: «أكلت أكثر، عندي 4 أجزاء!»",
-  "audio": "audio/maths-1ac-fractions-egales-question.mp3",
-  "audioText": "جوج مسمنات بحال بحال. آدم قطّع ديالو على ربعة وكلا جوج الطروف. ونورة قطعات ديالها على تمنية وكلات ربعة الطروف. نورة قالت: أنا كليت كتر، حيت عندي ربعة الطروف! واش عندها الحق؟ دير التوقع ديالك.",
+  "audio": "audio/maths-1ac-fractions-egales-histoire.mp3",
+  "audioText": "جوج مسمنات بحال بحال. آدم قطع ديالو على ربعة وكلا جوج. ونورة قطعات ديالها على تمنية وكلات ربعة. نورة كتقول: أنا كليت كثر. واش عندها الحق؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -946,7 +950,199 @@ const SPEC = {
      "size": 12
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "circle",
+       "cx": 100,
+       "cy": 85,
+       "r": 50,
+       "fill": "sand",
+       "stroke": "brown"
+      },
+      {
+       "type": "line",
+       "x1": 50,
+       "y1": 85,
+       "x2": 150,
+       "y2": 85,
+       "stroke": "brown",
+       "sw": 2
+      },
+      {
+       "type": "line",
+       "x1": 100,
+       "y1": 35,
+       "x2": 100,
+       "y2": 135,
+       "stroke": "brown",
+       "sw": 2
+      },
+      {
+       "type": "arc",
+       "cx": 100,
+       "cy": 85,
+       "r": 50,
+       "a1": 90,
+       "a2": 270,
+       "fill": "white",
+       "op": 0.7,
+       "stroke": "none",
+       "fx": "appear"
+      },
+      {
+       "type": "text",
+       "x": 100,
+       "y": 160,
+       "text": "Adam : 2 sur 4",
+       "size": 12
+      }
+     ]
+    },
+    "text": "Adam coupe son msemen en 4 et mange 2 parts.",
+    "ar": "آدم يقسم مسمنته إلى 4 ويأكل جزأين."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "circle",
+       "cx": 230,
+       "cy": 85,
+       "r": 50,
+       "fill": "sand",
+       "stroke": "brown"
+      },
+      {
+       "type": "line",
+       "x1": 230,
+       "y1": 85,
+       "x2": 280.0,
+       "y2": 85.0,
+       "stroke": "brown",
+       "sw": 2
+      },
+      {
+       "type": "line",
+       "x1": 230,
+       "y1": 85,
+       "x2": 265.3553390593274,
+       "y2": 49.64466094067263,
+       "stroke": "brown",
+       "sw": 2
+      },
+      {
+       "type": "line",
+       "x1": 230,
+       "y1": 85,
+       "x2": 230.0,
+       "y2": 35.0,
+       "stroke": "brown",
+       "sw": 2
+      },
+      {
+       "type": "line",
+       "x1": 230,
+       "y1": 85,
+       "x2": 194.64466094067262,
+       "y2": 49.64466094067262,
+       "stroke": "brown",
+       "sw": 2
+      },
+      {
+       "type": "line",
+       "x1": 230,
+       "y1": 85,
+       "x2": 180.0,
+       "y2": 85.0,
+       "stroke": "brown",
+       "sw": 2
+      },
+      {
+       "type": "line",
+       "x1": 230,
+       "y1": 85,
+       "x2": 194.64466094067262,
+       "y2": 120.35533905932738,
+       "stroke": "brown",
+       "sw": 2
+      },
+      {
+       "type": "line",
+       "x1": 230,
+       "y1": 85,
+       "x2": 230.0,
+       "y2": 135.0,
+       "stroke": "brown",
+       "sw": 2
+      },
+      {
+       "type": "line",
+       "x1": 230,
+       "y1": 85,
+       "x2": 265.3553390593274,
+       "y2": 120.35533905932738,
+       "stroke": "brown",
+       "sw": 2
+      },
+      {
+       "type": "arc",
+       "cx": 230,
+       "cy": 85,
+       "r": 50,
+       "a1": 90,
+       "a2": 270,
+       "fill": "white",
+       "op": 0.7,
+       "stroke": "none",
+       "fx": "appear"
+      },
+      {
+       "type": "text",
+       "x": 230,
+       "y": 160,
+       "text": "Nora : 4 sur 8",
+       "size": 12
+      }
+     ]
+    },
+    "text": "Nora coupe le sien en 8 et mange 4 parts.",
+    "ar": "نورة تقسم مسمنتها إلى 8 وتأكل 4 أجزاء."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "text",
+       "x": 165,
+       "y": 70,
+       "text": "« J'ai mangé plus, 4 c'est plus que 2 ! »",
+       "size": 13,
+       "bold": true
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 115,
+       "text": "A-t-elle raison ?",
+       "size": 14,
+       "fx": "pulse"
+      }
+     ]
+    },
+    "text": "Nora dit : « J'ai mangé plus ! » A-t-elle raison ?",
+    "ar": "تقول نورة: «أكلت أكثر!» هل هي محقة؟"
+   }
+  ]
  },
  "predict": [
   {
@@ -1157,6 +1353,14 @@ const SPEC = {
       "bold": true
      }
     ]
+   },
+   "defi": {
+    "text": "Mange exactement {cible} % de la tablette",
+    "output": "part",
+    "cible": "pick 25 50 75",
+    "tol": 0.5,
+    "time": 20,
+    "rounds": 3
    }
   },
   "missions": [

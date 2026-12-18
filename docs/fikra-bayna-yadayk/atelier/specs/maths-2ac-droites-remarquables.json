@@ -55,8 +55,8 @@
   "title": "Un puits pour trois villages",
   "text": "Trois villages A, B et C veulent creuser un seul puits.\nIl doit être à la même distance des trois villages. Où faut-il le creuser ?",
   "ar": "ثلاث قرى A وB وC تريد حفر بئر واحدة.\nيجب أن تكون على نفس المسافة من القرى الثلاث. أين نحفرها؟",
-  "audio": "audio/maths-2ac-droites-remarquables-question.mp3",
-  "audioText": "عندنا تلات قرى، آ وبي وسي. بغاو يحفرو بئر واحد، يكون بعيد على القرى التلاتة بنفس المسافة. فين خاصنا نحفرو هاد البئر؟ دير التوقع ديالك.",
+  "audio": "audio/maths-2ac-droites-remarquables-histoire.mp3",
+  "audioText": "تلاتة ديال الدواور بغاو يحفرو بير واحد، ويكون على نفس المسافة من التلاتة. فين خاصهم يحفروه؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -162,7 +162,182 @@
      "size": 12
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 48,
+       "y": 120,
+       "w": 24,
+       "h": 16,
+       "fill": "sand",
+       "stroke": "brown",
+       "fx": "appear"
+      },
+      {
+       "type": "poly",
+       "points": [
+        [
+         46,
+         120
+        ],
+        [
+         60,
+         108
+        ],
+        [
+         74,
+         120
+        ]
+       ],
+       "fill": "red",
+       "op": 0.7
+      },
+      {
+       "type": "rect",
+       "x": 238,
+       "y": 125,
+       "w": 24,
+       "h": 16,
+       "fill": "sand",
+       "stroke": "brown",
+       "fx": "appear"
+      },
+      {
+       "type": "poly",
+       "points": [
+        [
+         236,
+         125
+        ],
+        [
+         250,
+         113
+        ],
+        [
+         264,
+         125
+        ]
+       ],
+       "fill": "red",
+       "op": 0.7
+      },
+      {
+       "type": "rect",
+       "x": 158,
+       "y": 30,
+       "w": 24,
+       "h": 16,
+       "fill": "sand",
+       "stroke": "brown",
+       "fx": "appear"
+      },
+      {
+       "type": "poly",
+       "points": [
+        [
+         156,
+         30
+        ],
+        [
+         170,
+         18
+        ],
+        [
+         184,
+         30
+        ]
+       ],
+       "fill": "red",
+       "op": 0.7
+      }
+     ]
+    },
+    "text": "Trois villages veulent creuser un seul puits.",
+    "ar": "ثلاث قرى تريد حفر بئر واحدة."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "circle",
+       "cx": 160,
+       "cy": 95,
+       "r": 12,
+       "fill": "water",
+       "stroke": "blue",
+       "sw": 2,
+       "fx": "pulse"
+      },
+      {
+       "type": "line",
+       "x1": 160,
+       "y1": 95,
+       "x2": 60,
+       "y2": 130,
+       "stroke": "soft",
+       "dash": true
+      },
+      {
+       "type": "line",
+       "x1": 160,
+       "y1": 95,
+       "x2": 250,
+       "y2": 135,
+       "stroke": "soft",
+       "dash": true
+      },
+      {
+       "type": "line",
+       "x1": 160,
+       "y1": 95,
+       "x2": 170,
+       "y2": 40,
+       "stroke": "soft",
+       "dash": true
+      }
+     ]
+    },
+    "text": "Il doit être à la même distance des trois villages.",
+    "ar": "يجب أن تكون على المسافة نفسها من القرى الثلاث."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "circle",
+       "cx": 160,
+       "cy": 95,
+       "r": 62,
+       "fill": "none",
+       "stroke": "blue",
+       "sw": 2,
+       "dash": true,
+       "fx": "spin"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 165,
+       "text": "Où le creuser ?",
+       "size": 14,
+       "bold": true
+      }
+     ]
+    },
+    "text": "Où faut-il le creuser ?",
+    "ar": "أين يجب حفرها؟"
+   }
+  ]
  },
  "predict": [
   {
@@ -215,7 +390,8 @@
      "min": 4,
      "max": 12,
      "step": 1,
-     "value": 8
+     "value": 8,
+     "ar": "موضع B (b)"
     },
     {
      "id": "p",
@@ -224,7 +400,8 @@
      "min": 0,
      "max": 12,
      "step": 1,
-     "value": 3
+     "value": 3,
+     "ar": "أفصول C (p)"
     },
     {
      "id": "q",
@@ -233,7 +410,8 @@
      "min": 2,
      "max": 8,
      "step": 1,
-     "value": 5
+     "value": 5,
+     "ar": "ارتفاع C (q)"
     }
    ],
    "outputs": [
@@ -242,52 +420,60 @@
      "label": "Hauteur du puits au-dessus de (AB)",
      "unit": "km",
      "expr": "(p*p+q*q-b*p)/(2*q)",
-     "digits": 2
+     "digits": 2,
+     "ar": "بُعد البئر عن (AB)"
     },
     {
      "id": "OA",
      "label": "Distance OA",
      "unit": "km",
      "expr": "sqrt((b/2)*(b/2)+y0*y0)",
-     "digits": 2
+     "digits": 2,
+     "ar": "المسافة OA"
     },
     {
      "id": "OB",
      "label": "Distance OB",
      "unit": "km",
      "expr": "sqrt((b-b/2)*(b-b/2)+(0-y0)*(0-y0))",
-     "digits": 2
+     "digits": 2,
+     "ar": "المسافة OB"
     },
     {
      "id": "OC",
      "label": "Distance OC",
      "unit": "km",
      "expr": "sqrt((p-b/2)*(p-b/2)+(q-y0)*(q-y0))",
-     "digits": 2
+     "digits": 2,
+     "ar": "المسافة OC"
     },
     {
-     "id": "s",
-     "label": "Produit scalaire CA·CB (négatif : angle C obtus)",
-     "unit": "",
-     "expr": "p*(p-b)+q*q",
-     "digits": 0
+     "id": "Cg",
+     "label": "Angle en C",
+     "unit": "°",
+     "expr": "acosd((p*(p-b)+q*q)/(sqrt(p*p+q*q)*sqrt((p-b)*(p-b)+q*q)))",
+     "digits": 1,
+     "ar": "الزاوية في C"
     }
    ],
    "bars": [
     {
      "id": "OA",
      "label": "OA",
-     "max": 30
+     "max": 30,
+     "ar": "OA"
     },
     {
      "id": "OB",
      "label": "OB",
-     "max": 30
+     "max": 30,
+     "ar": "OB"
     },
     {
      "id": "OC",
      "label": "OC",
-     "max": 30
+     "max": 30,
+     "ar": "OC"
     }
    ],
    "scene": {
@@ -419,6 +605,24 @@
       "size": 12,
       "bold": true
      }
+    ],
+    "drag": [
+     {
+      "input": "p",
+      "axis": "x",
+      "p0": 70,
+      "p1": 262,
+      "hx": "70+16*p",
+      "hy": "170-16*q"
+     },
+     {
+      "input": "q",
+      "axis": "y",
+      "p0": 138,
+      "p1": 42,
+      "hx": "70+16*p",
+      "hy": "170-16*q"
+     }
     ]
    }
   },
@@ -433,26 +637,31 @@
      6
     ],
     "when": "b == 8 && q == 5",
-    "text": "Garde b = 8 et q = 5.\nMets p = 2, 4 puis 6 : les trois distances sont-elles toujours égales ?"
+    "text": "Garde b = 8 et q = 5.\nMets p = 2, 4 puis 6 : les trois distances sont-elles toujours égales ?",
+    "ar": "احتفظ بـ b = 8 و q = 5.\nضع p = 2 ثم 4 ثم 6: هل المسافات الثلاث متساوية دائماً؟"
    },
    {
     "id": "obtus",
     "type": "condition",
-    "expr": "s < 0",
-    "text": "Rends l'angle en C obtus.\nOù passe le puits quand CA·CB devient négatif ?"
+    "expr": "Cg > 90.5",
+    "text": "Rends l'angle en C obtus (plus de 90°).\nOù passe le puits ?",
+    "ar": "اجعل الزاوية في C منفرجة (أكبر من 90°).\nأين يقع البئر؟"
    },
    {
     "id": "defi",
     "type": "condition",
-    "expr": "s == 0 && y0 == 0",
-    "text": "Défi : trouve un triangle rectangle en C.\nOù est alors le puits ?"
+    "expr": "abs(Cg-90) < 0.01 && abs(y0) < 0.001",
+    "text": "Défi : trouve un triangle rectangle en C.\nOù est alors le puits ?",
+    "ar": "تحدٍّ: جد مثلثاً قائم الزاوية في C.\nأين يقع البئر حينئذ؟"
    }
   ],
   "required": [
    "egale",
    "obtus"
   ],
-  "note": "Les distances sont recalculées à chaque mouvement."
+  "note": "Les distances sont recalculées à chaque mouvement.",
+  "titleAr": "ثلاث قرى وبئر واحد",
+  "introAr": "A في (0 ; 0) و B في (b ; 0). القرية C في (p ; q). البئر O على نفس المسافة من A و B و C."
  },
  "rule": {
   "blocks": [
@@ -511,7 +720,8 @@
       "d/2",
       "moitie_cote"
      ]
-    ]
+    ],
+    "ar": "النقطة M على واسط [AB].\nAB = {d:0} km و MA = {m:0} km. احسب MB بـ km."
    },
    {
     "label": "Niveau 2",
@@ -542,7 +752,8 @@
       "(h*h+k*k)/(2*h)",
       "rayon_pour_distance"
      ]
-    ]
+    ],
+    "ar": "في معلم بالكيلومتر، A(0 ; 0) و B({w:0} ; 0) و C({k:0} ; {h:0}).\nبئر على نفس المسافة من القرى الثلاث. ما بُعده عن الطريق (AB)، مقرّباً إلى جزء من مائة؟"
    },
    {
     "label": "Niveau 3",
@@ -573,7 +784,8 @@
       "(h*h-k*k)/(2*h)",
       "distance_pour_rayon"
      ]
-    ]
+    ],
+    "ar": "في معلم بالكيلومتر، A(0 ; 0) و B({w:0} ; 0) و C({k:0} ; {h:0}).\nبئر على نفس المسافة من القرى الثلاث. ما شعاع الدائرة المحيطة، مقرّباً إلى جزء من مائة؟"
    }
   ]
  },

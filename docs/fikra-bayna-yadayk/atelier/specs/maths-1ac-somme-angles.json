@@ -35,8 +35,8 @@
   "title": "Déchirer les coins",
   "text": "Dessine un triangle sur une feuille, déchire ses trois coins et pose-les côte à côte, pointes réunies. Les trois angles forment une ligne droite.\nCela marche pour tous les triangles ? Fais ton pronostic.",
   "ar": "ارسم مثلثا على ورقة ومزّق زواياه الثلاث وضعها متجاورة ورؤوسها ملتقية، فتشكل خطا مستقيما.\nهل ينجح هذا مع كل المثلثات؟ ضع توقعك.",
-  "audio": "audio/maths-1ac-somme-angles-question.mp3",
-  "audioText": "رسم مثلث على ورقة، وقطع الزوايا التلاتة، وحطهم حدا بعضياتهم، وغادي تلقاهم كيوليو خط مستقيم. واش هادشي كيوقع مع كاع المثلثات؟ دير التوقع ديالك.",
+  "audio": "audio/maths-1ac-somme-angles-histoire.mp3",
+  "audioText": "رسم مثلث فورقة، قطّع الزوايا التلاتة ديالو، وحطهم حدا بعضياتهم والروس مجموعين. شنو كيشكلو؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -144,7 +144,144 @@
      "bold": true
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "poly",
+       "points": [
+        [
+         60,
+         140
+        ],
+        [
+         260,
+         140
+        ],
+        [
+         150,
+         30
+        ]
+       ],
+       "fill": "sand",
+       "stroke": "ink",
+       "sw": 2,
+       "fx": "appear"
+      }
+     ]
+    },
+    "text": "Dessine un triangle sur une feuille.",
+    "ar": "ارسم مثلثا على ورقة."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "arc",
+       "cx": 60,
+       "cy": 150,
+       "r": 30,
+       "a1": 0,
+       "a2": 48,
+       "fill": "red",
+       "op": 0.7,
+       "stroke": "none",
+       "fx": "float"
+      },
+      {
+       "type": "arc",
+       "cx": 260,
+       "cy": 150,
+       "r": 30,
+       "a1": 132,
+       "a2": 180,
+       "fill": "blue",
+       "op": 0.7,
+       "stroke": "none",
+       "fx": "float",
+       "delay": 0.3
+      },
+      {
+       "type": "arc",
+       "cx": 165,
+       "cy": 40,
+       "r": 30,
+       "a1": 228,
+       "a2": 312,
+       "fill": "leaf",
+       "op": 0.8,
+       "stroke": "none",
+       "fx": "float",
+       "delay": 0.6
+      }
+     ]
+    },
+    "text": "Déchire ses trois coins.",
+    "ar": "مزّق زواياه الثلاث."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "arc",
+       "cx": 165,
+       "cy": 140,
+       "r": 60,
+       "a1": 0,
+       "a2": 48,
+       "fill": "red",
+       "op": 0.7,
+       "stroke": "none",
+       "fx": "appear"
+      },
+      {
+       "type": "arc",
+       "cx": 165,
+       "cy": 140,
+       "r": 60,
+       "a1": 48,
+       "a2": 132,
+       "fill": "leaf",
+       "op": 0.8,
+       "stroke": "none",
+       "fx": "appear",
+       "delay": 0.3
+      },
+      {
+       "type": "arc",
+       "cx": 165,
+       "cy": 140,
+       "r": 60,
+       "a1": 132,
+       "a2": 180,
+       "fill": "blue",
+       "op": 0.7,
+       "stroke": "none",
+       "fx": "appear",
+       "delay": 0.6
+      },
+      {
+       "type": "line",
+       "x1": 90,
+       "y1": 140,
+       "x2": 240,
+       "y2": 140,
+       "stroke": "ink"
+      }
+     ]
+    },
+    "text": "Pose-les côte à côte, pointes réunies. Que forment-ils ?",
+    "ar": "ضعها جنبا إلى جنب والرؤوس مجتمعة. ماذا تشكّل؟"
+   }
+  ]
  },
  "predict": [
   {
@@ -212,19 +349,22 @@
     "id": "grand",
     "type": "condition",
     "expr": "a == 10 && b == 10",
-    "text": "Fais un grand triangle (a = 10 et b = 10) : lis la somme des angles."
+    "text": "Fais un grand triangle (a = 10 et b = 10) : lis la somme des angles.",
+    "ar": "ارسم مثلثاً كبيراً (a = 10 و b = 10): اقرأ مجموع الزوايا."
    },
    {
     "id": "petit",
     "type": "condition",
     "expr": "a == 3 && b == 3",
-    "text": "Fais un petit triangle (a = 3 et b = 3) :\nla somme a-t-elle changé ?"
+    "text": "Fais un petit triangle (a = 3 et b = 3) :\nla somme a-t-elle changé ?",
+    "ar": "ارسم مثلثاً صغيراً (a = 3 و b = 3):\nهل تغيّر المجموع؟"
    },
    {
     "id": "obtus",
     "type": "condition",
     "expr": "C > 90",
-    "text": "Mets l'angle C au-dessus de 90° :\nla somme change-t-elle ?"
+    "text": "Mets l'angle C au-dessus de 90° :\nla somme change-t-elle ?",
+    "ar": "اجعل الزاوية C أكبر من 90°:\nهل يتغير المجموع؟"
    }
   ],
   "required": [
@@ -232,7 +372,9 @@
    "petit",
    "obtus"
   ],
-  "note": "Les angles A et B sont recalculés à chaque mouvement à partir des longueurs."
+  "note": "Les angles A et B sont recalculés à chaque mouvement à partir des longueurs.",
+  "titleAr": "المثلث الذي يتغير",
+  "introAr": "غيّر الضلعين a و b ثم الزاوية في C. انظر إلى الزوايا الثلاث ومجموعها."
  },
  "rule": {
   "blocks": [
@@ -292,7 +434,8 @@
       "180-A",
       "un_seul"
      ]
-    ]
+    ],
+    "ar": "في مثلث ABC، A = {A:0}° و B = {B:0}°.\nاحسب الزاوية C."
    },
    {
     "label": "Niveau 2",
@@ -315,7 +458,8 @@
       "90",
       "droit_seul"
      ]
-    ]
+    ],
+    "ar": "ABC مثلث قائم الزاوية في A و B = {B:0}°.\nاحسب الزاوية C."
    },
    {
     "label": "Niveau 3",
@@ -338,7 +482,8 @@
       "A/2",
       "moitie"
      ]
-    ]
+    ],
+    "ar": "ABC مثلث متساوي الساقين رأسه الأساسي A و A = {A:0}°.\nاحسب الزاوية B."
    }
   ]
  },

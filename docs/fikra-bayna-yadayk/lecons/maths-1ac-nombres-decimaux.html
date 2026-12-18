@@ -726,8 +726,12 @@ var FikraSpec = (function () {
     if (typeof document === 'undefined') return '';
     return SCENE_CSS + `<div class="fstory" tabindex="0" aria-label="Histoire en ${st.length} images, glisse pour avancer">` + st.map((p, i) => {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
-      return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${esc(p.ar)}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
+      return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +768,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -804,8 +808,8 @@ const SPEC = {
   "title": "Le saut le plus long",
   "text": "Au saut en longueur, Yasmine saute 3,5 m et Hiba saute 3,45 m.\nHiba crie : « J'ai gagné, 45 c'est plus que 5 ! »\nA-t-elle raison ?",
   "ar": "في القفز الطويل، قفزت ياسمين 3,5 m وقفزت هبة 3,45 m.\nصاحت هبة: «ربحت، 45 أكبر من 5!»\nهل هي محقة؟",
-  "audio": "audio/maths-1ac-nombres-decimaux-question.mp3",
-  "audioText": "فالقفز الطويل، ياسمين قفزات تلاتة متر ونص، وهبة قفزات تلاتة فاصلة خمسة وأربعين. هبة غوّتات: ربحت، حيت خمسة وأربعين كبر من خمسة! واش عندها الحق؟ دير التوقع ديالك.",
+  "audio": "audio/maths-1ac-nombres-decimaux-histoire.mp3",
+  "audioText": "فالقفز الطويل، ياسمين قفزات تلاتة متر ونص، وهبة قفزات تلاتة متر وخمسة وربعين. هبة كتغوّت: ربحت، خمسة وربعين كثر من خمسة! واش عندها الحق؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -888,7 +892,137 @@ const SPEC = {
      "size": 12
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 0,
+       "y": 120,
+       "w": 330,
+       "h": 30,
+       "fill": "sand",
+       "op": 0.6,
+       "stroke": "none"
+      },
+      {
+       "type": "poly",
+       "points": [
+        [
+         30,
+         120
+        ],
+        [
+         110,
+         50
+        ],
+        [
+         200,
+         120
+        ]
+       ],
+       "fill": "none",
+       "open": true,
+       "stroke": "blue",
+       "sw": 2.5,
+       "dash": true,
+       "fx": "appear"
+      },
+      {
+       "type": "text",
+       "x": 200,
+       "y": 145,
+       "text": "3,5 m",
+       "size": 13,
+       "bold": true
+      }
+     ]
+    },
+    "text": "Au saut en longueur, Yasmine saute 3,5 m.",
+    "ar": "في القفز الطويل، تقفز ياسمين 3,5 m."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 0,
+       "y": 120,
+       "w": 330,
+       "h": 30,
+       "fill": "sand",
+       "op": 0.6,
+       "stroke": "none"
+      },
+      {
+       "type": "poly",
+       "points": [
+        [
+         30,
+         120
+        ],
+        [
+         110,
+         55
+        ],
+        [
+         195,
+         120
+        ]
+       ],
+       "fill": "none",
+       "open": true,
+       "stroke": "orange",
+       "sw": 2.5,
+       "dash": true,
+       "fx": "appear"
+      },
+      {
+       "type": "text",
+       "x": 195,
+       "y": 145,
+       "text": "3,45 m",
+       "size": 13,
+       "bold": true
+      }
+     ]
+    },
+    "text": "Hiba saute 3,45 m.",
+    "ar": "هبة تقفز 3,45 m."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "text",
+       "x": 165,
+       "y": 70,
+       "text": "« 45, c'est plus que 5 ! »",
+       "size": 15,
+       "bold": true
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 115,
+       "text": "Qui a gagné ?",
+       "size": 14,
+       "fx": "pulse"
+      }
+     ]
+    },
+    "text": "Hiba crie : « J'ai gagné, 45 c'est plus que 5 ! » A-t-elle raison ?",
+    "ar": "تصرخ هبة: «ربحت، 45 أكبر من 5!» هل هي محقة؟"
+   }
+  ]
  },
  "predict": [
   {
@@ -1100,7 +1234,8 @@ const SPEC = {
       "fill": "none",
       "open": true,
       "stroke": "blue",
-      "sw": 2.5
+      "sw": 2.5,
+      "show": "guess!=1"
      },
      {
       "type": "poly",
@@ -1121,21 +1256,24 @@ const SPEC = {
       "fill": "none",
       "open": true,
       "stroke": "orange",
-      "sw": 2.5
+      "sw": 2.5,
+      "show": "guess!=1"
      },
      {
       "type": "circle",
       "cx": "(20+28*(A))",
       "cy": 118,
       "r": 5,
-      "fill": "blue"
+      "fill": "blue",
+      "show": "guess!=1"
      },
      {
       "type": "circle",
       "cx": "(20+28*(B))",
       "cy": 118,
       "r": 5,
-      "fill": "orange"
+      "fill": "orange",
+      "show": "guess!=1"
      },
      {
       "type": "text",
@@ -1143,17 +1281,37 @@ const SPEC = {
       "y": 178,
       "text": "A : {A:2} m    B : {B:2} m",
       "size": 13,
-      "bold": true
+      "bold": true,
+      "show": "guess!=1"
      },
      {
       "type": "text",
       "x": 165,
       "y": 196,
-      "text": "Écart : {D:0} cm",
+      "text": "Écart : {D:2} m",
       "size": 11,
-      "fill": "soft"
+      "fill": "soft",
+      "show": "guess!=1"
      }
     ]
+   },
+   "guess": {
+    "text": "Où retombe Yasmine (saut A) sur la piste ?",
+    "axis": "x",
+    "truth": "(20+28*(A))",
+    "a": 100,
+    "b": 145,
+    "scale": 28,
+    "unit": "m",
+    "tol": 5
+   },
+   "defi": {
+    "text": "Fais gagner le saut A de {cible} m",
+    "output": "D",
+    "cible": "pick 0.05 0.15 0.4",
+    "tol": 0.001,
+    "time": 25,
+    "rounds": 3
    }
   },
   "missions": [

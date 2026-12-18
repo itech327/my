@@ -333,7 +333,7 @@
  ],
  "experiment": {
   "title": "Le banc d'optique",
-  "intro": "Une lentille convergente de distance focale f. Place l'objet à la distance d devant elle et regarde si une image se forme sur l'écran (1 = oui, 0 = non).",
+  "intro": "Une lentille convergente de distance focale f. Place l'objet à la distance d devant elle et regarde si une image se forme sur l'écran.",
   "widget": "curseurs",
   "params": {
    "inputs": [
@@ -344,7 +344,8 @@
      "min": 5,
      "max": 100,
      "step": 5,
-     "value": 60
+     "value": 60,
+     "ar": "المسافة جسم – عدسة"
     },
     {
      "id": "f",
@@ -353,7 +354,8 @@
      "min": 5,
      "max": 30,
      "step": 5,
-     "value": 20
+     "value": 20,
+     "ar": "المسافة البؤرية f"
     }
    ],
    "outputs": [
@@ -362,35 +364,48 @@
      "label": "Vergence C = 1 ÷ f",
      "unit": "δ",
      "expr": "100/f",
-     "digits": 1
+     "digits": 1,
+     "ar": "القوة C = 1 ÷ f"
     },
     {
      "id": "R",
      "label": "Image sur l'écran",
      "unit": "",
      "expr": "d>f",
-     "digits": 0
+     "digits": 0,
+     "labels": {
+      "0": "non",
+      "1": "oui"
+     },
+     "labelsAr": {
+      "0": "لا",
+      "1": "نعم"
+     },
+     "ar": "صورة على الشاشة"
     },
     {
      "id": "Dp",
      "label": "Distance lentille – écran (APPRO)",
      "unit": "cm",
      "expr": "(d>f)*d*f/max(d-f,0.001)",
-     "digits": 1
+     "digits": 1,
+     "ar": "المسافة عدسة – شاشة (تعمّق)"
     },
     {
      "id": "G",
      "label": "Taille image ÷ taille objet",
      "unit": "",
      "expr": "Dp/d",
-     "digits": 2
+     "digits": 2,
+     "ar": "طول الصورة ÷ طول الجسم"
     }
    ],
    "bars": [
     {
      "id": "Dp",
      "label": "Écran",
-     "max": 220
+     "max": 220,
+     "ar": "الشاشة"
     }
    ],
    "scene": {
@@ -551,13 +566,15 @@
      100
     ],
     "when": "f == 20",
-    "text": "f = 20 cm : place l'objet à 40, 60 puis 100 cm.\nL'écran se rapproche-t-il du foyer ?"
+    "text": "f = 20 cm : place l'objet à 40, 60 puis 100 cm.\nL'écran se rapproche-t-il du foyer ?",
+    "ar": "f = 20 cm: ضع الجسم على 40 ثم 60 ثم 100 cm.\nهل تقترب الشاشة من البؤرة؟"
    },
    {
     "id": "loupe",
     "type": "condition",
     "expr": "d < f",
-    "text": "Approche l'objet plus près que le foyer.\nUne image se forme-t-elle encore sur l'écran ?"
+    "text": "Approche l'objet plus près que le foyer.\nUne image se forme-t-elle encore sur l'écran ?",
+    "ar": "قرّب الجسم أكثر من البؤرة.\nهل تتكون صورة على الشاشة دائماً؟"
    },
    {
     "id": "vergence",
@@ -568,14 +585,17 @@
      20,
      25
     ],
-    "text": "Compare les distances focales 10, 20 et 25 cm :\nquelle vergence pour chacune ?"
+    "text": "Compare les distances focales 10, 20 et 25 cm :\nquelle vergence pour chacune ?",
+    "ar": "قارن المسافات البؤرية 10 و 20 و 25 cm:\nما قوة كل عدسة؟"
    }
   ],
   "required": [
    "loin",
    "loupe"
   ],
-  "note": "Vergence C = 100 ÷ f (f en cm), et distance de l'image par la relation de conjugaison 1/d' = 1/f − 1/d (APPRO), recalculées à chaque mouvement."
+  "note": "Vergence C = 100 ÷ f (f en cm), et distance de l'image par la relation de conjugaison 1/d' = 1/f − 1/d (APPRO), recalculées à chaque mouvement.",
+  "titleAr": "المقعد البصري",
+  "introAr": "عدسة مجمّعة مسافتها البؤرية f. ضع الجسم على المسافة d أمامها ولاحظ هل تتكون صورة على الشاشة."
  },
  "rule": {
   "blocks": [
@@ -631,7 +651,8 @@
       "f/100",
       "vergence"
      ]
-    ]
+    ],
+    "ar": "المسافة البؤرية لعدسة {f:0} cm.\nاحسب قوتها بالديوبتري."
    },
    {
     "label": "Niveau 2",
@@ -654,7 +675,8 @@
       "c*100",
       "vergence"
      ]
-    ]
+    ],
+    "ar": "قوة مكبّرة {c:0} δ.\nعلى أي مسافة من الورقة يجب إمساكها لتركيز ضوء الشمس في البؤرة، بـ cm؟"
    },
    {
     "label": "Niveau 3 · APPRO",
@@ -681,7 +703,8 @@
       "1/f1+1/f2",
       "cm"
      ]
-    ]
+    ],
+    "ar": "نُلصق عدستين مجمّعتين مسافتاهما البؤريتان {f1:0} cm و {f2:0} cm.\nما قوة المجموعة بـ δ؟"
    }
   ]
  },

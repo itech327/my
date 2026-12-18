@@ -364,7 +364,8 @@
      "min": 100,
      "max": 500,
      "step": 50,
-     "value": 200
+     "value": 200,
+     "ar": "حجم الهواء تحت الناقوس"
     },
     {
      "id": "c",
@@ -373,7 +374,8 @@
      "min": 0,
      "max": 100,
      "step": 2,
-     "value": 0
+     "value": 0,
+     "ar": "ثنائي الأكسجين المستهلك"
     }
    ],
    "outputs": [
@@ -382,28 +384,32 @@
      "label": "Dioxygène au départ",
      "unit": "mL",
      "expr": "0.21*v",
-     "digits": 1
+     "digits": 1,
+     "ar": "ثنائي الأكسجين في البداية"
     },
     {
      "id": "reste",
      "label": "Dioxygène restant",
      "unit": "mL",
      "expr": "max(0, 0.21*v-c)",
-     "digits": 1
+     "digits": 1,
+     "ar": "ثنائي الأكسجين المتبقي"
     },
     {
      "id": "pc",
      "label": "Part de dioxygène dans l'air restant",
      "unit": "%",
      "expr": "max(0, 0.21*v-c)/(v-c)*100",
-     "digits": 1
+     "digits": 1,
+     "ar": "نسبة ثنائي الأكسجين في الهواء المتبقي"
     }
    ],
    "bars": [
     {
      "id": "pc",
      "label": "Part de dioxygène, échelle de 0 à 25 %",
-     "max": 25
+     "max": 25,
+     "ar": "نسبة ثنائي الأكسجين، سلم من 0 إلى 25 %"
     }
    ],
    "scene": {
@@ -526,26 +532,31 @@
     "id": "depart",
     "type": "condition",
     "expr": "c == 0",
-    "text": "Ne consomme rien (0 mL).\nQuelle part de dioxygène trouves-tu dans l'air ?"
+    "text": "Ne consomme rien (0 mL).\nQuelle part de dioxygène trouves-tu dans l'air ?",
+    "ar": "لا تستهلك شيئاً (0 mL).\nما نسبة ثنائي الأكسجين التي تجدها في الهواء؟"
    },
    {
     "id": "tout",
     "type": "condition",
     "expr": "abs(c - 0.21*v) < 1.1 && c > 0",
-    "text": "Règle la consommation pour qu'il ne reste presque plus de dioxygène.\nQuel pourcentage du volume d'air est-ce ?"
+    "text": "Règle la consommation pour qu'il ne reste presque plus de dioxygène.\nQuel pourcentage du volume d'air est-ce ?",
+    "ar": "اضبط الاستهلاك ليكاد لا يبقى ثنائي الأكسجين.\nكم يمثل ذلك من حجم الهواء بالنسبة المئوية؟"
    },
    {
     "id": "grand",
     "type": "condition",
     "expr": "v >= 400 && c >= 80",
-    "text": "Défi : une grande cloche (400 mL ou plus) et une consommation d'au moins 80 mL.\nIl reste du dioxygène ?"
+    "text": "Défi : une grande cloche (400 mL ou plus) et une consommation d'au moins 80 mL.\nIl reste du dioxygène ?",
+    "ar": "تحدٍّ: ناقوس كبير (400 mL أو أكثر) واستهلاك 80 mL على الأقل.\nهل يبقى ثنائي الأكسجين؟"
    }
   ],
   "required": [
    "depart",
    "tout"
   ],
-  "note": "Air : dioxygène 21 % et diazote 78 %. Dioxygène au départ = 0,21 × volume. Il reste (0,21 × V − consommé) dans (V − consommé) d'air. Modèle simplifié."
+  "note": "Air : dioxygène 21 % et diazote 78 %. Dioxygène au départ = 0,21 × volume. Il reste (0,21 × V − consommé) dans (V − consommé) d'air. Modèle simplifié.",
+  "titleAr": "الناقوس والشمعة",
+  "introAr": "اختر حجم الهواء تحت الناقوس وحجم ثنائي الأكسجين الذي تستهلكه الشمعة. تُحسب نسبة ثنائي الأكسجين المتبقية مع كل ضبط."
  },
  "rule": {
   "blocks": [
@@ -600,7 +611,8 @@
       "21*V",
       "pourcentage_non_divise"
      ]
-    ]
+    ],
+    "ar": "حجم هواء قاعة {V:0} m³.\nما حجم ثنائي الأكسجين (21 %)؟"
    },
    {
     "label": "Niveau 2",
@@ -627,7 +639,8 @@
       "o/0.78",
       "mauvais_pourcentage"
      ]
-    ]
+    ],
+    "ar": "قاعة تحتوي على {o:1} m³ من ثنائي الأكسجين.\nما حجم هواء القاعة؟"
    },
    {
     "label": "Niveau 3",
@@ -650,7 +663,8 @@
       "V",
       "tout_air_brule"
      ]
-    ]
+    ],
+    "ar": "تحت ناقوس يوجد {V:0} mL من الهواء. شمعة تستهلك كل ثنائي الأكسجين.\nبكم يرتفع الماء؟"
    }
   ]
  },

@@ -47,8 +47,8 @@
   "title": "Le compteur du taxi",
   "text": "Un taxi affiche 7 DH au départ, puis ajoute 3 DH par kilomètre. Une course de 4 km coûte 7 + 3 × 4 = 19 DH.\nUne course deux fois plus longue, 8 km, coûte-t-elle deux fois plus, 38 DH ?",
   "ar": "عداد طاكسي يبدأ بـ 7 دراهم ثم يضيف 3 دراهم لكل كيلومتر. رحلة 4 km تكلف 19 درهما.\nهل تكلف رحلة 8 km ضعف ذلك أي 38 درهما؟",
-  "audio": "audio/maths-3ac-fonction-affine-question.mp3",
-  "audioText": "الطاكسي كيبدا العداد ديالو بسبعة دراهم، ومن بعد كيزيد تلاتة دراهم فكل كيلومتر. ربعة كيلومتر كتجي بتسعطاش درهم. دابا إلا مشيتي جوج مرات كثر، يعني تمنية كيلومتر، واش غادي تخلص جوج مرات كثر، تمنية وتلاتين درهم؟ دير التوقع ديالك.",
+  "audio": "audio/maths-3ac-fonction-affine-histoire.mp3",
+  "audioText": "الطاكسي كيبدا بسبعة دراهم، ومن بعد كيزيد تلاتة دراهم على كل كيلومتر. ربعة كيلومتر بتسعطاش درهم. واش تمنية كيلومتر غادي تكون بالضعف؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -98,7 +98,127 @@
      "size": 12
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 90,
+       "y": 40,
+       "w": 150,
+       "h": 80,
+       "rx": 10,
+       "fill": "yellow",
+       "op": 0.7,
+       "stroke": "ink",
+       "fx": "appear"
+      },
+      {
+       "type": "rect",
+       "x": 110,
+       "y": 55,
+       "w": 110,
+       "h": 35,
+       "rx": 4,
+       "fill": "card",
+       "stroke": "ink"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 79,
+       "text": "7,00 DH",
+       "size": 14,
+       "bold": true
+      }
+     ]
+    },
+    "text": "Un taxi affiche 7 DH au départ.",
+    "ar": "سيارة أجرة تعرض 7 DH عند الانطلاق."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "text",
+       "x": 165,
+       "y": 70,
+       "text": "+ 3 DH par km",
+       "size": 18,
+       "bold": true,
+       "fx": "pulse"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 115,
+       "text": "4 km → 7 + 3 × 4 = 19 DH",
+       "size": 14
+      }
+     ]
+    },
+    "text": "Puis il ajoute 3 DH par kilomètre : 4 km coûtent 19 DH.",
+    "ar": "ثم يضيف 3 DH عن كل كيلومتر: 4 km بـ 19 DH."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "line",
+       "x1": 40,
+       "y1": 140,
+       "x2": 300,
+       "y2": 140,
+       "stroke": "ink"
+      },
+      {
+       "type": "line",
+       "x1": 40,
+       "y1": 140,
+       "x2": 40,
+       "y2": 20,
+       "stroke": "ink"
+      },
+      {
+       "type": "line",
+       "x1": 40,
+       "y1": 110,
+       "x2": 290,
+       "y2": 30,
+       "stroke": "blue",
+       "sw": 3,
+       "fx": "appear"
+      },
+      {
+       "type": "circle",
+       "cx": 40,
+       "cy": 110,
+       "r": 5,
+       "fill": "heat",
+       "fx": "pulse"
+      },
+      {
+       "type": "text",
+       "x": 70,
+       "y": 104,
+       "text": "7",
+       "size": 12,
+       "bold": true
+      }
+     ]
+    },
+    "text": "Une course de 8 km coûte-t-elle le double ? À quoi ressemble ce prix en dessin ?",
+    "ar": "هل ثمن 8 km هو الضعف؟ كيف يبدو هذا الثمن في رسم؟"
+   }
+  ]
  },
  "predict": [
   {
@@ -150,7 +270,8 @@
      "min": -3,
      "max": 3,
      "step": 0.5,
-     "value": 2
+     "value": 2,
+     "ar": "المعامل a"
     },
     {
      "id": "b",
@@ -158,7 +279,8 @@
      "min": -5,
      "max": 5,
      "step": 1,
-     "value": 3
+     "value": 3,
+     "ar": "الأرتوب عند الأصل b"
     },
     {
      "id": "x",
@@ -166,7 +288,8 @@
      "min": -5,
      "max": 5,
      "step": 1,
-     "value": 1
+     "value": 1,
+     "ar": "العدد x"
     }
    ],
    "outputs": [
@@ -174,13 +297,15 @@
      "id": "y",
      "label": "Image f(x)",
      "expr": "a*x+b",
-     "digits": 1
+     "digits": 1,
+     "ar": "الصورة f(x)"
     },
     {
      "id": "f0",
      "label": "f(0)",
      "expr": "b",
-     "digits": 0
+     "digits": 0,
+     "ar": "f(0)"
     }
    ],
    "curve": {
@@ -206,25 +331,30 @@
      4
     ],
     "when": "a == 2 && b == 3",
-    "text": "Avec a = 2 et b = 3, mets x = 1, puis x = 2, puis x = 4.\nQuand x double, f(x) double-t-il ?"
+    "text": "Avec a = 2 et b = 3, mets x = 1, puis x = 2, puis x = 4.\nQuand x double, f(x) double-t-il ?",
+    "ar": "مع a = 2 و b = 3، ضع x = 1 ثم x = 2 ثم x = 4.\nحين يتضاعف x، هل يتضاعف f(x)؟"
    },
    {
     "id": "lineaire",
     "type": "condition",
     "expr": "b == 0",
-    "text": "Trouve le réglage de b qui fait passer la droite par l'origine."
+    "text": "Trouve le réglage de b qui fait passer la droite par l'origine.",
+    "ar": "جد قيمة b التي تجعل المستقيم يمر من الأصل."
    },
    {
     "id": "plate",
     "type": "condition",
     "expr": "a == 0",
-    "text": "Trouve le réglage de a qui rend la droite horizontale."
+    "text": "Trouve le réglage de a qui rend la droite horizontale.",
+    "ar": "جد قيمة a التي تجعل المستقيم أفقياً."
    }
   ],
   "required": [
    "double"
   ],
-  "note": "f(x) = a × x + b est recalculé à chaque mouvement. La droite coupe toujours l'axe des ordonnées au point (0 ; b)."
+  "note": "f(x) = a × x + b est recalculé à chaque mouvement. La droite coupe toujours l'axe des ordonnées au point (0 ; b).",
+  "titleAr": "المستقيم الذي ينزلق",
+  "introAr": "اضبط a و b، ثم حرّك x. النقطة هي (x ; f(x)) مع f(x) = ax + b."
  },
  "rule": {
   "blocks": [
@@ -288,7 +418,8 @@
       "a*(x+b)",
       "ordre"
      ]
-    ]
+    ],
+    "ar": "f(x) = {a:0}x + ({b:0}).\nاحسب f({x:0})."
    },
    {
     "label": "Antécédent",
@@ -323,7 +454,8 @@
       "y/a",
       "origine"
      ]
-    ]
+    ],
+    "ar": "f(x) = {a:0}x + ({b:0}).\nجد العدد x بحيث f(x) = {y:0}."
    },
    {
     "label": "Coefficient",
@@ -370,7 +502,8 @@
       "y2-y1",
       "divise"
      ]
-    ]
+    ],
+    "ar": "مستقيم دالة تآلفية يمر من ({x1:0} ; {y1:1}) و ({x2:0} ; {y2:1}).\nاحسب معاملها a."
    }
   ]
  },

@@ -419,7 +419,7 @@
  ],
  "experiment": {
   "title": "Le flacon sur la balance",
-  "intro": "Le flacon vide pèse 150 g. Choisis la masse de vinaigre et de bicarbonate, bouche ou non le flacon (0 = ouvert, 1 = bouché), et compare la masse avant et après la réaction.",
+  "intro": "Le flacon vide pèse 150 g. Choisis la masse de vinaigre et de bicarbonate, bouche ou non le flacon, et compare la masse avant et après la réaction.",
   "widget": "curseurs",
   "params": {
    "inputs": [
@@ -430,7 +430,8 @@
      "min": 50,
      "max": 200,
      "step": 25,
-     "value": 100
+     "value": 100,
+     "ar": "الخل"
     },
     {
      "id": "b",
@@ -439,7 +440,8 @@
      "min": 0,
      "max": 10,
      "step": 1,
-     "value": 2
+     "value": 2,
+     "ar": "البيكربونات"
     },
     {
      "id": "f",
@@ -448,7 +450,20 @@
      "min": 0,
      "max": 1,
      "step": 1,
-     "value": 0
+     "value": 0,
+     "choices": [
+      [
+       0,
+       "Flacon ouvert",
+       "قارورة مفتوحة"
+      ],
+      [
+       1,
+       "Flacon bouché",
+       "قارورة مسدودة"
+      ]
+     ],
+     "ar": "القارورة"
     }
    ],
    "outputs": [
@@ -457,28 +472,32 @@
      "label": "Masse avant",
      "unit": "g",
      "expr": "150+v+b",
-     "digits": 2
+     "digits": 2,
+     "ar": "الكتلة قبل"
     },
     {
      "id": "C",
      "label": "Gaz formé (dioxyde de carbone)",
      "unit": "g",
      "expr": "min(b*44/84,0.044*v)",
-     "digits": 2
+     "digits": 2,
+     "ar": "الغاز المتكون (ثنائي أكسيد الكربون)"
     },
     {
      "id": "P",
      "label": "Masse après",
      "unit": "g",
      "expr": "150+v+b-(1-f)*C",
-     "digits": 2
+     "digits": 2,
+     "ar": "الكتلة بعد"
     }
    ],
    "bars": [
     {
      "id": "C",
      "label": "Gaz formé, jusqu'à 6 g",
-     "max": 6
+     "max": 6,
+     "ar": "الغاز المتكون، حتى 6 g"
     }
    ],
    "scene": {
@@ -654,13 +673,15 @@
     "id": "ferme",
     "type": "condition",
     "expr": "f == 1 && b >= 4",
-    "text": "Flacon bouché, au moins 4 g de bicarbonate : compare la masse avant et après."
+    "text": "Flacon bouché, au moins 4 g de bicarbonate : compare la masse avant et après.",
+    "ar": "القارورة مسدودة، و4 g على الأقل من البيكربونات: قارن الكتلة قبل وبعد."
    },
    {
     "id": "ouvert",
     "type": "condition",
     "expr": "f == 0 && b >= 4",
-    "text": "Même mélange, flacon ouvert.\nDe combien la balance baisse-t-elle ?"
+    "text": "Même mélange, flacon ouvert.\nDe combien la balance baisse-t-elle ?",
+    "ar": "نفس الخليط، والقارورة مفتوحة.\nبكم ينقص الميزان؟"
    },
    {
     "id": "dose",
@@ -672,14 +693,17 @@
      6
     ],
     "when": "f == 0 && v == 100",
-    "text": "Flacon ouvert, 100 g de vinaigre : compare 2, 4 et 6 g de bicarbonate. Puis essaie 10 g."
+    "text": "Flacon ouvert, 100 g de vinaigre : compare 2, 4 et 6 g de bicarbonate. Puis essaie 10 g.",
+    "ar": "القارورة مفتوحة، و100 g من الخل: قارن 2 و4 و6 g من البيكربونات. ثم جرّب 10 g."
    }
   ],
   "required": [
    "ferme",
    "ouvert"
   ],
-  "note": "Modèle : 84 g de bicarbonate donnent 44 g de dioxyde de carbone ; 100 g de vinaigre à 6 % en libèrent au plus 4,4 g. Le premier réactif épuisé arrête la réaction (APPRO)."
+  "note": "Modèle : 84 g de bicarbonate donnent 44 g de dioxyde de carbone ; 100 g de vinaigre à 6 % en libèrent au plus 4,4 g. Le premier réactif épuisé arrête la réaction (APPRO).",
+  "titleAr": "القارورة على الميزان",
+  "introAr": "كتلة القارورة الفارغة 150 g. اختر كتلة الخل وكتلة البيكربونات، سُدّ القارورة أو اتركها مفتوحة، وقارن الكتلة قبل التفاعل وبعده."
  },
  "rule": {
   "blocks": [
@@ -739,7 +763,8 @@
       "fe-s",
       "soustraction"
      ]
-    ]
+    ],
+    "ar": "{fe:0} g من الحديد تتفاعل كلياً مع {s:0} g من الكبريت.\nما كتلة كبريتور الحديد المحصل عليها بـ g؟"
    },
    {
     "label": "Niveau 2",
@@ -766,7 +791,8 @@
       "ox",
       "gaz_rien"
      ]
-    ]
+    ],
+    "ar": "عند حرق {mg:1} g من المغنيزيوم في ثنائي الأكسجين، نحصل على {ox:1} g من أكسيد المغنيزيوم.\nما كتلة ثنائي الأكسجين المستهلكة بـ g؟"
    },
    {
     "label": "Niveau 3",
@@ -789,7 +815,8 @@
       "fe-3",
       "proportion"
      ]
-    ]
+    ],
+    "ar": "7 g من الحديد تتفاعل تماماً مع 4 g من الكبريت.\nما كتلة الكبريت اللازمة لـ {fe:0} g من الحديد بـ g؟"
    }
   ]
  },

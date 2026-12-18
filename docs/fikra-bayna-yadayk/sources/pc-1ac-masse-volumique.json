@@ -363,7 +363,8 @@
      "min": 10,
      "max": 600,
      "step": 10,
-     "value": 200
+     "value": 200,
+     "ar": "الكتلة"
     },
     {
      "id": "V",
@@ -372,7 +373,8 @@
      "min": 10,
      "max": 600,
      "step": 10,
-     "value": 100
+     "value": 100,
+     "ar": "الحجم"
     }
    ],
    "outputs": [
@@ -381,33 +383,38 @@
      "label": "Masse volumique ρ",
      "unit": "g/cm³",
      "expr": "m/V",
-     "digits": 2
+     "digits": 2,
+     "ar": "الكتلة الحجمية ρ"
     },
     {
      "id": "eau",
      "label": "Eau (référence)",
      "unit": "g/cm³",
      "expr": "1",
-     "digits": 2
+     "digits": 2,
+     "ar": "الماء (مرجع)"
     },
     {
      "id": "un",
      "label": "Masse d'un seul cm³",
      "unit": "g",
      "expr": "m/V",
-     "digits": 2
+     "digits": 2,
+     "ar": "كتلة 1 cm³ واحد"
     }
    ],
    "bars": [
     {
      "id": "rho",
      "label": "ρ de l'objet, jusqu'à 10 g/cm³",
-     "max": 10
+     "max": 10,
+     "ar": "ρ الجسم، حتى 10 g/cm³"
     },
     {
      "id": "eau",
      "label": "ρ de l'eau",
-     "max": 10
+     "max": 10,
+     "ar": "ρ الماء"
     }
    ],
    "scene": {
@@ -519,26 +526,31 @@
      200
     ],
     "when": "m == 200",
-    "text": "Garde m = 200 g et mets V = 50, puis 100, puis 200 cm³.\nQue devient la masse volumique quand le volume double ?"
+    "text": "Garde m = 200 g et mets V = 50, puis 100, puis 200 cm³.\nQue devient la masse volumique quand le volume double ?",
+    "ar": "احتفظ بـ m = 200 g وضع V = 50 ثم 100 ثم 200 cm³.\nماذا يحدث للكتلة الحجمية حين يتضاعف الحجم؟"
    },
    {
     "id": "eau",
     "type": "condition",
     "expr": "m == V && m >= 200",
-    "text": "Règle un objet de 200 g ou plus qui a exactement la masse volumique de l'eau."
+    "text": "Règle un objet de 200 g ou plus qui a exactement la masse volumique de l'eau.",
+    "ar": "اضبط جسماً كتلته 200 g أو أكثر وله تماماً الكتلة الحجمية للماء."
    },
    {
     "id": "fer",
     "type": "condition",
     "expr": "m/V >= 7.8 && m/V <= 8",
-    "text": "Règle un objet aussi dense que le fer (environ 7,9 g/cm³)."
+    "text": "Règle un objet aussi dense que le fer (environ 7,9 g/cm³).",
+    "ar": "اضبط جسماً كثافته مثل الحديد (حوالي 7,9 g/cm³)."
    }
   ],
   "required": [
    "double",
    "eau"
   ],
-  "note": "ρ = m ÷ V est recalculé à chaque mouvement. Quelques valeurs : liège 0,25 · bois de pin 0,5 · huile 0,92 · eau 1 · aluminium 2,7 · fer 7,9 g/cm³."
+  "note": "ρ = m ÷ V est recalculé à chaque mouvement. Quelques valeurs : liège 0,25 · bois de pin 0,5 · huile 0,92 · eau 1 · aluminium 2,7 · fer 7,9 g/cm³.",
+  "titleAr": "الميزان والمخبار",
+  "introAr": "اختر كتلة جسم (موزونة بالميزان) وحجمه (مقاس بالمخبار المدرج). تُحسب الكتلة الحجمية مع كل حركة وتُقارن بالكتلة الحجمية للماء."
  },
  "rule": {
   "blocks": [
@@ -602,7 +614,8 @@
       "m*V",
       "multiplie"
      ]
-    ]
+    ],
+    "ar": "جسم من فلز أو زجاج كتلته {m:0} g وحجمه {V:0} cm³.\nاحسب كتلته الحجمية بـ g/cm³."
    },
    {
     "label": "Niveau 2",
@@ -629,7 +642,8 @@
       "r/V",
       "multiplie"
      ]
-    ]
+    ],
+    "ar": "جسم كتلته الحجمية {r:1} g/cm³ وحجمه {V:0} cm³.\nاحسب كتلته بـ g."
    },
    {
     "label": "Niveau 3",
@@ -660,7 +674,8 @@
       "L*1000/m",
       "inverse"
      ]
-    ]
+    ],
+    "ar": "قارورة تحتوي على {L:1} L من سائل كتلته {m:0} g.\nاحسب الكتلة الحجمية للسائل بـ g/cm³."
    }
   ]
  },

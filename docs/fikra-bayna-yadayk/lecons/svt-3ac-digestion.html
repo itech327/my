@@ -726,8 +726,12 @@ var FikraSpec = (function () {
     if (typeof document === 'undefined') return '';
     return SCENE_CSS + `<div class="fstory" tabindex="0" aria-label="Histoire en ${st.length} images, glisse pour avancer">` + st.map((p, i) => {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
-      return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${esc(p.ar)}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
+      return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +768,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -824,8 +828,8 @@ const SPEC = {
   "title": "Le pain qui devient sucré",
   "text": "Garde un morceau de pain dans la bouche trois minutes sans l'avaler : il prend un goût sucré.\nD'où vient ce sucre ? Et pourquoi la viande ne devient-elle pas sucrée ?",
   "ar": "نترك قطعة خبز في الفم ثلاث دقائق فتصير حلوة.\nمن أين يأتي السكر؟ ولماذا لا يصير اللحم حلوا؟",
-  "audio": "audio/svt-3ac-digestion-question.mp3",
-  "audioText": "خلّي طرف ديال الخبز فالفم ديالك شي ثلاث دقايق بلا ما تبلعو. غادي تحس بيه ولّا حلو. منين جات هاد الحلاوة؟ وعلاش اللحم ما كيوليش حلو؟ دير التوقع ديالك.",
+  "audio": "audio/svt-3ac-digestion-histoire.mp3",
+  "audioText": "خلّي طرف ديال الخبز ففمك تلت دقايق بلا ما تبلعو. غادي يولّي حلو. منين جا هاد السكر؟ وعلاش اللحم ما كيوليش حلو؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -890,7 +894,146 @@ const SPEC = {
      "bold": true
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "ellipse",
+       "cx": 165,
+       "cy": 85,
+       "rx": 80,
+       "ry": 50,
+       "fill": "pink",
+       "op": 0.6
+      },
+      {
+       "type": "rect",
+       "x": 130,
+       "y": 65,
+       "w": 70,
+       "h": 38,
+       "rx": 12,
+       "fill": "sand",
+       "fx": "pulse"
+      }
+     ]
+    },
+    "text": "Garde un morceau de pain dans la bouche, trois minutes, sans l'avaler.",
+    "ar": "احتفظ بقطعة خبز في فمك ثلاث دقائق دون أن تبلعها."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "ellipse",
+       "cx": 165,
+       "cy": 85,
+       "rx": 80,
+       "ry": 50,
+       "fill": "pink",
+       "op": 0.6
+      },
+      {
+       "type": "rect",
+       "x": 140,
+       "y": 72,
+       "w": 50,
+       "h": 26,
+       "rx": 10,
+       "fill": "sand",
+       "op": 0.6
+      },
+      {
+       "type": "circle",
+       "cx": 130,
+       "cy": 120,
+       "r": 5,
+       "fill": "sky",
+       "stroke": "blue",
+       "fx": "float",
+       "delay": 0.0
+      },
+      {
+       "type": "circle",
+       "cx": 150,
+       "cy": 112,
+       "r": 5,
+       "fill": "sky",
+       "stroke": "blue",
+       "fx": "float",
+       "delay": 0.2
+      },
+      {
+       "type": "circle",
+       "cx": 170,
+       "cy": 104,
+       "r": 5,
+       "fill": "sky",
+       "stroke": "blue",
+       "fx": "float",
+       "delay": 0.4
+      },
+      {
+       "type": "circle",
+       "cx": 190,
+       "cy": 96,
+       "r": 5,
+       "fill": "sky",
+       "stroke": "blue",
+       "fx": "float",
+       "delay": 0.6000000000000001
+      },
+      {
+       "type": "text",
+       "x": 260,
+       "y": 40,
+       "text": "sucré !",
+       "size": 15,
+       "bold": true,
+       "fx": "appear",
+       "delay": 0.6
+      }
+     ]
+    },
+    "text": "Il prend un goût sucré. D'où vient ce sucre ?",
+    "ar": "يصير طعمه حلوا. من أين جاء هذا السكر؟"
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 110,
+       "y": 60,
+       "w": 110,
+       "h": 50,
+       "rx": 12,
+       "fill": "red",
+       "op": 0.6
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 140,
+       "text": "et la viande ?",
+       "size": 14,
+       "bold": true,
+       "fx": "pulse"
+      }
+     ]
+    },
+    "text": "Et pourquoi la viande, elle, ne devient-elle pas sucrée ?",
+    "ar": "ولماذا لا يصير اللحم حلوا؟"
+   }
+  ]
  },
  "predict": [
   {
