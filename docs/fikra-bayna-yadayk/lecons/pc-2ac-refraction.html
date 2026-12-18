@@ -102,14 +102,14 @@ footer{padding:20px 0 40px}
 
 <script>
 /* LESSON:BEGIN · built from a JSON spec by tools/build_spec.py. Edit the spec, not this block. */
-/* fikra-spec v1.5.3 (labels, choices, Arabic in the experiment and exercises) · turns a lesson SPEC (pure JSON, no code) into the LESSON object the engine expects.
+/* fikra-spec v1.6.1 (v1.6 + labels, choices, Arabic in the experiment and exercises) · turns a lesson SPEC (pure JSON, no code) into the LESSON object the engine expects.
    A SPEC can come from a teacher form or from an AI proposal: it never contains JavaScript or HTML.
    Every text is escaped, every formula goes through a small safe expression parser (no eval),
    and the experiment is one widget from a closed library. Exposes one global: FikraSpec. */
 var FikraSpec = (function () {
   'use strict';
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  /* Arabic line (v1.5.3): escaped, Latin runs isolated by the engine's iso() when it is there */
+  /* Arabic line (v1.6.1): escaped, Latin runs isolated by the engine's iso() when it is there */
   // same rule as the engine's iso(), kept here because the widget HTML is built before the engine script runs
   const isoS = t => { /* Latin runs go into an LTR isolate; works on escaped text, < and > included */
     const raw = String(t).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&'); let out = '', i = 0;
@@ -189,16 +189,12 @@ var FikraSpec = (function () {
      type: rect (x y w h rx) · circle (cx cy r) · ellipse (cx cy rx ry) · line / arrow (x1 y1 x2 y2) · poly (points [[x,y]…], closed)
            · text (x y text size anchor ar) · arc (cx cy r a1 a2 in degrees, sector) .
      Every number may be an expression of the sliders, the outputs, i (repeat index, or the name given in repeat.as) and t or sec (seconds, when anim is true; use sec when the lesson already has a value named t).
-<<<<<<< Updated upstream
      Colours are names from a closed list, never CSS. Texts are templates {x} or {x:1}, inserted as plain text.
      v1.6 · fx: pulse | float | spin | blink | drift | appear (CSS motion, off with reduced motion; best on hook and story pictures), delay (s).
      v1.6 · scene.drag = [ { input, axis: x|y, p0, p1, hx, hy } ]: the student drags a handle drawn at (hx, hy); the pointer position p0 → p1
             maps to the slider's min → max. params.guess = { text, axis, truth, a, b, scale, unit, tol, mission }: the student places a marker
             on the picture, then sees the truth (px expression). params.defi = { text, output, cible: 'int a b step' | 'pick …', tol, time, rounds }:
             a timed challenge. Names usable in the scene: defi (1 while a challenge runs), cible, guess (0 off, 1 placing, 2 revealed). */
-=======
-     Colours are names from a closed list, never CSS. Texts are templates {x} or {x:1}, inserted as plain text. */
->>>>>>> Stashed changes
   const COL = { ink: 'var(--ink)', soft: 'var(--soft)', line: 'var(--line)', card: 'var(--card)', bg: 'var(--bg)', blue: 'var(--blue)', ok: 'var(--ok)', bad: 'var(--bad)',
     glow: 'var(--glow)', heat: 'var(--heat)', 'glow-text': 'var(--glow-text)', 'heat-text': 'var(--heat-text)', none: 'none',
     red: '#e5484d', orange: '#f28c28', yellow: '#f5c400', green: '#30a46c', teal: '#12a594', sky: '#4cb5f5', indigo: '#5b5bd6', violet: '#8e4ec6',
@@ -208,11 +204,7 @@ var FikraSpec = (function () {
   const FX = ['pulse', 'float', 'spin', 'blink', 'drift', 'appear'];
   function sceneOf(sc, names) {
     if (!sc) return null;
-<<<<<<< Updated upstream
     const known = names.concat(['t', 'sec', 'i', 'j', 'k', 'defi', 'cible', 'guess']);
-=======
-    const known = names.concat(['t', 'sec', 'i', 'j', 'k']);
->>>>>>> Stashed changes
     const num = v => typeof v === 'number' ? () => v : compile(String(v), known);
     const items = (sc.items || []).map((it, k) => {
       const where = `scene.items[${k}]`;
@@ -345,7 +337,6 @@ var FikraSpec = (function () {
     return { ins, outs, names: names.concat(outs.map(o => o.id)), scene: !!SC, mount(root, api, missions) {
       const $ = s => root.querySelector(s);
       let host = null, last = null, t0 = performance.now();
-<<<<<<< Updated upstream
       const gst = { mode: 0, g: null, truth: 0 }, dst = { on: 0, cible: NaN, round: 0, score: 0, streak: 0, end: 0, timer: null };
       if (SC) { SC.gst = gst; host = document.createElement('div'); host.className = 'fscene-host'; root.prepend(host); }
       let ui = null;
@@ -397,10 +388,6 @@ var FikraSpec = (function () {
           const left = Math.max(0, (dst.end - performance.now()) / 1000); dst.streak++; dst.score += 10 + Math.ceil(left) + (dst.streak > 1 ? 5 : 0); dst.end = Infinity;
           msg(`<b style="color:var(--glow-text)">Touché !</b> +${10 + Math.ceil(left)}${dst.streak > 1 ? ' +5 série' : ''} · score <b>${dst.score}</b>`); setTimeout(() => dst.on && next(), 700); } });
         if (!SC) throw new Error('defi demande une scène'); }
-=======
-      if (SC) { host = document.createElement('div'); host.className = 'fscene-host'; root.prepend(host); }
-      const paint = env => { if (!host) return; last = env; const tm = SC.anim && !api.reduce ? (performance.now() - t0) / 1000 : 0, e = Object.assign({ t: tm, sec: tm }, env); host.replaceChildren(sceneSvg(SC, e, api.nf)); };
->>>>>>> Stashed changes
       if (SC && SC.anim && !api.reduce) { const loop = () => { if (last && host.isConnected && host.offsetParent !== null) paint(last); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
       const read = () => { const env = {}; ins.forEach(s => env[s.id] = +$('#w-' + s.id).value); fx.forEach(([o, f]) => env[o.id] = f(env)); return env; };
       const unit = u => u ? ' ' + esc(u) : '';
@@ -777,11 +764,7 @@ var FikraSpec = (function () {
     };
   }
 
-<<<<<<< Updated upstream
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.0' };
-=======
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.5.3' };
->>>>>>> Stashed changes
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
 })();
 
 const SPEC = {
