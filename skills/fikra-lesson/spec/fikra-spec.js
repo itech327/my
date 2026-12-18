@@ -76,7 +76,7 @@ var FikraSpec = (function () {
      scene = { w, h, anim, items: [ { type, ...attrs, show, repeat: { n, as }, fill, stroke, sw, op, dash, text, size, anchor, ar } ] }
      type: rect (x y w h rx) · circle (cx cy r) · ellipse (cx cy rx ry) · line / arrow (x1 y1 x2 y2) · poly (points [[x,y]…], closed)
            · text (x y text size anchor ar) · arc (cx cy r a1 a2 in degrees, sector) .
-     Every number may be an expression of the sliders, the outputs, i (repeat index) and t (seconds, when anim is true).
+     Every number may be an expression of the sliders, the outputs, i (repeat index, or the name given in repeat.as) and t or sec (seconds, when anim is true; use sec when the lesson already has a value named t).
      Colours are names from a closed list, never CSS. Texts are templates {x} or {x:1}, inserted as plain text. */
   const COL = { ink: 'var(--ink)', soft: 'var(--soft)', line: 'var(--line)', card: 'var(--card)', bg: 'var(--bg)', blue: 'var(--blue)', ok: 'var(--ok)', bad: 'var(--bad)',
     glow: 'var(--glow)', heat: 'var(--heat)', 'glow-text': 'var(--glow-text)', 'heat-text': 'var(--heat-text)', none: 'none',
@@ -86,7 +86,7 @@ var FikraSpec = (function () {
   const SVGNS = 'http://www.w3.org/2000/svg';
   function sceneOf(sc, names) {
     if (!sc) return null;
-    const known = names.concat(['t', 'i', 'j']);
+    const known = names.concat(['t', 'sec', 'i', 'j', 'k']);
     const num = v => typeof v === 'number' ? () => v : compile(String(v), known);
     const items = (sc.items || []).map((it, k) => {
       const where = `scene.items[${k}]`;
@@ -158,7 +158,7 @@ var FikraSpec = (function () {
       const $ = s => root.querySelector(s);
       let host = null, last = null, t0 = performance.now();
       if (SC) { host = document.createElement('div'); host.className = 'fscene-host'; root.prepend(host); }
-      const paint = env => { if (!host) return; last = env; const e = Object.assign({ t: SC.anim && !api.reduce ? (performance.now() - t0) / 1000 : 0 }, env); host.replaceChildren(sceneSvg(SC, e, api.nf)); };
+      const paint = env => { if (!host) return; last = env; const tm = SC.anim && !api.reduce ? (performance.now() - t0) / 1000 : 0, e = Object.assign({ t: tm, sec: tm }, env); host.replaceChildren(sceneSvg(SC, e, api.nf)); };
       if (SC && SC.anim && !api.reduce) { const loop = () => { if (last && host.isConnected && host.offsetParent !== null) paint(last); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
       const read = () => { const env = {}; ins.forEach(s => env[s.id] = +$('#w-' + s.id).value); fx.forEach(([o, f]) => env[o.id] = f(env)); return env; };
       const unit = u => u ? ' ' + esc(u) : '';
@@ -492,7 +492,7 @@ var FikraSpec = (function () {
     if (!sc) return '';
     const S = sceneOf(sc, []);
     if (typeof document === 'undefined') return '';
-    const svg = sceneSvg(S, { t: 0 }, nfPlain);
+    const svg = sceneSvg(S, { t: 0, sec: 0 }, nfPlain);
     return SCENE_CSS + svg.outerHTML;
   }
 
