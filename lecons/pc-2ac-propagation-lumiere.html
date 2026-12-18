@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -1054,7 +1057,8 @@ const SPEC = {
      "min": 20,
      "max": 180,
      "step": 10,
-     "value": 60
+     "value": 60,
+     "ar": "المسافة مصباح – كرة d"
     },
     {
      "id": "L",
@@ -1063,7 +1067,8 @@ const SPEC = {
      "min": 200,
      "max": 300,
      "step": 50,
-     "value": 200
+     "value": 200,
+     "ar": "المسافة مصباح – شاشة L"
     },
     {
      "id": "a",
@@ -1072,7 +1077,8 @@ const SPEC = {
      "min": 5,
      "max": 20,
      "step": 5,
-     "value": 10
+     "value": 10,
+     "ar": "قطر الكرة a"
     }
    ],
    "outputs": [
@@ -1081,21 +1087,24 @@ const SPEC = {
      "label": "Rapport L ÷ d",
      "unit": "",
      "expr": "L/d",
-     "digits": 2
+     "digits": 2,
+     "ar": "النسبة L ÷ d"
     },
     {
      "id": "A",
      "label": "Diamètre de l'ombre portée",
      "unit": "cm",
      "expr": "a*L/d",
-     "digits": 1
+     "digits": 1,
+     "ar": "قطر الظل المحمول"
     }
    ],
    "bars": [
     {
      "id": "A",
      "label": "Ombre",
-     "max": 300
+     "max": 300,
+     "ar": "الظل"
     }
    ],
    "scene": {
@@ -1208,26 +1217,31 @@ const SPEC = {
      160
     ],
     "when": "a == 10 && L == 200",
-    "text": "Balle de 10 cm, écran à 200 cm : place-la à 40, 80 puis 160 cm de la lampe.\nL'ombre grandit-elle quand la balle se rapproche ?"
+    "text": "Balle de 10 cm, écran à 200 cm : place-la à 40, 80 puis 160 cm de la lampe.\nL'ombre grandit-elle quand la balle se rapproche ?",
+    "ar": "كرة من 10 cm، والشاشة على 200 cm: ضعها على 40 ثم 80 ثم 160 cm من المصباح.\nهل يكبر الظل حين تقترب الكرة؟"
    },
    {
     "id": "milieu",
     "type": "condition",
     "expr": "d*2 == L",
-    "text": "Place la balle exactement au milieu entre la lampe et l'écran.\nCombien de fois l'ombre est-elle plus large que la balle ?"
+    "text": "Place la balle exactement au milieu entre la lampe et l'écran.\nCombien de fois l'ombre est-elle plus large que la balle ?",
+    "ar": "ضع الكرة في منتصف المسافة بين المصباح والشاشة تماماً.\nكم مرة يكون الظل أعرض من الكرة؟"
    },
    {
     "id": "geante",
     "type": "condition",
     "expr": "A > 4*a",
-    "text": "Fais une ombre plus de quatre fois plus large que la balle.\nOù faut-il la placer ?"
+    "text": "Fais une ombre plus de quatre fois plus large que la balle.\nOù faut-il la placer ?",
+    "ar": "اصنع ظلاً أعرض من الكرة بأكثر من أربع مرات.\nأين يجب أن تضعها؟"
    }
   ],
   "required": [
    "pres",
    "milieu"
   ],
-  "note": "Diamètre de l'ombre = a × L ÷ d (APPRO : triangles semblables de sommet la lampe), recalculé à chaque mouvement."
+  "note": "Diamètre de l'ombre = a × L ÷ d (APPRO : triangles semblables de sommet la lampe), recalculé à chaque mouvement.",
+  "titleAr": "المصباح والكرة والشاشة",
+  "introAr": "مصباح نقطي، وكرة معتمة قطرها a، وشاشة على المسافة L من المصباح. ضع الكرة على المسافة d من المصباح واقرأ طول الظل المحمول."
  },
  "rule": {
   "blocks": [
@@ -1299,7 +1313,8 @@ const SPEC = {
       "a+L-d",
       "additif"
      ]
-    ]
+    ],
+    "ar": "كرة قطرها {a:0} cm على {d:0} cm من مصباح نقطي. الشاشة على {L:0} cm من المصباح.\nما قطر الظل المحمول؟"
    },
    {
     "label": "Niveau 2",
@@ -1334,7 +1349,8 @@ const SPEC = {
       "A",
       "taille"
      ]
-    ]
+    ],
+    "ar": "ظل كرة على شاشة يقيس {A:0} cm. الكرة على {d:0} cm من المصباح النقطي، والشاشة على {L:0} cm من المصباح.\nما قطر الكرة؟"
    },
    {
     "label": "Niveau 3 · APPRO",
@@ -1373,7 +1389,8 @@ const SPEC = {
       "A/a",
       "taille"
      ]
-    ]
+    ],
+    "ar": "قطعة نقدية من {a:0} cm على {d:0} cm من مصباح نقطي. ظلها على الحائط يقيس {A:0} cm.\nعلى أي مسافة من المصباح يوجد الحائط بـ cm؟"
    }
   ]
  },

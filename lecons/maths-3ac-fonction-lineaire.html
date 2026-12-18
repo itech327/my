@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -808,8 +811,8 @@ const SPEC = {
   "title": "Le prix au kilo",
   "text": "Au souk, les tomates sont à 4 dirhams le kilo. Pour 2 kg on paie 8 DH.\nPour 6 kg, combien ? Et si l'on dessine le prix en fonction de la masse, quelle forme obtient-on ?",
   "ar": "في السوق ثمن الطماطم 4 دراهم للكيلوغرام.\nكم ندفع مقابل 6 كيلوغرامات؟ وإذا رسمنا الثمن بدلالة الكتلة، ما الشكل الذي نحصل عليه؟",
-  "audio": "audio/maths-3ac-fonction-lineaire-question.mp3",
-  "audioText": "فالسوق، الطماطم بربعة دراهم للكيلو. جوج كيلو كانخلصو عليهم تمنية دراهم. ستة كيلو بشحال؟ وإلا رسمنا الثمن على حساب الكتلة، شنو الشكل اللي غادي يبان لينا: خط مستقيم، ولا منحنى؟ دير التوقع ديالك.",
+  "audio": "audio/maths-3ac-fonction-lineaire-histoire.mp3",
+  "audioText": "فالسوق، الماطيشة بربعة دراهم للكيلو. جوج كيلو بتمنية دراهم. ستة كيلو بشحال؟ وإلا رسمنا الثمن على حساب الوزن، شنو غادي نشوفو؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -889,7 +892,203 @@ const SPEC = {
      "size": 12
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "circle",
+       "cx": 130,
+       "cy": 90,
+       "r": 14,
+       "fill": "red",
+       "stroke": "brown",
+       "fx": "appear",
+       "delay": 0.0
+      },
+      {
+       "type": "circle",
+       "cx": 150,
+       "cy": 90,
+       "r": 14,
+       "fill": "red",
+       "stroke": "brown",
+       "fx": "appear",
+       "delay": 0.2
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 140,
+       "text": "2 kg → 8 DH",
+       "size": 14,
+       "bold": true
+      }
+     ]
+    },
+    "text": "Au souk, les tomates sont à 4 DH le kilo : 2 kg coûtent 8 DH.",
+    "ar": "في السوق، الطماطم بـ 4 DH للكيلو: 2 kg بـ 8 DH."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "circle",
+       "cx": 100,
+       "cy": 90,
+       "r": 14,
+       "fill": "red",
+       "stroke": "brown"
+      },
+      {
+       "type": "circle",
+       "cx": 120,
+       "cy": 90,
+       "r": 14,
+       "fill": "red",
+       "stroke": "brown"
+      },
+      {
+       "type": "circle",
+       "cx": 140,
+       "cy": 90,
+       "r": 14,
+       "fill": "red",
+       "stroke": "brown"
+      },
+      {
+       "type": "circle",
+       "cx": 160,
+       "cy": 90,
+       "r": 14,
+       "fill": "red",
+       "stroke": "brown"
+      },
+      {
+       "type": "circle",
+       "cx": 180,
+       "cy": 90,
+       "r": 14,
+       "fill": "red",
+       "stroke": "brown"
+      },
+      {
+       "type": "circle",
+       "cx": 200,
+       "cy": 90,
+       "r": 14,
+       "fill": "red",
+       "stroke": "brown"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 140,
+       "text": "6 kg → ? DH",
+       "size": 14,
+       "bold": true,
+       "fx": "pulse"
+      }
+     ]
+    },
+    "text": "Pour 6 kg, combien ?",
+    "ar": "وبكم 6 kg؟"
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "line",
+       "x1": 40,
+       "y1": 140,
+       "x2": 300,
+       "y2": 140,
+       "stroke": "ink"
+      },
+      {
+       "type": "line",
+       "x1": 40,
+       "y1": 140,
+       "x2": 40,
+       "y2": 20,
+       "stroke": "ink"
+      },
+      {
+       "type": "circle",
+       "cx": 40,
+       "cy": 140,
+       "r": 5,
+       "fill": "orange",
+       "fx": "appear",
+       "delay": 0.0
+      },
+      {
+       "type": "circle",
+       "cx": 80,
+       "cy": 122,
+       "r": 5,
+       "fill": "orange",
+       "fx": "appear",
+       "delay": 0.15
+      },
+      {
+       "type": "circle",
+       "cx": 120,
+       "cy": 104,
+       "r": 5,
+       "fill": "orange",
+       "fx": "appear",
+       "delay": 0.3
+      },
+      {
+       "type": "circle",
+       "cx": 160,
+       "cy": 86,
+       "r": 5,
+       "fill": "orange",
+       "fx": "appear",
+       "delay": 0.44999999999999996
+      },
+      {
+       "type": "circle",
+       "cx": 200,
+       "cy": 68,
+       "r": 5,
+       "fill": "orange",
+       "fx": "appear",
+       "delay": 0.6
+      },
+      {
+       "type": "circle",
+       "cx": 240,
+       "cy": 50,
+       "r": 5,
+       "fill": "orange",
+       "fx": "appear",
+       "delay": 0.75
+      },
+      {
+       "type": "circle",
+       "cx": 280,
+       "cy": 32,
+       "r": 5,
+       "fill": "orange",
+       "fx": "appear",
+       "delay": 0.8999999999999999
+      }
+     ]
+    },
+    "text": "Et si l'on dessine le prix en fonction du poids, que voit-on ?",
+    "ar": "وإذا رسمنا الثمن بدلالة الوزن، ماذا نرى؟"
+   }
+  ]
  },
  "predict": [
   {

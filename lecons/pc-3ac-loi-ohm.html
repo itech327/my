@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -1206,25 +1209,29 @@ const SPEC = {
      6
     ],
     "when": "montage == 0 && ferme == 1",
-    "text": "En série, compare U = 3 V et U = 6 V.\nQue devient I ?"
+    "text": "En série, compare U = 3 V et U = 6 V.\nQue devient I ?",
+    "ar": "على التوالي، قارن U = 3 V و U = 6 V.\nماذا يحدث لـ I؟"
    },
    {
     "id": "serie",
     "type": "condition",
     "expr": "montage == 0 && ferme == 1 && R_R1 == 20 && R_R2 == 30",
-    "text": "Montage en série avec R1 = 20 Ω et R2 = 30 Ω : lis la résistance équivalente."
+    "text": "Montage en série avec R1 = 20 Ω et R2 = 30 Ω : lis la résistance équivalente.",
+    "ar": "تركيب على التوالي مع R1 = 20 Ω و R2 = 30 Ω: اقرأ المقاومة المكافئة."
    },
    {
     "id": "deriv",
     "type": "condition",
     "expr": "montage == 1 && ferme == 1 && R_R1 == 20 && R_R2 == 30",
-    "text": "Passe en dérivation avec les mêmes résistances.\nLa résistance équivalente est-elle plus grande ou plus petite ?"
+    "text": "Passe en dérivation avec les mêmes résistances.\nLa résistance équivalente est-elle plus grande ou plus petite ?",
+    "ar": "انتقل إلى التوازي بنفس المقاومتين.\nهل المقاومة المكافئة أكبر أم أصغر؟"
    },
    {
     "id": "ouvert",
     "type": "condition",
     "expr": "ferme == 0",
-    "text": "Ouvre l'interrupteur :\nque valent les courants ?"
+    "text": "Ouvre l'interrupteur :\nque valent les courants ?",
+    "ar": "افتح قاطع التيار:\nكم تساوي شدات التيار؟"
    }
   ],
   "required": [
@@ -1232,7 +1239,9 @@ const SPEC = {
    "serie",
    "deriv"
   ],
-  "note": "Chaque valeur est recalculée à chaque mouvement : U = R × I, R = R₁ + R₂ en série, 1/R = 1/R₁ + 1/R₂ en dérivation."
+  "note": "Chaque valeur est recalculée à chaque mouvement : U = R × I, R = R₁ + R₂ en série, 1/R = 1/R₁ + 1/R₂ en dérivation.",
+  "titleAr": "طاولة التركيب",
+  "introAr": "اختر توتر العمود وقيمة كل مقاومة والتركيب. افتح قاطع التيار وأغلقه. تُحسب القيم بـ U = R × I."
  },
  "rule": {
   "blocks": [
@@ -1292,7 +1301,8 @@ const SPEC = {
       "R/U",
       "inverse"
      ]
-    ]
+    ],
+    "ar": "موصل أومي مقاومته {R:0} Ω يخضع لتوتر {U:0} V.\nاحسب شدة التيار."
    },
    {
     "label": "Niveau 2",
@@ -1323,7 +1333,8 @@ const SPEC = {
       "U*(R1+R2)",
       "produit"
      ]
-    ]
+    ],
+    "ar": "موصلان مقاومتاهما {R1:0} Ω و {R2:0} Ω مركّبان على التوالي بين مربطي عمود توتره {U:0} V.\nاحسب شدة التيار."
    },
    {
     "label": "Niveau 3",
@@ -1354,7 +1365,8 @@ const SPEC = {
       "(R+R2)/2",
       "moyenne"
      ]
-    ]
+    ],
+    "ar": "موصلان مقاومتاهما {R:0} Ω و {R2:0} Ω مركّبان على التوازي.\nاحسب المقاومة المكافئة."
    }
   ]
  },

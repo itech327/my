@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -808,8 +811,8 @@ const SPEC = {
   "title": "La corde à treize nœuds",
   "text": "Les maçons tracent un angle droit avec une corde marquée de nœuds : trois, quatre et cinq intervalles.\nPourquoi ces nombres donnent-ils un angle droit ? Et trois, quatre et six, que donnent-ils ?",
   "ar": "يرسم البنّاؤون زاوية قائمة بحبل معقود: ثلاث وأربع وخمس مسافات.\nلماذا تعطي هذه الأعداد زاوية قائمة؟ وماذا تعطي الأعداد ثلاثة وأربعة وستة؟",
-  "audio": "audio/maths-3ac-pythagore-reciproque-question.mp3",
-  "audioText": "البنايا كيستعملو حبل فيه عقد باش يرسمو زاوية قائمة: تلاتة، أربعة، وخمسة. علاش هاد الأرقام كيعطيو زاوية قائمة؟ وتلاتة، أربعة وستة، آش كيعطيو؟ دير التوقع ديالك.",
+  "audio": "audio/maths-3ac-pythagore-reciproque-histoire.mp3",
+  "audioText": "البنايين كيرسمو زاوية قائمة بحبل فيه عقد: تلاتة، ربعة وخمسة ديال المسافات. علاش هاد الأعداد بالضبط كيصاوبو زاوية قائمة؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -958,7 +961,228 @@ const SPEC = {
      "bold": true
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "circle",
+       "cx": 40,
+       "cy": 90,
+       "r": 5,
+       "fill": "brown",
+       "fx": "appear",
+       "delay": 0.0
+      },
+      {
+       "type": "circle",
+       "cx": 65,
+       "cy": 90,
+       "r": 5,
+       "fill": "brown",
+       "fx": "appear",
+       "delay": 0.05
+      },
+      {
+       "type": "circle",
+       "cx": 90,
+       "cy": 90,
+       "r": 5,
+       "fill": "brown",
+       "fx": "appear",
+       "delay": 0.1
+      },
+      {
+       "type": "circle",
+       "cx": 115,
+       "cy": 90,
+       "r": 5,
+       "fill": "brown",
+       "fx": "appear",
+       "delay": 0.15000000000000002
+      },
+      {
+       "type": "circle",
+       "cx": 140,
+       "cy": 90,
+       "r": 5,
+       "fill": "brown",
+       "fx": "appear",
+       "delay": 0.2
+      },
+      {
+       "type": "circle",
+       "cx": 165,
+       "cy": 90,
+       "r": 5,
+       "fill": "brown",
+       "fx": "appear",
+       "delay": 0.25
+      },
+      {
+       "type": "circle",
+       "cx": 190,
+       "cy": 90,
+       "r": 5,
+       "fill": "brown",
+       "fx": "appear",
+       "delay": 0.30000000000000004
+      },
+      {
+       "type": "circle",
+       "cx": 215,
+       "cy": 90,
+       "r": 5,
+       "fill": "brown",
+       "fx": "appear",
+       "delay": 0.35000000000000003
+      },
+      {
+       "type": "circle",
+       "cx": 240,
+       "cy": 90,
+       "r": 5,
+       "fill": "brown",
+       "fx": "appear",
+       "delay": 0.4
+      },
+      {
+       "type": "circle",
+       "cx": 265,
+       "cy": 90,
+       "r": 5,
+       "fill": "brown",
+       "fx": "appear",
+       "delay": 0.45
+      },
+      {
+       "type": "circle",
+       "cx": 290,
+       "cy": 90,
+       "r": 5,
+       "fill": "brown",
+       "fx": "appear",
+       "delay": 0.5
+      },
+      {
+       "type": "circle",
+       "cx": 315,
+       "cy": 90,
+       "r": 5,
+       "fill": "brown",
+       "fx": "appear",
+       "delay": 0.55
+      },
+      {
+       "type": "line",
+       "x1": 40,
+       "y1": 90,
+       "x2": 315,
+       "y2": 90,
+       "stroke": "brown",
+       "sw": 2
+      }
+     ]
+    },
+    "text": "Les maçons prennent une corde à treize nœuds.",
+    "ar": "يأخذ البناؤون حبلا بثلاث عشرة عقدة."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "poly",
+       "points": [
+        [
+         80,
+         140
+        ],
+        [
+         230,
+         140
+        ],
+        [
+         80,
+         40
+        ]
+       ],
+       "fill": "none",
+       "stroke": "brown",
+       "sw": 3,
+       "fx": "appear"
+      },
+      {
+       "type": "rect",
+       "x": 80,
+       "y": 128,
+       "w": 12,
+       "h": 12,
+       "fill": "none",
+       "stroke": "heat-text",
+       "sw": 2,
+       "fx": "pulse"
+      },
+      {
+       "type": "text",
+       "x": 155,
+       "y": 160,
+       "text": "4",
+       "size": 13,
+       "bold": true
+      },
+      {
+       "type": "text",
+       "x": 62,
+       "y": 95,
+       "text": "3",
+       "size": 13,
+       "bold": true
+      },
+      {
+       "type": "text",
+       "x": 170,
+       "y": 85,
+       "text": "5",
+       "size": 13,
+       "bold": true
+      }
+     ]
+    },
+    "text": "Ils la tendent en trois, quatre et cinq intervalles : un angle droit apparaît.",
+    "ar": "يمدّونه على ثلاثة وأربعة وخمسة مقاطع: فتظهر زاوية قائمة."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "text",
+       "x": 165,
+       "y": 70,
+       "text": "3 · 4 · 5",
+       "size": 22,
+       "bold": true
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 115,
+       "text": "Pourquoi ces nombres ?",
+       "size": 14,
+       "fx": "pulse"
+      }
+     ]
+    },
+    "text": "Pourquoi ces nombres-là fabriquent-ils un angle droit ?",
+    "ar": "لماذا تصنع هذه الأعداد زاوية قائمة؟"
+   }
+  ]
  },
  "predict": [
   {

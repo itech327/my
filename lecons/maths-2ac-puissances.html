@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -812,8 +815,8 @@ const SPEC = {
   "title": "La feuille pliée dix fois",
   "text": "On plie une feuille en deux, puis encore en deux, et ainsi de suite, dix fois.\nCombien d'épaisseurs de papier obtient-on ? Vingt ? Cent ? Plus ?",
   "ar": "نطوي ورقة إلى نصفين عشر مرات متتالية.\nكم طبقة نحصل عليها؟",
-  "audio": "audio/maths-2ac-puissances-question.mp3",
-  "audioText": "خود ورقة وطويها على جوج. عاود طويها على جوج، وهكذا عشر مرات. شحال من طبقة غادي تولي عندك: عشرين، ولا مية، ولا كثر؟ دير التوقع ديالك.",
+  "audio": "audio/maths-2ac-puissances-histoire.mp3",
+  "audioText": "كنطويو ورقة على جوج، ومن بعد مرة أخرى على جوج، وهكا عشر مرات. شحال من طبقة ديال الورق كنلقاو؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -926,7 +929,194 @@ const SPEC = {
      "size": 12
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 90,
+       "y": 60,
+       "w": 150,
+       "h": 50,
+       "fill": "white",
+       "stroke": "ink",
+       "fx": "appear"
+      },
+      {
+       "type": "line",
+       "x1": 165,
+       "y1": 60,
+       "x2": 165,
+       "y2": 110,
+       "stroke": "soft",
+       "dash": true
+      }
+     ]
+    },
+    "text": "On plie une feuille en deux.",
+    "ar": "نطوي ورقة إلى نصفين."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 105.0,
+       "y": 130,
+       "w": 120.0,
+       "h": 7,
+       "fill": "sand",
+       "stroke": "brown",
+       "sw": 1,
+       "fx": "appear",
+       "delay": 0.0
+      },
+      {
+       "type": "rect",
+       "x": 123.0,
+       "y": 122,
+       "w": 84.0,
+       "h": 7,
+       "fill": "white",
+       "stroke": "brown",
+       "sw": 1,
+       "fx": "appear",
+       "delay": 0.15
+      },
+      {
+       "type": "rect",
+       "x": 135.6,
+       "y": 114,
+       "w": 58.79999999999999,
+       "h": 7,
+       "fill": "sand",
+       "stroke": "brown",
+       "sw": 1,
+       "fx": "appear",
+       "delay": 0.3
+      },
+      {
+       "type": "rect",
+       "x": 144.42000000000002,
+       "y": 106,
+       "w": 41.15999999999999,
+       "h": 7,
+       "fill": "white",
+       "stroke": "brown",
+       "sw": 1,
+       "fx": "appear",
+       "delay": 0.44999999999999996
+      },
+      {
+       "type": "rect",
+       "x": 150.594,
+       "y": 98,
+       "w": 28.811999999999994,
+       "h": 7,
+       "fill": "sand",
+       "stroke": "brown",
+       "sw": 1,
+       "fx": "appear",
+       "delay": 0.6
+      },
+      {
+       "type": "rect",
+       "x": 154.9158,
+       "y": 90,
+       "w": 20.16839999999999,
+       "h": 7,
+       "fill": "white",
+       "stroke": "brown",
+       "sw": 1,
+       "fx": "appear",
+       "delay": 0.75
+      },
+      {
+       "type": "rect",
+       "x": 157.94106,
+       "y": 82,
+       "w": 14.117879999999996,
+       "h": 7,
+       "fill": "sand",
+       "stroke": "brown",
+       "sw": 1,
+       "fx": "appear",
+       "delay": 0.8999999999999999
+      },
+      {
+       "type": "rect",
+       "x": 160.058742,
+       "y": 74,
+       "w": 9.882515999999995,
+       "h": 7,
+       "fill": "white",
+       "stroke": "brown",
+       "sw": 1,
+       "fx": "appear",
+       "delay": 1.05
+      },
+      {
+       "type": "rect",
+       "x": 161.5411194,
+       "y": 66,
+       "w": 6.917761199999997,
+       "h": 7,
+       "fill": "sand",
+       "stroke": "brown",
+       "sw": 1,
+       "fx": "appear",
+       "delay": 1.2
+      },
+      {
+       "type": "rect",
+       "x": 162.57878358,
+       "y": 58,
+       "w": 4.842432839999997,
+       "h": 7,
+       "fill": "white",
+       "stroke": "brown",
+       "sw": 1,
+       "fx": "appear",
+       "delay": 1.3499999999999999
+      }
+     ]
+    },
+    "text": "Puis encore en deux, et ainsi de suite, dix fois.",
+    "ar": "ثم إلى نصفين مرة أخرى، وهكذا عشر مرات."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "text",
+       "x": 165,
+       "y": 70,
+       "text": "2 × 2 × 2 × … × 2",
+       "size": 16,
+       "bold": true
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 115,
+       "text": "combien d'épaisseurs ?",
+       "size": 14,
+       "fx": "pulse"
+      }
+     ]
+    },
+    "text": "Combien d'épaisseurs de papier obtient-on ?",
+    "ar": "كم طبقة من الورق نحصل عليها؟"
+   }
+  ]
  },
  "predict": [
   {
@@ -1138,6 +1328,14 @@ const SPEC = {
       "fill": "soft"
      }
     ]
+   },
+   "defi": {
+    "text": "Obtiens {cible} en multipliant les puissances",
+    "output": "S",
+    "cible": "pick 64 128 1000",
+    "tol": 0,
+    "time": 25,
+    "rounds": 3
    }
   },
   "missions": [

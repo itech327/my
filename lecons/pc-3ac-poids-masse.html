@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -1082,7 +1085,8 @@ const SPEC = {
      "min": 0.5,
      "max": 100,
      "step": 0.5,
-     "value": 10
+     "value": 10,
+     "ar": "الكتلة"
     },
     {
      "id": "g",
@@ -1091,7 +1095,8 @@ const SPEC = {
      "min": 1.6,
      "max": 24.8,
      "step": 0.1,
-     "value": 9.8
+     "value": 9.8,
+     "ar": "شدة الثقالة g"
     }
    ],
    "outputs": [
@@ -1100,21 +1105,24 @@ const SPEC = {
      "label": "Poids",
      "unit": "N",
      "expr": "m*g",
-     "digits": 1
+     "digits": 1,
+     "ar": "الوزن"
     },
     {
      "id": "M",
      "label": "Masse",
      "unit": "kg",
      "expr": "m",
-     "digits": 1
+     "digits": 1,
+     "ar": "الكتلة"
     }
    ],
    "bars": [
     {
      "id": "P",
      "label": "Poids, jusqu'à 2500 N",
-     "max": 2500
+     "max": 2500,
+     "ar": "الوزن، حتى 2500 N"
     }
    ],
    "scene": {
@@ -1271,26 +1279,31 @@ const SPEC = {
      4
     ],
     "when": "g == 9.8",
-    "text": "Sur Terre (g = 9,8 N/kg), compare m = 1 kg, 2 kg et 4 kg."
+    "text": "Sur Terre (g = 9,8 N/kg), compare m = 1 kg, 2 kg et 4 kg.",
+    "ar": "على الأرض (g = 9,8 N/kg)، قارن m = 1 kg و 2 kg و 4 kg."
    },
    {
     "id": "lune",
     "type": "condition",
     "expr": "m == 80 && g == 1.6",
-    "text": "Pèse l'astronaute de 80 kg sur la Lune (g = 1,6 N/kg).\nQue deviennent sa masse et son poids ?"
+    "text": "Pèse l'astronaute de 80 kg sur la Lune (g = 1,6 N/kg).\nQue deviennent sa masse et son poids ?",
+    "ar": "زِن رائد الفضاء ذا 80 kg على القمر (g = 1,6 N/kg).\nماذا يحدث لكتلته ووزنه؟"
    },
    {
     "id": "jupiter",
     "type": "condition",
     "expr": "m == 80 && g == 24.8",
-    "text": "Même astronaute sur Jupiter (g = 24,8 N/kg)."
+    "text": "Même astronaute sur Jupiter (g = 24,8 N/kg).",
+    "ar": "نفس رائد الفضاء على المشتري (g = 24,8 N/kg)."
    }
   ],
   "required": [
    "prop",
    "lune"
   ],
-  "note": "P = m × g est recalculé à chaque mouvement. Valeurs de g : Terre 9,8 · Mars 3,7 · Lune 1,6 · Jupiter 24,8 N/kg."
+  "note": "P = m × g est recalculé à chaque mouvement. Valeurs de g : Terre 9,8 · Mars 3,7 · Lune 1,6 · Jupiter 24,8 N/kg.",
+  "titleAr": "دينامومتر السفر",
+  "introAr": "اختر كتلة الجسم والكوكب الذي تزنه فيه (g، شدة الثقالة). سجّل محاولاتك في الدفتر."
  },
  "rule": {
   "blocks": [
@@ -1346,7 +1359,8 @@ const SPEC = {
       "m/10",
       "divise"
      ]
-    ]
+    ],
+    "ar": "كتلة جسم {m:1} kg.\nاحسب وزنه على الأرض (نأخذ g = 10 N/kg)."
    },
    {
     "label": "Niveau 2",
@@ -1373,7 +1387,8 @@ const SPEC = {
       "mg/1000/g",
       "divise"
      ]
-    ]
+    ],
+    "ar": "جسم كتلته {mg:0} g يوزن على كوكب حيث g = {g:1} N/kg.\nاحسب وزنه بـ N."
    },
    {
     "label": "Niveau 3",
@@ -1404,7 +1419,8 @@ const SPEC = {
       "P",
       "confond"
      ]
-    ]
+    ],
+    "ar": "دينامومتر يشير إلى {P:1} N على كوكب حيث g = {g:1} N/kg.\nاحسب كتلة الجسم بـ kg."
    }
   ]
  },

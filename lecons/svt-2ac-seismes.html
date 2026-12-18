@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -1456,7 +1459,8 @@ const SPEC = {
      "min": 0,
      "max": 600,
      "step": 10,
-     "value": 100
+     "value": 100,
+     "ar": "المسافة إلى المركز السطحي"
     },
     {
      "id": "M",
@@ -1465,7 +1469,8 @@ const SPEC = {
      "min": 3,
      "max": 8,
      "step": 1,
-     "value": 5
+     "value": 5,
+     "ar": "القدر"
     }
    ],
    "outputs": [
@@ -1474,40 +1479,46 @@ const SPEC = {
      "label": "Arrivée des ondes P",
      "unit": "s",
      "expr": "d/6",
-     "digits": 1
+     "digits": 1,
+     "ar": "وصول الموجات P"
     },
     {
      "id": "tS",
      "label": "Arrivée des ondes S",
      "unit": "s",
      "expr": "d/3.5",
-     "digits": 1
+     "digits": 1,
+     "ar": "وصول الموجات S"
     },
     {
      "id": "dt",
      "label": "Écart S − P",
      "unit": "s",
      "expr": "d/3.5-d/6",
-     "digits": 1
+     "digits": 1,
+     "ar": "الفرق S − P"
     },
     {
      "id": "A",
      "label": "Amplitude comparée à une magnitude 3",
      "unit": "fois",
      "expr": "10^(M-3)",
-     "digits": 0
+     "digits": 0,
+     "ar": "الوسع مقارنة بقدر 3"
     }
    ],
    "bars": [
     {
      "id": "tP",
      "label": "Ondes P",
-     "max": 180
+     "max": 180,
+     "ar": "الموجات P"
     },
     {
      "id": "tS",
      "label": "Ondes S",
-     "max": 180
+     "max": 180,
+     "ar": "الموجات S"
     }
    ],
    "scene": {
@@ -1933,13 +1944,15 @@ const SPEC = {
      200,
      400
     ],
-    "text": "Compare d = 100, 200 et 400 km.\nComment varie l'écart S − P ?"
+    "text": "Compare d = 100, 200 et 400 km.\nComment varie l'écart S − P ?",
+    "ar": "قارن d = 100 و 200 و 400 km.\nكيف يتغير الفرق S − P؟"
    },
    {
     "id": "station",
     "type": "condition",
     "expr": "d == 210",
-    "text": "Une station mesure un écart de 25 s.\nTrouve sa distance à l'épicentre avec le curseur."
+    "text": "Une station mesure un écart de 25 s.\nTrouve sa distance à l'épicentre avec le curseur.",
+    "ar": "محطة تقيس فرقاً قدره 25 s.\nجد مسافتها إلى المركز السطحي بالمؤشر."
    },
    {
     "id": "magnitude",
@@ -1950,14 +1963,17 @@ const SPEC = {
      6,
      7
     ],
-    "text": "Compare les magnitudes 5, 6 et 7 :\npar combien l'amplitude est-elle multipliée à chaque degré ?"
+    "text": "Compare les magnitudes 5, 6 et 7 :\npar combien l'amplitude est-elle multipliée à chaque degré ?",
+    "ar": "قارن القدر 5 و 6 و 7:\nفي كم يُضرب الوسع عند كل درجة؟"
    }
   ],
   "required": [
    "loin",
    "station"
   ],
-  "note": "Temps et écart recalculés à chaque mouvement : tP = d ÷ 6, tS = d ÷ 3,5. Vitesses moyennes simplifiées."
+  "note": "Temps et écart recalculés à chaque mouvement : tP = d ÷ 6, tS = d ÷ 3,5. Vitesses moyennes simplifiées.",
+  "titleAr": "مسجل الزلازل في المحطة",
+  "introAr": "أبعد المحطة عن المركز السطحي واقرأ وقت وصول الموجات P (≈ 6 km/s) و S (≈ 3,5 km/s). غيّر أيضاً قدر الزلزال."
  },
  "rule": {
   "blocks": [
@@ -2013,7 +2029,8 @@ const SPEC = {
       "d/3.5",
       "meme_vitesse"
      ]
-    ]
+    ],
+    "ar": "محطة على بعد {d:0} km من المركز السطحي. تسير الموجات P بـ 6 km/s.\nبعد كم ثانية تصل؟"
    },
    {
     "label": "Niveau 2",
@@ -2036,7 +2053,8 @@ const SPEC = {
       "d/2.5",
       "difference_vitesses"
      ]
-    ]
+    ],
+    "ar": "محطة على بعد {d:0} km من المركز السطحي (vP = 6 km/s، vS = 3,5 km/s).\nما الفرق بين وصول الموجات S ووصول الموجات P بـ s؟"
    },
    {
     "label": "Niveau 3",
@@ -2059,7 +2077,8 @@ const SPEC = {
       "t/8.4",
       "inverse"
      ]
-    ]
+    ],
+    "ar": "محطة تقيس فرقاً قدره {t:0} s بين الموجات S و P.\nعلماً أن d ≈ 8,4 × الفرق، على أي مسافة من المركز السطحي توجد بـ km؟"
    }
   ]
  },

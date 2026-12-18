@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -816,8 +819,8 @@ const SPEC = {
   "title": "L'entonnoir et le seau",
   "text": "Un entonnoir en forme de cône et un seau cylindrique ont la même base et la même hauteur.\nOn remplit l'entonnoir de sable et on le vide dans le seau. Combien de fois faut-il recommencer pour remplir le seau ?",
   "ar": "قمع مخروطي وسطل أسطواني لهما نفس القاعدة ونفس الارتفاع.\nنملأ القمع رملا ونفرغه في السطل. كم مرة نعيد العملية لنملأ السطل؟",
-  "audio": "audio/maths-2ac-pyramides-cones-question.mp3",
-  "audioText": "عندنا قمع ديال الرمل وسطل أسطواني، ونفس القاعدة ونفس العلو. عمرنا القمع بالرمل وفرغناه فالسطل. شحال من مرة خاصنا نعاودو باش يتعمر السطل؟ دير التوقع ديالك.",
+  "audio": "audio/maths-2ac-pyramides-cones-histoire.mp3",
+  "audioText": "عندنا قمع على شكل مخروط وسطل أسطواني، بنفس القاعدة ونفس العلو. كنعمرو القمع بالرملة وكنخويوه فالسطل. شحال من قمع خاصنا باش يتعمر السطل؟",
   "scene": {
    "w": 330,
    "h": 170,
@@ -897,7 +900,134 @@ const SPEC = {
      "fill": "glow-text"
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "poly",
+       "points": [
+        [
+         120,
+         40
+        ],
+        [
+         100,
+         120
+        ],
+        [
+         140,
+         120
+        ]
+       ],
+       "fill": "sand",
+       "stroke": "brown",
+       "fx": "appear"
+      },
+      {
+       "type": "rect",
+       "x": 190,
+       "y": 40,
+       "w": 60,
+       "h": 80,
+       "fill": "none",
+       "stroke": "ink"
+      },
+      {
+       "type": "text",
+       "x": 120,
+       "y": 145,
+       "text": "entonnoir",
+       "size": 11
+      },
+      {
+       "type": "text",
+       "x": 220,
+       "y": 145,
+       "text": "seau",
+       "size": 11
+      }
+     ]
+    },
+    "text": "Un entonnoir en cône et un seau cylindrique : même base, même hauteur.",
+    "ar": "قمع مخروطي ودلو أسطواني: القاعدة نفسها والارتفاع نفسه."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 190,
+       "y": 93,
+       "w": 60,
+       "h": 27,
+       "fill": "sand",
+       "stroke": "none",
+       "fx": "appear"
+      },
+      {
+       "type": "rect",
+       "x": 190,
+       "y": 40,
+       "w": 60,
+       "h": 80,
+       "fill": "none",
+       "stroke": "ink"
+      },
+      {
+       "type": "text",
+       "x": 220,
+       "y": 145,
+       "text": "1 entonnoir…",
+       "size": 12
+      }
+     ]
+    },
+    "text": "On remplit l'entonnoir de sable et on le vide dans le seau.",
+    "ar": "نملأ القمع رملا ونفرغه في الدلو."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 190,
+       "y": 40,
+       "w": 60,
+       "h": 80,
+       "fill": "none",
+       "stroke": "ink"
+      },
+      {
+       "type": "text",
+       "x": 220,
+       "y": 85,
+       "text": "?",
+       "size": 26,
+       "bold": true,
+       "fx": "pulse"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 150,
+       "text": "Combien d'entonnoirs pour remplir le seau ?",
+       "size": 12,
+       "bold": true
+      }
+     ]
+    },
+    "text": "Combien d'entonnoirs faut-il pour remplir le seau ?",
+    "ar": "كم قمعا نحتاج لملء الدلو؟"
+   }
+  ]
  },
  "predict": [
   {
@@ -1228,7 +1358,25 @@ const SPEC = {
       "size": 12,
       "fill": "soft"
      }
+    ],
+    "drag": [
+     {
+      "input": "h",
+      "axis": "y",
+      "p0": 152,
+      "p1": 62,
+      "hx": "40+sqrt(B)*7",
+      "hy": "170-h*9"
+     }
     ]
+   },
+   "defi": {
+    "text": "Fabrique un cône de volume {cible}",
+    "output": "Vc",
+    "cible": "pick 12 48 96",
+    "tol": 0,
+    "time": 20,
+    "rounds": 3
    }
   },
   "missions": [

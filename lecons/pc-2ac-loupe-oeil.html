@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -1118,7 +1121,8 @@ const SPEC = {
      "min": 46,
      "max": 54,
      "step": 1,
-     "value": 52
+     "value": 52,
+     "ar": "قوة العين"
     },
     {
      "id": "Cl",
@@ -1127,7 +1131,8 @@ const SPEC = {
      "min": -5,
      "max": 5,
      "step": 1,
-     "value": 0
+     "value": 0,
+     "ar": "قوة النظارة"
     }
    ],
    "outputs": [
@@ -1136,28 +1141,32 @@ const SPEC = {
      "label": "Vergence totale",
      "unit": "δ",
      "expr": "Ce+Cl",
-     "digits": 0
+     "digits": 0,
+     "ar": "القوة الإجمالية"
     },
     {
      "id": "I",
      "label": "Distance cristallin – image",
      "unit": "mm",
      "expr": "1000/Ct",
-     "digits": 1
+     "digits": 1,
+     "ar": "المسافة جُليدية – صورة"
     },
     {
      "id": "G",
      "label": "Image − rétine (− avant, + après)",
      "unit": "mm",
      "expr": "1000/Ct-20",
-     "digits": 1
+     "digits": 1,
+     "ar": "الصورة − الشبكية (− أمامها، + خلفها)"
     }
    ],
    "bars": [
     {
      "id": "I",
      "label": "Image",
-     "max": 30
+     "max": 30,
+     "ar": "الصورة"
     }
    ],
    "scene": {
@@ -1307,19 +1316,22 @@ const SPEC = {
      52
     ],
     "when": "Cl == 0",
-    "text": "Sans lunettes, essaie un œil de 48, de 50 puis de 52 δ.\nOù se forme l'image par rapport à la rétine ?"
+    "text": "Sans lunettes, essaie un œil de 48, de 50 puis de 52 δ.\nOù se forme l'image par rapport à la rétine ?",
+    "ar": "بدون نظارة، جرّب عيناً قوتها 48 ثم 50 ثم 52 δ.\nأين تتكون الصورة بالنسبة للشبكية؟"
    },
    {
     "id": "myope",
     "type": "condition",
     "expr": "Ce > 50 && Ct == 50",
-    "text": "Corrige un œil myope (plus de 50 δ) :\nquelle vergence donnes-tu aux lunettes ? Divergente ou convergente ?"
+    "text": "Corrige un œil myope (plus de 50 δ) :\nquelle vergence donnes-tu aux lunettes ? Divergente ou convergente ?",
+    "ar": "صحّح عيناً حسيرة (أكثر من 50 δ):\nما القوة التي تعطيها للنظارة؟ مفرّقة أم مجمّعة؟"
    },
    {
     "id": "hyper",
     "type": "condition",
     "expr": "Ce < 50 && Ct == 50",
-    "text": "Corrige un œil hypermétrope (moins de 50 δ) :\nquelle vergence donnes-tu aux lunettes ?"
+    "text": "Corrige un œil hypermétrope (moins de 50 δ) :\nquelle vergence donnes-tu aux lunettes ?",
+    "ar": "صحّح عيناً مديدة (أقل من 50 δ):\nما القوة التي تعطيها للنظارة؟"
    }
   ],
   "required": [
@@ -1327,7 +1339,9 @@ const SPEC = {
    "myope",
    "hyper"
   ],
-  "note": "Vergence totale = œil + lunettes (APPRO). Distance de l'image = 1000 ÷ C en mm, rétine à 20 mm, recalculées à chaque mouvement."
+  "note": "Vergence totale = œil + lunettes (APPRO). Distance de l'image = 1000 ÷ C en mm, rétine à 20 mm, recalculées à chaque mouvement.",
+  "titleAr": "العين ونظارتها",
+  "introAr": "قوة جُليدية العين وقوة النظارة تُجمعان. قوة العين العادية 50 δ: تتكون صورة جسم بعيد حينئذ على 20 mm، فوق الشبكية. اختر قوة العين وقوة النظارة."
  },
  "rule": {
   "blocks": [
@@ -1383,7 +1397,8 @@ const SPEC = {
       "c*100",
       "vergence"
      ]
-    ]
+    ],
+    "ar": "قوة مكبّرة {c:0} δ.\nما مسافتها البؤرية بـ cm؟"
    },
    {
     "label": "Niveau 2",
@@ -1410,7 +1425,8 @@ const SPEC = {
       "Ce",
       "oeil"
      ]
-    ]
+    ],
+    "ar": "قوة عين تلميذ {Ce:0} δ. لكي يرى البعيد بوضوح، يجب أن تساوي القوة الإجمالية عين + نظارة 50 δ.\nما القوة التي يجب أن تكون لنظارته بـ δ؟ (سالبة إذا كانت النظارة مفرّقة)"
    },
    {
     "label": "Niveau 3 · APPRO",
@@ -1437,7 +1453,8 @@ const SPEC = {
       "20",
       "toujours_nette"
      ]
-    ]
+    ],
+    "ar": "قوة عين بدون نظارة {Ce:0} δ.\nعلى أي مسافة من الجُليدية تتكون صورة جسم بعيد جداً، بـ mm؟ (المسافة = 1000 ÷ C)"
    }
   ]
  },

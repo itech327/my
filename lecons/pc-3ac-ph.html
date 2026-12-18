@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -1301,7 +1304,8 @@ const SPEC = {
      "min": 1,
      "max": 13,
      "step": 1,
-     "value": 2
+     "value": 2,
+     "ar": "pH البداية"
     },
     {
      "id": "n",
@@ -1309,7 +1313,8 @@ const SPEC = {
      "min": 0,
      "max": 5,
      "step": 1,
-     "value": 0
+     "value": 0,
+     "ar": "عدد مرات التخفيف 10 مرات"
     }
    ],
    "outputs": [
@@ -1317,21 +1322,24 @@ const SPEC = {
      "id": "ph",
      "label": "pH après dilution",
      "expr": "(p<7)*min(7,p+n) + (p>7)*max(7,p-n) + (p==7)*7",
-     "digits": 0
+     "digits": 0,
+     "ar": "pH بعد التخفيف"
     },
     {
      "id": "v",
      "label": "Volume final pour 10 mL au départ",
      "unit": "L",
      "expr": "10*pow(10,n)/1000",
-     "digits": 2
+     "digits": 2,
+     "ar": "الحجم النهائي انطلاقاً من 10 mL"
     }
    ],
    "bars": [
     {
      "id": "ph",
      "label": "pH sur l'échelle de 0 à 14",
-     "max": 14
+     "max": 14,
+     "ar": "pH على السلم من 0 إلى 14"
     }
    ],
    "scene": {
@@ -1629,20 +1637,24 @@ const SPEC = {
      5
     ],
     "when": "p == 2",
-    "text": "Pars d'un pH 2 et dilue 0, 2 puis 5 fois par 10. Le pH dépasse-t-il 7 ?"
+    "text": "Pars d'un pH 2 et dilue 0, 2 puis 5 fois par 10. Le pH dépasse-t-il 7 ?",
+    "ar": "ابدأ من pH 2 وخفّف 0 ثم 2 ثم 5 مرات بعامل 10. هل يتجاوز pH القيمة 7؟"
    },
    {
     "id": "base",
     "type": "condition",
     "expr": "p >= 11 && n >= 2",
-    "text": "Fais de même avec une solution basique (pH 11 ou plus). Dans quel sens bouge le pH ?"
+    "text": "Fais de même avec une solution basique (pH 11 ou plus). Dans quel sens bouge le pH ?",
+    "ar": "افعل نفس الشيء مع محلول قاعدي (pH 11 أو أكثر). في أي اتجاه يتحرك pH؟"
    }
   ],
   "required": [
    "acide",
    "base"
   ],
-  "note": "Recalculé à chaque mouvement. Pour un acide fort, chaque dilution par 10 augmente le pH de 1 ; pour une base forte, elle le diminue de 1 ; dans les deux cas le pH s'arrête à 7, celui de l'eau pure (APPRO). Regarde aussi le volume : 5 dilutions de 10 mL donnent 1000 L."
+  "note": "Recalculé à chaque mouvement. Pour un acide fort, chaque dilution par 10 augmente le pH de 1 ; pour une base forte, elle le diminue de 1 ; dans les deux cas le pH s'arrête à 7, celui de l'eau pure (APPRO). Regarde aussi le volume : 5 dilutions de 10 mL donnent 1000 L.",
+  "titleAr": "نخفف 10 مرات، مرة بعد مرة",
+  "introAr": "اختر pH البداية، ثم عدد مرات التخفيف 10 مرات (نبدأ بـ 10 mL). نموذج حمض أو قاعدة قوية."
  },
  "rule": {
   "blocks": [
@@ -1702,7 +1714,8 @@ const SPEC = {
       "v/f",
       "volume"
      ]
-    ]
+    ],
+    "ar": "نريد تخفيف {v:0} mL من محلول {f:0} مرات.\nما حجم الماء الذي يجب إضافته؟"
    },
    {
     "label": "Niveau 2",
@@ -1729,7 +1742,8 @@ const SPEC = {
       "p-k",
       "sens_ph"
      ]
-    ]
+    ],
+    "ar": "محلول حمض قوي قيمة pH فيه {p:0}. نخففه {k:0} مرات متتالية بعامل 10 (تعمّق).\nما القيمة الجديدة لـ pH؟"
    },
    {
     "label": "Niveau 3",
@@ -1756,7 +1770,8 @@ const SPEC = {
       "p",
       "reste"
      ]
-    ]
+    ],
+    "ar": "محلول قاعدة قوية قيمة pH فيه {p:0}. نخففه {k:0} مرات متتالية بعامل 10 (تعمّق).\nما القيمة الجديدة لـ pH؟"
    }
   ]
  },

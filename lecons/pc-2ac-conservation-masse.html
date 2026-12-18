@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -1188,7 +1191,7 @@ const SPEC = {
  ],
  "experiment": {
   "title": "Le flacon sur la balance",
-  "intro": "Le flacon vide pèse 150 g. Choisis la masse de vinaigre et de bicarbonate, bouche ou non le flacon (0 = ouvert, 1 = bouché), et compare la masse avant et après la réaction.",
+  "intro": "Le flacon vide pèse 150 g. Choisis la masse de vinaigre et de bicarbonate, bouche ou non le flacon, et compare la masse avant et après la réaction.",
   "widget": "curseurs",
   "params": {
    "inputs": [
@@ -1199,7 +1202,8 @@ const SPEC = {
      "min": 50,
      "max": 200,
      "step": 25,
-     "value": 100
+     "value": 100,
+     "ar": "الخل"
     },
     {
      "id": "b",
@@ -1208,7 +1212,8 @@ const SPEC = {
      "min": 0,
      "max": 10,
      "step": 1,
-     "value": 2
+     "value": 2,
+     "ar": "البيكربونات"
     },
     {
      "id": "f",
@@ -1217,7 +1222,20 @@ const SPEC = {
      "min": 0,
      "max": 1,
      "step": 1,
-     "value": 0
+     "value": 0,
+     "choices": [
+      [
+       0,
+       "Flacon ouvert",
+       "قارورة مفتوحة"
+      ],
+      [
+       1,
+       "Flacon bouché",
+       "قارورة مسدودة"
+      ]
+     ],
+     "ar": "القارورة"
     }
    ],
    "outputs": [
@@ -1226,28 +1244,32 @@ const SPEC = {
      "label": "Masse avant",
      "unit": "g",
      "expr": "150+v+b",
-     "digits": 2
+     "digits": 2,
+     "ar": "الكتلة قبل"
     },
     {
      "id": "C",
      "label": "Gaz formé (dioxyde de carbone)",
      "unit": "g",
      "expr": "min(b*44/84,0.044*v)",
-     "digits": 2
+     "digits": 2,
+     "ar": "الغاز المتكون (ثنائي أكسيد الكربون)"
     },
     {
      "id": "P",
      "label": "Masse après",
      "unit": "g",
      "expr": "150+v+b-(1-f)*C",
-     "digits": 2
+     "digits": 2,
+     "ar": "الكتلة بعد"
     }
    ],
    "bars": [
     {
      "id": "C",
      "label": "Gaz formé, jusqu'à 6 g",
-     "max": 6
+     "max": 6,
+     "ar": "الغاز المتكون، حتى 6 g"
     }
    ],
    "scene": {
@@ -1423,13 +1445,15 @@ const SPEC = {
     "id": "ferme",
     "type": "condition",
     "expr": "f == 1 && b >= 4",
-    "text": "Flacon bouché, au moins 4 g de bicarbonate : compare la masse avant et après."
+    "text": "Flacon bouché, au moins 4 g de bicarbonate : compare la masse avant et après.",
+    "ar": "القارورة مسدودة، و4 g على الأقل من البيكربونات: قارن الكتلة قبل وبعد."
    },
    {
     "id": "ouvert",
     "type": "condition",
     "expr": "f == 0 && b >= 4",
-    "text": "Même mélange, flacon ouvert.\nDe combien la balance baisse-t-elle ?"
+    "text": "Même mélange, flacon ouvert.\nDe combien la balance baisse-t-elle ?",
+    "ar": "نفس الخليط، والقارورة مفتوحة.\nبكم ينقص الميزان؟"
    },
    {
     "id": "dose",
@@ -1441,14 +1465,17 @@ const SPEC = {
      6
     ],
     "when": "f == 0 && v == 100",
-    "text": "Flacon ouvert, 100 g de vinaigre : compare 2, 4 et 6 g de bicarbonate. Puis essaie 10 g."
+    "text": "Flacon ouvert, 100 g de vinaigre : compare 2, 4 et 6 g de bicarbonate. Puis essaie 10 g.",
+    "ar": "القارورة مفتوحة، و100 g من الخل: قارن 2 و4 و6 g من البيكربونات. ثم جرّب 10 g."
    }
   ],
   "required": [
    "ferme",
    "ouvert"
   ],
-  "note": "Modèle : 84 g de bicarbonate donnent 44 g de dioxyde de carbone ; 100 g de vinaigre à 6 % en libèrent au plus 4,4 g. Le premier réactif épuisé arrête la réaction (APPRO)."
+  "note": "Modèle : 84 g de bicarbonate donnent 44 g de dioxyde de carbone ; 100 g de vinaigre à 6 % en libèrent au plus 4,4 g. Le premier réactif épuisé arrête la réaction (APPRO).",
+  "titleAr": "القارورة على الميزان",
+  "introAr": "كتلة القارورة الفارغة 150 g. اختر كتلة الخل وكتلة البيكربونات، سُدّ القارورة أو اتركها مفتوحة، وقارن الكتلة قبل التفاعل وبعده."
  },
  "rule": {
   "blocks": [
@@ -1508,7 +1535,8 @@ const SPEC = {
       "fe-s",
       "soustraction"
      ]
-    ]
+    ],
+    "ar": "{fe:0} g من الحديد تتفاعل كلياً مع {s:0} g من الكبريت.\nما كتلة كبريتور الحديد المحصل عليها بـ g؟"
    },
    {
     "label": "Niveau 2",
@@ -1535,7 +1563,8 @@ const SPEC = {
       "ox",
       "gaz_rien"
      ]
-    ]
+    ],
+    "ar": "عند حرق {mg:1} g من المغنيزيوم في ثنائي الأكسجين، نحصل على {ox:1} g من أكسيد المغنيزيوم.\nما كتلة ثنائي الأكسجين المستهلكة بـ g؟"
    },
    {
     "label": "Niveau 3",
@@ -1558,7 +1587,8 @@ const SPEC = {
       "fe-3",
       "proportion"
      ]
-    ]
+    ],
+    "ar": "7 g من الحديد تتفاعل تماماً مع 4 g من الكبريت.\nما كتلة الكبريت اللازمة لـ {fe:0} g من الحديد بـ g؟"
    }
   ]
  },

@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -1379,26 +1382,31 @@ const SPEC = {
     "id": "serie",
     "type": "condition",
     "expr": "montage == 0 && ferme == 1 && U == 6",
-    "text": "En série sous 6 V : compare I₁ et I₂, puis ajoute U₁ et U₂."
+    "text": "En série sous 6 V : compare I₁ et I₂, puis ajoute U₁ et U₂.",
+    "ar": "على التوالي تحت 6 V: قارن I₁ و I₂، ثم اجمع U₁ و U₂."
    },
    {
     "id": "deriv",
     "type": "condition",
     "expr": "montage == 1 && ferme == 1 && U == 6",
-    "text": "Passe en dérivation sous 6 V : compare U₁, U₂ et la tension de la pile, puis ajoute I₁ et I₂."
+    "text": "Passe en dérivation sous 6 V : compare U₁, U₂ et la tension de la pile, puis ajoute I₁ et I₂.",
+    "ar": "انتقل إلى التوازي تحت 6 V: قارن U₁ و U₂ وتوتر العمود، ثم اجمع I₁ و I₂."
    },
    {
     "id": "ouvert",
     "type": "condition",
     "expr": "ferme == 0",
-    "text": "Ouvre l'interrupteur :\nque deviennent les lampes ?"
+    "text": "Ouvre l'interrupteur :\nque deviennent les lampes ?",
+    "ar": "افتح قاطع التيار:\nماذا يحدث للمصباحين؟"
    }
   ],
   "required": [
    "serie",
    "deriv"
   ],
-  "note": "Chaque valeur est recalculée à chaque mouvement. L'ampèremètre indique l'intensité du courant principal."
+  "note": "Chaque valeur est recalculée à chaque mouvement. L'ampèremètre indique l'intensité du courant principal.",
+  "titleAr": "طاولة التركيب",
+  "introAr": "اختر توتر العمود والتركيب. افتح قاطع التيار وأغلقه. انظر إلى شدات التيار والتوترات في كل مصباح."
  },
  "rule": {
   "blocks": [
@@ -1458,7 +1466,8 @@ const SPEC = {
       "abs(U2-U1)",
       "diff"
      ]
-    ]
+    ],
+    "ar": "مصباحان على التوالي. U₁ = {U1:0} V و U₂ = {U2:0} V.\nاحسب توتر العمود."
    },
    {
     "label": "Niveau 2",
@@ -1485,7 +1494,8 @@ const SPEC = {
       "abs(I2-I1)",
       "diff"
      ]
-    ]
+    ],
+    "ar": "مصباحان على التوازي. I₁ = {I1:1} A و I₂ = {I2:1} A.\nاحسب شدة التيار في الفرع الرئيسي."
    },
    {
     "label": "Niveau 3",
@@ -1508,7 +1518,8 @@ const SPEC = {
       "2*U",
       "u_somme_para"
      ]
-    ]
+    ],
+    "ar": "مصباحان على التوازي مع عمود توتره {U:0} V.\nاحسب التوتر بين مربطي L1."
    }
   ]
  },

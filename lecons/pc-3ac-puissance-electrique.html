@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -1068,7 +1071,7 @@ const SPEC = {
  ],
  "experiment": {
   "title": "Le tableau électrique de la maison",
-  "intro": "La maison est alimentée sous 220 V et protégée par un disjoncteur de 16 A. Allume les appareils (0 = éteint, 1 = allumé) et regarde la puissance totale et l'intensité.",
+  "intro": "La maison est alimentée sous 220 V et protégée par un disjoncteur de 16 A. Allume les appareils et regarde la puissance totale et l'intensité.",
   "widget": "curseurs",
   "params": {
    "inputs": [
@@ -1079,7 +1082,8 @@ const SPEC = {
      "min": 0,
      "max": 10,
      "step": 1,
-     "value": 2
+     "value": 2,
+     "ar": "مصابيح من 60 W"
     },
     {
      "id": "b",
@@ -1088,7 +1092,20 @@ const SPEC = {
      "min": 0,
      "max": 1,
      "step": 1,
-     "value": 0
+     "value": 0,
+     "choices": [
+      [
+       0,
+       "Éteinte",
+       "مطفأة"
+      ],
+      [
+       1,
+       "Allumée",
+       "مشغّلة"
+      ]
+     ],
+     "ar": "غلاية 2000 W"
     },
     {
      "id": "r",
@@ -1097,7 +1114,8 @@ const SPEC = {
      "min": 0,
      "max": 2,
      "step": 1,
-     "value": 0
+     "value": 0,
+     "ar": "مدفآت من 1500 W"
     },
     {
      "id": "f",
@@ -1106,7 +1124,20 @@ const SPEC = {
      "min": 0,
      "max": 1,
      "step": 1,
-     "value": 0
+     "value": 0,
+     "choices": [
+      [
+       0,
+       "Éteint",
+       "مطفأ"
+      ],
+      [
+       1,
+       "Allumé",
+       "مشغّل"
+      ]
+     ],
+     "ar": "فرن 2400 W"
     }
    ],
    "outputs": [
@@ -1115,21 +1146,24 @@ const SPEC = {
      "label": "Puissance totale",
      "unit": "W",
      "expr": "60*n+2000*b+1500*r+2400*f",
-     "digits": 0
+     "digits": 0,
+     "ar": "القدرة الإجمالية"
     },
     {
      "id": "I",
      "label": "Intensité totale",
      "unit": "A",
      "expr": "P/220",
-     "digits": 1
+     "digits": 1,
+     "ar": "الشدة الإجمالية"
     }
    ],
    "bars": [
     {
      "id": "I",
      "label": "Intensité, le disjoncteur coupe au-delà de 16 A",
-     "max": 16
+     "max": 16,
+     "ar": "الشدة، يقطع الفاصل فوق 16 A"
     }
    ],
    "scene": {
@@ -1258,7 +1292,8 @@ const SPEC = {
     "id": "seule",
     "type": "condition",
     "expr": "b == 1 && n == 0 && r == 0 && f == 0",
-    "text": "N'allume que la bouilloire (220 V – 2000 W). Lis P et I : I = 2000 ÷ 220."
+    "text": "N'allume que la bouilloire (220 V – 2000 W). Lis P et I : I = 2000 ÷ 220.",
+    "ar": "شغّل الغلاية وحدها (220 V – 2000 W). اقرأ P و I: I = 2000 ÷ 220."
    },
    {
     "id": "ajout",
@@ -1270,20 +1305,24 @@ const SPEC = {
      2
     ],
     "when": "b == 0 && n == 0 && f == 0",
-    "text": "Sans autre appareil, compare 0, 1 et 2 radiateurs."
+    "text": "Sans autre appareil, compare 0, 1 et 2 radiateurs.",
+    "ar": "بدون جهاز آخر، قارن 0 و 1 و 2 مدفأة."
    },
    {
     "id": "coupe",
     "type": "condition",
     "expr": "60*n+2000*b+1500*r+2400*f > 3520",
-    "text": "Refais la cuisine de l'accroche : bouilloire, radiateur, puis four.\nL'intensité dépasse-t-elle 16 A ?"
+    "text": "Refais la cuisine de l'accroche : bouilloire, radiateur, puis four.\nL'intensité dépasse-t-elle 16 A ?",
+    "ar": "أعد مطبخ البداية: الغلاية، ثم المدفأة، ثم الفرن.\nهل تتجاوز الشدة 16 A؟"
    }
   ],
   "required": [
    "seule",
    "ajout"
   ],
-  "note": "P = 60 n + 2000 b + 1500 r + 2400 f, puis I = P ÷ 220, recalculés à chaque mouvement. Au-delà de 16 A, soit 3520 W, le disjoncteur coupe."
+  "note": "P = 60 n + 2000 b + 1500 r + 2400 f, puis I = P ÷ 220, recalculés à chaque mouvement. Au-delà de 16 A, soit 3520 W, le disjoncteur coupe.",
+  "titleAr": "اللوحة الكهربائية للمنزل",
+  "introAr": "المنزل مغذّى تحت 220 V ومحمي بفاصل من 16 A. شغّل الأجهزة وانظر إلى القدرة الإجمالية وشدة التيار."
  },
  "rule": {
   "blocks": [
@@ -1343,7 +1382,8 @@ const SPEC = {
       "U/I",
       "divise"
      ]
-    ]
+    ],
+    "ar": "جهاز يشتغل تحت {U:0} V ويعبره تيار شدته {I:1} A.\nاحسب قدرته."
    },
    {
     "label": "Niveau 2",
@@ -1366,7 +1406,8 @@ const SPEC = {
       "P*220",
       "multiplie"
      ]
-    ]
+    ],
+    "ar": "جهاز يحمل الإشارة 220 V – {P:0} W.\nاحسب شدة التيار الذي يعبره حين يشتغل بشكل عادي."
    },
    {
     "label": "Niveau 3",
@@ -1393,7 +1434,8 @@ const SPEC = {
       "220/(60*n+2000+F)",
       "inverse"
      ]
-    ]
+    ],
+    "ar": "تحت 220 V، نشغّل معاً {n:0} مصابيح من 60 W وغلاية من 2000 W وجهازاً من {F:0} W.\nاحسب الشدة الإجمالية."
    }
   ]
  },

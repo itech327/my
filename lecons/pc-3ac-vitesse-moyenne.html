@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -1114,7 +1117,8 @@ const SPEC = {
      "max": 200,
      "step": 10,
      "value": 60,
-     "unit": "km"
+     "unit": "km",
+     "ar": "المسافة المقطوعة"
     },
     {
      "id": "t",
@@ -1123,7 +1127,8 @@ const SPEC = {
      "max": 240,
      "step": 15,
      "value": 60,
-     "unit": "min"
+     "unit": "min",
+     "ar": "مدة الرحلة"
     }
    ],
    "outputs": [
@@ -1132,28 +1137,32 @@ const SPEC = {
      "label": "Durée en heures",
      "expr": "t/60",
      "unit": "h",
-     "digits": 2
+     "digits": 2,
+     "ar": "المدة بالساعات"
     },
     {
      "id": "v",
      "label": "Vitesse moyenne",
      "expr": "d/th",
      "unit": "km/h",
-     "digits": 1
+     "digits": 1,
+     "ar": "السرعة المتوسطة"
     },
     {
      "id": "vms",
      "label": "Vitesse moyenne",
      "expr": "v/3.6",
      "unit": "m/s",
-     "digits": 1
+     "digits": 1,
+     "ar": "السرعة المتوسطة"
     }
    ],
    "bars": [
     {
      "id": "v",
      "label": "Vitesse (km/h)",
-     "max": 300
+     "max": 300,
+     "ar": "السرعة (km/h)"
     }
    ],
    "scene": {
@@ -1304,7 +1313,8 @@ const SPEC = {
      120
     ],
     "when": "t == 60",
-    "text": "Garde 60 min et passe la distance de 60 km à 120 km :\nque devient la vitesse ?"
+    "text": "Garde 60 min et passe la distance de 60 km à 120 km :\nque devient la vitesse ?",
+    "ar": "احتفظ بـ 60 min وانقل المسافة من 60 km إلى 120 km:\nماذا يحدث للسرعة؟"
    },
    {
     "id": "duree",
@@ -1315,13 +1325,15 @@ const SPEC = {
      120
     ],
     "when": "d == 120",
-    "text": "Garde 120 km et passe la durée de 60 min à 120 min :\nque devient la vitesse ?"
+    "text": "Garde 120 km et passe la durée de 60 min à 120 min :\nque devient la vitesse ?",
+    "ar": "احتفظ بـ 120 km وانقل المدة من 60 min إلى 120 min:\nماذا يحدث للسرعة؟"
    },
    {
     "id": "conv",
     "type": "condition",
     "expr": "d == 90 && t == 75",
-    "text": "Mets 90 km en 75 min : lis la vitesse en km/h et en m/s."
+    "text": "Mets 90 km en 75 min : lis la vitesse en km/h et en m/s.",
+    "ar": "ضع 90 km في 75 min: اقرأ السرعة بـ km/h وبـ m/s."
    }
   ],
   "required": [
@@ -1329,7 +1341,9 @@ const SPEC = {
    "duree",
    "conv"
   ],
-  "note": "v = d ÷ t avec t en heures, puis v en m/s = v en km/h ÷ 3,6."
+  "note": "v = d ÷ t avec t en heures, puis v en m/s = v en km/h ÷ 3,6.",
+  "titleAr": "طاولة القياس",
+  "introAr": "اختر المسافة المقطوعة والمدة. تُحسب السرعة المتوسطة بـ km/h ثم بـ m/s."
  },
  "rule": {
   "blocks": [
@@ -1389,7 +1403,8 @@ const SPEC = {
       "h/d",
       "inverse"
      ]
-    ]
+    ],
+    "ar": "مركبة تقطع {d:0} km في {h:0} h.\nاحسب سرعتها المتوسطة."
    },
    {
     "label": "Niveau 2",
@@ -1412,7 +1427,8 @@ const SPEC = {
       "v",
       "sans_conv"
      ]
-    ]
+    ],
+    "ar": "سيارة تسير بـ {v:0} km/h.\nعبّر عن سرعتها بـ m/s."
    },
    {
     "label": "Niveau 3",
@@ -1439,7 +1455,8 @@ const SPEC = {
       "d*t/60",
       "produit"
      ]
-    ]
+    ],
+    "ar": "عدّاء يقطع {d:0} km في {t:0} دقيقة.\nاحسب سرعته المتوسطة بـ km/h."
    }
   ]
  },

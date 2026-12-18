@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -1229,7 +1232,8 @@ const SPEC = {
      "min": 20,
      "max": 200,
      "step": 20,
-     "value": 100
+     "value": 100,
+     "ar": "كتلة الملوِّث المطروحة"
     },
     {
      "id": "V",
@@ -1238,7 +1242,8 @@ const SPEC = {
      "min": 10,
      "max": 200,
      "step": 10,
-     "value": 50
+     "value": 50,
+     "ar": "حجم الهواء"
     }
    ],
    "outputs": [
@@ -1247,21 +1252,24 @@ const SPEC = {
      "label": "Concentration c = m ÷ V",
      "unit": "mg/m³",
      "expr": "m/V",
-     "digits": 1
+     "digits": 1,
+     "ar": "التركيز c = m ÷ V"
     },
     {
      "id": "r",
      "label": "Par rapport au repère de 10 mg/m³",
      "unit": "×",
      "expr": "m/V/10",
-     "digits": 2
+     "digits": 2,
+     "ar": "مقارنة بالمرجع 10 mg/m³"
     }
    ],
    "bars": [
     {
      "id": "c",
      "label": "Concentration",
-     "max": 20
+     "max": 20,
+     "ar": "التركيز"
     }
    ],
    "scene": {
@@ -1327,7 +1335,8 @@ const SPEC = {
      200
     ],
     "when": "V == 50",
-    "text": "Garde 50 m³ d'air et essaie 20 mg puis 200 mg de polluant :\nque devient la concentration ?"
+    "text": "Garde 50 m³ d'air et essaie 20 mg puis 200 mg de polluant :\nque devient la concentration ?",
+    "ar": "احتفظ بـ 50 m³ من الهواء وجرّب 20 mg ثم 200 mg من الملوِّث:\nماذا يحدث للتركيز؟"
    },
    {
     "id": "dilution",
@@ -1338,13 +1347,15 @@ const SPEC = {
      200
     ],
     "when": "m == 100",
-    "text": "Garde 100 mg de polluant et essaie 10 m³ puis 200 m³ d'air :\nque devient la concentration ?"
+    "text": "Garde 100 mg de polluant et essaie 10 m³ puis 200 m³ d'air :\nque devient la concentration ?",
+    "ar": "احتفظ بـ 100 mg من الملوِّث وجرّب 10 m³ ثم 200 m³ من الهواء:\nماذا يحدث للتركيز؟"
    },
    {
     "id": "aere",
     "type": "condition",
     "expr": "m > 100 && c < 2",
-    "text": "Rends l'air sain, concentration inférieure à 2 mg/m³, alors que l'usine rejette plus de 100 mg :\ncomment fais-tu ?"
+    "text": "Rends l'air sain, concentration inférieure à 2 mg/m³, alors que l'usine rejette plus de 100 mg :\ncomment fais-tu ?",
+    "ar": "اجعل الهواء سليماً، بتركيز أقل من 2 mg/m³، والمصنع يطرح أكثر من 100 mg:\nكيف تفعل؟"
    }
   ],
   "required": [
@@ -1352,7 +1363,9 @@ const SPEC = {
    "dilution",
    "aere"
   ],
-  "note": "Concentration = masse de polluant ÷ volume d'air (APPRO). Le repère de 10 mg/m³ est une valeur d'exercice, pas un seuil réglementaire."
+  "note": "Concentration = masse de polluant ÷ volume d'air (APPRO). Le repère de 10 mg/m³ est une valeur d'exercice, pas un seuil réglementaire.",
+  "titleAr": "الملوِّث في الهواء",
+  "introAr": "مدخنة تطرح كتلة من ملوِّث في حجم من الهواء. اختر الكتلة المطروحة وحجم الهواء الذي تتوزع فيه، ثم انظر إلى التركيز."
  },
  "rule": {
   "blocks": [
@@ -1408,7 +1421,8 @@ const SPEC = {
       "21*V",
       "pourcent"
      ]
-    ]
+    ],
+    "ar": "قاعة دراسة تحتوي على {V:0} m³ من الهواء. يحتوي الهواء على حوالي 21 % من ثنائي الأكسجين حجماً.\nما حجم ثنائي الأكسجين في القاعة بـ m³؟"
    },
    {
     "label": "Niveau 2 · APPRO",
@@ -1435,7 +1449,8 @@ const SPEC = {
       "m*V",
       "produit"
      ]
-    ]
+    ],
+    "ar": "مدخنة تطرح {m:0} mg من ملوِّث في {V:0} m³ من الهواء.\nما التركيز بـ mg/m³؟"
    },
    {
     "label": "Niveau 3 · APPRO",
@@ -1462,7 +1477,8 @@ const SPEC = {
       "c+V",
       "somme"
      ]
-    ]
+    ],
+    "ar": "هواء ورشة حجمها {V:0} m³ تركيزه من الملوِّث {c:0} mg/m³.\nما كتلة الملوِّث التي يحتويها بـ mg؟"
    }
   ]
  },

@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -1170,7 +1173,8 @@ const SPEC = {
      "min": 0,
      "max": 45,
      "step": 5,
-     "value": 30
+     "value": 30,
+     "ar": "زاوية الورود i"
     },
     {
      "id": "n",
@@ -1179,7 +1183,8 @@ const SPEC = {
      "min": 1,
      "max": 1.6,
      "step": 0.1,
-     "value": 1.3
+     "value": 1.3,
+     "ar": "معامل انكسار الوسط"
     }
    ],
    "outputs": [
@@ -1188,21 +1193,24 @@ const SPEC = {
      "label": "Angle de réfraction r",
      "unit": "°",
      "expr": "i/n",
-     "digits": 1
+     "digits": 1,
+     "ar": "زاوية الانكسار r"
     },
     {
      "id": "dev",
      "label": "Déviation i − r",
      "unit": "°",
      "expr": "i-i/n",
-     "digits": 1
+     "digits": 1,
+     "ar": "الانحراف i − r"
     }
    ],
    "bars": [
     {
      "id": "dev",
      "label": "Déviation, échelle de 0 à 20°",
-     "max": 20
+     "max": 20,
+     "ar": "الانحراف، سلم من 0 إلى 20°"
     }
    ],
    "scene": {
@@ -1355,26 +1363,31 @@ const SPEC = {
     "id": "normale",
     "type": "condition",
     "expr": "i == 0 && n > 1.2",
-    "text": "Mets l'angle d'incidence à 0° dans l'eau (indice 1,3).\nQue vaut la déviation ?"
+    "text": "Mets l'angle d'incidence à 0° dans l'eau (indice 1,3).\nQue vaut la déviation ?",
+    "ar": "ضع زاوية الورود 0° في الماء (المعامل 1,3).\nكم يساوي الانحراف؟"
    },
    {
     "id": "verre",
     "type": "condition",
     "expr": "n >= 1.5 && i >= 30",
-    "text": "Choisis du verre (indice 1,5 ou plus) avec i d'au moins 30°.\nLa déviation est-elle plus grande que dans l'eau ?"
+    "text": "Choisis du verre (indice 1,5 ou plus) avec i d'au moins 30°.\nLa déviation est-elle plus grande que dans l'eau ?",
+    "ar": "اختر الزجاج (المعامل 1,5 أو أكثر) مع i يساوي 30° على الأقل.\nهل الانحراف أكبر منه في الماء؟"
    },
    {
     "id": "air",
     "type": "condition",
     "expr": "n == 1 && i > 0",
-    "text": "Défi : indice 1, c'est de l'air dans de l'air, avec i plus grand que 0°.\nQue se passe-t-il ?"
+    "text": "Défi : indice 1, c'est de l'air dans de l'air, avec i plus grand que 0°.\nQue se passe-t-il ?",
+    "ar": "تحدٍّ: المعامل 1، أي هواء في هواء، مع i أكبر من 0°.\nماذا يحدث؟"
    }
   ],
   "required": [
    "normale",
    "verre"
   ],
-  "note": "Modèle simplifié : r ≈ i ÷ n, valable pour i jusqu'à 45°. Déviation = i − r. Valeurs approchées."
+  "note": "Modèle simplifié : r ≈ i ÷ n, valable pour i jusqu'à 45°. Déviation = i − r. Valeurs approchées.",
+  "titleAr": "شعاع يدخل وسطاً",
+  "introAr": "اختر زاوية الورود i والوسط (المعامل 1 للهواء، و1,3 للماء، و1,5 للزجاج). تُحسب زاوية الانكسار r والانحراف مع كل ضبط."
  },
  "rule": {
   "blocks": [
@@ -1437,7 +1450,8 @@ const SPEC = {
       "i+r",
       "somme_ir"
      ]
-    ]
+    ],
+    "ar": "شعاع يصل إلى الماء بـ i = {i:0}° ونقيس r = {r:0}°.\nما انحراف الشعاع؟"
    },
    {
     "label": "Niveau 2",
@@ -1460,7 +1474,8 @@ const SPEC = {
       "180-s",
       "supplementaire"
      ]
-    ]
+    ],
+    "ar": "شعاع يكوّن زاوية {s:0}° مع سطح الماء.\nما زاوية الورود i؟"
    },
    {
     "label": "Niveau 3",
@@ -1487,7 +1502,8 @@ const SPEC = {
       "d",
       "prend_d"
      ]
-    ]
+    ],
+    "ar": "شعاع ينتقل من الهواء إلى الزجاج: ينحرف بـ {d:0}° وزاوية الانكسار r = {r:0}°.\nما زاوية الورود i؟"
    }
   ]
  },

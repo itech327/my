@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -1250,18 +1253,41 @@ const SPEC = {
  ],
  "experiment": {
   "title": "Ions, soude et précipité",
-  "intro": "Un ion métallique M²⁺ ou M³⁺ précipite avec les ions OH⁻ de la soude. Choisis l'ion : 1 Fe²⁺ (vert), 2 Fe³⁺ (rouille), 3 Cu²⁺ (bleu), 4 Zn²⁺ (blanc). Les quantités sont en millimoles.",
+  "intro": "Un ion métallique M²⁺ ou M³⁺ précipite avec les ions OH⁻ de la soude. Choisis l'ion : Fe²⁺ (précipité vert), Fe³⁺ (rouille), Cu²⁺ (bleu) ou Zn²⁺ (blanc). Les quantités sont en millimoles.",
   "widget": "curseurs",
   "params": {
    "inputs": [
     {
      "id": "i",
-     "label": "Ion (1 Fe²⁺, 2 Fe³⁺, 3 Cu²⁺, 4 Zn²⁺)",
+     "label": "Ion",
      "unit": "",
      "min": 1,
      "max": 4,
      "step": 1,
-     "value": 1
+     "value": 1,
+     "choices": [
+      [
+       1,
+       "Fe²⁺ (vert)",
+       "أخضر"
+      ],
+      [
+       2,
+       "Fe³⁺ (rouille)",
+       "بلون الصدأ"
+      ],
+      [
+       3,
+       "Cu²⁺ (bleu)",
+       "أزرق"
+      ],
+      [
+       4,
+       "Zn²⁺ (blanc)",
+       "أبيض"
+      ]
+     ],
+     "ar": "الأيون"
     },
     {
      "id": "n",
@@ -1270,7 +1296,8 @@ const SPEC = {
      "min": 1,
      "max": 6,
      "step": 1,
-     "value": 3
+     "value": 3,
+     "ar": "الأيونات في المحلول"
     },
     {
      "id": "O",
@@ -1279,7 +1306,8 @@ const SPEC = {
      "min": 1,
      "max": 18,
      "step": 1,
-     "value": 6
+     "value": 6,
+     "ar": "أيونات OH⁻ المضافة (الصودا)"
     }
    ],
    "outputs": [
@@ -1288,40 +1316,46 @@ const SPEC = {
      "label": "Charge de l'ion",
      "unit": "",
      "expr": "2+max(0,1-abs(i-2))",
-     "digits": 0
+     "digits": 0,
+     "ar": "شحنة الأيون"
     },
     {
      "id": "B",
      "label": "OH⁻ nécessaires pour tout précipiter",
      "unit": "mmol",
      "expr": "z*n",
-     "digits": 0
+     "digits": 0,
+     "ar": "OH⁻ اللازمة لترسيب الكل"
     },
     {
      "id": "P",
      "label": "Ions précipités",
      "unit": "mmol",
      "expr": "min(n,O/z)",
-     "digits": 1
+     "digits": 1,
+     "ar": "الأيونات المترسبة"
     },
     {
      "id": "R",
      "label": "Ions restant en solution",
      "unit": "mmol",
      "expr": "n-P",
-     "digits": 1
+     "digits": 1,
+     "ar": "الأيونات المتبقية في المحلول"
     }
    ],
    "bars": [
     {
      "id": "P",
      "label": "Précipité",
-     "max": 6
+     "max": 6,
+     "ar": "الراسب"
     },
     {
      "id": "R",
      "label": "Restant",
-     "max": 6
+     "max": 6,
+     "ar": "المتبقي"
     }
    ],
    "scene": {
@@ -1517,26 +1551,31 @@ const SPEC = {
     "values": [
      2
     ],
-    "text": "Choisis Fe³⁺ (précipité rouille).\nCombien d'OH⁻ faut-il par ion, comparé à Fe²⁺ ?"
+    "text": "Choisis Fe³⁺ (précipité rouille).\nCombien d'OH⁻ faut-il par ion, comparé à Fe²⁺ ?",
+    "ar": "اختر Fe³⁺ (راسب بلون الصدأ).\nكم OH⁻ يلزم لكل أيون، مقارنة بـ Fe²⁺؟"
    },
    {
     "id": "complet",
     "type": "condition",
     "expr": "min(n,O/(2+max(0,1-abs(i-2)))) == n",
-    "text": "Règle la soude pour que tous les ions précipitent.\nQuel est le minimum d'ions OH⁻ ?"
+    "text": "Règle la soude pour que tous les ions précipitent.\nQuel est le minimum d'ions OH⁻ ?",
+    "ar": "اضبط الصودا لتترسب كل الأيونات.\nما أدنى عدد من أيونات OH⁻؟"
    },
    {
     "id": "defi",
     "type": "condition",
     "expr": "i == 2 && n == 4 && O == 12",
-    "text": "Défi : 4 mmol de Fe³⁺.\nCombien d'OH⁻ faut-il pour tout précipiter ?"
+    "text": "Défi : 4 mmol de Fe³⁺.\nCombien d'OH⁻ faut-il pour tout précipiter ?",
+    "ar": "تحدٍّ: 4 mmol من Fe³⁺.\nكم OH⁻ يلزم لترسيب الكل؟"
    }
   ],
   "required": [
    "rouille",
    "complet"
   ],
-  "note": "Recalculé à chaque mouvement : OH⁻ nécessaires = charge × nombre d'ions ; ions précipités = le plus petit entre n et OH⁻ ÷ charge. Couleurs : Fe²⁺ vert, Fe³⁺ rouille, Cu²⁺ bleu, Zn²⁺ blanc."
+  "note": "Recalculé à chaque mouvement : OH⁻ nécessaires = charge × nombre d'ions ; ions précipités = le plus petit entre n et OH⁻ ÷ charge. Couleurs : Fe²⁺ vert, Fe³⁺ rouille, Cu²⁺ bleu, Zn²⁺ blanc.",
+  "titleAr": "الأيونات والصودا والراسب",
+  "introAr": "أيون فلزي M²⁺ أو M³⁺ يترسب مع أيونات OH⁻ في الصودا. اختر الأيون: Fe²⁺ (راسب أخضر)، Fe³⁺ (بلون الصدأ)، Cu²⁺ (أزرق) أو Zn²⁺ (أبيض). الكميات بالميليمول."
  },
  "rule": {
   "blocks": [
@@ -1591,7 +1630,8 @@ const SPEC = {
       "n+2",
       "additionne"
      ]
-    ]
+    ],
+    "ar": "يترسب Cu²⁺ مع الصودا.\nكم mmol من أيونات OH⁻ يلزم لـ {n:0} mmol من أيونات Cu²⁺؟"
    },
    {
     "label": "Niveau 2",
@@ -1614,7 +1654,8 @@ const SPEC = {
       "n+3",
       "additionne"
      ]
-    ]
+    ],
+    "ar": "يترسب Fe³⁺ مع الصودا.\nكم mmol من أيونات OH⁻ يلزم لـ {n:0} mmol من أيونات Fe³⁺؟"
    },
    {
     "label": "Niveau 3",
@@ -1641,7 +1682,8 @@ const SPEC = {
       "O",
       "oh_tout"
      ]
-    ]
+    ],
+    "ar": "محلول يحتوي على {n:0} mmol من Fe²⁺. نضيف {O:0} mmol من أيونات OH⁻.\nكم mmol من Fe²⁺ تترسب؟"
    }
   ]
  },

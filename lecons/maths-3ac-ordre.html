@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -820,8 +823,8 @@ const SPEC = {
   "title": "La diagonale de la terrasse",
   "text": "Une terrasse carrée a 5 m de côté. Sa diagonale mesure 5√2 m.\nUne barre de 7 m entre-t-elle le long de la diagonale ? Comment comparer 5√2 et 7 sans calculatrice ?",
   "ar": "تيراس مربع ضلعه 5 m، وقطره 5√2 m.\nهل تدخل عصا طولها 7 m على طول القطر؟ كيف نقارن 5√2 و 7 دون آلة حاسبة؟",
-  "audio": "audio/maths-3ac-ordre-question.mp3",
-  "audioText": "عندنا تيراس مربع، الضلع ديالو خمسة ميترو. القطر ديالو هو خمسة في جدر جوج. واش عصا ديال سبعة ميترو كتدخل فالقطر ولا لا؟ بلا آلة حاسبة، كيفاش تثبت هادشي؟ دير التوقع ديالك.",
+  "audio": "audio/maths-3ac-ordre-histoire.mp3",
+  "audioText": "مصطبة مربعة ضلعها خمسة متر، والقطر ديالها خمسة جذر اثنان متر. واش قضيب ديال سبعة متر يدخل على طول القطر؟ كيفاش نقارنو بلا آلة حاسبة؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -854,7 +857,111 @@ const SPEC = {
      "size": 12
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 90,
+       "y": 30,
+       "w": 120,
+       "h": 120,
+       "fill": "sand",
+       "op": 0.5,
+       "stroke": "brown",
+       "fx": "appear"
+      },
+      {
+       "type": "text",
+       "x": 150,
+       "y": 165,
+       "text": "5 m",
+       "size": 12
+      }
+     ]
+    },
+    "text": "Une terrasse carrée a 5 m de côté.",
+    "ar": "مِصطبة مربعة ضلعها 5 m."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 90,
+       "y": 30,
+       "w": 120,
+       "h": 120,
+       "fill": "sand",
+       "op": 0.5,
+       "stroke": "brown"
+      },
+      {
+       "type": "line",
+       "x1": 90,
+       "y1": 150,
+       "x2": 210,
+       "y2": 30,
+       "stroke": "heat-text",
+       "sw": 3,
+       "fx": "pulse"
+      },
+      {
+       "type": "text",
+       "x": 250,
+       "y": 90,
+       "text": "5√2 m",
+       "size": 14,
+       "bold": true
+      }
+     ]
+    },
+    "text": "Sa diagonale mesure 5√2 m.",
+    "ar": "قطرها يقيس 5√2 m."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 40,
+       "y": 80,
+       "w": 250,
+       "h": 12,
+       "rx": 4,
+       "fill": "brown",
+       "fx": "drift"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 60,
+       "text": "barre de 7 m",
+       "size": 13,
+       "bold": true
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 130,
+       "text": "7 ou 5√2 : lequel est le plus grand ?",
+       "size": 13,
+       "fx": "pulse"
+      }
+     ]
+    },
+    "text": "Une barre de 7 m entre-t-elle le long de la diagonale ? Comment comparer sans calculatrice ?",
+    "ar": "هل يدخل قضيب طوله 7 m على طول القطر؟ كيف نقارن دون آلة حاسبة؟"
+   }
+  ]
  },
  "predict": [
   {
@@ -1214,6 +1321,24 @@ const SPEC = {
       "text": "b² − a² = {dq:0}",
       "size": 12,
       "show": "dq*d>=0"
+     }
+    ],
+    "drag": [
+     {
+      "input": "a",
+      "axis": "x",
+      "p0": 63,
+      "p1": 207,
+      "hx": "(135+12*(a))",
+      "hy": "50"
+     },
+     {
+      "input": "b",
+      "axis": "x",
+      "p0": 63,
+      "p1": 231,
+      "hx": "(135+12*(b))",
+      "hy": "50"
      }
     ]
    }

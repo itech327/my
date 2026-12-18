@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -824,8 +827,8 @@ const SPEC = {
   "title": "La pizza coupée en parts égales",
   "text": "Une pizza est coupée en 8 parts égales, toutes depuis le centre. Le tour complet fait 360°.\nQuel angle fait chaque part ? Est-il aigu, droit ou obtus ?",
   "ar": "بيتزا مقطعة إلى 8 أجزاء متساوية كلها من المركز. الدورة الكاملة 360°.\nكم قياس زاوية كل جزء؟ هل هي حادة أم قائمة أم منفرجة؟",
-  "audio": "audio/maths-1ac-angles-question.mp3",
-  "audioText": "عندنا بيتزا مقطعة لتمنية ديال الأجزاء المتساوية، كلها من الوسط. الدورة الكاملة فيها تلتمية وستين درجة. شحال كتساوي الزاوية ديال كل جزء؟ وواش هي حادة ولا قائمة ولا منفرجة؟ دير التوقع ديالك.",
+  "audio": "audio/maths-1ac-angles-histoire.mp3",
+  "audioText": "بيتزا مقطعة على تمنية ديال الطرف متساويين من الوسط. الدورة كاملة فيها تلت مية وستين درجة. شحال كتجي الزاوية ديال كل طرف؟ وتلاتة ديال الطرف مجموعين؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -949,7 +952,159 @@ const SPEC = {
      "size": 12
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "circle",
+       "cx": 165,
+       "cy": 85,
+       "r": 62,
+       "fill": "sand",
+       "stroke": "brown",
+       "sw": 3,
+       "fx": "spin"
+      },
+      {
+       "type": "line",
+       "x1": 165,
+       "y1": 85,
+       "x2": 227.0,
+       "y2": 85.0,
+       "stroke": "brown",
+       "sw": 2
+      },
+      {
+       "type": "line",
+       "x1": 165,
+       "y1": 85,
+       "x2": 208.84062043356596,
+       "y2": 41.159379566434055,
+       "stroke": "brown",
+       "sw": 2
+      },
+      {
+       "type": "line",
+       "x1": 165,
+       "y1": 85,
+       "x2": 165.0,
+       "y2": 23.0,
+       "stroke": "brown",
+       "sw": 2
+      },
+      {
+       "type": "line",
+       "x1": 165,
+       "y1": 85,
+       "x2": 121.15937956643405,
+       "y2": 41.15937956643405,
+       "stroke": "brown",
+       "sw": 2
+      },
+      {
+       "type": "line",
+       "x1": 165,
+       "y1": 85,
+       "x2": 103.0,
+       "y2": 84.99999999999999,
+       "stroke": "brown",
+       "sw": 2
+      },
+      {
+       "type": "line",
+       "x1": 165,
+       "y1": 85,
+       "x2": 121.15937956643404,
+       "y2": 128.84062043356596,
+       "stroke": "brown",
+       "sw": 2
+      },
+      {
+       "type": "line",
+       "x1": 165,
+       "y1": 85,
+       "x2": 165.0,
+       "y2": 147.0,
+       "stroke": "brown",
+       "sw": 2
+      },
+      {
+       "type": "line",
+       "x1": 165,
+       "y1": 85,
+       "x2": 208.84062043356593,
+       "y2": 128.84062043356596,
+       "stroke": "brown",
+       "sw": 2
+      }
+     ]
+    },
+    "text": "Une pizza est coupée en 8 parts égales, depuis le centre.",
+    "ar": "بيتزا مقسّمة إلى 8 أجزاء متساوية من المركز."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "circle",
+       "cx": 165,
+       "cy": 85,
+       "r": 62,
+       "fill": "none",
+       "stroke": "heat-text",
+       "sw": 3,
+       "fx": "appear"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 90,
+       "text": "360°",
+       "size": 20,
+       "bold": true
+      }
+     ]
+    },
+    "text": "Le tour complet fait 360°.",
+    "ar": "الدورة الكاملة 360°."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "arc",
+       "cx": 165,
+       "cy": 100,
+       "r": 70,
+       "a1": 0,
+       "a2": 45,
+       "fill": "orange",
+       "stroke": "heat-text",
+       "sw": 2,
+       "fx": "pulse"
+      },
+      {
+       "type": "text",
+       "x": 250,
+       "y": 60,
+       "text": "? °",
+       "size": 20,
+       "bold": true
+      }
+     ]
+    },
+    "text": "Quel angle fait chaque part ? Et trois parts ensemble ?",
+    "ar": "ما زاوية كل جزء؟ وثلاثة أجزاء معا؟"
+   }
+  ]
  },
  "predict": [
   {
@@ -1162,6 +1317,14 @@ const SPEC = {
       "show": "d180>0.01"
      }
     ]
+   },
+   "defi": {
+    "text": "Forme un angle de {cible}°",
+    "output": "Ak",
+    "cible": "pick 90 120 135 180 270",
+    "tol": 0.01,
+    "time": 20,
+    "rounds": 5
    }
   },
   "missions": [

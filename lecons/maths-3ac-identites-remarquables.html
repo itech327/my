@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -804,8 +807,8 @@ const SPEC = {
   "title": "Le zellige qui manque",
   "text": "Une cour carrée de 5 m de côté est couverte de zellige. On agrandit la cour : 7 m de côté.\nKarim dit : « 5² + 2² = 29 m², il faut 29 m² de zellige en tout. » Le carreleur répond : « Non, il en faut 49. »\nQui a raison, et d'où viennent les mètres carrés qui manquent ?",
   "ar": "ساحة مربعة طول ضلعها 5 m مغطاة بالزليج. نوسعها إلى 7 m.\nقال كريم: 5² + 2² = 29 m². وقال المبلّط: بل 49.\nمن المحق، ومن أين تأتي الأمتار المربعة الناقصة؟",
-  "audio": "audio/maths-3ac-identites-remarquables-question.mp3",
-  "audioText": "واحد الساحة مربعة، الضلع ديالها خمسة ميترو، مغطية بالزليج. كبّرناها ولّى الضلع سبعة ميترو. كريم قال: خمسة مربع زايد جوج مربع، تسعة وعشرين ميترو مربع. والزلايجي قال: لا، خاصنا تسعة وربعين. شكون اللي عندو الحق؟ ومنين جاو الميترات اللي ناقصين؟ دير التوقع ديالك.",
+  "audio": "audio/maths-3ac-identites-remarquables-histoire.mp3",
+  "audioText": "ساحة مربعة ضلعها خمسة متر مغطية بالزليج. كبّرناها لسبعة متر. كريم كيقول: خمسة أس اثنان زائد اثنان أس اثنان، يعني تسعة وعشرين متر مربع. شحال ناقص من الزليج؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -1138,7 +1141,846 @@ const SPEC = {
      "size": 12
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 115,
+       "y": 20,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.0
+      },
+      {
+       "type": "rect",
+       "x": 135,
+       "y": 20,
+       "w": 18,
+       "h": 18,
+       "fill": "sky",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.02
+      },
+      {
+       "type": "rect",
+       "x": 155,
+       "y": 20,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.04
+      },
+      {
+       "type": "rect",
+       "x": 175,
+       "y": 20,
+       "w": 18,
+       "h": 18,
+       "fill": "sky",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.06
+      },
+      {
+       "type": "rect",
+       "x": 195,
+       "y": 20,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.08
+      },
+      {
+       "type": "rect",
+       "x": 115,
+       "y": 40,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.1
+      },
+      {
+       "type": "rect",
+       "x": 135,
+       "y": 40,
+       "w": 18,
+       "h": 18,
+       "fill": "sky",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.12
+      },
+      {
+       "type": "rect",
+       "x": 155,
+       "y": 40,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.14
+      },
+      {
+       "type": "rect",
+       "x": 175,
+       "y": 40,
+       "w": 18,
+       "h": 18,
+       "fill": "sky",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.16
+      },
+      {
+       "type": "rect",
+       "x": 195,
+       "y": 40,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.18
+      },
+      {
+       "type": "rect",
+       "x": 115,
+       "y": 60,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.2
+      },
+      {
+       "type": "rect",
+       "x": 135,
+       "y": 60,
+       "w": 18,
+       "h": 18,
+       "fill": "sky",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.22
+      },
+      {
+       "type": "rect",
+       "x": 155,
+       "y": 60,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.24
+      },
+      {
+       "type": "rect",
+       "x": 175,
+       "y": 60,
+       "w": 18,
+       "h": 18,
+       "fill": "sky",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.26
+      },
+      {
+       "type": "rect",
+       "x": 195,
+       "y": 60,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.28
+      },
+      {
+       "type": "rect",
+       "x": 115,
+       "y": 80,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.3
+      },
+      {
+       "type": "rect",
+       "x": 135,
+       "y": 80,
+       "w": 18,
+       "h": 18,
+       "fill": "sky",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.32
+      },
+      {
+       "type": "rect",
+       "x": 155,
+       "y": 80,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.34
+      },
+      {
+       "type": "rect",
+       "x": 175,
+       "y": 80,
+       "w": 18,
+       "h": 18,
+       "fill": "sky",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.36
+      },
+      {
+       "type": "rect",
+       "x": 195,
+       "y": 80,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.38
+      },
+      {
+       "type": "rect",
+       "x": 115,
+       "y": 100,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.4
+      },
+      {
+       "type": "rect",
+       "x": 135,
+       "y": 100,
+       "w": 18,
+       "h": 18,
+       "fill": "sky",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.42
+      },
+      {
+       "type": "rect",
+       "x": 155,
+       "y": 100,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.44
+      },
+      {
+       "type": "rect",
+       "x": 175,
+       "y": 100,
+       "w": 18,
+       "h": 18,
+       "fill": "sky",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.46
+      },
+      {
+       "type": "rect",
+       "x": 195,
+       "y": 100,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8,
+       "fx": "appear",
+       "delay": 0.48
+      }
+     ]
+    },
+    "text": "Une cour carrée de 5 m de côté est couverte de zellige.",
+    "ar": "ساحة مربعة ضلعها 5 m مغطاة بالزليج."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 95,
+       "y": 10,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 115,
+       "y": 10,
+       "w": 18,
+       "h": 18,
+       "fill": "sky",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 135,
+       "y": 10,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 155,
+       "y": 10,
+       "w": 18,
+       "h": 18,
+       "fill": "sky",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 175,
+       "y": 10,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 195,
+       "y": 10,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 215,
+       "y": 10,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 95,
+       "y": 30,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 115,
+       "y": 30,
+       "w": 18,
+       "h": 18,
+       "fill": "sky",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 135,
+       "y": 30,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 155,
+       "y": 30,
+       "w": 18,
+       "h": 18,
+       "fill": "sky",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 175,
+       "y": 30,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 195,
+       "y": 30,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 215,
+       "y": 30,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 95,
+       "y": 50,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 115,
+       "y": 50,
+       "w": 18,
+       "h": 18,
+       "fill": "sky",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 135,
+       "y": 50,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 155,
+       "y": 50,
+       "w": 18,
+       "h": 18,
+       "fill": "sky",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 175,
+       "y": 50,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 195,
+       "y": 50,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 215,
+       "y": 50,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 95,
+       "y": 70,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 115,
+       "y": 70,
+       "w": 18,
+       "h": 18,
+       "fill": "sky",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 135,
+       "y": 70,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 155,
+       "y": 70,
+       "w": 18,
+       "h": 18,
+       "fill": "sky",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 175,
+       "y": 70,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 195,
+       "y": 70,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 215,
+       "y": 70,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 95,
+       "y": 90,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 115,
+       "y": 90,
+       "w": 18,
+       "h": 18,
+       "fill": "sky",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 135,
+       "y": 90,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 155,
+       "y": 90,
+       "w": 18,
+       "h": 18,
+       "fill": "sky",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 175,
+       "y": 90,
+       "w": 18,
+       "h": 18,
+       "fill": "teal",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 195,
+       "y": 90,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 215,
+       "y": 90,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 95,
+       "y": 110,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 115,
+       "y": 110,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 135,
+       "y": 110,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 155,
+       "y": 110,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 175,
+       "y": 110,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 195,
+       "y": 110,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 215,
+       "y": 110,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 95,
+       "y": 130,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 115,
+       "y": 130,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 135,
+       "y": 130,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 155,
+       "y": 130,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 175,
+       "y": 130,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 195,
+       "y": 130,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      },
+      {
+       "type": "rect",
+       "x": 215,
+       "y": 130,
+       "w": 18,
+       "h": 18,
+       "fill": "white",
+       "stroke": "ink",
+       "sw": 0.8
+      }
+     ]
+    },
+    "text": "On l'agrandit : 7 m de côté.",
+    "ar": "نكبّرها: ضلعها 7 m."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "text",
+       "x": 165,
+       "y": 60,
+       "text": "5² + 2² = 29 m² ?",
+       "size": 18,
+       "bold": true,
+       "fill": "heat-text"
+      },
+      {
+       "type": "text",
+       "x": 165,
+       "y": 110,
+       "text": "Il manque des carreaux…",
+       "size": 14,
+       "fx": "pulse"
+      }
+     ]
+    },
+    "text": "Karim dit : « 5² + 2² = 29 m² de zellige. » Combien en manque-t-il ?",
+    "ar": "يقول كريم: «5² + 2² = 29 m² من الزليج». كم ينقص؟"
+   }
+  ]
  },
  "predict": [
   {
@@ -1369,6 +2211,14 @@ const SPEC = {
       "show": "b<0"
      }
     ]
+   },
+   "defi": {
+    "text": "Il manque 2ab = {cible} carreaux : trouve a et b",
+    "output": "D",
+    "cible": "pick 12 20 36",
+    "tol": 0,
+    "time": 25,
+    "rounds": 3
    }
   },
   "missions": [

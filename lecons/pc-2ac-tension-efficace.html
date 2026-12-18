@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -1385,7 +1388,8 @@ const SPEC = {
      "min": 1,
      "max": 6,
      "step": 1,
-     "value": 3
+     "value": 3,
+     "ar": "القمة: عدد التدريجات"
     },
     {
      "id": "sens",
@@ -1394,7 +1398,8 @@ const SPEC = {
      "min": 5,
      "max": 100,
      "step": 5,
-     "value": 50
+     "value": 50,
+     "ar": "الحساسية الرأسية"
     },
     {
      "id": "nh",
@@ -1403,7 +1408,8 @@ const SPEC = {
      "min": 2,
      "max": 10,
      "step": 1,
-     "value": 4
+     "value": 4,
+     "ar": "دور واحد: عدد التدريجات"
     },
     {
      "id": "base",
@@ -1412,7 +1418,8 @@ const SPEC = {
      "min": 1,
      "max": 10,
      "step": 1,
-     "value": 5
+     "value": 5,
+     "ar": "الحساسية الأفقية"
     }
    ],
    "outputs": [
@@ -1421,35 +1428,40 @@ const SPEC = {
      "label": "Tension maximale Umax",
      "unit": "V",
      "expr": "nd*sens",
-     "digits": 1
+     "digits": 1,
+     "ar": "التوتر الأقصى Umax"
     },
     {
      "id": "ueff",
      "label": "Tension efficace Ueff",
      "unit": "V",
      "expr": "nd*sens/sqrt(2)",
-     "digits": 1
+     "digits": 1,
+     "ar": "التوتر الفعال Ueff"
     },
     {
      "id": "t",
      "label": "Période T",
      "unit": "ms",
      "expr": "nh*base",
-     "digits": 1
+     "digits": 1,
+     "ar": "الدور T"
     },
     {
      "id": "f",
      "label": "Fréquence f",
      "unit": "Hz",
      "expr": "1000/(nh*base)",
-     "digits": 1
+     "digits": 1,
+     "ar": "التردد f"
     }
    ],
    "bars": [
     {
      "id": "umax",
      "label": "Umax, échelle de 0 à 600 V",
-     "max": 600
+     "max": 600,
+     "ar": "Umax، سلم من 0 إلى 600 V"
     }
    ],
    "scene": {
@@ -2084,26 +2096,31 @@ const SPEC = {
     "id": "umax",
     "type": "condition",
     "expr": "nd*sens == 300",
-    "text": "Règle Umax = 300 V.\nQue vaut alors la tension efficace ?"
+    "text": "Règle Umax = 300 V.\nQue vaut alors la tension efficace ?",
+    "ar": "اضبط Umax = 300 V.\nكم يساوي التوتر الفعال حينئذ؟"
    },
    {
     "id": "f50",
     "type": "condition",
     "expr": "nh*base == 20",
-    "text": "Règle une période de 20 ms.\nQuelle fréquence obtiens-tu ?"
+    "text": "Règle une période de 20 ms.\nQuelle fréquence obtiens-tu ?",
+    "ar": "اضبط دوراً قدره 20 ms.\nما التردد الذي تحصل عليه؟"
    },
    {
     "id": "prise",
     "type": "condition",
     "expr": "nd*sens >= 320 && nd*sens <= 330",
-    "text": "Défi : approche Umax = 325 V, le sommet de la prise.\nQuelle valeur efficace trouves-tu ?"
+    "text": "Défi : approche Umax = 325 V, le sommet de la prise.\nQuelle valeur efficace trouves-tu ?",
+    "ar": "تحدٍّ: اقترب من Umax = 325 V، قمة توتر المأخذ.\nما القيمة الفعالة التي تجدها؟"
    }
   ],
   "required": [
    "umax",
    "f50"
   ],
-  "note": "Umax = divisions × sensibilité. Ueff = Umax ÷ √2 ≈ 0,707 × Umax. T = divisions × base de temps. f = 1000 ÷ T avec T en ms."
+  "note": "Umax = divisions × sensibilité. Ueff = Umax ÷ √2 ≈ 0,707 × Umax. T = divisions × base de temps. f = 1000 ÷ T avec T en ms.",
+  "titleAr": "شاشة راسم التذبذب",
+  "introAr": "اضبط ارتفاع القمة بالتدريجات والحساسية الرأسية. اضبط أيضاً طول دور واحد بالتدريجات والحساسية الأفقية. تُحسب Umax و Ueff و T و f مع كل ضبط."
  },
  "rule": {
   "blocks": [
@@ -2162,7 +2179,8 @@ const SPEC = {
       "nd+sens",
       "additionne"
      ]
-    ]
+    ],
+    "ar": "على راسم التذبذب، القمة على {nd:0} تدريجات، والحساسية {sens:0} V/div.\nما التوتر الأقصى Umax؟"
    },
    {
     "label": "Niveau 2",
@@ -2185,7 +2203,8 @@ const SPEC = {
       "um",
       "ueff_egale_umax"
      ]
-    ]
+    ],
+    "ar": "توتر متناوب توتره الأقصى Umax = {um:0} V.\nما توتره الفعال؟ قرّب إلى العُشر."
    },
    {
     "label": "Niveau 3",
@@ -2216,7 +2235,8 @@ const SPEC = {
       "1/T",
       "oublie_ms"
      ]
-    ]
+    ],
+    "ar": "دور واحد يشغل {nh:0} تدريجات، والحساسية الأفقية {b:0} ms/div.\nما التردد؟"
    }
   ]
  },

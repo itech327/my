@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -1500,7 +1503,8 @@ const SPEC = {
      "min": -4,
      "max": 0,
      "step": 1,
-     "value": -2
+     "value": -2,
+     "ar": "أفصول A"
     },
     {
      "id": "ya",
@@ -1509,7 +1513,8 @@ const SPEC = {
      "min": -4,
      "max": 4,
      "step": 1,
-     "value": 1
+     "value": 1,
+     "ar": "أرتوب A"
     },
     {
      "id": "xb",
@@ -1518,7 +1523,8 @@ const SPEC = {
      "min": 1,
      "max": 6,
      "step": 1,
-     "value": 4
+     "value": 4,
+     "ar": "أفصول B"
     },
     {
      "id": "yb",
@@ -1527,7 +1533,8 @@ const SPEC = {
      "min": -4,
      "max": 8,
      "step": 1,
-     "value": 5
+     "value": 5,
+     "ar": "أرتوب B"
     }
    ],
    "outputs": [
@@ -1536,42 +1543,48 @@ const SPEC = {
      "label": "Abscisse du milieu",
      "unit": "",
      "expr": "(xa+xb)/2",
-     "digits": 1
+     "digits": 1,
+     "ar": "أفصول المنتصف"
     },
     {
      "id": "ym",
      "label": "Ordonnée du milieu",
      "unit": "",
      "expr": "(ya+yb)/2",
-     "digits": 1
+     "digits": 1,
+     "ar": "أرتوب المنتصف"
     },
     {
      "id": "d",
      "label": "Distance AB",
      "unit": "",
      "expr": "sqrt((xb-xa)^2+(yb-ya)^2)",
-     "digits": 2
+     "digits": 2,
+     "ar": "المسافة AB"
     },
     {
      "id": "m",
      "label": "Coefficient directeur",
      "unit": "",
      "expr": "(yb-ya)/(xb-xa)",
-     "digits": 2
+     "digits": 2,
+     "ar": "المعامل الموجه"
     },
     {
      "id": "p",
      "label": "Ordonnée à l'origine",
      "unit": "",
      "expr": "ya-m*xa",
-     "digits": 2
+     "digits": 2,
+     "ar": "الأرتوب عند الأصل"
     }
    ],
    "bars": [
     {
      "id": "d",
      "label": "Distance AB, échelle de 0 à 15",
-     "max": 15
+     "max": 15,
+     "ar": "المسافة AB، سلم من 0 إلى 15"
     }
    ],
    "scene": {
@@ -1756,26 +1769,31 @@ const SPEC = {
     "id": "milieu",
     "type": "condition",
     "expr": "(xa+xb)/2 == 0 && (ya+yb)/2 == 0",
-    "text": "Place A et B pour que le milieu soit l'origine (0 ; 0).\nQue valent les coordonnées de B par rapport à celles de A ?"
+    "text": "Place A et B pour que le milieu soit l'origine (0 ; 0).\nQue valent les coordonnées de B par rapport à celles de A ?",
+    "ar": "ضع A و B ليكون المنتصف هو الأصل (0 ; 0).\nكيف تكون إحداثيات B مقارنة بإحداثيات A؟"
    },
    {
     "id": "distance",
     "type": "condition",
     "expr": "abs(sqrt((xb-xa)^2+(yb-ya)^2) - 5) < 0.001",
-    "text": "Place A et B pour que la distance AB soit exactement 5.\nQuels écarts horizontal et vertical trouves-tu ?"
+    "text": "Place A et B pour que la distance AB soit exactement 5.\nQuels écarts horizontal et vertical trouves-tu ?",
+    "ar": "ضع A و B لتكون المسافة AB تساوي 5 تماماً.\nما الفرقان الأفقي والعمودي اللذان تجدهما؟"
    },
    {
     "id": "plat",
     "type": "condition",
     "expr": "ya == yb",
-    "text": "Défi : place A et B à la même hauteur.\nQue devient le coefficient directeur ?"
+    "text": "Défi : place A et B à la même hauteur.\nQue devient le coefficient directeur ?",
+    "ar": "تحدٍّ: ضع A و B على نفس الارتفاع.\nماذا يصبح المعامل الموجه؟"
    }
   ],
   "required": [
    "milieu",
    "distance"
   ],
-  "note": "Recalculé à chaque mouvement : milieu = moitié de la somme ; AB = racine de (écart horizontal)² + (écart vertical)² ; coefficient = écart vertical ÷ écart horizontal ; ordonnée à l'origine = yA − coefficient × xA."
+  "note": "Recalculé à chaque mouvement : milieu = moitié de la somme ; AB = racine de (écart horizontal)² + (écart vertical)² ; coefficient = écart vertical ÷ écart horizontal ; ordonnée à l'origine = yA − coefficient × xA.",
+  "titleAr": "نقطتان في معلم",
+  "introAr": "ضع A(xA ; yA) و B(xB ; yB). المنتصف والمسافة AB والمعامل الموجه والأرتوب عند الأصل تُحسب مع كل ضبط. B دائماً على يمين A."
  },
  "rule": {
   "blocks": [
@@ -1834,7 +1852,8 @@ const SPEC = {
       "b-a",
       "ecart_pour_milieu"
      ]
-    ]
+    ],
+    "ar": "أفصولا النقطتين A و B هما {a:0} و {b:0}.\nما أفصول منتصف [AB]؟"
    },
    {
     "label": "Niveau 2",
@@ -1873,7 +1892,8 @@ const SPEC = {
       "25*k*k",
       "distance_sans_racine"
      ]
-    ]
+    ],
+    "ar": "في معلم متعامد ممنظم، A({xa:0} ; {ya:0}) و B({xb:0} ; {yb:0}).\nما المسافة AB؟"
    },
    {
     "label": "Niveau 3",
@@ -1916,7 +1936,8 @@ const SPEC = {
       "m*dx",
       "difference_seule"
      ]
-    ]
+    ],
+    "ar": "مستقيم يمر من A({xa:0} ; {ya:0}) و B({xb:0} ; {yb:0}).\nما معامله الموجه؟"
    }
   ]
  },

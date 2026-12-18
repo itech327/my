@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -812,8 +815,8 @@ const SPEC = {
   "title": "L'escalator du centre commercial",
   "text": "Un escalator long de 12 m monte en faisant un angle de 30° avec le sol.\nQuelle longueur occupe-t-il au sol ? Peut-on la calculer sans mesurer ?",
   "ar": "سلم كهربائي طوله 12 m يميل على الأرض بزاوية 30°.\nما الطول الذي يشغله على الأرض؟",
-  "audio": "audio/maths-2ac-cosinus-question.mp3",
-  "audioText": "فالمول، السلم الكهربائي طولو اثناش ميترو، ومايل على الأرض بزاوية تلاتين درجة. شحال من بلاصة كياخد فالأرض؟ واش تقدر تحسبها بلا ما تقيس؟ دير التوقع ديالك.",
+  "audio": "audio/maths-2ac-cosinus-histoire.mp3",
+  "audioText": "سلّوم كهربائي طولو اثناش متر، كيطلع وكيدير زاوية ديال تلاتين درجة مع الأرض. شحال كياخد فالأرض، بلا ما نقيسوه؟",
   "scene": {
    "w": 330,
    "h": 150,
@@ -949,7 +952,221 @@ const SPEC = {
      "size": 12
     }
    ]
-  }
+  },
+  "story": [
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "rect",
+       "x": 20,
+       "y": 140,
+       "w": 290,
+       "h": 8,
+       "fill": "grey",
+       "op": 0.5,
+       "stroke": "none"
+      },
+      {
+       "type": "poly",
+       "points": [
+        [
+         60,
+         140
+        ],
+        [
+         260,
+         40
+        ],
+        [
+         280,
+         40
+        ],
+        [
+         80,
+         140
+        ]
+       ],
+       "fill": "grey",
+       "op": 0.7,
+       "fx": "appear"
+      },
+      {
+       "type": "line",
+       "x1": 70,
+       "y1": 135,
+       "x2": 85,
+       "y2": 135,
+       "stroke": "ink",
+       "sw": 1.5
+      },
+      {
+       "type": "line",
+       "x1": 90,
+       "y1": 125,
+       "x2": 105,
+       "y2": 125,
+       "stroke": "ink",
+       "sw": 1.5
+      },
+      {
+       "type": "line",
+       "x1": 110,
+       "y1": 115,
+       "x2": 125,
+       "y2": 115,
+       "stroke": "ink",
+       "sw": 1.5
+      },
+      {
+       "type": "line",
+       "x1": 130,
+       "y1": 105,
+       "x2": 145,
+       "y2": 105,
+       "stroke": "ink",
+       "sw": 1.5
+      },
+      {
+       "type": "line",
+       "x1": 150,
+       "y1": 95,
+       "x2": 165,
+       "y2": 95,
+       "stroke": "ink",
+       "sw": 1.5
+      },
+      {
+       "type": "line",
+       "x1": 170,
+       "y1": 85,
+       "x2": 185,
+       "y2": 85,
+       "stroke": "ink",
+       "sw": 1.5
+      },
+      {
+       "type": "line",
+       "x1": 190,
+       "y1": 75,
+       "x2": 205,
+       "y2": 75,
+       "stroke": "ink",
+       "sw": 1.5
+      },
+      {
+       "type": "line",
+       "x1": 210,
+       "y1": 65,
+       "x2": 225,
+       "y2": 65,
+       "stroke": "ink",
+       "sw": 1.5
+      },
+      {
+       "type": "line",
+       "x1": 230,
+       "y1": 55,
+       "x2": 245,
+       "y2": 55,
+       "stroke": "ink",
+       "sw": 1.5
+      },
+      {
+       "type": "line",
+       "x1": 250,
+       "y1": 45,
+       "x2": 265,
+       "y2": 45,
+       "stroke": "ink",
+       "sw": 1.5
+      }
+     ]
+    },
+    "text": "Un escalator long de 12 m monte dans le centre commercial.",
+    "ar": "سلم كهربائي طوله 12 m يصعد في المركز التجاري."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "poly",
+       "points": [
+        [
+         60,
+         140
+        ],
+        [
+         260,
+         40
+        ],
+        [
+         260,
+         140
+        ]
+       ],
+       "fill": "sky",
+       "op": 0.3,
+       "stroke": "ink"
+      },
+      {
+       "type": "arc",
+       "cx": 60,
+       "cy": 140,
+       "r": 40,
+       "a1": 0,
+       "a2": 27,
+       "fill": "orange",
+       "op": 0.6,
+       "stroke": "none",
+       "fx": "pulse"
+      },
+      {
+       "type": "text",
+       "x": 115,
+       "y": 132,
+       "text": "30°",
+       "size": 12,
+       "bold": true
+      }
+     ]
+    },
+    "text": "Il fait un angle de 30° avec le sol.",
+    "ar": "يصنع زاوية 30° مع الأرض."
+   },
+   {
+    "scene": {
+     "w": 330,
+     "h": 170,
+     "items": [
+      {
+       "type": "line",
+       "x1": 60,
+       "y1": 140,
+       "x2": 260,
+       "y2": 140,
+       "stroke": "blue",
+       "sw": 5,
+       "fx": "pulse"
+      },
+      {
+       "type": "text",
+       "x": 160,
+       "y": 120,
+       "text": "? m au sol",
+       "size": 15,
+       "bold": true
+      }
+     ]
+    },
+    "text": "Quelle longueur occupe-t-il au sol, sans la mesurer ?",
+    "ar": "ما الطول الذي يشغله على الأرض دون قياسه؟"
+   }
+  ]
  },
  "predict": [
   {
@@ -1153,6 +1370,14 @@ const SPEC = {
       "fill": "soft"
      }
     ]
+   },
+   "defi": {
+    "text": "Fais occuper {cible} m au sol",
+    "output": "BC",
+    "cible": "pick 6 10 12",
+    "tol": 0.1,
+    "time": 20,
+    "rounds": 3
    }
   },
   "missions": [

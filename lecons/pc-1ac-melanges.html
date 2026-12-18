@@ -727,7 +727,10 @@ var FikraSpec = (function () {
       const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
       return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
   }
-  const isoAr = t => t.replace(/[A-Za-z0-9°₀-₉⁺⁻²³][A-Za-z0-9°₀-₉⁺⁻²³'.,=+×÷%\/ –-]*[A-Za-z0-9°₀-₉⁺⁻²³'%]|[A-Za-z0-9]/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
   const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
   function hookSvg(sc) {
     if (!sc) return '';
@@ -764,7 +767,7 @@ var FikraSpec = (function () {
     };
   }
 
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
 })();
 
 const SPEC = {
@@ -1172,7 +1175,8 @@ const SPEC = {
      "min": 5,
      "max": 50,
      "step": 5,
-     "value": 20
+     "value": 20,
+     "ar": "كتلة الملح"
     },
     {
      "id": "me",
@@ -1181,7 +1185,8 @@ const SPEC = {
      "min": 100,
      "max": 400,
      "step": 50,
-     "value": 200
+     "value": 200,
+     "ar": "كتلة الماء"
     },
     {
      "id": "V",
@@ -1190,7 +1195,8 @@ const SPEC = {
      "min": 50,
      "max": 200,
      "step": 50,
-     "value": 100
+     "value": 100,
+     "ar": "حجم الزيت"
     }
    ],
    "outputs": [
@@ -1199,33 +1205,38 @@ const SPEC = {
      "label": "Masse de l'eau salée",
      "unit": "g",
      "expr": "ms+me",
-     "digits": 0
+     "digits": 0,
+     "ar": "كتلة الماء المالح"
     },
     {
      "id": "mh",
      "label": "Masse de l'huile",
      "unit": "g",
      "expr": "0.92*V",
-     "digits": 0
+     "digits": 0,
+     "ar": "كتلة الزيت"
     },
     {
      "id": "mV",
      "label": "Masse du même volume d'eau",
      "unit": "g",
      "expr": "1*V",
-     "digits": 0
+     "digits": 0,
+     "ar": "كتلة نفس الحجم من الماء"
     }
    ],
    "bars": [
     {
      "id": "mh",
      "label": "Huile",
-     "max": 200
+     "max": 200,
+     "ar": "الزيت"
     },
     {
      "id": "mV",
      "label": "Eau",
-     "max": 200
+     "max": 200,
+     "ar": "الماء"
     }
    ],
    "scene": {
@@ -1383,7 +1394,8 @@ const SPEC = {
      50
     ],
     "when": "me == 200",
-    "text": "Garde 200 g d'eau.\nDissous 10, 30 puis 50 g de sel : que fait la masse de l'eau salée ?"
+    "text": "Garde 200 g d'eau.\nDissous 10, 30 puis 50 g de sel : que fait la masse de l'eau salée ?",
+    "ar": "احتفظ بـ 200 g من الماء.\nأذب 10 ثم 30 ثم 50 g من الملح: ماذا يحدث لكتلة الماء المالح؟"
    },
    {
     "id": "huile",
@@ -1394,20 +1406,24 @@ const SPEC = {
      100,
      200
     ],
-    "text": "Prends 50, 100 puis 200 cm³.\nCompare la masse de l'huile et celle du même volume d'eau."
+    "text": "Prends 50, 100 puis 200 cm³.\nCompare la masse de l'huile et celle du même volume d'eau.",
+    "ar": "خذ 50 ثم 100 ثم 200 cm³.\nقارن كتلة الزيت بكتلة نفس الحجم من الماء."
    },
    {
     "id": "defi",
     "type": "condition",
     "expr": "M == 300",
-    "text": "Défi : trouve la masse de sel et la masse d'eau qui donnent 300 g d'eau salée.\nQuelle est la seule combinaison ?"
+    "text": "Défi : trouve la masse de sel et la masse d'eau qui donnent 300 g d'eau salée.\nQuelle est la seule combinaison ?",
+    "ar": "تحدٍّ: جد كتلة الملح وكتلة الماء اللتين تعطيان 300 g من الماء المالح.\nما التركيبة الوحيدة؟"
    }
   ],
   "required": [
    "conserve",
    "huile"
   ],
-  "note": "Les masses sont recalculées à chaque mouvement."
+  "note": "Les masses sont recalculées à chaque mouvement.",
+  "titleAr": "نذيب ونزن",
+  "introAr": "تذيب الملح في الماء: يعطي الميزان كتلة الماء المالح. على اليمين، تقارن 1 cm³ من الزيت و1 cm³ من الماء."
  },
  "rule": {
   "blocks": [
@@ -1466,7 +1482,8 @@ const SPEC = {
       "e-s",
       "soustrait"
      ]
-    ]
+    ],
+    "ar": "نذيب {s:0} g من الملح في {e:0} g من الماء.\nما كتلة الماء المالح بـ g؟"
    },
    {
     "label": "Niveau 2",
@@ -1497,7 +1514,8 @@ const SPEC = {
       "M",
       "masse_totale"
      ]
-    ]
+    ],
+    "ar": "شراب كتلته {M:0} g ويحتوي على {e:0} g من الماء.\nما كتلة السكر المذاب بـ g؟"
    },
    {
     "label": "Niveau 3",
@@ -1520,7 +1538,8 @@ const SPEC = {
       "V",
       "oublie_rho"
      ]
-    ]
+    ],
+    "ar": "الكتلة الحجمية للزيت 0,92 g/cm³.\nما كتلة {V:0} cm³ من الزيت بـ g؟"
    }
   ]
  },
