@@ -48,7 +48,87 @@
   "text": "Un entonnoir en forme de cône et un seau cylindrique ont la même base et la même hauteur.\nOn remplit l'entonnoir de sable et on le vide dans le seau. Combien de fois faut-il recommencer pour remplir le seau ?",
   "ar": "قمع مخروطي وسطل أسطواني لهما نفس القاعدة ونفس الارتفاع.\nنملأ القمع رملا ونفرغه في السطل. كم مرة نعيد العملية لنملأ السطل؟",
   "audio": "audio/maths-2ac-pyramides-cones-question.mp3",
-  "audioText": "عندنا قمع ديال الرمل وسطل أسطواني، ونفس القاعدة ونفس العلو. عمرنا القمع بالرمل وفرغناه فالسطل. شحال من مرة خاصنا نعاودو باش يتعمر السطل؟ دير التوقع ديالك."
+  "audioText": "عندنا قمع ديال الرمل وسطل أسطواني، ونفس القاعدة ونفس العلو. عمرنا القمع بالرمل وفرغناه فالسطل. شحال من مرة خاصنا نعاودو باش يتعمر السطل؟ دير التوقع ديالك.",
+  "scene": {
+   "w": 330,
+   "h": 170,
+   "items": [
+    {
+     "type": "poly",
+     "points": [
+      [
+       40,
+       40
+      ],
+      [
+       140,
+       40
+      ],
+      [
+       90,
+       140
+      ]
+     ],
+     "fill": "sand",
+     "op": 0.9
+    },
+    {
+     "type": "ellipse",
+     "cx": 90,
+     "cy": 40,
+     "rx": 50,
+     "ry": 10,
+     "fill": "sand"
+    },
+    {
+     "type": "text",
+     "x": 90,
+     "y": 162,
+     "text": "Entonnoir (cône)",
+     "size": 13
+    },
+    {
+     "type": "rect",
+     "x": 200,
+     "y": 40,
+     "w": 100,
+     "h": 100,
+     "fill": "none"
+    },
+    {
+     "type": "ellipse",
+     "cx": 250,
+     "cy": 140,
+     "rx": 50,
+     "ry": 10,
+     "fill": "card"
+    },
+    {
+     "type": "ellipse",
+     "cx": 250,
+     "cy": 40,
+     "rx": 50,
+     "ry": 10,
+     "fill": "card"
+    },
+    {
+     "type": "text",
+     "x": 250,
+     "y": 162,
+     "text": "Seau (cylindre)",
+     "size": 13
+    },
+    {
+     "type": "text",
+     "x": 170,
+     "y": 95,
+     "text": "?",
+     "size": 34,
+     "bold": true,
+     "fill": "glow-text"
+    }
+   ]
+  }
  },
  "predict": [
   {
@@ -154,7 +234,225 @@
      "label": "Pyramide",
      "max": 432
     }
-   ]
+   ],
+   "scene": {
+    "w": 340,
+    "h": 215,
+    "anim": true,
+    "items": [
+     {
+      "type": "line",
+      "x1": 10,
+      "y1": 170,
+      "x2": 330,
+      "y2": 170,
+      "stroke": "soft",
+      "sw": 1.5
+     },
+     {
+      "type": "rect",
+      "x": 40,
+      "y": "170-(h*9)*(floor(t/1.2)-4*floor(t/4.8))/3",
+      "w": "(sqrt(B)*14)",
+      "h": "(h*9)*(floor(t/1.2)-4*floor(t/4.8))/3",
+      "fill": "sand",
+      "stroke": "none",
+      "op": 0.9
+     },
+     {
+      "type": "rect",
+      "x": 40,
+      "y": "170-(h*9)",
+      "w": "(sqrt(B)*14)",
+      "h": "(h*9)",
+      "fill": "none",
+      "stroke": "ink"
+     },
+     {
+      "type": "poly",
+      "points": [
+       [
+        40,
+        "170-(h*9)"
+       ],
+       [
+        "40+(sqrt(B)*14)",
+        "170-(h*9)"
+       ],
+       [
+        "40+(sqrt(B)*14)+((sqrt(B)*14)*0.35)",
+        "170-(h*9)-((sqrt(B)*14)*0.35)"
+       ],
+       [
+        "40+((sqrt(B)*14)*0.35)",
+        "170-(h*9)-((sqrt(B)*14)*0.35)"
+       ]
+      ],
+      "fill": "none"
+     },
+     {
+      "type": "poly",
+      "points": [
+       [
+        "40+(sqrt(B)*14)",
+        170
+       ],
+       [
+        "40+(sqrt(B)*14)+((sqrt(B)*14)*0.35)",
+        "170-((sqrt(B)*14)*0.35)"
+       ],
+       [
+        "40+(sqrt(B)*14)+((sqrt(B)*14)*0.35)",
+        "170-(h*9)-((sqrt(B)*14)*0.35)"
+       ],
+       [
+        "40+(sqrt(B)*14)",
+        "170-(h*9)"
+       ]
+      ],
+      "fill": "none"
+     },
+     {
+      "type": "line",
+      "x1": "40+((sqrt(B)*14)*0.35)",
+      "y1": "170-((sqrt(B)*14)*0.35)",
+      "x2": "40+(sqrt(B)*14)+((sqrt(B)*14)*0.35)",
+      "y2": "170-((sqrt(B)*14)*0.35)",
+      "dash": true,
+      "stroke": "soft",
+      "sw": 1.2
+     },
+     {
+      "type": "line",
+      "x1": "40+((sqrt(B)*14)*0.35)",
+      "y1": "170-((sqrt(B)*14)*0.35)",
+      "x2": "40+((sqrt(B)*14)*0.35)",
+      "y2": "170-(h*9)-((sqrt(B)*14)*0.35)",
+      "dash": true,
+      "stroke": "soft",
+      "sw": 1.2
+     },
+     {
+      "type": "line",
+      "x1": 40,
+      "y1": 170,
+      "x2": "40+((sqrt(B)*14)*0.35)",
+      "y2": "170-((sqrt(B)*14)*0.35)",
+      "dash": true,
+      "stroke": "soft",
+      "sw": 1.2
+     },
+     {
+      "type": "poly",
+      "points": [
+       [
+        205,
+        170
+       ],
+       [
+        "205+(sqrt(B)*14)",
+        170
+       ],
+       [
+        "205+(sqrt(B)*14)/2+((sqrt(B)*14)*0.35)/2",
+        "170-((sqrt(B)*14)*0.35)/2-(h*9)"
+       ]
+      ],
+      "fill": "sand",
+      "op": 0.85
+     },
+     {
+      "type": "poly",
+      "points": [
+       [
+        "205+(sqrt(B)*14)",
+        170
+       ],
+       [
+        "205+(sqrt(B)*14)+((sqrt(B)*14)*0.35)",
+        "170-((sqrt(B)*14)*0.35)"
+       ],
+       [
+        "205+(sqrt(B)*14)/2+((sqrt(B)*14)*0.35)/2",
+        "170-((sqrt(B)*14)*0.35)/2-(h*9)"
+       ]
+      ],
+      "fill": "sand",
+      "op": 0.6
+     },
+     {
+      "type": "line",
+      "x1": 205,
+      "y1": 170,
+      "x2": "205+((sqrt(B)*14)*0.35)",
+      "y2": "170-((sqrt(B)*14)*0.35)",
+      "dash": true,
+      "stroke": "soft",
+      "sw": 1.2
+     },
+     {
+      "type": "line",
+      "x1": "205+((sqrt(B)*14)*0.35)",
+      "y1": "170-((sqrt(B)*14)*0.35)",
+      "x2": "205+(sqrt(B)*14)+((sqrt(B)*14)*0.35)",
+      "y2": "170-((sqrt(B)*14)*0.35)",
+      "dash": true,
+      "stroke": "soft",
+      "sw": 1.2
+     },
+     {
+      "type": "line",
+      "x1": "205+((sqrt(B)*14)*0.35)",
+      "y1": "170-((sqrt(B)*14)*0.35)",
+      "x2": "205+(sqrt(B)*14)/2+((sqrt(B)*14)*0.35)/2",
+      "y2": "170-((sqrt(B)*14)*0.35)/2-(h*9)",
+      "dash": true,
+      "stroke": "soft",
+      "sw": 1.2
+     },
+     {
+      "type": "arrow",
+      "x1": "205-8",
+      "y1": "170-(h*9)/2-10",
+      "x2": "40+(sqrt(B)*14)+((sqrt(B)*14)*0.35)+12",
+      "y2": "170-(h*9)/2-10",
+      "stroke": "glow-text",
+      "sw": 2.2,
+      "dash": true
+     },
+     {
+      "type": "text",
+      "x": "(205-8+40+(sqrt(B)*14)+((sqrt(B)*14)*0.35)+12)/2",
+      "y": "170-(h*9)/2-18",
+      "text": "× 3",
+      "size": 16,
+      "bold": true,
+      "fill": "glow-text"
+     },
+     {
+      "type": "text",
+      "x": "40+(sqrt(B)*14)/2+10",
+      "y": 188,
+      "text": "Prisme : {Vp:0} cm³",
+      "size": 12
+     },
+     {
+      "type": "text",
+      "x": "205+(sqrt(B)*14)/2+10",
+      "y": 188,
+      "text": "Pyramide : {Vc:0} cm³",
+      "size": 12
+     },
+     {
+      "type": "text",
+      "x": 170,
+      "y": 208,
+      "text": "Le prisme se remplit en {N:0} pyramides de sable",
+      "size": 12,
+      "fill": "soft"
+     }
+    ]
+   }
   },
   "missions": [
    {
