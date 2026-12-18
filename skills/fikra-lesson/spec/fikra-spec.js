@@ -1,11 +1,11 @@
-/* fikra-spec v1.5.3 (labels, choices, Arabic in the experiment and exercises) · turns a lesson SPEC (pure JSON, no code) into the LESSON object the engine expects.
+/* fikra-spec v1.6.1 (v1.6 + labels, choices, Arabic in the experiment and exercises) · turns a lesson SPEC (pure JSON, no code) into the LESSON object the engine expects.
    A SPEC can come from a teacher form or from an AI proposal: it never contains JavaScript or HTML.
    Every text is escaped, every formula goes through a small safe expression parser (no eval),
    and the experiment is one widget from a closed library. Exposes one global: FikraSpec. */
 var FikraSpec = (function () {
   'use strict';
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  /* Arabic line (v1.5.3): escaped, Latin runs isolated by the engine's iso() when it is there */
+  /* Arabic line (v1.6.1): escaped, Latin runs isolated by the engine's iso() when it is there */
   // same rule as the engine's iso(), kept here because the widget HTML is built before the engine script runs
   const isoS = t => { /* Latin runs go into an LTR isolate; works on escaped text, < and > included */
     const raw = String(t).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&'); let out = '', i = 0;
@@ -660,9 +660,5 @@ var FikraSpec = (function () {
     };
   }
 
-<<<<<<< Updated upstream
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.0' };
-=======
-  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.5.3' };
->>>>>>> Stashed changes
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.1' };
 })();
