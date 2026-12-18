@@ -420,8 +420,38 @@
       '<div class="ar">' + ar(def.retenirAr) + '</div><table class="voc" style="margin-top:10px">' +
       def.voc.map(function (v) { return '<tr><td>' + v[0] + '</td><td>' + v[1] + '</td></tr>'; }).join('') + '</table>', secs[5]);
 
+    proCard(def.id, secs[5]);
     go(0);
     MV.go = go;
+  }
+
+  // passerelle vers Pro : la même notion existe en version Pro (histoire racontée, expérience au doigt, défi chronométré)
+  var PRO = {
+    maths: { '1ac-angles': '1ac-angles', '1ac-fractions': '1ac-fractions-egales', '2ac-calcul-litteral': '2ac-calcul-litteral', '2ac-cosinus': '2ac-cosinus',
+      '2ac-droites-remarquables': '2ac-droites-remarquables', '2ac-equations': '2ac-equations', '2ac-proportionnalite': '2ac-proportionnalite', '2ac-puissances': '2ac-puissances',
+      '2ac-pyramides-cones': '2ac-pyramides-cones', '2ac-triangle-rectangle-cercle': '2ac-triangle-rectangle-cercle', '2ac-symetrie': '2ac-symetrie-axiale-3d',
+      '3ac-agrandissement': '3ac-agrandissement-3d', '3ac-fonctions': '3ac-fonction-lineaire', '3ac-identites': '3ac-identites-remarquables', '3ac-ordre': '3ac-ordre',
+      '3ac-racines-carrees': '3ac-racine-carree', '3ac-repere': '3ac-repere', '3ac-systemes': '3ac-systemes', '3ac-thales': '3ac-thales', '3ac-trigonometrie': '3ac-trigonometrie-3d',
+      '3ac-vecteurs': '3ac-vecteurs-translation', '3ac-statistiques': '3ac-moyenne', '3ac-equations': '3ac-inequations' },
+    pc: { '1ac-masse-volumique': '1ac-masse-volumique', '1ac-melanges': '1ac-melanges', '1ac-etats-matiere': '1ac-changements-etat', '1ac-lois-circuits': '1ac-serie-derivation',
+      '2ac-air': '2ac-air-composition', '2ac-combustions': '2ac-combustions', '2ac-lois-reaction': '2ac-conservation-masse', '2ac-couleurs': '2ac-couleurs-lumiere',
+      '2ac-courant-alternatif': '2ac-courant-alternatif', '2ac-lentilles': '2ac-lentilles', '2ac-loupe-oeil': '2ac-loupe-oeil', '2ac-molecules': '2ac-molecules-atomes',
+      '2ac-pollution-air': '2ac-pollution-air', '2ac-propagation': '2ac-propagation-lumiere', '3ac-acides-bases': '3ac-ph', '3ac-energie-electrique': '3ac-energie-electrique',
+      '3ac-equilibre-forces': '3ac-equilibre-deux-forces', '3ac-loi-ohm': '3ac-loi-ohm', '3ac-masse-poids': '3ac-poids-masse', '3ac-metaux-acides': '3ac-metaux-acides',
+      '3ac-reactions-air': '3ac-metaux-oxydation', '3ac-tests-ions': '3ac-tests-ions', '3ac-vitesse-moyenne': '3ac-vitesse-moyenne' },
+    svt: { '2ac-chaines-montagnes': '2ac-chaines-montagnes', '2ac-deformations': '2ac-deformations', '2ac-seismes': '2ac-seismes', '2ac-tectonique': '2ac-tectonique',
+      '3ac-digestion': '3ac-digestion', '3ac-immunite': '3ac-immunite', '3ac-respiration-homme': '3ac-echanges-gazeux', '3ac-sang': '3ac-circulation' }
+  };
+  var ESSAI = { 'maths-3ac-repere': 1, 'svt-2ac-seismes': 1, 'pc-2ac-refraction': 1 };
+  function proCard(id, box) {
+    var sub = (location.hostname.split('.')[0] || '').replace(/^www$/, ''), m = PRO[sub], pid = m && m[id];
+    if (!pid) return;
+    var full = sub + '-' + pid, essai = !!ESSAI[full];
+    var href = essai ? 'https://taalim.men/essai-pro/' + full : 'https://taalim.men/#pro-t';
+    H('div', 'card pro-bridge', '<div class="eyebrow">Aller plus loin</div>' +
+      '<p>Cette notion existe en version Pro : une histoire racontée, une expérience que tu manipules du doigt, un défi chronométré.</p>' +
+      '<div class="ar">' + ar('هذا الدرس موجود في نسخة Pro: قصة مسرودة، وتجربة تحرّكها بإصبعك، وتحدٍّ بالوقت.') + '</div>' +
+      '<p style="margin-top:10px"><a class="btn pri" href="' + href + '">' + (essai ? 'Essayer la leçon Pro, offerte' : 'Découvrir les leçons Pro') + '</a></p>', box);
   }
 
   // accueil : une carte « Où j'en suis » (niveau, progression, prochaine étape, révision du jour)
