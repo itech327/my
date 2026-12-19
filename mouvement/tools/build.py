@@ -78,6 +78,8 @@ def csp(s):
 
 
 def headers(s):
+    # Pages HTML (accueil et leçons) : « no-transform » empêche Cloudflare d'injecter son script de détection des robots,
+    # que la CSP bloque de toute façon ; le reste reprend le réglage par défaut de Pages pour le HTML.
     return f"""# Généré par mouvement/tools/build.py : ne pas modifier à la main.
 /*
   Content-Security-Policy: {csp(s)}
@@ -87,6 +89,12 @@ def headers(s):
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/:lecon/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
