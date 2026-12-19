@@ -236,6 +236,12 @@ for name in ['index.html', 'maths.html', 'physique-chimie.html', 'svt.html', 'ta
         urls.append(SITE if name == 'index.html' else SITE + name[:-5])
 # tâches explicites (taches/*.html) : pages autonomes, même politique, avec l'empreinte de leur script en ligne
 import html as _html
+def meta_csp(page, csp):
+    """Place (ou remplace) la CSP de la page dans une balise <meta>, juste après <meta charset>."""
+    page = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n?', '', page)
+    tag = '<meta http-equiv="Content-Security-Policy" content="' + _html.escape(csp, quote=True) + '">\n'
+    m = re.search(r'<meta charset="[^"]*">\n?', page, re.I)
+    return page[:m.end()] + tag + page[m.end():] if m else page.replace('<head>', '<head>\n' + tag, 1)
 _td = os.path.join(ROOT, 'taches')
 _TMETA = {}
 if os.path.isfile(os.path.join(_td, 'LECONS.json')):
@@ -252,18 +258,20 @@ for f in sorted(os.listdir(_td)) if os.path.isdir(_td) else []:
         _th = re.sub(r'<!--seo:tache-->.*?<!--/seo:tache-->', '', _th, flags=re.S)
         _th = re.sub(r'<title>[^<]*</title>', '<title>' + _html.escape(f"{_m['fr'][:1].upper()}{_m['fr'][1:]} · {_m['chfr']} · Maths {_m['niv']} | {_m['ar']}") + '</title>' + _tags, _th, count=1)
         wr('taches/' + f, _th)
-    c = csp_for(_th, True)
-    for pth in ('/taches/' + f, '/taches/' + f[:-5]): hdr += [pth, '  Content-Security-Policy: ' + c]
-    hdr.append('')
+    wr('taches/' + f, meta_csp(_th, csp_for(_th, False)))
     urls.append(SITE + 'taches/' + f[:-5])
 # leçons Pro offertes à l'essai (essai-pro/*.html) : autonomes, avec leur son (media-src) et leurs polices
 _ed = os.path.join(ROOT, 'essai-pro')
 for f in sorted(os.listdir(_ed)) if os.path.isdir(_ed) else []:
     if not f.endswith('.html'): continue
-    c = csp_for(rd('essai-pro/' + f), True) + "; media-src 'self'"
-    for pth in ('/essai-pro/' + f, '/essai-pro/' + f[:-5]): hdr += [pth, '  Content-Security-Policy: ' + c]
-    hdr.append('')
+    _eh = rd('essai-pro/' + f)
+    wr('essai-pro/' + f, meta_csp(_eh, csp_for(_eh, False) + "; media-src 'self'"))
     urls.append(SITE + 'essai-pro/' + f[:-5])
+# Cloudflare Pages ne lit que les 100 premières règles de _headers : une règle par page de tâche ou d'essai (239 en tout) laissait
+# la plupart de ces pages sans CSP. Leur CSP (avec les empreintes de leurs scripts) est donc dans une balise <meta> de la page,
+# et une seule règle par dossier ajoute ce qu'une balise <meta> ne peut pas porter (frame-ancestors).
+for _dir in ('/taches/*', '/essai-pro/*'):
+    hdr += [_dir, "  Content-Security-Policy: frame-ancestors 'none'; base-uri 'none'; object-src 'none'", '']
 hdr += ['/404.html', '  X-Robots-Tag: noindex', '  Cache-Control: no-cache', '']
 wr('_headers', '\n'.join(hdr))
 
