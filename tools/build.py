@@ -174,6 +174,12 @@ def lecons_block(name):
     o.append('</section>\n')
     return '\n'.join(o)
 
+CFWA_MAIN = 'db549cb3bc67427fb5d07718f9c3ca52'  # jeton public Web Analytics du site taalim.men (pas un secret : il figure dans chaque page)
+def add_beacon(page):
+    """Balise Web Analytics écrite dans la page : avec « no-transform », Cloudflare ne l'injecte plus lui-même."""
+    page = re.sub(r'<!--cfwa--><script[^>]*></script><!--/cfwa-->\n?', '', page)
+    tag = '<!--cfwa--><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "' + CFWA_MAIN + '"}\'></script><!--/cfwa-->\n'
+    return page.replace('</body>', tag + '</body>', 1) if '</body>' in page else page + tag
 def harden(name, html):
     html = re.sub(r'<link href="https://fonts\.googleapis\.com[^>]*>', '<link rel="stylesheet" href="fonts/fonts.css">', html)
     html = re.sub(r'<!--gen:head-->.*?<!--/gen:head-->\n?', '', html, flags=re.S)
@@ -228,7 +234,7 @@ if ABOUT_CONTACT:
 _ap = re.sub(r'<!--about:contact-->(?:.*?<!--/about:contact-->)?', '<!--about:contact-->' + _blk + '<!--/about:contact-->', _ap, flags=re.S)
 wr('a-propos.html', _ap)
 for name in ['index.html', 'maths.html', 'physique-chimie.html', 'svt.html', 'taches.html', 'confidentialite.html', 'a-propos.html', 'teacher.html']:
-    h = harden(name, rd(name)); wr(name, h)
+    h = add_beacon(harden(name, rd(name))); wr(name, h)
     c = csp_for(h, True, name != 'teacher.html')
     paths = ['/', '/index.html'] if name == 'index.html' else ['/' + name, '/' + name[:-5]]
     for i, pth in enumerate(paths):
@@ -263,13 +269,13 @@ for f in sorted(os.listdir(_td)) if os.path.isdir(_td) else []:
         _th = re.sub(r'<!--seo:tache-->.*?<!--/seo:tache-->', '', _th, flags=re.S)
         _th = re.sub(r'<title>[^<]*</title>', '<title>' + _html.escape(f"{_m['fr'][:1].upper()}{_m['fr'][1:]} · {_m['chfr']} · Maths {_m['niv']} | {_m['ar']}") + '</title>' + _tags, _th, count=1)
         wr('taches/' + f, _th)
-    wr('taches/' + f, meta_csp(_th, csp_for(_th, False)))
+    _th = add_beacon(_th); wr('taches/' + f, meta_csp(_th, csp_for(_th, False)))
     urls.append(SITE + 'taches/' + f[:-5])
 # leçons Pro offertes à l'essai (essai-pro/*.html) : autonomes, avec leur son (media-src) et leurs polices
 _ed = os.path.join(ROOT, 'essai-pro')
 for f in sorted(os.listdir(_ed)) if os.path.isdir(_ed) else []:
     if not f.endswith('.html'): continue
-    _eh = rd('essai-pro/' + f)
+    _eh = add_beacon(rd('essai-pro/' + f))
     wr('essai-pro/' + f, meta_csp(_eh, csp_for(_eh, False) + "; media-src 'self'"))
     urls.append(SITE + 'essai-pro/' + f[:-5])
 # Cloudflare Pages ne lit que les 100 premières règles de _headers : une règle par page de tâche ou d'essai (239 en tout) laissait
