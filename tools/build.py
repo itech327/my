@@ -202,6 +202,9 @@ def harden(name, html):
         k = html.rindex('</body>'); html = html[:k] + lb + html[k:]
     return html
 
+# Pages HTML : « no-transform » empêche Cloudflare d'y injecter son script de détection des robots (Bot Fight Mode),
+# un script en ligne que notre CSP bloque de toute façon ; le reste reprend le réglage par défaut de Pages pour le HTML.
+HTML_CC = '  Cache-Control: public, max-age=0, must-revalidate, no-transform'
 hdr = ['# Généré par tools/build.py : ne pas modifier à la main.', '/*',
        '  X-Content-Type-Options: nosniff', '  X-Frame-Options: DENY', '  Referrer-Policy: strict-origin-when-cross-origin',
        '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
@@ -228,9 +231,11 @@ for name in ['index.html', 'maths.html', 'physique-chimie.html', 'svt.html', 'ta
     h = harden(name, rd(name)); wr(name, h)
     c = csp_for(h, True, name != 'teacher.html')
     paths = ['/', '/index.html'] if name == 'index.html' else ['/' + name, '/' + name[:-5]]
-    for pth in paths: hdr += [pth, '  Content-Security-Policy: ' + c]
-    if name == 'teacher.html':
-        hdr += ['  Cache-Control: no-store', '  X-Robots-Tag: noindex, nofollow, noarchive']
+    for i, pth in enumerate(paths):
+        hdr += [pth, '  Content-Security-Policy: ' + c]
+        hdr.append('  Cache-Control: no-store, no-transform' if name == 'teacher.html' else HTML_CC)
+        if name == 'teacher.html': hdr.append('  X-Robots-Tag: noindex, nofollow, noarchive')
+        if i < len(paths) - 1: hdr.append('')
     hdr.append('')
     if name != 'teacher.html':
         urls.append(SITE if name == 'index.html' else SITE + name[:-5])
@@ -271,8 +276,8 @@ for f in sorted(os.listdir(_ed)) if os.path.isdir(_ed) else []:
 # la plupart de ces pages sans CSP. Leur CSP (avec les empreintes de leurs scripts) est donc dans une balise <meta> de la page,
 # et une seule règle par dossier ajoute ce qu'une balise <meta> ne peut pas porter (frame-ancestors).
 for _dir in ('/taches/*', '/essai-pro/*'):
-    hdr += [_dir, "  Content-Security-Policy: frame-ancestors 'none'; base-uri 'none'; object-src 'none'", '']
-hdr += ['/404.html', '  X-Robots-Tag: noindex', '  Cache-Control: no-cache', '']
+    hdr += [_dir, "  Content-Security-Policy: frame-ancestors 'none'; base-uri 'none'; object-src 'none'", HTML_CC, '']
+hdr += ['/404.html', '  X-Robots-Tag: noindex', '  Cache-Control: no-cache, no-transform', '']
 wr('_headers', '\n'.join(hdr))
 
 # 404 réelle : sans fichier 404.html, Cloudflare Pages renvoie l'accueil avec le code 200 (soft 404) pour toute adresse inconnue.
