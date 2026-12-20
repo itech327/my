@@ -261,19 +261,147 @@ sims.distillation = {
 /* ---------- 7 · sort: natural or synthetic ---------- */
 const MAT = [['coton', 'القطن', 'n'], ['nylon', 'النايلون', 's'], ['pétrole brut', 'البترول الخام', 'n'], ['sac en polyéthylène', 'كيس البولي إيثيلين', 's'], ['laine', 'الصوف', 'n'], ['aspirine', 'الأسبرين', 's'], ['dioxygène de la photosynthèse', 'ثنائي الأكسجين من التركيب الضوئي', 'n'], ['dioxygène préparé avec de l’eau oxygénée', 'ثنائي الأكسجين المحضر بالماء الأكسجيني', 's'], ['bois', 'الخشب', 'n'], ['PVC', 'البولي فينيل كلوريد', 's']];
 sims.sort = {
-  html: () => `<p>Pour chaque matière : naturelle (existe dans la nature) ou synthétique (fabriquée par une réaction chimique) ?</p><p class="ar">لكل مادة: طبيعية (توجد في الطبيعة) أم مصنعة (تحضر بتفاعل كيميائي)؟</p>
-    <ul style="list-style:none;padding:0;display:grid;gap:8px">${MAT.map(([f, a], i) => `<li style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:8px 10px" data-row="${i}"><span><b>${esc(f)}</b><span class="ar" style="display:block">${iso(a)}</span></span><span class="seg" style="margin:0"><button type="button" data-a="n">naturelle</button><button type="button" data-a="s">synthétique</button></span></li>`).join('')}</ul>
-    <p id="srt" class="note"></p>`,
-  mount(root, api) {
-    const ok = new Set();
+  html: x => { const items = x.items || MAT, cats = x.cats || [['n', 'naturelle'], ['s', 'synthétique']];
+    return `${x.ask ? `<p>${esc(x.ask.fr)}</p><p class="ar">${iso(x.ask.ar)}</p>` : `<p>Pour chaque matière : naturelle (existe dans la nature) ou synthétique (fabriquée par une réaction chimique) ?</p><p class="ar">لكل مادة: طبيعية (توجد في الطبيعة) أم مصنعة (تحضر بتفاعل كيميائي)؟</p>`}
+    <ul style="list-style:none;padding:0;display:grid;gap:8px">${items.map(([f, a], i) => `<li style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:8px 10px" data-row="${i}"><span><b>${esc(f)}</b><span class="ar" style="display:block">${iso(a)}</span></span><span class="seg" style="margin:0">${cats.map(([k, l]) => `<button type="button" data-a="${k}">${esc(l)}</button>`).join('')}</span></li>`).join('')}</ul>
+    <p id="srt" class="note"></p>`; },
+  mount(root, api, x) {
+    const items = x.items || MAT, hint = x.hint || 'Indice : une matière synthétique est le produit d’une réaction chimique faite par l’homme.', ok = new Set();
     root.querySelectorAll('[data-row]').forEach(li => li.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
-      const i = +li.dataset.row, right = MAT[i][2] === b.dataset.a;
-      li.querySelectorAll('[data-a]').forEach(x => { x.classList.remove('on'); x.style.borderColor = ''; });
+      const i = +li.dataset.row, right = items[i][2] === b.dataset.a;
+      li.querySelectorAll('[data-a]').forEach(y => { y.classList.remove('on'); y.style.borderColor = ''; });
       b.style.borderColor = right ? 'var(--ok)' : 'var(--bad)'; b.classList.toggle('on', right);
       right ? ok.add(i) : ok.delete(i);
-      root.querySelector('#srt').textContent = `${ok.size} sur ${MAT.length} bien classées.` + (right ? '' : ' Indice : une matière synthétique est le produit d’une réaction chimique faite par l’homme.');
-      if (ok.size === MAT.length) api.done('tri');
+      root.querySelector('#srt').textContent = `${ok.size} sur ${items.length} bien classés.` + (right ? '' : ' ' + hint);
+      if (ok.size === items.length) api.done('tri');
     }));
+  },
+};
+
+/* ---------- 9 · seeing an object: light must go from a source to the object, then from the object to the eye ---------- */
+sims.visibility = {
+  html: () => `<svg class="simsvg" viewBox="0 0 320 170" role="img" aria-label="Lampe, objet, écrans et œil"><g id="vi"></g></svg>
+    <div class="seg" role="group" aria-label="Expérience" style="margin-top:8px">
+      <button type="button" data-k="lamp" class="on" aria-pressed="true">Lampe allumée · مصباح مشتعل</button>
+      <button type="button" data-k="s1" aria-pressed="false">Écran lampe–objet · حاجز</button>
+      <button type="button" data-k="s2" aria-pressed="false">Écran objet–œil · حاجز</button></div>
+    <p class="note" id="vin"></p><p class="ar" id="vina"></p>`,
+  mount(root, api) {
+    const st = { lamp: true, s1: false, s2: false }, g = root.querySelector('#vi'); let seen = false;
+    const draw = () => {
+      const lit = st.lamp && !st.s1, vis = lit && !st.s2;
+      g.innerHTML = `<circle cx="40" cy="40" r="14" fill="${st.lamp ? '#F6D44B' : 'var(--surface)'}" stroke="var(--ink)" stroke-width="2"/><text x="40" y="72" text-anchor="middle" font-size="10" fill="var(--soft)">lampe</text>
+        ${st.lamp ? `<line x1="54" y1="48" x2="${st.s1 ? 105 : 150}" y2="${st.s1 ? 75 : 102}" stroke="#E9A23B" stroke-width="2.5"/>` : ''}
+        ${st.s1 ? '<rect x="105" y="60" width="7" height="45" fill="var(--ink)"/>' : ''}
+        <circle cx="165" cy="110" r="18" fill="${lit ? '#3DAE7C' : '#2A3A55'}" stroke="var(--ink)" stroke-width="2"/><text x="165" y="146" text-anchor="middle" font-size="10" fill="var(--soft)">objet</text>
+        ${lit ? `<line x1="183" y1="105" x2="${st.s2 ? 232 : 272}" y2="${st.s2 ? 96 : 88}" stroke="#3DAE7C" stroke-width="2.5"/>` : ''}
+        ${st.s2 ? '<rect x="232" y="70" width="7" height="45" fill="var(--ink)"/>' : ''}
+        <path d="M285 78 q 14 10 0 20 q -10 -10 0 -20 z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><circle cx="287" cy="88" r="3" fill="var(--ink)"/><text x="288" y="118" text-anchor="middle" font-size="10" fill="var(--soft)">œil</text>`;
+      root.querySelector('#vin').textContent = vis ? 'L’œil voit l’objet : il diffuse une partie de la lumière qu’il reçoit. C’est une source secondaire.' : !st.lamp ? 'Lampe éteinte : l’objet ne reçoit pas de lumière, l’œil ne le voit pas.' : st.s1 ? 'L’écran arrête la lumière de la lampe : l’objet reste dans l’ombre.' : 'L’objet est éclairé, mais sa lumière n’arrive pas à l’œil.';
+      root.querySelector('#vina').textContent = vis ? 'ترى العين الجسم: إنه ينشر جزءاً من الضوء الذي يتلقاه. إنه منبع ضوئي ثانوي.' : !st.lamp ? 'المصباح مطفأ: لا يتلقى الجسم الضوء، فلا تراه العين.' : st.s1 ? 'يوقف الحاجز ضوء المصباح: يبقى الجسم في الظل.' : 'الجسم مضاء، لكن ضوءه لا يصل إلى العين.';
+      if (vis) { seen = true; api.done('voir'); }
+      if (seen && !st.lamp) api.done('nuit');
+      if (seen && st.lamp && !st.s1 && st.s2) api.done('cache');
+    };
+    root.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; st[k] = !st[k]; b.classList.toggle('on', st[k]); b.setAttribute('aria-pressed', String(st[k])); draw(); });
+    draw();
+  },
+};
+
+/* ---------- 10 · white light through a prism, and coloured objects under coloured light ---------- */
+const BANDS = [['rouge', '#E53935'], ['orange', '#F28C28'], ['jaune', '#F5D33B'], ['vert', '#43A047'], ['bleu', '#1E88E5'], ['indigo', '#3949AB'], ['violet', '#8E24AA']];
+const LIGHTS = { W: ['blanche', 'بيضاء', [1, 1, 1]], R: ['rouge', 'حمراء', [1, 0, 0]], G: ['verte', 'خضراء', [0, 1, 0]], B: ['bleue', 'زرقاء', [0, 0, 1]] };
+const OBJS = { W: ['blanc', 'أبيض', [1, 1, 1]], R: ['rouge', 'أحمر', [1, 0, 0]], G: ['vert', 'أخضر', [0, 1, 0]], B: ['bleu', 'أزرق', [0, 0, 1]], Y: ['jaune', 'أصفر', [1, 1, 0]] };
+const NAME = { '0,0,0': ['noir', 'أسود', '#111'], '1,0,0': ['rouge', 'أحمر', '#E53935'], '0,1,0': ['vert', 'أخضر', '#43A047'], '0,0,1': ['bleu', 'أزرق', '#1E88E5'], '1,1,0': ['jaune', 'أصفر', '#F5D33B'], '1,1,1': ['blanc', 'أبيض', '#fff'], '0,1,1': ['cyan', 'سماوي', '#26C6DA'], '1,0,1': ['magenta', 'أرجواني', '#D81B60'] };
+sims.prism = {
+  html: () => `<svg class="simsvg" viewBox="0 0 320 210" role="img" aria-label="Prisme et objet coloré"><g id="pr"></g></svg>
+    <div class="ctl" style="margin-top:8px"><div><div class="wlab">Lumière <small class="ar" style="display:block">الضوء</small></div>${seg('Lumière', Object.entries(LIGHTS).map(([k, v]) => [k, v[0]]), 'W')}</div>
+    <div><div class="wlab">Objet <small class="ar" style="display:block">الجسم</small></div><div class="seg obj" role="group" aria-label="Objet">${Object.entries(OBJS).map(([k, v]) => `<button type="button" data-o="${k}" class="${k === 'W' ? 'on' : ''}" aria-pressed="${k === 'W'}">${v[0]}</button>`).join('')}</div></div></div>
+    <div class="readout">${card('pa', 'L’objet paraît', 'يبدو الجسم')}</div>`,
+  mount(root, api) {
+    let L = 'W', O = 'W'; const g = root.querySelector('#pr');
+    const draw = () => {
+      const l = LIGHTS[L][2], o = OBJS[O][2], seenC = l.map((v, i) => v * o[i]), nm = NAME[seenC.join(',')];
+      const pass = i => (L === 'W') || (L === 'R' && i <= 1) || (L === 'G' && i === 3) || (L === 'B' && i >= 4 && i <= 5);
+      const col = L === 'W' ? '#fff' : NAME[l.join(',')][2];
+      g.innerHTML = `<line x1="10" y1="62" x2="110" y2="62" stroke="${col}" stroke-width="5" opacity=".9"/><line x1="10" y1="62" x2="110" y2="62" stroke="var(--ink)" stroke-width="1" opacity=".3"/>
+        <path d="M100 100 L140 30 L180 100 Z" fill="var(--surface)" fill-opacity=".6" stroke="var(--ink)" stroke-width="2"/>
+        ${BANDS.map(([n, c], i) => pass(i) ? `<path d="M150 62 L300 ${88 + i * 9} L300 ${96 + i * 9} Z" fill="${c}" opacity=".9"/>` : '').join('')}
+        ${BANDS.map(([n], i) => `<text x="304" y="${94 + i * 9}" font-size="7" fill="var(--soft)">${n}</text>`).join('')}
+        <text x="10" y="54" font-size="10" fill="var(--soft)">lumière ${LIGHTS[L][0]}</text>
+        <rect x="40" y="150" width="70" height="44" rx="8" fill="${nm[2]}" stroke="var(--ink)" stroke-width="2"/><text x="120" y="168" font-size="11" fill="var(--ink)">objet ${OBJS[O][0]} éclairé</text><text x="120" y="183" font-size="11" fill="var(--ink)">en lumière ${LIGHTS[L][0]}</text>`;
+      root.querySelector('#pa').innerHTML = `${nm[0]} <small class="ar" style="display:block">${nm[1]}</small>`;
+      if (L === 'W') api.done('spectre');
+      if (nm[0] === 'noir') api.done('noir');
+      if (O === 'W' && L !== 'W') api.done('blanc');
+    };
+    wireSeg(root, '.ctl > div:first-child .seg', v => { L = v; draw(); });
+    root.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { root.querySelectorAll('[data-o]').forEach(y => { y.classList.toggle('on', y === b); y.setAttribute('aria-pressed', String(y === b)); }); O = b.dataset.o; draw(); });
+    draw();
+  },
+};
+
+/* ---------- 11 · three cards with a hole: light goes straight ---------- */
+sims.holes = {
+  html: () => `<svg class="simsvg" viewBox="0 0 320 150" role="img" aria-label="Lampe, trois cartons troués et œil"><g id="ho"></g></svg>
+    <div class="ctl" style="margin-top:8px">${[1, 2, 3].map(k => range('c' + k, 'Hauteur du trou du carton ' + k, 'ارتفاع ثقب الورق المقوى ' + k, -3, 3, 1, k === 2 ? 2 : 0)).map(h => `<div>${h}</div>`).join('')}</div>
+    <p class="note" id="hon"></p>`,
+  mount(root, api) {
+    const g = root.querySelector('#ho'), ins = [1, 2, 3].map(k => root.querySelector('#c' + k)); let aligned = false;
+    const draw = () => {
+      const y = ins.map(i => +i.value), Y = v => 75 - v * 14, xs = [100, 160, 220];
+      let reach = 30, ok = true; for (let k = 0; k < 3; k++) { if (y[k] !== 0) { reach = xs[k]; ok = false; break; } }
+      if (ok) reach = 285;
+      g.innerHTML = `<circle cx="22" cy="75" r="11" fill="#F6D44B" stroke="var(--ink)" stroke-width="2"/><line x1="33" y1="75" x2="${reach}" y2="75" stroke="#E9A23B" stroke-width="3"/>`
+        + xs.map((x, k) => `<rect x="${x - 3}" y="15" width="6" height="${Y(y[k]) - 4 - 15}" fill="var(--soft)"/><rect x="${x - 3}" y="${Y(y[k]) + 4}" width="6" height="${135 - Y(y[k]) - 4}" fill="var(--soft)"/><text x="${x}" y="148" text-anchor="middle" font-size="9" fill="var(--soft)">${k + 1}</text>`).join('')
+        + `<path d="M292 68 q 14 7 0 14 q -9 -7 0 -14 z" fill="${ok ? '#F6D44B' : 'var(--surface)'}" stroke="var(--ink)" stroke-width="2"/><line x1="10" y1="75" x2="310" y2="75" stroke="var(--line)" stroke-dasharray="3 4"/>`;
+      root.querySelectorAll('[id$="-o"]').forEach((o, k) => o.textContent = '= ' + (y[k] > 0 ? '+' : '') + y[k] + ' cm');
+      root.querySelector('#hon').textContent = ok ? 'Les trois trous sont alignés avec la lampe et l’œil : la lumière arrive.' : 'Un carton arrête la lumière : elle ne contourne pas les obstacles.';
+      if (ok) { aligned = true; api.done('aligne'); } else if (aligned) api.done('unseul');
+    };
+    ins.forEach(i => i.addEventListener('input', draw)); draw();
+  },
+};
+
+/* ---------- 11 · how long light takes ---------- */
+const TRIPS = [['Terre → Lune', 'الأرض ← القمر', 384400], ['tour de la Terre', 'دورة حول الأرض', 40000], ['Soleil → Terre', 'الشمس ← الأرض', 1.496e8], ['Soleil → Neptune', 'الشمس ← نبتون', 4.5e9], ['Proxima du Centaure → Terre', 'بروكسيما القنطور ← الأرض', 4.01e13]];
+const dur = t => t < 60 ? nf(t, t < 1 ? 3 : 1) + ' s' : t < 3600 ? Math.floor(t / 60) + ' min ' + Math.round(t % 60) + ' s' : t < 86400 * 365 ? nf(t / 3600, 1) + ' h' : nf(t / (86400 * 365.25), 2) + ' années';
+sims.lightspeed = {
+  html: () => `<p>La lumière se propage dans le vide à environ 300 000 km/s. Choisis un trajet.</p><p class="ar">ينتشر الضوء في الفراغ بسرعة تقارب 300000 km/s. اختر مساراً.</p>
+    ${seg('Trajet', TRIPS.map((t, i) => [String(i), t[0]]), '0')}
+    <div class="readout">${card('ld', 'Distance', 'المسافة')}${card('lt', 'Durée du trajet de la lumière', 'مدة مسار الضوء')}</div>`,
+  mount(root, api) {
+    const draw = i => { const t = TRIPS[i], s = t[2] / 300000;
+      root.querySelector('#ld').textContent = t[2] >= 1e9 ? nf(t[2] / 1e9, 2) + ' milliards de km' : t[2] >= 1e6 ? nf(t[2] / 1e6, 1) + ' millions de km' : nf(t[2], 0) + ' km';
+      root.querySelector('#lt').textContent = dur(s);
+      if (i === 2) api.done('soleil'); if (i === 4) api.done('annee'); };
+    wireSeg(root, '.seg', v => draw(+v)); draw(0);
+  },
+};
+
+/* ---------- 12 · the pinhole camera: inverted image, size by similar triangles, blur grows with the hole ---------- */
+sims.camera = {
+  html: () => `<svg class="simsvg" viewBox="0 0 320 170" role="img" aria-label="Chambre noire"><g id="cn"></g></svg>
+    <div class="ctl" style="margin-top:8px"><div>${range('d', 'Distance objet – trou', 'المسافة جسم – ثقب', 20, 100, 10, 60)}</div><div>${range('p', 'Profondeur de la boîte', 'عمق العلبة', 10, 60, 5, 30)}</div><div>${range('t', 'Diamètre du trou', 'قطر الثقب', 1, 8, 1, 1)}</div></div>
+    <div class="readout">${card('ch', 'Taille de l’image', 'طول الصورة')}${card('cs', 'Sens', 'الاتجاه')}${card('cf', 'Netteté', 'الوضوح')}</div>
+    <p class="note">L’objet (une bougie) mesure 12 cm. Taille de l’image = 12 × profondeur ÷ distance.</p>`,
+  mount(root, api) {
+    const ins = ['d', 'p', 't'].map(k => root.querySelector('#' + k)), g = root.querySelector('#cn'), AB = 12;
+    const draw = () => {
+      const [d, p, t] = ins.map(i => +i.value), h = AB * p / d, blur = t * (d + p) / d, s = 1.1;
+      const xh = 150, xo = xh - d * s, xs = xh + p * s, yc = 85;
+      g.innerHTML = `<rect x="${xh}" y="20" width="${p * s}" height="130" fill="var(--ink)" opacity=".85"/><rect x="${xh - 2}" y="${yc - t}" width="4" height="${2 * t}" fill="var(--surface2)"/>
+        <rect x="${xs - 3}" y="20" width="3" height="130" fill="#EDE7D9"/>
+        <line x1="${xo}" y1="${yc}" x2="${xo}" y2="${yc - AB * 3}" stroke="var(--rx)" stroke-width="5"/><path d="M${xo} ${yc - AB * 3 - 10} q 5 6 0 10 q -5 -4 0 -10 z" fill="#F2B134"/>
+        <line x1="${xo}" y1="${yc - AB * 3}" x2="${xs}" y2="${yc + h * 3}" stroke="#F2B134" stroke-width="1" opacity=".8"/><line x1="${xo}" y1="${yc}" x2="${xs}" y2="${yc}" stroke="#F2B134" stroke-width="1" opacity=".8"/>
+        <line x1="${xs - 1.5}" y1="${yc}" x2="${xs - 1.5}" y2="${yc + h * 3}" stroke="var(--rx)" stroke-width="${Math.max(3, Math.min(12, blur * 1.4))}" opacity="${Math.max(.35, 1 - blur / 14)}"/>
+        <text x="${xo}" y="${yc + 16}" text-anchor="middle" font-size="9" fill="var(--soft)">objet</text><text x="${xh + p * s / 2}" y="160" text-anchor="middle" font-size="9" fill="var(--soft)">boîte</text>`;
+      root.querySelector('#d-o').textContent = '= ' + d + ' cm'; root.querySelector('#p-o').textContent = '= ' + p + ' cm'; root.querySelector('#t-o').textContent = '= ' + t + ' mm';
+      root.querySelector('#ch').textContent = nf(h, 1) + ' cm'; root.querySelector('#cs').textContent = 'renversée';
+      root.querySelector('#cf').textContent = t <= 2 ? 'nette' : t <= 4 ? 'un peu floue' : 'floue';
+      api.done('renverse'); if (h > AB) api.done('grand'); if (t >= 6) api.done('flou');
+    };
+    ins.forEach(i => i.addEventListener('input', draw)); draw();
   },
 };
 

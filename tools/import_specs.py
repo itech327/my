@@ -1,7 +1,8 @@
 """Copy the Pro lesson specs this site builds on into lessons/specs.js (a pinned copy: later edits in plan/modeles-pro do not reach this site until this script runs again)."""
 import json, sys, pathlib
 SRC = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '/home/claude/my/docs/fikra-bayna-yadayk/sources')
-NAMES = ['pc-2ac-air-composition', 'pc-2ac-combustions', 'pc-2ac-molecules-atomes', 'pc-2ac-conservation-masse', 'pc-2ac-pollution-air']
+NAMES = ['pc-2ac-air-composition', 'pc-2ac-combustions', 'pc-2ac-molecules-atomes', 'pc-2ac-conservation-masse', 'pc-2ac-pollution-air',
+         'pc-2ac-couleurs-lumiere', 'pc-2ac-propagation-lumiere', 'pc-2ac-lentilles', 'pc-2ac-loupe-oeil', 'pc-2ac-courant-alternatif', 'pc-2ac-tension-efficace']
 out = {}
 for n in NAMES:
     s = json.load(open(SRC / f'{n}.json'))

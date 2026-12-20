@@ -12,13 +12,13 @@ PC.fromPro = (spec, item, rot = 1) => {
     q: { fr: item.q, ar: item.ar },
     options: opts.map(o => ({ fr: o[0], ar: o[2] || '' })),
     ok: okIdx,
-    why: (Object.entries(WHY).find(([k]) => item.q.startsWith(k)) || [])[1] || null,
+    why: (Object.entries(PC.WHY).find(([k]) => item.q.startsWith(k)) || [])[1] || null,
     whyWrong: opts.map(o => (o[1] ? mis[o[1]] : null)),
   };
 };
 
 /* explanation shown after a right answer to a Pro question (the misconception texts explain the wrong ones) */
-const WHY = {
+const WHY = PC.WHY = Object.assign(PC.WHY || {}, {
   "Dans l'air, le gaz le plus abondant": { fr: 'Le diazote représente environ 78 % de l’air, presque quatre fois plus que le dioxygène (21 %).', ar: 'يمثل ثنائي الآزوت حوالي 78 % من الهواء، أي تقريباً أربع مرات أكثر من ثنائي الأكسجين (21 %).' },
   'Une bougie brûle sous une cloche posée': { fr: 'La bougie consomme le dioxygène, environ un cinquième de l’air ; l’eau prend sa place. Le diazote, qui ne brûle pas, reste.', ar: 'تستهلك الشمعة ثنائي الأكسجين، أي حوالي خُمس الهواء، فيأخذ الماء مكانه. ويبقى ثنائي الآزوت الذي لا يحترق.' },
   'On brûle du charbon dans un flacon': { fr: 'L’eau de chaux se trouble en présence de dioxyde de carbone : la combustion du carbone en a produit.', ar: 'يتعكر ماء الجير بوجود ثنائي أكسيد الكربون: لقد أنتجه احتراق الكربون.' },
@@ -39,7 +39,7 @@ const WHY = {
   '100 mg de monoxyde de carbone': { fr: 'Concentration = masse ÷ volume = 100 mg ÷ 10 m³ = 10 mg/m³.', ar: 'التركيز = الكتلة ÷ الحجم = 100 mg ÷ 10 m³ = 10 mg/m³.' },
   'Parmi ces gaz, lequel contribue surtout': { fr: 'Le dioxyde de soufre, rejeté par la combustion de carburants soufrés, rend la pluie acide.', ar: 'ثنائي أكسيد الكبريت، الذي يطرحه احتراق الوقود الكبريتي، يجعل المطر حمضياً.' },
   "Dans 100 m³ d'air, le volume": { fr: 'L’air contient environ 21 % de dioxygène : 21 % de 100 m³ = 21 m³.', ar: 'يحتوي الهواء على حوالي 21 % من ثنائي الأكسجين: 21 % من 100 m³ = 21 m³.' },
-};
+});
 const L = [];
 
 
