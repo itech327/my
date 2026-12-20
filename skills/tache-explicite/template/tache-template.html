@@ -142,6 +142,23 @@ body.lab-has-bar{padding-bottom:64px}
 .lab-modal .btn,#lab-report .btn{font:700 16px Figtree,sans-serif;min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
 .lab-modal .btn.ghost,#lab-report .btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
 .lab-chk input{width:24px;height:24px}
+.fig{display:block;width:100%;height:auto;max-height:46vh;margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.fig.small{max-height:120px;background:none;border:0;margin:0 auto 6px}
+.figbox{margin:6px 0 10px}
+.flip .front .fig{max-height:84px;margin:0 auto 4px}
+[class^=fx-]{transform-box:fill-box;transform-origin:center}.fx-pulse{animation:fxp 1.6s ease-in-out infinite}.fx-float{animation:fxf 2.4s ease-in-out infinite}
+.fx-blink{animation:fxb 1.4s ease-in-out infinite}.fx-drift{animation:fxd 3s ease-in-out infinite}.fx-appear{animation:fxa .7s ease-out both}
+.fx-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:fxdraw 1.1s ease-out forwards}
+@keyframes fxp{50%{transform:scale(1.1)}}@keyframes fxf{50%{transform:translateY(-4px)}}@keyframes fxb{50%{opacity:.35}}@keyframes fxd{50%{transform:translateX(7px)}}
+@keyframes fxa{from{opacity:0;transform:translateY(6px)}}@keyframes fxdraw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){[class^=fx-]{animation:none!important;stroke-dashoffset:0!important}}
+.explore{border:1px solid var(--line);border-radius:12px;padding:8px 10px 10px;margin:8px 0;background:var(--bg)}
+.explore .fig{touch-action:pan-y;cursor:grab}
+.explore label{display:flex;gap:10px;align-items:center;font-size:15px;margin:4px 0}
+.explore input[type=range]{flex:1;accent-color:var(--blue)}
+.explore .say{font-size:16px;margin:6px 0 0}
+.explore .goal{font-size:15px;color:var(--ink);margin:4px 0 0}.explore .goal.done::before{content:"✓ ";color:var(--ok);font-weight:700}
+.grab{fill:var(--blue);fill-opacity:.18;stroke:var(--blue);stroke-width:2;stroke-dasharray:4 3}
 /* TSTYLE:END */
 </style>
 </head>
@@ -153,6 +170,57 @@ body.lab-has-bar{padding-bottom:64px}
 <footer class="note" id="foot"></footer>
 </div>
 <script>
+/* FIG:BEGIN · tâche explicite · figures v1 · do not edit in a task: run tools/build_tache.py sync */
+/* Drawing helpers for TASK blocks. Every helper returns SVG markup; G.svg wraps it. Coordinates are SVG units (y downwards).
+   Colours: ink, soft, line, card, bg, blue (accent), ok, bad, glow, heat, glow-text, heat-text, or a plain #hex for fills.
+   Text uses ink, soft, glow-text, heat-text only (contrast is tested). Motion: fx = pulse | float | blink | drift | appear | draw, delay (s). */
+const G = (() => {
+  const T = { ink: 'var(--ink)', soft: 'var(--soft)', line: 'var(--line)', card: 'var(--card)', bg: 'var(--bg)', blue: 'var(--blue)', ok: 'var(--ok)', bad: 'var(--bad)',
+    glow: 'var(--glow)', heat: 'var(--heat)', 'glow-text': 'var(--glow-text)', 'heat-text': 'var(--heat-text)', none: 'none' };
+  const c = v => v == null ? 'none' : (T[v] || (/^#[0-9a-f]{3,8}$/i.test(v) ? v : 'var(--ink)'));
+  const n = v => Math.round(v * 10) / 10;
+  const e = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const fx = o => (o.fx ? ` class="fx-${o.fx}"` : '') + (o.delay ? ` style="animation-delay:${+o.delay}s"` : '');
+  const st = (o, d = {}) => ` fill="${c(o.fill ?? d.fill ?? 'none')}" stroke="${c(o.c ?? d.c ?? 'ink')}" stroke-width="${o.w ?? d.w ?? 2}"` +
+    (o.op != null ? ` opacity="${o.op}"` : '') + (o.dash ? ' stroke-dasharray="6 5"' : '') + ' stroke-linecap="round" stroke-linejoin="round"' + fx(o);
+  const P = (x, y) => [x, y];
+  const rad = d => d * Math.PI / 180;
+  /* point at angle a (degrees, counterclockwise, maths convention) and distance r from (x, y) */
+  const at = (x, y, a, r) => [x + r * Math.cos(rad(a)), y - r * Math.sin(rad(a))];
+  const dirOf = (A, B) => Math.atan2(-(B[1] - A[1]), B[0] - A[0]) * 180 / Math.PI;
+  const G = {
+    P, at, dirOf,
+    svg(w, h, body, o = {}) { return `<svg class="fig${o.small ? ' small' : ''}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${e(o.label || 'figure')}">${body}</svg>`; },
+    line(x1, y1, x2, y2, o = {}) { return `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}"${st(o)}${o.fx === 'draw' ? ' pathLength="1"' : ''}/>`; },
+    seg(A, B, o = {}) { return G.line(A[0], A[1], B[0], B[1], o); },
+    arrow(x1, y1, x2, y2, o = {}) { const a = Math.atan2(y2 - y1, x2 - x1), k = o.head || 9;
+      const h1 = [x2 - k * Math.cos(a - 0.45), y2 - k * Math.sin(a - 0.45)], h2 = [x2 - k * Math.cos(a + 0.45), y2 - k * Math.sin(a + 0.45)];
+      return `<g${fx(o)}>${G.line(x1, y1, x2, y2, { ...o, fx: null, delay: null })}<path d="M${n(h1[0])} ${n(h1[1])}L${n(x2)} ${n(y2)}L${n(h2[0])} ${n(h2[1])}"${st({ ...o, fx: null, delay: null })}/></g>`; },
+    circle(cx, cy, r, o = {}) { return `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}"${st(o)}/>`; },
+    dot(p, o = {}) { return G.circle(p[0], p[1], o.r || 4, { fill: o.fill || 'ink', c: 'none', ...o }); },
+    rect(x, y, w, h, o = {}) { return `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${o.rx || 0}"${st(o)}/>`; },
+    poly(pts, o = {}) { return `<path d="M${pts.map(p => n(p[0]) + ' ' + n(p[1])).join('L')}${o.open ? '' : 'Z'}"${st(o)}${o.fx === 'draw' ? ' pathLength="1"' : ''}/>`; },
+    text(x, y, t, o = {}) { const col = ['ink', 'soft', 'glow-text', 'heat-text'].includes(o.c) ? o.c : 'ink';
+      return `<text x="${n(x)}" y="${n(y)}" fill="${c(col)}" font-size="${o.size || 14}" text-anchor="${o.anchor || 'middle'}"${o.bold ? ' font-weight="700"' : ''}${o.ar ? ' direction="rtl" font-family="Cairo,\'Noto Naskh Arabic\',sans-serif"' : ''}${o.italic ? ' font-style="italic"' : ''}${fx(o)}>${e(t)}</text>`; },
+    /* sector from angle a1 to a2 (degrees, counterclockwise from the right) */
+    arc(cx, cy, r, a1, a2, o = {}) { let d = a2 - a1; while (d < 0) d += 360; const s = at(cx, cy, a1, r), f = at(cx, cy, a1 + d, r), big = d > 180 ? 1 : 0;
+      return o.open ? `<path d="M${n(s[0])} ${n(s[1])}A${r} ${r} 0 ${big} 0 ${n(f[0])} ${n(f[1])}"${st({ w: 2, ...o, fill: 'none' })}/>`
+        : `<path d="M${n(cx)} ${n(cy)}L${n(s[0])} ${n(s[1])}A${r} ${r} 0 ${big} 0 ${n(f[0])} ${n(f[1])}Z"${st({ c: 'none', ...o })}/>`; },
+    /* angle at vertex V between the rays V→A and V→B (the smaller one), filled, with an optional label on the bisector */
+    angle(V, A, B, o = {}) { let a1 = dirOf(V, A), a2 = dirOf(V, B), d = a2 - a1; while (d <= -180) d += 360; while (d > 180) d -= 360;
+      if (d < 0) { const t = a1; a1 = a2; a2 = t; d = -d; } const r = o.r || 26, mid = a1 + d / 2, L = at(V[0], V[1], mid, r + (o.lr || 16));
+      return `<g${fx(o)}>${G.arc(V[0], V[1], r, a1, a1 + d, { fill: o.fill || 'blue', op: o.op ?? 0.35 })}${G.arc(V[0], V[1], r, a1, a1 + d, { open: 1, c: o.c || 'blue', w: 2 })}` +
+        (o.label != null ? G.text(L[0], L[1] + 5, o.label, { size: o.size || 13, c: o.lc || 'ink', bold: o.bold }) : '') + '</g>'; },
+    right(V, A, B, s = 12, o = {}) { const u = (P1) => { const dx = P1[0] - V[0], dy = P1[1] - V[1], l = Math.hypot(dx, dy); return [dx / l * s, dy / l * s]; };
+      const a = u(A), b = u(B); return G.poly([[V[0] + a[0], V[1] + a[1]], [V[0] + a[0] + b[0], V[1] + a[1] + b[1]], [V[0] + b[0], V[1] + b[1]]], { open: 1, c: o.c || 'ink', w: 1.6 }); },
+    /* triangle on base A→B with angles a at A and b at B (degrees): returns C above the base */
+    apex(A, B, a, b) { const base = Math.hypot(B[0] - A[0], B[1] - A[1]), cc = 180 - a - b, AC = base * Math.sin(rad(b)) / Math.sin(rad(cc)), d0 = dirOf(A, B);
+      return at(A[0], A[1], d0 + a, AC); },
+    label(p, t, o = {}) { return G.text(p[0] + (o.dx || 0), p[1] + (o.dy || 0), t, { size: o.size || 15, bold: true, c: o.c || 'ink' }); },
+  };
+  return G;
+})();
+/* FIG:END */
 /* TASK:BEGIN · the only block that changes from one task to another */
 const TASK = {
   meta: {
@@ -291,7 +359,7 @@ const TASK = {
 };
 /* TASK:END */
 
-/* ENGINE:BEGIN · tâche explicite · engine v1.1 · do not edit in a task: run tools/build_tache.py sync */
+/* ENGINE:BEGIN · tâche explicite · engine v1.2 (figures) · do not edit in a task: run tools/build_tache.py sync */
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -332,6 +400,29 @@ function numQ(o) { const seen = [o.ans], traps = (o.traps || []).filter(([v]) =>
   return { ...o, traps }; }
 const exprHTML = t => `<div class="sys expr" dir="ltr">${String(t).split('\n').map(l => `<div class="eq"><span>${esc(l)}</span></div>`).join('')}</div>`;   // one line per \n
 const givenHTML = o => o.sys ? sysHTML(o.sys, o.names) : o.expr ? exprHTML(o.expr) : '';
+/* figures (FIG block): a fig is SVG markup from G.svg, or a function returning it */
+const figOf = (f, ...a) => { try { return typeof f === 'function' ? (f(...a) || '') : (f || ''); } catch (err) { console.error(err); return ''; } };
+const figBox = (f, ...a) => { const h = figOf(f, ...a); return h ? `<div class="figbox">${h}</div>` : ''; };
+/* explore = a live figure: sliders, handles to drag on the picture, a sentence and an optional goal */
+function exploreBlock(E, id) {
+  const d = document.createElement('div'); d.className = 'explore'; const v = {}; (E.inputs || []).forEach(i => v[i.id] = i.value ?? i.min);
+  d.innerHTML = `${E.title ? `<p><b>${esc(E.title)}</b>${E.ar ? ` <span class="ar" dir="rtl">${iso(E.ar)}</span>` : ''}</p>` : ''}<div class="pic"></div>` +
+    (E.inputs || []).map(i => `<label>${esc(i.label)} <input type="range" min="${i.min}" max="${i.max}" step="${i.step || 1}" value="${v[i.id]}" data-k="${i.id}"><output>${nf(v[i.id], 2)}${i.unit ? ' ' + esc(i.unit) : ''}</output></label>`).join('') +
+    `<p class="say" aria-live="polite"></p>${E.goal ? `<p class="goal">${esc(E.goal.text)}</p>` : ''}`;
+  const pic = d.querySelector('.pic'), say = d.querySelector('.say'), goal = d.querySelector('.goal');
+  const clamp = (k, x) => { const i = E.inputs.find(z => z.id === k), stp = +(i.step || 1); return Math.max(i.min, Math.min(i.max, i.min + Math.round((x - i.min) / stp) * stp)); };
+  const draw = () => { let body = figOf(w => E.draw(w), v); (E.handles || []).forEach(h => { const p = h.at(v); body = body.replace('</svg>', `<circle class="grab fx-pulse" cx="${p[0]}" cy="${p[1]}" r="13"/></svg>`); });
+    pic.innerHTML = body; say.innerHTML = E.say ? esc(E.say(v)) : ''; d.querySelectorAll('input[type=range]').forEach(r => { r.value = v[r.dataset.k]; const i = E.inputs.find(z => z.id === r.dataset.k); r.nextElementSibling.textContent = nf(v[r.dataset.k], 2) + (i.unit ? ' ' + i.unit : ''); });
+    if (goal && E.goal.test(v)) { goal.classList.add('done'); if (!S.first['exp-' + id]) { S.first['exp-' + id] = true; } } };
+  d.querySelectorAll('input[type=range]').forEach(r => r.addEventListener('input', () => { v[r.dataset.k] = clamp(r.dataset.k, +r.value); draw(); }));
+  if (E.handles && E.handles.length) { let grab = null;
+    const pos = ev => { const svg = pic.querySelector('svg'), r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal; return [(ev.clientX - r.left) / r.width * vb.width, (ev.clientY - r.top) / r.height * vb.height]; };
+    pic.addEventListener('pointerdown', ev => { const [x, y] = pos(ev); let best = null, bd = 40; E.handles.forEach(h => { const p = h.at(v), dd = Math.hypot(p[0] - x, p[1] - y); if (dd < bd) { bd = dd; best = h; } });
+      if (!best) return; grab = best; ev.preventDefault(); pic.setPointerCapture(ev.pointerId); });
+    pic.addEventListener('pointermove', ev => { if (!grab) return; const [x, y] = pos(ev), nv = grab.move(v, x, y) || {}; Object.keys(nv).forEach(k => v[k] = clamp(k, nv[k])); draw(); });
+    const up = () => { grab = null; }; pic.addEventListener('pointerup', up); pic.addEventListener('pointercancel', up); }
+  draw(); return d;
+}
 const sysHTML = (sys, names) => `<div class="sys" dir="ltr"><span class="brace">{</span><div>${sys.map((e, i) => `<div class="eq"><span>${esc(eqObj(e, names).t)}</span><i class="mk m${i + 1}" aria-label="équation ${i + 1}">${MARK[i]}</i></div>`).join('')}</div></div>`;
 
 /* ---------- state, scoring: only first tries count as unassisted ---------- */
@@ -390,7 +481,7 @@ function validate() {
 /* ---------- building blocks ---------- */
 function mcqBlock(q, id, onDone) {
   const d = document.createElement('div'); d.className = 'q';
-  d.innerHTML = `<p>${esc(q.q)}</p>${q.ar ? `<p class="ar" dir="rtl">${iso(q.ar)}</p>` : ''}<div class="opts">${q.options.map((o, i) => `<button type="button" data-i="${i}">${esc(o[0])}</button>`).join('')}</div><div class="verdict" hidden></div>`;
+  d.innerHTML = `${figBox(q.fig)}<p>${esc(q.q)}</p>${q.ar ? `<p class="ar" dir="rtl">${iso(q.ar)}</p>` : ''}<div class="opts">${q.options.map((o, i) => `<button type="button" data-i="${i}">${esc(o[0])}</button>`).join('')}</div><div class="verdict" hidden></div>`;
   d.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
     const o = q.options[+b.dataset.i], ok = o[1] === ''; b.classList.add('pick'); score(id, ok, o[1]);
     verdict(d.querySelector('.verdict'), ok, ok ? '' : mis(o[1]));
@@ -421,7 +512,7 @@ function pairBlock(q, id, names = ['x', 'y'], opts = {}) {
 // one-number answer, same look and behaviour as pairBlock
 function oneBlock(q, id, opts = {}) {
   const d = document.createElement('div'); d.className = 'ex';
-  d.innerHTML = `${stmt(opts.text)}${stmt(opts.ar, 1)}${q.expr ? exprHTML(q.expr) : ''}
+  d.innerHTML = `${figBox(q.fig)}${stmt(opts.text)}${stmt(opts.ar, 1)}${q.expr ? exprHTML(q.expr) : ''}
     <div class="row pair"><label>${esc(q.label || 'Résultat')} = <input inputmode="decimal" autocomplete="off" aria-label="${esc(q.label || 'résultat')}"></label>${q.unit ? `<span>${esc(q.unit)}</span>` : ''}
     <button type="button" class="b primary go">Vérifier ✓</button>${q.hint && !opts.noHint ? '<button type="button" class="b hint">Besoin d’un indice ?</button>' : ''}</div><p class="hinttext note" hidden></p><div class="verdict" hidden></div>`;
   const inp = d.querySelector('input'), v = d.querySelector('.verdict');
@@ -499,19 +590,21 @@ function render() {
 
   let s = add('mots'); const fl = document.createElement('div'); fl.className = 'flips';
   T.keywords.forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.className = 'flip'; b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = `<span class="front"><b>${esc(k.fr)}</b><span class="ar" dir="rtl">${iso(k.ar)}</span></span><span class="back">${esc(k.def)}<br><i dir="ltr">${esc(k.ex)}</i></span>`;
+    b.innerHTML = `<span class="front">${figOf(k.fig)}<b>${esc(k.fr)}</b><span class="ar" dir="rtl">${iso(k.ar)}</span></span><span class="back">${esc(k.def)}<br><i dir="ltr">${esc(k.ex)}</i></span>`;
     b.onclick = () => { const on = b.classList.toggle('on'); b.setAttribute('aria-pressed', on); }; fl.appendChild(b); }); s.appendChild(fl);
 
   s = add('prep'); T.prepare.forEach((q, i) => s.appendChild(mcqBlock(q, 'prep' + i)));
 
-  s = add('tache'); s.insertAdjacentHTML('beforeend', `<div class="rule"><p><b>${esc(T.target.task)}</b></p><p class="ar" dir="rtl">${iso(T.target.ar)}</p></div>
+  s = add('tache'); s.insertAdjacentHTML('beforeend', `${figBox(T.target.fig)}<div class="rule"><p><b>${esc(T.target.task)}</b></p><p class="ar" dir="rtl">${iso(T.target.ar)}</p></div>
     <h3>Je réussis si…</h3><ul class="crit">${T.target.criteria.map(c => `<li>${esc(c)}</li>`).join('')}</ul><h3>Ma méthode</h3><ol class="meth">${T.target.method.map(c => `<li>${esc(c)}</li>`).join('')}</ol>`);
 
   s = add('retiens'); T.retiens.forEach((c, i) => { const d = document.createElement('div'); d.className = 'mini';
     d.innerHTML = `<h3>${esc(c.title)} <span class="ar" dir="rtl">${iso(c.ar)}</span></h3><ol>${c.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ol>`;
+    if (c.fig) d.insertAdjacentHTML('beforeend', figBox(c.fig)); if (c.explore) d.appendChild(exploreBlock(c.explore, 'ret' + i));
     if (c.graph) d.appendChild(graphBlock()); if (c.blanks) d.appendChild(blanksBlock(c)); if (c.check) d.appendChild(mcqBlock(c.check, 'ret' + i)); s.appendChild(d); });
 
-  s = add('exemple'); const ex = T.example; s.insertAdjacentHTML('beforeend', `<p>${esc(ex.intro || 'Résoudre le système :')}</p>${givenHTML(ex)}<p class="note">Prédis chaque étape avant de la découvrir.</p><div class="tabs" role="tablist"${ex.methods.length < 2 ? ' hidden' : ''}>${ex.methods.map((mm, i) => `<button type="button" role="tab" data-t="${i}" aria-selected="${!i}">${esc(mm.name)} · ${esc(mm.ar)}</button>`).join('')}</div>`);
+  s = add('exemple'); const ex = T.example; s.insertAdjacentHTML('beforeend', `<p>${esc(ex.intro || 'Résoudre le système :')}</p>${givenHTML(ex)}${ex.fig ? '<div class="figbox exfig"></div>' : ''}<p class="note">Prédis chaque étape avant de la découvrir.</p><div class="tabs" role="tablist"${ex.methods.length < 2 ? ' hidden' : ''}>${ex.methods.map((mm, i) => `<button type="button" role="tab" data-t="${i}" aria-selected="${!i}">${esc(mm.name)} · ${esc(mm.ar)}</button>`).join('')}</div>`);
+  const exFig = k => { const b = s.querySelector('.exfig'); if (b) b.innerHTML = figOf(ex.fig, k); }; exFig(0);
   ex.methods.forEach((mm, mi) => { const box = document.createElement('div'); box.className = 'method'; box.dataset.t = mi; box.hidden = mi > 0; let shown = 0;
     const next = document.createElement('button'); next.type = 'button'; next.className = 'b primary next'; next.textContent = 'Étape suivante →';
     const steps = mm.steps.map((st, k) => { const e = document.createElement('div'); e.className = 'step'; e.hidden = true;
@@ -519,16 +612,16 @@ function render() {
     const reveal = () => { const st = mm.steps[shown];
       if (st.predict && !box.querySelector(`.pred[data-k="${shown}"]`)) { const k = shown, p = mcqBlock(st.predict, `ex${mi}-${k}`, () => { p.classList.add('done'); next.disabled = false; const sk = p.querySelector('.small'); if (sk) sk.remove(); }); p.classList.add('pred'); p.dataset.k = k; box.insertBefore(p, steps[k]); next.disabled = true;
         const skip = document.createElement('button'); skip.type = 'button'; skip.className = 'b small'; skip.textContent = 'Je ne sais pas, montrer'; skip.onclick = () => { S.hinted[`ex${mi}-${k}`] = true; next.disabled = false; skip.remove(); next.click(); }; p.appendChild(skip); return; }
-      steps[shown].hidden = false; shown++; if (shown >= steps.length) next.hidden = true; };
+      steps[shown].hidden = false; shown++; if (shown >= steps.length) next.hidden = true; exFig(shown); };
     next.onclick = reveal; box.appendChild(next); s.appendChild(box); });
   { const sx = s; sx.querySelectorAll('[role=tab]').forEach(b => b.onclick = () => { sx.querySelectorAll('[role=tab]').forEach(x => x.setAttribute('aria-selected', x === b)); sx.querySelectorAll('.method').forEach(x => x.hidden = x.dataset.t !== b.dataset.t); }); }
 
   s = add('attention'); T.attention.forEach((a, i) => { const d = document.createElement('div'); d.className = 'q';
-    d.innerHTML = `<p>« ${esc(a.claim)} »</p><p class="ar" dir="rtl">${iso(a.ar)}</p><div class="opts"><button type="button" data-v="1">Vrai</button><button type="button" data-v="0">Faux</button></div><div class="verdict" hidden></div>`;
+    d.innerHTML = `${figBox(a.fig)}<p>« ${esc(a.claim)} »</p><p class="ar" dir="rtl">${iso(a.ar)}</p><div class="opts"><button type="button" data-v="1">Vrai</button><button type="button" data-v="0">Faux</button></div><div class="verdict" hidden></div>`;
     d.querySelectorAll('button').forEach(b => b.onclick = () => { const ok = (b.dataset.v === '1') === a.truth; score('att' + i, ok, a.code); d.querySelectorAll('button').forEach(x => x.disabled = true); b.classList.add('pick');
       verdict(d.querySelector('.verdict'), ok, `<p>${a.truth ? 'C’est vrai' : 'C’est faux'} : ${esc(a.why)}</p>` + (a.truth ? '' : mis(a.code))); }); s.appendChild(d); });
 
-  s = add('ensemble'); s.insertAdjacentHTML('beforeend', (T.ensemble.intro ? `<p>${esc(T.ensemble.intro)}</p>` : '') + givenHTML(T.ensemble)); T.ensemble.steps.forEach((st, i) => s.appendChild(st.type === 'mcq' ? mcqBlock(st, 'ens' + i) : numBlock(st, 'ens' + i)));
+  s = add('ensemble'); s.insertAdjacentHTML('beforeend', figBox(T.ensemble.fig) + (T.ensemble.intro ? `<p>${esc(T.ensemble.intro)}</p>` : '') + givenHTML(T.ensemble)); T.ensemble.steps.forEach((st, i) => s.appendChild(st.type === 'mcq' ? mcqBlock(st, 'ens' + i) : numBlock(st, 'ens' + i)));
 
   s = add('entraine'); const sp = s; s.insertAdjacentHTML('beforeend', `<div class="seg" role="tablist">${T.practice.levels.map((l, i) => `<button type="button" data-l="${i}" class="${i ? '' : 'on'}">${esc(l.label)}</button>`).join('')}</div><div id="pz"></div><button type="button" class="b" id="pnew">${esc(T.practice.newLabel || 'Nouveau système')}</button><p class="note" id="pst"></p>`);
   let lvl = 0, cnt = 0; const pz = s.querySelector('#pz');

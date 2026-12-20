@@ -113,4 +113,97 @@ const TASK = {
     { text: 'Je distingue 90° et 180°.', from: ['c0', 'blanks'] },
   ],
 };
+/* figures · shared drawing for the angle tasks (G comes from the FIG block) */
+const AF = {
+  /* triangle body: angles a at P0 and b at P1 on a horizontal base; o.right = index of a right angle, o.iso = equal-side ticks to P2 */
+  body(a, b, o = {}) {
+    const W = o.w || 320, A = [o.ax ?? 40, o.by ?? 160], B = [W - (o.bx ?? 40), o.by ?? 160], top = o.top ?? 24;
+    let C = G.apex(A, B, a, b), Bs = B;
+    if (C[1] < top) { const s = (A[1] - top) / (A[1] - C[1]); Bs = [A[0] + (B[0] - A[0]) * s, B[1]]; C = [A[0] + (C[0] - A[0]) * s, A[1] - (A[1] - C[1]) * s]; }
+    const dx = ((A[0] + (W - (o.bx ?? 40))) - (Math.min(A[0], C[0]) + Math.max(Bs[0], C[0]))) / 2;   // centre the drawing
+    const P = [A, Bs, C].map(p => [p[0] + dx, p[1]]), n = o.names || ['A', 'B', 'C'];
+    const lab = [('la' in o) ? o.la : a + '°', ('lb' in o) ? o.lb : b + '°', ('lc' in o) ? o.lc : '?'], fill = [o.fa || 'blue', o.fb || 'heat', o.fc || 'glow'];
+    let s = (o.under || '') + G.poly(P, { fill: 'card', c: 'ink', w: 2.2, fx: o.draw ? 'draw' : null });
+    for (let i = 0; i < 3; i++) {
+      const V = P[i], X = P[(i + 1) % 3], Y = P[(i + 2) % 3];
+      if (o.right === i) s += G.right(V, X, Y, 13) + (lab[i] && lab[i] !== '90°' ? '' : '');
+      else if (lab[i] !== null) s += G.angle(V, X, Y, { label: lab[i] || null, fill: fill[i], r: i === 2 ? 20 : 26, fx: lab[i] === '?' ? 'pulse' : (o.fx && o.fx[i]) || null });
+    }
+    if (o.iso) [[P[0], P[2]], [P[1], P[2]]].forEach(([U, V]) => { const m = [(U[0] + V[0]) / 2, (U[1] + V[1]) / 2], d = Math.atan2(V[1] - U[1], V[0] - U[0]) + Math.PI / 2;
+      s += G.line(m[0] - 6 * Math.cos(d), m[1] - 6 * Math.sin(d), m[0] + 6 * Math.cos(d), m[1] + 6 * Math.sin(d), { w: 2.2 }); });
+    if (o.equi) [[P[0], P[1]]].forEach(([U, V]) => { const m = [(U[0] + V[0]) / 2, (U[1] + V[1]) / 2]; s += G.line(m[0], m[1] - 6, m[0], m[1] + 6, { w: 2.2 }); });
+    s += G.label([P[0][0] - 14, P[0][1] + 6], n[0]) + G.label([P[1][0] + 14, P[1][1] + 6], n[1]) + G.label([P[2][0], P[2][1] - 9], n[2]);
+    return s + (o.over || '');
+  },
+  /* two angles that leave no room for a third: the sides never meet */
+  open(a, b, o = {}) { const W = 320, A = [50, 160], B = [270, 160], ea = G.at(A[0], A[1], a, 150), eb = G.at(B[0], B[1], 180 - b, 150);
+    return G.svg(W, 190, G.line(30, 160, 290, 160, { w: 2.2 }) + G.seg(A, ea, { dash: 1 }) + G.seg(B, eb, { dash: 1 }) + G.angle(A, B, ea, { label: a + '°' }) + G.angle(B, eb, A, { label: b + '°', fill: 'heat' }) +
+      G.text(W / 2, 30, 'Les côtés ne se rejoignent pas', { c: 'heat-text', size: 14, bold: true, fx: 'blink' }), { label: o.label || `Angles de ${a}° et ${b}° : pas de triangle` }); },
+  tri(a, b, o = {}) { if (a + b >= 180) return AF.open(a, b, o); return G.svg(o.w || 320, o.h || 190, AF.body(a, b, o), { label: o.label || `Triangle avec des angles de ${a}° et ${b}°`, small: o.small }); },
+  /* the three angles of a triangle put side by side on a straight line */
+  strip(a, b, c, cx, cy, r) { return G.line(cx - r - 18, cy, cx + r + 18, cy, { c: 'soft' }) +
+    G.arc(cx, cy, r, 0, a, { fill: 'blue', op: 0.5 }) + G.arc(cx, cy, r, a, a + b, { fill: 'heat', op: 0.5 }) + G.arc(cx, cy, r, a + b, 180, { fill: 'glow', op: 0.55 }); },
+  /* a sector at O from a1 to a2 (degrees) with a label on its bisector */
+  sec(O, a1, a2, r, fill, label, o = {}) { const m = (a1 + a2) / 2, L = G.at(O[0], O[1], m, r + (o.lr || 18));
+    return `<g${label === '?' ? ' class="fx-pulse"' : ''}>${G.arc(O[0], O[1], r, a1, a2, { fill, op: 0.38 })}${G.arc(O[0], O[1], r, a1, a2, { open: 1, c: fill === 'glow' ? 'heat' : fill, w: 2 })}</g>` +
+      (label ? G.text(L[0], L[1] + 5, label, { size: o.size || 14, bold: true }) : ''); },
+  ray(O, a, len, o = {}) { const E = G.at(O[0], O[1], a, len); return G.seg(O, E, { w: 2.4, ...o }); },
+  /* a ray at angle a on a straight line: two adjacent supplementary angles */
+  adj(a, o = {}) { const O = [160, 140], R = 120; return G.svg(320, o.h || 160, G.line(30, 140, 290, 140, { w: 2.4 }) + AF.ray(O, a, R) +
+    AF.sec(O, 0, a, o.r1 || 34, 'blue', o.l1 ?? a + '°') + AF.sec(O, a, 180, o.r2 || 28, 'heat', o.l2 ?? (180 - a) + '°') + G.dot(O) + (o.over || ''), { label: o.label || 'Deux angles adjacents sur une droite', small: o.small }); },
+  /* a right angle split by a ray at angle a: two complementary angles */
+  compl(a, o = {}) { const O = [110, 150], R = 125; return G.svg(320, 170, AF.ray(O, 0, 190) + AF.ray(O, 90, 135) + AF.ray(O, a, R, { c: 'ink' }) + G.right(O, [200, 150], [110, 60], 12) +
+    AF.sec(O, 0, a, 44, 'blue', o.l1 ?? a + '°') + AF.sec(O, a, 90, 34, 'heat', o.l2 ?? (90 - a) + '°') + (o.over || ''), { label: o.label || 'Deux angles complémentaires', small: o.small }); },
+  /* two crossing lines: the four angles a, 180 − a, a, 180 − a */
+  cross(a, L = [], o = {}) { const O = [160, 95], R = 120, d = a; const lab = (i, v) => L[i] === undefined ? v + '°' : L[i];
+    return G.svg(320, 190, AF.ray(O, 0, R) + AF.ray(O, 180, R) + AF.ray(O, d, 92) + AF.ray(O, 180 + d, 92) +
+      AF.sec(O, 0, d, 30, 'blue', lab(0, a)) + AF.sec(O, d, 180, 24, 'heat', lab(1, 180 - a)) + AF.sec(O, 180, 180 + d, 30, 'blue', lab(2, a)) + AF.sec(O, 180 + d, 360, 24, 'heat', lab(3, 180 - a)) +
+      G.dot(O) + G.label([O[0] + 2, O[1] + 26], 'O', { size: 13 }), { label: o.label || 'Deux droites sécantes en O', small: o.small }); },
+  degs: t => (String(t).match(/\d+(?:[.,]\d+)?(?=\s*°)/g) || []).map(x => +x.replace(',', '.')),
+  n: v => String(v).replace('.', ',') + '°',
+};
+/* figures · tâche 3 */
+{
+  const T = TASK, K = T.keywords, n = AF.n;
+  K[0].fig = AF.compl(35, { small: 1, l1: '', l2: '' });
+  K[1].fig = AF.adj(70, { small: 1, l1: '', l2: '' });
+  K[2].fig = AF.adj(55, { small: 1, l1: '', l2: '', label: 'Un côté commun' });
+  K[3].fig = AF.cross(40, ['', '', '', ''], { small: 1 });
+  K[4].fig = G.svg(320, 160, G.line(30, 140, 290, 140, { w: 2.4 }) + AF.sec([160, 140], 0, 180, 40, 'blue', '') + G.dot([160, 140]), { small: 1, label: 'Un angle plat' });
+  K[5].fig = G.svg(320, 170, AF.ray([110, 150], 0, 150) + AF.ray([110, 150], 90, 120) + G.right([110, 150], [200, 150], [110, 60], 18), { small: 1, label: 'Un angle droit' });
+  T.target.fig = AF.cross(58, ['58°', '?', '?', '?'], { label: 'Un angle connu, les autres à trouver' });
+  T.retiens[0].explore = {
+    title: 'Tourne la demi-droite', ar: 'أدر نصف المستقيم',
+    inputs: [{ id: 'a', label: 'Angle', min: 5, max: 175, value: 30, unit: '°' }],
+    handles: [{ at: v => G.at(160, 140, v.a, 110), move: (v, x, y) => ({ a: Math.round(Math.atan2(140 - y, x - 160) * 180 / Math.PI) }) }],
+    draw: v => AF.adj(v.a, { h: 160, label: 'Deux angles adjacents sur une droite' }),
+    say: v => `${v.a}° + ${180 - v.a}° = 180° : supplémentaires.` + (v.a < 90 ? ` Complémentaire de ${v.a}° : ${90 - v.a}°.` : ' Pas de complémentaire : l’angle n’est pas aigu.'),
+    goal: { text: 'Défi : trouve l’angle égal à son supplémentaire.', test: v => v.a === 90 },
+  };
+  T.retiens[1].explore = {
+    title: 'Tourne la deuxième droite', ar: 'أدر المستقيم الثاني',
+    inputs: [{ id: 'a', label: 'Angle', min: 10, max: 170, value: 40, unit: '°' }],
+    handles: [{ at: v => G.at(160, 95, v.a, 92), move: (v, x, y) => { let a = Math.atan2(95 - y, x - 160) * 180 / Math.PI; if (a < 0) a += 180; return { a: Math.round(a) }; } }],
+    draw: v => AF.cross(v.a),
+    say: v => `Opposés : ${v.a}° et ${v.a}°, ${180 - v.a}° et ${180 - v.a}°. Voisins : ${v.a} + ${180 - v.a} = 180.`,
+    goal: { text: 'Défi : rends les quatre angles égaux.', test: v => v.a === 90 },
+  };
+  T.example.fig = k => AF.cross(58, ['58°', k >= 2 ? '122°' : '?', k >= 1 ? '58°' : '?', k >= 3 ? '122°' : '?'], { label: 'Deux droites sécantes en O, un angle de 58°' });
+  T.attention[0].fig = AF.compl(40, { l2: '50°' });
+  T.attention[1].fig = G.svg(320, 160, G.line(30, 140, 290, 140, { w: 2.4 }) + AF.ray([160, 140], 40, 120) + AF.ray([160, 140], 90, 110) +
+    AF.sec([160, 140], 0, 40, 40, 'blue', '40°') + AF.sec([160, 140], 40, 90, 32, 'heat', '50°') + G.arc(160, 140, 52, 90, 180, { open: 1, c: 'soft', dash: 1 }) + G.text(80, 78, 'il manque 90°', { c: 'soft', size: 13 }), { label: '40° et 50° sur une droite' });
+  T.attention[2].fig = AF.cross(70);
+  T.ensemble.fig = AF.adj(45, { l1: 'x', l2: '3x' });
+  const L = T.practice.levels;
+  [0, 1, 2].forEach(i => { const mk = L[i].make; L[i].make = function (R) { const q = mk.call(this, R), a = AF.degs(q.text)[0];
+    q.fig = i === 0 ? AF.compl(a, { l1: n(a), l2: '?' }) : i === 1 ? AF.adj(a, { l1: n(a), l2: '?' })
+      : AF.cross(a, /oppos/.test(q.text) ? [n(a), '', '?', ''] : [n(a), '?', '', '']);
+    return q; }; });
+  T.life.fig = G.svg(320, 170, G.line(20, 150, 300, 150, { w: 3, c: 'soft' }) + G.seg([150, 150], G.at(150, 150, 68, 140), { w: 3, c: 'ink' }) + G.seg([164, 150], G.at(164, 150, 68, 140), { w: 3, c: 'ink' }) +
+    [28, 56, 84, 112].map(r => G.seg(G.at(150, 150, 68, r), G.at(164, 150, 68, r), { w: 2 })).join('') +
+    AF.sec([150, 150], 0, 68, 34, 'blue', '68°') + AF.sec([150, 150], 68, 180, 28, 'heat', '?'), { label: 'Une échelle posée au sol' });
+  T.check[0].fig = AF.adj(75);
+  T.check[4].fig = AF.cross(35, ['35°', '?', '', '']);
+  T.challenge.fig = AF.compl(68, { l1: '?', l2: '22°' });
+}
 /* TASK:END */

@@ -75,3 +75,15 @@ Look at the shots in both modes before delivering. The page scales itself on scr
 ## Identité taalim.men
 
 Le template suit l’identité du site : fond `#0d0b14`, surfaces `#161320`, ligne `#2f2942`, texte `#f2eff9`, texte doux `#aaa3bf`, accent maths `#e371cb` (clair : `#c2409f`), réussite `#6ccdb6`, erreur `#f27b60` ; polices Figtree (FR) et Cairo (AR) chargées par `../fonts/fonts.css` ; pas de titres en capitales ni de police à chasse fixe. L’en-tête porte le logo (arc et trois points) vers l’accueil et le lien « ← Toutes les tâches » vers `../taches.html#maths-<année>`. Ne pas changer ces couleurs dans une tâche ; les tests de contraste de `tache_test.py` restent la référence.
+
+## Figures (engine v1.2)
+
+A task without pictures is a task without life: every section gets a drawing computed from the task's own numbers.
+
+- The FIG block gives `G`: `G.svg(w,h,body,{label,small})`, `line seg arrow circle dot rect poly text arc angle right apex at label`. Colours are theme names (`ink soft blue ok bad glow heat card line`); text only `ink soft glow-text heat-text`. Motion: `fx: 'pulse'|'float'|'blink'|'drift'|'appear'|'draw'` (reduced motion is respected).
+- Optional `fig` (SVG string or function) on: `keywords[i]`, `target`, `retiens[i]`, `attention[i]`, `ensemble`, mcq questions (`prepare`, `check`), and any generated question (`q.fig` set in `make`). `example.fig(k)` is redrawn after each revealed step (k = steps shown).
+- `retiens[i].explore = { title, ar, inputs:[{id,label,min,max,step,value,unit}], handles:[{at(v), move(v,x,y)}], draw(v), say(v), goal:{text,test(v)} }`: a live figure; handles are dragged on the drawing.
+- Drawings must be true: compute every point from the values (a 38° angle is drawn at 38°). A figure must never give away the answer in its labels: unknowns show «?».
+- To add figures to an existing generated question, wrap `make` after the TASK object: `const mk = L.make; L.make = function (R) { const q = mk.call(this, R); q.fig = ...; return q; }`.
+- Shared drawing helpers for a lesson go inside the TASK block (example: `examples/figs/angles-lib.js`, used by `maths-1ac-angles-t1..t3`).
+- After `sync` on a page published in `lessons-site`, run that site's `tools/build.py`: it recomputes the script hash in the page CSP.

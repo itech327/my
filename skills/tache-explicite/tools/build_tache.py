@@ -7,7 +7,7 @@ The TASK block is everything between /* TASK:BEGIN and /* TASK:END */ (see the t
 """
 import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); TPL = os.path.join(HERE, '..', 'template', 'tache-template.html')
-BLOCKS = ['STYLE', 'TSTYLE', 'ENGINE']
+BLOCKS = ['STYLE', 'TSTYLE', 'ENGINE']  # FIG is added before TASK when a page does not have it yet
 def grab(name, s):
     m = re.search(r'/\* %s:BEGIN.*?/\* %s:END \*/' % (name, name), s, re.S)
     if not m: sys.exit(f'block {name} not found')
@@ -22,6 +22,9 @@ def main():
         s = open(sys.argv[2], encoding='utf-8').read()
         for b in BLOCKS:
             new = grab(b, tpl).group(0); m = grab(b, s); s = s[:m.start()] + new + s[m.end():]
+        fig = grab('FIG', tpl).group(0)
+        if '/* FIG:BEGIN' in s: m = grab('FIG', s); s = s[:m.start()] + fig + s[m.end():]
+        else: i = s.index('/* TASK:BEGIN'); s = s[:i] + fig + '\n' + s[i:]
         open(sys.argv[2], 'w', encoding='utf-8').write(s); print('synced', sys.argv[2])
     else: sys.exit(__doc__)
 if __name__ == '__main__': main()
