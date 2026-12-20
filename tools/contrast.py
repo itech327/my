@@ -2,7 +2,7 @@
 import subprocess, sys, time, pathlib
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8791', '-d', str(ROOT)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
+srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8791', '-d', str(ROOT / 'site')], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
 JS = r"""() => {
  const lum = c => { const k = c.startsWith('color(') ? 1 : 255; const v = c.match(/[\d.]+/g).slice(0, 3).map(x => { x = x / k; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
  const alpha = c => { if (c.startsWith('color(')) { const m = c.match(/\/\s*([\d.]+)/); return m ? +m[1] : 1; } const m = c.match(/[\d.]+/g); return m.length > 3 ? +m[3] : 1; };

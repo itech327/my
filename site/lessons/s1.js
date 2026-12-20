@@ -12,9 +12,33 @@ PC.fromPro = (spec, item, rot = 1) => {
     q: { fr: item.q, ar: item.ar },
     options: opts.map(o => ({ fr: o[0], ar: o[2] || '' })),
     ok: okIdx,
-    why: wrongCode ? mis[wrongCode] : { fr: '', ar: '' },
+    why: (Object.entries(WHY).find(([k]) => item.q.startsWith(k)) || [])[1] || null,
     whyWrong: opts.map(o => (o[1] ? mis[o[1]] : null)),
   };
+};
+
+/* explanation shown after a right answer to a Pro question (the misconception texts explain the wrong ones) */
+const WHY = {
+  "Dans l'air, le gaz le plus abondant": { fr: 'Le diazote représente environ 78 % de l’air, presque quatre fois plus que le dioxygène (21 %).', ar: 'يمثل ثنائي الآزوت حوالي 78 % من الهواء، أي تقريباً أربع مرات أكثر من ثنائي الأكسجين (21 %).' },
+  'Une bougie brûle sous une cloche posée': { fr: 'La bougie consomme le dioxygène, environ un cinquième de l’air ; l’eau prend sa place. Le diazote, qui ne brûle pas, reste.', ar: 'تستهلك الشمعة ثنائي الأكسجين، أي حوالي خُمس الهواء، فيأخذ الماء مكانه. ويبقى ثنائي الآزوت الذي لا يحترق.' },
+  'On brûle du charbon dans un flacon': { fr: 'L’eau de chaux se trouble en présence de dioxyde de carbone : la combustion du carbone en a produit.', ar: 'يتعكر ماء الجير بوجود ثنائي أكسيد الكربون: لقد أنتجه احتراق الكربون.' },
+  'Sur la gazinière, une flamme jaune': { fr: 'Sans assez de dioxygène, une partie du carbone ne brûle pas : il noircit la casserole. C’est une combustion incomplète.', ar: 'بدون ما يكفي من ثنائي الأكسجين لا يحترق جزء من الكربون فيسوّد القدر: إنه احتراق غير كامل.' },
+  'Le sulfate de cuivre anhydre bleuit': { fr: 'Le sulfate de cuivre anhydre bleuit au contact de l’eau : la combustion du butane produit de l’eau.', ar: 'تزرقّ كبريتات النحاس اللامائية عند ملامسة الماء: احتراق البوتان ينتج الماء.' },
+  'Un chauffe-eau à gaz dans une salle': { fr: 'Dans une pièce fermée, le dioxygène s’épuise : la combustion devient incomplète et produit du monoxyde de carbone, toxique et sans odeur.', ar: 'في غرفة مغلقة ينفد ثنائي الأكسجين: يصير الاحتراق غير كامل وينتج أحادي أكسيد الكربون السام الذي لا رائحة له.' },
+  '12 g de carbone brûlent avec 32 g': { fr: 'La masse se conserve : 12 g + 32 g = 44 g de dioxyde de carbone.', ar: 'تنحفظ الكتلة: 12 g + 32 g = 44 g من ثنائي أكسيد الكربون.' },
+  "Combien d'atomes d'oxygène y a-t-il": { fr: 'Dans CO₂, l’indice 2 suit le O : 1 atome de carbone et 2 atomes d’oxygène.', ar: 'في CO₂ يأتي المؤشر 2 بعد O: ذرة كربون واحدة وذرتا أكسجين.' },
+  'Le dioxygène O₂ est :': { fr: 'Sa molécule contient deux atomes, mais d’une seule sorte (O) : c’est un corps pur simple.', ar: 'جزيئته تحتوي على ذرتين، لكن من نوع واحد (O): إنه جسم خالص بسيط.' },
+  'Le groupe 2 H₂O contient :': { fr: '2 molécules × (2 H + 1 O) = 4 atomes H et 2 atomes O.', ar: '2 جزيئتان × (2 H + 1 O) = 4 ذرات H و2 ذرتا O.' },
+  "L'eau H₂O est :": { fr: 'Une seule sorte de molécule, faite de deux sortes d’atomes (H et O) : un corps pur composé.', ar: 'نوع واحد من الجزيئات، مكوّن من نوعين من الذرات (H و O): جسم خالص مركب.' },
+  "Combien d'atomes au total dans 3": { fr: 'CH₄ a 5 atomes (1 C + 4 H) ; 3 molécules : 3 × 5 = 15 atomes.', ar: 'في CH₄ خمس ذرات (1 C + 4 H)، وفي 3 جزيئات: 3 × 5 = 15 ذرة.' },
+  'Dans un flacon bouché, on fait réagir': { fr: 'Le gaz formé reste dans le flacon bouché : rien ne sort, la masse totale ne change pas.', ar: 'يبقى الغاز المتكون في القارورة المسدودة: لا يخرج شيء، فلا تتغير الكتلة الكلية.' },
+  "On refait l'expérience avec le flacon": { fr: 'Le dioxyde de carbone formé s’échappe ; il a une masse, donc la balance baisse.', ar: 'يتصاعد ثنائي أكسيد الكربون المتكون، وله كتلة، فينخفض الميزان.' },
+  '56 g de fer réagissent complètement': { fr: 'Masse des réactifs = masse du produit : 56 g + 32 g = 88 g de sulfure de fer.', ar: 'كتلة المتفاعلات = كتلة الناتج: 56 g + 32 g = 88 g من كبريتور الحديد.' },
+  "On fait brûler plus de carburant": { fr: 'Plus de polluant dans le même volume d’air : la concentration (masse ÷ volume) augmente.', ar: 'ملوث أكثر في نفس حجم الهواء: يزداد التركيز (الكتلة ÷ الحجم).' },
+  'Un moteur brûle mal son carburant': { fr: 'Une combustion incomplète produit du monoxyde de carbone CO, toxique et sans odeur.', ar: 'الاحتراق غير الكامل ينتج أحادي أكسيد الكربون CO السام الذي لا رائحة له.' },
+  '100 mg de monoxyde de carbone': { fr: 'Concentration = masse ÷ volume = 100 mg ÷ 10 m³ = 10 mg/m³.', ar: 'التركيز = الكتلة ÷ الحجم = 100 mg ÷ 10 m³ = 10 mg/m³.' },
+  'Parmi ces gaz, lequel contribue surtout': { fr: 'Le dioxyde de soufre, rejeté par la combustion de carburants soufrés, rend la pluie acide.', ar: 'ثنائي أكسيد الكبريت، الذي يطرحه احتراق الوقود الكبريتي، يجعل المطر حمضياً.' },
+  "Dans 100 m³ d'air, le volume": { fr: 'L’air contient environ 21 % de dioxygène : 21 % de 100 m³ = 21 m³.', ar: 'يحتوي الهواء على حوالي 21 % من ثنائي الأكسجين: 21 % من 100 m³ = 21 m³.' },
 };
 const L = [];
 

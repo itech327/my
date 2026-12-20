@@ -9,7 +9,7 @@ ap = argparse.ArgumentParser(); ap.add_argument('--shots'); ap.add_argument('--l
 SOL = json.loads((ROOT / 'tools/solutions.json').read_text())
 shots = pathlib.Path(a.shots) if a.shots else None
 if shots: shots.mkdir(parents=True, exist_ok=True)
-srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8790', '-d', str(ROOT)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
+srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8790', '-d', str(ROOT / 'site')], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
 B = 'http://127.0.0.1:8790/'
 fails = []
 def fail(m): fails.append(m); print('FAIL', m)
@@ -65,6 +65,29 @@ with sync_playwright() as pw:
             sess(5); shot('s5'); p.click('#got'); p.wait_for_timeout(300)
             done = p.evaluate(f"JSON.parse(localStorage.getItem('pc2ac.v1')).done['{lid}']")
             if not done or len([d for d in done if d]) != 5: fail(f'{lid} not all five sessions recorded: {done}')
+
+        # atoms are conserved at every stop of the reaction lab (count what is drawn, not the formulas)
+        if not a.lesson or a.lesson == 'reaction':
+            p.goto(B + 'index.html#/l/reaction/2'); p.wait_for_timeout(400)
+            bad = p.evaluate("""() => { const out = []; const inp = document.querySelector('#av');
+              for (const b of document.querySelectorAll('.lab .seg [data-v]')) { b.click();
+                const step = +inp.step, ref = {};
+                for (let v = 0; v <= 100 + 1e-9; v += step) { inp.value = v; inp.dispatchEvent(new Event('input'));
+                  const c = {}; document.querySelectorAll('#rx [data-on="1"] [data-e]').forEach(a => c[a.dataset.e] = (c[a.dataset.e] || 0) + 1);
+                  const key = o => JSON.stringify(Object.keys(o).sort().map(k => [k, o[k]]));
+                  if (v === 0) Object.assign(ref, c); else if (key(c) !== key(ref)) out.push(b.dataset.v + ' ' + v + ' ' + JSON.stringify(c) + ' vs ' + JSON.stringify(ref)); } }
+              return out; }""")
+            if bad: fail(f'{theme} reaction: atoms not conserved {bad[:3]}')
+        # Arabic toggle hides every Arabic line, the theme button switches, a wide screen keeps the layout
+        p.goto(B + 'index.html#/l/combustions/2'); p.wait_for_timeout(400); p.click('#arbtn'); p.wait_for_timeout(200)
+        vis = p.evaluate("""() => [...document.querySelectorAll('body *')].filter(e => /[\u0600-\u06FF]/.test([...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('')) && e.getClientRects().length && !e.closest('.top') && !e.closest('.fc')).map(e => e.tagName + ' ' + e.textContent.trim().slice(0, 20)).slice(0, 5)""")
+        if vis: fail(f'{theme} Arabic still visible with the toggle off: {vis}')
+        p.click('#arbtn'); before = p.evaluate('document.documentElement.dataset.theme'); p.click('#theme')
+        if p.evaluate('document.documentElement.dataset.theme') == before: fail(f'{theme} theme button does nothing')
+        p.click('#theme'); p.set_viewport_size({'width': 1280, 'height': 800}); p.goto(B + 'index.html'); p.wait_for_timeout(300)
+        if overflow(p) > 0: fail(f'{theme} desktop overflow')
+        if shots: p.screenshot(path=str(shots / f'desktop-{theme}.jpg'), quality=70, type='jpeg')
+        p.set_viewport_size({'width': 390, 'height': 844})
         p.goto(B + 'index.html'); p.wait_for_timeout(400)
         if shots: p.screenshot(path=str(shots / f'home-after-{theme}.jpg'), quality=70, type='jpeg')
         if errs: fail(f'{theme} page errors: {errs[:3]}')

@@ -10,7 +10,13 @@ for n in NAMES:
         bx = "(55+110*(floor(i/h)-3*floor(floor(i/h)/3)))"; by = "(52+86*floor(floor(i/h)/3))"; j = "(i-h*floor(i/h))"
         it['cx'] = f"{bx}+(h<=2)*({j}-(h-1)/2)*20+(h>2)*(floor({j}/2)-(ceil(h/2)-1)/2)*24"
         it['cy'] = f"{by}+(h<=2)*16+(h>2)*(-19+38*({j}-2*floor({j}/2)))"
-    out[n] = s
-pathlib.Path(__file__).resolve().parent.parent.joinpath('lessons/specs.js').write_text(
+    keep = {k: s[k] for k in ('meta', 'misconceptions', 'predict', 'experiment', 'check') if k in s}
+    keep['experiment'] = {k: v for k, v in s['experiment'].items()}
+    keep['hook'] = {'title': s['hook'].get('title', ''), 'text': ''}
+    keep['rule'] = {'blocks': [], 'seen': ''}
+    keep['proof'] = {'title': '', 'paras': []}
+    keep['exercises'] = {'levels': []}
+    out[n] = keep
+pathlib.Path(__file__).resolve().parent.parent.joinpath('site/lessons/specs.js').write_text(
     '/* pinned copies of Pro lesson specs (tools/import_specs.py) */\nwindow.PC2AC = window.PC2AC || {};\nPC2AC.specs = ' + json.dumps(out, ensure_ascii=False) + ';\n')
 print('ok', len(out))

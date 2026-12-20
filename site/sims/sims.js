@@ -54,8 +54,8 @@ const card = (id, label, ar) => `<div class="card"><small>${label}</small>${ar ?
 const range = (id, label, ar, min, max, step, val) => `<label for="${id}">${label} <span id="${id}-o"></span>${ar ? `<small class="ar" style="display:block">${iso(ar)}</small>` : ''}</label><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${val}">`;
 
 /* ---------- 1 · the atmosphere: layers, temperature and pressure with altitude (standard atmosphere) ---------- */
-const tempAt = h => h <= 11 ? 15 - 6.5 * h : h <= 20 ? -56.5 : h <= 32 ? -56.5 + (h - 20) : h <= 47 ? -44.5 + 2.8 * (h - 32) : h <= 51 ? -2.5 : h <= 71 ? -2.5 - 2.8 * (h - 51) : h <= 86 ? -58.5 - 2 * (h - 71) : h <= 91 ? -88.5 : h <= 110 ? -88.5 + (h - 91) * 55.5 / 19 : -33 + 12 * (h - 110);
-const LAYERS = [[0, 12, 'troposphère', 'التروبوسفير', '#7CCBE6'], [12, 50, 'stratosphère', 'الستراتوسفير', '#5A9BD8'], [50, 80, 'mésosphère', 'الميزوسفير', '#3D6BB8'], [80, 120, 'thermosphère', 'الترموسفير', '#28407F']];
+const tempAt = h => h <= 11 ? 15 - 6.5 * h : h <= 20 ? -56.5 : h <= 32 ? -56.5 + (h - 20) : h <= 47 ? -44.5 + 2.8 * (h - 32) : h <= 51 ? -2.5 : h <= 71 ? -2.5 - 2.8 * (h - 51) : h <= 85 ? -58.5 - 2 * (h - 71) : h <= 91 ? -86.5 : h <= 110 ? -86.5 + (h - 91) * 53.5 / 19 : -33 + 12 * (h - 110);
+const LAYERS = [[0, 12, 'troposphère', 'التروبوسفير', '#7CCBE6'], [12, 50, 'stratosphère', 'الستراتوسفير', '#5A9BD8'], [50, 85, 'mésosphère', 'الميزوسفير', '#3D6BB8'], [85, 120, 'thermosphère', 'الترموسفير', '#28407F']];
 const MARKS = [[4.167, 'Toubkal', 'توبقال'], [10, 'avion de ligne', 'طائرة ركاب'], [25, 'couche d’ozone', 'طبقة الأوزون'], [35, 'ballon-sonde', 'منطاد الرصد'], [90, 'étoiles filantes', 'الشهب'], [100, 'limite de l’espace', 'حدود الفضاء']];
 sims.atmosphere = {
   html: () => `<svg class="simsvg" viewBox="0 0 320 300" role="img" aria-label="Couches de l’atmosphère et courbe de température"><g id="at"></g></svg>
@@ -99,11 +99,11 @@ sims.syringe = {
     const draw = () => {
       const V = +inp.value, P = closed ? 1013 * 40 / V : 1013;
       if (!closed) mass = V * 1.3 / 1000;
-      const x = 40 + V * 3.6, ang = -Math.PI * 1.25 + Math.min(P, 4100) / 4100 * Math.PI * 1.5;
-      g.innerHTML = `<rect x="40" y="55" width="220" height="40" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+      const x = 40 + V * 3, ang = -Math.PI * 1.25 + Math.min(P, 4100) / 4100 * Math.PI * 1.5;
+      g.innerHTML = `<rect x="40" y="55" width="186" height="40" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
         <rect x="42" y="57" width="${x - 42}" height="36" fill="var(--mat)" opacity="${Math.min(.85, .25 + 0.4 * 40 / V)}"/>
-        ${Array.from({ length: Math.round(28) }, (_, i) => `<circle cx="${46 + ((i * 37) % 100) / 100 * (x - 50)}" cy="${61 + ((i * 53) % 100) / 100 * 28}" r="1.8" fill="var(--ink)"/>`).join('')}
-        <rect x="${x}" y="57" width="10" height="36" fill="var(--soft)"/><rect x="${x + 10}" y="72" width="${300 - x}" height="6" fill="var(--soft)"/><rect x="${Math.min(300, x + 10 + 300 - x - 8)}" y="60" width="8" height="30" fill="var(--soft)"/>
+        ${Array.from({ length: 28 }, (_, i) => `<circle cx="${46 + ((i * 37) % 100) / 100 * (x - 50)}" cy="${61 + ((i * 53) % 100) / 100 * 28}" r="1.8" fill="var(--ink)"/>`).join('')}
+        <rect x="${x}" y="57" width="8" height="36" fill="var(--soft)"/><rect x="${x + 8}" y="72" width="70" height="6" fill="var(--soft)"/><rect x="${x + 78}" y="58" width="8" height="34" rx="2" fill="var(--soft)"/>
         <rect x="22" y="70" width="18" height="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
         ${closed ? '<rect x="14" y="66" width="10" height="18" rx="2" fill="var(--ink)"/>' : '<path d="M14 75 h-8" stroke="var(--soft)" stroke-width="2" stroke-dasharray="2 2"/>'}
         <circle cx="40" cy="28" r="22" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><line x1="40" y1="50" x2="40" y2="55" stroke="var(--ink)" stroke-width="2"/>
@@ -153,10 +153,10 @@ sims.firetriangle = {
 };
 
 /* ---------- 5 · a chemical reaction seen at the scale of atoms ---------- */
-const RX = {
-  C: { name: 'C + O₂ → CO₂', ar: 'احتراق الكربون', reac: [['C', 2, [['C', 0, 0]]], ['O₂', 2, [['O', -10, 0], ['O', 10, 0]]]], prod: [['CO₂', 2, [['C', 0, 0], ['O', -20, 0], ['O', 20, 0]]]] },
-  H: { name: '2 H₂ + O₂ → 2 H₂O', ar: 'تكون الماء', reac: [['H₂', 4, [['H', -8, 0], ['H', 8, 0]]], ['O₂', 2, [['O', -10, 0], ['O', 10, 0]]]], prod: [['H₂O', 4, [['O', 0, -4], ['H', -14, 8], ['H', 14, 8]]]] },
-  M: { name: 'CH₄ + 2 O₂ → CO₂ + 2 H₂O', ar: 'احتراق الميثان', reac: [['CH₄', 1, [['C', 0, 0], ['H', 0, -16], ['H', -15, 7], ['H', 15, 7], ['H', 3, 12]]], ['O₂', 2, [['O', -10, 0], ['O', 10, 0]]]], prod: [['CO₂', 1, [['C', 0, 0], ['O', -20, 0], ['O', 20, 0]]], ['H₂O', 2, [['O', 0, -4], ['H', -14, 8], ['H', 14, 8]]]] },
+const RX = { // e: number of reaction events shown; each event turns one set of reactants into one set of products
+  C: { name: 'C + O₂ → CO₂', e: 4, reac: [['C', 1, [['C', 0, 0]]], ['O₂', 1, [['O', -10, 0], ['O', 10, 0]]]], prod: [['CO₂', 1, [['C', 0, 0], ['O', -20, 0], ['O', 20, 0]]]] },
+  H: { name: '2 H₂ + O₂ → 2 H₂O', e: 2, reac: [['H₂', 2, [['H', -8, 0], ['H', 8, 0]]], ['O₂', 1, [['O', -10, 0], ['O', 10, 0]]]], prod: [['H₂O', 2, [['O', 0, -4], ['H', -14, 8], ['H', 14, 8]]]] },
+  M: { name: 'CH₄ + 2 O₂ → CO₂ + 2 H₂O', e: 2, reac: [['CH₄', 1, [['C', 0, 0], ['H', 0, -16], ['H', -15, 7], ['H', 15, 7], ['H', 3, 12]]], ['O₂', 2, [['O', -10, 0], ['O', 10, 0]]]], prod: [['CO₂', 1, [['C', 0, 0], ['O', -20, 0], ['O', 20, 0]]], ['H₂O', 2, [['O', 0, -4], ['H', -14, 8], ['H', 14, 8]]]] },
 };
 const AC = { H: ['#F4F4F4', '#9AA3B5', 6], C: ['#2E3440', '#2E3440', 9], O: ['#E0403A', '#A82A25', 8.5] };
 sims.reaction = {
@@ -167,27 +167,28 @@ sims.reaction = {
   mount(root, api) {
     let key = 'C'; const tried = new Set();
     const inp = root.querySelector('#av'), g = root.querySelector('#rx');
-    const mols = (list, frac, x0, w) => { // draw a share of the molecules of a list in a box
-      let out = '', k = 0; const total = list.reduce((a, m) => a + m[1], 0);
-      list.forEach(([f, n, atoms]) => { const shown = Math.round(n * frac); for (let i = 0; i < n; i++) {
-        const cx = x0 + 30 + (k % 2) * (w - 60), cy = 30 + Math.floor(k / 2) * 34; k++;
-        const op = i < shown ? 1 : .12;
-        out += `<g opacity="${op}" transform="translate(${cx} ${cy})">${atoms.map(([e, x, y]) => `<circle cx="${x}" cy="${y}" r="${AC[e][2]}" fill="${AC[e][0]}" stroke="${AC[e][1]}" stroke-width="1.5"/>`).join('')}<text y="${atoms.length > 3 ? 26 : 22}" font-size="9" text-anchor="middle" fill="var(--soft)">${f}</text></g>`; } });
+    const mols = (list, E, kOn, x0, w) => { // list of [formula, coefficient, atoms]; kOn(index within species, coefficient) says if drawn solid
+      let out = '', k = 0;
+      list.forEach(([f, c, atoms]) => { for (let i = 0; i < c * E; i++) {
+        const cx = x0 + 30 + (k % 2) * (w - 60), cy = 24 + Math.floor(k / 2) * 30; k++;
+        const on = kOn(i, c);
+        out += `<g opacity="${on ? 1 : .12}" data-on="${on ? 1 : 0}" transform="translate(${cx} ${cy})">${atoms.map(([e, x, y]) => `<circle data-e="${e}" cx="${x}" cy="${y}" r="${AC[e][2]}" fill="${AC[e][0]}" stroke="${AC[e][1]}" stroke-width="1.5"/>`).join('')}<text y="${atoms.length > 3 ? 24 : 20}" font-size="9" text-anchor="middle" fill="var(--soft)">${f}</text></g>`; } });
       return out;
     };
-    const count = list => list.reduce((a, [, n, atoms]) => { atoms.forEach(([e]) => a[e] = (a[e] || 0) + n); return a; }, {});
     const draw = () => {
-      const r = RX[key], f = +inp.value / 100;
-      g.innerHTML = `<text x="80" y="160" text-anchor="middle" font-size="11" fill="var(--soft)">réactifs</text><text x="240" y="160" text-anchor="middle" font-size="11" fill="var(--soft)">produits</text><path d="M150 80 h20 m-6 -5 l6 5 -6 5" fill="none" stroke="var(--soft)" stroke-width="2"/>` + mols(r.reac, 1 - f, 0, 160) + mols(r.prod, f, 160, 160);
-      const nr = r.reac.reduce((a, m) => a + Math.round(m[1] * (1 - f)), 0), np = r.prod.reduce((a, m) => a + Math.round(m[1] * f), 0);
-      const c = count(r.reac);
-      root.querySelector('#av-o').textContent = '= ' + inp.value + ' %';
+      const r = RX[key], E = r.e, done = Math.round(+inp.value / 100 * E);
+      g.innerHTML = `<text x="80" y="165" text-anchor="middle" font-size="11" fill="var(--soft)">réactifs</text><text x="240" y="165" text-anchor="middle" font-size="11" fill="var(--soft)">produits</text><path d="M150 80 h20 m-6 -5 l6 5 -6 5" fill="none" stroke="var(--soft)" stroke-width="2"/>`
+        + mols(r.reac, E, (i, c) => i >= done * c, 0, 160) + mols(r.prod, E, (i, c) => i < done * c, 160, 160);
+      const nr = r.reac.reduce((a, m) => a + m[1] * (E - done), 0), np = r.prod.reduce((a, m) => a + m[1] * done, 0);
+      const c = {}; g.querySelectorAll('[data-on="1"] [data-e]').forEach(a => c[a.dataset.e] = (c[a.dataset.e] || 0) + 1);
+      root.querySelector('#av-o').textContent = '= ' + Math.round(done / E * 100) + ' %';
       root.querySelector('#rr').textContent = nr; root.querySelector('#rp').textContent = np;
       root.querySelector('#ra').textContent = Object.entries(c).map(([e, n]) => e + ' ' + n).join(' · ');
-      if (f === 1) { tried.add(key); api.done('fin'); if (tried.size >= 2) api.done('deux'); }
+      if (done === E) { tried.add(key); api.done('fin'); if (tried.size >= 2) api.done('deux'); }
     };
     inp.addEventListener('input', draw);
-    wireSeg(root, '.seg', v => { key = v; inp.value = 0; draw(); });
+    wireSeg(root, '.seg', v => { key = v; inp.step = 100 / RX[key].e; inp.value = 0; draw(); });
+    inp.step = 100 / RX[key].e;
     draw();
   },
 };
@@ -238,13 +239,13 @@ const FR = [[-160, 40, 'gaz de pétrole (butane, propane)', 'غاز البترو
 sims.distillation = {
   html: () => `<svg class="simsvg" viewBox="0 0 320 230" role="img" aria-label="Colonne de distillation du pétrole"><g id="ds"></g></svg>
     <div class="ctl" style="margin-top:8px">${range('T', 'Température du pétrole chauffé', 'درجة حرارة البترول المسخن', 20, 400, 10, 20)}</div>
-    <div class="readout">${card('dn', 'Fraction qui s’évapore maintenant', 'الجزء الذي يتبخر الآن')}${card('dc', 'Fractions déjà recueillies', 'الأجزاء المحصل عليها')}</div>
+    <div class="readout">${card('dn', 'Fraction qui s’évapore maintenant', 'الجزء الذي يتبخر الآن')}${card('dc', 'Fractions déjà recueillies', 'الأجزاء المحصل عليها')}</div><style>#dn,#dc{white-space:normal;font-size:17px}</style>
     <p class="note">Le pétrole brut est un mélange naturel. La distillation le sépare en fractions selon leur température d’ébullition ; elle ne le transforme pas chimiquement.</p>`,
   mount(root, api) {
     const inp = root.querySelector('#T'), g = root.querySelector('#ds');
     const draw = () => {
       const T = +inp.value, now = FR.find(f => T > f[0] && T <= f[1]) || FR[4];
-      const col = FR.map((f, k) => { const y = 180 - k * 34; const on = T > f[0]; return `<rect x="60" y="${y}" width="80" height="32" fill="${on ? f[4] : 'var(--surface)'}" stroke="var(--ink)" stroke-width="1.5"/><line x1="140" y1="${y + 16}" x2="168" y2="${y + 16}" stroke="var(--ink)" stroke-width="1.5"/><rect x="168" y="${y + 6}" width="18" height="20" fill="${T >= f[1] || (k === 4 && T >= 350) ? f[4] : 'var(--surface)'}" stroke="var(--ink)" stroke-width="1.2"/><text x="192" y="${y + 20}" font-size="10" fill="var(--ink)">${f[2].split(' (')[0]}</text>`; }).join('');
+      const col = FR.map((f, k) => { const y = 44 + k * 34; const on = T > f[0]; return `<rect x="60" y="${y}" width="80" height="32" fill="${on ? f[4] : 'var(--surface)'}" stroke="var(--ink)" stroke-width="1.5"/><line x1="140" y1="${y + 16}" x2="168" y2="${y + 16}" stroke="var(--ink)" stroke-width="1.5"/><rect x="168" y="${y + 6}" width="18" height="20" fill="${T >= f[1] || (k === 4 && T >= 350) ? f[4] : 'var(--surface)'}" stroke="var(--ink)" stroke-width="1.2"/><text x="192" y="${y + 20}" font-size="10" fill="var(--ink)">${f[2].split(' (')[0]}</text>`; }).join('');
       g.innerHTML = `<path d="M60 214 h80 l10 10 h-100 z" fill="var(--soft)"/>${col}<path d="M100 214 q -8 -6 0 -12 q 8 -6 0 -12" fill="none" stroke="var(--bad)" stroke-width="2" opacity="${T > 30 ? 1 : .3}"/><text x="30" y="200" font-size="10" fill="var(--soft)" transform="rotate(-90 30 200)">chaud en bas</text><text x="100" y="12" text-anchor="middle" font-size="10" fill="var(--soft)">froid en haut</text>`;
       root.querySelector('#T-o').textContent = '= ' + T + ' °C';
       root.querySelector('#dn').textContent = now[2];
