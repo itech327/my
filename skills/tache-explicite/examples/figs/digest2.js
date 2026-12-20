@@ -1,0 +1,11 @@
+const fs=require('fs');const f=process.argv[2];let src=fs.readFileSync(f,'utf8').replace(/\/\* TASK:(BEGIN|END)[^*]*\*\//g,'');
+global.nf=(x,d=2)=>String(Math.round(x*10**d)/10**d).replace('.',',');global.same=(a,b)=>Math.abs(a-b)<1e-9;
+const R={int:(a,b,s=1)=>a+s*Math.floor(Math.random()*((b-a)/s+1)),pick:l=>l[Math.floor(Math.random()*l.length)],nf};
+global.numQ=o=>o; global.pairQ=(e,a,h)=>({pair:e.map(x=>x.t).join(' ; '),ans:a}); global.mcqQ=o=>o;
+let T=eval(src+';TASK');const c=(s,n=150)=>String(s).replace(/\n/g,' ⏎ ').slice(0,n);
+console.log('##',f.split('/').pop());
+console.log(' ret:',T.retiens.map(r=>r.title+': '+(r.lines||[]).join(' | ')).map(x=>c(x,170)).join('\n      '));
+const st=T.example.methods[0].steps; console.log(' ex steps',st.length,'final:',c(st[st.length-1].lines.join(' ; ')));
+console.log(' ens:',T.ensemble.steps.map(s=>s.ans??(s.options&&s.options[0][0])).join(' , '));
+T.practice.levels.forEach(l=>{const q=l.make.call(l,R);console.log(' lv:',c(JSON.stringify({text:q.text,expr:q.expr,ans:q.ans,ansText:q.ansText,mcq:q.q,opts:q.options&&q.options.map(o=>o[0])}),200))});
+console.log(' life ans',T.life.ans,'| ch ans',T.challenge.ans, '| check:',T.check.map(x=>x.type==='mcq'?'mcq:'+c(x.q,50):'gen'+x.level).join(' ; '));

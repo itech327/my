@@ -85,5 +85,7 @@ A task without pictures is a task without life: every section gets a drawing com
 - `retiens[i].explore = { title, ar, inputs:[{id,label,min,max,step,value,unit}], handles:[{at(v), move(v,x,y)}], draw(v), say(v), goal:{text,test(v)} }`: a live figure; handles are dragged on the drawing.
 - Drawings must be true: compute every point from the values (a 38° angle is drawn at 38°). A figure must never give away the answer in its labels: unknowns show «?».
 - To add figures to an existing generated question, wrap `make` after the TASK object: `const mk = L.make; L.make = function (R) { const q = mk.call(this, R); q.fig = ...; return q; }`.
+- `K` (also in the FIG block) gives ready-made school figures: `K.line` (number line, jumps, `stack` for long chains), `K.balance`, `K.bars`, `K.pie`, `K.area`, `K.plane`, `K.circle`, `K.rtri`, `K.box`, `K.chart`, `K.chips`.
+- Lesson figure files live in `examples/figs/LESSON.js` (one file for the 3 tasks, switched on `TASK.meta.tache`); `examples/figs/mk.sh LESSON` appends it to each task block, builds, runs `tache_test` and draws a gallery of every figure with `figshot.py` (look at it before shipping).
 - Shared drawing helpers for a lesson go inside the TASK block (example: `examples/figs/angles-lib.js`, used by `maths-1ac-angles-t1..t3`).
 - After `sync` on a page published in `lessons-site`, run that site's `tools/build.py`: it recomputes the script hash in the page CSP.
