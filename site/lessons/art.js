@@ -67,7 +67,7 @@ A.combustions = {
 /* attach to the lessons */
 PC.attachArt = () => PC.lessons.forEach(l => {
   const a = A[l.id]; if (!a) return;
-  if (a.hook && !l.hook.svg) { l.hook.svg = a.hook; l.hook.rev = a.rev; }
-  if (a.memo && !l.memo.svg) l.memo.svg = a.memo;
+  if (a.hook) { l.hook.svg = a.hook; l.hook.rev = a.rev; }
+  if (a.memo) l.memo.svg = a.memo;
 });
 })();

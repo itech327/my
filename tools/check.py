@@ -39,7 +39,13 @@ with sync_playwright() as pw:
             def shot(name):
                 if shots: p.screenshot(path=str(shots / f'{lid}-{name}-{theme}.jpg'), quality=70, type='jpeg', full_page=True)
             def next_ok(k): return p.evaluate("!document.querySelector('#nav a').hasAttribute('aria-disabled')")
-            sess(1); shot('s1a'); p.click('.opt >> nth=0'); p.wait_for_timeout(200); shot('s1b')
+            sess(1); shot('s1a')
+            sc = p.evaluate("(() => { const s = document.querySelector('#scene .scn'); if (!s) return null; const r = s.getBoundingClientRect(); return {w: r.width, h: r.height, rev: s.classList.contains('rev'), an: s.getAnimations({subtree: true}).length}; })()")
+            if not sc or sc['w'] < 200 or sc['h'] < 60: fail(f'{lid} hook scene missing or empty: {sc}')
+            elif sc['rev']: fail(f'{lid} hook scene shows the answer before the click')
+            elif sc['an'] == 0: fail(f'{lid} hook scene has no motion')
+            p.click('.opt >> nth=0'); p.wait_for_timeout(200); shot('s1b')
+            if not p.evaluate("!!document.querySelector('#scene .scn.rev') && !!document.querySelector('#scap .ar')"): fail(f'{lid} hook scene does not reveal')
             if not next_ok(1): fail(f'{lid} hook does not open the next session')
             sess(2); shot('s2a')
             for li, steps in enumerate(SOL.get(lid, [])):
