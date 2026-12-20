@@ -1,0 +1,16 @@
+"""Copy the Pro lesson specs this site builds on into lessons/specs.js (a pinned copy: later edits in plan/modeles-pro do not reach this site until this script runs again)."""
+import json, sys, pathlib
+SRC = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '/home/claude/my/docs/fikra-bayna-yadayk/sources')
+NAMES = ['pc-2ac-air-composition', 'pc-2ac-combustions', 'pc-2ac-molecules-atomes', 'pc-2ac-conservation-masse', 'pc-2ac-pollution-air']
+out = {}
+for n in NAMES:
+    s = json.load(open(SRC / f'{n}.json'))
+    if n == 'pc-2ac-molecules-atomes':  # water drawn bent (H below O in a V when h <= 2), as fixed on 18 Dec
+        it = s['experiment']['params']['scene']['items'][0]
+        bx = "(55+110*(floor(i/h)-3*floor(floor(i/h)/3)))"; by = "(52+86*floor(floor(i/h)/3))"; j = "(i-h*floor(i/h))"
+        it['cx'] = f"{bx}+(h<=2)*({j}-(h-1)/2)*20+(h>2)*(floor({j}/2)-(ceil(h/2)-1)/2)*24"
+        it['cy'] = f"{by}+(h<=2)*16+(h>2)*(-19+38*({j}-2*floor({j}/2)))"
+    out[n] = s
+pathlib.Path(__file__).resolve().parent.parent.joinpath('lessons/specs.js').write_text(
+    '/* pinned copies of Pro lesson specs (tools/import_specs.py) */\nwindow.PC2AC = window.PC2AC || {};\nPC2AC.specs = ' + json.dumps(out, ensure_ascii=False) + ';\n')
+print('ok', len(out))
