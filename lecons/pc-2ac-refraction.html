@@ -828,6 +828,14 @@ const SPEC = {
   "prend_d": {
    "fr": "La déviation est un écart : l'angle d'incidence est r plus la déviation.",
    "ar": "i = r + الانحراف."
+  },
+  "compte_perpendiculaires": {
+   "fr": "Un rayon perpendiculaire à la surface (i = 0°) n'est pas dévié : on le retire du compte, on ne compte pas seulement ceux-là.",
+   "ar": "الشعاع العمودي (i = 0°) لا ينحرف: نستبعده من العدّ."
+  },
+  "oublie_deviation": {
+   "fr": "i vient de l'angle avec la surface (i = 90° − angle), mais r est plus petit : il faut ensuite retirer la déviation.",
+   "ar": "نحسب i أولا ثم نطرح الانحراف لنجد r."
   }
  },
  "hook": {
@@ -1432,33 +1440,29 @@ const SPEC = {
     "label": "Niveau 1",
     "vars": [
      [
-      "i",
-      "pick 20 30 40"
+      "n",
+      "pick 5 7 8"
      ],
      [
-      "d",
-      "pick 5 6 7 8"
-     ],
-     [
-      "r",
-      "i-d"
+      "z",
+      "pick 1 2 3"
      ]
     ],
-    "q": "Un rayon arrive sur l'eau avec i = {i:0}° et l'on mesure r = {r:0}°.\nQuelle est la déviation du rayon ?",
-    "unit": "°",
-    "answer": "d",
+    "q": "On envoie {n:0} rayons sur la surface de l'eau. {z:0} d'entre eux arrivent perpendiculairement à la surface.\nCombien de rayons changent de direction ?",
+    "unit": "",
+    "answer": "n-z",
     "digits": 0,
     "traps": [
      [
-      "r",
-      "prend_r"
+      "n",
+      "devie_toujours"
      ],
      [
-      "i+r",
-      "somme_ir"
+      "z",
+      "compte_perpendiculaires"
      ]
     ],
-    "ar": "شعاع يصل إلى الماء بـ i = {i:0}° ونقيس r = {r:0}°.\nما انحراف الشعاع؟"
+    "ar": "نرسل {n:0} أشعة إلى سطح الماء. منها {z:0} تصل عموديا على السطح.\nكم شعاعا يغيّر اتجاهه؟"
    },
    {
     "label": "Niveau 2",
@@ -1488,29 +1492,33 @@ const SPEC = {
     "label": "Niveau 3",
     "vars": [
      [
-      "r",
-      "pick 25 30 35"
+      "s",
+      "pick 50 60 70"
      ],
      [
       "d",
-      "pick 6 8 12"
+      "(s==50)*11+(s==60)*8+(s==70)*5"
      ]
     ],
-    "q": "Un rayon passe de l'air dans le verre : il est dévié de {d:0}° et l'angle de réfraction est r = {r:0}°.\nQuel est l'angle d'incidence i ?",
+    "q": "Un rayon fait un angle de {s:0}° avec la surface de l'eau. Il entre dans l'eau et il est dévié de {d:0}°.\nQuel est l'angle de réfraction r ?",
     "unit": "°",
-    "answer": "r+d",
+    "answer": "90-s-d",
     "digits": 0,
     "traps": [
      [
-      "r-d",
+      "s-d",
+      "angle_surface"
+     ],
+     [
+      "90-s+d",
       "sens_inverse"
      ],
      [
-      "d",
-      "prend_d"
+      "90-s",
+      "oublie_deviation"
      ]
     ],
-    "ar": "شعاع ينتقل من الهواء إلى الزجاج: ينحرف بـ {d:0}° وزاوية الانكسار r = {r:0}°.\nما زاوية الورود i؟"
+    "ar": "شعاع يكوّن زاوية {s:0}° مع سطح الماء. يدخل الماء وينحرف بـ {d:0}°.\nما زاوية الانكسار r؟"
    }
   ]
  },
