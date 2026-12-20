@@ -30,7 +30,7 @@
     T.life.fig = sq3(60, 80, 100, { la: '?', lb: '?', lc: '10 000' }); T.challenge.fig = tr(9, 40, { la: '9', lb: '40', lc: 'x' });
   }
   if (t === 3) {
-    const cb = (a, b, o = {}) => { const f = K.rtri(a, b, o), B = 50 + a * Math.min(230 / a, (190 - 50) / b); return f.replace('</svg>', G.arc(B, 164, 30, 180 - Math.atan2(b, a) * 180 / Math.PI, 180, { fill: 'glow', op: 0.7 }) + G.text(B - 40, 156, 'B', { size: 12, bold: true }) + '</svg>'); };
+    const cb = (a, b, o = {}) => { const f = K.rtri(a, b, o), sh = o.lb && String(o.lb).length > 4 ? String(o.lb).length * 7.5 - 22 : 0, B = 50 + sh + a * Math.min((230 - sh) / a, (190 - 50) / b); return f.replace('</svg>', G.arc(B, 164, 30, 180 - Math.atan2(b, a) * 180 / Math.PI, 180, { fill: 'glow', op: 0.7 }) + G.text(B - 40, 156, 'B', { size: 12, bold: true }) + '</svg>'); };
     T.keywords[0].fig = cb(4, 3, { la: 'adjacent', lc: 'hypoténuse', small: 1 });
     T.target.fig = cb(4, 3, { la: 'AB (adjacent)', lc: 'BC (hypoténuse)', label: 'cos B = AB ÷ BC' });
     T.retiens[0].explore = { title: 'Ouvre l’angle B', ar: 'افتح الزاوية B', inputs: [{ id: 'b', label: 'B', min: 15, max: 75, step: 5, value: 35, unit: '°' }],
