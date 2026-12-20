@@ -6,7 +6,7 @@
 <title>Le test des ions · Le concept en main</title>
 <link href="/fonts/fonts.css" rel="stylesheet">
 <style>
-/* STYLE:BEGIN · Le concept en main · engine v1.5 · do not edit in a lesson */
+/* STYLE:BEGIN · Le concept en main · engine v1.6 · do not edit in a lesson */
 :root{color-scheme:light dark;--bg:#FBFAF6;--ink:#1b2440;--soft:#5d647a;--card:#fff;--line:#dcd8cb;--glow-text:#9a5800;--heat-text:#c42a12;--blue:#2f5bd3;--ok:#1f7a4d;--bad:#c0392b;--glow:#f5a300;--heat:#ff4b2b}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11151e;--ink:#ebe7db;--soft:#a3a9bb;--card:#191e2a;--line:#2c3243;--glow-text:#f5a300;--heat-text:#ff6b4b;--blue:#86a8ff;--ok:#5fd39a;--bad:#ff7b6b}}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#11151e;--ink:#ebe7db;--soft:#a3a9bb;--card:#191e2a;--line:#2c3243;--glow-text:#f5a300;--heat-text:#ff6b4b;--blue:#86a8ff;--ok:#5fd39a;--bad:#ff7b6b}@media (min-width:1200px){html{zoom:1.2}}@media (min-width:1700px){html{zoom:1.5}}@media (min-width:2400px){html{zoom:2}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
@@ -90,6 +90,13 @@ select{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;border-radiu
 footer{padding:20px 0 40px}
 @media(max-width:560px){.report{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* experiment: the figure (and the readout under it) stays pinned while the controls scroll, so a phone shows cause and effect together */
+.stick{position:sticky;top:56px;z-index:4;background:var(--bg);padding:2px 0 4px;border-bottom:1px solid var(--line)}
+.stick>svg,.stick>.fscene-host svg{max-height:min(210px,28vh)}
+.stick .readout{margin:6px 0 0;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:4px}
+.stick .card{padding:2px 4px}
+.stick .card small{font-size:12px;line-height:1.25}
+.stick .card b{font-size:19px;line-height:1.2}
 /* STYLE:END */
 </style>
 </head>
@@ -1749,7 +1756,7 @@ const LESSON = FikraSpec.lessonFromSpec(SPEC);
 </script>
 
 <script>
-/* ENGINE:BEGIN · Le concept en main · engine v1.4 · do not edit in a lesson; update it with tools/build_lesson.py sync */
+/* ENGINE:BEGIN · Le concept en main · engine v1.5 · do not edit in a lesson; update it with tools/build_lesson.py sync */
 (() => {
 const L = LESSON, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1958,6 +1965,21 @@ $('#copy').onclick = async () => {
   try { await navigator.clipboard.writeText(t); $('#cpn').textContent = 'Copié.'; } catch (e) { $('#cpn').textContent = t; }
 };
 L.experiment.mount($('#exp'), { done, nf, iso, reduce });
+{ /* pin the figure, and the readout right under it, while the controls scroll */
+  const ex = $('#exp'), fig = [...ex.children].find(e => e.matches('svg,canvas,.fscene-host'));
+  /* only an experiment built around ONE figure pins it; with two figures, each would hide the other */
+  const bigs = [...ex.querySelectorAll('svg,canvas')].filter(e => { if (e.tagName === 'CANVAS') return true; const v = (e.getAttribute('viewBox') || '').split(/[ ,]+/).map(Number); return v.length === 4 && v[2] >= 200 && v[3] >= 100; });
+  if (fig && bigs.length === 1) {
+    const w = document.createElement('div'); w.className = 'stick';
+    ex.insertBefore(w, fig); w.appendChild(fig);
+    const r = w.nextElementSibling; if (r && r.matches('.readout')) {
+      w.appendChild(r);
+      /* the moment is hidden at mount, so measure when it first shows: a tall readout would swallow the screen, so it scrolls instead */
+      const ro = new ResizeObserver(() => { const h = r.getBoundingClientRect().height; if (!h) return; ro.disconnect(); if (h > 130) ex.insertBefore(r, w.nextSibling); });
+      ro.observe(r);
+    }
+  }
+}
 /* French punctuation never starts a line: the space before ? ! : ; » and after « does not break */
 const tie = n => {
   const w = n.nodeType === 3 ? null : document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
