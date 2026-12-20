@@ -213,7 +213,7 @@ function sessionPage(l, k) {
 function hook(l, el, finish) {
   const h = l.hook;
   el.innerHTML = `<h2>${esc(h.title.fr)}</h2>${h.title.ar ? `<p class="ar">${ar(h.title)}</p>` : ''}
-    ${h.svg ? `<div style="margin:10px 0">${h.svg}</div>` : ''}
+    ${h.svg ? `<figure class="scene" id="scene">${h.svg}<figcaption id="scap"></figcaption></figure>` : ''}
     ${both(h.text)}
     <div class="hookq">${fr(h.q)}${h.q.ar ? `<div class="ar">${ar(h.q)}</div>` : ''}</div>
     <div class="opts">${h.options.map((o, i) => `<button class="opt" type="button" data-i="${i}">${fr(o)}${o.ar ? `<span class="ar">${ar(o)}</span>` : ''}</button>`).join('')}</div>
@@ -222,6 +222,8 @@ function hook(l, el, finish) {
     const o = h.options[+b.dataset.i];
     el.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (h.options[+x.dataset.i].ok) x.classList.add('right'); });
     if (!o.ok) b.classList.add('wrong');
+    const sv = el.querySelector('#scene .scn'); if (sv) sv.classList.add('rev');
+    if (h.rev && $('#scap')) $('#scap').innerHTML = both(h.rev);
     $('#hr').innerHTML = `<div class="why ${o.ok ? 'ok' : 'no'}"><b>${o.ok ? 'Bonne intuition.' : 'Pas tout à fait.'}</b>${both(h.reveal)}</div><p class="kicker">La suite au labo.</p>`;
     finish();
   });
@@ -231,9 +233,9 @@ function hook(l, el, finish) {
 function lab(l, el, finish) {
   const labs = l.labs;
   el.innerHTML = `<h2>${esc(l.labTitle ? l.labTitle.fr : 'Le labo')}</h2>
-    ${l.cards ? `<div class="cards">${l.cards.map((c, i) => `<details class="cc"${i === 0 ? ' open' : ''}><summary>${esc(c.t.fr)}</summary><div class="body">${c.t.ar ? `<p class="ar"><b>${ar(c.t)}</b></p>` : ''}${both(c.b)}</div></details>`).join('')}</div>` : ''}
     ${labs.length > 1 ? `<div class="tabs" role="tablist">${labs.map((x, i) => `<button role="tab" type="button" data-t="${i}" aria-selected="${i === 0}">${esc(x.tab.fr)}</button>`).join('')}</div>` : ''}
-    <div id="labs">${labs.map((x, i) => `<div class="lab" data-lab="${i}"${i ? ' hidden' : ''}></div>`).join('')}</div>`;
+    <div id="labs">${labs.map((x, i) => `<div class="lab" data-lab="${i}"${i ? ' hidden' : ''}></div>`).join('')}</div>
+    ${l.cards ? `<h3 class="kicker" style="margin-top:22px">L’essentiel du cours <span class="ar" style="display:inline">· أساسيات الدرس</span></h3><div class="cards">${l.cards.map(c => `<details class="cc"><summary>${esc(c.t.fr)}</summary><div class="body">${c.t.ar ? `<p class="ar"><b>${ar(c.t)}</b></p>` : ''}${both(c.b)}</div></details>`).join('')}</div>` : ''}`;
   const need = new Set(), got = new Set(S.flags['lab:' + l.id] || []);
   labs.forEach((x, i) => {
     const root = el.querySelector(`[data-lab="${i}"]`);
@@ -337,6 +339,7 @@ function route() {
   document.title = 'Physique-chimie 2AC';
 }
 PC.start = () => {
+  if (PC.attachArt) PC.attachArt();
   PC.lessons.sort((a, b) => a.sem - b.sem || a.n - b.n);
   applyPrefs(); paintBar();
   $('#theme').onclick = () => { prefs.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; savePrefs(); applyPrefs(); };
