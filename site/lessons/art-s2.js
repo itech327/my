@@ -153,4 +153,27 @@ A.alternatif = {
   <circle r="6" class="scn-photon" style="offset-path:path('${sine(24, 75, 312, 52, 156)}')"/>
 </svg>`,
 };
+
+/* 15 · installation électrique domestique */
+A.installation = {
+  hook: `<svg class="scn" viewBox="0 0 360 220" role="img" aria-label="Un tournevis testeur dans une prise : il s’allume dans un seul trou">
+  <rect x="0" y="0" width="360" height="220" class="scn-tilewall"/>
+  <g class="scn-rev"><path d="M150 112 V220 M210 112 V220" class="scn-cut"/>
+    <path d="M168 120 C168 160 160 190 160 220" class="scn-wP"/><path d="M192 120 C192 160 200 190 200 220" class="scn-wN"/><path d="M180 88 C180 70 186 50 186 0" class="scn-wT"/><path d="M180 88 C180 70 186 50 186 0" class="scn-wT2"/></g>
+  <rect x="120" y="60" width="120" height="120" rx="18" class="scn-box"/><circle cx="180" cy="120" r="40" class="scn-pot"/>
+  <circle cx="166" cy="120" r="6.5" class="scn-hole"/><circle cx="194" cy="120" r="6.5" class="scn-hole"/><path d="M180 84 V92" class="scn-ln scn-w" style="stroke-width:4"/>
+  <g class="scn-tester">
+    <path d="M0 0 L66 -66" class="scn-tshaft"/><path d="M48 -48 L104 -104" class="scn-thandle"/>
+    <circle cx="66" cy="-66" r="7" class="scn-tlamp"/>
+  </g>
+</svg>`,
+  rev: { fr: 'Derrière la prise : la phase (marron) à environ 220 V, le neutre (bleu) presque à 0 V, la terre (vert et jaune) reliée au sol. Le testeur ne s’allume que sur la phase.', ar: 'خلف المأخذ: الطور (بني) بحوالي 220 V، والمحايد (أزرق) تقريباً في 0 V، والأرض (أخضر وأصفر) متصلة بالتربة. لا يضيء المفك إلا على الطور.' },
+  memo: `<svg class="scn scn-m" viewBox="0 0 360 150" role="img" aria-label="Compteur, disjoncteur, puis appareils en dérivation entre phase et neutre">
+  <rect x="10" y="40" width="50" height="50" rx="6" class="scn-box"/><circle cx="35" cy="65" r="12" class="scn-pot"/><path d="M35 65 l7 -6" class="scn-ln scn-w"/>
+  <rect x="78" y="44" width="30" height="42" rx="4" class="scn-brk"/><path d="M93 52 v14" style="stroke:#fff;stroke-width:4;stroke-linecap:round"/>
+  <path d="M60 52 H78 M108 52 H340" class="scn-wP"/><path d="M60 78 H78 M108 78 H340" class="scn-wN"/>
+  ${[150, 220, 290].map((x, i) => `<path d="M${x} 52 V108 M${x + 14} 78 V108" class="scn-ln scn-w"/><rect x="${x - 8}" y="108" width="30" height="26" rx="5" class="scn-app"/>
+    <circle r="3.4" class="scn-photon" style="offset-path:path('M108 52 H${x} V108');animation-delay:${i * .4}s"/>`).join('')}
+</svg>`,
+};
 })();

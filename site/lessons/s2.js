@@ -367,5 +367,73 @@ L.push({
   },
 });
 
+/* 15 · L'installation électrique domestique */
+L.push({
+  id: 'installation', n: 15, sym: 'In', fam: 'elec', sem: 2,
+  title: { fr: 'L’installation électrique domestique', ar: 'التركيب الكهربائي المنزلي' },
+  hook: {
+    title: { fr: 'Le tournevis testeur', ar: 'المفك الكاشف' },
+    text: { fr: 'L’électricien pose la pointe de son tournevis testeur dans un trou de la prise : la petite lampe s’allume. Dans l’autre trou : rien.', ar: 'يضع الكهربائي رأس مفكه الكاشف في ثقب من المأخذ: يضيء المصباح الصغير. وفي الثقب الآخر: لا شيء.' },
+    q: { fr: 'Pourquoi un seul des deux trous allume le testeur ?', ar: 'لماذا يضيء المفك الكاشف في ثقب واحد فقط؟' },
+    options: [
+      { fr: 'L’autre trou est en panne.', ar: 'الثقب الآخر معطل.' },
+      { fr: 'Les deux fils sont différents : la phase est dangereuse, le neutre est presque à 0 V.', ar: 'السلكان مختلفان: الطور خطير، والمحايد تقريباً في 0 V.', ok: true },
+      { fr: 'Le courant ne passe que dans un sens.', ar: 'لا يمر التيار إلا في منحى واحد.' },
+    ],
+    reveal: { fr: 'Une prise reçoit deux fils : la phase, à environ 220 V par rapport à la terre, et le neutre, presque à 0 V. Le testeur s’allume sur la phase car un petit courant traverse le testeur et ton corps vers le sol. C’est la phase qui électrocute.', ar: 'يصل إلى المأخذ سلكان: الطور، بحوالي 220 V بالنسبة للأرض، والمحايد، تقريباً في 0 V. يضيء المفك على الطور لأن تياراً ضعيفاً يمر عبر المفك وجسمك نحو الأرض. الطور هو الذي يصعق.' },
+  },
+  cards: [
+    { t: { fr: 'Les fils de la maison', ar: 'أسلاك المنزل' }, b: { fr: 'Phase (marron, rouge ou noir) : environ 220 V, dangereuse. Neutre (bleu) : presque 0 V. Terre (vert et jaune) : reliée au sol, elle protège les personnes.', ar: 'الطور (بني أو أحمر أو أسود): حوالي 220 V، خطير. المحايد (أزرق): تقريباً 0 V. الأرض (أخضر وأصفر): متصلة بالتربة، تحمي الأشخاص.' } },
+    { t: { fr: 'De la rue à la prise', ar: 'من الشارع إلى المأخذ' }, b: { fr: 'Le courant passe par le compteur (il mesure l’énergie consommée), le disjoncteur général, puis le tableau où chaque circuit a son disjoncteur ou son fusible. Les appareils sont branchés en dérivation : chacun reçoit 220 V.', ar: 'يمر التيار بالعداد (يقيس الطاقة المستهلكة) ثم القاطع العام، ثم اللوحة حيث لكل دارة قاطعها أو منصهرها. تُركّب الأجهزة على التوازي: يتلقى كل منها 220 V.' } },
+    { t: { fr: 'Surintensité et court-circuit', ar: 'فرط الشدة والدارة القصيرة' }, b: { fr: 'En dérivation, les intensités s’ajoutent : I = P ÷ U pour chaque appareil. Trop d’appareils, ou un court-circuit entre phase et neutre, et les fils chauffent : le fusible fond ou le disjoncteur coupe.', ar: 'على التوازي تُجمع الشدات: I = P ÷ U لكل جهاز. أجهزة كثيرة، أو دارة قصيرة بين الطور والمحايد، فتسخن الأسلاك: ينصهر المنصهر أو يقطع القاطع.' } },
+    { t: { fr: 'Contre l’électrocution', ar: 'ضد الصعق الكهربائي' }, b: { fr: 'La prise de terre relie les carcasses métalliques au sol, et le disjoncteur différentiel (30 mA) coupe dès qu’un courant fuit. Jamais d’appareil électrique avec les mains mouillées, et on coupe le disjoncteur avant toute réparation.', ar: 'يربط مأخذ الأرض الهياكل المعدنية بالتربة، ويقطع القاطع التفاضلي (30 mA) بمجرد تسرب التيار. لا جهاز كهربائي بأيدٍ مبللة، ونقطع القاطع قبل أي إصلاح.' } },
+  ],
+  labs: [
+    { tab: { fr: 'Le tableau de la maison', ar: 'لوحة المنزل' }, sim: 'maison',
+      intro: { fr: 'Allume des appareils, crée un défaut sur le four, débranche ou rebranche la terre, et cherche la phase avec le testeur.', ar: 'شغّل أجهزة، وأحدث عطباً في الفرن، وانزع سلك الأرض أو أعده، وابحث عن الطور بالمفك الكاشف.' },
+      missions: [
+        { id: 'phase', text: 'Trouve le trou de la phase avec le tournevis testeur.', ar: 'جد ثقب الطور بالمفك الكاشف.' },
+        { id: 'surcharge', text: 'Branche assez d’appareils pour faire couper le disjoncteur de 16 A.', ar: 'شغّل ما يكفي من الأجهزة ليقطع القاطع 16 A.' },
+        { id: 'danger', text: 'Four allumé et en défaut, débranche la terre : que devient la carcasse ?', ar: 'والفرن مشتغل ومعطوب، انزع سلك الأرض: ماذا يصبح الهيكل؟' },
+        { id: 'terre', text: 'Rebranche la terre : que fait le disjoncteur différentiel ?', ar: 'أعد سلك الأرض: ماذا يفعل القاطع التفاضلي؟' },
+      ], required: ['phase', 'surcharge', 'danger', 'terre'] },
+    { tab: { fr: 'Contre quel danger ?', ar: 'ضد أي خطر؟' }, sim: 'sort',
+      ask: { fr: 'Ce dispositif ou ce geste protège surtout contre la surintensité (incendie) ou contre l’électrocution ?', ar: 'هذا الجهاز أو السلوك يحمي أساساً من فرط الشدة (الحريق) أم من الصعق الكهربائي؟' },
+      cats: [['i', 'surintensité'], ['e', 'électrocution']], hint: 'Indice : l’électrocution, c’est un courant qui traverse le corps.',
+      items: [['le fusible', 'المنصهر', 'i'], ['le disjoncteur différentiel 30 mA', 'القاطع التفاضلي 30 mA', 'e'], ['la prise de terre', 'مأخذ الأرض', 'e'], ['le disjoncteur divisionnaire 16 A', 'القاطع الفرعي 16 A', 'i'], ['ne pas brancher trop d’appareils sur une multiprise', 'عدم ربط أجهزة كثيرة بمأخذ متعدد', 'i'], ['ne pas toucher un appareil avec les mains mouillées', 'عدم لمس جهاز بأيدٍ مبللة', 'e']],
+      missions: [{ id: 'tri', text: 'Classe correctement les six protections.', ar: 'صنّف أساليب الحماية الستة تصنيفاً صحيحاً.' }], required: ['tri'] },
+  ],
+  lexique: [
+    { fr: 'phase', ar: 'الطور', def: { fr: 'Fil à environ 220 V : le fil dangereux.' } },
+    { fr: 'neutre', ar: 'المحايد', def: { fr: 'Fil presque à 0 V, bleu.' } },
+    { fr: 'prise de terre', ar: 'مأخذ الأرض', def: { fr: 'Relie les carcasses métalliques au sol.' } },
+    { fr: 'compteur', ar: 'العداد', def: { fr: 'Mesure l’énergie électrique consommée.' } },
+    { fr: 'disjoncteur', ar: 'القاطع', def: { fr: 'Coupe le courant en cas de surintensité.' } },
+    { fr: 'fusible', ar: 'المنصهر', def: { fr: 'Fil qui fond quand l’intensité est trop grande.' } },
+    { fr: 'disjoncteur différentiel', ar: 'القاطع التفاضلي', def: { fr: 'Coupe dès qu’un courant fuit (30 mA).' } },
+    { fr: 'court-circuit', ar: 'الدارة القصيرة', def: { fr: 'Phase et neutre reliés sans appareil entre eux.' } },
+  ],
+  quiz: [
+    { q: { fr: 'Le fil vert et jaune d’une installation est :', ar: 'السلك الأخضر والأصفر في التركيب هو:' }, options: [{ fr: 'la phase' }, { fr: 'le neutre' }, { fr: 'la terre' }], ok: 2,
+      why: { fr: 'Vert et jaune : c’est toujours le fil de terre, relié au sol.', ar: 'الأخضر والأصفر: دائماً سلك الأرض، المتصل بالتربة.' } },
+    { q: { fr: 'Les appareils de la maison sont branchés :', ar: 'أجهزة المنزل مركبة:' }, options: [{ fr: 'en série' }, { fr: 'en dérivation' }, { fr: 'un seul à la fois' }], ok: 1,
+      why: { fr: 'En dérivation, chaque appareil reçoit 220 V et fonctionne même si un autre est éteint.', ar: 'على التوازي يتلقى كل جهاز 220 V ويشتغل حتى لو كان جهاز آخر مطفأ.' } },
+    { q: { fr: 'Une bouilloire de 2 200 W sous 220 V est traversée par :', ar: 'غلاية قدرتها 2200 W تحت 220 V يمر فيها:' }, options: [{ fr: '0,1 A' }, { fr: '10 A' }, { fr: '484 kA' }], ok: 1,
+      why: { fr: 'I = P ÷ U = 2 200 ÷ 220 = 10 A.', ar: 'I = P ÷ U = 2200 ÷ 220 = 10 A.' } },
+    { q: { fr: 'Le disjoncteur différentiel protège surtout :', ar: 'القاطع التفاضلي يحمي أساساً:' }, options: [{ fr: 'les personnes contre l’électrocution' }, { fr: 'les fils contre la surchauffe' }, { fr: 'le compteur' }], ok: 0,
+      why: { fr: 'Il compare le courant qui part et celui qui revient ; s’il manque 30 mA (une fuite, peut-être à travers une personne), il coupe.', ar: 'يقارن التيار الذاهب والعائد، وإذا نقص 30 mA (تسرب، ربما عبر شخص) يقطع.' } },
+    { q: { fr: 'Avant de changer une prise, il faut :', ar: 'قبل تغيير مأخذ يجب:' }, options: [{ fr: 'éteindre la lampe de la pièce' }, { fr: 'couper le disjoncteur du circuit' }, { fr: 'mettre des gants en laine' }], ok: 1,
+      why: { fr: 'Seul le disjoncteur coupe vraiment la phase du circuit ; on vérifie ensuite avec un testeur.', ar: 'القاطع وحده يقطع فعلاً طور الدارة، ثم نتحقق بالمفك الكاشف.' } },
+  ],
+  memo: {
+    formula: 'I = P ÷ U · appareils en dérivation',
+    points: [
+      { fr: 'Phase (≈ 220 V, dangereuse), neutre (≈ 0 V, bleu), terre (vert et jaune).', ar: 'الطور (حوالي 220 V، خطير)، المحايد (حوالي 0 V، أزرق)، الأرض (أخضر وأصفر).' },
+      { fr: 'Compteur → disjoncteur général → tableau (disjoncteurs, fusibles) → appareils en dérivation.', ar: 'العداد ← القاطع العام ← اللوحة (قواطع، منصهرات) ← الأجهزة على التوازي.' },
+      { fr: 'Surintensité : fusible, disjoncteur. Électrocution : prise de terre, différentiel 30 mA.', ar: 'فرط الشدة: المنصهر، القاطع. الصعق: مأخذ الأرض، التفاضلي 30 mA.' },
+    ],
+  },
+});
+
 PC.lessons.push(...L);
 })();

@@ -405,4 +405,61 @@ sims.camera = {
   },
 };
 
+/* ---------- 15 · home installation: appliances in parallel, 16 A breaker, 30 mA differential, earth wire, tester screwdriver ---------- */
+const APPS = [['lampe', 'مصباح', 100], ['tele', 'تلفاز', 150], ['frigo', 'ثلاجة', 200], ['bouilloire', 'غلاية', 2000], ['four', 'فرن', 2200], ['chauffage', 'مدفأة', 1500]];
+const APPFR = { lampe: 'Lampe', tele: 'Télévision', frigo: 'Réfrigérateur', bouilloire: 'Bouilloire', four: 'Four', chauffage: 'Radiateur' };
+sims.maison = {
+  html: () => `<svg class="simsvg" viewBox="0 0 330 210" role="img" aria-label="Tableau électrique et appareils en dérivation"><g id="ms"></g></svg>
+    <div class="wlab" style="margin-top:8px">Appareils branchés <small class="ar" style="display:block">الأجهزة المشغّلة</small></div>
+    <div class="seg" role="group" aria-label="Appareils">${APPS.map(([k, a, P]) => `<button type="button" data-ap="${k}" aria-pressed="false">${APPFR[k]} · ${P} W</button>`).join('')}</div>
+    <div class="seg" role="group" aria-label="Sécurité" style="margin-top:8px">
+      <button type="button" data-k="defaut" aria-pressed="false">Défaut : la carcasse du four touche la phase · عطب</button>
+      <button type="button" data-k="terre" class="on" aria-pressed="true">Fil de terre branché · سلك الأرض</button></div>
+    <div class="seg" role="group" aria-label="Tournevis testeur" style="margin-top:8px"><button type="button" data-tt="g">Testeur, trou gauche · الثقب الأيسر</button><button type="button" data-tt="d">Testeur, trou droit · الثقب الأيمن</button></div>
+    <div class="readout">${card('mP', 'Puissance totale', 'القدرة الكلية')}${card('mI', 'Intensité I = P ÷ U', 'الشدة')}${card('mE', 'État', 'الحالة')}</div>
+    <div class="actions"><button class="btn" type="button" id="mR">Réarmer le disjoncteur · إعادة التشغيل</button></div>
+    <p class="note" id="mN"></p><p class="ar" id="mNa"></p>`,
+  mount(root, api) {
+    const on = new Set(), st = { defaut: false, terre: true }; let cut = '', tester = '', danger = false;
+    const g = root.querySelector('#ms');
+    const draw = () => {
+      const P = APPS.filter(a => on.has(a[0])).reduce((t, a) => t + a[2], 0), I = P / 220;
+      if (!cut && I > 16) { cut = 'surcharge'; api.done('surcharge'); }
+      const fourOn = on.has('four');
+      if (!cut && st.defaut && fourOn && st.terre) { cut = 'diff'; api.done('terre'); }
+      danger = !cut && st.defaut && fourOn && !st.terre;
+      if (danger) api.done('danger');
+      const live = !cut;
+      const wire = (y, c, w = 3) => `<line x1="70" y1="${y}" x2="320" y2="${y}" stroke="${c}" stroke-width="${w}"/>`;
+      g.innerHTML = `<rect x="6" y="20" width="56" height="74" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="14" y="30" width="40" height="22" rx="3" fill="${cut ? '#E5484D' : '#3DAE7C'}"/><path d="M${cut ? 26 : 34} 36 v10" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <rect x="14" y="60" width="40" height="24" rx="3" fill="var(--surface2)" stroke="var(--soft)"/>
+        ${wire(40, '#9B5A2E')}${wire(62, '#2F6BD8')}${wire(84, '#3DAE7C', 2)}${wire(84, '#F2D33B', 1)}
+        ${APPS.map(([k], i) => { const x = 90 + i * 38, lit = on.has(k) && live; return `<line x1="${x}" y1="40" x2="${x}" y2="128" stroke="#9B5A2E" stroke-width="2" opacity=".7"/><line x1="${x + 8}" y1="62" x2="${x + 8}" y2="128" stroke="#2F6BD8" stroke-width="2" opacity=".7"/>
+          ${k === 'four' || k === 'bouilloire' || k === 'frigo' ? `<line x1="${x + 16}" y1="84" x2="${x + 16}" y2="${k === 'four' && !st.terre ? 104 : 128}" stroke="#3DAE7C" stroke-width="2"/>` : ''}
+          <rect x="${x - 6}" y="128" width="30" height="30" rx="5" fill="${lit ? (k === 'lampe' ? '#F6D44B' : '#E9A23B') : 'var(--surface)'}" stroke="${k === 'four' && danger ? '#E5484D' : 'var(--ink)'}" stroke-width="${k === 'four' && danger ? 4 : 2}"/>
+          ${lit && live ? [0, 1, 2].map(j => `<circle r="2.6" fill="#F2B33D"><animateMotion dur="1.6s" begin="${j * .5}s" repeatCount="indefinite" path="M${x} 40 V128 M${x + 8} 128 V62"/></circle>`).join('') : ''}`; }).join('')}
+        <text x="90" y="176" font-size="10" fill="var(--soft)">phase</text><text x="140" y="176" font-size="10" fill="var(--soft)">neutre</text><text x="196" y="176" font-size="10" fill="var(--soft)">terre</text>
+        <line x1="72" y1="172" x2="86" y2="172" stroke="#9B5A2E" stroke-width="4"/><line x1="122" y1="172" x2="136" y2="172" stroke="#2F6BD8" stroke-width="4"/><line x1="178" y1="172" x2="192" y2="172" stroke="#3DAE7C" stroke-width="4"/>
+        <rect x="250" y="178" width="62" height="28" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><circle cx="270" cy="192" r="4" fill="var(--ink)"/><circle cx="292" cy="192" r="4" fill="var(--ink)"/>
+        ${tester ? `<path d="M${tester === 'g' ? 270 : 292} 190 L${tester === 'g' ? 236 : 316} 150" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><circle cx="${tester === 'g' ? 236 : 316}" cy="150" r="6" fill="${tester === 'g' ? '#F2B33D' : 'var(--surface)'}" stroke="var(--ink)" stroke-width="1.5"/>` : ''}`;
+      root.querySelector('#mP').textContent = nf(P, 0) + ' W';
+      root.querySelector('#mI').textContent = nf(I, 1) + ' A';
+      root.querySelector('#mE').textContent = cut === 'surcharge' ? 'disjoncteur coupé' : cut === 'diff' ? 'différentiel coupé' : danger ? 'DANGER' : 'normal';
+      const [fr, ar] = cut === 'surcharge' ? ['Trop d’appareils à la fois : I dépasse 16 A, les fils chauffent. Le disjoncteur coupe le courant pour éviter l’incendie.', 'أجهزة كثيرة في آن واحد: تتجاوز الشدة 16 A وتسخن الأسلاك. يقطع القاطع التيار لتجنب الحريق.']
+        : cut === 'diff' ? ['Le courant fuit par la carcasse vers la terre : le disjoncteur différentiel (30 mA) le détecte et coupe tout. Personne n’est électrocuté.', 'يتسرب التيار عبر هيكل الفرن نحو الأرض: يكشفه القاطع التفاضلي (30 mA) ويقطع كل شيء. لا أحد يُصعق.']
+        : danger ? ['Sans fil de terre, la carcasse du four reste sous tension : la toucher, c’est faire passer le courant à travers son corps vers le sol.', 'بدون سلك الأرض يبقى هيكل الفرن تحت التوتر: لمسه يعني مرور التيار عبر الجسم نحو الأرض.']
+        : tester === 'g' ? ['Le testeur s’allume : ce trou est relié à la phase, le fil dangereux.', 'يضيء المفك الكاشف: هذا الثقب متصل بالطور، السلك الخطير.']
+        : tester === 'd' ? ['Le testeur reste éteint : ce trou est relié au neutre.', 'يبقى المفك الكاشف مطفأ: هذا الثقب متصل بالمحايد.']
+        : ['Les appareils sont branchés en dérivation entre la phase et le neutre : chacun reçoit 220 V. Les intensités s’ajoutent.', 'الأجهزة مركبة على التوازي بين الطور والمحايد: يتلقى كل منها 220 V. والشدات تُجمع.'];
+      root.querySelector('#mN').textContent = fr; root.querySelector('#mNa').innerHTML = iso(ar);
+    };
+    root.querySelectorAll('[data-ap]').forEach(b => b.onclick = () => { const k = b.dataset.ap; on.has(k) ? on.delete(k) : on.add(k); b.classList.toggle('on', on.has(k)); b.setAttribute('aria-pressed', String(on.has(k))); draw(); });
+    root.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; st[k] = !st[k]; b.classList.toggle('on', st[k]); b.setAttribute('aria-pressed', String(st[k])); draw(); });
+    root.querySelectorAll("[data-tt]").forEach(b => b.onclick = () => { tester = b.dataset.tt; if (tester === 'g') api.done('phase'); draw(); });
+    root.querySelector('#mR').onclick = () => { cut = ''; draw(); };
+    draw();
+  },
+};
+
 })();

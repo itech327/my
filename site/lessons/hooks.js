@@ -22,5 +22,6 @@ PC.HOOKS = {
   applications: { tease: { fr: 'À midi, ton ombre tient sous tes pieds. Le soir, elle mesure plusieurs mètres. Tu n’as pas grandi.', ar: 'عند الزوال يكون ظلك تحت قدميك. وفي المساء يبلغ عدة أمتار. وأنت لم تكبر.' } },
   lentilles: { tease: { fr: 'Une simple goutte d’eau transforme l’écran de ton téléphone en microscope.', ar: 'قطرة ماء بسيطة تحوّل شاشة هاتفك إلى مجهر.' } },
   alternatif: { tease: { fr: 'Le courant de ta prise change de sens 100 fois par seconde. Et ta lampe ne clignote pas… à tes yeux.', ar: 'تيار مأخذك يغير منحاه 100 مرة في الثانية. ومصباحك لا يرمش… في عينيك.' } },
+  installation: { tease: { fr: 'Les deux trous de ta prise se ressemblent. Pourtant, un seul des deux peut t’électrocuter.', ar: 'ثقبا مأخذك متشابهان. ومع ذلك، واحد منهما فقط يمكن أن يصعقك.' } },
 };
 })();
