@@ -813,6 +813,10 @@ const SPEC = {
   "flotte_masse": {
    "fr": "Un objet flotte sur l'eau quand sa masse volumique est plus petite que celle de l'eau (1 g/cm³), quelle que soit sa masse.",
    "ar": "يطفو الجسم على الماء حين تكون كتلته الحجمية أصغر من كتلة الماء الحجمية، مهما كانت كتلته."
+  },
+  "flotte_inverse": {
+   "fr": "Un objet flotte sur l'eau quand sa masse volumique est plus PETITE que 1 g/cm³ : les plus denses coulent.",
+   "ar": "يطفو الجسم على الماء إذا كانت كتلته الحجمية أصغر من 1 g/cm³."
   }
  },
  "hook": {
@@ -1369,33 +1373,29 @@ const SPEC = {
     "label": "Niveau 1",
     "vars": [
      [
-      "r",
-      "pick 2.7 7.9 8.9 2.5"
+      "a",
+      "pick 0.5 0.8 0.92 1.26 2.7 7.9"
      ],
      [
-      "V",
-      "pick 20 40 50 100"
+      "b",
+      "pick 0.7 0.9 1.1 2.5 8.9 11.3"
      ],
      [
-      "m",
-      "r*V"
+      "c",
+      "pick 0.6 0.95 1.05 1.8 4.5 19.3"
      ]
     ],
-    "q": "Un objet en métal ou en verre a une masse de {m:0} g et un volume de {V:0} cm³.\nCalcule sa masse volumique en g/cm³.",
-    "unit": "g/cm³",
-    "answer": "m/V",
-    "digits": 2,
+    "q": "Trois objets ont pour masse volumique {a:2} g/cm³, {b:2} g/cm³ et {c:2} g/cm³.\nCombien d'entre eux flottent sur l'eau (1 g/cm³) ?",
+    "unit": "",
+    "answer": "(a<1)+(b<1)+(c<1)",
+    "digits": 0,
     "traps": [
      [
-      "V/m",
-      "inverse"
-     ],
-     [
-      "m*V",
-      "multiplie"
+      "3-((a<1)+(b<1)+(c<1))",
+      "flotte_inverse"
      ]
     ],
-    "ar": "جسم من فلز أو زجاج كتلته {m:0} g وحجمه {V:0} cm³.\nاحسب كتلته الحجمية بـ g/cm³."
+    "ar": "ثلاثة أجسام كتلتها الحجمية {a:2} و{b:2} و{c:2} g/cm³.\nكم منها يطفو على الماء (1 g/cm³)؟"
    },
    {
     "label": "Niveau 2",

@@ -813,6 +813,10 @@ const SPEC = {
   "temps_meme": {
    "fr": "À vitesse constante, la durée est proportionnelle à la distance : si la distance double, la durée double.",
    "ar": "عند سرعة ثابتة تتناسب المدة مع المسافة: إذا تضاعفت المسافة تضاعفت المدة."
+  },
+  "divise_duree": {
+   "fr": "Plus la distance est grande, plus il faut de temps à vitesse constante : on multiplie la durée par le même facteur que la distance, on ne la divise pas.",
+   "ar": "كلما كبرت المسافة بسرعة ثابتة زادت المدة: نضرب المدة ولا نقسمها."
   }
  },
  "hook": {
@@ -1391,28 +1395,36 @@ const SPEC = {
     "vars": [
      [
       "d",
-      "pick 60 90 120 150 180"
+      "pick 60 90 120"
      ],
      [
       "h",
-      "pick 2 3 4"
-     ]
-    ],
-    "q": "Un véhicule parcourt {d:0} km en {h:0} h.\nCalcule sa vitesse moyenne.",
-    "unit": "km/h",
-    "answer": "d/h",
-    "digits": 1,
-    "traps": [
-     [
-      "d*h",
-      "produit"
+      "pick 2 3"
      ],
      [
-      "h/d",
-      "inverse"
+      "k",
+      "pick 2 3"
+     ],
+     [
+      "dk",
+      "d*k"
      ]
     ],
-    "ar": "مركبة تقطع {d:0} km في {h:0} h.\nاحسب سرعتها المتوسطة."
+    "q": "Un cycliste roule à vitesse constante : il parcourt {d:0} km en {h:0} h.\nCombien d'heures lui faut-il pour parcourir {dk:0} km ?",
+    "unit": "h",
+    "answer": "h*k",
+    "digits": 0,
+    "traps": [
+     [
+      "h",
+      "temps_meme"
+     ],
+     [
+      "h/k",
+      "divise_duree"
+     ]
+    ],
+    "ar": "دراج يسير بسرعة ثابتة: يقطع {d:0} km في {h:0} h.\nكم ساعة يحتاج لقطع {dk:0} km؟"
    },
    {
     "label": "Niveau 2",
