@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; https://static.cloudflareinsights.com https://challenges.cloudflare.com &#x27;sha256-PSlFVDgmHaK/I5LOdJJyi+9MXG1ECJ8WM8N6jSLSyK8=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://relay.taalim.men https://cloudflareinsights.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; https://static.cloudflareinsights.com https://challenges.cloudflare.com &#x27;sha256-HB0h1fw1bJPKZwISOBgpAIlOLjzwytR1bZHoilbSw7g=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://relay.taalim.men https://cloudflareinsights.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Le cylindre · Prisme droit et cylindre · Maths 1AC | الأسطوانة</title><!--seo:tache--><meta name="description" content="مهمة صريحة في الرياضيات (1AC): الأسطوانة، من درس «الموشور القائم والأسطوانة». Tâche explicite de maths 1AC : le cylindre (Prisme droit et cylindre). Gratuit, avec aide pas à pas."><link rel="canonical" href="https://taalim.men/taches/maths-1ac-prisme-t3"><!--/seo:tache-->
 <link rel="stylesheet" href="../fonts/fonts.css">
@@ -273,6 +273,18 @@ const K = (() => {
       (o.arrows || []).forEach(([p, q, op]) => { s += G.arrow(...P(...p), ...P(...q), { w: 2.4, c: 'heat', ...op }); });
       (o.pts || []).forEach(p => { const q = P(p.x, p.y); s += G.circle(q[0], q[1], 5, { fill: p.c || 'blue', c: 'ink', w: 1.4, fx: p.t === '?' ? 'pulse' : p.fx }); if (p.t) { const R = q[0] > W * 0.55 && p.dx == null; s += G.text(q[0] + (p.dx ?? (R ? -10 : 10)), q[1] + (p.dy ?? -9), p.t, { size: 13, bold: true, anchor: R ? 'end' : 'start' }); } });
       return G.svg(W, H, s + (o.over ? o.over(P) : ''), { label: o.label || 'Repère', small: o.small }); },
+    /* graph with independent x and y scales; fns [{ f, c, label }], pts [{ x, y, t, c }], vl / hl: vertical or horizontal guide values */
+    graph(x0, x1, y0, y1, o = {}) { const W = o.w || 320, H = o.h || 210, l = 34, r = 12, tp = 12, b = 26, X = x => l + (x - x0) / (x1 - x0) * (W - l - r), Y = y => H - b - (y - y0) / (y1 - y0) * (H - tp - b);
+      const nice = d => { const p = 10 ** Math.floor(Math.log10(d / 5)), m = d / 5 / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }, sx = o.sx || nice(x1 - x0), sy = o.sy || nice(y1 - y0);
+      let s = ''; for (let x = Math.ceil(x0 / sx) * sx; x <= x1 + 1e-9; x += sx) s += G.line(X(x), Y(y0), X(x), Y(y1), { c: 'line', w: 1 }) + G.text(X(x), H - 8, n(Math.round(x * 1e6) / 1e6), { size: 11, c: 'soft' });
+      for (let y = Math.ceil(y0 / sy) * sy; y <= y1 + 1e-9; y += sy) s += G.line(X(x0), Y(y), X(x1), Y(y), { c: 'line', w: 1 }) + G.text(l - 4, Y(y) + 4, n(Math.round(y * 1e6) / 1e6), { size: 11, c: 'soft', anchor: 'end' });
+      if (y0 <= 0 && y1 >= 0) s += G.line(X(x0), Y(0), X(x1), Y(0), { c: 'soft', w: 1.8 }); if (x0 <= 0 && x1 >= 0) s += G.line(X(0), Y(y0), X(0), Y(y1), { c: 'soft', w: 1.8 });
+      (o.hl || []).forEach(v => s += G.line(X(x0), Y(v), X(x1), Y(v), { c: 'heat', w: 1.6, dash: 1 })); (o.vl || []).forEach(v => s += G.line(X(v), Y(y0), X(v), Y(y1), { c: 'heat', w: 1.6, dash: 1 }));
+      (o.fns || []).forEach(F => { const pts = []; for (let k = 0; k <= 120; k++) { const x = x0 + (x1 - x0) * k / 120, y = F.f(x); if (isFinite(y) && y >= y0 - (y1 - y0) * 0.02 && y <= y1 + (y1 - y0) * 0.02) pts.push([X(x), Y(y)]); else if (pts.length > 1) break; }
+        if (pts.length > 1) s += G.poly(pts, { open: 1, c: F.c || 'blue', w: 2.8, fx: F.fx }); if (F.label && pts.length) s += G.text(pts[pts.length - 1][0] - 4, pts[pts.length - 1][1] + (F.dy ?? -8), F.label, { size: 13, bold: true, anchor: 'end' }); });
+      (o.pts || []).forEach(p => { s += G.circle(X(p.x), Y(p.y), 5.5, { fill: p.c || 'heat', c: 'ink', w: 1.4, fx: p.t === '?' ? 'pulse' : null }); if (p.guide) s += G.line(X(p.x), Y(p.y), X(p.x), Y(Math.max(y0, Math.min(0, y1))), { c: 'soft', dash: 1, w: 1.2 }) + G.line(X(p.x), Y(p.y), X(Math.max(x0, Math.min(0, x1))), Y(p.y), { c: 'soft', dash: 1, w: 1.2 });
+        if (p.t) { const R = X(p.x) > W * 0.6; s += G.text(X(p.x) + (R ? -9 : 9), Y(p.y) - 9, p.t, { size: 13, bold: true, anchor: R ? 'end' : 'start' }); } });
+      return G.svg(W, H, s + (o.over ? o.over(X, Y) : ''), { label: o.label || 'Graphique', small: o.small }); },
     /* circle of radius r (in figure units), with optional radius, diameter, chord and labels */
     circle(o = {}) { const W = 320, H = o.h || 200, cx = 160, cy = H / 2, R = o.R || 78; let s = G.circle(cx, cy, R, { fill: o.disk ? 'blue' : 'card', op: o.disk ? 0.3 : 1, w: 2.4 });
       if (o.disk) s += G.circle(cx, cy, R, { w: 2.4 });
@@ -283,7 +295,7 @@ const K = (() => {
       (o.pts || []).forEach(p => { const q = G.at(cx, cy, p.a, R * (p.k ?? 1)); s += G.circle(q[0], q[1], 5, { fill: p.c || 'heat', c: 'ink', w: 1.4 }) + G.text(q[0] + 10, q[1] - 6, p.t, { size: 13, bold: true, anchor: 'start' }); });
       return G.svg(W, H, s + (o.extra || ''), { label: o.label || 'Cercle', small: o.small }); },
     /* right triangle with legs a (horizontal) and b (vertical) drawn to scale; labels la, lb, lc (hypotenuse), names [right vertex, end of a, end of b] */
-    rtri(a, b, o = {}) { const W = 320, H = o.h || 190, sc = Math.min(230 / a, (H - 50) / b), A = [50, H - 26], B = [50 + a * sc, H - 26], C = [50, H - 26 - b * sc];
+    rtri(a, b, o = {}) { const W = 320, H = o.h || 190, sh = o.lb && String(o.lb).length > 4 ? String(o.lb).length * 7.5 - 22 : 0, sc = Math.min((230 - sh) / a, (H - 50) / b), A = [50 + sh, H - 26], B = [50 + sh + a * sc, H - 26], C = [50 + sh, H - 26 - b * sc];
       let s = G.poly([A, B, C], { fill: 'card', w: 2.4 }) + G.right(A, B, C, 13);
       s += G.seg(A, B, { c: 'blue', w: 3 }) + G.seg(A, C, { c: 'heat', w: 3 }) + G.seg(B, C, { c: o.hc || 'ink', w: 3 });
       if (o.la != null) s += G.text((A[0] + B[0]) / 2, A[1] + 20, o.la, { size: 14, bold: true });
