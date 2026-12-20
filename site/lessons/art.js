@@ -69,5 +69,9 @@ PC.attachArt = () => PC.lessons.forEach(l => {
   const a = A[l.id]; if (!a) return;
   if (a.hook) { l.hook.svg = a.hook; l.hook.rev = a.rev; }
   if (a.memo) l.memo.svg = a.memo;
+}) || PC.lessons.forEach(l => {
+  const h = (PC.HOOKS || {})[l.id]; if (!h) return;
+  if (h.tease) l.hook.tease = h.tease;
+  if (h.q) l.hook.q = h.q;
 });
 })();

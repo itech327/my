@@ -212,9 +212,11 @@ function sessionPage(l, k) {
 /* 1 · hook */
 function hook(l, el, finish) {
   const h = l.hook;
-  el.innerHTML = `<h2>${esc(h.title.fr)}</h2>${h.title.ar ? `<p class="ar">${ar(h.title)}</p>` : ''}
-    ${h.svg ? `<figure class="scene" id="scene">${h.svg}<figcaption id="scap"></figcaption></figure>` : ''}
-    ${both(h.text)}
+  el.innerHTML = `${h.svg ? `<figure class="scene" id="scene">${h.svg}<figcaption id="scap"></figcaption></figure>` : ''}
+    <h2 class="htitle">${esc(h.title.fr)}${h.title.ar ? ` <span class="ar">· ${ar(h.title)}</span>` : ''}</h2>
+    ${h.tease ? `<p class="tease">${esc(h.tease.fr)}</p>${h.tease.ar ? `<p class="ar tease-ar">${ar(h.tease)}</p>` : ''}` : ''}
+    <div class="ctx">${both(h.text)}</div>
+    <div class="bet"><span>Ton pari</span> <span class="ar">· رهانك</span></div>
     <div class="hookq">${fr(h.q)}${h.q.ar ? `<div class="ar">${ar(h.q)}</div>` : ''}</div>
     <div class="opts">${h.options.map((o, i) => `<button class="opt" type="button" data-i="${i}">${fr(o)}${o.ar ? `<span class="ar">${ar(o)}</span>` : ''}</button>`).join('')}</div>
     <div id="hr"></div>`;
