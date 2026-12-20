@@ -1,0 +1,367 @@
+{
+ "meta": {
+  "kicker": "SVT · 1re année collège · Le concept en main",
+  "title": "Les relations alimentaires",
+  "titleAr": "العلاقات الغذائية",
+  "short": "Relations alimentaires",
+  "classes": [
+   "1APIC"
+  ],
+  "footer": "Chaîne simplifiée herbe → lapin → renard : un renard mange 5 lapins par mois, chaque lapin qui survit a un petit par mois, un lapin mange 2 kg d'herbe par mois. Valeurs inventées pour le modèle, non relu par un professeur."
+ },
+ "misconceptions": {
+  "fleche_mange": {
+   "fr": "La flèche va de l'être vivant mangé vers celui qui le mange : herbe → lapin veut dire « le lapin mange l'herbe ».",
+   "ar": "السهم يذهب من الكائن المأكول إلى الآكل."
+  },
+  "fleche_devient": {
+   "fr": "La flèche indique qui mange qui, pas une transformation : l'herbe ne devient pas un lapin.",
+   "ar": "السهم يدل على من يأكل من، لا على تحول."
+  },
+  "plante_consommateur": {
+   "fr": "La plante est un producteur : elle fabrique sa matière avec la lumière, l'eau et les sels minéraux.",
+   "ar": "النبات منتج: يصنع مادته بالضوء والماء والأملاح."
+  },
+  "producteur_dernier": {
+   "fr": "Le producteur est le premier maillon de la chaîne, celui d'où part la première flèche.",
+   "ar": "المنتج هو الحلقة الأولى التي ينطلق منها السهم."
+  },
+  "proies_diminuent": {
+   "fr": "Sans prédateurs, les proies ne diminuent pas : elles se multiplient, jusqu'à manquer de nourriture.",
+   "ar": "بدون مفترسات تتكاثر الفرائس حتى تنقصها الغذاء."
+  },
+  "rien_ne_change": {
+   "fr": "Quand un maillon disparaît, tout l'équilibre change : proies, nourriture et autres prédateurs.",
+   "ar": "اختفاء حلقة يغيّر التوازن كله."
+  },
+  "carnivore_herbe": {
+   "fr": "Un herbivore mange des végétaux ; un carnivore mange des animaux.",
+   "ar": "العاشب يأكل النبات واللاحم يأكل الحيوان."
+  },
+  "comptage_producteur": {
+   "fr": "Le producteur n'est pas un consommateur : on ne le compte pas parmi les consommateurs.",
+   "ar": "المنتج ليس مستهلكا."
+  },
+  "compte_moins_deux": {
+   "fr": "Tous les maillons sauf le producteur sont des consommateurs : n − 1, pas n − 2.",
+   "ar": "كل الحلقات ما عدا المنتج مستهلكة."
+  },
+  "oublie_5": {
+   "fr": "Chaque renard mange 5 lapins par mois : on multiplie aussi par 5.",
+   "ar": "كل ثعلب يأكل 5 أرانب في الشهر."
+  },
+  "additionne_mois": {
+   "fr": "Le nombre de mois se multiplie aussi : lapins mangés = 5 × renards × mois.",
+   "ar": "عدد الأشهر يُضرب أيضا."
+  },
+  "oublie_facteur_5": {
+   "fr": "Chaque renard mange 5 lapins : il faut retirer 5 lapins par renard, pas un seul.",
+   "ar": "نطرح 5 أرانب لكل ثعلب."
+  },
+  "ajoute_mange": {
+   "fr": "Les lapins mangés disparaissent : on les retire du total, on ne les ajoute pas.",
+   "ar": "الأرانب المأكولة تختفي، فنطرحها."
+  }
+ },
+ "hook": {
+  "title": "Quand les renards disparaissent",
+  "text": "Dans une forêt, des renards mangent des lapins, et les lapins mangent de l'herbe. Un hiver, tous les renards disparaissent.\nQue va-t-il arriver aux lapins, puis à l'herbe ?",
+  "ar": "في غابة، تأكل الثعالب الأرانب وتأكل الأرانب العشب. في شتاء ما، تختفي كل الثعالب.\nماذا سيحدث للأرانب ثم للعشب؟",
+  "audioText": "فالغابة، الثعلب كياكل الأرانب، والأرانب كتاكل العشب. إيلا ختافاو كاع الثعالب، شنو غادي يوقع للأرانب وللعشب؟ دير التوقع ديالك.",
+  "audio": "audio/svt-1ac-relations-alimentaires-question.mp3"
+ },
+ "predict": [
+  {
+   "q": "Dans la chaîne herbe → lapin → renard, la flèche signifie :",
+   "ar": "في السلسلة عشب ← أرنب ← ثعلب، يعني السهم:",
+   "options": [
+    [
+     "« est mangé par »",
+     ""
+    ],
+    [
+     "« mange »",
+     "fleche_mange"
+    ],
+    [
+     "« devient »",
+     "fleche_devient"
+    ]
+   ]
+  },
+  {
+   "q": "Dans cette forêt, si tous les renards disparaissent, le nombre de lapins va d'abord :",
+   "ar": "في هذه الغابة، إذا اختفت كل الثعالب فإن عدد الأرانب سـ:",
+   "options": [
+    [
+     "augmenter",
+     ""
+    ],
+    [
+     "diminuer",
+     "proies_diminuent"
+    ],
+    [
+     "ne pas changer",
+     "rien_ne_change"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "La forêt et ses renards",
+  "intro": "Choisis le nombre de lapins et de renards. Les lapins mangés, ceux qui restent et la nourriture dont ils auront besoin le mois suivant sont recalculés à chaque réglage.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "L",
+     "label": "Lapins",
+     "unit": "lapins",
+     "min": 20,
+     "max": 100,
+     "step": 10,
+     "value": 60
+    },
+    {
+     "id": "R",
+     "label": "Renards",
+     "unit": "renards",
+     "min": 0,
+     "max": 10,
+     "step": 1,
+     "value": 4
+    }
+   ],
+   "outputs": [
+    {
+     "id": "mange",
+     "label": "Lapins mangés ce mois-ci",
+     "unit": "lapins",
+     "expr": "min(L, 5*R)",
+     "digits": 0
+    },
+    {
+     "id": "reste",
+     "label": "Lapins qui restent",
+     "unit": "lapins",
+     "expr": "max(0, L-5*R)",
+     "digits": 0
+    },
+    {
+     "id": "suivant",
+     "label": "Lapins le mois suivant",
+     "unit": "lapins",
+     "expr": "2*max(0, L-5*R)",
+     "digits": 0
+    },
+    {
+     "id": "herbe",
+     "label": "Herbe mangée le mois suivant",
+     "unit": "kg",
+     "expr": "4*max(0, L-5*R)",
+     "digits": 0
+    }
+   ],
+   "bars": [
+    {
+     "id": "suivant",
+     "label": "Lapins le mois suivant, échelle de 0 à 200",
+     "max": 200
+    }
+   ]
+  },
+  "missions": [
+   {
+    "id": "sans",
+    "type": "condition",
+    "expr": "R == 0",
+    "text": "Fais disparaître tous les renards.\nCombien de lapins y a-t-il le mois suivant, et combien d'herbe est mangée ?"
+   },
+   {
+    "id": "equilibre",
+    "type": "condition",
+    "expr": "L == 5*R",
+    "text": "Trouve un équilibre : les renards mangent exactement tous les lapins.\nQue reste-t-il de lapins ?"
+   },
+   {
+    "id": "defi",
+    "type": "condition",
+    "expr": "R >= 8 && L <= 40",
+    "text": "Défi : beaucoup de renards (8 ou plus) et peu de lapins (40 ou moins).\nQue vont manger les renards le mois suivant ?"
+   }
+  ],
+  "required": [
+   "sans",
+   "equilibre"
+  ],
+  "note": "Un renard mange 5 lapins par mois. Chaque lapin qui survit a un petit : le nombre double. Un lapin mange 2 kg d'herbe par mois. Valeurs inventées pour le modèle."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "herbe → lapin → renard",
+    "text": "Dans une chaîne alimentaire, la flèche va de l'être vivant mangé vers celui qui le mange (« est mangé par »). La chaîne commence toujours par un producteur.",
+    "ar": "في السلسلة الغذائية يذهب السهم من المأكول إلى الآكل، وتبدأ دائما بمنتج."
+   },
+   {
+    "formula": "producteur → consommateur 1 → consommateur 2",
+    "text": "Les plantes sont les producteurs : elles fabriquent leur matière. Les herbivores sont des consommateurs de premier ordre ; les carnivores qui les mangent sont de deuxième ordre.",
+    "ar": "النباتات منتجة. العواشب مستهلكات من الرتبة الأولى واللواحم التي تأكلها من الرتبة الثانية."
+   },
+   {
+    "formula": "sans prédateur : proies en hausse, puis nourriture en baisse",
+    "text": "Tout est lié : si un maillon disparaît, ses proies se multiplient puis manquent de nourriture. Plusieurs chaînes liées forment un réseau alimentaire.",
+    "ar": "كل شيء مترابط: إذا اختفت حلقة تكاثرت فرائسها ثم نقص غذاؤها. السلاسل المتداخلة تشكل شبكة غذائية."
+   }
+  ],
+  "seen": "Avec 60 lapins et 4 renards : 20 lapins sont mangés, 40 restent, 80 le mois suivant.",
+  "audioText": "القاعدة هي هادي. السلسلة الغذائية كتبدا بالمنتج، وهو النبات، لي كيصاوب الغذا ديالو بنفسو. من بعد كيجيو المستهلكين: العاشب كياكل النبات، واللاحم كياكل الحيوان. السهم كيمشي من الكائن المأكول للكائن لي كياكلو. وإيلا ختفات حلقة، التوازن كيتبدل: بلا ثعالب، الأرانب كيكثرو، والعشب كيقل.",
+  "audio": "audio/svt-1ac-relations-alimentaires-regle.mp3"
+ },
+ "proof": {
+  "title": "Pourquoi les lapins se multiplient-ils sans renards ?",
+  "firstIsFormula": false,
+  "paras": [
+   "Chaque mois, les renards retiraient une partie des lapins. Sans eux, tous les lapins survivent et se reproduisent : ici leur nombre double chaque mois. Ils mangent alors beaucoup plus d'herbe, qui finit par manquer, et la population de lapins retombe faute de nourriture."
+  ],
+  "ar": "كانت الثعالب تُنقص الأرانب كل شهر. بدونها تعيش كلها وتتكاثر فيأكل العدد الأكبر عشبا أكثر حتى ينقص."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "n",
+      "pick 3 4 5 6"
+     ]
+    ],
+    "q": "Une chaîne alimentaire compte {n:0} maillons, producteur compris.\nCombien y a-t-il de consommateurs ?",
+    "unit": "consommateurs",
+    "answer": "n-1",
+    "digits": 0,
+    "traps": [
+     [
+      "n",
+      "comptage_producteur"
+     ],
+     [
+      "n-2",
+      "compte_moins_deux"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "r",
+      "pick 2 3 4 6"
+     ],
+     [
+      "m",
+      "pick 2 3"
+     ]
+    ],
+    "q": "Chaque renard mange 5 lapins par mois. {r:0} renards vivent dans la forêt pendant {m:0} mois.\nCombien de lapins sont mangés ?",
+    "unit": "lapins",
+    "answer": "5*r*m",
+    "digits": 0,
+    "traps": [
+     [
+      "r*m",
+      "oublie_5"
+     ],
+     [
+      "5*r+m",
+      "additionne_mois"
+     ]
+    ]
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "L",
+      "pick 40 60 80"
+     ],
+     [
+      "r",
+      "pick 2 3 4"
+     ]
+    ],
+    "q": "Dans la forêt vivent {L:0} lapins et {r:0} renards. Chaque renard mange 5 lapins par mois.\nCombien de lapins restent à la fin du mois ?",
+    "unit": "lapins",
+    "answer": "L-5*r",
+    "digits": 0,
+    "traps": [
+     [
+      "L-r",
+      "oublie_facteur_5"
+     ],
+     [
+      "L+5*r",
+      "ajoute_mange"
+     ]
+    ]
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "Dans la chaîne feuille → chenille → mésange → faucon, le producteur est :",
+   "ar": "في السلسلة ورقة ← يرقة ← عصفور ← صقر، المنتج هو:",
+   "options": [
+    [
+     "la feuille",
+     ""
+    ],
+    [
+     "le faucon",
+     "fleche_mange"
+    ],
+    [
+     "la chenille",
+     "producteur_dernier"
+    ]
+   ]
+  },
+  {
+   "q": "Un lapin est un herbivore. Il mange :",
+   "ar": "الأرنب عاشب. هو يأكل:",
+   "options": [
+    [
+     "des végétaux",
+     ""
+    ],
+    [
+     "des animaux",
+     "carnivore_herbe"
+    ],
+    [
+     "rien : il fabrique sa matière comme une plante",
+     "plante_consommateur"
+    ]
+   ]
+  },
+  {
+   "q": "Dans une mare, les poissons qui mangent les larves de moustiques disparaissent.\nLes larves vont :",
+   "ar": "في بركة تختفي الأسماك التي تأكل يرقات البعوض.\nستقوم اليرقات بـ:",
+   "options": [
+    [
+     "se multiplier",
+     ""
+    ],
+    [
+     "diminuer",
+     "proies_diminuent"
+    ],
+    [
+     "rester stables",
+     "rien_ne_change"
+    ]
+   ]
+  }
+ ]
+}
