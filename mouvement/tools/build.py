@@ -205,7 +205,7 @@ def lesson_page(s, cfg, m):
              'provider': {'@type': 'Organization', 'name': PARENT['name'], 'url': PARENT['url']}},
             crumbs(cfg, f'{m["ar"]} | {m["title"]}', url)]}
     return (head(s, cfg, title, desc, url, 1, seo_extra(s, cfg, 1, ld)) +
-            f'<script defer src="../core/notify-config.js"></script>\n<script defer src="../core/mv.js"></script>\n<script defer src="../lessons/{m["id"]}.js"></script>\n</head>\n<body>\n<main id="mv">\n'
+            f'<script defer src="../core/notify-config.js"></script>\n<script defer src="../core/mv.js"></script>\n<script defer src="../core/fig.js"></script>\n<script defer src="../lessons/{m["id"]}.js"></script>\n</head>\n<body>\n<main id="mv">\n'
             f'<div class="top"><a href="../">◀ Toutes les leçons</a><span class="brand">{cfg["glyph"]} {E(cfg["name"])}</span></div>\n'
             f'<div class="eyebrow">{E(cfg["name"])} · {lvl} · {E(m["theme"])}</div>\n'
             f'<h1>{E(m["title"])}</h1>\n<div class="ar">{E(m["ar"])}</div>\n'
@@ -338,7 +338,7 @@ def build():
         (d / 'core').mkdir(parents=True)
         (d / 'lessons').mkdir()
         shutil.copy(ROOT / 'lab' / 'notify-config.js', d / 'core' / 'notify-config.js')  # adresse du relais Telegram, partagée avec le site principal
-        for f in ('mv.css', 'mv.js', 'exam.js', 'revise.js', 'parcours.js'):
+        for f in ('mv.css', 'mv.js', 'fig.js', 'exam.js', 'revise.js', 'parcours.js'):
             shutil.copy(MV / 'core' / f, d / 'core' / f)
         shutil.copytree(ROOT / 'fonts', d / 'fonts')
         shutil.copytree(ROOT / 'icons', d / 'icons')

@@ -15,7 +15,9 @@ for (const file of process.argv.slice(2)) {
   let def = null;
   const MV = new Proxy({}, { get: (t, k) => (k === 'lesson' ? (d) => { def = d; } : stub()) });
   const ctx = { MV, window: {}, document: stub(), Math, setTimeout() {}, clearTimeout() {}, requestAnimationFrame() {} };
-  vm.runInNewContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file });
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(__dirname + '/../core/fig.js', 'utf8'), ctx, { filename: 'fig.js' }); // G et K pour les figures des leçons
+  vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file });
   if (!def) throw new Error(file + ' : MV.lesson non appelé');
   const keep = (x) => {
     const q = { lvl: +String(x.lvl).replace(/\D/g, ''), q: x.q, a: x.a };

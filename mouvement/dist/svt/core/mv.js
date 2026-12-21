@@ -341,11 +341,14 @@
       scenes[0] = scene(c0, def.ouverture, function () { go(1); });
     }
 
+    // figure facultative (core/fig.js) : chaîne SVG ou fonction qui la renvoie
+    function figHTML(f) { try { var h = typeof f === 'function' ? f() : f; return h ? '<div class="figbox">' + h + '</div>' : ''; } catch (e) { return ''; } }
+
     // 2. Je me prépare
     var c1 = H('div', 'card', '<div class="eyebrow">Je me prépare · vrai ou faux ?</div>', secs[1]), left = def.prepare.length;
     var go2 = nextBtn(c1, 'Je regarde ▶', 2); go2.style.display = 'none';
     def.prepare.forEach(function (p, i) {
-      var d = H('div', '', '<div class="q"><span class="qn">' + (i + 1) + '</span>' + p[0] + '</div><div class="tf"><button class="btn">Vrai</button><button class="btn">Faux</button></div><div class="fb" aria-live="polite"></div>');
+      var d = H('div', '', figHTML(p[3] || (def.figs && def.figs.prep && def.figs.prep[i])) + '<div class="q"><span class="qn">' + (i + 1) + '</span>' + p[0] + '</div><div class="tf"><button class="btn">Vrai</button><button class="btn">Faux</button></div><div class="fb" aria-live="polite"></div>');
       c1.insertBefore(d, go2);
       var bs = d.querySelectorAll('button'), fb = d.querySelector('.fb');
       function ans(x) {
@@ -385,8 +388,8 @@
     // 5. Je fais seul
     var c4 = H('div', 'card', '<div class="eyebrow">Je fais seul</div>', secs[4]), rest = def.seul.length;
     var fin = H('div', 'row', '', c4);
-    def.seul.forEach(function (x) {
-      var w = H('div', '', '<div class="eyebrow" style="margin-top:16px">' + x.lvl + '</div>');
+    def.seul.forEach(function (x, i) {
+      var w = H('div', '', '<div class="eyebrow" style="margin-top:16px">' + x.lvl + '</div>' + figHTML(x.fig || (def.figs && def.figs.seul && def.figs.seul[i])));
       c4.insertBefore(w, fin);
       (x.o ? optQ : numQ)(w, x, function (first) { score.done++; if (first) score.seul++; if (--rest === 0) { bb.classList.add('pri'); bb.textContent = 'Bilan ▶'; } });
     });
