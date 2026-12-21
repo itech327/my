@@ -16,6 +16,12 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
+      var flame = function (c, lab) { return G.svg(320, 180, G.rect(140, 110, 40, 60, { fill: 'card', w: 2 }) + '<path d="M160 40 Q 185 80 170 108 L150 108 Q 135 80 160 40Z" fill="var(--' + (c || 'glow') + ')" fill-opacity=".7" stroke="var(--ink)" stroke-width="1.4"/>' + (lab ? G.text(160, 30, lab, { size: 13, bold: true }) : ''), { label: 'Une flamme' }); };
+      var jar = function (lab) { return G.svg(320, 190, G.rect(100, 30, 120, 150, { rx: 12, fill: 'none', w: 2.2 }) + G.rect(102, 120, 116, 58, { fill: 'card', op: 1, c: 'none' }) + G.text(160, 154, lab, { size: 12, bold: true }), { label: 'Eau de chaux' }); };
+      return { prep: [flame('glow', 'air ?'), jar('eau de chaux troublée'), K.balance([{ t: 'réactifs', w: 70 }], [{ t: 'produits', w: 70 }])],
+        seul: [flame('glow', 'carbone + O₂ → ?'), K.chips([{ t: 'carbone', c: 'blue' }, '+', { t: 'dioxygène', c: 'blue' }, '→', { t: 'dioxyde de carbone', c: 'heat' }]), flame('heat', 'flamme jaune'), G.svg(320, 150, G.rect(80, 40, 160, 90, { fill: 'card', w: 2.2 }) + G.rect(110, 60, 40, 40, { fill: 'blue', op: 0.3, w: 1.6 }) + G.arrow(150, 80, 220, 80, { c: 'ok', w: 2.4 }) + G.text(160, 30, 'aérer ?', { size: 13, bold: true }), { label: 'Une pièce et une fenêtre' })] };
+    })(); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '2ac-combustions',
     objectif: {
       fr: 'Identifier les réactifs et les produits d\'une combustion, et connaître le danger d\'une combustion incomplète.',

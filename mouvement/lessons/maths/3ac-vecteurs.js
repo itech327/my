@@ -31,6 +31,12 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K) { return ({
+      prep: [G.svg(320, 170, G.poly([[50, 140], [220, 140], [270, 50], [100, 50]], { fill: 'card', w: 2 }) + G.arrow(50, 140, 220, 140, { c: 'blue', w: 3 }) + G.arrow(100, 50, 270, 50, { c: 'blue', w: 3 }), { label: 'Un parallélogramme' }), G.svg(320, 110, G.arrow(40, 40, 260, 40, { c: 'blue', w: 3 }) + G.arrow(260, 80, 40, 80, { c: 'heat', w: 3 }) + G.text(150, 30, 'AB', { size: 13, bold: true }) + G.text(150, 104, 'BA', { size: 13, bold: true }), { label: 'AB et BA' }),
+        G.svg(320, 160, G.poly([[30, 140], [90, 140], [50, 90]], { fill: 'blue', op: 0.3, w: 2 }) + G.poly([[190, 110], [250, 110], [210, 60]], { fill: 'heat', op: 0.3, w: 2 }) + G.arrow(30, 140, 190, 110, { c: 'soft', w: 1.6, dash: 1 }), { label: 'Une translation' })],
+      seul: [G.svg(320, 90, G.arrow(40, 50, 260, 30, { c: 'heat', w: 3 }) + G.text(150, 24, '?', { size: 14, bold: true }), { label: 'Un vecteur' }), K.plane(0, 6, 0, 5, { arrows: [[[0, 1], [3, 4], { c: 'blue' }], [[3, 4], [6, 2], { c: 'blue' }], [[0, 1], [6, 2], { c: 'heat', dash: 1 }]], pts: [{ x: 0, y: 1, t: 'M' }, { x: 3, y: 4, t: 'N' }, { x: 6, y: 2, t: 'P' }], unit: false }),
+        G.svg(320, 110, G.seg([30, 80], [130, 40], { w: 3 }) + G.seg([180, 80], [280, 40], { w: 3, c: 'heat' }) + G.text(70, 76, '6 cm', { size: 13, bold: true, anchor: 'end' }) + G.text(240, 76, '?', { size: 14, bold: true, anchor: 'start' }), { label: 'Un segment et son image' }), K.plane(0, 7, 0, 6, { pts: [{ x: 2, y: 1, t: 'A' }, { x: 5, y: 5, t: 'A′ ?', c: 'glow' }], arrows: [[[2, 1], [5, 5]]] })]
+    }); })(window.MVFIG.G, window.MVFIG.K), /* FIGS:END */
     id: '3ac-vecteurs',
     objectif: {
       fr: 'Caractériser un vecteur (direction, sens, longueur), construire l\'image d\'une figure par une translation et utiliser la relation de Chasles.',

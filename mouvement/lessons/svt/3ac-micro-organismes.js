@@ -25,6 +25,11 @@
   function croissance(t) { return t <= 4 ? 1 : t >= 60 ? 0 : Math.round(Math.pow(2, 6 * Math.exp(-Math.pow((t - 37) / 14, 2)))); }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
+      var micro = G.svg(320, 160, G.circle(160, 80, 64, { fill: 'card', w: 3 }) + [0, 1, 2, 3, 4, 5].map(function (i) { return '<ellipse cx="' + (125 + (i * 23) % 70) + '" cy="' + (55 + (i * 17) % 50) + '" rx="10" ry="5" fill="var(--heat)" fill-opacity=".7"/>'; }).join(''), { label: 'Au microscope' });
+      return { prep: [micro, micro, G.svg(320, 120, G.rect(100, 50, 120, 50, { rx: 20, fill: 'card', w: 2 }) + [0, 1, 2, 3, 4].map(function (i) { return G.circle(120 + i * 20, 40, 4, { fill: 'blue', c: 'none', fx: 'float' }); }).join(''), { label: 'Se laver les mains' })],
+        seul: [micro, G.svg(320, 140, '<ellipse cx="160" cy="80" rx="100" ry="45" fill="var(--glow)" fill-opacity=".5" stroke="var(--ink)" stroke-width="2"/>' + G.text(160, 86, '?', { size: 16, bold: true }), { label: 'Un aliment fait avec la levure' }), micro, K.chart([['0', 1], ['20 min', 2], ['40 min', 4], ['1 h', 0]], { label: 'Une bactérie se divise' }).replace(/>0<\/text>(?![\s\S]*>0<\/text>)/, '>?</text>')] };
+    })(); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '3ac-micro-organismes',
     objectif: {
       fr: 'Connaître les principaux micro-organismes, leur multiplication, leurs rôles utiles ou pathogènes, et les moyens de s\'en protéger.',

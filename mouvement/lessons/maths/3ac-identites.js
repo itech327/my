@@ -23,6 +23,10 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K) { return ({
+      prep: [K.area([{ w: 4, t: 'a' }], [{ h: 2.5, t: 'b' }], [['a × b']]), K.area([{ w: 3, t: 'a' }, { w: 1.5, t: 'b' }], [{ h: 3, t: 'a' }, { h: 1.5, t: 'b' }], [['a²', 'ab'], ['ab', 'b²']]), K.chips([{ t: '3x', c: 'heat' }, '×', '2'])],
+      seul: [K.area([{ w: 4, t: '20' }, { w: 1, t: '+ 1' }], [{ h: 4, t: '20' }, { h: 1, t: '+ 1' }], [['400', '20'], ['20', '?']]), K.area([{ w: 3, t: 'x' }, { w: 1.5, t: '− 5' }], [{ h: 3, t: 'x' }, { h: 1.5, t: '− 5' }], [['x²', ''], ['', '?']]), K.chips([{ t: '(100 − 1)', c: 'blue' }, '×', { t: '(100 + 1)', c: 'heat' }, '=', '100² − 1²']), K.chips([{ t: 'x²', c: 'blue' }, '−', { t: '7²', c: 'heat' }, '=', '(x − ?)(x + ?)'])]
+    }); })(window.MVFIG.G, window.MVFIG.K), /* FIGS:END */
     id: '3ac-identites',
     objectif: {
       fr: 'Comprendre et utiliser les identités remarquables pour développer, factoriser et calculer.',

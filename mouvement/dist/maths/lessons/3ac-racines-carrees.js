@@ -21,6 +21,11 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K) { return (function () {
+      var sq = function (A, side, sz) { var s0 = Math.min(140, 30 + Math.sqrt(sz || A) * 12); return G.svg(320, s0 + 50, G.rect(160 - s0 / 2, 10, s0, s0, { fill: 'blue', op: 0.3, w: 2.4 }) + G.text(160, 10 + s0 / 2 + 6, 'aire ' + A, { size: 15, bold: true }) + G.line(160 - s0 / 2, s0 + 20, 160 + s0 / 2, s0 + 20, { c: 'heat', w: 3 }) + G.text(160, s0 + 40, side, { size: 14, bold: true }), { label: 'Un carré, son aire et son côté' }); };
+      return { prep: [sq(49, '7'), K.chips([{ t: '(−3)²', c: 'heat' }, '=', { t: '(−3) × (−3)', c: 'heat' }]), sq('c × c', 'c', 25)],
+        seul: [sq(81, '?'), sq('0,16', '?', 4), sq(7, '√7 : aire ?'), G.svg(320, 120, [0, 1].map(function (i) { return [0, 1].map(function (j) { return G.rect(110 + i * 50, 10 + j * 50, 50, 50, { fill: 'blue', op: 0.3, w: 1.4 }) + G.text(135 + i * 50, 40 + j * 50, '3', { size: 13 }); }).join(''); }).join('') + G.text(240, 64, '√12 = ?√3', { size: 14, bold: true, anchor: 'start' }), { label: '12 = 4 × 3' })] };
+    })(); })(window.MVFIG.G, window.MVFIG.K), /* FIGS:END */
     id: '3ac-racines-carrees',
     objectif: {
       fr: 'Comprendre la racine carrée comme le côté d\'un carré d\'aire connue, et calculer avec les racines carrées.',

@@ -21,6 +21,12 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
+      var layers = function (o) { o = o || {}; var c = ['heat', 'glow', 'blue', 'ok', 'soft'], s = ''; for (var i = 0; i < 5; i++) s += G.rect(40, 40 + i * 24, 240, 24, { fill: c[i], op: 0.35, w: 1.2 }) + (o.labels ? G.text(290, 56 + i * 24, o.labels[i], { size: 11, bold: true, anchor: 'start' }) : ''); return G.svg(320, 170, s + (o.extra || ''), { label: 'Des couches de roches' }).replace('viewBox="0 0 320 170"', 'viewBox="0 0 330 170"'); };
+      var river = G.svg(320, 150, G.rect(0, 70, 320, 50, { fill: 'blue', op: 0.3, c: 'none' }) + [0, 1, 2, 3, 4, 5, 6].map(function (i) { return G.circle(30 + i * 40, 100 + (i % 2) * 8, 3 + (i % 3), { fill: 'heat', c: 'none', fx: 'drift' }); }).join('') + G.arrow(30, 60, 290, 60, { c: 'soft', w: 2 }), { label: 'Une rivière transporte des grains' });
+      return { prep: [G.svg(320, 160, G.poly([[60, 150], [130, 40], [220, 150]], { fill: 'soft', op: 0.5, w: 2 }) + [0, 1, 2, 3].map(function (i) { return G.line(200 + i * 20, 20, 190 + i * 20, 50, { c: 'blue', w: 2 }); }).join('') + G.arrow(20, 70, 90, 80, { c: 'soft', w: 2 }), { label: 'La pluie et le vent' }), river, layers({ labels: ['?', '', '', '', '?'] })],
+        seul: [G.svg(320, 160, G.poly([[60, 150], [130, 40], [220, 150]], { fill: 'soft', op: 0.5, w: 2 }) + G.text(240, 120, '?', { size: 16, bold: true }), { label: 'L’usure d’une roche' }), river, layers({ labels: ['haut : ?', '', '', '', 'bas'] }), layers({ extra: G.text(160, 30, '3 m à 1 cm par siècle', { size: 12, bold: true }) })] };
+    })(); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '1ac-sedimentation',
     objectif: {
       fr: 'Décrire les étapes du cycle sédimentaire (érosion, transport, sédimentation) et expliquer la formation des fossiles et la superposition des couches.',

@@ -24,6 +24,12 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
+      var at = function (x, y, e) { var col = { C: 'ink', O: 'heat', H: 'card' }[e] || 'blue'; return G.circle(x, y, e === 'H' ? 9 : 13, { fill: col, op: e === 'C' ? 0.8 : 0.6, w: 1.6 }) + G.text(x, y + 4, e, { size: 11, bold: true, c: e === 'C' ? 'soft' : 'ink' }); };
+      var co2 = function (x, y) { return at(x - 22, y, 'O') + at(x, y, 'C') + at(x + 22, y, 'O'); }, h2o = function (x, y) { return at(x, y, 'O') + at(x - 16, y + 12, 'H') + at(x + 16, y + 12, 'H'); };
+      return { prep: [G.svg(320, 100, at(60, 50, 'C') + G.text(100, 54, '+', { size: 16 }) + at(130, 50, 'O') + at(150, 50, 'O') + G.arrow(175, 50, 205, 50, { c: 'soft' }) + co2(260, 50), { label: 'C + O₂ → CO₂' }), G.svg(320, 100, at(100, 50, 'C') + G.arrow(130, 50, 190, 50, { c: 'soft' }) + G.text(230, 56, 'O ?', { size: 16, bold: true }), { label: 'Un atome peut-il changer ?' }), G.svg(320, 100, co2(160, 50), { label: 'CO₂' })],
+        seul: [K.balance([{ t: 'réactifs', w: 70 }], [{ t: 'produits', w: 70 }]), G.svg(320, 100, h2o(120, 40) + h2o(200, 40), { label: '2 H₂O' }), K.chips(['2 H₂', '+', 'O₂', '→', { t: '? H₂O', c: 'glow' }]), K.balance([{ t: '6 g C', w: 50 }, { t: '16 g O₂', w: 60 }], [{ t: '? g CO₂', w: 60 }])] };
+    })(); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '2ac-lois-reaction',
     objectif: {
       fr: 'Savoir qu\'au cours d\'une réaction chimique la masse et les atomes se conservent, et écrire une équation équilibrée.',

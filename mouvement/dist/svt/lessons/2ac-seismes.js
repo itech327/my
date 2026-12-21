@@ -54,6 +54,12 @@
   function effet(i) { return i >= 8 ? 'destructions' : i >= 6 ? 'dégâts' : i >= 4 ? 'ressenti' : 'faible'; }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
+      var quake = function (lab, o) { o = o || {}; var s = G.rect(0, 50, 320, 120, { fill: 'heat', op: 0.2, c: 'none' }) + G.line(0, 50, 320, 50, { w: 2 }) + G.dot([160, 140], { r: 6, fill: 'heat' }) + G.dot([160, 50], { r: 5, fill: 'blue' }); [30, 60, 90].forEach(function (r) { s += G.circle(160, 140, r, { c: 'heat', w: 1.6, op: 0.7, fx: 'pulse' }); });
+        if (o.st) s += G.rect(280, 36, 14, 14, { fill: 'card', w: 1.6 }) + G.text(287, 30, 'station', { size: 11 }); return G.svg(320, 180, s + G.text(160, 26, lab, { size: 12, bold: true }), { label: 'Un séisme' }); };
+      return { prep: [G.svg(320, 120, G.rect(20, 40, 130, 50, { fill: 'card', w: 2 }) + G.rect(170, 50, 130, 50, { fill: 'card', w: 2 }) + G.line(160, 30, 160, 110, { c: 'bad', w: 3 }), { label: 'Des roches qui cassent' }), quake('loin de la mer aussi ?'), G.svg(320, 140, [20, 40, 60, 80].map(function (r) { return G.circle(160, 70, r, { c: 'blue', w: 1.6, op: 0.7 }); }).join('') + G.dot([160, 70], { r: 5 }), { label: 'Des ronds dans l’eau' })],
+        seul: [quake('point en profondeur : ?'), quake('loin de l’épicentre : intensité ?'), quake('5 km/s, station à 150 km', { st: 1 }), G.svg(320, 120, G.rect(10, 50, 145, 50, { fill: 'blue', op: 0.35, w: 1.6 }) + G.rect(165, 50, 145, 50, { fill: 'heat', op: 0.4, w: 1.6 }) + G.line(160, 40, 160, 110, { c: 'bad', w: 3 }) + [0, 1, 2].map(function (i) { return G.dot([160, 60 + i * 18], { r: 5, fill: 'heat' }); }).join(''), { label: 'Les séismes aux limites des plaques' })] };
+    })(); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '2ac-seismes',
     objectif: {
       fr: 'Expliquer qu\'un séisme naît de la rupture brutale des roches en profondeur, distinguer foyer et épicentre, magnitude et intensité.',

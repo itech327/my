@@ -25,6 +25,12 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
+      var dyn = function (lab) { return G.svg(320, 190, G.line(160, 10, 160, 30, { w: 2 }) + G.rect(145, 30, 30, 90, { rx: 6, fill: 'card', w: 2 }) + [0, 1, 2, 3, 4].map(function (i) { return G.line(150, 40 + i * 16, 158, 40 + i * 16, { c: 'soft', w: 1.2 }); }).join('') + G.line(160, 120, 160, 140, { w: 2 }) + G.rect(140, 140, 40, 34, { fill: 'heat', op: 0.5, w: 2 }) + G.text(220, 90, lab, { size: 13, bold: true, anchor: 'start' }), { label: 'Un dynamomètre' }); };
+      var book = function (a, b) { return G.svg(320, 180, G.rect(40, 110, 240, 14, { fill: 'card', w: 2 }) + G.rect(120, 80, 80, 30, { fill: 'heat', op: 0.5, w: 2 }) + G.arrow(160, 95, 160, 170, { c: 'blue', w: 3 }) + G.arrow(160, 95, 160, 20, { c: 'ok', w: 3 }) + G.text(170, 160, a, { size: 13, bold: true, anchor: 'start' }) + G.text(170, 30, b, { size: 13, bold: true, anchor: 'start' }), { label: 'Un livre posé sur une table' }); };
+      return { prep: [dyn('? N'), G.svg(320, 100, G.rect(120, 40, 60, 40, { fill: 'card', w: 2 }) + G.arrow(180, 60, 280, 60, { c: 'heat', w: 3 }) + G.text(230, 50, 'sens ?', { size: 12, bold: true }), { label: 'Une force' }), book('', '')],
+        seul: [dyn('?'), G.svg(320, 100, G.rect(130, 40, 60, 30, { fill: 'card', w: 2 }) + G.arrow(130, 55, 40, 55, { c: 'heat', w: 3 }) + G.arrow(190, 55, 280, 55, { c: 'blue', w: 3 }), { label: 'Deux forces en équilibre' }), book('P = 4 N', 'R = ?'), G.svg(320, 80, G.arrow(40, 40, 40 + 3.5 * 60, 40, { c: 'heat', w: 3 }) + G.text(150, 30, '7 N : ? cm', { size: 13, bold: true }) + G.line(40, 64, 100, 64, { w: 2 }) + G.text(70, 78, '1 cm = 2 N', { size: 11 }), { label: 'Représenter une force' })] };
+    })(); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '3ac-equilibre-forces',
     objectif: {
       fr: 'Caractériser une force (point d\'application, droite d\'action, sens, intensité) et énoncer la condition d\'équilibre d\'un solide soumis à deux forces.',

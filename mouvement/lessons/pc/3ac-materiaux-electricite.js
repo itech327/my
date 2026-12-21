@@ -29,6 +29,11 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
+      var cable = G.svg(320, 120, G.rect(20, 40, 280, 40, { rx: 20, fill: 'heat', op: 0.4, w: 2 }) + G.rect(20, 52, 290, 16, { rx: 8, fill: '#c77d3a', op: 0.9, c: 'none' }) + G.text(80, 30, 'gaine', { size: 12, bold: true }) + G.text(250, 100, 'cuivre', { size: 12, bold: true }), { label: 'Un fil électrique' });
+      return { prep: [cable, P.loop([['lampe', { on: false }]], { right: ['R', { lab: 'plastique' }] }), G.svg(320, 120, [0, 1, 2, 3, 4, 5].map(function (i) { return G.circle(60 + i * 40, 60, 14, { fill: 'blue', op: 0.5, w: 1.6 }); }).join(''), { label: 'Des atomes' })],
+        seul: [P.loop([['lampe', { on: false }]], { right: ['R', { lab: '?' }] }), P.loop([['lampe', { on: true }]], { right: ['R', { lab: 'graphite' }] }), G.svg(320, 120, G.rect(20, 40, 280, 40, { fill: 'card', w: 2 }) + [0, 1, 2, 3, 4, 5].map(function (i) { return G.circle(50 + i * 45, 60, 5, { fill: 'glow', c: 'none', fx: 'drift' }); }).join('') + G.text(160, 104, 'qui se déplace ?', { size: 12, bold: true }), { label: 'Un métal' }), G.svg(320, 120, G.rect(40, 50, 120, 24, { rx: 12, fill: 'heat', op: 0.5, w: 2 }) + G.rect(160, 58, 120, 8, { fill: 'soft', c: 'ink', w: 1.4 }), { label: 'Un tournevis d’électricien' })] };
+    })(); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '3ac-materiaux-electricite',
     objectif: {
       fr: 'Classer les matériaux en conducteurs et isolants électriques, et expliquer la conduction des métaux par les électrons libres.',

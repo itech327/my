@@ -28,6 +28,13 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K) { return (function () {
+      var pyr = function (o) { o = o || {}; var A = [70, 176], B = [200, 176], C = [240, 146], D = [110, 146], S = [155, 30]; var base = o.hex ? [[90, 176], [190, 176], [240, 160], [210, 140], [110, 140], [60, 160]] : [A, B, C, D];
+        var s = G.poly(base, { fill: 'blue', op: 0.18, w: 2 }); base.forEach(function (P) { s += G.seg(S, P, { w: 2 }); }); s += G.seg(S, [155, 161], { c: 'ok', dash: 1, w: 2 }) + (o.lh ? G.text(162, 100, o.lh, { size: 13, bold: true, anchor: 'start' }) : '') + (o.lb ? G.text(155, 198, o.lb, { size: 13, bold: true }) : '');
+        return G.svg(320, 206, s, { label: 'Une pyramide' }); };
+      var cone = function (lr, lh) { return G.svg(320, 206, '<ellipse cx="160" cy="172" rx="80" ry="16" fill="var(--blue)" fill-opacity=".2" stroke="var(--ink)" stroke-width="2"/>' + G.seg([80, 172], [160, 30], { w: 2.2 }) + G.seg([240, 172], [160, 30], { w: 2.2 }) + G.seg([160, 30], [160, 172], { c: 'ok', w: 2, dash: 1 }) + G.seg([160, 172], [240, 172], { c: 'heat', w: 2.4 }) + G.text(200, 196, lr, { size: 13, bold: true }) + G.text(150, 110, lh, { size: 13, bold: true, anchor: 'end' }), { label: 'Un cône' }); };
+      return { prep: [K.box(5, 3, 3, { lh: 'h', ll: 'base' }), pyr({}), cone('', '')], seul: [pyr({ lb: 'B = 30 cm²', lh: '5 cm' }), pyr({ lb: 'même base que le prisme de 90 cm³', lh: 'h' }), cone('r = 3 cm', 'h = 4 cm'), pyr({ hex: 1 })] };
+    })(); })(window.MVFIG.G, window.MVFIG.K), /* FIGS:END */
     id: '2ac-pyramides-cones',
     objectif: {
       fr: 'Reconnaître pyramides et cônes de révolution et calculer leur volume V = (B × h) ÷ 3.',

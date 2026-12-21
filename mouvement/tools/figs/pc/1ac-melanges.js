@@ -1,0 +1,4 @@
+({
+      prep: [P.beaker(0.6, { lab: 'eau salée' }), P.beaker(0.6, { lab: 'eau sucrée' }), G.svg(320, 196, G.poly([[110, 30], [210, 30], [170, 100], [150, 100]], { fill: 'card', w: 2.2 }) + G.poly([[120, 36], [200, 36], [165, 92], [155, 92]], { fill: 'heat', op: 0.35, c: 'none' }) + G.line(160, 100, 160, 130, { w: 2.2 }) + P.beaker(0.3, { x: 120, w: 80, body: 1 }).replace(/40|170/g, function (m) { return m; }), { label: 'Une filtration' })],
+      seul: [P.beaker(0.7, { layers: [[0.4, 'blue', 'eau'], [0.3, 'glow', 'huile']] }), P.beaker(0.6, { c: 'ok', lab: 'sirop de menthe' }), P.beaker(0.6, { lab: 'après filtration ?' }), G.svg(320, 120, G.rect(30, 40, 80, 60, { fill: 'blue', op: 0.35, w: 2 }) + G.text(70, 116, '250 mL', { size: 13, bold: true }) + G.arrow(120, 70, 180, 70, { c: 'soft' }) + G.rect(190, 46, 80, 54, { fill: 'blue', op: 0.35, w: 2 }) + G.text(230, 116, '240 mL', { size: 13, bold: true }), { label: 'Une distillation' })]
+    })

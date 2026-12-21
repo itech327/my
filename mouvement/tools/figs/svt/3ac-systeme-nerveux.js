@@ -1,0 +1,6 @@
+(function () {
+      var arc = function (lab, hl) { var nodes = [['récepteur', 40, 140], ['nerf', 100, 60], ['centre', 180, 40], ['nerf', 250, 70], ['muscle', 280, 140]], s = ''; nodes.forEach(function (nd, i) { s += G.rect(nd[1] - 30, nd[2] - 14, 60, 28, { rx: 8, fill: i === hl ? 'blue' : 'card', op: i === hl ? 0.45 : 1, w: 1.8 }) + G.text(nd[1], nd[2] + 4, hl === i && lab.indexOf('?') >= 0 ? '?' : nd[0], { size: 10, bold: true }); if (i < 4) s += G.arrow(nodes[i][1] + (i < 2 ? 10 : 30), nodes[i][2] - (i < 2 ? 14 : 0), nodes[i + 1][1] - (i < 2 ? 30 : 10), nodes[i + 1][2] + (i < 2 ? 0 : -14), { c: 'heat', w: 2, head: 6 }); });
+        return G.svg(320, 170, s + G.text(160, 166, lab, { size: 12, bold: true }), { label: 'Le trajet du message nerveux' }); };
+      return { prep: [arc('la peau sent la chaleur', 0), arc('sans message ?', 4), G.svg(320, 170, [0, 1, 2, 3, 4, 5].map(function (i) { return G.rect(130, 10 + i * 26, 60, 22, { rx: 6, fill: 'card', w: 1.8 }); }).join('') + G.line(160, 10, 160, 166, { c: 'heat', w: 5 }), { label: 'La colonne et la moelle' })],
+        seul: [arc('vers le centre : ?', 1), arc('exécute : ?', 4), arc('écrire : commandé par ?', 2), arc('combien d’éléments ?', -1)] };
+    })()

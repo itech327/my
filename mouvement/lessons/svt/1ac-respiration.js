@@ -22,7 +22,7 @@
   }
 
   MV.lesson({
-    /* FIGS:BEGIN */ figs: (function () {
+    /* FIGS:BEGIN */ figs: (function (G, K) { return (function () {
       /* a living thing as a box: what goes in, what comes out */
       var ech = function (who, inn, out, o) { o = o || {}; return G.svg(320, 150, G.rect(110, 40, 100, 70, { rx: 16, fill: 'card', w: 2.2 }) + G.text(160, 80, who, { size: 14, bold: true }) +
         G.arrow(20, 60, 106, 60, { c: 'blue', w: 2.8 }) + G.text(20, 50, inn, { size: 13, bold: true, anchor: 'start' }) + G.arrow(214, 90, 300, 90, { c: 'heat', w: 2.8, fx: o.fx }) + G.text(300, 116, out, { size: 13, bold: true, anchor: 'end', fx: out === '?' ? 'pulse' : null }), { label: o.label || who + ' : échanges respiratoires' }); };
@@ -36,7 +36,7 @@
           jar, G.svg(320, 150, '<ellipse cx="70" cy="90" rx="18" ry="13" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>' + G.poly([[87, 90], [98, 84], [110, 94], [122, 86]], { open: 1, w: 2.2 }) + G.arc(68, 92, 8, 200, 340, { open: 1, c: 'heat', w: 2 }) + G.text(80, 130, 'têtard : dans l’eau', { size: 12, bold: true }) + G.arrow(140, 80, 180, 80, { c: 'soft', w: 2 }) +
             G.circle(240, 80, 28, { fill: 'card', w: 2 }) + G.circle(228, 60, 6, { fill: 'card', w: 1.6 }) + G.circle(252, 60, 6, { fill: 'card', w: 1.6 }) + G.text(240, 130, 'grenouille : dans l’air', { size: 12, bold: true }), { label: 'Du têtard à la grenouille' })]
       };
-    })(), /* FIGS:END */
+    })(); })(window.MVFIG.G, window.MVFIG.K), /* FIGS:END */
     id: '1ac-respiration',
     objectif: {
       fr: 'Savoir que les êtres vivants respirent en prenant du dioxygène et en rejetant du dioxyde de carbone, avec des organes adaptés à leur milieu.',

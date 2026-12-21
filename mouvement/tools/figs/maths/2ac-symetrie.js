@@ -1,0 +1,8 @@
+(function () {
+      var ax = G.line(160, 10, 160, 190, { c: 'blue', w: 2.4, dash: 1 }), s = function (b, lab) { return G.svg(320, 200, ax + b, { label: lab }); };
+      var tri = function (lab) { return G.poly([[60, 60], [130, 80], [80, 150]], { fill: 'heat', op: 0.35, w: 2 }) + G.poly([[260, 60], [190, 80], [240, 150]], { fill: 'heat', op: 0.35, w: 2 }) + (lab || ''); };
+      return { prep: [s(G.line(60, 100, 260, 100, { w: 2.6 }) + G.right([160, 100], [260, 100], [160, 10], 10) + G.dot([160, 100]), 'Médiatrice d’un segment'), s(G.dot([160, 100], { r: 6 }) + G.text(172, 96, 'M = M′', { size: 13, bold: true, anchor: 'start' }), 'Un point sur l’axe'), s(tri(), 'Une figure et sa symétrique')],
+        seul: [s(G.dot([160, 70], { r: 6 }) + G.text(172, 66, 'M', { size: 13, bold: true, anchor: 'start' }), 'Un point sur l’axe'), s(G.seg([60, 60], [120, 150], { w: 3 }) + G.seg([260, 60], [200, 150], { w: 3 }) + G.text(70, 110, '5 cm', { size: 13, bold: true, anchor: 'end' }) + G.text(250, 110, '?', { size: 14, bold: true, anchor: 'start' }), 'Un segment et son symétrique'),
+          s(G.arc(80, 150, 40, 0, 35, { fill: 'heat', op: 0.5 }) + G.seg([80, 150], [140, 150], { w: 2 }) + G.seg([80, 150], G.at(80, 150, 35, 60), { w: 2 }) + G.arc(240, 150, 40, 145, 180, { fill: 'heat', op: 0.5 }) + G.seg([240, 150], [180, 150], { w: 2 }) + G.seg([240, 150], G.at(240, 150, 145, 60), { w: 2 }) + G.text(120, 138, '35°', { size: 12, bold: true }) + G.text(200, 138, '?', { size: 13, bold: true }), 'Un angle et son symétrique'),
+          G.svg(320, 200, G.rect(90, 30, 140, 140, { fill: 'card', w: 2.4 }) + G.line(160, 20, 160, 180, { c: 'blue', w: 1.6, dash: 1 }), { label: 'Un carré : combien d’axes ?' })] };
+    })()

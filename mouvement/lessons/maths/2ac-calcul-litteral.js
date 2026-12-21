@@ -21,6 +21,10 @@
   var JARDIN = ['x', '3', 'x', '2', 'x²', '3x', '2x', '6'];
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K) { return ({
+      prep: [K.chips([{ t: '3x', c: 'heat' }, '+', { t: '5x', c: 'heat' }]), K.chips([{ t: '2x', c: 'heat' }, '+', { t: '3', c: 'ok' }, '?', { t: '5x', c: 'heat' }]), K.area([{ w: 3, t: 'x' }], [{ h: 3, t: 'x' }], [['x × x']])],
+      seul: [K.chips([{ t: '7a', c: 'heat' }, { t: '+ 2', c: 'ok' }, { t: '− 3a', c: 'heat' }, { t: '+ 5', c: 'ok' }]), K.area([{ w: 3, t: 'x' }, { w: 1.6, t: '+ 4' }], [{ h: 3, t: 'x' }, { h: 1, t: '+ 1' }], [['x²', '?'], ['?', '?']]), K.area([{ w: 3, t: '?' }, { w: 1.5, t: '?' }], [{ h: 2, t: '5' }], [['10y', '− 15']]), K.area([{ w: 3, t: 'x' }, { w: 2, t: '+ 3' }], [{ h: 3, t: 'x' }, { h: 1.4, t: '+ 2' }], [['', ''], ['', '']])]
+    }); })(window.MVFIG.G, window.MVFIG.K), /* FIGS:END */
     id: '2ac-calcul-litteral',
     objectif: {
       fr: 'Réduire une expression, développer avec la double distributivité (a + b)(c + d), et factoriser avec un facteur commun.',

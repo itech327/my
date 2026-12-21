@@ -29,6 +29,11 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
+      var plate = function (parts, lab) { var s = G.circle(160, 80, 64, { fill: 'card', w: 2 }), a = 90; parts.forEach(function (p) { s += G.arc(160, 80, 60, a - p[0] * 3.6, a, { fill: p[1], op: 0.55 }); var m = G.at(160, 80, a - p[0] * 1.8, 38); s += G.text(m[0], m[1] + 4, p[2], { size: 10, bold: true }); a -= p[0] * 3.6; }); return G.svg(320, 170, s + G.text(160, 166, lab, { size: 12, bold: true }), { label: 'Une assiette' }); };
+      return { prep: [plate([[50, 'glow', 'glucides'], [25, 'heat', 'protides'], [25, 'blue', 'lipides']], 'de l’énergie'), plate([[100, 'glow', 'pain']], 'un seul aliment ?'), P.beaker(0.6, { c: 'card', lab: 'lait : calcium ?' })],
+        seul: [plate([[100, 'heat', '?']], 'lentilles : surtout ?'), K.bars([[10, 9, 'sucres']], { labelText: 'Un excès de sucres' }), plate([[50, 'glow', 'féculents'], [30, 'ok', 'légumes'], [20, 'heat', 'viande']], 'équilibré ?'), K.bars([[10, 10, '10 g'], [10, 1, '1 g : 38 kJ', 'heat']], { labelText: 'Lipides' })] };
+    })(); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '3ac-nutrition',
     objectif: {
       fr: 'Composer une ration alimentaire équilibrée à partir des groupes d\'aliments et connaître les risques d\'une alimentation déséquilibrée.',

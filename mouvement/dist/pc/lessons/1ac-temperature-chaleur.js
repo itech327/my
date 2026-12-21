@@ -30,6 +30,11 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return ({
+      prep: [P.thermo(25, { lab: '25 °C' }), G.svg(320, 120, G.rect(30, 30, 100, 60, { rx: 8, fill: 'heat', op: 0.5, w: 2 }) + G.text(80, 66, 'chaud', { size: 13, bold: true }) + G.rect(190, 30, 100, 60, { rx: 8, fill: 'blue', op: 0.35, w: 2 }) + G.text(240, 66, 'froid', { size: 13, bold: true }) + G.arrow(140, 60, 180, 60, { c: 'soft', w: 2.4 }) + G.text(160, 110, '?', { size: 14, bold: true }), { label: 'Dans quel sens ?' }), P.thermo(100, { lab: '100 °C' })],
+      seul: [P.thermo(37, { lab: '?' }), G.svg(320, 120, G.rect(30, 30, 100, 60, { rx: 8, fill: 'heat', op: 0.5, w: 2 }) + G.text(80, 66, 'chaud', { size: 13, bold: true }) + G.rect(190, 30, 100, 60, { rx: 8, fill: 'blue', op: 0.35, w: 2 }) + G.text(240, 66, 'froid', { size: 13, bold: true }) + G.text(160, 66, '?', { size: 16, bold: true }), { label: 'La chaleur passe' }),
+        G.svg(320, 196, P.beaker(0.4, { x: 20, w: 80, body: 1, c: 'heat', lab: '60 °C' }) + P.beaker(0.4, { x: 120, w: 80, body: 1, lab: '20 °C' }) + P.beaker(0.8, { x: 220, w: 80, body: 1, c: 'glow', lab: '?' }), { label: 'Mélanger' }), P.thermo(12, { lo: -10, hi: 20, step: 5, lab: '−5 → 12 °C' })]
+    }); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '1ac-temperature-chaleur',
     objectif: {
       fr: 'Distinguer température (mesurée au thermomètre, en °C) et chaleur (énergie transférée du chaud vers le froid), et prévoir l\'équilibre thermique.',

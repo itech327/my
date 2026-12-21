@@ -35,6 +35,12 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
+      var lungs = function (lab, o) { o = o || {}; var dy = o.inspire ? 12 : 0; return G.svg(320, 190, G.line(160, 10, 160, 60, { w: 6, c: 'soft' }) + '<path d="M155 60 Q90 50 85 120 Q90 150 150 ' + (140 + dy) + 'Z" fill="var(--heat)" fill-opacity=".35" stroke="var(--ink)" stroke-width="2"/><path d="M165 60 Q230 50 235 120 Q230 150 170 ' + (140 + dy) + 'Z" fill="var(--heat)" fill-opacity=".35" stroke="var(--ink)" stroke-width="2"/>' + '<path d="M70 ' + (155 + dy) + ' Q160 ' + (130 + dy * 2) + ' 250 ' + (155 + dy) + '" fill="none" stroke="var(--blue)" stroke-width="4"/>' + G.text(270, 175, lab, { size: 12, bold: true, anchor: 'end' }), { label: 'Les poumons et le diaphragme' }); };
+      var alv = function (lab) { return G.svg(320, 160, G.circle(130, 80, 50, { fill: 'card', w: 2 }) + G.arc(130, 80, 56, -60, 60, { open: 1, c: 'heat', w: 8, op: 0.6 }) + G.arrow(150, 60, 200, 60, { c: 'blue', w: 2, head: 6 }) + G.text(206, 64, 'O₂', { size: 12, bold: true, anchor: 'start' }) + G.arrow(200, 100, 150, 100, { c: 'soft', w: 2, head: 6 }) + G.text(206, 104, 'CO₂', { size: 12, bold: true, anchor: 'start' }) + G.text(160, 152, lab, { size: 12, bold: true }), { label: 'Une alvéole et un capillaire' }); };
+      return { prep: [lungs('nez ou bouche'), K.bars([[100, 21, 'air inspiré : O₂'], [100, 16, 'air expiré : O₂', 'heat']]), G.svg(320, 150, G.circle(160, 75, 50, { fill: 'card', w: 2 }) + [0, 90, 180, 270].map(function (a) { return G.arrow.apply(null, G.at(160, 75, a, 54).concat(G.at(160, 75, a, 110)).concat([{ c: 'heat', w: 2.2, head: 6 }])); }).join(''), { label: 'Le sang va partout' })],
+        seul: [lungs('inspiration : le diaphragme ?', { inspire: 1 }), alv('échanges : où ?'), K.bars([[10, 1, '1 min : 15'], [10, 10, '10 min : ?', 'heat']]), alv('paroi très fine : pourquoi ?')] };
+    })(); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '3ac-respiration-homme',
     objectif: {
       fr: 'Décrire le trajet de l\'air, les mouvements respiratoires et les échanges gazeux au niveau des alvéoles.',

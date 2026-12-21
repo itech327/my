@@ -1,0 +1,5 @@
+(function () {
+      var chain = function (items, o) { o = o || {}; var n = items.length, w = (300 - (n - 1) * 18) / n, s = ''; items.forEach(function (t, i) { var x = 10 + i * (w + 18); s += G.rect(x, 50, w, 40, { rx: 8, fill: i === o.hl ? 'blue' : i === 0 ? 'ok' : 'card', op: i === o.hl || i === 0 ? 0.4 : 1, w: 2, fx: o.cross === i ? 'blink' : null }) + G.text(x + w / 2, 75, t, { size: 12, bold: true }); if (i < n - 1) s += G.arrow(x + w + 2, 70, x + w + 16, 70, { c: 'heat', w: 2.2, head: 6 }); if (o.cross === i) s += G.line(x + 6, 54, x + w - 6, 86, { c: 'bad', w: 3 }); }); return G.svg(320, 130, s + (o.lab ? G.text(160, 116, o.lab, { size: 12, bold: true }) : ''), { label: 'Une chaîne alimentaire' }); };
+      return { prep: [chain(['plante', '?'], { lab: 'la plante fabrique sa matière' }), chain(['herbe', 'lézard ?']), chain(['criquet', 'lézard', 'faucon'])],
+        seul: [chain(['?', 'criquet', 'lézard']), chain(['herbe', 'criquet'], { lab: 'la flèche : « est mangé par »' }), chain(['herbe', 'criquet', 'lézard', 'faucon'], { lab: 'consommateurs ?' }), chain(['herbe', 'criquet', 'lézard', 'faucon'], { cross: 1, lab: 'lézards : ?' })] };
+    })()

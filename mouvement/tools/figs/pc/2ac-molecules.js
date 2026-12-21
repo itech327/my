@@ -1,0 +1,6 @@
+(function () {
+      var at = function (x, y, e, r) { var col = { C: 'ink', O: 'heat', H: 'card', N: 'blue' }[e]; return G.circle(x, y, r || (e === 'H' ? 10 : 15), { fill: col, op: e === 'C' ? 0.8 : 0.6, w: 1.6 }) + G.text(x, y + 4, e, { size: 11, bold: true, c: e === 'C' ? 'soft' : 'ink' }); };
+      var o2 = function (x, y) { return at(x - 11, y, 'O') + at(x + 11, y, 'O'); }, h2o = function (x, y) { return at(x, y, 'O') + at(x - 17, y + 13, 'H') + at(x + 17, y + 13, 'H'); };
+      return { prep: [G.svg(320, 110, o2(100, 55) + o2(220, 55), { label: 'Des molécules de dioxygène' }), G.svg(320, 110, G.circle(160, 55, 3, { fill: 'ink', c: 'none' }) + G.text(160, 90, 'trop petit pour l’œil ?', { size: 12, bold: true }), { label: 'Un atome' }), G.svg(320, 120, h2o(80, 50) + h2o(160, 60) + h2o(240, 50), { label: 'Des molécules d’eau' })],
+        seul: [G.svg(320, 120, at(160, 60, 'C') + at(130, 40, 'H') + at(190, 40, 'H') + at(130, 82, 'H') + at(190, 82, 'H'), { label: 'Une molécule de méthane CH₄' }), G.svg(320, 100, at(148, 50, 'N') + at(172, 50, 'N'), { label: 'N₂' }), G.svg(320, 110, o2(80, 55) + h2o(160, 50) + at(240, 55, 'C'), { label: 'Lequel est composé ?' }), G.svg(320, 120, [0, 1, 2, 3, 4].map(function (i) { return h2o(40 + i * 60, 50); }).join(''), { label: '5 molécules d’eau' })] };
+    })()

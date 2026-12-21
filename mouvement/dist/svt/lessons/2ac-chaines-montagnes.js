@@ -60,6 +60,12 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
+      var sub = function (lab, o) { o = o || {}; var s = G.poly([[0, 80], [170, 80], [170, 110], [0, 110]], { fill: 'blue', op: 0.35, w: 1.6 }) + G.poly([[170, 80], [320, 60], [320, 110], [190, 110]], { fill: 'heat', op: 0.4, w: 1.6 }) + G.poly([[150, 110], [170, 110], [230, 170], [205, 170]], { fill: 'blue', op: 0.35, w: 1.6 }) + G.arrow(40, 95, 120, 95, { c: 'ink', w: 2.4 });
+        if (o.volc) s += G.poly([[230, 62], [250, 40], [270, 58]], { fill: 'heat', op: 0.7, w: 1.4 }); return G.svg(320, 180, s + G.text(160, 30, lab, { size: 12, bold: true }), { label: 'Une plaque plonge sous une autre' }); };
+      return { prep: [G.svg(320, 120, G.rect(10, 50, 140, 40, { fill: 'blue', op: 0.35, w: 1.6 }) + G.rect(170, 50, 140, 40, { fill: 'heat', op: 0.4, w: 1.6 }) + G.arrow(60, 40, 130, 40, { c: 'ink', w: 2.4 }) + G.arrow(260, 40, 190, 40, { c: 'ink', w: 2.4 }), { label: 'Deux plaques qui se rapprochent' }), sub('océanique : plus légère ?'), G.svg(320, 140, '<path d="M20 110 Q60 40 100 110 Q140 40 180 110 Q220 40 260 110 Q290 60 310 110" fill="none" stroke="var(--ink)" stroke-width="3"/>' + G.arrow(10, 70, 40, 70, { c: 'heat', w: 2.4 }) + G.arrow(310, 70, 280, 70, { c: 'heat', w: 2.4 }), { label: 'Des plis : compression' })],
+        seul: [sub('?'), sub('fosse et volcans : ?', { volc: 1 }), K.bars([[10, 1, '1 an : 4 cm'], [10, 10, '2 Ma : ? km', 'heat']]), G.svg(320, 150, G.poly([[60, 140], [160, 30], [260, 140]], { fill: 'soft', op: 0.4, w: 2 }) + G.circle(160, 50, 8, { c: 'heat', w: 2 }) + G.text(190, 50, 'fossile marin', { size: 12, bold: true, anchor: 'start' }), { label: 'Un fossile marin au sommet' })] };
+    })(); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '2ac-chaines-montagnes',
     objectif: {
       fr: 'Distinguer une chaîne de subduction et une chaîne de collision, et expliquer leur formation par le rapprochement des plaques.',

@@ -1,0 +1,5 @@
+(function () {
+      var tube = function (lab, bub, col) { var s = G.rect(130, 20, 60, 140, { rx: 28, fill: 'none', w: 2.2 }) + G.rect(132, 70, 56, 88, { rx: 26, fill: col || 'blue', op: 0.3, c: 'none' }) + G.rect(145, 130, 30, 20, { fill: 'soft', op: 0.8, w: 1.4 }); if (bub) for (var i = 0; i < 6; i++) s += G.circle(148 + (i * 9) % 24, 120 - i * 8, 3.5, { c: 'ink', w: 1.2, fx: 'float' }); return G.svg(320, 180, s + G.text(160, 176, lab, { size: 12, bold: true }), { label: 'Un tube à essai' }); };
+      return { prep: [tube('acide chlorhydrique', false), tube('soude : acide ?', false, 'ok'), tube('des bulles', true)],
+        seul: [tube('quel métal ne réagit pas ?', false), tube('soude + métal ?', true, 'ok'), G.svg(320, 150, tube('', true).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '<path d="M240 40 Q255 60 245 80 L235 80 Q225 60 240 40Z" fill="var(--glow)" fill-opacity=".8"/>' + G.text(240, 100, 'pop !', { size: 13, bold: true }), { label: 'Un gaz qui détone' }).replace('viewBox="0 0 320 150"', 'viewBox="0 0 320 180"'), K.chips(['Fe', '+', { t: '? H⁺', c: 'glow' }, '→', 'Fe²⁺', '+', 'H₂'])] };
+    })()

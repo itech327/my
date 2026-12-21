@@ -1,0 +1,7 @@
+(function () {
+      var three = G.svg(320, 196, P.particles('solide', { x: 10, w: 90, body: 1 }) + P.particles('liquide', { x: 115, w: 90, body: 1 }) + P.particles('gaz', { x: 220, w: 90, body: 1 }), { label: 'Solide, liquide, gaz' });
+      var cycle = G.svg(320, 190, G.circle(270, 40, 22, { fill: 'glow', op: 0.8, c: 'none', fx: 'pulse' }) + G.rect(10, 140, 200, 40, { fill: 'blue', op: 0.35, c: 'none' }) + G.text(110, 166, 'mer', { size: 12, bold: true }) + G.poly([[210, 180], [260, 110], [310, 180]], { fill: 'heat', op: 0.3, w: 1.6 }) +
+        G.arrow(80, 135, 80, 60, { c: 'blue', w: 2.4 }) + G.rect(100, 30, 90, 30, { rx: 15, fill: 'card', w: 2 }) + G.arrow(190, 50, 240, 90, { c: 'blue', w: 2.4 }) + G.arrow(255, 150, 200, 165, { c: 'blue', w: 2.4 }), { label: 'Le cycle de l’eau' });
+      return { prep: [three, cycle.replace('Le cycle de l’eau', 'De la vapeur dans l’air'), G.svg(320, 170, P.particles('solide', { x: 40, w: 90, body: 1, lab: 'glace' }) + G.arrow(140, 95, 180, 95, { c: 'heat', w: 2.6 }) + P.particles('liquide', { x: 190, w: 90, body: 1, lab: 'eau' }), { label: 'Chauffer la glace' }).replace('viewBox="0 0 320 170"', 'viewBox="0 0 320 196"')],
+        seul: [G.svg(320, 196, P.particles('liquide', { x: 40, w: 90, body: 1, lab: 'liquide' }) + G.arrow(140, 95, 180, 95, { c: 'heat', w: 2.6 }) + P.particles('gaz', { x: 190, w: 90, body: 1, lab: '?' }), { label: 'L’évaporation' }), cycle, cycle, K.bars([[100, 97, 'salée'], [100, 3, 'douce', 'heat']], { labelText: '100 bouteilles' })] };
+    })()

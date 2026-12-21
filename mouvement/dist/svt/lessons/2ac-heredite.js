@@ -13,6 +13,12 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
+      var cell = function (o) { o = o || {}; var s = '<ellipse cx="160" cy="80" rx="120" ry="64" fill="var(--card)" stroke="var(--ink)" stroke-width="2.2"/>' + G.circle(160, 80, 34, { fill: 'blue', op: 0.3, w: 2 }); if (o.chr) for (var i = 0; i < o.chr; i++) s += G.rect(136 + (i % 6) * 8, 64 + Math.floor(i / 6) * 16, 4, 12, { rx: 2, fill: 'heat', c: 'none' }); return G.svg(320, 170, s + (o.lab ? G.text(160, 162, o.lab, { size: 12, bold: true }) : ''), { label: 'Une cellule' }); };
+      var gam = function (a, b, lab) { return G.svg(320, 150, G.circle(80, 70, 30, { fill: 'card', w: 2 }) + G.text(80, 76, a, { size: 14, bold: true }) + G.circle(240, 70, 16, { fill: 'card', w: 2 }) + G.line(256, 70, 300, 70, { w: 2 }) + G.text(240, 76, b, { size: 12, bold: true }) + G.text(160, 140, lab, { size: 12, bold: true }), { label: 'Ovule et spermatozoïde' }); };
+      return { prep: [cell({ lab: 'noyau ?' }), gam('ovule', '', 'le spermatozoïde vient de ?'), gam('', '', 'fécondation → ?')],
+        seul: [cell({ chr: 12, lab: 'portés par ?' }), cell({ chr: 12, lab: 'combien de paires ?' }), gam('X', 'Y', 'cellule-œuf XY : ?'), gam('X', 'X ou Y', 'chance d’une fille ?')] };
+    })(); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '2ac-heredite',
     objectif: {
       fr: 'Savoir que les caractères héréditaires sont portés par les chromosomes, et expliquer la transmission des chromosomes et la détermination du sexe.',

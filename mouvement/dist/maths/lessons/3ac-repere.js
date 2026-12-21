@@ -24,6 +24,11 @@
   function dist(A, B) { return Math.sqrt(Math.pow(B[0] - A[0], 2) + Math.pow(B[1] - A[1], 2)); }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K) { return ({
+      prep: [K.plane(-1, 5, -1, 6, { pts: [{ x: 3, y: 5, t: 'A(3 ; 5)' }], segs: [[[3, 0], [3, 5], { dash: 1, c: 'soft' }]] }), K.rtri(4, 3, { la: 'a', lb: 'b', lc: 'c', squares: 0 }), K.plane(-1, 7, -1, 5, { pts: [{ x: 1, y: 1, t: 'A' }, { x: 5, y: 3, t: 'B' }, { x: 3, y: 2, t: 'I', c: 'glow' }], segs: [[[1, 1], [5, 3]]] })],
+      seul: [K.plane(-4, 1, -1, 8, { pts: [{ x: -3, y: 7, t: 'P' }], segs: [[[0, 7], [-3, 7], { dash: 1, c: 'soft' }]] }), K.plane(0, 7, 0, 9, { pts: [{ x: 2, y: 4, t: 'A' }, { x: 6, y: 8, t: 'B' }, { x: 4, y: 6, t: '?', c: 'glow' }], segs: [[[2, 4], [6, 8]]] }),
+        K.plane(-1, 4, -1, 5, { pts: [{ x: 0, y: 0, t: 'A' }, { x: 3, y: 4, t: 'B' }], segs: [[[0, 0], [3, 4], { c: 'heat' }], [[0, 0], [3, 0], { dash: 1 }], [[3, 0], [3, 4], { dash: 1 }]] }), K.plane(0, 14, 0, 8, { pts: [{ x: 1, y: 2, t: 'A' }, { x: 13, y: 7, t: 'B' }], segs: [[[1, 2], [13, 7], { c: 'heat' }], [[1, 2], [13, 2], { dash: 1 }], [[13, 2], [13, 7], { dash: 1 }]] })]
+    }); })(window.MVFIG.G, window.MVFIG.K), /* FIGS:END */
     id: '3ac-repere',
     objectif: {
       fr: 'Lire les coordonnées d\'un point, calculer les coordonnées du milieu d\'un segment et la distance entre deux points dans un repère orthonormé.',

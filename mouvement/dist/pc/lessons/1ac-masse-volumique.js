@@ -24,7 +24,7 @@
   }
 
   MV.lesson({
-    /* FIGS:BEGIN */ figs: (function () {
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
       /* graduated cylinder holding v mL out of max */
       var eprouvette = function (v, max, o) { o = o || {}; var x = 190, w = 60, top = 20, bot = 180, h = (bot - top) * v / max, s = '';
         s += G.rect(x, bot - h, w, h, { fill: 'blue', op: 0.35, c: 'none' }) + G.line(x, top, x, bot, { w: 2.2 }) + G.line(x + w, top, x + w, bot, { w: 2.2 }) + G.line(x - 10, bot, x + w + 10, bot, { w: 2.6 });
@@ -42,7 +42,7 @@
           G.svg(320, 190, G.rect(120, 40, 80, 140, { rx: 14, fill: 'blue', op: 0.3, w: 2.2 }) + G.rect(145, 20, 30, 20, { rx: 3, fill: 'line', w: 1.6 }) + G.text(160, 116, '2 L', { size: 18, bold: true }) + G.text(250, 110, 'm = ? g', { size: 14, bold: true }), { label: 'Une bouteille de 2 L d’eau' }),
           water(G.rect(130, 62, 60, 28, { rx: 8, fill: 'heat', op: 0.7, w: 1.6, fx: 'float' }), 'liège : 0,24 g/cm³ ; eau : 1 g/cm³')]
       };
-    })(), /* FIGS:END */
+    })(); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '1ac-masse-volumique',
     objectif: {
       fr: 'Mesurer un volume et une masse, puis calculer une masse volumique ρ = m / V.',

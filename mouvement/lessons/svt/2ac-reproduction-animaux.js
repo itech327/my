@@ -23,6 +23,12 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
+      var egg = function (lab, chick) { return G.svg(320, 150, '<ellipse cx="160" cy="75" rx="45" ry="58" fill="var(--card)" stroke="var(--ink)" stroke-width="2.2"/>' + (chick ? G.circle(160, 85, 22, { fill: 'glow', op: 0.6, w: 1.4 }) : '') + G.text(160, 146, lab, { size: 12, bold: true }), { label: 'Un œuf' }); };
+      var gam = function (lab) { return G.svg(320, 140, G.circle(90, 70, 30, { fill: 'card', w: 2 }) + G.circle(230, 70, 12, { fill: 'card', w: 2 }) + G.line(242, 70, 290, 70, { w: 2 }) + G.arrow(212, 70, 128, 70, { c: 'heat', w: 2, dash: 1 }) + G.text(160, 130, lab, { size: 12, bold: true }), { label: 'Gamètes' }); };
+      return { prep: [G.svg(320, 100, G.text(110, 60, '♂', { size: 40, bold: true }) + G.text(210, 60, '♀', { size: 40, bold: true }), { label: 'Mâle et femelle' }), egg('tous pondent-ils ?'), egg('un poussin', true)],
+        seul: [gam('gamètes mâles : ?'), gam('fécondation : ?'), egg('pond des œufs : ?'), G.svg(320, 150, '<ellipse cx="70" cy="80" rx="22" ry="15" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>' + G.poly([[90, 80], [104, 72], [118, 86], [132, 76]], { open: 1, w: 2 }) + G.text(80, 130, 'branchies', { size: 12, bold: true }) + G.arrow(150, 80, 190, 80, { c: 'soft' }) + G.circle(250, 80, 30, { fill: 'card', w: 2 }) + G.text(250, 130, 'poumons', { size: 12, bold: true }), { label: 'Métamorphose' })] };
+    })(); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '2ac-reproduction-animaux',
     objectif: {
       fr: 'Décrire la reproduction sexuée des animaux : gamètes, fécondation interne ou externe, développement direct ou avec métamorphose.',

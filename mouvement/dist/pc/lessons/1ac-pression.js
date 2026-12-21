@@ -24,6 +24,11 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return ({
+      prep: [G.svg(320, 180, G.circle(160, 85, 70, { fill: 'card', w: 2.2 }) + P.particles('gaz', { x: 105, w: 110, body: 1, lab: false, nobox: 1 }), { label: 'Un ballon d’air' }), G.svg(320, 170, G.circle(160, 85, 60, { fill: 'card', w: 2.2 }) + [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { return G.arrow.apply(null, G.at(160, 85, a, 100).concat(G.at(160, 85, a, 64)).concat([{ c: 'heat', w: 2, head: 6 }])); }).join(''), { label: 'L’air pousse de tous côtés' }),
+        G.svg(320, 190, G.poly([[20, 180], [160, 40], [300, 180]], { fill: 'card', w: 2 }) + [0, 1, 2, 3, 4, 5].map(function (i) { return G.circle(40 + i * 45, 30 + (i % 2) * 12, 5, { fill: 'blue', op: 0.7, c: 'none' }); }).join('') + [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return G.circle(40 + i * 33, 160 + (i % 2) * 8, 5, { fill: 'blue', op: 0.7, c: 'none' }); }).join(''), { label: 'L’air en altitude et au niveau de la mer' })],
+      seul: [P.gauge(1.2, 0, 2, 'bar', { lab: '?' }), P.gauge(1013, 0, 2000, 'hPa', { lab: '? hPa' }), G.svg(320, 190, G.poly([[20, 180], [160, 40], [300, 180]], { fill: 'card', w: 2 }) + G.text(160, 30, 'pression ?', { size: 13, bold: true }) + G.text(160, 176, '1 013 hPa', { size: 12, bold: true }), { label: 'Monter en altitude' }), K.bars([[1013, 1013, 'mer'], [1013, 740, 'Oukaïm.', 'heat']], { labelText: '1 013 hPa et 740 hPa' })]
+    }); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '1ac-pression',
     objectif: {
       fr: 'Savoir qu\'un gaz exerce une pression, la mesurer avec un manomètre, et connaître la pression atmosphérique et ses variations avec l\'altitude.',

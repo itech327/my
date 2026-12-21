@@ -1,0 +1,5 @@
+(function () {
+      var scene = function (lab, o) { o = o || {}; var s = G.rect(0, 130, 320, 40, { fill: 'heat', op: 0.3, c: 'none' }) + G.circle(280, 30, 18, { fill: 'glow', op: 0.85, c: 'none' }) + (o.cut ? '' : [60, 110, 160].map(function (x) { return G.poly([[x - 22, 120], [x, 50], [x + 22, 120]], { fill: 'ok', op: 0.6, w: 1.4 }) + G.rect(x - 4, 120, 8, 12, { fill: 'heat', c: 'none' }); }).join('')) + G.poly([[220, 132], [235, 115], [255, 118], [262, 132]], { fill: 'soft', op: 0.7, w: 1.4 }) + (lab ? G.text(160, 162, lab, { size: 12, bold: true }) : ''); return G.svg(320, 170, s + (o.extra || ''), { label: 'Un milieu naturel' }); };
+      return { prep: [scene('pierre : vivante ?'), scene('lumière'), scene('ombre et soleil', { extra: G.rect(30, 50, 80, 80, { fill: 'ink', op: 0.15, c: 'none' }) })],
+        seul: [scene('facteur physique ?'), scene('écosystème = ?'), scene('200 lux ou 40 000 lux : mousses ?', { extra: G.rect(30, 50, 80, 80, { fill: 'ink', op: 0.15, c: 'none' }) }), scene('sol sans arbres ?', { cut: 1 })] };
+    })()

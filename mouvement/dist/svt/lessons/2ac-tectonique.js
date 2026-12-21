@@ -46,6 +46,11 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
+      var plates = G.svg(320, 170, G.circle(160, 85, 75, { fill: 'blue', op: 0.25, w: 2 }) + '<path d="M90 40 Q140 90 110 150 M170 12 Q190 80 230 150 M85 90 Q160 100 235 70" fill="none" stroke="var(--heat)" stroke-width="2.4"/>', { label: 'La Terre découpée en plaques' });
+      return { prep: [G.svg(320, 140, '<path d="M60 90 Q100 40 140 70 Q180 100 200 70 L210 110 L60 110Z" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>' + G.circle(140, 90, 12, { c: 'heat', w: 2 }) + G.text(160, 130, 'un fossile', { size: 12, bold: true }), { label: 'Un fossile' }), plates, G.svg(320, 120, G.poly([[20, 70], [60, 50], [100, 80], [140, 50], [180, 80], [220, 50], [260, 80], [300, 60]], { open: 1, c: 'heat', w: 3, fx: 'blink' }), { label: 'Des secousses' })],
+        seul: [plates, G.svg(320, 120, G.rect(10, 50, 140, 40, { fill: 'blue', op: 0.35, w: 1.6 }) + G.rect(170, 50, 140, 40, { fill: 'heat', op: 0.4, w: 1.6 }) + G.arrow(60, 40, 130, 40, { c: 'ink', w: 2.4 }) + G.arrow(260, 40, 190, 40, { c: 'ink', w: 2.4 }) + G.text(160, 110, '?', { size: 15, bold: true }), { label: 'Deux plaques qui se rapprochent' }), K.bars([[10, 1, '1 an : 2 cm'], [10, 10, '1 Ma : ? km', 'heat']]), G.svg(320, 150, G.poly([[40, 140], [160, 40], [280, 140]], { fill: 'soft', op: 0.4, w: 2 }) + G.circle(160, 70, 8, { c: 'heat', w: 2 }) + G.text(190, 70, 'fossile marin', { size: 12, bold: true, anchor: 'start' }), { label: 'Un fossile marin dans l’Atlas' })] };
+    })(); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '2ac-tectonique',
     objectif: {
       fr: 'Savoir que la surface de la Terre est formée de plaques qui bougent, et relier leurs mouvements aux montagnes et aux séismes.',

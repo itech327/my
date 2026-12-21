@@ -41,6 +41,12 @@
   function type(v) { return v < 0.35 ? 'effusive' : v < 0.65 ? 'mixte' : 'explosive'; }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
+      var volc = function (lab, o) { o = o || {}; var s = G.poly([[30, 160], [140, 50], [180, 50], [290, 160]], { fill: 'soft', op: 0.4, w: 2 }) + G.rect(152, 50, 16, 110, { fill: 'heat', op: 0.75, c: 'none' }) + G.rect(110, 150, 100, 20, { rx: 10, fill: 'heat', op: 0.6, c: 'none' });
+        if (o.explo) s += [0, 1, 2, 3].map(function (i) { return G.circle(130 + i * 20, 30 - (i % 2) * 10, 12, { fill: 'soft', op: 0.6, c: 'none', fx: 'float' }); }).join(''); if (o.flow) s += '<path d="M168 52 Q210 80 230 120" fill="none" stroke="var(--heat)" stroke-width="7" stroke-opacity=".8"/>'; return G.svg(320, 180, s + G.text(240, 30, lab, { size: 12, bold: true }), { label: 'Un volcan' }); };
+      return { prep: [G.svg(320, 150, P.beaker(0.5, { body: 1, x: 40, w: 90, c: 'glow', lab: 'miel' }) + P.beaker(0.5, { body: 1, x: 190, w: 90, lab: 'eau' }), { label: 'Miel et eau' }).replace('viewBox="0 0 320 150"', 'viewBox="0 0 320 196"'), G.svg(320, 180, G.rect(130, 40, 60, 130, { rx: 14, fill: 'blue', op: 0.25, w: 2 }) + [0, 1, 2, 3, 4].map(function (i) { return G.circle(150 + (i * 9) % 22, 150 - i * 20, 4, { c: 'ink', w: 1.2, fx: 'float' }); }).join(''), { label: 'Une boisson gazeuse' }), volc('tous actifs au Maroc ?')],
+        seul: [volc('conduit : ?'), volc('lave fluide : éruption ?', { flow: 1 }), P.thermo(700, { lo: 0, hi: 1200, step: 300, lab: '1 150 → 700 °C' }), volc('lave visqueuse : danger ?', { explo: 1 })] };
+    })(); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '2ac-volcans',
     objectif: {
       fr: 'Décrire un volcan, et relier le type d\'éruption, effusive ou explosive, à la viscosité de la lave et à ses gaz.',

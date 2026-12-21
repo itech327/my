@@ -76,7 +76,7 @@ const K = (() => {
       const s = G.poly([[cx - 16, H - 8], [cx + 16, H - 8], [cx, py + 4]], { fill: 'line', c: 'soft' }) + G.seg(A, B, { w: 4 }) + G.dot([cx, py], { r: 5 }) + pan(A, left) + pan(B, right) + (o.over || '');
       return G.svg(W, H, s, { label: o.label || 'Balance', small: o.small }); },
     /* fraction bar: parts equal parts, the first k filled; several bars stacked with rows: [[parts, k, label], ...] */
-    bars(rows, o = {}) { const W = o.w || 320, h = 30, gap = 18, x0 = o.label === false ? 10 : 60, w = W - x0 - 12; let s = '';
+    bars(rows, o = {}) { const W = o.w || 320, h = 30, gap = 18, x0 = o.label === false ? 10 : Math.max(60, Math.max(...rows.map(r => String(r[2] ?? '').length)) * 8.6 + 16), w = W - x0 - 12; let s = '';
       rows.forEach(([p, k, lab, c], i) => { const y = 12 + i * (h + gap); if (lab != null) s += G.text(x0 - 10, y + h / 2 + 6, lab, { size: 15, bold: true, anchor: 'end' });
         if (p > 40) { s += G.rect(x0, y, w, h, { fill: 'card', c: 'ink', w: 1.4 }) + G.rect(x0, y, w * k / p, h, { fill: c || 'blue', op: 0.75, c: 'ink', w: 1.4 }); return; }
         for (let j = 0; j < p; j++) s += G.rect(x0 + j * w / p, y, w / p, h, { fill: j < k ? (c || 'blue') : 'card', op: j < k ? 0.75 : 1, c: 'ink', w: 1.4 }); });
@@ -159,4 +159,72 @@ const K = (() => {
   };
   return K;
 })();
-window.G = G; window.K = K;
+
+/* P · physique-chimie : circuits, verrerie, particules, thermomètre, lumière, signaux */
+const P = (() => {
+  const n = K.n, bg = 'card';
+  /* a component centred at (x, y), horizontal (v = vertical) */
+  const comp = (t, x, y, o = {}) => { const v = o.v, R = (dx, dy) => v ? [x - dy, y + dx] : [x + dx, y + dy]; let s = '';
+    const cover = (w, h) => G.rect(x - (v ? h : w) / 2, y - (v ? w : h) / 2, v ? h : w, v ? w : h, { fill: 'bg', c: 'none' }).replace('var(--ink)', 'var(--bg)').replace('fill="var(--ink)"', 'fill="var(--bg)"');
+    const ln = (a, b, c, d, op = {}) => G.seg(R(a, b), R(c, d), { w: 2.4, ...op });
+    if (t === 'pile') { s += cover(26, 40) + ln(-5, -16, -5, 16, { w: 3 }) + ln(5, -9, 5, 9, { w: 5 }) + G.text(...R(-14, -14), o.flip ? '−' : '+', { size: 13, bold: true }) + G.text(...R(14, -14), o.flip ? '+' : '−', { size: 13, bold: true }); }
+    else if (t === 'lampe') { s += G.circle(x, y, 13, { fill: o.on ? 'glow' : 'card', op: 1, w: 2.2, fx: o.on ? 'pulse' : null }) + ln(-9, -9, 9, 9, { w: 1.8 }) + ln(-9, 9, 9, -9, { w: 1.8 }); }
+    else if (t === 'inter') { s += cover(34, 20) + G.dot(R(-14, 0), { r: 3 }) + G.dot(R(14, 0), { r: 3 }) + (o.closed ? ln(-14, 0, 14, 0) : ln(-14, 0, 10, -14)); }
+    else if (t === 'A' || t === 'V' || t === 'M') { s += G.circle(x, y, 13, { fill: 'card', w: 2.2 }) + G.text(x, y + 5, t, { size: 14, bold: true }); }
+    else if (t === 'diode') { const d = o.flip ? -1 : 1; s += G.poly([R(-8 * d, -9), R(-8 * d, 9), R(8 * d, 0)], { fill: 'card', w: 2.2 }) + ln(8 * d, -9, 8 * d, 9, { w: 2.6 }); }
+    else if (t === 'R') { s += G.rect(...(v ? [x - 8, y - 18, 16, 36] : [x - 18, y - 8, 36, 16]), { fill: 'card', w: 2.2 }); }
+    else if (t === 'fus') { s += G.rect(...(v ? [x - 6, y - 16, 12, 32] : [x - 16, y - 6, 32, 12]), { fill: 'card', w: 2 }) + ln(-16, 0, 16, 0, { w: 1.4 }); }
+    if (o.lab) s += G.text(...R(0, -22), o.lab, { size: 12, bold: true });
+    return s; };
+  const P = { comp,
+    /* series loop: top = list of [type, opts]; the battery sits on the left side; arrows = show current direction */
+    loop(top, o = {}) { const x0 = 40, x1 = 280, y0 = 50, y1 = 150; let s = G.rect(x0, y0, x1 - x0, y1 - y0, { fill: 'none', w: 2.4 }) + comp('pile', x0, 100, { v: 1, flip: o.flip });
+      const k = top.length; top.forEach(([t, op], i) => { s += comp(t, x0 + (x1 - x0) * (i + 1) / (k + 1), y0, op || {}); });
+      (o.bottom || []).forEach(([t, op], i, a) => { s += comp(t, x0 + (x1 - x0) * (i + 1) / (a.length + 1), y1, op || {}); });
+      if (o.right) s += comp(o.right[0], x1, 100, { v: 1, ...(o.right[1] || {}) });
+      if (o.arrows) s += G.arrow(70, y0 - 12, 110, y0 - 12, { c: 'heat', w: 2, head: 6 }).replace(/x1="70" y1="38" x2="110"/, m => o.flip ? m.replace('70', 'X').replace('110', '70').replace('X', '110') : m);
+      if (o.Vover) { const [i, lab] = o.Vover, xc = x0 + (x1 - x0) * (i + 1) / (k + 1); s += G.line(xc - 24, y0, xc - 24, 18, { w: 1.6 }) + G.line(xc + 24, y0, xc + 24, 18, { w: 1.6 }) + G.line(xc - 24, 18, xc + 24, 18, { w: 1.6 }) + comp('V', xc, 18) + (lab ? G.text(xc + 40, 22, lab, { size: 12, bold: true, anchor: 'start' }) : ''); }
+      return G.svg(320, 176, s + (o.extra || ''), { label: o.label || 'Un circuit en série', small: o.small }); },
+    /* two branches in parallel between x = 110 and 250 */
+    par(b1, b2, o = {}) { let s = G.line(40, 40, 40, 160, { w: 2.4 }) + G.line(40, 40, 110, 40, { w: 2.4 }) + G.line(40, 160, 110, 160, { w: 2.4 }) + comp('pile', 40, 100, { v: 1 });
+      s += G.line(110, 40, 110, 160, { w: 2.4 }) + G.line(280, 40, 280, 160, { w: 2.4 }) + G.line(110, 40, 280, 40, { w: 2.4 }) + G.line(110, 160, 280, 160, { w: 2.4 }) + G.line(110, 100, 280, 100, { w: 2.4 });
+      b1.forEach(([t, op], i) => s += comp(t, 110 + 170 * (i + 1) / (b1.length + 1), 40, op || {})); b2.forEach(([t, op], i) => s += comp(t, 110 + 170 * (i + 1) / (b2.length + 1), 100, op || {}));
+      s += G.dot([110, 40], { r: 4 }) + G.dot([110, 160], { r: 4 }) + G.line(110, 100, 110, 100) + G.dot([110, 100], { r: 4 }) + G.dot([280, 100], { r: 4 }) + (o.main ? comp(o.main[0], 75, 160, o.main[1] || {}) : '');
+      return G.svg(320, 180, s + (o.extra || ''), { label: o.label || 'Un circuit en dérivation' }); },
+    /* a beaker (bécher) with a liquid level 0..1, content: 'eau' | 'boue' | 'huile' | 'sirop' | custom svg */
+    beaker(lvl, o = {}) { const x = o.x ?? 110, w = o.w ?? 100, top = 40, bot = 170, h = (bot - top) * lvl; let s = '';
+      if (o.layers) { let y = bot; o.layers.forEach(([f, c, lab]) => { const hh = (bot - top) * f; s += G.rect(x + 2, y - hh, w - 4, hh, { fill: c, op: 0.45, c: 'none' }) + (lab ? G.text(x + w + 10, y - hh / 2 + 4, lab, { size: 12, bold: true, anchor: 'start' }) : ''); y -= hh; }); }
+      else s += G.rect(x + 2, bot - h, w - 4, h, { fill: o.c || 'blue', op: 0.35, c: 'none' });
+      if (o.grains) for (let i = 0; i < o.grains; i++) s += G.circle(x + 12 + (i * 37) % (w - 24), bot - 8 - (i * 23) % Math.max(10, h - 14), 2.6, { fill: o.gc || 'ink', c: 'none' });
+      s += `<path d="M${x} ${top - 6} L${x} ${bot} L${x + w} ${bot} L${x + w} ${top - 6}" fill="none" stroke="var(--ink)" stroke-width="2.4"/>`;
+      if (o.lab) s += G.text(x + w / 2, bot + 20, o.lab, { size: 13, bold: true });
+      return o.body ? s : G.svg(320, 196, s + (o.extra || ''), { label: o.label || 'Un bécher' }); },
+    /* particles in a box: 'solide' (ordered), 'liquide' (packed, disordered), 'gaz' (spread) */
+    particles(state, o = {}) { const x0 = o.x ?? 100, y0 = 30, W = o.w ?? 120, H = 130; let s = o.nobox ? '' : G.rect(x0, y0, W, H, { fill: 'card', w: 2 }), k = 0; const cols = Math.max(3, Math.floor((W - 16) / 19));
+      const pts = state === 'solide' ? [...Array(6)].flatMap((_, i) => [...Array(5)].map((_, j) => [x0 + 14 + i * 19, y0 + H - 14 - j * 19])) : state === 'liquide' ? [...Array(cols * 4)].map((_, i) => { const c = i % cols, r = Math.floor(i / cols); return [x0 + 12 + c * (W - 24) / (cols - 0.5) + (r % 2) * 7 + ((i * 7) % 5), y0 + H - 12 - r * 15 - ((i * 11) % 4)]; }) : [...Array(9)].map((_, i) => [x0 + 18 + (i % 3) * (W - 36) / 2 + ((i * 13) % 11) - 5, y0 + 18 + Math.floor(i / 3) * (H - 36) / 2 + ((i * 17) % 13) - 6]);
+      pts.forEach(p => s += G.circle(p[0], p[1], 7, { fill: 'blue', op: 0.7, w: 1, fx: state === 'gaz' ? 'float' : null }));
+      if (o.lab !== false) s += G.text(x0 + W / 2, y0 + H + 22, o.lab || state, { size: 13, bold: true });
+      return o.body ? s : G.svg(320, 196, s, { label: o.label || 'Les particules : ' + state }); },
+    thermo(t, o = {}) { const lo = o.lo ?? -10, hi = o.hi ?? 110, x = o.x ?? 160, top = 20, bot = 160, Y = v => bot - (v - lo) / (hi - lo) * (bot - top); let s = G.rect(x - 9, top - 6, 18, bot - top + 12, { rx: 9, fill: 'card', w: 2 }) + G.circle(x, bot + 14, 14, { fill: 'heat', op: 0.75, w: 2 }) + G.rect(x - 4, Y(t), 8, bot + 6 - Y(t), { fill: 'heat', op: 0.75, c: 'none' });
+      for (let v = Math.ceil(lo / 10) * 10; v <= hi; v += o.step ?? 20) s += G.line(x + 10, Y(v), x + 18, Y(v), { c: 'soft', w: 1.2 }) + G.text(x + 22, Y(v) + 4, n(v), { size: 11, c: 'soft', anchor: 'start' });
+      if (o.lab) s += G.text(x - 18, Y(t) + 4, o.lab, { size: 13, bold: true, anchor: 'end' });
+      return o.body ? s : G.svg(320, 190, s + (o.extra || ''), { label: o.label || 'Un thermomètre' }); },
+    /* a wave u(t): kind 'sin' | 'const' | 'square', period in px */
+    signal(kind, o = {}) { const W = 320, H = 150, y0 = 80, A = o.A ?? 50, T = o.T ?? 120, pts = []; for (let x = 20; x <= 300; x += 2) { const t = (x - 20) / T * 2 * Math.PI; const v = kind === 'sin' ? Math.sin(t) : kind === 'square' ? (Math.sin(t) >= 0 ? 1 : -1) : 0.7; pts.push([x, y0 - A * v]); }
+      let s = G.line(20, y0, 300, y0, { c: 'soft', w: 1.4 }) + G.line(20, 15, 20, 145, { c: 'soft', w: 1.4 }) + G.poly(pts, { open: 1, c: 'blue', w: 2.8 }) + G.text(304, y0 - 6, 't', { size: 12, c: 'soft', anchor: 'end' }) + G.text(26, 20, 'U', { size: 12, c: 'soft', anchor: 'start' });
+      if (o.period) s += G.line(20, 140, 20 + T, 140, { c: 'heat', w: 2.4 }) + G.text(20 + T / 2, 134, o.period, { size: 13, bold: true });
+      return G.svg(W, H, s + (o.extra || ''), { label: o.label || 'Une tension en fonction du temps' }); },
+    /* light ray hitting a lens: 'conv' | 'div' */
+    lens(kind, o = {}) { const x = 160, s0 = kind === 'conv' ? `<path d="M${x} 30 Q${x + 18} 100 ${x} 170 Q${x - 18} 100 ${x} 30Z" fill="var(--blue)" fill-opacity=".25" stroke="var(--ink)" stroke-width="2"/>` : `<path d="M${x - 12} 30 L${x + 12} 30 Q${x + 2} 100 ${x + 12} 170 L${x - 12} 170 Q${x - 2} 100 ${x - 12} 30Z" fill="var(--blue)" fill-opacity=".25" stroke="var(--ink)" stroke-width="2"/>`;
+      let s = G.line(10, 100, 310, 100, { c: 'soft', w: 1.2, dash: 1 }) + s0; [-40, 0, 40].forEach(dy => { s += G.line(20, 100 + dy, x, 100 + dy, { c: 'glow', w: 2.2 }); s += kind === 'conv' ? G.line(x, 100 + dy, x + 120, 100 - dy * 0.5, { c: 'glow', w: 2.2 }) : G.line(x, 100 + dy, x + 140, 100 + dy * 1.8, { c: 'glow', w: 2.2 }); });
+      if (kind === 'conv') s += G.dot([x + 80, 100], { r: 4, fill: 'heat' }) + G.text(x + 80, 120, o.f || 'F′', { size: 13, bold: true });
+      return G.svg(320, 200, s + (o.extra || ''), { label: o.label || (kind === 'conv' ? 'Lentille convergente' : 'Lentille divergente') }); },
+    /* a gauge (manometer / dial) pointing at value v in [lo, hi] */
+    gauge(v, lo, hi, unit, o = {}) { const cx = 160, cy = 120, R = 80, a = 180 - (v - lo) / (hi - lo) * 180; let s = G.arc(cx, cy, R, 0, 180, { open: 1, w: 3 });
+      for (let i = 0; i <= 4; i++) { const ai = 180 - i * 45, p = G.at(cx, cy, ai, R), q = G.at(cx, cy, ai, R - 10), t = G.at(cx, cy, ai, R + 14); s += G.seg(p, q, { w: 1.6 }) + G.text(t[0], t[1] + 4, n(lo + (hi - lo) * i / 4), { size: 11, c: 'soft' }); }
+      s += G.seg([cx, cy], G.at(cx, cy, a, R - 16), { c: 'heat', w: 3.4 }) + G.dot([cx, cy], { r: 6 }) + G.text(cx, cy + 26, o.lab ?? n(v) + ' ' + unit, { size: 15, bold: true });
+      return G.svg(320, 160, s, { label: o.label || 'Un cadran' }); },
+  };
+  return P;
+})();
+window.G = G; window.K = K; window.MVFIG = { G: G, K: K, P: P }; // les leçons passent par MVFIG : certaines ont leurs propres variables G ou K

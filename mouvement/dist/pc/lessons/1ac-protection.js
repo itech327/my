@@ -22,6 +22,10 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return ({
+      prep: [G.svg(320, 150, G.rect(110, 30, 100, 100, { rx: 14, fill: 'card', w: 2.4 }) + G.circle(140, 80, 9, { fill: 'ink' }) + G.circle(180, 80, 9, { fill: 'ink' }) + G.poly([[230, 40], [250, 40], [242, 70], [254, 70], [232, 110], [238, 78], [226, 78]], { fill: 'heat', c: 'none' }), { label: 'Danger : 220 V' }), G.svg(320, 150, G.rect(110, 30, 100, 100, { rx: 14, fill: 'card', w: 2.4 }) + [0, 1, 2, 3].map(function (i) { return G.circle(130 + i * 20, 140, 4, { fill: 'blue', c: 'none', fx: 'float' }); }).join(''), { label: 'Des mains mouillées' }), P.loop([['R', { lab: 'fil qui chauffe' }]], { extra: G.arc(160, 40, 14, 20, 160, { open: 1, c: 'heat', w: 2, fx: 'float' }) })],
+      seul: [P.loop([['fus', { lab: 'disjoncteur ?' }], ['lampe', { on: true }]]), P.loop([['lampe', { on: false }]], { extra: G.line(100, 50, 100, 150, { c: 'heat', w: 3, fx: 'blink' }) + G.text(110, 110, 'court-circuit ?', { size: 12, bold: true, anchor: 'start' }) }), G.svg(320, 150, G.rect(80, 30, 160, 90, { rx: 8, fill: 'card', w: 2.2 }) + G.line(160, 120, 160, 146, { c: 'ok', w: 3 }) + G.text(200, 140, 'terre', { size: 12, bold: true }), { label: 'Un appareil relié à la terre' }), K.bars([[16, 9, '9 A'], [16, 5, '5 A', 'heat'], [16, 2, '?', 'ok']], { labelText: 'Fusible de 16 A' })]
+    }); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '1ac-protection',
     objectif: {
       fr: 'Connaître les dangers du courant électrique (électrocution, court-circuit, surcharge) et les moyens de protection : fusible, disjoncteur, prise de terre, règles de sécurité.',

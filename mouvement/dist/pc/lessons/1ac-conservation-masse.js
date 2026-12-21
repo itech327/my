@@ -23,6 +23,11 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return ({
+      prep: [P.beaker(0.6, { lab: '250 mL' }), P.beaker(0.7, { extra: G.rect(140, 72, 40, 26, { rx: 4, fill: 'card', w: 2 }) + G.text(160, 90, 'glace', { size: 11, bold: true }) }), K.balance([{ t: 'eau' }, { t: 'sucre', c: 'heat', w: 44 }], [{ t: 'eau sucrée', w: 80 }])],
+      seul: [K.balance([{ t: 'glace', w: 50 }], [{ t: 'eau liquide', w: 80 }]), G.svg(320, 170, P.beaker(0.55, { x: 40, w: 90, body: 1 }) + G.text(85, 186, 'eau', { size: 12, bold: true }) + G.arrow(140, 100, 180, 100, { c: 'soft' }) + P.beaker(0.62, { x: 190, w: 90, c: 'card', body: 1 }) + G.text(235, 186, 'glace : volume ?', { size: 12, bold: true }), { label: 'Solidification' }).replace('viewBox="0 0 320 170"', 'viewBox="0 0 320 196"'),
+        K.balance([{ t: '300 g', w: 50 }, { t: '25 g', c: 'heat', w: 44 }], [{ t: '?', w: 50 }]), G.svg(320, 120, G.rect(30, 40, 60, 60, { fill: 'blue', op: 0.35, w: 2 }) + G.text(60, 76, '1 L', { size: 13, bold: true }) + G.text(60, 118, '→ 1,09 L', { size: 12 }) + G.rect(180, 40, 110, 60, { fill: 'blue', op: 0.35, w: 2 }) + G.text(235, 76, '2 L → ?', { size: 13, bold: true }), { label: 'Eau et glace' })]
+    }); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '1ac-conservation-masse',
     objectif: {
       fr: 'Savoir que la masse se conserve lors d\'un changement d\'état ou d\'une dissolution, alors que le volume peut varier.',

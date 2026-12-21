@@ -29,6 +29,11 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
+      var eye = function (lab, o) { o = o || {}; return G.svg(320, 170, G.circle(200, 85, 65, { fill: 'card', w: 2.2 }) + '<path d="M140 60 Q125 85 140 110" fill="none" stroke="var(--ink)" stroke-width="3"/>' + G.arc(200, 85, 65, -40, 40, { open: 1, c: 'heat', w: 6 }) + G.line(20, 70, 140, 80, { c: 'glow', w: 2 }) + G.line(20, 100, 140, 90, { c: 'glow', w: 2 }) + G.line(140, 80, o.fx || 265, 85, { c: 'glow', w: 2 }) + G.line(140, 90, o.fx || 265, 85, { c: 'glow', w: 2 }) + G.text(285, 60, lab, { size: 12, bold: true, anchor: 'end' }), { label: 'L’œil' }); };
+      return { prep: [P.lens('conv', { label: 'Une loupe' }), P.lens('conv', { extra: G.line(60, 80, 60, 100, { c: 'heat', w: 4 }) + G.text(60, 70, 'objet loin ?', { size: 12, bold: true }) }), eye('rétine ?')],
+        seul: [eye('écran ?'), eye('myope : ?', { fx: 220 }), P.lens('conv', { extra: G.line(200, 86, 200, 100, { c: 'heat', w: 4 }) + G.text(200, 130, 'objet : où ?', { size: 12, bold: true }) }), P.lens('conv', { extra: G.text(200, 190, 'C = 8 δ : f ? cm', { size: 13, bold: true }) })] };
+    })(); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '2ac-loupe-oeil',
     objectif: {
       fr: 'Comprendre le rôle de la loupe, modéliser l\'œil par une lentille convergente et un écran, et expliquer la correction de la myopie et de l\'hypermétropie.',

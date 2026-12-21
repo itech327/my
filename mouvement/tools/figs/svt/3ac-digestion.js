@@ -1,0 +1,7 @@
+(function () {
+      var tube = function (hl, lab) { var parts = [['bouche', 30], ['œsophage', 70], ['estomac', 110], ['intestin grêle', 160], ['gros intestin', 220]], s = ''; parts.forEach(function (p, i) { s += G.rect(20, p[1], 120, 30, { rx: 10, fill: i === hl ? 'blue' : 'card', op: i === hl ? 0.45 : 1, w: 1.8 }) + G.text(80, p[1] + 20, p[0], { size: 11, bold: true }); if (i < parts.length - 1) s += G.arrow(80, p[1] + 30, 80, parts[i + 1][1], { c: 'soft', w: 1.6, head: 5 }); });
+        return G.svg(320, 260, s + G.text(250, 140, lab, { size: 12, bold: true }), { label: 'Le tube digestif' }); };
+      var mol = function (lab) { var s = ''; for (var i = 0; i < 8; i++) s += G.circle(40 + i * 18, 60, 8, { fill: 'glow', op: 0.7, w: 1 }); s += G.arrow(200, 60, 240, 60, { c: 'soft' }); [0, 1, 2].forEach(function (i) { s += G.circle(260 + i * 18, 60, 8, { fill: 'glow', op: 0.7, w: 1 }); }); return G.svg(320, 110, s + G.text(160, 100, lab, { size: 12, bold: true }), { label: 'De grosses molécules aux petites' }); };
+      return { prep: [mol('amidon'), tube(-1, 'transformés en chemin ?'), G.svg(320, 150, G.circle(160, 75, 50, { fill: 'card', w: 2 }) + [0, 90, 180, 270].map(function (a) { return G.arrow.apply(null, G.at(160, 75, a, 54).concat(G.at(160, 75, a, 110)).concat([{ c: 'heat', w: 2.2, head: 6 }])); }).join(''), { label: 'Le sang va partout' })],
+        seul: [mol('amidon → ?'), mol('enzymes : rôle ?'), tube(3, 'absorption : où ?'), tube(3, 'glucose : où ?')] };
+    })()

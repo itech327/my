@@ -28,6 +28,14 @@
   }
 
   MV.lesson({
+    /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
+      var pile = function (lab) { return G.svg(320, 120, P.comp('pile', 160, 60) + G.line(100, 60, 147, 60, { w: 2.4 }) + G.line(173, 60, 220, 60, { w: 2.4 }) + (lab ? G.text(160, 104, lab, { size: 13, bold: true }) : ''), { label: 'Une pile' }); };
+      return { prep: [pile('1,5 V'), P.loop([['lampe', { on: true }]]), G.svg(320, 150, G.rect(110, 30, 100, 100, { rx: 14, fill: 'card', w: 2.4 }) + G.circle(140, 80, 9, { fill: 'ink' }) + G.circle(180, 80, 9, { fill: 'ink' }) + G.text(160, 146, '220 V', { size: 13, bold: true, c: 'heat-text' }), { label: 'Une prise du secteur' })],
+        seul: [G.svg(320, 140, G.rect(120, 20, 80, 110, { rx: 12, fill: 'card', w: 2.2 }) + G.rect(135, 35, 50, 70, { fill: 'ok', op: 0.4, c: 'none' }) + G.text(160, 76, 'pile ?', { size: 12, bold: true }), { label: 'Une batterie de téléphone' }),
+          G.svg(320, 140, G.poly([[60, 110], [250, 110], [270, 80], [150, 50], [80, 70]], { fill: 'card', w: 2.2 }) + [0, 1, 2].map(function (i) { return G.arc(120 + i * 40, 40, 10, 0, 180, { open: 1, c: 'heat', w: 2, fx: 'float' }); }).join(''), { label: 'Un fer à repasser' }),
+          G.svg(320, 150, G.rect(110, 30, 100, 100, { rx: 14, fill: 'card', w: 2.4 }) + G.circle(140, 80, 9, { fill: 'ink' }) + G.circle(180, 80, 9, { fill: 'ink' }) + G.text(160, 146, '? V', { size: 13, bold: true }), { label: 'Une prise du secteur' }),
+          G.svg(320, 120, [0, 1, 2].map(function (i) { return P.comp('pile', 90 + i * 70, 60); }).join('') + G.line(40, 60, 77, 60, { w: 2.4 }) + G.line(103, 60, 147, 60, { w: 2.4 }) + G.line(173, 60, 217, 60, { w: 2.4 }) + G.line(243, 60, 280, 60, { w: 2.4 }) + G.text(160, 106, '3 × 1,5 V = ?', { size: 13, bold: true }), { label: '3 piles en série' })] };
+    })(); })(window.MVFIG.G, window.MVFIG.K, window.MVFIG.P), /* FIGS:END */
     id: '1ac-electricite',
     objectif: {
       fr: 'Distinguer les sources d\'électricité (piles, batteries, secteur) et les récepteurs, connaître leurs effets et le danger du secteur.',
