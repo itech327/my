@@ -23,7 +23,7 @@ const box = document.createElement('section'); box.id = 'hk';
 box.innerHTML = `<figure>${SVG}<figcaption aria-live="polite"></figcaption></figure>
 <p class="tease">Le haut de l’échelle est hors de portée. Tu peux quand même connaître son angle avec le mur, sans monter.</p>
 <p class="tease ar" dir="rtl" lang="ar">أعلى السلم بعيد عن يدك. ومع ذلك يمكنك معرفة زاويته مع الحائط دون أن تصعد.</p>
-<p class="bet"><b>Ton estimation</b> · <span lang="ar">تخمينك</span> : l’angle en haut mesure…</p>
+<p class="bet"><b>Ton estimation</b> · <span lang="ar">تقديرك</span> : l’angle en haut mesure…</p>
 <div class="opts"><button type="button" class="opt">105°</button><button type="button" class="opt">15°</button><button type="button" class="opt">165°</button></div>
 <a class="go" href="#s-prep" hidden>Je commence · <span lang="ar">أبدأ</span> ↓</a>
 <p class="note">Aucun nom demandé. Une visite anonyme (page, heure, pays) est signalée à l’enseignant. <a href="../confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></p>`;
@@ -39,7 +39,7 @@ box.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
   box.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === b));
   bet = b.textContent;
   if (open) return reveal();
-  box.querySelector('figcaption').innerHTML = 'Estimation notée. Fais la tâche : la réponse reviendra ici.<span class="ar" dir="rtl" lang="ar">سُجّل تخمينك. أنجز المهمة وسيظهر الجواب هنا.</span>';
+  box.querySelector('figcaption').innerHTML = 'Estimation notée. Fais la tâche : la réponse reviendra ici.<span class="ar" dir="rtl" lang="ar">سُجّل تقديرك. أنجز المهمة وسيظهر الجواب هنا.</span>';
   box.querySelector('.go').hidden = false;
 }));
 // mots-clés : repliés
