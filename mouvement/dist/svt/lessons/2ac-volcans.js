@@ -59,6 +59,7 @@
     },
 
     ouverture: {
+      audio: '../audio/2ac-volcans.mp3', cues: [5.93, 9.76, 14.68],   // récit en darija (Sada, voix akram), écouté et validé par le propriétaire
       vb: '0 0 360 300', label: 'Des volcans dans le Moyen Atlas',
       hud: [['l', 'lieu'], ['r', 'roche'], ['a', 'activité']],
       draw: function (svg) {

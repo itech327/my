@@ -34,6 +34,7 @@
     },
 
     ouverture: {
+      audio: '../audio/1ac-cercle.mp3', cues: [3.42, 5.55],   // récit en darija (Sada, voix akram), écouté et validé par le propriétaire
       vb: '0 0 360 210', label: 'La chèvre et le piquet',
       hud: [['c', 'corde'], ['z', 'zone broutée'], ['q', 'forme de la limite ?']],
       draw: function (svg) {

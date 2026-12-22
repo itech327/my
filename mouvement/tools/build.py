@@ -73,7 +73,7 @@ def csp(s):
     if TURNSTILE:
         script.append(TS_ORIGIN)
         frame = f'frame-src {TS_ORIGIN}; '
-    return (f"default-src 'none'; script-src {' '.join(script)}; style-src 'self' 'unsafe-inline'; img-src {' '.join(img)}; font-src 'self'; {frame}"
+    return (f"default-src 'none'; script-src {' '.join(script)}; style-src 'self' 'unsafe-inline'; img-src {' '.join(img)}; font-src 'self'; media-src 'self'; {frame}"
             f"connect-src {' '.join(conn)}; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; "
             "upgrade-insecure-requests; frame-ancestors 'none'")
 

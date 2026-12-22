@@ -44,6 +44,7 @@
     },
 
     ouverture: {
+      audio: '../audio/1ac-respiration.mp3', cues: [2.83, 7.45],   // récit en darija (Sada, voix akram), écouté et validé par le propriétaire
       vb: '0 0 360 220', label: 'Un poisson hors de l\'eau',
       hud: [['m', 'milieu'], ['o', 'dioxygène'], ['q', 'question']],
       draw: function (svg) {
