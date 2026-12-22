@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Périmètre et aire : deux mesures différentes · Le concept en main</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* STYLE:BEGIN · Le concept en main · engine v1.6 · do not edit in a lesson */
+:root{color-scheme:light dark;--bg:#FBFAF6;--ink:#1b2440;--soft:#5d647a;--card:#fff;--line:#dcd8cb;--glow-text:#9a5800;--heat-text:#c42a12;--blue:#2f5bd3;--ok:#1f7a4d;--bad:#c0392b;--glow:#f5a300;--heat:#ff4b2b}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11151e;--ink:#ebe7db;--soft:#a3a9bb;--card:#191e2a;--line:#2c3243;--glow-text:#f5a300;--heat-text:#ff6b4b;--blue:#86a8ff;--ok:#5fd39a;--bad:#ff7b6b}}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#11151e;--ink:#ebe7db;--soft:#a3a9bb;--card:#191e2a;--line:#2c3243;--glow-text:#f5a300;--heat-text:#ff6b4b;--blue:#86a8ff;--ok:#5fd39a;--bad:#ff7b6b}@media (min-width:1200px){html{zoom:1.2}}@media (min-width:1700px){html{zoom:1.5}}@media (min-width:2400px){html{zoom:2}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+h1,h2,h3,.hand{font-family:Kalam,"Comic Sans MS",cursive;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,6vw,44px)}h2{font-size:26px;margin:2px 0 8px}h3{font-size:20px;margin:12px 0 6px}
+p{margin:6px 0}
+.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:right;color:var(--soft);font-size:17px;margin:4px 0}
+.num{font:700 15px Kalam,cursive;color:var(--soft)}
+.moment>.num{display:none}  /* le fil d'Ariane (étapes) dit déjà « 1 · Question » : pas de doublon */
+.note{font-size:15px;color:var(--soft)}
+header{padding:20px 0 6px}
+.steps{position:sticky;top:0;z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
+.steps .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:4px;padding-bottom:4px;scrollbar-width:none}
+.steps button{flex:none;min-height:44px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 14px "Atkinson Hyperlegible",sans-serif;padding:0 10px;cursor:pointer}
+.steps button.done{border-color:var(--ok);color:var(--ok)}
+.steps button.cur{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.steps button:disabled{opacity:.45;cursor:default}
+summary{cursor:pointer;padding:11px 0}
+section.moment{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:16px 0;scroll-margin-top:60px}
+section.moment[hidden]{display:none}
+button.b{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button.b.primary{background:var(--ink);color:var(--bg)}
+button.b:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.opts button{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.opts button.pick{border-color:var(--blue);background:var(--card);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
+.opts button:disabled{cursor:default}
+.q{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+/* a "\n" in a lesson text puts the data and the question on separate lines */
+#m1>p,.q p,#exq,#exqa,.missions li{white-space:pre-line}
+.q:first-child{border-top:0;margin-top:0;padding-top:0}
+.fig{width:100%;display:block}
+.ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.card{border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center}
+.card small{display:block;color:var(--soft);font-size:14px}
+.card b{font:700 20px Kalam,cursive;white-space:nowrap}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 20px}
+label{display:block;font-weight:700}
+label span{font-weight:400;color:var(--soft);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.seg button{min-height:44px;padding:4px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.seg button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.bars{display:grid;gap:4px;margin-top:6px;font-size:14px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.missions{list-style:none;padding:0;margin:8px 0}
+.missions li{padding:4px 0 4px 30px;position:relative}
+.missions li::before{content:"";position:absolute;left:0;top:7px;width:18px;height:18px;border:2px solid var(--line);border-radius:5px}
+.missions li.ok::before{border-color:var(--ok);background:var(--ok)}
+.rule{border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px;margin:8px 0}
+.formula{font:700 clamp(24px,6vw,34px) Kalam,cursive;margin:4px 0}
+.flapw{position:relative;margin-top:8px;border-radius:12px;overflow:hidden;min-height:140px}
+.proof{padding:12px;border:1.5px dashed var(--line);border-radius:12px}
+.flap{position:absolute;inset:0;width:100%;border-radius:12px;border:2px solid var(--ink);background:var(--card);background:repeating-linear-gradient(135deg,var(--card) 0 10px,color-mix(in srgb,var(--line) 70%,var(--card)) 10px 12px);transform-origin:top;transition:transform .7s,opacity .7s;font:700 19px Kalam,cursive;color:var(--ink);cursor:pointer}
+.flap.open{transform:rotateX(-100deg);opacity:0;pointer-events:none}
+.verdict{border-radius:10px;padding:8px 10px;margin:6px 0;font-size:15px}
+.verdict.ok{background:var(--card);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.verdict.no{background:var(--card);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.ex{border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
+.ex input{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;width:9em;background:var(--card);color:var(--ink)}
+.fb{min-height:1.4em;margin-top:6px;font-weight:700}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.report{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.report .card b{font-size:26px}
+select{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:4px 8px}
+.lt{white-space:nowrap}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.voice button{font:700 15px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:6px 14px;border-radius:22px;border:2px solid var(--blue);background:var(--card);color:var(--blue);cursor:pointer}
+.voice button.on{background:var(--blue);color:var(--bg)}
+.voice details{font-size:14px;color:var(--soft);flex-basis:100%}
+#problems{border:2px solid var(--bad);border-radius:12px;padding:10px;margin:12px 0;font-size:14px}
+footer{padding:20px 0 40px}
+@media(max-width:560px){.report{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* experiment: the figure (and the readout under it) stays pinned while the controls scroll, so a phone shows cause and effect together */
+.stick{position:sticky;top:56px;z-index:4;background:var(--bg);padding:2px 0 4px;border-bottom:1px solid var(--line)}
+.stick>svg,.stick>.fscene-host svg{max-height:min(210px,28vh)}
+.stick .readout{margin:6px 0 0;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:4px}
+.stick .card{padding:2px 4px}
+.stick .card small{font-size:12px;line-height:1.25}
+.stick .card b{font-size:19px;line-height:1.2}
+/* STYLE:END */
+</style>
+</head>
+<body>
+<header><div class="wrap" id="hd"></div></header>
+<nav class="steps" aria-label="Moments de la leçon"><div class="wrap" id="steps"></div></nav>
+<main class="wrap" id="main"></main>
+<footer><div class="wrap note" id="ft"></div></footer>
+
+<script>
+/* LESSON:BEGIN · built from a JSON spec by tools/build_spec.py. Edit the spec, not this block. */
+/* fikra-spec v1.6.1 (v1.6 + labels, choices, Arabic in the experiment and exercises) · turns a lesson SPEC (pure JSON, no code) into the LESSON object the engine expects.
+   A SPEC can come from a teacher form or from an AI proposal: it never contains JavaScript or HTML.
+   Every text is escaped, every formula goes through a small safe expression parser (no eval),
+   and the experiment is one widget from a closed library. Exposes one global: FikraSpec. */
+var FikraSpec = (function () {
+  'use strict';
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  /* Arabic line (v1.6.1): escaped, Latin runs isolated by the engine's iso() when it is there */
+  // same rule as the engine's iso(), kept here because the widget HTML is built before the engine script runs
+  const isoS = t => { /* Latin runs go into an LTR isolate; works on escaped text, < and > included */
+    const raw = String(t).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&'); let out = '', i = 0;
+    raw.replace(/[A-Za-z0-9√(−αδπρΩ][A-Za-z0-9'/²³¹⁰-⁹⁺⁻₀-₉·=+\-−×÷√,.();°αδπρΩ∥→≈≤≥<>≠ ]*[A-Za-z0-9'²³¹⁰-⁹⁺⁻₀-₉)°αδπρΩ]/g, (m, at) => { out += esc(raw.slice(i, at)) + `<bdi dir="ltr" class="lt">${esc(m)}</bdi>`; i = at + m.length; return m; });
+    return out + esc(raw.slice(i)); };
+  const arT = t => isoS(esc(t));
+  const AR = 'font-family:\'Noto Naskh Arabic\',serif;direction:rtl;display:block;color:var(--soft)';
+
+  /* ---------- safe expressions: + - * / ^, comparisons, && ||, ( ), functions, variables ---------- */
+  const FN = { sqrt: Math.sqrt, abs: Math.abs, floor: Math.floor, ceil: Math.ceil, min: Math.min, max: Math.max, pow: Math.pow,
+    round: (x, d = 0) => Math.round(x * 10 ** d) / 10 ** d,
+    // trigonometry in degrees, as in the collège programme
+    cosd: x => Math.cos(x * Math.PI / 180), sind: x => Math.sin(x * Math.PI / 180), tand: x => Math.tan(x * Math.PI / 180),
+    acosd: x => Math.acos(x) * 180 / Math.PI, asind: x => Math.asin(x) * 180 / Math.PI, atand: x => Math.atan(x) * 180 / Math.PI };
+  const CONST = { pi: Math.PI };
+  function tokenize(src) {
+    const out = [], re = /\s*(?:(\d+(?:\.\d+)?)|([A-Za-z_]\w*)|(<=|>=|==|!=|&&|\|\||[-+*/^(),<>!]))/y;
+    let m; re.lastIndex = 0;
+    while (re.lastIndex < src.length) {
+      const at = re.lastIndex; m = re.exec(src);
+      if (!m) { if (/^\s*$/.test(src.slice(at))) break; throw new Error(`symbole inattendu dans « ${src} » à la position ${at + 1}`); }
+      out.push(m[1] ? { t: 'n', v: +m[1] } : m[2] ? { t: 'id', v: m[2] } : { t: 'op', v: m[3] });
+    }
+    return out;
+  }
+  function parse(src, known) {
+    const tk = tokenize(String(src)); let i = 0;
+    const peek = () => tk[i], eat = v => { if (tk[i] && tk[i].v === v) { i++; return true; } return false; };
+    const need = v => { if (!eat(v)) throw new Error(`« ${v} » attendu dans « ${src} »`); };
+    const bin = (next, ops) => () => { let a = next(); for (;;) { const p = peek(); if (p && p.t === 'op' && ops.includes(p.v)) { i++; a = { op: p.v, a, b: next() }; } else return a; } };
+    let or;
+    const atom = () => {
+      const p = tk[i++]; if (!p) throw new Error(`expression incomplète : « ${src} »`);
+      if (p.t === 'n') return { n: p.v };
+      if (p.t === 'op' && p.v === '(') { const e = or(); need(')'); return e; }
+      if (p.t === 'op' && (p.v === '-' || p.v === '!')) return { op: 'u' + p.v, a: unary() };
+      if (p.t === 'id') {
+        if (eat('(')) { if (!FN[p.v]) throw new Error(`fonction inconnue « ${p.v} »`); const args = []; if (!eat(')')) { do args.push(or()); while (eat(',')); need(')'); } return { f: p.v, args }; }
+        if (p.v in CONST) return { n: CONST[p.v] };
+        if (known && !known.includes(p.v)) throw new Error(`variable inconnue « ${p.v} » dans « ${src} »`);
+        return { v: p.v };
+      }
+      throw new Error(`symbole « ${p.v} » mal placé dans « ${src} »`);
+    };
+    const unary = atom;
+    const pow = () => { const a = unary(); return eat('^') ? { op: '^', a, b: pow() } : a; };
+    const mul = bin(pow, ['*', '/']), add = bin(mul, ['+', '-']), cmp = bin(add, ['<', '>', '<=', '>=', '==', '!=']), and = bin(cmp, ['&&']);
+    or = bin(and, ['||']);
+    const e = or(); if (i < tk.length) throw new Error(`fin inattendue dans « ${src} »`); return e;
+  }
+  function ev(e, env) {
+    if ('n' in e) return e.n;
+    if ('v' in e) { if (!(e.v in env)) throw new Error(`variable « ${e.v} » sans valeur`); return env[e.v]; }
+    if (e.f) return FN[e.f](...e.args.map(a => ev(a, env)));
+    const a = ev(e.a, env);
+    switch (e.op) {
+      case 'u-': return -a; case 'u!': return a ? 0 : 1;
+      case '&&': return a && ev(e.b, env) ? 1 : 0; case '||': return a || ev(e.b, env) ? 1 : 0;
+    }
+    const b = ev(e.b, env);
+    switch (e.op) {
+      case '+': return a + b; case '-': return a - b; case '*': return a * b; case '/': return a / b; case '^': return a ** b;
+      case '<': return +(a < b); case '>': return +(a > b); case '<=': return +(a <= b); case '>=': return +(a >= b);
+      case '==': return +(Math.abs(a - b) < 1e-9); case '!=': return +(Math.abs(a - b) >= 1e-9);
+    }
+  }
+  const compile = (src, known) => { const ast = parse(src, known); return env => ev(ast, env); };
+
+  /* ---------- text templates: {x} or {x:2} ---------- */
+  const fill = (tpl, env, nf) => esc(tpl).replace(/\{(\w+)(?::(\d))?\}/g, (m, k, d) => {
+    if (!(k in env)) throw new Error(`{${k}} sans valeur dans « ${tpl} »`); return nf(env[k], d == null ? 2 : +d);
+  });
+
+
+  /* ---------- scene (v1.5): a live SVG picture bound to the sliders, no code ----------
+     scene = { w, h, anim, items: [ { type, ...attrs, show, repeat: { n, as }, fill, stroke, sw, op, dash, text, size, anchor, ar } ] }
+     type: rect (x y w h rx) · circle (cx cy r) · ellipse (cx cy rx ry) · line / arrow (x1 y1 x2 y2) · poly (points [[x,y]…], closed)
+           · text (x y text size anchor ar) · arc (cx cy r a1 a2 in degrees, sector) .
+     Every number may be an expression of the sliders, the outputs, i (repeat index, or the name given in repeat.as) and t or sec (seconds, when anim is true; use sec when the lesson already has a value named t).
+     Colours are names from a closed list, never CSS. Texts are templates {x} or {x:1}, inserted as plain text.
+     v1.6 · fx: pulse | float | spin | blink | drift | appear (CSS motion, off with reduced motion; best on hook and story pictures), delay (s).
+     v1.6 · scene.drag = [ { input, axis: x|y, p0, p1, hx, hy } ]: the student drags a handle drawn at (hx, hy); the pointer position p0 → p1
+            maps to the slider's min → max. params.guess = { text, axis, truth, a, b, scale, unit, tol, mission }: the student places a marker
+            on the picture, then sees the truth (px expression). params.defi = { text, output, cible: 'int a b step' | 'pick …', tol, time, rounds }:
+            a timed challenge. Names usable in the scene: defi (1 while a challenge runs), cible, guess (0 off, 1 placing, 2 revealed). */
+  const COL = { ink: 'var(--ink)', soft: 'var(--soft)', line: 'var(--line)', card: 'var(--card)', bg: 'var(--bg)', blue: 'var(--blue)', ok: 'var(--ok)', bad: 'var(--bad)',
+    glow: 'var(--glow)', heat: 'var(--heat)', 'glow-text': 'var(--glow-text)', 'heat-text': 'var(--heat-text)', none: 'none',
+    red: '#e5484d', orange: '#f28c28', yellow: '#f5c400', green: '#30a46c', teal: '#12a594', sky: '#4cb5f5', indigo: '#5b5bd6', violet: '#8e4ec6',
+    pink: '#d6409f', brown: '#a07553', grey: '#8b8d98', white: '#ffffff', black: '#1c1c1c', water: '#7cc4f2', sand: '#e7c98b', rock: '#9a8473', leaf: '#5fb35f' };
+  const NUM_KEYS = ['x', 'y', 'w', 'h', 'rx', 'ry', 'cx', 'cy', 'r', 'x1', 'y1', 'x2', 'y2', 'a1', 'a2', 'sw', 'op', 'size', 'rot', 'dx', 'dy'];
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const FX = ['pulse', 'float', 'spin', 'blink', 'drift', 'appear'];
+  function sceneOf(sc, names) {
+    if (!sc) return null;
+    const known = names.concat(['t', 'sec', 'i', 'j', 'k', 'defi', 'cible', 'guess']);
+    const num = v => typeof v === 'number' ? () => v : compile(String(v), known);
+    const items = (sc.items || []).map((it, k) => {
+      const where = `scene.items[${k}]`;
+      if (!['rect', 'circle', 'ellipse', 'line', 'arrow', 'poly', 'text', 'arc'].includes(it.type)) throw new Error(`${where} : type « ${it.type} » inconnu`);
+      if (it.fx != null && !FX.includes(it.fx)) throw new Error(`${where} : fx « ${it.fx} » inconnu (${FX.join(', ')})`);
+      ['fill', 'stroke'].forEach(c => { if (it[c] != null && !(it[c] in COL)) throw new Error(`${where} : couleur « ${it[c]} » inconnue (${Object.keys(COL).join(', ')})`); });
+      const f = {}; NUM_KEYS.forEach(key => { if (it[key] != null) f[key] = num(it[key]); });
+      return { it, f, show: it.show != null ? num(it.show) : null, n: it.repeat ? num(it.repeat.n) : null, as: (it.repeat && it.repeat.as) || 'i',
+        pts: it.points ? it.points.map(([a, b]) => [num(a), num(b)]) : null };
+    });
+    const drag = (sc.drag || []).map((d, k) => {
+      if (!names.includes(d.input)) throw new Error(`scene.drag[${k}] : curseur « ${d.input} » inconnu`);
+      if (!['x', 'y'].includes(d.axis)) throw new Error(`scene.drag[${k}] : axis doit être x ou y`);
+      return { input: d.input, axis: d.axis, p0: +d.p0, p1: +d.p1, hx: num(d.hx), hy: num(d.hy) };
+    });
+    return { w: +sc.w || 320, h: +sc.h || 200, anim: !!sc.anim, items, drag };
+  }
+  function sceneSvg(S, env, nf, doc) {
+    const d = doc || document, el = (n, a) => { const e = d.createElementNS(SVGNS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+    const svg = el('svg', { viewBox: `0 0 ${S.w} ${S.h}`, class: 'fscene', role: 'img' });
+    const defs = el('defs', {}), mk = el('marker', { id: 'fs-ar', viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' });
+    mk.appendChild(el('path', { d: 'M0 0L10 5L0 10z', fill: 'context-stroke' })); defs.appendChild(mk); svg.appendChild(defs);
+    const R = v => Math.round(v * 100) / 100;
+    S.items.forEach(({ it, f, show, n, as, pts }) => {
+      const count = n ? Math.max(0, Math.min(200, Math.floor(n(env)))) : 1;
+      for (let i = 0; i < count; i++) {
+        const e2 = n ? Object.assign({}, env, { [as]: i }) : env;
+        if (show && !show(e2)) continue;
+        const g = k => f[k] ? f[k](e2) : undefined, a = {};
+        const fill = COL[it.fill || (it.type === 'line' || it.type === 'arrow' ? 'none' : it.type === 'text' ? 'ink' : 'none')];
+        const stroke = COL[it.stroke || (it.type === 'text' ? 'none' : 'ink')];
+        a.fill = fill; a.stroke = stroke; a['stroke-width'] = R(g('sw') ?? 2); a['stroke-linecap'] = 'round'; a['stroke-linejoin'] = 'round';
+        if (f.op) a.opacity = R(Math.max(0, Math.min(1, g('op'))));
+        if (it.dash) a['stroke-dasharray'] = '6 5';
+        let node;
+        if (it.type === 'rect') { let w = g('w'), h = g('h'), x = g('x'), y = g('y'); if (w < 0) { x += w; w = -w; } if (h < 0) { y += h; h = -h; } node = el('rect', Object.assign(a, { x: R(x), y: R(y), width: R(w), height: R(h), rx: R(g('rx') || 0) })); }
+        else if (it.type === 'circle') node = el('circle', Object.assign(a, { cx: R(g('cx')), cy: R(g('cy')), r: R(Math.max(0, g('r'))) }));
+        else if (it.type === 'ellipse') node = el('ellipse', Object.assign(a, { cx: R(g('cx')), cy: R(g('cy')), rx: R(Math.max(0, g('rx'))), ry: R(Math.max(0, g('ry'))) }));
+        else if (it.type === 'line' || it.type === 'arrow') { node = el('line', Object.assign(a, { x1: R(g('x1')), y1: R(g('y1')), x2: R(g('x2')), y2: R(g('y2')) })); if (it.type === 'arrow') node.setAttribute('marker-end', 'url(#fs-ar)'); }
+        else if (it.type === 'poly') node = el(it.open ? 'polyline' : 'polygon', Object.assign(a, { points: pts.map(([px, py]) => R(px(e2)) + ',' + R(py(e2))).join(' ') }));
+        else if (it.type === 'arc') { const cx = g('cx'), cy = g('cy'), r = Math.max(0, g('r')), a1 = g('a1') * Math.PI / 180, a2 = g('a2') * Math.PI / 180;
+          const p1 = [cx + r * Math.cos(a1), cy - r * Math.sin(a1)], p2 = [cx + r * Math.cos(a2), cy - r * Math.sin(a2)], large = Math.abs(a2 - a1) % (2 * Math.PI) > Math.PI ? 1 : 0, sweep = a2 > a1 ? 0 : 1;
+          node = el('path', Object.assign(a, { d: `M${R(cx)} ${R(cy)}L${R(p1[0])} ${R(p1[1])}A${R(r)} ${R(r)} 0 ${large} ${sweep} ${R(p2[0])} ${R(p2[1])}${it.open ? '' : 'Z'}` })); if (it.open) node.setAttribute('d', `M${R(p1[0])} ${R(p1[1])}A${R(r)} ${R(r)} 0 ${large} ${sweep} ${R(p2[0])} ${R(p2[1])}`); }
+        else { node = el('text', Object.assign(a, { x: R(g('x')), y: R(g('y')), 'font-size': R(g('size') || 14), 'text-anchor': it.anchor || 'middle', 'font-weight': it.bold ? 700 : 400,
+          'font-family': it.ar ? "'Noto Naskh Arabic',serif" : '"Atkinson Hyperlegible",sans-serif' }));
+          if (it.ar) node.setAttribute('direction', 'rtl');
+          node.textContent = String(it.text || '').replace(/\{(\w+)(?::(\d))?\}/g, (m, k, dd) => k in e2 ? nf(e2[k], dd == null ? 2 : +dd) : m); }
+        if (it.fx) { node.setAttribute('class', 'fx-' + it.fx); if (it.delay) node.style.animationDelay = (+it.delay) + 's'; }
+        const rot = g('rot'), dx = g('dx'), dy = g('dy');
+        if (rot || dx || dy) node.setAttribute('transform', `${dx || dy ? `translate(${R(dx || 0)} ${R(dy || 0)})` : ''}${rot ? ` rotate(${R(rot)} ${R(g('cx') ?? g('x') ?? 0)} ${R(g('cy') ?? g('y') ?? 0)})` : ''}`);
+        svg.appendChild(node);
+      }
+    });
+    if (S.drag && S.drag.length && !(env.guess === 1) && !(env.defi === 0.5)) S.drag.forEach(d => {
+      const x = d.hx(env), y = d.hy(env); if (!isFinite(x) || !isFinite(y)) return;
+      svg.appendChild(el('circle', { cx: R(x), cy: R(y), r: 14, fill: COL.blue, 'fill-opacity': '0.12', stroke: COL.blue, 'stroke-width': 2, 'stroke-dasharray': '4 3', class: 'fx-grab' }));
+    });
+    if (S.ov) S.ov(svg, el, env, R);
+    return svg;
+  }
+  const SCENE_CSS = '<style>.fscene{display:block;width:100%;height:auto;max-height:58vh;margin:4px 0 10px;background:color-mix(in srgb,var(--blue) 5%,var(--card));border:1.5px solid var(--line);border-radius:14px}'
+    + '[class^=fx-]{transform-box:fill-box;transform-origin:center}.fx-pulse{animation:fxp 1.6s ease-in-out infinite}.fx-float{animation:fxf 2.4s ease-in-out infinite}'
+    + '.fx-spin{animation:fxs 6s linear infinite}.fx-blink{animation:fxb 1.2s ease-in-out infinite}.fx-drift{animation:fxd 3s ease-in-out infinite}.fx-appear{animation:fxa .7s ease-out both}'
+    + '.fx-grab{animation:fxp 1.4s ease-in-out infinite}'
+    + '@keyframes fxp{50%{transform:scale(1.12)}}@keyframes fxf{50%{transform:translateY(-5px)}}@keyframes fxs{to{transform:rotate(360deg)}}@keyframes fxb{50%{opacity:.3}}'
+    + '@keyframes fxd{50%{transform:translateX(8px)}}@keyframes fxa{from{opacity:0;transform:translateY(8px)}}'
+    + '@media(prefers-reduced-motion:reduce){[class^=fx-]{animation:none!important}}'
+    + '.fstory{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.fstory figure{flex:0 0 86%;margin:0;scroll-snap-align:center}'
+    + '.fstory figcaption{font-size:15px;line-height:1.45;color:var(--ink)}.fstory figcaption b{color:var(--soft);font-weight:700;margin-inline-end:6px}.fstory .ar{display:block;margin-top:4px}'
+    + '.fx-ui{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.fx-msg{font-size:15px;color:var(--ink);margin:4px 0;min-height:1.2em}.fx-time{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:4px 0}'
+    + '.fx-time i{display:block;height:100%;background:var(--blue);width:100%}</style>';
+  const nfPlain = (x, d) => (Math.round(x * 10 ** d) / 10 ** d).toString().replace('.', ',');
+
+  /* ---------- widgets ---------- */
+  const WIDGETS = {};
+  /* an input is a slider, or a row of buttons when it has choices: [[value, label, ar?], …] */
+  function sliders(ins) {
+    return ins.map(s => {
+      const lab = `${esc(s.label)} <span id="w-${s.id}-o"></span>${s.ar ? `<small style="${AR}">${arT(s.ar)}</small>` : ''}`;
+      if (s.choices) {
+        const v0 = +(s.value ?? s.choices[0][0]);
+        return `<div class="wlab" id="w-${s.id}-l">${lab}</div><div class="seg wch" role="group" aria-labelledby="w-${s.id}-l">${s.choices.map(([v, l, a]) =>
+          `<button type="button" data-v="${+v}" data-for="${esc(s.id)}" aria-pressed="${+v === v0}" class="${+v === v0 ? 'on' : ''}">${esc(l)}${a && a !== l ? `<small style="font-family:'Noto Naskh Arabic',serif;direction:rtl;display:block;font-weight:400">${arT(a)}</small>` : ''}</button>`).join('')}</div>
+          <input id="w-${s.id}" type="hidden" value="${v0}">`;
+      }
+      return `<label for="w-${s.id}">${lab}</label>
+      <input id="w-${s.id}" type="range" min="${+s.min}" max="${+s.max}" step="${+(s.step || 1)}" value="${+(s.value ?? s.min)}">`;
+    }).join('');
+  }
+  function wireChoices(root) {
+    root.querySelectorAll('.wch button').forEach(b => b.addEventListener('click', () => {
+      const inp = root.querySelector('#w-' + b.dataset.for); inp.value = b.dataset.v;
+      b.parentNode.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+      inp.dispatchEvent(new Event('input'));
+    }));
+  }
+  const choiceText = (s, v) => { const c = s.choices && s.choices.find(c => Math.abs(c[0] - v) < 1e-9); return c ? c[1] : null; };
+  function cards(outs) {
+    return `<div class="readout">${outs.map(o => `<div class="card"><small>${esc(o.label)}</small>${o.arHtml || o.ar ? `<small style="font-family:'Noto Naskh Arabic',serif;direction:rtl">${o.arHtml || arT(o.ar)}</small>` : ''}<b id="w-${o.id}"></b></div>`).join('')}</div>`;
+  }
+  const carnet = (ins, outs) => `<div class="row"><button type="button" class="b" id="w-note">Noter dans mon carnet</button></div>
+    <div class="scroll"><table><thead><tr>${ins.concat(outs).map(c => `<th>${esc(c.label)}${c.unit ? ` (${esc(c.unit)})` : ''}</th>`).join('')}</tr></thead><tbody id="w-log"></tbody></table></div>`;
+
+  /* an output with labels shows a word ({"0": "non", "1": "oui"}) instead of the number; labelsAr adds the Arabic word */
+  function outText(o, v, api) {
+    if (!isFinite(v)) return '—';
+    if (o.labels) { const k = String(Math.round(v)), w = o.labels[k]; if (w != null) return esc(w) + (o.labelsAr && o.labelsAr[k] ? ` <small style="font-family:'Noto Naskh Arabic',serif">${arT(o.labelsAr[k])}</small>` : ''); }
+    return api.nf(v, o.digits ?? 2) + (o.unit ? ' ' + esc(o.unit) : '');
+  }
+  function core(p, extraDraw) {
+    const ins = p.inputs || [], outs = p.outputs || [], names = ins.map(s => s.id);
+    const fx = []; outs.forEach(o => { fx.push([o, compile(o.expr, names.concat(fx.map(f => f[0].id)))]); });
+    const all = names.concat(outs.map(o => o.id));
+    const SC = sceneOf(p.scene, all);
+    const GU = p.guess ? (() => { const gq = p.guess; if (!SC) throw new Error('guess demande une scène');
+      if (!['x', 'y'].includes(gq.axis)) throw new Error('guess.axis doit être x ou y');
+      return { text: String(gq.text || ''), axis: gq.axis, truth: compile(String(gq.truth), all), a: +gq.a, b: +gq.b, scale: +gq.scale || 0, unit: String(gq.unit || ''), tol: +gq.tol || 8, mission: gq.mission ? String(gq.mission) : null }; })() : null;
+    const DF = p.defi ? (() => { const dq = p.defi; if (!all.includes(dq.output)) throw new Error(`defi.output « ${dq.output} » inconnu`);
+      const m = String(dq.cible).trim().split(/\s+/); let gen;
+      if (m[0] === 'int') { const [a, b, st] = m.slice(1).map(Number); const k = Math.floor((b - a) / (st || 1)); gen = () => a + (st || 1) * Math.floor(Math.random() * (k + 1)); }
+      else if (m[0] === 'pick') { const v = m.slice(1).map(Number); gen = () => v[Math.floor(Math.random() * v.length)]; }
+      else throw new Error('defi.cible : « int a b pas » ou « pick v1 v2 … »');
+      return { text: String(dq.text || ''), output: dq.output, gen, tol: +dq.tol || 0, time: +dq.time || 20, rounds: +dq.rounds || 5 }; })() : null;
+    if (SC && GU) SC.ov = (svg, el, env, R) => { if (!env.guess) return; const st = SC.gst; if (st.g == null) return;
+      const ln = (v, col, dash) => GU.axis === 'x' ? el('line', { x1: R(v), x2: R(v), y1: GU.a, y2: GU.b, stroke: col, 'stroke-width': 3, 'stroke-dasharray': dash ? '6 4' : '', 'stroke-linecap': 'round' })
+        : el('line', { y1: R(v), y2: R(v), x1: GU.a, x2: GU.b, stroke: col, 'stroke-width': 3, 'stroke-dasharray': dash ? '6 4' : '', 'stroke-linecap': 'round' });
+      svg.appendChild(ln(st.g, COL.violet, true));
+      const mid = (GU.a + GU.b) / 2; svg.appendChild(el('circle', GU.axis === 'x' ? { cx: R(st.g), cy: mid, r: 9, fill: COL.violet } : { cx: mid, cy: R(st.g), r: 9, fill: COL.violet }));
+      if (env.guess === 2) svg.appendChild(ln(st.truth, COL.green, false)); };
+    return { ins, outs, names: names.concat(outs.map(o => o.id)), scene: !!SC, mount(root, api, missions) {
+      const $ = s => root.querySelector(s);
+      let host = null, last = null, t0 = performance.now();
+      const gst = { mode: 0, g: null, truth: 0 }, dst = { on: 0, cible: NaN, round: 0, score: 0, streak: 0, end: 0, timer: null };
+      if (SC) { SC.gst = gst; host = document.createElement('div'); host.className = 'fscene-host'; root.prepend(host); }
+      let ui = null;
+      if (GU || DF) { ui = document.createElement('div'); ui.innerHTML = `<div class="fx-ui">${GU ? '<button type="button" class="b" id="fx-g">Je prédis sur le dessin</button>' : ''}${DF ? '<button type="button" class="b" id="fx-d">Défi chrono</button>' : ''}</div><div class="fx-time" hidden><i></i></div><p class="fx-msg" aria-live="polite"></p>`; if (host) host.after(ui); else root.prepend(ui); }
+      const msg = t => { if (ui) ui.querySelector('.fx-msg').innerHTML = t; };
+      const extras = () => ({ defi: dst.on, cible: dst.on ? dst.cible : NaN, guess: gst.mode });
+      const paint = env => { if (!host) return; last = env; const tm = SC.anim && !api.reduce ? (performance.now() - t0) / 1000 : 0, e = Object.assign({ t: tm, sec: tm }, env, extras()); host.replaceChildren(sceneSvg(SC, e, api.nf)); };
+      const lock = on => ins.forEach(s => { $('#w-' + s.id).disabled = on; });
+      const setIn = (id, v) => { const s = ins.find(z => z.id === id), st = +(s.step || 1), lo = +s.min, hi = +s.max; v = Math.max(lo, Math.min(hi, lo + Math.round((v - lo) / st) * st));
+        const e = $('#w-' + id); if (+e.value !== v) { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); } };
+      if (host && ((SC.drag && SC.drag.length) || GU)) {
+        host.style.touchAction = (SC.drag || []).some(d => d.axis === 'y') || (GU && GU.axis === 'y') ? 'none' : 'pan-y';
+        let grab = null;
+        const pos = ev => { const svg = host.querySelector('svg'), r = svg.getBoundingClientRect(); return [(ev.clientX - r.left) / r.width * SC.w, (ev.clientY - r.top) / r.height * SC.h]; };
+        const move = ev => { const [x, y] = pos(ev);
+          if (grab === 'g') { gst.g = Math.max(GU.axis === 'x' ? 0 : 0, Math.min(GU.axis === 'x' ? SC.w : SC.h, GU.axis === 'x' ? x : y)); paint(last); return; }
+          grab.forEach(d => { const v = (d.axis === 'x' ? x : y), s = ins.find(z => z.id === d.input); setIn(d.input, +s.min + (v - d.p0) / (d.p1 - d.p0) * (s.max - s.min)); }); };
+        host.addEventListener('pointerdown', ev => { const [x, y] = pos(ev);
+          if (gst.mode === 1) grab = 'g';
+          else if (gst.mode === 0 && SC.drag.length) { const e = Object.assign({}, last, extras()); let best = null, bd = 46;
+            SC.drag.forEach(d => { const dd = Math.hypot(d.hx(e) - x, d.hy(e) - y); if (dd < bd) { bd = dd; best = d; } });
+            grab = best ? SC.drag.filter(d => Math.hypot(d.hx(e) - best.hx(e), d.hy(e) - best.hy(e)) < 1) : null; }
+          if (!grab) return; ev.preventDefault(); host.setPointerCapture(ev.pointerId); move(ev); });
+        host.addEventListener('pointermove', ev => { if (grab) move(ev); });
+        const up = () => { grab = null; }; host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up);
+      }
+      if (GU) { const bg = ui.querySelector('#fx-g');
+        bg.addEventListener('click', () => {
+          if (gst.mode === 0) { if (dst.on) return; gst.mode = 1; gst.g = GU.axis === 'x' ? SC.w / 2 : SC.h / 2; lock(true); bg.textContent = 'Vérifier ma prédiction';
+            msg(esc(GU.text) + ' <small>(glisse le repère violet sur le dessin)</small>'); paint(last); }
+          else if (gst.mode === 1) { gst.mode = 2; gst.truth = GU.truth(last); const err = Math.abs(gst.g - gst.truth);
+            const val = GU.scale ? api.nf(err / GU.scale, 1) + (GU.unit ? ' ' + esc(GU.unit) : '') : '';
+            msg(err <= GU.tol ? `<b style="color:var(--glow-text)">Bien vu !</b> Le trait vert est la vraie position${val ? ' (écart ' + val + ')' : ''}.` : `<b style="color:var(--heat-text)">Pas tout à fait.</b> Le trait vert est la vraie position${val ? ' : écart ' + val : ''}. Cherche pourquoi.`);
+            bg.textContent = 'Continuer'; if (GU.mission) api.done(GU.mission); paint(last); }
+          else { gst.mode = 0; gst.g = null; lock(false); bg.textContent = 'Je prédis sur le dessin'; msg(''); paint(last); } }); }
+      if (DF) { const bd = ui.querySelector('#fx-d'), bar = ui.querySelector('.fx-time'), bi = bar.querySelector('i');
+        const key = 'fikra-defi:' + location.pathname; const best = () => { try { return +localStorage.getItem(key) || 0; } catch (e) { return 0; } };
+        const tpl = () => esc(DF.text).replace(/\{cible\}/g, api.nf(dst.cible, 2));
+        const next = () => { dst.round++; if (dst.round > DF.rounds) return stop(true); let c, k = 0, now = last[DF.output];
+          do { c = DF.gen(); k++; } while (Math.abs(c - now) <= DF.tol && k < 30); dst.cible = c; dst.end = performance.now() + DF.time * 1000;
+          msg(`<b>${dst.round} / ${DF.rounds}</b> · ${tpl()} · score <b>${dst.score}</b>${dst.streak > 1 ? ' · série ' + dst.streak : ''}`); paint(last); };
+        const stop = done => { clearInterval(dst.timer); dst.on = 0; bar.hidden = true; bd.textContent = 'Défi chrono'; if (GU) ui.querySelector('#fx-g').disabled = false;
+          if (done) { const b = best(), nb = Math.max(b, dst.score); try { localStorage.setItem(key, nb); } catch (e) {} msg(`Défi terminé : <b>${dst.score} points</b>${dst.score > b ? ' · nouveau record !' : ' · record ' + b}.`); } else msg('');
+          if (last) paint(last); };
+        bd.addEventListener('click', () => { if (dst.on) return stop(false); if (gst.mode) return; Object.assign(dst, { on: 1, round: 0, score: 0, streak: 0 }); bar.hidden = false; bd.textContent = 'Arrêter le défi'; if (GU) ui.querySelector('#fx-g').disabled = true; next();
+          dst.timer = setInterval(() => { const left = (dst.end - performance.now()) / 1000; bi.style.width = Math.max(0, 100 * left / DF.time) + '%';
+            if (left <= 0) { dst.streak = 0; msg(`Temps écoulé : la cible était ${api.nf(dst.cible, 2)}.`); setTimeout(() => dst.on && next(), 900); dst.end = Infinity; } }, 100); });
+        SC && (SC.dcheck = env => { if (!dst.on || !isFinite(dst.end)) return; if (Math.abs(env[DF.output] - dst.cible) <= DF.tol + 1e-9) {
+          const left = Math.max(0, (dst.end - performance.now()) / 1000); dst.streak++; dst.score += 10 + Math.ceil(left) + (dst.streak > 1 ? 5 : 0); dst.end = Infinity;
+          msg(`<b style="color:var(--glow-text)">Touché !</b> +${10 + Math.ceil(left)}${dst.streak > 1 ? ' +5 série' : ''} · score <b>${dst.score}</b>`); setTimeout(() => dst.on && next(), 700); } });
+        if (!SC) throw new Error('defi demande une scène'); }
+      if (SC && SC.anim && !api.reduce) { const loop = () => { if (last && host.isConnected && host.offsetParent !== null) paint(last); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+      const read = () => { const env = {}; ins.forEach(s => env[s.id] = +$('#w-' + s.id).value); fx.forEach(([o, f]) => env[o.id] = f(env)); return env; };
+      const unit = u => u ? ' ' + esc(u) : '';
+      const draw = () => {
+        const env = read();
+        ins.forEach(s => { const ct = choiceText(s, env[s.id]); $(`#w-${s.id}-o`).textContent = ct != null ? '' : '= ' + api.nf(env[s.id], 2) + (s.unit ? ' ' + s.unit : ''); });
+        outs.forEach(o => $('#w-' + o.id).innerHTML = outText(o, env[o.id], api));
+        if (extraDraw) extraDraw(root, env, api);
+        paint(env);
+        if (SC && SC.dcheck) SC.dcheck(env);
+        missions.forEach(m => m.step(env));
+      };
+      ins.forEach(s => $('#w-' + s.id).addEventListener('input', draw));
+      wireChoices(root);
+      $('#w-note').addEventListener('click', () => {
+        const env = read(), tr = document.createElement('tr');
+        tr.innerHTML = ins.concat(outs).map(c => `<td>${c.choices ? esc(choiceText(c, env[c.id]) ?? '') : c.labels ? outText(c, env[c.id], api) : api.nf(env[c.id], c.digits ?? 2)}</td>`).join(''); $('#w-log').prepend(tr);
+        if (extraDraw && extraDraw.note) extraDraw.note(root, env);
+      });
+      draw();
+    } };
+  }
+
+  /* curseurs: sliders, computed values, optional bars, a carnet */
+  WIDGETS.curseurs = p => {
+    const c = core(p, (root, env) => (p.bars || []).forEach(b => {
+      const el = root.querySelector('#w-bar-' + b.id); el.style.width = Math.max(0, Math.min(100, 100 * env[b.id] / b.max)) + '%';
+    }));
+    const bars = (p.bars || []).map(b => `<div class="wbar"><small>${esc(b.label || b.id)}</small>${b.ar ? `<small style="${AR};display:inline;margin-left:10px">${arT(b.ar)}</small>` : ''}<div><i id="w-bar-${b.id}"></i></div></div>`).join('');
+    return { names: c.names, mount: c.mount,
+      html: SCENE_CSS + `<style>.wbar{margin:6px 0}.wbar div{height:14px;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--card)}.wbar i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}</style>`
+        + cards(c.outs) + bars + sliders(c.ins) + carnet(c.ins, c.outs) };
+  };
+
+  /* graphe: a curve y = f(var) drawn with the current slider values, a moving point, ghost curves when noted */
+  WIDGETS.graphe = p => {
+    const g = p.curve, W = 400, H = 300, m = 34;
+    const names = (p.inputs || []).map(s => s.id);
+    const f = compile(g.expr, names);
+    const X = x => m + (x - g.xmin) / (g.xmax - g.xmin) * (W - 2 * m), Y = y => H - m - (y - g.ymin) / (g.ymax - g.ymin) * (H - 2 * m);
+    const clampY = y => Math.max(g.ymin - 1e3, Math.min(g.ymax + 1e3, y));
+    const path = env => { let d = ''; for (let k = 0; k <= 120; k++) { const x = g.xmin + (g.xmax - g.xmin) * k / 120, y = f({ ...env, [g.var]: x }); if (isFinite(y)) d += (d ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(clampY(y)).toFixed(1); } return d; };
+    const draw = (root, env) => {
+      root.querySelector('#w-curve').setAttribute('d', path(env));
+      const x = env[g.var], y = f(env), pt = root.querySelector('#w-pt'), inside = y >= g.ymin && y <= g.ymax;
+      pt.setAttribute('cx', X(x)); pt.setAttribute('cy', Y(Math.max(g.ymin, Math.min(g.ymax, y)))); pt.style.opacity = inside ? 1 : .3;
+      root.querySelector('#w-px').setAttribute('d', `M${X(x)} ${Y(0)}V${Y(Math.max(g.ymin, Math.min(g.ymax, y)))}H${X(0)}`);
+    };
+    draw.note = (root, env) => { const gh = document.createElementNS('http://www.w3.org/2000/svg', 'path'); gh.setAttribute('d', path(env)); gh.setAttribute('class', 'ghost'); root.querySelector('#w-ghosts').appendChild(gh); };
+    const c = core(p, draw);
+    let grid = '';
+    const step = (a, b) => { const r = b - a; return r <= 12 ? 1 : r <= 30 ? 2 : r <= 60 ? 5 : r <= 120 ? 10 : Math.pow(10, Math.floor(Math.log10(r / 6))); };
+    const sx = step(g.xmin, g.xmax), sy = step(g.ymin, g.ymax);
+    for (let x = Math.ceil(g.xmin / sx) * sx; x <= g.xmax; x += sx) grid += `<path d="M${X(x)} ${m}V${H - m}"/>` + (x ? `<text x="${X(x)}" y="${Y(0) + 14 > H - 4 ? H - 4 : Y(0) + 14}" text-anchor="middle">${x}</text>` : '');
+    for (let y = Math.ceil(g.ymin / sy) * sy; y <= g.ymax; y += sy) grid += `<path d="M${m} ${Y(y)}H${W - m}"/>` + (y ? `<text x="${X(0) - 5}" y="${Y(y) + 4}" text-anchor="end">${y}</text>` : '');
+    const svg = `<svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(g.label || 'Représentation graphique')}">
+      <style>.wg path{stroke:var(--line,#ccc);stroke-width:1}.wg text{font:11px sans-serif;fill:var(--ink)}.ghost{fill:none;stroke:#999;stroke-width:1.5;stroke-dasharray:4 4}</style>
+      <g class="wg">${grid}</g><path d="M${m} ${Y(0)}H${W - m}M${X(0)} ${m}V${H - m}" stroke="var(--ink)" stroke-width="1.5"/>
+      <text x="${W - m + 4}" y="${Y(0) - 6}" font-size="13" font-family="sans-serif" fill="var(--ink)">${esc(g.xlabel || g.var)}</text>
+      <text x="${X(0) + 6}" y="${m - 8}" font-size="13" font-family="sans-serif" fill="var(--ink)">${esc(g.ylabel || 'y')}</text>
+      <g id="w-ghosts"></g><path id="w-curve" fill="none" stroke="var(--blue)" stroke-width="3"/>
+      <path id="w-px" fill="none" stroke="var(--heat)" stroke-width="1.5" stroke-dasharray="5 4"/><circle id="w-pt" r="7" fill="var(--heat)"/></svg>`;
+    return { names: c.names, mount: c.mount, html: svg + cards(c.outs) + sliders(c.ins) + carnet(c.ins, c.outs) };
+  };
+
+  /* tubes: lab tubes (each with its own constants), shared sliders, reagents that colour each tube from an expression,
+     optional plaque à godets (one tube, one reagent, a variable stepped over the wells). Mission names: the inputs,
+     <tube>_<reagent> (the computed value), reactif (1-based index of the reagent applied, 0 before any). */
+  WIDGETS.tubes = p => {
+    const ins = p.inputs || [], tubes = p.tubes || [], rs = p.reagents || [], plate = p.plate, inNames = ins.map(s => s.id);
+    if (!tubes.length || !rs.length) throw new Error('tubes : il faut au moins un tube et un réactif');
+    const tv = [...new Set(tubes.flatMap(t => Object.keys(t.vars || {})))], base = inNames.concat(tv);
+    const R = rs.map(r => ({ ...r, f: compile(r.expr, base), sc: (r.colors || []).slice().sort((a, b) => b[0] - a[0]) }));
+    const colourOf = (r, v) => { for (const c of r.sc) if (v >= c[0]) return c; return r.sc[r.sc.length - 1] || [0, '', '#ccc']; };
+    const names = inNames.concat(['reactif'], tubes.flatMap(t => rs.map(r => `${t.id}_${r.id}`)));
+    const pr = plate ? { tube: tubes.find(t => t.id === plate.tube), r: R.find(r => r.id === plate.reagent) } : null;
+    if (plate && (!pr.tube || !pr.r)) throw new Error('tubes : plaque, tube ou réactif inconnu');
+    const TW = 54, gap = 18, W = Math.max(320, tubes.length * (TW + gap) + gap), H = 230;
+    const tubeSvg = tubes.map((t, i) => { const x = gap + i * (TW + gap);
+      return `<g><path d="M${x} 20V170a${TW / 2} ${TW / 2} 0 0 0 ${TW} 0V20" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+        <path id="w-liq-${esc(t.id)}" d="M${x + 3} 80V170a${TW / 2 - 3} ${TW / 2 - 3} 0 0 0 ${TW - 6} 0V80Z" fill="#e8eef5"/>
+        <text x="${x + TW / 2}" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${esc(t.short || String(i + 1))}</text></g>`; }).join('');
+    const legend = tubes.map((t, i) => `<li><b>${esc(t.short || String(i + 1))}</b> · ${esc(t.label)} <span class="tres" id="w-res-${esc(t.id)}"></span></li>`).join('');
+    const btns = rs.map((r, i) => `<button type="button" class="b" data-r="${i}">${esc(r.label)}</button>`).join(' ');
+    const wells = plate ? plate.values.map((v, k) => `<div class="well"><i id="w-well-${k}"></i><small>${esc(String(v).replace('.', ','))}${plate.unit ? ' ' + esc(plate.unit) : ''}</small></div>`).join('') : '';
+    const html = `<style>.wtl{list-style:none;padding:0;margin:6px 0}.wtl li{margin:4px 0}.tres{font-weight:700}.wplate{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.well{display:flex;flex-direction:column;align-items:center;gap:2px}.well i{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:#f4f4f2}</style>
+      <svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(p.label || 'Tubes à essai')}">${tubeSvg}</svg>
+      <ul class="wtl">${legend}</ul><div class="row">${btns}</div>
+      ${plate ? `<p class="note" style="margin-bottom:0">${esc(plate.label || 'Plaque à godets')}</p><div class="wplate">${wells}</div>` : ''}`
+      + sliders(ins);
+    return { names, html, mount(root, api, missions) {
+      const $ = s => root.querySelector(s); let cur = -1;
+      const envOf = () => { const e = {}; ins.forEach(s => e[s.id] = +$('#w-' + s.id).value); return e; };
+      const draw = () => {
+        const g = envOf(), env = { ...g, reactif: cur + 1 };
+        ins.forEach(s => $(`#w-${s.id}-o`).textContent = '= ' + api.nf(g[s.id], 2) + (s.unit ? ' ' + s.unit : ''));
+        tubes.forEach(t => {
+          const te = { ...g }; tv.forEach(k => te[k] = (t.vars || {})[k] ?? 0);
+          R.forEach(r => env[`${t.id}_${r.id}`] = r.f(te));
+          const liq = $('#w-liq-' + t.id), res = $('#w-res-' + t.id);
+          if (cur < 0) { liq.setAttribute('fill', '#e8eef5'); res.textContent = ''; }
+          else { const c = colourOf(R[cur], env[`${t.id}_${R[cur].id}`]); liq.setAttribute('fill', c[2]); res.textContent = '→ ' + c[1]; }
+        });
+        if (pr) plate.values.forEach((v, k) => { const te = { ...g, [plate.var]: v }; tv.forEach(n => te[n] = (pr.tube.vars || {})[n] ?? 0);
+          $('#w-well-' + k).style.background = colourOf(pr.r, pr.r.f(te))[2]; });
+        missions.forEach(m => m.step(env));
+      };
+      ins.forEach(s => $('#w-' + s.id).addEventListener('input', draw));
+      wireChoices(root);
+      root.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { cur = +b.dataset.r; root.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); }));
+      draw();
+    } };
+  };
+
+  /* circuit: a generator, an interrupteur and two or three dipoles (lamps or resistors), in series or in parallel,
+     drawn as a schematic with a flow of current, an ammeter, and every value computed from U = R x I, the series
+     and parallel rules. Names usable in missions and exercises: U (V), montage (0 = série, 1 = dérivation),
+     ferme (1 = interrupteur fermé), I, Rtot, and for each dipole <id>: R_<id>, U_<id>, I_<id>, P_<id>. */
+  WIDGETS.circuit = p => {
+    const D = p.dipoles || [], src = p.source || { id: 'U', label: 'Tension du générateur', ar: 'توتر المولد', min: 1, max: 12, step: 1, value: 6, unit: 'V' };
+    if (D.length < 2 || D.length > 3) throw new Error('circuit : il faut 2 ou 3 dipôles');
+    const ids = D.map(d => String(d.id)); if (new Set(ids).size !== ids.length || ids.some(i => !/^\w+$/.test(i))) throw new Error('circuit : identifiants de dipôles invalides');
+    const sl = D.filter(d => d.R && typeof d.R === 'object'), mont = p.montages && p.montages.length ? p.montages : ['serie', 'derivation'];
+    const start = Object.assign({ montage: mont[0] === 'derivation' ? 1 : 0, ferme: 1 }, p.start || {});
+    const n = D.length, fixedR = d => (typeof d.R === 'number' ? d.R : d.R.value ?? d.R.min);
+    const names = ['U', 'montage', 'ferme', 'I', 'Rtot'].concat(...D.map(d => ['R_' + d.id, 'U_' + d.id, 'I_' + d.id, 'P_' + d.id]));
+    const sum = a => a.reduce((x, y) => x + y, 0);
+    const calc = v => {
+      const R = D.map(d => Math.max(1, v['R_' + d.id])), on = v.ferme ? 1 : 0, env = { U: v.U, montage: v.montage, ferme: v.ferme };
+      let Rtot, I, Ik, Uk;
+      if (v.montage === 0) { Rtot = sum(R); I = on * v.U / Rtot; Ik = R.map(() => I); Uk = R.map(r => r * I); }
+      else { Rtot = 1 / sum(R.map(r => 1 / r)); Ik = R.map(r => on * v.U / r); Uk = R.map(() => on * v.U); I = sum(Ik); }
+      env.I = I; env.Rtot = Rtot;
+      D.forEach((d, k) => { env['R_' + d.id] = R[k]; env['U_' + d.id] = Uk[k]; env['I_' + d.id] = Ik[k]; env['P_' + d.id] = Uk[k] * Ik[k]; });
+      return env;
+    };
+    /* ---- schematic ---- */
+    const W = 400, H = 250, top = 55, bot = 205, L = 45;
+    const bx = (mont, k) => mont === 0 ? 90 + 265 * (k + .5) / n : (n === 2 ? 170 + 150 * k : 150 + 85 * k);
+    const body = (d, k, x, y, vert, mt) => {
+      const lamp = d.kind !== 'resistor';
+      const sh = lamp ? `<circle id="w-ring-${mt}-${esc(d.id)}" cx="${x}" cy="${y}" r="16" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/><circle id="w-glow-${mt}-${esc(d.id)}" cx="${x}" cy="${y}" r="14" fill="var(--glow)" opacity="0"/>
+          <path d="M${x - 11} ${y - 11}L${x + 11} ${y + 11}M${x + 11} ${y - 11}L${x - 11} ${y + 11}" stroke="var(--ink)" stroke-width="2"/>`
+        : `<rect x="${vert ? x - 9 : x - 23}" y="${vert ? y - 23 : y - 9}" width="${vert ? 18 : 46}" height="${vert ? 46 : 18}" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/>`;
+      const lb = vert ? `<text x="${x + 26}" y="${y + 5}" font-size="14" font-weight="700" fill="var(--ink)">${esc(d.short || d.id)}</text>`
+        : `<text x="${x}" y="${y - 24}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${esc(d.short || d.id)}</text>`;
+      return sh + lb;
+    };
+    const switchSvg = (x, y, mt) => `<g><circle cx="${x - 20}" cy="${y}" r="3.5" fill="var(--ink)"/><circle cx="${x + 20}" cy="${y}" r="3.5" fill="var(--ink)"/>
+      <path id="w-sw-${mt}" d="M${x - 20} ${y}L${x + 18} ${y}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></g>`;
+    const ammeter = (x, y) => `<g><circle cx="${x}" cy="${y}" r="16" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">A</text></g>`;
+    const battery = `<g><path d="M${L - 14} 115H${L + 14}" stroke="var(--ink)" stroke-width="3.5"/><path d="M${L - 8} 128H${L + 8}" stroke="var(--ink)" stroke-width="3.5"/>
+      <text x="${L + 22}" y="112" font-size="14" font-weight="700" fill="var(--ink)">+</text><text x="${L + 22}" y="136" font-size="14" font-weight="700" fill="var(--ink)">−</text></g>`;
+    const layout = mt => {
+      const xs = D.map((_, k) => bx(mt, k)); let wires, bodies, parts, flows = [];
+      if (mt === 0) {
+        wires = `M${L} 115V${top}H355V${bot}H${L}V128`;
+        bodies = D.map((d, k) => body(d, k, xs[k], top, false, mt)).join('');
+        parts = switchSvg(270, bot, mt) + ammeter(130, bot);
+        flows = [{ d: `M${L} 115V${top}H355V${bot}H${L}V128`, i: 'main' }];
+      } else {
+        const xl = xs[n - 1];
+        wires = `M${L} 115V${top}H${xl}M${L} 128V${bot}H${xl}` + xs.map(x => `M${x} ${top}V${bot}`).join('');
+        bodies = D.map((d, k) => body(d, k, xs[k], 130, true, mt)).join('');
+        parts = switchSvg(105, top, mt) + ammeter(105, bot);
+        flows = [{ d: `M${L} 115V${top}H${xs[0]}`, i: 'main' }, { d: `M${xs[0]} ${bot}H${L}V128`, i: 'main' }];
+        for (let k = 0; k < n; k++) {
+          flows.push({ d: `M${xs[k]} ${top}V${bot}`, i: k });
+          if (k < n - 1) { flows.push({ d: `M${xs[k]} ${top}H${xs[k + 1]}`, i: 'tail' + k }); flows.push({ d: `M${xs[k + 1]} ${bot}H${xs[k]}`, i: 'tail' + k }); }
+        }
+      }
+      const fl = flows.map((f, j) => `<path class="wflow" data-i="${f.i}" d="${f.d}" fill="none" stroke="var(--heat)" stroke-width="4" stroke-dasharray="1 15" stroke-linecap="round"/>`).join('');
+      return `<g id="w-lay-${mt}"><path d="${wires}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>${fl}${bodies}${parts}</g>`;
+    };
+    const svg = `<style>@keyframes wflow{to{stroke-dashoffset:-16}}.wflow{opacity:0}.wflow.on{opacity:1;animation:wflow var(--wd,1s) linear infinite}.wflow.on.still{animation:none}
+      .wmeter{font:700 15px sans-serif;fill:var(--ink)}</style>
+      <svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(p.label || 'Circuit électrique')}">${battery}${[0, 1].filter(m => mont.includes(m ? 'derivation' : 'serie')).map(layout).join('')}
+      <text id="w-am" class="wmeter" x="${W - 12}" y="${H - 10}" text-anchor="end"></text></svg>`;
+    const montBtns = mont.length > 1 ? `<div class="row"><button type="button" class="b" data-m="0">En série<span style="display:block;font:400 14px 'Noto Naskh Arabic',serif;direction:rtl">على التوالي</span></button><button type="button" class="b" data-m="1">En dérivation<span style="display:block;font:400 14px 'Noto Naskh Arabic',serif;direction:rtl">على التفرع</span></button></div>` : '';
+    const sliderIns = [{ id: src.id || 'U', label: src.label, ar: src.ar || 'توتر المولد', min: src.min, max: src.max, step: src.step || 1, value: src.value ?? src.min, unit: src.unit || 'V' }]
+      .concat(sl.map(d => ({ id: 'R_' + d.id, label: 'Résistance de ' + (d.label || d.id), ar: 'مقاومة ' + (d.labelAr || d.label || d.id), min: d.R.min, max: d.R.max, step: d.R.step || 1, value: d.R.value ?? d.R.min, unit: 'Ω' })));
+    const cardsOf = [{ id: 'I', label: 'Courant dans la pile', arHtml: 'التيار في المولد', unit: 'A' }, { id: 'Rtot', label: 'Résistance équivalente', arHtml: 'المقاومة المكافئة', unit: 'Ω' }]
+      .concat(...D.map(d => [{ id: 'U_' + d.id, label: 'Tension aux bornes de ' + (d.short || d.id), arHtml: 'التوتر بين مربطي <bdi dir="ltr">' + esc(d.short || d.id) + '</bdi>', unit: 'V' }, { id: 'I_' + d.id, label: 'Courant dans ' + (d.short || d.id), arHtml: 'التيار في <bdi dir="ltr">' + esc(d.short || d.id) + '</bdi>', unit: 'A' }]));
+    const carnetCols = sliderIns.map(s => ({ ...s, digits: 1 })).concat(cardsOf.map(c => ({ ...c, digits: c.unit === 'A' ? 3 : 2 })));
+    const html = svg + `<div class="row"><button type="button" class="b" id="w-sw-btn" aria-pressed="true"></button></div>` + montBtns + cards(cardsOf) + sliders(sliderIns) + carnet([], carnetCols).replace('<th>', '<th>');
+    return { names: names.concat(['I']).filter((v, i, a) => a.indexOf(v) === i), html, mount(root, api, missions) {
+      const $ = s => root.querySelector(s); let mt = start.montage, closed = start.ferme ? 1 : 0;
+      const read = () => { const v = { U: +$('#w-' + sliderIns[0].id).value, montage: mt, ferme: closed };
+        D.forEach(d => v['R_' + d.id] = sl.includes(d) ? +$('#w-R_' + d.id).value : fixedR(d)); return calc(v); };
+      const draw = () => {
+        const env = read();
+        sliderIns.forEach(s => $('#w-' + s.id + '-o').textContent = '= ' + api.nf(env[s.id === (src.id || 'U') ? 'U' : s.id], 1) + ' ' + s.unit);
+        // a current under 0,1 A keeps three decimals, so 1 V on 120 Ω reads 0,008 A and not 0,01 A
+        const nfA = x => api.nf(x, x > 1e-9 && x < 0.1 ? 3 : 2);
+        cardsOf.forEach(c => $('#w-' + c.id).textContent = (c.unit === 'A' ? nfA(env[c.id]) : api.nf(env[c.id], 2)) + ' ' + c.unit);
+        [0, 1].forEach(m => { const g = $('#w-lay-' + m); if (g) g.style.display = m === mt ? '' : 'none'; });
+        root.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === mt));
+        const sw = $('#w-sw-btn'); sw.setAttribute('aria-pressed', closed ? 'true' : 'false'); sw.innerHTML = (closed ? 'Interrupteur fermé · cliquer pour ouvrir' : 'Interrupteur ouvert · cliquer pour fermer') + `<span style="display:block;font:400 14px 'Noto Naskh Arabic',serif;direction:rtl">${closed ? 'القاطع مغلق · انقر لفتحه' : 'القاطع مفتوح · انقر لإغلاقه'}</span>`;
+        const hand = $('#w-sw-' + mt), cx = mt === 0 ? 270 : 105, cy = mt === 0 ? bot : top;
+        if (hand) hand.setAttribute('d', closed ? `M${cx - 20} ${cy}L${cx + 18} ${cy}` : `M${cx - 20} ${cy}L${cx + 14} ${cy - 24}`);
+        // a lamp glows with P ÷ Pn; above 1,5 × Pn its outline turns red (it would burn out)
+        const over = [];
+        D.forEach(d => { const g = $('#w-glow-' + mt + '-' + d.id), r = $('#w-ring-' + mt + '-' + d.id), q = env['P_' + d.id] / (d.pn || 2);
+          if (g) g.setAttribute('opacity', Math.min(1, q).toFixed(2));
+          if (r) { r.setAttribute('stroke', q > 1.5 ? 'var(--bad)' : 'var(--ink)'); if (q > 1.5) over.push(d.short || d.id); } });
+        // flow speed follows the current in each wire
+        const iof = key => key === 'main' ? env.I : /^tail/.test(key) ? sum(D.slice(+key.slice(4) + 1).map(d => env['I_' + d.id])) : env['I_' + D[+key].id];
+        root.querySelectorAll('#w-lay-' + mt + ' .wflow').forEach(el => { const i = iof(el.dataset.i), on = i > 1e-6;
+          el.classList.toggle('on', on); el.classList.toggle('still', !api.reduce ? false : true); el.style.setProperty('--wd', Math.max(.3, Math.min(5, .5 / i)).toFixed(2) + 's'); });
+        $('#w-am').textContent = 'I = ' + nfA(env.I) + ' A' + (over.length ? ' · ' + over.join(', ') + ' : surtension' : '');
+        missions.forEach(m => m.step(env));
+      };
+      root.querySelectorAll('input[type=range]').forEach(i => i.addEventListener('input', draw));
+      root.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { mt = +b.dataset.m; draw(); }));
+      $('#w-sw-btn').addEventListener('click', () => { closed = closed ? 0 : 1; draw(); });
+      $('#w-note').addEventListener('click', () => { const env = read(), tr = document.createElement('tr');
+        tr.innerHTML = carnetCols.map(c => `<td>${api.nf(env[c.id === (src.id || 'U') ? 'U' : c.id], c.digits)}</td>`).join(''); $('#w-log').prepend(tr); });
+      draw();
+    } };
+  };
+
+
+  /* thales: a triangle ABC, M on [AB] with AM = k x AB, N on [AC] with AN = t x AC, the segment [MN] drawn green
+     when (MN) is parallel to (BC). Names for missions and exercises: AB, AC, k, t, AM, AN, BC, MN, para (1 when k = t),
+     rBC (MN / BC). Param: angle (angle A in degrees, default 55). */
+  WIDGETS.thales = p => {
+    const A = +(p.angle || 55), c = Math.cos(A * Math.PI / 180), sn = Math.sin(A * Math.PI / 180);
+    const ins = p.inputs || [
+      { id: 'AB', label: 'Longueur AB', ar: 'الطول AB', min: 4, max: 10, step: 1, value: 8, unit: 'cm' },
+      { id: 'AC', label: 'Longueur AC', ar: 'الطول AC', min: 4, max: 10, step: 1, value: 6, unit: 'cm' },
+      { id: 'k', label: 'Position de M : AM ÷ AB', ar: 'موضع M: AM ÷ AB', min: .2, max: .8, step: .1, value: .5 },
+      { id: 't', label: 'Position de N : AN ÷ AC', ar: 'موضع N: AN ÷ AC', min: .2, max: .8, step: .1, value: .3 }];
+    const f = `${c.toFixed(6)}`;
+    const outs = [
+      { id: 'AM', label: 'AM', expr: 'k*AB', unit: 'cm', digits: 2 }, { id: 'AN', label: 'AN', expr: 't*AC', unit: 'cm', digits: 2 },
+      { id: 'BC', label: 'BC', expr: `sqrt(AB^2+AC^2-2*AB*AC*${f})`, unit: 'cm', digits: 2 },
+      { id: 'MN', label: 'MN', expr: `sqrt(AM^2+AN^2-2*AM*AN*${f})`, unit: 'cm', digits: 2 },
+      { id: 'para', label: '(MN) ∥ (BC) ?', ar: 'هل (MN) ∥ (BC)؟', expr: 'abs(k-t) < 0.001', digits: 0, labels: { 0: 'non', 1: 'oui' }, labelsAr: { 0: 'لا', 1: 'نعم' } },
+      { id: 'rBC', label: 'MN ÷ BC', expr: 'MN/BC', digits: 2 }];
+    const cc = core({ inputs: ins, outputs: outs }, (root, env) => {
+      const g = id => root.querySelector('#w-' + id);
+      const s = Math.min(320 / Math.max(env.AB, env.AC * c), 195 / (env.AC * sn)), ox = 40, oy = 232;
+      const P = (d, a) => [ox + s * d * c * (a ? 1 : 0) + s * d * (a ? 0 : 1), oy - s * d * sn * (a ? 1 : 0)];
+      const pt = { A: [ox, oy], B: P(env.AB, 0), C: P(env.AC, 1), M: P(env.AM, 0), N: P(env.AN, 1) };
+      const xy = (id, q, dx, dy) => { const e = g('p-' + id); e.setAttribute('cx', q[0]); e.setAttribute('cy', q[1]); const t = g('l-' + id); t.setAttribute('x', q[0] + dx); t.setAttribute('y', q[1] + dy); };
+      xy('A', pt.A, -16, 6); xy('B', pt.B, 8, 6); xy('C', pt.C, 8, -4); xy('M', pt.M, -4, 22); xy('N', pt.N, -22, -6);
+      g('tri').setAttribute('points', [pt.A, pt.B, pt.C].map(q => q.join(',')).join(' '));
+      const mn = g('mn'); mn.setAttribute('x1', pt.M[0]); mn.setAttribute('y1', pt.M[1]); mn.setAttribute('x2', pt.N[0]); mn.setAttribute('y2', pt.N[1]);
+      mn.setAttribute('stroke', env.para ? 'var(--ok)' : 'var(--bad)');
+      g('verdict').textContent = env.para ? '(MN) ∥ (BC)' : '(MN) pas parallèle à (BC)';
+    });
+    const svg = `<svg class="fig" viewBox="0 0 400 280" role="img" aria-label="Triangle ABC avec les points M et N">
+      <polygon id="w-tri" points="" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+      <line id="w-mn" x1="0" y1="0" x2="0" y2="0" stroke="var(--bad)" stroke-width="4" stroke-linecap="round"/>
+      ${['A', 'B', 'C', 'M', 'N'].map(n => `<circle id="w-p-${n}" r="4.5" fill="var(--ink)"/><text id="w-l-${n}" font-size="16" font-weight="700" fill="var(--ink)">${n}</text>`).join('')}
+      <text id="w-verdict" x="200" y="274" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)"></text></svg>`;
+    return { names: cc.names, mount: cc.mount, html: svg + cards(cc.outs) + sliders(cc.ins) + carnet(cc.ins, cc.outs) };
+  };
+
+
+  /* triangle: a triangle ABC built from the sides a = CB, b = CA and the angle C (degrees); the third side and the two
+     other angles are computed. Names for missions and exercises: a, b, C, c, A, B, somme (A + B + C), a2, b2, c2,
+     sab (a2 + b2), droit (1 when C = 90 degrees). The right angle mark turns green when C = 90. */
+  WIDGETS.triangle = p => {
+    const ins = p.inputs || [
+      { id: 'a', label: 'Côté a = CB', ar: 'الضلع a = CB', min: 3, max: 10, step: 1, value: 6, unit: 'cm' },
+      { id: 'b', label: 'Côté b = CA', ar: 'الضلع b = CA', min: 3, max: 10, step: 1, value: 8, unit: 'cm' },
+      { id: 'C', label: 'Angle en C', ar: 'الزاوية في C', min: 30, max: 150, step: 5, value: 60, unit: '°' }];
+    const outs = [
+      { id: 'c', label: 'Côté c = AB', ar: 'الضلع c = AB', expr: 'sqrt(a^2+b^2-2*a*b*cosd(C))', unit: 'cm', digits: 2 },
+      { id: 'A', label: 'Angle en A', ar: 'الزاوية في A', expr: 'acosd((b^2+c^2-a^2)/(2*b*c))', unit: '°', digits: 1 },
+      { id: 'B', label: 'Angle en B', ar: 'الزاوية في B', expr: 'acosd((a^2+c^2-b^2)/(2*a*c))', unit: '°', digits: 1 },
+      { id: 'somme', label: 'A + B + C', ar: 'مجموع الزوايا', expr: 'A+B+C', unit: '°', digits: 1 },
+      { id: 'a2', label: 'a²', expr: 'a^2', digits: 1 }, { id: 'b2', label: 'b²', expr: 'b^2', digits: 1 },
+      { id: 'sab', label: 'a² + b²', expr: 'a^2+b^2', digits: 1 }, { id: 'c2', label: 'c²', expr: 'c^2', digits: 1 },
+      { id: 'droit', label: 'Angle droit en C ?', ar: 'هل الزاوية في C قائمة؟', expr: 'abs(C-90) < 0.5', digits: 0, labels: { 0: 'non', 1: 'oui' }, labelsAr: { 0: 'لا', 1: 'نعم' } }];
+    const cc = core({ inputs: ins, outputs: outs }, (root, env) => {
+      const g = id => root.querySelector('#w-' + id), r = Math.PI / 180;
+      const pts = { C: [0, 0], B: [env.a, 0], A: [env.b * Math.cos(env.C * r), env.b * Math.sin(env.C * r)] };
+      const xs = Object.values(pts).map(q => q[0]), ys = Object.values(pts).map(q => q[1]);
+      const x0 = Math.min(...xs), y1 = Math.max(...ys), s = Math.min(250 / (Math.max(...xs) - x0), 175 / y1), ox = (400 - s * (Math.max(...xs) - x0)) / 2 - s * x0, oy = 210;
+      const T = q => [ox + s * q[0], oy - s * q[1]], P = {}; Object.keys(pts).forEach(k => P[k] = T(pts[k]));
+      g('t-tri').setAttribute('points', ['A', 'B', 'C'].map(k => P[k].join(',')).join(' '));
+      const cen = [(P.A[0] + P.B[0] + P.C[0]) / 3, (P.A[1] + P.B[1] + P.C[1]) / 3];
+      const put = (id, q, dist, t) => { let dx = q[0] - cen[0], dy = q[1] - cen[1]; const n = Math.hypot(dx, dy) || 1; dx /= n; dy /= n;
+        const e = g('t-' + id); e.setAttribute('x', q[0] + dx * dist); e.setAttribute('y', q[1] + dy * dist + 5); e.textContent = t;
+        e.setAttribute('text-anchor', dx > .35 ? 'start' : dx < -.35 ? 'end' : 'middle'); };
+      const mid = (u, v) => [(u[0] + v[0]) / 2, (u[1] + v[1]) / 2], f = v => api0.nf(v, 0);
+      put('A', P.A, 16, 'A ' + f(env.A) + '°'); put('B', P.B, 16, 'B ' + f(env.B) + '°'); put('C', P.C, 16, 'C ' + f(env.C) + '°');
+      put('a', mid(P.C, P.B), 18, 'a = ' + f(env.a)); put('b', mid(P.C, P.A), 18, 'b = ' + f(env.b)); put('c', mid(P.A, P.B), 18, 'c = ' + api0.nf(env.c, 2));
+      const m = g('t-ang'); m.setAttribute('d', env.droit ? `M${P.C[0] + 16 * Math.sign(P.B[0] - P.C[0])} ${P.C[1]}v-16h${-16 * Math.sign(P.B[0] - P.C[0])}` : '');
+    });
+    let api0 = { nf: (v, d) => String(+v.toFixed(d)).replace('.', ',') };
+    const text = id => `<text id="w-t-${id}" font-size="15" font-weight="700" fill="var(--ink)" stroke="var(--card)" stroke-width="4" paint-order="stroke"></text>`;
+    const svg = `<svg class="fig" viewBox="0 0 400 250" role="img" aria-label="Triangle ABC">
+      <polygon id="w-t-tri" points="" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+      <path id="w-t-ang" d="" fill="none" stroke="var(--ok)" stroke-width="3"/>${['A', 'B', 'C', 'a', 'b', 'c'].map(text).join('')}</svg>`;
+    const mount = (root, api, missions) => { api0 = api; cc.mount(root, api, missions); };
+    return { names: cc.names, mount, html: svg + cards(cc.outs) + sliders(cc.ins) + carnet(cc.ins, cc.outs) };
+  };
+
+  /* ---------- missions: « valeurs » (each listed value of one input seen, optionally while a condition holds) or « condition » ---------- */
+  function missionRunners(list, names, api) {
+    return list.map(ms => {
+      if (ms.type === 'valeurs') {
+        const when = ms.when ? compile(ms.when, names) : () => 1, seen = new Set();
+        return { step(env) { if (!when(env)) return; ms.values.forEach(v => { if (Math.abs(env[ms.input] - v) < 1e-9) seen.add(v); }); if (seen.size === ms.values.length) api.done(ms.id); } };
+      }
+      if (ms.type === 'condition') { const c = compile(ms.expr, names); return { step(env) { if (c(env)) api.done(ms.id); } }; }
+      throw new Error(`mission « ${ms.id} » : type inconnu « ${ms.type} »`);
+    });
+  }
+
+  /* ---------- exercises: vars, then question template, answer and traps as expressions ---------- */
+  function level(lv) {
+    const names = [], gens = (lv.vars || []).map(([k, def]) => {
+      const d = String(def).trim(), w = d.split(/\s+/); let g;
+      if (w[0] === 'int') { const [a, b, s] = w.slice(1).map(Number); g = R => R.int(a, b, s || 1); }
+      else if (w[0] === 'pick') { const list = w.slice(1).map(Number); if (list.some(isNaN)) throw new Error(`liste invalide pour ${k}`); g = R => R.pick(list); }
+      else { const f = compile(d, names.slice()); g = (R, env) => f(env); }
+      names.push(k); return [k, g];
+    });
+    const ans = compile(lv.answer, names), traps = (lv.traps || []).map(([e, c]) => [compile(e, names), c]);
+    return { label: lv.label, make(R) {
+      const env = {}; gens.forEach(([k, g]) => env[k] = g(R, env));
+      const un = t => t.replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+      return { q: un(fill(lv.q, env, R.nf)), ar: lv.ar ? un(fill(lv.ar, env, R.nf)) : '',
+        unit: lv.unit || ' ', ans: ans(env), digits: lv.digits ?? 2, traps: traps.map(([f, c]) => [f(env), c]) };
+    } };
+  }
+
+
+  /* the opening picture: the same scene language, drawn once (numbers and t = 0 only) */
+  function storyHtml(st) {
+    if (!Array.isArray(st) || st.length < 2 || st.length > 5) throw new Error('hook.story : 2 à 5 images');
+    if (typeof document === 'undefined') return '';
+    return SCENE_CSS + `<div class="fstory" tabindex="0" aria-label="Histoire en ${st.length} images, glisse pour avancer">` + st.map((p, i) => {
+      const svg = sceneSvg(sceneOf(need0(p, 'scene'), []), { t: 0, sec: 0 }, nfPlain).outerHTML;
+      return `<figure>${svg}<figcaption><b>${i + 1}/${st.length}</b>${esc(p.text || '')}${p.ar ? `<span class="ar" dir="rtl" lang="ar">${isoAr(esc(p.ar))}</span>` : ''}</figcaption></figure>`; }).join('') + '</div>';
+  }
+  const isoAr = t => { const E = { '&lt;': '\uE001', '&gt;': '\uE002', '&amp;': '\uE003', '&quot;': '\uE004' }, B = { '\uE001': '&lt;', '\uE002': '&gt;', '\uE003': '&amp;', '\uE004': '&quot;' };
+    const ch = 'A-Za-z0-9°₀-₉⁺⁻²³√\\uE001\\uE002\\u2212';
+    const re = new RegExp(`[${ch}(][${ch}'.,=+×÷%/()\\s–-]*[${ch}'%)]|[${ch}]`, 'g');
+    return t.replace(/&(lt|gt|amp|quot);/g, m => E[m]).replace(re, m => `<bdi dir="ltr">${m.length < 24 ? m.replace(/ /g, '\u00a0') : m}</bdi>`).replace(/[\uE001-\uE004]/g, c => B[c]); };
+  const need0 = (o, k) => { if (!o || !o[k]) throw new Error(`hook.story : ${k} manquant`); return o[k]; };
+  function hookSvg(sc) {
+    if (!sc) return '';
+    const S = sceneOf(sc, []);
+    if (typeof document === 'undefined') return '';
+    const svg = sceneSvg(S, { t: 0, sec: 0 }, nfPlain);
+    return SCENE_CSS + svg.outerHTML;
+  }
+
+  /* ---------- the whole lesson ---------- */
+  function lessonFromSpec(S) {
+    const need = (o, k, where) => { if (o == null || o[k] == null || o[k] === '') throw new Error(`${where}.${k} manquant`); return o[k]; };
+    ['meta', 'misconceptions', 'hook', 'predict', 'experiment', 'rule', 'proof', 'exercises', 'check'].forEach(k => need(S, k, 'spec'));
+    const x = S.experiment, mk = WIDGETS[x.widget];
+    if (!mk) throw new Error(`widget inconnu « ${x.widget} ». Disponibles : ${Object.keys(WIDGETS).join(', ')}`);
+    const w = mk(x.params || {});
+    (x.missions || []).forEach(m => { if (m.type === 'valeurs' && !w.names.includes(m.input)) throw new Error(`mission « ${m.id} » : curseur « ${m.input} » inconnu`); });
+    const q = arr => arr.map(it => ({ q: esc(it.q), ar: String(it.ar || ''), options: it.options.map(([l, c]) => [esc(l), String(c)]) }));
+    const mis = {}; Object.entries(S.misconceptions).forEach(([k, v]) => mis[k] = { fr: esc(v.fr), ar: String(v.ar || '') });
+    const voice = o => o.audio ? { audio: String(o.audio), audioText: String(o.audioText || '') } : {};
+    const levels = S.exercises.levels.map(level);
+    return {
+      meta: { kicker: esc(S.meta.kicker), title: esc(need(S.meta, 'title', 'meta')), titleAr: String(S.meta.titleAr || ''), short: esc(S.meta.short || S.meta.title), classes: (S.meta.classes || []).map(String), footer: String(S.meta.footer || '') },
+      misconceptions: mis,
+      hook: { title: esc(S.hook.title), svg: S.hook.story ? storyHtml(S.hook.story) : hookSvg(S.hook.scene), text: esc(S.hook.text), ar: String(S.hook.ar || ''), ...voice(S.hook) },
+      predict: q(S.predict),
+      experiment: { title: esc(x.title), titleAr: String(x.titleAr || ''), intro: esc(x.intro || ''), introAr: String(x.introAr || ''), html: w.html,
+        missions: (x.missions || []).map(m => ({ id: String(m.id), text: esc(m.text), ar: String(m.ar || '') })), required: x.required && x.required.length ? x.required.map(String) : undefined, note: esc(x.note || ''),
+        mount(root, api) { w.mount(root, api, missionRunners(x.missions || [], w.names, api)); } },
+      rule: { blocks: S.rule.blocks.map(b => ({ formula: esc(b.formula), text: esc(b.text || ''), ar: String(b.ar || '') })), seen: esc(S.rule.seen || ''), ...voice(S.rule) },
+      proof: { title: esc(S.proof.title), html: (S.proof.paras || []).map((p, i) => `<p${i === 0 && S.proof.firstIsFormula ? ' class="hand" style="font-size:20px"' : ''}>${esc(p)}</p>`).join(''), ar: String(S.proof.ar || '') },
+      exercises: { levels },
+      check: q(S.check)
+    };
+  }
+
+  return { lessonFromSpec, compile, widgets: () => Object.keys(WIDGETS), version: 'v1.6.2' };
+})();
+
+const SPEC = {
+ "meta": {
+  "kicker": "Mathématiques · 1re année collège · Le concept en main",
+  "title": "Périmètre et aire : deux mesures différentes",
+  "titleAr": "المحيط والمساحة: قياسان مختلفان",
+  "short": "Périmètre et aire",
+  "classes": [
+   "1APIC"
+  ],
+  "footer": "Textes et valeurs originaux. Non relu par un professeur."
+ },
+ "misconceptions": {
+  "aire_perimetre": {
+   "fr": "Le périmètre est le tour de la figure (une longueur), pas la surface : on additionne les côtés, on ne les multiplie pas.",
+   "ar": "المحيط هو طول حدود الشكل لا سطحه: نجمع الأضلاع ولا نضربها."
+  },
+  "moitie_perimetre": {
+   "fr": "Le périmètre compte les quatre côtés : L + l est seulement la moitié du tour.",
+   "ar": "المحيط يحسب الأضلاع الأربعة: L + l هو نصف المحيط فقط."
+  },
+  "perimetre_aire": {
+   "fr": "L'aire est la surface couverte : on multiplie la longueur par la largeur, on n'additionne pas.",
+   "ar": "المساحة هي السطح المغطى: نضرب الطول في العرض ولا نجمع."
+  },
+  "aire_doublee": {
+   "fr": "Si on double le côté d'un carré, l'aire est multipliée par 4, pas par 2.",
+   "ar": "إذا تضاعف ضلع مربع تُضرب مساحته في 4 لا في 2."
+  },
+  "cote_double": {
+   "fr": "Il faut calculer l'aire du nouveau carré : côté × côté, avec le nouveau côté.",
+   "ar": "يجب حساب مساحة المربع الجديد: الضلع × الضلع بالضلع الجديد."
+  }
+ },
+ "hook": {
+  "title": "La clôture du jardin",
+  "text": "Un jardin rectangulaire mesure 6 m sur 4 m. On veut mettre une clôture tout autour.\nAdam calcule 6 × 4 = 24 m.\nNora calcule 2 × (6 + 4) = 20 m.\nQui a raison ?",
+  "ar": "حديقة مستطيلة قياسها 6 م على 4 م. نريد وضع سياج حولها.\nيحسب آدم 6 × 4 = 24 م.\nوتحسب نورة 2 × (6 + 4) = 20 م.\nمن على حق؟",
+  "audio": "audio/maths-1ac-perimetre-aire-histoire.mp3",
+  "audioText": "عندنا جنينة مستطيلة، طولها ستة وعرضها أربعة. بغينا نديرو سياج على الجنينة. آدم كيقول ستة ضرب أربعة بأربعة وعشرين متر. ونورة كتقول جوج ضرب ستة زائد أربعة بعشرين متر. شكون الصحيح؟ دير التوقع ديالك.",
+  "scene": {
+   "w": 330,
+   "h": 150,
+   "items": [
+    {
+     "type": "rect",
+     "x": 55,
+     "y": 25,
+     "w": 180,
+     "h": 100,
+     "fill": "green",
+     "op": 0.55,
+     "stroke": "ink",
+     "sw": 4,
+     "dash": "8 5"
+    },
+    {
+     "type": "text",
+     "x": 145,
+     "y": 18,
+     "text": "6 m",
+     "size": 14,
+     "bold": true
+    },
+    {
+     "type": "text",
+     "x": 265,
+     "y": 80,
+     "text": "4 m",
+     "size": 14,
+     "bold": true
+    },
+    {
+     "type": "text",
+     "x": 145,
+     "y": 80,
+     "text": "jardin",
+     "size": 14,
+     "bold": true
+    },
+    {
+     "type": "text",
+     "x": 145,
+     "y": 142,
+     "text": "clôture = tout le tour",
+     "size": 12
+    }
+   ]
+  }
+ },
+ "predict": [
+  {
+   "q": "Un rectangle mesure 5 cm sur 3 cm.\nSon périmètre est :",
+   "ar": "مستطيل قياسه 5 سم على 3 سم.\nمحيطه هو:",
+   "options": [
+    [
+     "16 cm",
+     ""
+    ],
+    [
+     "15 cm",
+     "aire_perimetre"
+    ],
+    [
+     "8 cm",
+     "moitie_perimetre"
+    ]
+   ]
+  },
+  {
+   "q": "Un rectangle mesure 5 cm sur 3 cm.\nSon aire est :",
+   "ar": "مستطيل قياسه 5 سم على 3 سم.\nمساحته هي:",
+   "options": [
+    [
+     "15 cm²",
+     ""
+    ],
+    [
+     "16 cm²",
+     "perimetre_aire"
+    ],
+    [
+     "8 cm²",
+     "moitie_perimetre"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "Le rectangle qui change",
+  "titleAr": "المستطيل المتغير",
+  "intro": "Change la longueur L et la largeur l. Compare le périmètre et l'aire, puis ce qui arrive quand on double les deux côtés.",
+  "introAr": "غيّر الطول L والعرض l. قارن المحيط بالمساحة ثم ما يحدث عند مضاعفة الضلعين.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "L",
+     "label": "Longueur L (cm)",
+     "min": 2,
+     "max": 8,
+     "step": 1,
+     "value": 6,
+     "ar": "الطول L"
+    },
+    {
+     "id": "l",
+     "label": "Largeur l (cm)",
+     "min": 2,
+     "max": 6,
+     "step": 1,
+     "value": 4,
+     "ar": "العرض l"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "P",
+     "label": "Périmètre 2 × (L + l)",
+     "unit": "cm",
+     "expr": "2*(L+l)",
+     "digits": 0,
+     "ar": "المحيط"
+    },
+    {
+     "id": "A",
+     "label": "Aire L × l",
+     "unit": "cm²",
+     "expr": "L*l",
+     "digits": 0,
+     "ar": "المساحة"
+    },
+    {
+     "id": "P2",
+     "label": "Périmètre si on double",
+     "unit": "cm",
+     "expr": "4*(L+l)",
+     "digits": 0,
+     "ar": "المحيط عند المضاعفة"
+    },
+    {
+     "id": "A2",
+     "label": "Aire si on double",
+     "unit": "cm²",
+     "expr": "4*L*l",
+     "digits": 0,
+     "ar": "المساحة عند المضاعفة"
+    }
+   ],
+   "scene": {
+    "w": 330,
+    "h": 150,
+    "items": [
+     {
+      "type": "rect",
+      "x": 20,
+      "y": "140-20*l",
+      "w": "20*L",
+      "h": "20*l",
+      "fill": "green",
+      "op": 0.5,
+      "stroke": "ink",
+      "sw": 4,
+      "dash": "8 5"
+     },
+     {
+      "type": "line",
+      "x1": "20+20*(j+1)",
+      "y1": "140-20*l",
+      "x2": "20+20*(j+1)",
+      "y2": 140,
+      "stroke": "sand",
+      "sw": 1,
+      "repeat": {
+       "n": "L-1",
+       "as": "j"
+      }
+     },
+     {
+      "type": "text",
+      "x": "20+10*L",
+      "y": "134-20*l",
+      "text": "{L:0} cm",
+      "size": 12,
+      "bold": true
+     },
+     {
+      "type": "text",
+      "x": 270,
+      "y": 60,
+      "text": "tour : {P:0} cm",
+      "size": 13,
+      "bold": true
+     },
+     {
+      "type": "text",
+      "x": 270,
+      "y": 90,
+      "text": "surface : {A:0} cm²",
+      "size": 13,
+      "bold": true
+     }
+    ]
+   }
+  },
+  "missions": [
+   {
+    "id": "mem",
+    "type": "condition",
+    "expr": "L == 8 && l == 2",
+    "text": "Mets L = 8 et l = 2.\nNote le périmètre et l'aire.",
+    "ar": "ضع L = 8 وl = 2.\nدوّن المحيط والمساحة."
+   },
+   {
+    "id": "carre",
+    "type": "condition",
+    "expr": "L == 5 && l == 5 || L == 6 && l == 4",
+    "text": "Mets L = 5 et l = 5 (ou L = 6, l = 4).\nLe périmètre est-il le même ? et l'aire ?",
+    "ar": "ضع L = 5 وl = 5 (أو L = 6 وl = 4).\nهل المحيط هو نفسه؟ والمساحة؟"
+   },
+   {
+    "id": "dbl",
+    "type": "condition",
+    "expr": "L == 4 && l == 3",
+    "text": "Mets L = 4 et l = 3.\nCompare avec les valeurs quand on double les deux côtés.",
+    "ar": "ضع L = 4 وl = 3.\nقارن بالقيم عند مضاعفة الضلعين."
+   }
+  ],
+  "required": [
+   "mem",
+   "carre"
+  ],
+  "note": "Deux rectangles peuvent avoir le même périmètre et des aires différentes. En doublant les côtés, le périmètre double, l'aire est multipliée par 4."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "périmètre = 2 × (L + l)",
+    "text": "Le périmètre est la longueur du tour. Il se mesure en cm ou en m.",
+    "ar": "المحيط هو طول الحدود ويقاس بالسنتيمتر أو المتر."
+   },
+   {
+    "formula": "aire = L × l",
+    "text": "L'aire est la surface couverte. Elle se mesure en cm² ou en m².",
+    "ar": "المساحة هي السطح المغطى وتقاس بالسنتيمتر المربع أو المتر المربع."
+   },
+   {
+    "formula": "côtés × 2 → aire × 4",
+    "text": "Si on double tous les côtés, le périmètre est multiplié par 2 et l'aire par 4.",
+    "ar": "إذا تضاعفت كل الأضلاع تُضرب المحيط في 2 والمساحة في 4."
+   }
+  ],
+  "seen": "6 m sur 4 m : périmètre 20 m, aire 24 m². La clôture se mesure avec le périmètre, pas avec l'aire.",
+  "audio": "audio/maths-1ac-perimetre-aire-regle.mp3",
+  "audioText": "القاعدة هي هادي. المحيط هو الدورة ديال الشكل، كنحسبوه بجوج ضرب الطول زائد العرض. والمساحة هي السطح، كنحسبوها بالطول ضرب العرض. المحيط كيتقاس بالمتر، والمساحة بالمتر المربع. وملي كنضاعفو الأضلاع، المحيط كيتضاعف، والمساحة كتتضرب فأربعة."
+ },
+ "proof": {
+  "title": "Pourquoi l'aire est multipliée par 4 ?",
+  "firstIsFormula": true,
+  "paras": [
+   "Carré de côté 2 : aire 4. Carré de côté 4 : aire 16 = 4 × 4",
+   "Un carré de côté doublé contient 2 rangées de 2 carrés du côté initial, soit 4 petits carrés : l'aire est multipliée par 2 × 2 = 4."
+  ],
+  "ar": "مربع ضلعه مضاعف يحتوي على 4 مربعات صغيرة من الضلع الأصلي، فتُضرب مساحته في 2 × 2 = 4."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "L",
+      "pick 5 6 8"
+     ],
+     [
+      "l",
+      "pick 2 4 7"
+     ]
+    ],
+    "q": "Un rectangle mesure {L:0} cm sur {l:0} cm. Quel est son périmètre, en cm ?",
+    "unit": " ",
+    "answer": "2*(L+l)",
+    "digits": 0,
+    "traps": [
+     [
+      "L*l",
+      "aire_perimetre"
+     ],
+     [
+      "L+l",
+      "moitie_perimetre"
+     ]
+    ],
+    "ar": "مستطيل قياسه {L:0} سم على {l:0} سم. ما محيطه بالسنتيمتر؟"
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "L",
+      "pick 5 6 8"
+     ],
+     [
+      "l",
+      "pick 2 4 7"
+     ]
+    ],
+    "q": "Un rectangle mesure {L:0} cm sur {l:0} cm. Quelle est son aire, en cm² ?",
+    "unit": " ",
+    "answer": "L*l",
+    "digits": 0,
+    "traps": [
+     [
+      "2*(L+l)",
+      "perimetre_aire"
+     ],
+     [
+      "L+l",
+      "moitie_perimetre"
+     ]
+    ],
+    "ar": "مستطيل قياسه {L:0} سم على {l:0} سم. ما مساحته بالسنتيمتر المربع؟"
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "c",
+      "pick 2 3 4"
+     ]
+    ],
+    "q": "Un carré a pour côté {c:0} cm. On double son côté. Quelle est l'aire du nouveau carré, en cm² ?",
+    "unit": " ",
+    "answer": "4*c*c",
+    "digits": 0,
+    "traps": [
+     [
+      "2*c*c",
+      "aire_doublee"
+     ],
+     [
+      "2*c",
+      "cote_double"
+     ]
+    ],
+    "ar": "مربع ضلعه {c:0} سم. نضاعف ضلعه. ما مساحة المربع الجديد بالسنتيمتر المربع؟"
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "Pour mettre une clôture autour d'un terrain, on calcule :",
+   "ar": "لوضع سياج حول أرض نحسب:",
+   "options": [
+    [
+     "le périmètre",
+     ""
+    ],
+    [
+     "l'aire",
+     "aire_perimetre"
+    ],
+    [
+     "la moitié de l'aire",
+     "moitie_perimetre"
+    ]
+   ]
+  },
+  {
+   "q": "Un rectangle de 7 cm sur 2 cm a pour aire :",
+   "ar": "مستطيل 7 سم على 2 سم مساحته:",
+   "options": [
+    [
+     "14 cm²",
+     ""
+    ],
+    [
+     "18 cm²",
+     "perimetre_aire"
+    ],
+    [
+     "9 cm²",
+     "moitie_perimetre"
+    ]
+   ]
+  },
+  {
+   "q": "On double le côté d'un carré. Son aire est :",
+   "ar": "نضاعف ضلع مربع. تصبح مساحته:",
+   "options": [
+    [
+     "multipliée par 4",
+     ""
+    ],
+    [
+     "multipliée par 2",
+     "aire_doublee"
+    ],
+    [
+     "inchangée",
+     "cote_double"
+    ]
+   ]
+  }
+ ]
+};
+const LESSON = FikraSpec.lessonFromSpec(SPEC);
+/* LESSON:END */
+</script>
+
+<script>
+/* ENGINE:BEGIN · Le concept en main · engine v1.5 · do not edit in a lesson; update it with tools/build_lesson.py sync */
+(() => {
+const L = LESSON, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nf = (x, d = 1) => Number(x).toLocaleString('fr-FR', { maximumFractionDigits: d });
+// Arabic text: keep each Latin or numeric expression left-to-right and on one line (returns HTML)
+const iso = t => { /* Latin runs go into an LTR isolate; works on escaped text, < and > included */
+  const raw = String(t).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&'); let out = '', i = 0;
+  raw.replace(/[A-Za-z0-9√(−αδπρΩ][A-Za-z0-9'/²³¹⁰-⁹⁺⁻₀-₉·=+\-−×÷√,.();°αδπρΩ∥→≈≤≥<>≠ ]*[A-Za-z0-9'²³¹⁰-⁹⁺⁻₀-₉)°αδπρΩ]/g, (m, at) => { out += esc(raw.slice(i, at)) + `<bdi dir="ltr" class="lt">${esc(m)}</bdi>`; i = at + m.length; return m; });
+  return out + esc(raw.slice(i)); };
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const R = { int: (a, b, st = 1) => a + st * Math.floor(Math.random() * ((b - a) / st + 1)), pick: a => a[Math.floor(Math.random() * a.length)], nf };
+const MIS = L.misconceptions || {};
+const STEPS = (L.meta.steps || ['Question', 'Je prédis', 'Je teste', 'La règle', 'Pourquoi', 'Entraînement', 'Je vérifie']);
+const S = { open: 1, pred: {}, check: {}, ex: {}, errs: {}, missions: new Set(), cur: null, lvl: 0 };
+const near = (x, y) => Math.abs(x - y) <= Math.max(.02 * Math.abs(y), .05);
+
+/* validation: shown to the author, caught by the flow test */
+function validate() {
+  const P = [], codeOk = c => c === '' || (MIS[c] && MIS[c].fr && MIS[c].ar);
+  ['kicker', 'title', 'titleAr'].forEach(k => { if (!L.meta || !L.meta[k]) P.push(`meta.${k} manquant`); });
+  for (const [set, name] of [[L.predict, 'predict'], [L.check, 'check']]) {
+    if (!set || !set.length) P.push(`${name} vide`);
+    (set || []).forEach((q, i) => {
+      if (!q.q || !q.ar) P.push(`${name}[${i}] : texte ou arabe manquant`);
+      const good = q.options.filter(o => o[1] === '').length; if (good !== 1) P.push(`${name}[${i}] : ${good} bonnes réponses au lieu d'une`);
+      q.options.forEach(o => { if (!codeOk(o[1])) P.push(`${name}[${i}] : code « ${o[1]} » absent de misconceptions`); });
+    });
+  }
+  const ex = L.experiment;
+  if (!ex || !ex.missions || !ex.missions.length) P.push('experiment.missions vide');
+  else (ex.required || [ex.missions[0].id]).forEach(id => { if (!ex.missions.some(m => m.id === id)) P.push(`mission requise « ${id} » inconnue`); });
+  (L.exercises && L.exercises.levels || []).forEach((lv, l) => {
+    for (let k = 0; k < 300; k++) {
+      let e; try { e = lv.make(R); } catch (err) { P.push(`niveau ${l + 1} : ${err.message}`); break; }
+      if (!e.q || !e.unit || !isFinite(e.ans)) { P.push(`niveau ${l + 1} : question, unité ou réponse invalide`); break; }
+      for (const [v, c] of e.traps || []) {
+        if (!codeOk(c) || !c) { P.push(`niveau ${l + 1} : code de piège « ${c} » inconnu`); return; }
+        if (!isFinite(v)) { P.push(`niveau ${l + 1} : piège ${c} non fini`); return; }
+        if (near(v, e.ans)) { P.push(`niveau ${l + 1} : le piège ${c} donne la bonne réponse pour « ${e.q} »`); return; }
+      }
+      const T = e.traps || [];
+      for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++)
+        if (T[i][1] !== T[j][1] && near(T[i][0], T[j][0])) { P.push(`niveau ${l + 1} : les pièges ${T[i][1]} et ${T[j][1]} donnent la même valeur pour « ${e.q} »`); return; }
+    }
+  });
+  if (!L.exercises || !L.exercises.levels || !L.exercises.levels.length) P.push('exercises.levels vide');
+  [['hook', L.hook], ['rule', L.rule]].forEach(([k, o]) => { if (o && o.audio && !/^([\w./-]+\.(mp3|ogg|m4a)|data:audio\/[\w-]+;base64,[\w+/=]+)$/.test(o.audio)) P.push(`${k}.audio : chemin invalide « ${o.audio} »`); });
+  return P;
+}
+
+/* optional Darija voice: { audio: 'audio/file.mp3', audioText: 'texte en darija' } */
+function voice(o) {
+  if (!o || !o.audio) return '';
+  return `<div class="voice"><button type="button" data-audio="${esc(o.audio)}" aria-label="Écouter l'explication en darija">▶ Écouter en darija · <span lang="ar">استمع بالدارجة</span></button>`
+    + (o.audioText ? `<details><summary>Texte de l'audio</summary><p class="ar">${iso(esc(o.audioText))}</p></details>` : '') + '</div>';
+}
+let player = null;
+function bindVoice() {
+  $$('[data-audio]').forEach(b => b.onclick = () => {
+    if (player && player.src.endsWith(b.dataset.audio) && !player.paused) { player.pause(); return; }
+    if (player) player.pause();
+    $$('[data-audio]').forEach(x => x.classList.remove('on'));
+    player = new Audio(b.dataset.audio); b.classList.add('on');
+    const box = b.parentNode, warn = msg => { b.classList.remove('on'); let w = box.querySelector('.vwarn'); if (!w) { w = document.createElement('p'); w.className = 'vwarn note'; box.appendChild(w); } w.textContent = msg; };
+    player.onended = player.onpause = () => b.classList.remove('on');
+    player.onerror = () => warn("Fichier audio introuvable : ouvre la leçon avec son dossier audio/. · الملف الصوتي غير موجود.");
+    player.play().catch(e => { if (e && e.name === 'NotAllowedError') warn('Lecture bloquée par le navigateur : touche de nouveau le bouton. · اضغط مرة أخرى.'); else b.classList.remove('on'); });
+  });
+}
+
+/* rendering */
+function qBlock(arr, prefix) { return arr.map((q, i) => `<div class="q" id="${prefix}${i}"></div>`).join(''); }
+function render() {
+  const m = L.meta, h = L.hook, x = L.experiment, r = L.rule, p = L.proof;
+  document.title = `${m.title} · Le concept en main`;
+  $('#hd').innerHTML = `<div class="num">${m.kicker}</div><h1>${m.title}</h1><p class="ar">${iso(esc(m.titleAr))}</p>`;
+  $('#ft').textContent = m.footer || '';
+  $('#main').innerHTML = `
+  <section class="moment" id="m1"><div class="num">1 · La question</div><h2>${h.title}</h2>${h.svg || ''}<p>${h.text}</p><p class="ar">${iso(esc(h.ar))}</p>${voice(h)}
+    <div class="row"><button class="b primary" data-next="2">Je fais ma prédiction</button></div></section>
+  <section class="moment" id="m2" hidden><div class="num">2 · Je prédis</div><h2>Avant toute explication, choisis</h2>
+    <p class="note">Il n'y a pas de piège : ta prédiction sert à voir ce que tu penses maintenant.</p>${qBlock(L.predict, 'p')}
+    <div class="row"><button class="b primary" data-next="3" id="next2" disabled>Je teste</button></div></section>
+  <section class="moment" id="m3" hidden><div class="num">3 · Je teste</div><h2>${x.title}</h2>${x.titleAr ? `<p class="ar">${iso(esc(x.titleAr))}</p>` : ''}<p>${x.intro || ''}</p>${x.introAr ? `<p class="ar">${iso(esc(x.introAr))}</p>` : ''}<div id="exp">${x.html}</div>
+    <h3>Mes missions <span class="ar" style="display:inline;font-size:16px">${iso('مهامي')}</span></h3><ul class="missions">${x.missions.map(mi => `<li data-m="${mi.id}">${mi.text}${mi.ar ? `<span class="ar" style="display:block">${iso(esc(mi.ar))}</span>` : ''}</li>`).join('')}</ul>
+    ${x.note ? `<p class="note">${x.note}</p>` : ''}
+    <div class="row"><button class="b primary" data-next="4" id="next3" disabled>J'ai observé, je nomme la règle</button><span class="note" id="next3n">Termine les missions marquées comme nécessaires.</span></div></section>
+  <section class="moment" id="m4" hidden><div class="num">4 · Je nomme la règle</div><h2>La règle</h2>
+    ${r.blocks.map(b => `<div class="rule"><div class="formula">${b.formula}</div><p>${b.text || ''}</p>${b.ar ? `<p class="ar">${iso(esc(b.ar))}</p>` : ''}</div>`).join('')}
+    ${voice(r)}${r.seen ? `<p><b>Ce que tu as vu :</b> ${r.seen}</p>` : ''}
+    <div class="row"><button class="b primary" data-next="5">Je comprends pourquoi</button></div></section>
+  <section class="moment" id="m5" hidden><div class="num">5 · Je comprends pourquoi</div><h2>${p.title}</h2>
+    <div class="flapw"><div class="proof" id="proof" inert aria-hidden="true">${p.html}${p.ar ? `<p class="ar">${iso(esc(p.ar))}</p>` : ''}</div><button class="flap" id="flap">Soulever le rabat</button></div>
+    <h3>Et ma prédiction ?</h3><div id="pv"></div>
+    <div class="row"><button class="b primary" data-next="6">Je m'entraîne</button></div></section>
+  <section class="moment" id="m6" hidden><div class="num">6 · Je m'entraîne</div><h2>Exercices sans fin</h2>
+    <p class="ar">${iso('كل تمرين جديد بأعداد مختلفة.')}</p>
+    <div class="seg" id="lv">${L.exercises.levels.map((lv, i) => `<button data-l="${i}" class="${i ? '' : 'on'}">${lv.label}</button>`).join('')}</div>
+    <div class="ex"><p id="exq"></p><p id="exqa" class="ar" hidden></p><div class="row"><input id="exa" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span id="exu" class="hand" style="font-size:20px"></span><button class="b" id="exc">Vérifier</button><button class="b" id="exn">Nouvel exercice</button></div><div class="fb" id="exf" aria-live="polite"></div></div>
+    <p class="note" id="exs"></p>
+    <div class="row"><button class="b primary" data-next="7">Je vérifie ce que j'ai compris</button></div></section>
+  <section class="moment" id="m7" hidden><div class="num">7 · Je vérifie</div><h2>Pour finir</h2>${qBlock(L.check, 'c')}
+    <div id="rep" hidden><h3>Mon bilan</h3><div class="report"><div class="card"><small>Prédictions justes</small><b id="r1"></b></div><div class="card"><small>Vérifications justes</small><b id="r2"></b></div><div class="card"><small>Exercices du premier coup</small><b id="r3"></b></div></div>
+    <div id="r4"></div>
+    <div class="row"><label for="cls" style="font-weight:400">Ma classe</label><select id="cls"><option value="">non indiquée</option>${[...new Set((m.classes || []).map(c => String(c).replace(/-\d+$/, '')))].map(c => `<option>${esc(c)}</option>`).join('')}</select><button class="b" id="copy">Copier le bilan</button><span class="note" id="cpn"></span></div>
+    <p class="note">Le bilan ne contient aucun nom. Il reste sur cet appareil.</p></div></section>`;
+}
+
+/* steps */
+function steps() {
+  $('#steps').innerHTML = STEPS.map((n, i) => `<button data-s="${i + 1}" class="${i + 1 < S.open ? 'done' : ''} ${i + 1 === S.open ? 'cur' : ''}" ${i + 1 > S.open ? 'disabled' : ''}>${i + 1} · ${n}</button>`).join('');
+  $$('#steps button').forEach(b => b.onclick = () => $('#m' + b.dataset.s).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }));
+}
+/* figures: a label that would be drawn under 12 px on screen is enlarged to 12 px (at most x1.3, so it keeps its place) */
+function legible() {
+  const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+  $$('svg text').forEach(t => {
+    const m = t.getScreenCTM && t.getScreenCTM(); if (!m) return;
+    const sc = Math.hypot(m.a, m.b) * z; if (!sc) return;
+    if (!t.dataset.fs0) t.dataset.fs0 = parseFloat(getComputedStyle(t).fontSize) || 0;
+    const b = +t.dataset.fs0; if (!b) return;
+    const want = b * sc < 12 ? Math.min(b * 1.3, 12 / sc) : b;
+    t.style.fontSize = want === b ? '' : want.toFixed(2) + 'px';
+  });
+}
+addEventListener('resize', legible);
+function openStep(n) {
+  if (n > S.open) S.open = n;
+  for (let i = 1; i <= S.open; i++) $('#m' + i).hidden = false;
+  steps(); if (n === 5) verdicts(); if (n === 6 && !S.cur) newEx(); legible();
+  $('#m' + n).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}
+
+/* questions */
+function question(q, el, store, key, onDone) {
+  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
+  el.querySelectorAll('button').forEach(b => b.onclick = () => {
+    if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+    store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+  });
+}
+function verdicts() {
+  $('#pv').innerHTML = L.predict.map((q, k) => {
+    const a = S.pred[k]; if (!a) return ''; const right = q.options.find(o => o[1] === '')[0];
+    return `<div class="verdict ${a.ok ? 'ok' : 'no'}"><b>${a.ok ? 'Prédiction juste' : 'Prédiction à corriger'} :</b> tu avais choisi « ${q.options[a.i][0]} », la réponse est « ${right} ».${a.ok ? '' : ' ' + MIS[a.code].fr + `<div class="ar">${iso(esc(MIS[a.code].ar))}</div>`}</div>`;
+  }).join('');
+}
+
+/* experiment */
+function done(id) {
+  if (S.missions.has(id)) return; S.missions.add(id);
+  const li = $(`.missions li[data-m="${id}"]`); if (li) li.classList.add('ok');
+  const req = L.experiment.required || [L.experiment.missions[0].id], ok = req.every(r => S.missions.has(r));
+  $('#next3').disabled = !ok;
+  $('#next3n').textContent = !ok ? 'Termine les missions marquées comme nécessaires.' : S.missions.size === L.experiment.missions.length ? 'Toutes les missions sont faites.' : 'Tu peux continuer, ou finir les autres missions.';
+}
+
+/* exercises */
+function newEx() {
+  const lv = L.exercises.levels[S.lvl]; S.cur = lv.make(R);
+  $('#exq').textContent = S.cur.q; $('#exqa').hidden = !S.cur.ar; $('#exqa').innerHTML = S.cur.ar ? iso(esc(S.cur.ar)) : ''; $('#exu').textContent = S.cur.unit; $('#exa').value = ''; $('#exf').textContent = ''; $('#exf').className = 'fb'; $('#exc').disabled = false;
+}
+function checkEx() {
+  const x = parseFloat($('#exa').value.replace(/[\s ]/g, '').replace(',', '.')), c = S.cur;
+  if (!isFinite(x)) { $('#exf').textContent = 'Écris un nombre.'; $('#exf').className = 'fb no'; return; }
+  // st = [solved, tries, solved on the first try, exercises tried]: only first tries count as unassisted,
+  // because a wrong try shows the misconception message, which is help
+  const st = S.ex[S.lvl] || (S.ex[S.lvl] = [0, 0, 0, 0]); st[1]++; c.att = (c.att || 0) + 1; if (c.att === 1) st[3]++;
+  if (near(x, c.ans)) { st[0]++; if (c.att === 1) st[2]++; $('#exf').textContent = `Juste : ${nf(c.ans, c.digits ?? 2)} ${c.unit}.`; $('#exf').className = 'fb ok'; $('#exc').disabled = true; }
+  else {
+    const t = (c.traps || []).find(tp => near(x, tp[0]));
+    if (t) { S.errs[t[1]] = (S.errs[t[1]] || 0) + 1; $('#exf').innerHTML = MIS[t[1]].fr + `<div class="ar">${iso(esc(MIS[t[1]].ar))}</div>`; }
+    else $('#exf').textContent = 'Pas encore. Reprends le calcul étape par étape.';
+    $('#exf').className = 'fb no';
+  }
+  $('#exs').textContent = L.exercises.levels.map((lv, l) => { const s = S.ex[l] || [0, 0, 0, 0]; return `${lv.label} : ${s[2]} du premier coup sur ${s[3]}`; }).join(' · ');
+}
+
+/* report */
+function report() {
+  const p = L.predict.filter((q, k) => S.pred[k] && S.pred[k].ok).length, c = L.check.filter((q, k) => S.check[k].ok).length;
+  const sum = i => Object.values(S.ex).reduce((s, v) => s + v[i], 0), ok = sum(0), first = sum(2), tried = sum(3);
+  $('#r1').textContent = `${p} / ${L.predict.length}`; $('#r2').textContent = `${c} / ${L.check.length}`; $('#r3').textContent = `${first} / ${tried}`;
+  const codes = {}; [...Object.values(S.pred), ...Object.values(S.check)].forEach(a => { if (a.code) codes[a.code] = (codes[a.code] || 0) + 1; });
+  Object.entries(S.errs).forEach(([k, n]) => codes[k] = (codes[k] || 0) + n);
+  const list = Object.entries(codes).sort((a, b) => b[1] - a[1]);
+  const pr = p / L.predict.length, cr = c / L.check.length;
+  $('#r4').innerHTML = `<div class="verdict ${cr === 1 ? 'ok' : 'no'}">${cr > pr ? 'Tu as progressé depuis ta prédiction.' : cr === 1 ? "Tu avais déjà la bonne idée, et tu l'as confirmée." : 'Reviens au moment « Je teste » et refais les missions.'}</div>`
+    + (ok > first ? `<p class="note">${ok - first} exercice${ok - first > 1 ? 's' : ''} réussi${ok - first > 1 ? 's' : ''} après une aide : ils ne comptent pas dans « du premier coup ».</p>` : '')
+    + (list.length ? `<p><b>À retravailler :</b></p><ul>${list.map(([k, n]) => `<li>${MIS[k].fr} <span class="note">(${n} fois)</span></li>`).join('')}</ul>` : '<p>Aucune erreur type repérée.</p>');
+  S.summary = { p, c, ex: `${first}/${tried}`, exAfterHelp: ok - first, errs: list };
+  $('#rep').hidden = false; $('#rep').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}
+
+/* start */
+render(); steps(); bindVoice(); legible();
+$$('#main [data-next]').forEach(b => b.addEventListener('click', () => openStep(+b.dataset.next)));
+L.predict.forEach((q, k) => question(q, $('#p' + k), S.pred, k, () => { $('#next2').disabled = L.predict.some((x, j) => !S.pred[j]); }));
+L.check.forEach((q, k) => question(q, $('#c' + k), S.check, k, () => { if (L.check.every((x, j) => S.check[j])) report(); }));
+$('#flap').onclick = () => { $('#flap').classList.add('open'); $('#proof').inert = false; $('#proof').removeAttribute('aria-hidden'); };
+$('#exc').onclick = checkEx; $('#exn').onclick = newEx;
+$('#exa').addEventListener('keydown', e => { if (e.key === 'Enter') checkEx(); });
+$$('#lv button').forEach(b => b.onclick = () => { S.lvl = +b.dataset.l; $$('#lv button').forEach(x => x.classList.toggle('on', x === b)); newEx(); });
+$('#copy').onclick = async () => {
+  const s = S.summary, t = `${L.meta.short || L.meta.title} · classe ${$('#cls').value || 'non indiquée'} · prédictions ${s.p}/${L.predict.length} · vérification ${s.c}/${L.check.length} · exercices du premier coup ${s.ex}, après aide ${s.exAfterHelp} · erreurs ${s.errs.map(([k, n]) => k + '×' + n).join(', ') || 'aucune'}`;
+  try { await navigator.clipboard.writeText(t); $('#cpn').textContent = 'Copié.'; } catch (e) { $('#cpn').textContent = t; }
+};
+L.experiment.mount($('#exp'), { done, nf, iso, reduce });
+{ /* pin the figure, and the readout right under it, while the controls scroll */
+  const ex = $('#exp'), fig = [...ex.children].find(e => e.matches('svg,canvas,.fscene-host'));
+  /* only an experiment built around ONE figure pins it; with two figures, each would hide the other */
+  const bigs = [...ex.querySelectorAll('svg,canvas')].filter(e => { if (e.tagName === 'CANVAS') return true; const v = (e.getAttribute('viewBox') || '').split(/[ ,]+/).map(Number); return v.length === 4 && v[2] >= 200 && v[3] >= 100; });
+  if (fig && bigs.length === 1) {
+    const w = document.createElement('div'); w.className = 'stick';
+    ex.insertBefore(w, fig); w.appendChild(fig);
+    const r = w.nextElementSibling; if (r && r.matches('.readout')) {
+      w.appendChild(r);
+      /* the moment is hidden at mount, so measure when it first shows: a tall readout would swallow the screen, so it scrolls instead */
+      const ro = new ResizeObserver(() => { const h = r.getBoundingClientRect().height; if (!h) return; ro.disconnect(); if (h > 130) ex.insertBefore(r, w.nextSibling); });
+      ro.observe(r);
+    }
+  }
+}
+/* French punctuation never starts a line: the space before ? ! : ; » and after « does not break */
+const tie = n => {
+  const w = n.nodeType === 3 ? null : document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+  for (let t = w ? w.nextNode() : n; t; t = w && w.nextNode()) {
+    if (t.parentNode && /^(SCRIPT|STYLE|TEXTAREA)$/.test(t.parentNode.nodeName)) continue;
+    const s = t.data.replace(/ (?=[?!:;»])/g, ' ').replace(/« /g, '« ');
+    if (s !== t.data) t.data = s;
+  }
+};
+tie(document.body);
+new MutationObserver(ms => ms.forEach(m => m.type === 'characterData' ? tie(m.target) : m.addedNodes.forEach(tie)))
+  .observe(document.body, { subtree: true, childList: true, characterData: true });
+const problems = validate(), testMode = /[?&]test\b/.test(location.search);
+if (problems.length) { console.error('Leçon invalide :\n' + problems.join('\n')); $('#main').insertAdjacentHTML('afterbegin', `<div id="problems"><b>À corriger avant publication :</b><ul>${problems.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`); }
+if (testMode) window.__fikra = { S, L, done, openStep, problems, newEx };
+})();
+/* ENGINE:END */
+</script>
+</body>
+</html>
