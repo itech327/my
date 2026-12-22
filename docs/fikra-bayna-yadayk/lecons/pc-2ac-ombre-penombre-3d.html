@@ -632,10 +632,18 @@ function computeHome() {
   home.pos.copy(home.target).add(new THREE.Vector3(0.08, 0.42, 0.9).normalize().multiplyScalar(home.dist));
 }
 let orbit = null, intro = null;
+/* portrait : the left page (the rule) is off screen, so a chip slides the camera onto it and back */
+let ruleView = false, ruleOff = 0, slide = null;
+function toggleRule() {
+  if (typeof intro !== 'undefined' && intro) return;
+  ruleView = !ruleView;
+  slide = { t0: performance.now(), from: ruleOff, to: ruleView ? -10.5 - home.target.x : 0 };
+  buildHUD();
+}
 function resize(rehome = true) {
   renderer.setSize(innerWidth, innerHeight, false); computeHome();
   if (orbit) { orbit.minDistance = home.dist * .5; orbit.maxDistance = home.dist * 1.35;
-    if (rehome && !intro) { camera.position.copy(home.pos); orbit.target.copy(home.target); orbit.update(); } }
+    if (rehome && !intro) { ruleView = false; ruleOff = 0; slide = null; camera.position.copy(home.pos); orbit.target.copy(home.target); orbit.update(); } }
 }
 
 /* ---------- Pointer: the slider knob (registered before OrbitControls) ---------- */
@@ -658,7 +666,7 @@ function endDrag(e) { if (S.drag) { S.drag = null; if (!intro) orbit.enabled = t
 canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', endDrag);
 orbit = new OrbitControls(camera, canvas);
 Object.assign(orbit, { enablePan: false, enableDamping: true, dampingFactor: .08, minPolarAngle: .15, maxPolarAngle: 1.3, minAzimuthAngle: -.85, maxAzimuthAngle: .85, rotateSpeed: .6 });
-function startIntro() { computeHome(); const from = home.target.clone().add(new THREE.Vector3(-.35, 1.2, 1.1).normalize().multiplyScalar(home.dist * 1.9));
+function startIntro() { ruleView = false; ruleOff = 0; slide = null; computeHome(); const from = home.target.clone().add(new THREE.Vector3(-.35, 1.2, 1.1).normalize().multiplyScalar(home.dist * 1.9));
   intro = { t0: performance.now(), dur: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 3000, from }; orbit.enabled = false; orbit.target.copy(home.target); camera.position.copy(from); camera.lookAt(home.target); }
 
 /* ---------- HUD ---------- */
@@ -689,6 +697,8 @@ function buildHUD() {
     + `<button class="chip voice" id="voice" aria-label="${tr('استمع بالدارجة', 'Écouter en darija')}">🔊 ${tr('استمع', 'Écouter')}</button>`
     + `<button class="chip" id="lang">${S.lang === 'ar' ? 'Français' : 'العربية'}</button><button class="chip" id="reset">${tr('إعادة', 'Réinitialiser')}</button>`;
   modes.querySelectorAll('[data-m]').forEach(b => b.onclick = () => setMode(b.dataset.m));
+  if (view.freeW / view.freeH < 0.9) { const rb = document.createElement('button'); rb.className = 'chip' + (ruleView ? ' on' : ''); rb.id = 'rule';
+    rb.textContent = '📖 ' + (ruleView ? tr('التجربة', "L'expérience") : tr('القاعدة', 'La règle')); rb.onclick = toggleRule; modes.insertBefore(rb, modes.firstChild); }
   document.getElementById('lang').onclick = () => { S.lang = S.lang === 'ar' ? 'fr' : 'ar'; refreshPages(); buildHUD(); cards.forEach(c => c.key = ''); lastNotice = ''; };
   document.getElementById('reset').onclick = () => { const m = S.mode; initState(); S.mode = m; MODES[m].enter && MODES[m].enter(); buildHUD(); startIntro(); };
   document.getElementById('voice').onclick = playVoice;
@@ -843,7 +853,11 @@ function frame() {
   decor.update(dt);
   if (intro) { const q = Math.min(1, (now - intro.t0) / intro.dur), e = ease(q);
     camera.position.lerpVectors(intro.from, home.pos, e); camera.lookAt(home.target);
-    if (q >= 1) { intro = null; orbit.enabled = true; orbit.target.copy(home.target); orbit.update(); } } else orbit.update();
+    if (q >= 1) { intro = null; orbit.enabled = true; orbit.target.copy(home.target); orbit.update(); } } else {
+    if (slide) { const q2 = Math.min(1, (performance.now() - slide.t0) / 450), e2 = q2 * q2 * (3 - 2 * q2), x = slide.from + (slide.to - slide.from) * e2, d = x - ruleOff;
+      camera.position.x += d; orbit.target.x += d; ruleOff = x; if (q2 >= 1) slide = null; }
+    orbit.update();
+  }
   segUsed = labUsed = 0;
   for (const f of [fObj, fUmbra, fPen, fRed, fLight, fBeam, fSrc, fDim]) f.mesh.visible = f.edges.visible = false;
   bulb.visible = false; if (S.mode !== 'predire') bulb.material.color.set(0xffd25e);

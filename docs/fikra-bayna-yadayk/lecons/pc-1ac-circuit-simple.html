@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le circuit électrique simple · Le concept en main</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* STYLE:BEGIN · Le concept en main · engine v1.6 · do not edit in a lesson */
+:root{color-scheme:light dark;--bg:#FBFAF6;--ink:#1b2440;--soft:#5d647a;--card:#fff;--line:#dcd8cb;--glow-text:#9a5800;--heat-text:#c42a12;--blue:#2f5bd3;--ok:#1f7a4d;--bad:#c0392b;--glow:#f5a300;--heat:#ff4b2b}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11151e;--ink:#ebe7db;--soft:#a3a9bb;--card:#191e2a;--line:#2c3243;--glow-text:#f5a300;--heat-text:#ff6b4b;--blue:#86a8ff;--ok:#5fd39a;--bad:#ff7b6b}}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#11151e;--ink:#ebe7db;--soft:#a3a9bb;--card:#191e2a;--line:#2c3243;--glow-text:#f5a300;--heat-text:#ff6b4b;--blue:#86a8ff;--ok:#5fd39a;--bad:#ff7b6b}@media (min-width:1200px){html{zoom:1.2}}@media (min-width:1700px){html{zoom:1.5}}@media (min-width:2400px){html{zoom:2}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+h1,h2,h3,.hand{font-family:Kalam,"Comic Sans MS",cursive;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,6vw,44px)}h2{font-size:26px;margin:2px 0 8px}h3{font-size:20px;margin:12px 0 6px}
+p{margin:6px 0}
+.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:right;color:var(--soft);font-size:17px;margin:4px 0}
+.num{font:700 15px Kalam,cursive;color:var(--soft)}
+.moment>.num{display:none}  /* le fil d'Ariane (étapes) dit déjà « 1 · Question » : pas de doublon */
+.note{font-size:15px;color:var(--soft)}
+header{padding:20px 0 6px}
+.steps{position:sticky;top:0;z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
+.steps .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:4px;padding-bottom:4px;scrollbar-width:none}
+.steps button{flex:none;min-height:44px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 14px "Atkinson Hyperlegible",sans-serif;padding:0 10px;cursor:pointer}
+.steps button.done{border-color:var(--ok);color:var(--ok)}
+.steps button.cur{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.steps button:disabled{opacity:.45;cursor:default}
+summary{cursor:pointer;padding:11px 0}
+section.moment{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:16px 0;scroll-margin-top:60px}
+section.moment[hidden]{display:none}
+button.b{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button.b.primary{background:var(--ink);color:var(--bg)}
+button.b:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.opts button{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.opts button.pick{border-color:var(--blue);background:var(--card);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
+.opts button:disabled{cursor:default}
+.q{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+/* a "\n" in a lesson text puts the data and the question on separate lines */
+#m1>p,.q p,#exq,#exqa,.missions li{white-space:pre-line}
+.q:first-child{border-top:0;margin-top:0;padding-top:0}
+.fig{width:100%;display:block}
+.ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.card{border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center}
+.card small{display:block;color:var(--soft);font-size:14px}
+.card b{font:700 20px Kalam,cursive;white-space:nowrap}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 20px}
+label{display:block;font-weight:700}
+label span{font-weight:400;color:var(--soft);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.seg button{min-height:44px;padding:4px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.seg button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.bars{display:grid;gap:4px;margin-top:6px;font-size:14px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.missions{list-style:none;padding:0;margin:8px 0}
+.missions li{padding:4px 0 4px 30px;position:relative}
+.missions li::before{content:"";position:absolute;left:0;top:7px;width:18px;height:18px;border:2px solid var(--line);border-radius:5px}
+.missions li.ok::before{border-color:var(--ok);background:var(--ok)}
+.rule{border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px;margin:8px 0}
+.formula{font:700 clamp(24px,6vw,34px) Kalam,cursive;margin:4px 0}
+.flapw{position:relative;margin-top:8px;border-radius:12px;overflow:hidden;min-height:140px}
+.proof{padding:12px;border:1.5px dashed var(--line);border-radius:12px}
+.flap{position:absolute;inset:0;width:100%;border-radius:12px;border:2px solid var(--ink);background:var(--card);background:repeating-linear-gradient(135deg,var(--card) 0 10px,color-mix(in srgb,var(--line) 70%,var(--card)) 10px 12px);transform-origin:top;transition:transform .7s,opacity .7s;font:700 19px Kalam,cursive;color:var(--ink);cursor:pointer}
+.flap.open{transform:rotateX(-100deg);opacity:0;pointer-events:none}
+.verdict{border-radius:10px;padding:8px 10px;margin:6px 0;font-size:15px}
+.verdict.ok{background:var(--card);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.verdict.no{background:var(--card);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.ex{border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
+.ex input{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;width:9em;background:var(--card);color:var(--ink)}
+.fb{min-height:1.4em;margin-top:6px;font-weight:700}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.report{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.report .card b{font-size:26px}
+select{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:4px 8px}
+.lt{white-space:nowrap}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.voice button{font:700 15px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:6px 14px;border-radius:22px;border:2px solid var(--blue);background:var(--card);color:var(--blue);cursor:pointer}
+.voice button.on{background:var(--blue);color:var(--bg)}
+.voice details{font-size:14px;color:var(--soft);flex-basis:100%}
+#problems{border:2px solid var(--bad);border-radius:12px;padding:10px;margin:12px 0;font-size:14px}
+footer{padding:20px 0 40px}
+@media(max-width:560px){.report{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* experiment: the figure (and the readout under it) stays pinned while the controls scroll, so a phone shows cause and effect together */
+.stick{position:sticky;top:56px;z-index:4;background:var(--bg);padding:2px 0 4px;border-bottom:1px solid var(--line)}
+.stick>svg,.stick>.fscene-host svg{max-height:min(210px,28vh)}
+.stick .readout{margin:6px 0 0;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:4px}
+.stick .card{padding:2px 4px}
+.stick .card small{font-size:12px;line-height:1.25}
+.stick .card b{font-size:19px;line-height:1.2}
+/* STYLE:END */
+</style>
+</head>
+<body>
+<header><div class="wrap" id="hd"></div></header>
+<nav class="steps" aria-label="Moments de la leçon"><div class="wrap" id="steps"></div></nav>
+<main class="wrap" id="main"></main>
+<footer><div class="wrap note" id="ft"></div></footer>
+
+<script>
+/* LESSON:BEGIN · PC 1AC · Le circuit électrique simple */
+const LESSON = {
+  meta: {
+    kicker: 'Physique-chimie · 1re année collège · Le concept en main',
+    title: 'Le circuit électrique simple',
+    titleAr: 'الدارة الكهربائية البسيطة',
+    short: 'Circuit simple',
+    classes: ['1APIC'],
+    footer: 'Circuit à une pile, une lampe et un interrupteur. Schéma simplifié, sens conventionnel du courant. Non relu par un professeur.'
+  },
+
+  misconceptions: {
+    courant_sort_seul: { fr: "La pile ne fait rien passer si le circuit n'est pas fermé : le courant doit pouvoir faire le tour complet.", ar: 'البطارية لا تُمرّر تيارا إذا لم تكن الدارة مغلقة: يجب أن يدور التيار دورة كاملة.' },
+    faible_quand_meme: { fr: "Un circuit ouvert ne laisse passer aucun courant, même faible : la lampe est éteinte.", ar: 'الدارة المفتوحة لا يمر فيها أي تيار، ولو ضعيفا: المصباح مطفأ.' },
+    isolant_conduit: { fr: "Seuls les conducteurs laissent passer le courant. Le plastique, la gomme, le verre et le bois sec sont des isolants.", ar: 'الموصلات وحدها تُمرّر التيار. البلاستيك والممحاة والزجاج والخشب الجاف عوازل.' },
+    oublie_graphite: { fr: "La mine de crayon (graphite) conduit le courant, même si ce n'est pas un métal.", ar: 'سنّ القلم (الغرافيت) موصل للتيار وإن لم يكن معدنا.' },
+    ouvert_brille: { fr: "Un interrupteur ouvert coupe le circuit : la lampe ne peut pas briller.", ar: 'المفتاح المفتوح يقطع الدارة: لا يمكن للمصباح أن يضيء.' },
+    interrupteur_inutile: { fr: "L'interrupteur sert à ouvrir ou fermer le circuit : sans lui fermé, rien ne passe.", ar: 'المفتاح يفتح الدارة أو يغلقها: ما لم يكن مغلقا لا يمر شيء.' },
+    sens_inverse: { fr: "Hors de la pile, le courant sort par la borne positive (+) et revient par la borne négative (−) : c'est le sens conventionnel.", ar: 'خارج البطارية يخرج التيار من القطب الموجب (+) ويعود إلى القطب السالب (−): هذا هو الاتجاه الاصطلاحي.' },
+    deux_bornes: { fr: "Le courant ne sort pas par les deux bornes : il fait un tour dans une seule direction.", ar: 'لا يخرج التيار من القطبين معا: يدور دورة في اتجاه واحد.' },
+    coupure_oubliee: { fr: "Un fil coupé ouvre le circuit comme un interrupteur ouvert : la lampe est éteinte.", ar: 'السلك المقطوع يفتح الدارة مثل المفتاح المفتوح: المصباح مطفأ.' },
+    interrupteur_oublie: { fr: "Un interrupteur ouvert coupe le circuit : sa lampe ne brille pas.", ar: 'المفتاح المفتوح يقطع الدارة: مصباحه لا يضيء.' }
+  },
+
+  hook: {
+    title: 'Une pile, une lampe, et pourtant…',
+    svg: `<svg class="fig" viewBox="0 0 400 150" role="img" aria-label="Une pile, une lampe éteinte et un fil coupé">
+      <path class="ink" d="M60 40 H310 V70 M310 110 V130 H60 V100 M60 80 V40" style="fill:none"/>
+      <path class="ink" d="M44 80 H76 M52 94 H68" style="stroke-width:3.4"/><text x="86" y="78" font-family="Kalam" font-weight="700" font-size="16" fill="var(--ink)">+</text>
+      <circle class="ink" cx="310" cy="90" r="20" style="fill:var(--card)"/><path class="ink" d="M296 76 L324 104 M324 76 L296 104" style="stroke-width:1.8"/>
+      <path class="ink" d="M160 40 H190 M230 40 H250" style="stroke-width:2.4"/>
+      <text x="210" y="46" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="34" fill="var(--heat-text)">?</text>
+      <text x="310" y="150" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="16" fill="var(--ink)">lampe éteinte</text></svg>`,
+    text: 'Une pile, une lampe, des fils : tout est branché, et pourtant la lampe reste éteinte.\nQu\'est-ce qui manque ?',
+    ar: 'بطارية ومصباح وأسلاك، كل شيء موصول، ومع ذلك المصباح مطفأ.\nماذا ينقص؟',
+    audio: 'audio/pc-1ac-circuit-simple-question.mp3',
+    audioText: "عندنا بطارية ومصباح وأسلاك، وكلشي موصول، ومع هادشي المصباح مطفي. شنو لي ناقص؟ دير التوقع ديالك."
+  },
+
+  predict: [
+    { q: 'Un fil n\'est pas relié à la pile : le circuit a un trou.\nLa lampe :', ar: 'سلك غير موصول بالبطارية: في الدارة ثغرة.\nالمصباح:',
+      options: [['reste éteinte', ''], ['brille quand même', 'courant_sort_seul'], ['brille faiblement', 'faible_quand_meme']] },
+    { q: 'Une règle en plastique est placée dans la boucle, interrupteur fermé.\nLa lampe :', ar: 'مسطرة بلاستيكية في الحلقة والمفتاح مغلق.\nالمصباح:',
+      options: [['reste éteinte', ''], ['brille', 'isolant_conduit'], ['brille faiblement', 'faible_quand_meme']] }
+  ],
+
+  experiment: {
+    title: 'Teste le circuit',
+    intro: 'Ouvre ou ferme l\'interrupteur, puis place un objet dans la boucle. La lampe brille seulement si le courant peut faire le tour complet.',
+    html: `<svg class="fig" id="cc" viewBox="0 0 400 230" role="img" aria-label="Circuit avec pile, interrupteur, lampe et objet testé" aria-live="polite">
+      <g id="wires"></g><g id="dyn"></g>
+      <text id="gl" x="200" y="214" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="20" fill="var(--ink)"></text></svg>
+    <div class="readout" id="rd"></div>
+    <div class="ctl" style="margin-top:6px">
+      <div><label>Interrupteur <span class="ar" style="font-size:14px">المفتاح</span></label><div class="seg" data-k="sw"><button data-v="0" class="on">ouvert</button><button data-v="1">fermé</button></div></div>
+      <div><label>Objet dans la boucle <span class="ar" style="font-size:14px">الجسم المختبَر</span></label><div class="seg" data-k="ob"><button data-v="0" class="on">clou</button><button data-v="1">règle</button><button data-v="2">pièce</button><button data-v="3">gomme</button><button data-v="4">mine</button><button data-v="5">verre</button></div></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="b" id="note">Noter dans mon carnet</button></div>
+    <div class="scroll"><table><thead><tr><th>Interrupteur</th><th>Objet</th><th>Lampe</th></tr></thead><tbody id="log"><tr><td colspan="3" class="note">Aucune note pour l'instant.</td></tr></tbody></table></div>`,
+    missions: [
+      { id: 'allume', text: "Fais briller la lampe : ferme l'interrupteur avec un objet qui conduit.\nQuel objet as-tu choisi ?" },
+      { id: 'isolant', text: "Ferme l'interrupteur et place la règle en plastique.\nLa lampe brille-t-elle ?" },
+      { id: 'coupe', text: "Garde le clou dans la boucle et ouvre l'interrupteur.\nQue devient la lampe ?" },
+      { id: 'tous', text: "Teste les six objets, interrupteur fermé.\nCombien font briller la lampe ?" }
+    ],
+    required: ['allume', 'isolant'],
+    note: "La lampe brille quand la boucle est fermée ET que tous ses éléments laissent passer le courant. Clou, pièce et mine de crayon sont conducteurs ; règle, gomme et verre sont isolants. Schéma simplifié.",
+    mount(root, api) {
+      const $ = s => root.querySelector(s), $$ = s => [...root.querySelectorAll(s)];
+      const OBJ = [
+        { fr: 'clou en fer', ar: 'مسمار حديد', c: 1 }, { fr: 'règle en plastique', ar: 'مسطرة بلاستيك', c: 0 },
+        { fr: 'pièce de monnaie', ar: 'قطعة نقدية', c: 1 }, { fr: 'gomme', ar: 'ممحاة', c: 0 },
+        { fr: 'mine de crayon', ar: 'سنّ قلم', c: 1 }, { fr: 'morceau de verre', ar: 'قطعة زجاج', c: 0 }
+      ];
+      const S = { sw: 0, ob: 0 }, tested = new Set();
+      const ink = 'fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round';
+      const card = ink.replace('fill:none', 'fill:var(--card)');
+      const arrow = (x, y, dir) => { const r = { r: 0, d: 90, l: 180, u: 270 }[dir]; return `<path transform="translate(${x} ${y}) rotate(${r})" d="M-7 -6 L5 0 L-7 6 Z" style="fill:var(--glow-text);stroke:var(--ink);stroke-width:1"/>`; };
+      /* fixed wires: loop from (50,50) to (350,180), pile on the left, lampe on the right */
+      $('#wires').innerHTML = `<path d="M60 52 H150 M210 52 H350 V100 M350 140 V182 H250 M150 182 H60 V132 M60 100 V52" style="${ink}"/>
+        <path d="M42 100 H78" style="${ink};stroke-width:3.4"/><path d="M50 114 H70" style="${ink};stroke-width:7"/>
+        <text x="90" y="98" font-family="Kalam" font-weight="700" font-size="17" fill="var(--ink)">+</text><text x="90" y="124" font-family="Kalam" font-weight="700" font-size="17" fill="var(--ink)">−</text>
+        <text x="28" y="112" text-anchor="end" font-family="Kalam" font-weight="700" font-size="14" fill="var(--soft)">pile</text>
+        <text x="372" y="124" font-family="Kalam" font-weight="700" font-size="14" fill="var(--soft)" text-anchor="end" dx="26"></text>`;
+      const lit = () => S.sw === 1 && OBJ[S.ob].c === 1;
+      const draw = () => {
+        const on = lit(), o = OBJ[S.ob]; let g = '';
+        /* switch */
+        g += `<circle cx="150" cy="52" r="4" style="fill:var(--ink)"/><circle cx="210" cy="52" r="4" style="fill:var(--ink)"/>`;
+        g += S.sw ? `<path d="M150 52 H210" style="${ink};stroke-width:3.4"/>` : `<path d="M150 52 L196 24" style="${ink};stroke-width:3.4"/>`;
+        g += `<text x="180" y="82" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="14" fill="var(--soft)">${S.sw ? 'fermé' : 'ouvert'}</text>`;
+        /* tested object */
+        const col = o.c ? 'var(--blue)' : 'var(--card)';
+        g += `<circle cx="150" cy="182" r="4" style="fill:var(--ink)"/><circle cx="250" cy="182" r="4" style="fill:var(--ink)"/>`;
+        g += `<rect x="146" y="171" width="108" height="22" rx="${o.c ? 3 : 9}" style="fill:${col};opacity:${o.c ? .9 : 1};stroke:var(--ink);stroke-width:2.2;stroke-dasharray:${o.c ? 'none' : '6 4'}"/>`;
+        g += `<text x="200" y="164" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="15" fill="var(--ink)">${o.fr}</text>`;
+        /* lamp */
+        g += `<circle cx="350" cy="120" r="24" style="fill:${on ? 'var(--glow)' : 'var(--card)'};stroke:var(--ink);stroke-width:2.6"/><path d="M334 104 L366 136 M366 104 L334 136" style="${ink};stroke-width:2"/>`;
+        if (on) { for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + .3; g += `<path d="M${(350 + 31 * Math.cos(a)).toFixed(1)} ${(120 + 31 * Math.sin(a)).toFixed(1)} L${(350 + 42 * Math.cos(a)).toFixed(1)} ${(120 + 42 * Math.sin(a)).toFixed(1)}" style="${ink};stroke:var(--glow-text);stroke-width:2.6"/>`; } }
+        /* current arrows, conventional direction: + terminal, switch, lamp, object, − terminal */
+        if (on) g += arrow(104, 52, 'r') + arrow(280, 52, 'r') + arrow(350, 78, 'd') + arrow(350, 160, 'd') + arrow(300, 182, 'l') + arrow(104, 182, 'l') + arrow(60, 156, 'u') + arrow(60, 76, 'u');
+        $('#dyn').innerHTML = g;
+        $('#gl').textContent = on ? 'le courant fait le tour : la lampe brille' : 'la boucle est coupée : lampe éteinte';
+      };
+      const update = () => {
+        draw();
+        const on = lit(), o = OBJ[S.ob];
+        const why = on ? ['Boucle fermée, objet conducteur.', 'الحلقة مغلقة والجسم موصل.']
+          : S.sw === 0 ? ['Interrupteur ouvert : le circuit est coupé.', 'المفتاح مفتوح: الدارة مقطوعة.']
+          : ['Objet isolant : le circuit est coupé.', 'الجسم عازل: الدارة مقطوعة.'];
+        $('#rd').innerHTML = `<div class="card"><small>Lampe</small><small class="ar" dir="rtl">المصباح</small><b>${on ? 'brille' : 'éteinte'}</b></div><div class="card"><small>${o.fr}</small><small class="ar" dir="rtl">${o.ar}</small><b>${o.c ? 'conducteur' : 'isolant'}</b></div><div class="card" style="grid-column:1/-1"><small>${why[0]}</small><small class="ar" dir="rtl">${why[1]}</small></div>`;
+        $$('.seg[data-k]').forEach(g => $$('.seg[data-k="' + g.dataset.k + '"] button').forEach(b => { const v = +b.dataset.v === S[g.dataset.k]; b.classList.toggle('on', v); b.setAttribute('aria-pressed', v); }));
+      };
+      const check = () => {
+        if (lit()) api.done('allume');
+        if (S.sw === 1 && S.ob === 1) api.done('isolant');
+        if (S.sw === 0 && S.ob === 0) api.done('coupe');
+        if (S.sw === 1) { tested.add(S.ob); if (tested.size === 6) api.done('tous'); }
+      };
+      $$('.seg[data-k] button').forEach(b => b.onclick = () => { S[b.parentNode.dataset.k] = +b.dataset.v; update(); check(); });
+      const runs = [];
+      $('#note').onclick = () => { runs.push([S.sw ? 'fermé' : 'ouvert', OBJ[S.ob].fr, lit() ? 'brille' : 'éteinte']); $('#log').innerHTML = runs.slice(-8).map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join(''); };
+      update();
+    }
+  },
+
+  rule: {
+    blocks: [
+      { formula: 'circuit fermé = courant · circuit ouvert = pas de courant', text: 'Le courant ne circule que si la boucle est complète : pile, fils, lampe, interrupteur fermé. Une seule coupure suffit à tout arrêter.', ar: 'لا يمر التيار إلا إذا كانت الحلقة كاملة. قطع واحد يوقف كل شيء.' },
+      { formula: 'conducteur : laisse passer · isolant : bloque', text: 'Les métaux et la mine de crayon sont conducteurs. Le plastique, la gomme, le verre et le bois sec sont isolants.', ar: 'المعادن وسنّ القلم موصلة. البلاستيك والممحاة والزجاج والخشب الجاف عازلة.' },
+      { formula: 'sens conventionnel : de la borne + vers la borne −', text: 'Hors de la pile, le courant sort par la borne positive, traverse la lampe et revient par la borne négative.', ar: 'خارج البطارية يخرج التيار من القطب الموجب ويعود إلى القطب السالب.' }
+    ],
+    seen: 'Avec le clou et l\'interrupteur fermé, la lampe brille ; avec la règle, ou avec l\'interrupteur ouvert, elle reste éteinte : dans les deux cas la boucle est coupée.',
+    audio: 'audio/pc-1ac-circuit-simple-regle.mp3',
+    audioText: "القاعدة هي هادي. التيار الكهربائي كيدور غير فدايرة مسدودة، من القطب الموجب ديال البطارية حتى للقطب السالب. إيلا تقطعات الدايرة فأي بلاصة، ولا كان المفتاح مفتوح، المصباح كيطفى. الأجسام لي كتخلي التيار يدوز كنسميوها موصلات، والعوازل كتمنعو."
+  },
+
+  proof: {
+    title: 'Pourquoi une seule coupure éteint toute la lampe ?',
+    html: `<p>Le courant n'a qu'un chemin : la boucle. Si le chemin est coupé, par un interrupteur ouvert, un fil détaché ou un isolant, rien ne passe nulle part dans la boucle, même près de la pile.</p>
+      <p>Dans « Teste le circuit », le clou et la règle occupent la même place, et un seul des deux laisse passer le courant : c'est ce qui décide.</p>`,
+    ar: 'ليس للتيار إلا طريق واحد هو الحلقة. إذا قُطع الطريق، بمفتاح مفتوح أو سلك منفصل أو جسم عازل، لا يمر شيء في أي مكان من الحلقة.'
+  },
+
+  exercises: {
+    levels: [
+      { label: 'Niveau 1', make(R) {
+        const C = ['un clou en fer', 'une pièce de monnaie', 'un fil de cuivre'], I = ['une règle en plastique', 'une gomme', 'un morceau de verre', 'un bout de bois sec', 'un bouchon en liège'];
+        const nc = R.pick([2, 3]), ni = R.pick([4, 5]);
+        const cs = ['une mine de crayon'].concat(C.map(s => [R.int(0, 9999), s]).sort((a, b) => a[0] - b[0]).map(p => p[1]).slice(0, nc - 1));
+        const is = I.map(s => [R.int(0, 9999), s]).sort((a, b) => a[0] - b[0]).map(p => p[1]).slice(0, ni);
+        const L = cs.concat(is).map(s => [R.int(0, 9999), s]).sort((a, b) => a[0] - b[0]).map((p, i) => `${i + 1}. ${p[1]}`);
+        return { q: "Circuit fermé. On teste ces objets l'un après l'autre :\n" + L.join('\n') + '\nCombien font briller la lampe ?\nكم جسما يجعل المصباح يضيء؟', unit: 'objets', ans: nc, digits: 0,
+          traps: [[ni, 'isolant_conduit'], [nc - 1, 'oublie_graphite']] }; } },
+      { label: 'Niveau 2', make(R) {
+        const n = R.pick([5, 7]), k = R.pick([2, 3, 4]);
+        return { q: `On teste ${n} objets, dont ${k} sont conducteurs. Chaque objet est testé deux fois : interrupteur ouvert, puis interrupteur fermé.\nCombien d'essais font briller la lampe ?\nكم محاولة تجعل المصباح يضيء؟`, unit: 'essais', ans: k, digits: 0,
+          traps: [[2 * k, 'ouvert_brille'], [n, 'isolant_conduit']] }; } },
+      { label: 'Niveau 3', make(R) {
+        const k = R.pick([8, 10, 12]), o = R.pick([2, 3]), c = R.pick([1, 4]);
+        return { q: `Sur un panneau, ${k} circuits identiques ont chacun une pile, une lampe et un interrupteur. Dans ${o} circuits l'interrupteur est ouvert. Dans ${c} autres circuits un fil est coupé. Les autres sont fermés et complets.\nCombien de lampes brillent ?\nكم مصباحا يضيء؟`, unit: 'lampes', ans: k - o - c, digits: 0,
+          traps: [[k - o, 'coupure_oubliee'], [k - c, 'interrupteur_oublie']] }; } }
+    ]
+  },
+
+  check: [
+    { q: 'Dans un circuit simple fermé, le courant sort de la pile par la borne :', ar: 'في دارة بسيطة مغلقة يخرج التيار من البطارية عبر القطب:',
+      options: [['positive (+)', ''], ['négative (−)', 'sens_inverse'], ['les deux à la fois', 'deux_bornes']] },
+    { q: 'Quel objet fait briller la lampe quand il est placé dans un circuit fermé ?', ar: 'أي جسم يجعل المصباح يضيء حين يوضع في دارة مغلقة؟',
+      options: [['une pièce de monnaie', ''], ['une gomme', 'isolant_conduit'], ['un morceau de verre', 'isolant_conduit']] },
+    { q: 'La pile et la lampe sont bien branchées, mais l\'interrupteur est ouvert.\nLa lampe :', ar: 'البطارية والمصباح موصولان لكن المفتاح مفتوح.\nالمصباح:',
+      options: [['reste éteinte', ''], ['brille faiblement', 'faible_quand_meme'], ['brille car la pile est branchée', 'interrupteur_inutile']] }
+  ]
+};
+/* LESSON:END */
+</script>
+
+<script>
+/* ENGINE:BEGIN · Le concept en main · engine v1.5 · do not edit in a lesson; update it with tools/build_lesson.py sync */
+(() => {
+const L = LESSON, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nf = (x, d = 1) => Number(x).toLocaleString('fr-FR', { maximumFractionDigits: d });
+// Arabic text: keep each Latin or numeric expression left-to-right and on one line (returns HTML)
+const iso = t => { /* Latin runs go into an LTR isolate; works on escaped text, < and > included */
+  const raw = String(t).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&'); let out = '', i = 0;
+  raw.replace(/[A-Za-z0-9√(−αδπρΩ][A-Za-z0-9'/²³¹⁰-⁹⁺⁻₀-₉·=+\-−×÷√,.();°αδπρΩ∥→≈≤≥<>≠ ]*[A-Za-z0-9'²³¹⁰-⁹⁺⁻₀-₉)°αδπρΩ]/g, (m, at) => { out += esc(raw.slice(i, at)) + `<bdi dir="ltr" class="lt">${esc(m)}</bdi>`; i = at + m.length; return m; });
+  return out + esc(raw.slice(i)); };
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const R = { int: (a, b, st = 1) => a + st * Math.floor(Math.random() * ((b - a) / st + 1)), pick: a => a[Math.floor(Math.random() * a.length)], nf };
+const MIS = L.misconceptions || {};
+const STEPS = (L.meta.steps || ['Question', 'Je prédis', 'Je teste', 'La règle', 'Pourquoi', 'Entraînement', 'Je vérifie']);
+const S = { open: 1, pred: {}, check: {}, ex: {}, errs: {}, missions: new Set(), cur: null, lvl: 0 };
+const near = (x, y) => Math.abs(x - y) <= Math.max(.02 * Math.abs(y), .05);
+
+/* validation: shown to the author, caught by the flow test */
+function validate() {
+  const P = [], codeOk = c => c === '' || (MIS[c] && MIS[c].fr && MIS[c].ar);
+  ['kicker', 'title', 'titleAr'].forEach(k => { if (!L.meta || !L.meta[k]) P.push(`meta.${k} manquant`); });
+  for (const [set, name] of [[L.predict, 'predict'], [L.check, 'check']]) {
+    if (!set || !set.length) P.push(`${name} vide`);
+    (set || []).forEach((q, i) => {
+      if (!q.q || !q.ar) P.push(`${name}[${i}] : texte ou arabe manquant`);
+      const good = q.options.filter(o => o[1] === '').length; if (good !== 1) P.push(`${name}[${i}] : ${good} bonnes réponses au lieu d'une`);
+      q.options.forEach(o => { if (!codeOk(o[1])) P.push(`${name}[${i}] : code « ${o[1]} » absent de misconceptions`); });
+    });
+  }
+  const ex = L.experiment;
+  if (!ex || !ex.missions || !ex.missions.length) P.push('experiment.missions vide');
+  else (ex.required || [ex.missions[0].id]).forEach(id => { if (!ex.missions.some(m => m.id === id)) P.push(`mission requise « ${id} » inconnue`); });
+  (L.exercises && L.exercises.levels || []).forEach((lv, l) => {
+    for (let k = 0; k < 300; k++) {
+      let e; try { e = lv.make(R); } catch (err) { P.push(`niveau ${l + 1} : ${err.message}`); break; }
+      if (!e.q || !e.unit || !isFinite(e.ans)) { P.push(`niveau ${l + 1} : question, unité ou réponse invalide`); break; }
+      for (const [v, c] of e.traps || []) {
+        if (!codeOk(c) || !c) { P.push(`niveau ${l + 1} : code de piège « ${c} » inconnu`); return; }
+        if (!isFinite(v)) { P.push(`niveau ${l + 1} : piège ${c} non fini`); return; }
+        if (near(v, e.ans)) { P.push(`niveau ${l + 1} : le piège ${c} donne la bonne réponse pour « ${e.q} »`); return; }
+      }
+      const T = e.traps || [];
+      for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++)
+        if (T[i][1] !== T[j][1] && near(T[i][0], T[j][0])) { P.push(`niveau ${l + 1} : les pièges ${T[i][1]} et ${T[j][1]} donnent la même valeur pour « ${e.q} »`); return; }
+    }
+  });
+  if (!L.exercises || !L.exercises.levels || !L.exercises.levels.length) P.push('exercises.levels vide');
+  [['hook', L.hook], ['rule', L.rule]].forEach(([k, o]) => { if (o && o.audio && !/^([\w./-]+\.(mp3|ogg|m4a)|data:audio\/[\w-]+;base64,[\w+/=]+)$/.test(o.audio)) P.push(`${k}.audio : chemin invalide « ${o.audio} »`); });
+  return P;
+}
+
+/* optional Darija voice: { audio: 'audio/file.mp3', audioText: 'texte en darija' } */
+function voice(o) {
+  if (!o || !o.audio) return '';
+  return `<div class="voice"><button type="button" data-audio="${esc(o.audio)}" aria-label="Écouter l'explication en darija">▶ Écouter en darija · <span lang="ar">استمع بالدارجة</span></button>`
+    + (o.audioText ? `<details><summary>Texte de l'audio</summary><p class="ar">${iso(esc(o.audioText))}</p></details>` : '') + '</div>';
+}
+let player = null;
+function bindVoice() {
+  $$('[data-audio]').forEach(b => b.onclick = () => {
+    if (player && player.src.endsWith(b.dataset.audio) && !player.paused) { player.pause(); return; }
+    if (player) player.pause();
+    $$('[data-audio]').forEach(x => x.classList.remove('on'));
+    player = new Audio(b.dataset.audio); b.classList.add('on');
+    const box = b.parentNode, warn = msg => { b.classList.remove('on'); let w = box.querySelector('.vwarn'); if (!w) { w = document.createElement('p'); w.className = 'vwarn note'; box.appendChild(w); } w.textContent = msg; };
+    player.onended = player.onpause = () => b.classList.remove('on');
+    player.onerror = () => warn("Fichier audio introuvable : ouvre la leçon avec son dossier audio/. · الملف الصوتي غير موجود.");
+    player.play().catch(e => { if (e && e.name === 'NotAllowedError') warn('Lecture bloquée par le navigateur : touche de nouveau le bouton. · اضغط مرة أخرى.'); else b.classList.remove('on'); });
+  });
+}
+
+/* rendering */
+function qBlock(arr, prefix) { return arr.map((q, i) => `<div class="q" id="${prefix}${i}"></div>`).join(''); }
+function render() {
+  const m = L.meta, h = L.hook, x = L.experiment, r = L.rule, p = L.proof;
+  document.title = `${m.title} · Le concept en main`;
+  $('#hd').innerHTML = `<div class="num">${m.kicker}</div><h1>${m.title}</h1><p class="ar">${iso(esc(m.titleAr))}</p>`;
+  $('#ft').textContent = m.footer || '';
+  $('#main').innerHTML = `
+  <section class="moment" id="m1"><div class="num">1 · La question</div><h2>${h.title}</h2>${h.svg || ''}<p>${h.text}</p><p class="ar">${iso(esc(h.ar))}</p>${voice(h)}
+    <div class="row"><button class="b primary" data-next="2">Je fais ma prédiction</button></div></section>
+  <section class="moment" id="m2" hidden><div class="num">2 · Je prédis</div><h2>Avant toute explication, choisis</h2>
+    <p class="note">Il n'y a pas de piège : ta prédiction sert à voir ce que tu penses maintenant.</p>${qBlock(L.predict, 'p')}
+    <div class="row"><button class="b primary" data-next="3" id="next2" disabled>Je teste</button></div></section>
+  <section class="moment" id="m3" hidden><div class="num">3 · Je teste</div><h2>${x.title}</h2>${x.titleAr ? `<p class="ar">${iso(esc(x.titleAr))}</p>` : ''}<p>${x.intro || ''}</p>${x.introAr ? `<p class="ar">${iso(esc(x.introAr))}</p>` : ''}<div id="exp">${x.html}</div>
+    <h3>Mes missions <span class="ar" style="display:inline;font-size:16px">${iso('مهامي')}</span></h3><ul class="missions">${x.missions.map(mi => `<li data-m="${mi.id}">${mi.text}${mi.ar ? `<span class="ar" style="display:block">${iso(esc(mi.ar))}</span>` : ''}</li>`).join('')}</ul>
+    ${x.note ? `<p class="note">${x.note}</p>` : ''}
+    <div class="row"><button class="b primary" data-next="4" id="next3" disabled>J'ai observé, je nomme la règle</button><span class="note" id="next3n">Termine les missions marquées comme nécessaires.</span></div></section>
+  <section class="moment" id="m4" hidden><div class="num">4 · Je nomme la règle</div><h2>La règle</h2>
+    ${r.blocks.map(b => `<div class="rule"><div class="formula">${b.formula}</div><p>${b.text || ''}</p>${b.ar ? `<p class="ar">${iso(esc(b.ar))}</p>` : ''}</div>`).join('')}
+    ${voice(r)}${r.seen ? `<p><b>Ce que tu as vu :</b> ${r.seen}</p>` : ''}
+    <div class="row"><button class="b primary" data-next="5">Je comprends pourquoi</button></div></section>
+  <section class="moment" id="m5" hidden><div class="num">5 · Je comprends pourquoi</div><h2>${p.title}</h2>
+    <div class="flapw"><div class="proof" id="proof" inert aria-hidden="true">${p.html}${p.ar ? `<p class="ar">${iso(esc(p.ar))}</p>` : ''}</div><button class="flap" id="flap">Soulever le rabat</button></div>
+    <h3>Et ma prédiction ?</h3><div id="pv"></div>
+    <div class="row"><button class="b primary" data-next="6">Je m'entraîne</button></div></section>
+  <section class="moment" id="m6" hidden><div class="num">6 · Je m'entraîne</div><h2>Exercices sans fin</h2>
+    <p class="ar">${iso('كل تمرين جديد بأعداد مختلفة.')}</p>
+    <div class="seg" id="lv">${L.exercises.levels.map((lv, i) => `<button data-l="${i}" class="${i ? '' : 'on'}">${lv.label}</button>`).join('')}</div>
+    <div class="ex"><p id="exq"></p><p id="exqa" class="ar" hidden></p><div class="row"><input id="exa" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span id="exu" class="hand" style="font-size:20px"></span><button class="b" id="exc">Vérifier</button><button class="b" id="exn">Nouvel exercice</button></div><div class="fb" id="exf" aria-live="polite"></div></div>
+    <p class="note" id="exs"></p>
+    <div class="row"><button class="b primary" data-next="7">Je vérifie ce que j'ai compris</button></div></section>
+  <section class="moment" id="m7" hidden><div class="num">7 · Je vérifie</div><h2>Pour finir</h2>${qBlock(L.check, 'c')}
+    <div id="rep" hidden><h3>Mon bilan</h3><div class="report"><div class="card"><small>Prédictions justes</small><b id="r1"></b></div><div class="card"><small>Vérifications justes</small><b id="r2"></b></div><div class="card"><small>Exercices du premier coup</small><b id="r3"></b></div></div>
+    <div id="r4"></div>
+    <div class="row"><label for="cls" style="font-weight:400">Ma classe</label><select id="cls"><option value="">non indiquée</option>${[...new Set((m.classes || []).map(c => String(c).replace(/-\d+$/, '')))].map(c => `<option>${esc(c)}</option>`).join('')}</select><button class="b" id="copy">Copier le bilan</button><span class="note" id="cpn"></span></div>
+    <p class="note">Le bilan ne contient aucun nom. Il reste sur cet appareil.</p></div></section>`;
+}
+
+/* steps */
+function steps() {
+  $('#steps').innerHTML = STEPS.map((n, i) => `<button data-s="${i + 1}" class="${i + 1 < S.open ? 'done' : ''} ${i + 1 === S.open ? 'cur' : ''}" ${i + 1 > S.open ? 'disabled' : ''}>${i + 1} · ${n}</button>`).join('');
+  $$('#steps button').forEach(b => b.onclick = () => $('#m' + b.dataset.s).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }));
+}
+/* figures: a label that would be drawn under 12 px on screen is enlarged to 12 px (at most x1.3, so it keeps its place) */
+function legible() {
+  const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+  $$('svg text').forEach(t => {
+    const m = t.getScreenCTM && t.getScreenCTM(); if (!m) return;
+    const sc = Math.hypot(m.a, m.b) * z; if (!sc) return;
+    if (!t.dataset.fs0) t.dataset.fs0 = parseFloat(getComputedStyle(t).fontSize) || 0;
+    const b = +t.dataset.fs0; if (!b) return;
+    const want = b * sc < 12 ? Math.min(b * 1.3, 12 / sc) : b;
+    t.style.fontSize = want === b ? '' : want.toFixed(2) + 'px';
+  });
+}
+addEventListener('resize', legible);
+function openStep(n) {
+  if (n > S.open) S.open = n;
+  for (let i = 1; i <= S.open; i++) $('#m' + i).hidden = false;
+  steps(); if (n === 5) verdicts(); if (n === 6 && !S.cur) newEx(); legible();
+  $('#m' + n).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}
+
+/* questions */
+function question(q, el, store, key, onDone) {
+  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
+  el.querySelectorAll('button').forEach(b => b.onclick = () => {
+    if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+    store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+  });
+}
+function verdicts() {
+  $('#pv').innerHTML = L.predict.map((q, k) => {
+    const a = S.pred[k]; if (!a) return ''; const right = q.options.find(o => o[1] === '')[0];
+    return `<div class="verdict ${a.ok ? 'ok' : 'no'}"><b>${a.ok ? 'Prédiction juste' : 'Prédiction à corriger'} :</b> tu avais choisi « ${q.options[a.i][0]} », la réponse est « ${right} ».${a.ok ? '' : ' ' + MIS[a.code].fr + `<div class="ar">${iso(esc(MIS[a.code].ar))}</div>`}</div>`;
+  }).join('');
+}
+
+/* experiment */
+function done(id) {
+  if (S.missions.has(id)) return; S.missions.add(id);
+  const li = $(`.missions li[data-m="${id}"]`); if (li) li.classList.add('ok');
+  const req = L.experiment.required || [L.experiment.missions[0].id], ok = req.every(r => S.missions.has(r));
+  $('#next3').disabled = !ok;
+  $('#next3n').textContent = !ok ? 'Termine les missions marquées comme nécessaires.' : S.missions.size === L.experiment.missions.length ? 'Toutes les missions sont faites.' : 'Tu peux continuer, ou finir les autres missions.';
+}
+
+/* exercises */
+function newEx() {
+  const lv = L.exercises.levels[S.lvl]; S.cur = lv.make(R);
+  $('#exq').textContent = S.cur.q; $('#exqa').hidden = !S.cur.ar; $('#exqa').innerHTML = S.cur.ar ? iso(esc(S.cur.ar)) : ''; $('#exu').textContent = S.cur.unit; $('#exa').value = ''; $('#exf').textContent = ''; $('#exf').className = 'fb'; $('#exc').disabled = false;
+}
+function checkEx() {
+  const x = parseFloat($('#exa').value.replace(/[\s ]/g, '').replace(',', '.')), c = S.cur;
+  if (!isFinite(x)) { $('#exf').textContent = 'Écris un nombre.'; $('#exf').className = 'fb no'; return; }
+  // st = [solved, tries, solved on the first try, exercises tried]: only first tries count as unassisted,
+  // because a wrong try shows the misconception message, which is help
+  const st = S.ex[S.lvl] || (S.ex[S.lvl] = [0, 0, 0, 0]); st[1]++; c.att = (c.att || 0) + 1; if (c.att === 1) st[3]++;
+  if (near(x, c.ans)) { st[0]++; if (c.att === 1) st[2]++; $('#exf').textContent = `Juste : ${nf(c.ans, c.digits ?? 2)} ${c.unit}.`; $('#exf').className = 'fb ok'; $('#exc').disabled = true; }
+  else {
+    const t = (c.traps || []).find(tp => near(x, tp[0]));
+    if (t) { S.errs[t[1]] = (S.errs[t[1]] || 0) + 1; $('#exf').innerHTML = MIS[t[1]].fr + `<div class="ar">${iso(esc(MIS[t[1]].ar))}</div>`; }
+    else $('#exf').textContent = 'Pas encore. Reprends le calcul étape par étape.';
+    $('#exf').className = 'fb no';
+  }
+  $('#exs').textContent = L.exercises.levels.map((lv, l) => { const s = S.ex[l] || [0, 0, 0, 0]; return `${lv.label} : ${s[2]} du premier coup sur ${s[3]}`; }).join(' · ');
+}
+
+/* report */
+function report() {
+  const p = L.predict.filter((q, k) => S.pred[k] && S.pred[k].ok).length, c = L.check.filter((q, k) => S.check[k].ok).length;
+  const sum = i => Object.values(S.ex).reduce((s, v) => s + v[i], 0), ok = sum(0), first = sum(2), tried = sum(3);
+  $('#r1').textContent = `${p} / ${L.predict.length}`; $('#r2').textContent = `${c} / ${L.check.length}`; $('#r3').textContent = `${first} / ${tried}`;
+  const codes = {}; [...Object.values(S.pred), ...Object.values(S.check)].forEach(a => { if (a.code) codes[a.code] = (codes[a.code] || 0) + 1; });
+  Object.entries(S.errs).forEach(([k, n]) => codes[k] = (codes[k] || 0) + n);
+  const list = Object.entries(codes).sort((a, b) => b[1] - a[1]);
+  const pr = p / L.predict.length, cr = c / L.check.length;
+  $('#r4').innerHTML = `<div class="verdict ${cr === 1 ? 'ok' : 'no'}">${cr > pr ? 'Tu as progressé depuis ta prédiction.' : cr === 1 ? "Tu avais déjà la bonne idée, et tu l'as confirmée." : 'Reviens au moment « Je teste » et refais les missions.'}</div>`
+    + (ok > first ? `<p class="note">${ok - first} exercice${ok - first > 1 ? 's' : ''} réussi${ok - first > 1 ? 's' : ''} après une aide : ils ne comptent pas dans « du premier coup ».</p>` : '')
+    + (list.length ? `<p><b>À retravailler :</b></p><ul>${list.map(([k, n]) => `<li>${MIS[k].fr} <span class="note">(${n} fois)</span></li>`).join('')}</ul>` : '<p>Aucune erreur type repérée.</p>');
+  S.summary = { p, c, ex: `${first}/${tried}`, exAfterHelp: ok - first, errs: list };
+  $('#rep').hidden = false; $('#rep').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}
+
+/* start */
+render(); steps(); bindVoice(); legible();
+$$('#main [data-next]').forEach(b => b.addEventListener('click', () => openStep(+b.dataset.next)));
+L.predict.forEach((q, k) => question(q, $('#p' + k), S.pred, k, () => { $('#next2').disabled = L.predict.some((x, j) => !S.pred[j]); }));
+L.check.forEach((q, k) => question(q, $('#c' + k), S.check, k, () => { if (L.check.every((x, j) => S.check[j])) report(); }));
+$('#flap').onclick = () => { $('#flap').classList.add('open'); $('#proof').inert = false; $('#proof').removeAttribute('aria-hidden'); };
+$('#exc').onclick = checkEx; $('#exn').onclick = newEx;
+$('#exa').addEventListener('keydown', e => { if (e.key === 'Enter') checkEx(); });
+$$('#lv button').forEach(b => b.onclick = () => { S.lvl = +b.dataset.l; $$('#lv button').forEach(x => x.classList.toggle('on', x === b)); newEx(); });
+$('#copy').onclick = async () => {
+  const s = S.summary, t = `${L.meta.short || L.meta.title} · classe ${$('#cls').value || 'non indiquée'} · prédictions ${s.p}/${L.predict.length} · vérification ${s.c}/${L.check.length} · exercices du premier coup ${s.ex}, après aide ${s.exAfterHelp} · erreurs ${s.errs.map(([k, n]) => k + '×' + n).join(', ') || 'aucune'}`;
+  try { await navigator.clipboard.writeText(t); $('#cpn').textContent = 'Copié.'; } catch (e) { $('#cpn').textContent = t; }
+};
+L.experiment.mount($('#exp'), { done, nf, iso, reduce });
+{ /* pin the figure, and the readout right under it, while the controls scroll */
+  const ex = $('#exp'), fig = [...ex.children].find(e => e.matches('svg,canvas,.fscene-host'));
+  /* only an experiment built around ONE figure pins it; with two figures, each would hide the other */
+  const bigs = [...ex.querySelectorAll('svg,canvas')].filter(e => { if (e.tagName === 'CANVAS') return true; const v = (e.getAttribute('viewBox') || '').split(/[ ,]+/).map(Number); return v.length === 4 && v[2] >= 200 && v[3] >= 100; });
+  if (fig && bigs.length === 1) {
+    const w = document.createElement('div'); w.className = 'stick';
+    ex.insertBefore(w, fig); w.appendChild(fig);
+    const r = w.nextElementSibling; if (r && r.matches('.readout')) {
+      w.appendChild(r);
+      /* the moment is hidden at mount, so measure when it first shows: a tall readout would swallow the screen, so it scrolls instead */
+      const ro = new ResizeObserver(() => { const h = r.getBoundingClientRect().height; if (!h) return; ro.disconnect(); if (h > 130) ex.insertBefore(r, w.nextSibling); });
+      ro.observe(r);
+    }
+  }
+}
+/* French punctuation never starts a line: the space before ? ! : ; » and after « does not break */
+const tie = n => {
+  const w = n.nodeType === 3 ? null : document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+  for (let t = w ? w.nextNode() : n; t; t = w && w.nextNode()) {
+    if (t.parentNode && /^(SCRIPT|STYLE|TEXTAREA)$/.test(t.parentNode.nodeName)) continue;
+    const s = t.data.replace(/ (?=[?!:;»])/g, ' ').replace(/« /g, '« ');
+    if (s !== t.data) t.data = s;
+  }
+};
+tie(document.body);
+new MutationObserver(ms => ms.forEach(m => m.type === 'characterData' ? tie(m.target) : m.addedNodes.forEach(tie)))
+  .observe(document.body, { subtree: true, childList: true, characterData: true });
+const problems = validate(), testMode = /[?&]test\b/.test(location.search);
+if (problems.length) { console.error('Leçon invalide :\n' + problems.join('\n')); $('#main').insertAdjacentHTML('afterbegin', `<div id="problems"><b>À corriger avant publication :</b><ul>${problems.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`); }
+if (testMode) window.__fikra = { S, L, done, openStep, problems, newEx };
+})();
+/* ENGINE:END */
+</script>
+</body>
+</html>
