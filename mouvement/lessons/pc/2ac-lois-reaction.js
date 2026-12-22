@@ -45,10 +45,24 @@
       vb: '0 0 360 240', label: 'Le charbon disparaît-il ?',
       hud: [['a', 'avant'], ['p', 'après'], ['q', 'question']],
       draw: function (svg) {
-        var e = {};
-        e.braise = S('g', {}, svg); for (var i = 0; i < 6; i++) S('circle', { cx: 130 + i * 20, cy: 170, r: 12, fill: i % 2 ? '#3a3a3a' : '#f2a23c' }, e.braise);
-        e.cendre = S('g', {}, svg); S('ellipse', { cx: 180, cy: 175, rx: 40, ry: 6, fill: '#9aa0a8' }, e.cendre);
-        S('rect', { x: 100, y: 180, width: 160, height: 14, rx: 4, fill: '#6b6f76' }, svg); T(svg, 180, 215, 'kanoun', 'tag');
+        // un kanoun en terre cuite : braises qui rougeoient et fument, puis un petit tas de cendre
+        var e = {}, keep = function (el) { el.setAttribute('data-keep', 1); return el; };
+        var df = S('defs', {}, svg);
+        var tc = S('linearGradient', { id: 'ktc', x1: 0, y1: 0, x2: 1, y2: 0 }, df); S('stop', { offset: 0, 'stop-color': '#c8794a' }, tc); S('stop', { offset: 0.6, 'stop-color': '#a85a34' }, tc); S('stop', { offset: 1, 'stop-color': '#7a3f24' }, tc);
+        var hot = S('radialGradient', { id: 'khot' }, df); S('stop', { offset: 0, 'stop-color': '#ffd27a' }, hot); S('stop', { offset: 0.6, 'stop-color': '#f2a23c' }, hot); S('stop', { offset: 1, 'stop-color': '#8a3a1a' }, hot);
+        keep(S('rect', { x: 0, y: 0, width: 360, height: 240, fill: '#1c1a22' }, svg));
+        keep(S('rect', { x: 0, y: 196, width: 360, height: 44, fill: '#3a2f2a' }, svg));
+        [[70, 30], [110, 54], [250, 36], [292, 62]].forEach(function (p) { keep(S('path', { d: 'M' + p[0] + ' ' + p[1] + ' l6 0 l-3 6 Z', fill: '#d9a441', opacity: 0.25 }, svg)); });   // motifs de zellige au mur
+        keep(S('path', { d: 'M110 156 Q180 150 250 156 L236 200 Q180 210 124 200 Z', fill: 'url(#ktc)' }, svg));          // corps du kanoun
+        keep(S('path', { d: 'M132 200 L124 218 M228 200 L236 218 M180 206 L180 222', stroke: '#7a3f24', 'stroke-width': 6, 'stroke-linecap': 'round' }, svg));
+        [140, 160, 180, 200, 220].forEach(function (x) { keep(S('circle', { cx: x, cy: 178, r: 3, fill: '#5a2c18' }, svg)); });   // trous d'aération
+        e.braise = S('g', {}, svg);
+        for (var i = 0; i < 7; i++) S('ellipse', { cx: 132 + i * 16, cy: 152 - (i % 2) * 4, rx: 11, ry: 8, fill: i % 3 ? 'url(#khot)' : '#2f2b2a', 'class': i % 3 ? 'amb-glow' : '', style: 'animation-delay:' + (i * 0.3) + 's' }, e.braise);
+        [0, 1.5, 3].forEach(function (d, k) { S('circle', { cx: 166 + k * 14, cy: 132, r: 10, fill: '#8a8f98', 'class': 'amb-smoke', style: 'animation-delay:' + d + 's' }, e.braise); });
+        e.cendre = S('g', {}, svg);
+        S('path', { d: 'M150 156 Q180 136 210 156 Z', fill: '#a3a7ae' }, e.cendre);
+        S('circle', { cx: 176, cy: 150, r: 2.2, fill: '#f2a23c', 'class': 'amb-glow' }, e.cendre);
+        T(svg, 180, 234, 'kanoun', 'tag');
         return e;
       },
       steps: [

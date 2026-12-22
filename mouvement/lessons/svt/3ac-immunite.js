@@ -44,10 +44,21 @@
       vb: '0 0 360 220', label: 'Une écharde dans le doigt',
       hud: [['j', 'jour'], ['o', 'on observe'], ['q', 'qui défend ?']],
       draw: function (svg) {
-        var e = {};
-        S('path', { d: 'M60 60 h200 a40 40 0 0 1 0 80 h-200 z', fill: '#e7b99a' }, svg);
-        e.ech = S('line', { x1: 210, y1: 80, x2: 250, y2: 105, stroke: '#6b4f3a', 'stroke-width': 4 }, svg); e.ech.setAttribute('data-keep', 1);
-        e.rouge = S('circle', { cx: 240, cy: 100, r: 26, fill: 'rgba(229,72,77,.35)' }, svg);
+        // un doigt dessiné de près : ongle, plis, écharde de bois ; puis l'inflammation autour (rougeur, chaleur, gonflement)
+        var e = {}, keep = function (el) { el.setAttribute('data-keep', 1); return el; };
+        var df = S('defs', {}, svg);
+        var sk = S('linearGradient', { id: 'iskin', x1: 0, y1: 0, x2: 0, y2: 1 }, df); S('stop', { offset: 0, 'stop-color': '#f0c9a8' }, sk); S('stop', { offset: 1, 'stop-color': '#c98f6b' }, sk);
+        var rd = S('radialGradient', { id: 'ired' }, df); S('stop', { offset: 0, 'stop-color': '#e5484d', 'stop-opacity': 0.7 }, rd); S('stop', { offset: 1, 'stop-color': '#e5484d', 'stop-opacity': 0 }, rd);
+        keep(S('path', { d: 'M20 70 H250 Q312 70 314 110 Q312 150 250 150 H20 Z', fill: 'url(#iskin)' }, svg));
+        keep(S('path', { d: 'M248 80 Q296 80 300 110 Q296 140 248 140 Q262 110 248 80 Z', fill: '#f4ddd0', stroke: '#c9a08a', 'stroke-width': 1.5 }, svg));   // ongle
+        [100, 112, 170, 182].forEach(function (x) { keep(S('path', { d: 'M' + x + ' 78 Q' + (x - 6) + ' 110 ' + x + ' 142', stroke: '#b9805e', 'stroke-width': 1.3, fill: 'none', opacity: 0.6 }, svg)); });
+        e.rouge = S('g', {}, svg);
+        S('ellipse', { cx: 222, cy: 104, rx: 46, ry: 36, fill: 'url(#ired)', 'class': 'amb-glow' }, e.rouge);
+        S('path', { d: 'M184 72 Q222 58 262 74', stroke: '#e5484d', 'stroke-width': 2, fill: 'none', opacity: 0.5 }, e.rouge);   // gonflement
+        [[206, 96], [214, 112], [232, 100], [226, 118]].forEach(function (p) { S('ellipse', { cx: p[0], cy: p[1], rx: 3.2, ry: 1.8, fill: '#7d4a9e' }, e.rouge); });   // microbes
+        e.ech = S('g', {}, svg); e.ech.setAttribute('data-keep', 1);
+        S('path', { d: 'M196 74 L236 106 L232 110 L192 78 Z', fill: '#8a6a48', stroke: '#5a4430', 'stroke-width': 1 }, e.ech);
+        S('path', { d: 'M200 77 L228 100', stroke: '#b08a5e', 'stroke-width': 0.8 }, e.ech);
         return e;
       },
       steps: [

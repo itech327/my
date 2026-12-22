@@ -393,3 +393,15 @@ details.obj[open] summary .eyebrow::after{content:" · moins ▴"}
 .lesson .th img{display:block;width:100%;height:100%;object-fit:cover}
 .lesson .th .n{position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:6px;font-size:11px;background:rgba(20,21,23,.82);color:#fff}
 .lesson:hover .th,.lesson:focus .th{border-color:var(--acc)}
+/* vie d'ambiance dans les scènes d'ouverture (bulles, fumée, braises, lumière) */
+.amb-rise{animation:ambrise 3.2s ease-in infinite;transform-box:fill-box}
+@keyframes ambrise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-70px);opacity:0}}
+.amb-smoke{animation:ambsmoke 4.5s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ambsmoke{0%{transform:translate(0,0) scale(.6);opacity:0}20%{opacity:.5}100%{transform:translate(12px,-80px) scale(1.6);opacity:0}}
+.amb-glow{animation:ambglow 1.8s ease-in-out infinite alternate}
+@keyframes ambglow{from{opacity:.55}to{opacity:1}}
+.amb-sway{animation:ambsway 3.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes ambsway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.amb-swim{animation:ambswim 2.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:20% 50%}
+@keyframes ambswim{from{transform:skewY(-3deg)}to{transform:skewY(3deg)}}
+@media (prefers-reduced-motion:reduce){.amb-rise,.amb-smoke,.amb-glow,.amb-sway,.amb-swim{animation:none!important}}

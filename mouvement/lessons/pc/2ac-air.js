@@ -62,12 +62,30 @@
       vb: '0 0 360 240', label: 'Un ballon qu\'on gonfle',
       hud: [['b', 'ballon'], ['a', 'air'], ['q', 'question']],
       draw: function (svg) {
-        var e = {};
-        e.ballon = S('circle', { cx: 180, cy: 110, r: 70, fill: '#e9e9ea', stroke: '#9aa0a8', 'stroke-width': 3 }, svg);
+        // un ballon de foot sur un terrain de quartier, une pompe à main reliée à la valve
+        var e = {}, keep = function (el) { el.setAttribute('data-keep', 1); return el; };
+        var df = S('defs', {}, svg);
+        var gr = S('linearGradient', { id: 'agr', x1: 0, y1: 0, x2: 0, y2: 1 }, df); S('stop', { offset: 0, 'stop-color': '#2f5a33' }, gr); S('stop', { offset: 1, 'stop-color': '#1d3a22' }, gr);
+        var bl = S('radialGradient', { id: 'abal', cx: 0.38, cy: 0.32, r: 0.75 }, df); S('stop', { offset: 0, 'stop-color': '#ffffff' }, bl); S('stop', { offset: 1, 'stop-color': '#b8bcc4' }, bl);
+        keep(S('rect', { x: 0, y: 0, width: 360, height: 240, fill: '#1b2230' }, svg));
+        keep(S('rect', { x: 0, y: 160, width: 360, height: 80, fill: 'url(#agr)' }, svg));
+        keep(S('path', { d: 'M0 196 Q180 180 360 196', stroke: '#e9e9ea', 'stroke-width': 2, fill: 'none', opacity: 0.35 }, svg));
+        keep(S('ellipse', { cx: 180, cy: 186, rx: 62, ry: 9, fill: '#0e1a10', opacity: 0.6 }, svg));    // ombre
+        e.ballon = S('circle', { cx: 180, cy: 110, r: 70, fill: 'url(#abal)', stroke: '#8a8f98', 'stroke-width': 2 }, svg);
         e.ballon.setAttribute('data-keep', 1); e.ballon.style.transition = 'r .8s, fill .8s';
+        var pat = keep(S('g', {}, svg));                                   // pentagones du ballon
+        S('path', { d: 'M180 86 L203 103 L194 130 L166 130 L157 103 Z', fill: '#25272c' }, pat);
+        [[180, 86, 180, 52], [203, 103, 236, 92], [194 , 130, 214, 158], [166, 130, 146, 158], [157, 103, 124, 92]].forEach(function (l) { S('line', { x1: l[0], y1: l[1], x2: l[2], y2: l[3], stroke: '#3a3d44', 'stroke-width': 2 }, pat); });
+        S('path', { d: 'M164 46 L196 46 L206 60 L180 52 L154 60 Z', fill: '#25272c' }, pat);
+        S('path', { d: 'M236 92 L248 110 L244 136 L228 118 Z', fill: '#25272c' }, pat);
+        S('path', { d: 'M124 92 L112 110 L116 136 L132 118 Z', fill: '#25272c' }, pat);
         e.pompe = S('g', {}, svg);
-        S('rect', { x: 290, y: 150, width: 24, height: 70, rx: 4, fill: '#6b6f76' }, e.pompe);
-        S('path', { d: 'M302 150 C 302 120, 270 110, 248 110', fill: 'none', stroke: '#9aa0a8', 'stroke-width': 4 }, e.pompe);
+        S('rect', { x: 296, y: 120, width: 22, height: 80, rx: 5, fill: '#4f6fa8' }, e.pompe);
+        S('rect', { x: 304, y: 96, width: 6, height: 26, fill: '#9aa0a8' }, e.pompe);
+        S('rect', { x: 288, y: 90, width: 38, height: 8, rx: 4, fill: '#2b2d33' }, e.pompe);
+        S('rect', { x: 290, y: 198, width: 34, height: 6, rx: 2, fill: '#2b2d33' }, e.pompe);
+        S('path', { d: 'M300 186 C 270 200, 252 150, 248 128', fill: 'none', stroke: '#2b2d33', 'stroke-width': 4 }, e.pompe);
+        [0, 1, 2].forEach(function (k) { S('circle', { cx: 252, cy: 140, r: 2.2, fill: '#bfe3f2', 'class': 'amb-rise', style: 'animation-delay:' + k * 1 + 's' }, e.pompe); });
         e.q = T(svg, 180, 225, 'Où se met l\'air en plus ?', 'lbl big acc');
         return e;
       },

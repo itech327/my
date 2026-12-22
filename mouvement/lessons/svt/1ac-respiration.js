@@ -47,18 +47,42 @@
       vb: '0 0 360 220', label: 'Un poisson hors de l\'eau',
       hud: [['m', 'milieu'], ['o', 'dioxygène'], ['q', 'question']],
       draw: function (svg) {
-        var e = {};
-        e.eau = S('rect', { x: 0, y: 110, width: 360, height: 110, fill: '#1d3a52' }, svg); e.eau.style.transition = 'opacity .8s';
-        e.fish = S('g', {}, svg);
-        S('ellipse', { cx: 0, cy: 0, rx: 34, ry: 16, fill: '#e9a35a' }, e.fish); S('path', { d: 'M30 0 l18 -12 v24 z', fill: '#e9a35a' }, e.fish); S('circle', { cx: -20, cy: -4, r: 3, fill: '#141517' }, e.fish);
+        // un oued au printemps : berge, roseaux, eau claire, galets ; le poisson y respire, puis se retrouve sur la berge
+        var e = {}, keep = function (el) { el.setAttribute('data-keep', 1); return el; };
+        var df = S('defs', {}, svg);
+        var g1 = S('linearGradient', { id: 'rsky', x1: 0, y1: 0, x2: 0, y2: 1 }, df); S('stop', { offset: 0, 'stop-color': '#22324a' }, g1); S('stop', { offset: 1, 'stop-color': '#5d6f6a' }, g1);
+        var g2 = S('linearGradient', { id: 'rwat', x1: 0, y1: 0, x2: 0, y2: 1 }, df); S('stop', { offset: 0, 'stop-color': '#2b6a86' }, g2); S('stop', { offset: 1, 'stop-color': '#12324a' }, g2);
+        var g3 = S('linearGradient', { id: 'rfish', x1: 0, y1: 0, x2: 0, y2: 1 }, df); S('stop', { offset: 0, 'stop-color': '#f2b56b' }, g3); S('stop', { offset: 1, 'stop-color': '#c9783a' }, g3);
+        keep(S('rect', { x: 0, y: 0, width: 360, height: 220, fill: 'url(#rsky)' }, svg));
+        keep(S('path', { d: 'M0 96 Q60 78 120 92 T240 88 T360 94 L360 130 L0 130 Z', fill: '#4a5a3a' }, svg));
+        [[20, 0], [34, 6], [300, 2], [316, -4], [330, 4]].forEach(function (r) {           // roseaux
+          var g = keep(S('g', { 'class': 'amb-sway' }, svg));
+          S('path', { d: 'M' + r[0] + ' 104 Q' + (r[0] + r[1]) + ' 70 ' + (r[0] + r[1] * 2) + ' 46', stroke: '#6f8a4a', 'stroke-width': 2.5, fill: 'none' }, g);
+          S('ellipse', { cx: r[0] + r[1] * 2, cy: 52, rx: 3, ry: 9, fill: '#7a5a38' }, g);
+        });
+        keep(S('path', { d: 'M0 150 Q90 138 180 146 T360 142 L360 220 L0 220 Z', fill: '#8a7a5c' }, svg));             // berge mouillée
+        [[40, 196, 14], [96, 206, 9], [262, 200, 12], [318, 190, 8], [150, 210, 7]].forEach(function (p) { keep(S('ellipse', { cx: p[0], cy: p[1], rx: p[2], ry: p[2] * 0.55, fill: '#6d6352' }, svg)); });
+        e.eau = S('g', {}, svg); e.eau.style.transition = 'opacity .8s';
+        S('rect', { x: 0, y: 110, width: 360, height: 110, fill: 'url(#rwat)' }, e.eau);
+        S('path', { d: 'M0 112 Q30 106 60 112 T120 112 T180 112 T240 112 T300 112 T360 112', stroke: '#8fc3d8', 'stroke-width': 1.5, fill: 'none', opacity: 0.7 }, e.eau);
+        [[60, 200, 12], [130, 212, 8], [250, 206, 11], [320, 214, 9]].forEach(function (p) { S('ellipse', { cx: p[0], cy: p[1], rx: p[2], ry: p[2] * 0.5, fill: '#24445a' }, e.eau); });
+        [[150, 0], [158, 1.1], [205, 2.2]].forEach(function (b) {                       // bulles de la respiration
+          S('circle', { cx: b[0], cy: 168, r: 2.6, fill: 'none', stroke: '#bfe3f2', 'stroke-width': 1.2, 'class': 'amb-rise', style: 'animation-delay:' + b[1] + 's' }, e.eau);
+        });
+        e.fish = S('g', {}, svg); var f = S('g', { 'class': 'amb-swim' }, e.fish);
+        S('path', { d: 'M28 0 L50 -14 L46 0 L50 14 Z', fill: '#c9783a' }, f);
+        S('path', { d: 'M-36 0 Q-30 -20 0 -18 Q24 -16 32 0 Q24 16 0 18 Q-30 20 -36 0 Z', fill: 'url(#rfish)' }, f);
+        S('path', { d: 'M-6 -17 Q4 -28 16 -15', fill: '#d98a45' }, f);
+        S('path', { d: 'M-16 -10 Q-10 0 -16 10', stroke: '#9a5a2a', 'stroke-width': 1.6, fill: 'none' }, f);   // ouïes
+        S('circle', { cx: -25, cy: -4, r: 3.4, fill: '#141517' }, f); S('circle', { cx: -24, cy: -5, r: 1, fill: '#fff' }, f);
         e.fish.style.transition = 'transform 1.2s'; e.fish.setAttribute('data-keep', 1);
         e.q = T(svg, 180, 60, 'pourquoi ?', 'lbl big acc');
         return e;
       },
       steps: [
         { cap: 'Dans l\'eau de l\'oued, un poisson **respire** sans problème.', on: ['eau'], hud: { m: ['eau'], o: 'dissous', q: '–' }, run: function (e) { e.fish.style.transform = 'translate(180px,165px)'; } },
-        { cap: 'Hors de l\'eau, il **s\'asphyxie**, alors que l\'air contient beaucoup de dioxygène.', hud: { m: ['air'], o: ['21 %'], q: '–' }, run: function (e) { e.fish.style.transform = 'translate(180px,130px)'; } },
-        { cap: 'Pourquoi ? On le saura à la fin.', on: ['q'], hud: { m: 'air', o: '21 %', q: ['?'] }, run: function (e) { e.fish.style.transform = 'translate(180px,130px)'; } }
+        { cap: 'Hors de l\'eau, il **s\'asphyxie**, alors que l\'air contient beaucoup de dioxygène.', hud: { m: ['air'], o: ['21 %'], q: '–' }, run: function (e) { e.fish.style.transform = 'translate(180px,158px) rotate(-14deg)'; } },
+        { cap: 'Pourquoi ? On le saura à la fin.', on: ['q'], hud: { m: 'air', o: '21 %', q: ['?'] }, run: function (e) { e.fish.style.transform = 'translate(180px,158px) rotate(-14deg)'; } }
       ]
     },
 
