@@ -6,24 +6,33 @@ ill=r"""
  seau:'<svg class="illu" '+W+'>'+
   '<path d="M90 40 h120 l-12 100 h-96 z" fill="#6ccdb6" fill-opacity=".35" stroke="#aaa3bf" stroke-width="2"/>'+
   '<rect x="84" y="30" width="132" height="10" rx="3" fill="#aaa3bf"/>'+
-  '<path d="M120 96 q20 -16 44 0 q-24 16 -44 0 z" fill="#ffcf5c"/><path d="M164 96 l12 -9 v18 z" fill="#ffcf5c"/>'+
-  T(150,22,'couvercle fermé','#aaa3bf',11,1)+T(265,70,'H₂O : de l’oxygène ?','#f27b60',11,1)+T(265,96,'O₂ dissous ?','#6ccdb6',12,1)+'</svg>',
+  '<g class="a-float"><path d="M120 96 q20 -16 44 0 q-24 16 -44 0 z" fill="#ffcf5c"/><path d="M164 96 l12 -9 v18 z" fill="#ffcf5c"/></g>'+
+  '<g class="scn-pre"><circle class="a-rise" cx="130" cy="120" r="3" fill="none" stroke="#f2eff9"/><circle class="a-rise d1" cx="150" cy="126" r="2.5" fill="none" stroke="#f2eff9"/><circle class="a-rise d2" cx="170" cy="122" r="3" fill="none" stroke="#f2eff9"/></g>'+
+  T(150,22,'couvercle fermé','#aaa3bf',11,1)+'<g class="scn-pre">'+T(265,70,'H₂O : de l’oxygène ?','#f27b60',11,1)+T(265,96,'O₂ dissous ?','#6ccdb6',12,1)+'</g>'+
+  '<g class="scn-rev"><rect x="236" y="40" width="20" height="96" rx="4" fill="#2f2942" stroke="#aaa3bf"/><rect x="240" y="118" width="12" height="14" fill="#f27b60"/>'+
+  T(282,58,'O₂ dissous','#6ccdb6',11,1)+T(282,78,'7 mL/L →','#6ccdb6',11,1)+T(282,98,'presque 0','#f27b60',12,1)+T(282,130,'pas renouvelé','#aaa3bf',10)+'</g>'+'</svg>',
  chaine:'<svg class="illu" '+W+'>'+
-  [['algues','#6ccdb6'],['têtard','#9b92dc'],['grenouille','#ffcf5c'],['héron','#f2eff9']].map(function(t,i){var x=44+i*78;return '<circle cx="'+x+'" cy="70" r="22" fill="'+t[1]+'" fill-opacity=".35" stroke="'+t[1]+'" stroke-width="2"/>'+T(x,110,t[0],t[1],11,1)+(i<3?'<path d="M'+(x+26)+' 70 h22 M'+(x+42)+' 64 l6 6 l-6 6" fill="none" stroke="#aaa3bf" stroke-width="2"/>':'')}).join('')+
-  '<path d="M262 50 l24 40 M286 50 l-24 40" stroke="#f27b60" stroke-width="3"/>'+T(160,140,'et si les hérons disparaissent ?','#f27b60',11,1)+'</svg>',
+  [['algues','#6ccdb6'],['têtard','#9b92dc'],['grenouille','#ffcf5c'],['héron','#f2eff9']].map(function(t,i){var x=44+i*78;return '<circle cx="'+x+'" cy="70" r="22" fill="'+t[1]+'" fill-opacity=".35" stroke="'+t[1]+'" stroke-width="2"/>'+T(x,110,t[0],t[1],11,1)+(i<3?'<path class="a-flow" d="M'+(x+26)+' 70 h22" fill="none" stroke="#aaa3bf" stroke-width="2"/><path d="M'+(x+42)+' 64 l6 6 l-6 6" fill="none" stroke="#aaa3bf" stroke-width="2"/>':'')}).join('')+
+  '<path class="a-blink" d="M262 50 l24 40 M286 50 l-24 40" stroke="#f27b60" stroke-width="3"/>'+
+  '<g class="scn-pre">'+T(160,140,'et si les hérons disparaissent ?','#f27b60',11,1)+'</g>'+
+  '<g class="scn-rev">'+T(200,38,'▲ plus','#ffcf5c',12,1)+T(122,38,'▼ moins','#f27b60',12,1)+T(160,140,'les grenouilles mangent plus de têtards','#aaa3bf',11,1)+'</g>'+'</svg>',
  animaux:'<svg class="illu" '+W+'>'+
   [['grenouille','#ffcf5c'],['héron','#f2eff9'],['poisson','#6ccdb6'],['couleuvre','#9b92dc'],['escargot','#e371cb']].map(function(t,i){var x=36+i*62;return '<rect x="'+(x-26)+'" y="44" width="52" height="52" rx="8" fill="'+t[1]+'" fill-opacity=".25" stroke="'+t[1]+'"/>'+T(x,118,t[0],t[1],10,1)}).join('')+
   '<ellipse cx="36" cy="74" rx="14" ry="10" fill="#ffcf5c"/><circle cx="30" cy="64" r="4" fill="#ffcf5c"/><circle cx="42" cy="64" r="4" fill="#ffcf5c"/>'+
-  '<path d="M90 86 q8 -26 16 -30 l10 -4 l-8 8 q-2 16 -12 26 z M98 86 v8 M104 86 v8" fill="#f2eff9" stroke="#f2eff9" stroke-width="2"/>'+
-  '<path d="M148 70 q12 -12 26 0 q-14 12 -26 0 z M174 70 l8 -6 v12 z" fill="#6ccdb6"/>'+
+  '<path class="a-sway" d="M90 86 q8 -26 16 -30 l10 -4 l-8 8 q-2 16 -12 26 z M98 86 v8 M104 86 v8" fill="#f2eff9" stroke="#f2eff9" stroke-width="2"/>'+
+  '<path class="a-float" d="M148 70 q12 -12 26 0 q-14 12 -26 0 z M174 70 l8 -6 v12 z" fill="#6ccdb6"/>'+
   '<path d="M204 82 q8 -16 16 0 t16 0" fill="none" stroke="#9b92dc" stroke-width="5" stroke-linecap="round"/><circle cx="237" cy="82" r="3" fill="#9b92dc"/>'+
   '<path d="M266 82 h22 M282 82 a8 8 0 1 1 0 -0.1 M282 76 a3 3 0 1 1 0 -0.1" fill="none" stroke="#e371cb" stroke-width="3"/>'+
-  T(160,28,'combien de vertébrés ?','#aaa3bf',12,1)+'</svg>',
+  '<g class="scn-pre">'+T(160,28,'combien de vertébrés ?','#aaa3bf',12,1)+'</g>'+
+  '<g class="scn-rev">'+T(160,28,'4 vertébrés sur 5','#6ccdb6',12,1)+[36,98,160,222].map(function(x){return '<path d="M'+(x-12)+' 140 l8 8 l16 -16" fill="none" stroke="#6ccdb6" stroke-width="3"/>'}).join('')+
+  '<path d="M272 134 l24 14 M296 134 l-24 14" stroke="#f27b60" stroke-width="3"/>'+'<path d="M204 76 h36" stroke="#f2eff9" stroke-width="1.5" stroke-dasharray="3 3"/>'+'</g>'+'</svg>',
  defi:'<svg class="illu" '+W+'>'+
   '<rect x="40" y="14" width="240" height="132" rx="6" fill="#f2eff9" fill-opacity=".08" stroke="#aaa3bf"/>'+
   T(160,36,'Défi du semestre','#ffcf5c',13,1)+T(160,66,'1) le poisson respire avec : ?','#f2eff9',12,1)+T(160,92,'2) une chaîne de 3 êtres vivants','#f2eff9',12,1)+T(160,118,'3) le lézard : dans quel groupe ?','#f27b60',12,1)+'</svg>'""",
 doors=[
-dict(id='svt-1ac-respiration-milieu',title='La respiration dans les milieux',ar='التنفس في الأوساط',ill='seau',
+dict(id='svt-1ac-respiration-milieu',
+ bet={'q':'Dans le seau fermé, le poisson va :','qAr':'في السطل المغلق، ماذا سيحدث للسمكة؟','o':[['respirer sans problème : l’eau, c’est H₂O','ستتنفس بلا مشكل، فالماء فيه أوكسجين'],['finir par manquer de dioxygène','ستختنق في النهاية']],
+  'cap':'Le dioxygène dissous baisse et n’est pas renouvelé : le poisson s’asphyxie.','capAr':'ثنائي الأكسجين المذاب ينقص ولا يتجدد: السمكة تختنق.'},title='La respiration dans les milieux',ar='التنفس في الأوساط',ill='seau',
  hook='En sortie à l’oued, Hamza met un poisson dans un seau d’eau et le ferme avec un couvercle pour le rapporter en classe. Il dit : « L’eau, c’est H₂O : elle contient de l’oxygène, le poisson respirera toujours. » A-t-il raison ?',
  hookAr='في خرجة إلى الوادي يضع حمزة سمكة في سطل ماء ويغلقه بغطاء ليحملها إلى القسم. يقول: «الماء هو H₂O: فيه أوكسجين، السمكة ستتنفس دائما». هل هو محق؟',
  frags=[{'t':'vf','title':'Je me prépare','items':[
@@ -36,7 +45,9 @@ dict(id='svt-1ac-respiration-milieu',title='La respiration dans les milieux',ar=
  revealAr='لا. السمكة لا تتنفس أوكسجين H₂O: تتنفس ثنائي الأكسجين المذاب في الماء، حوالي 7 mL في اللتر، بخياشيمها. في سطل مغلق ينفد هذا الأوكسجين ولا يتجدد: فتختنق السمكة في النهاية.',
  cliff='Au bord de l’oued : les têtards mangent les algues, les grenouilles mangent les têtards, le héron mange les grenouilles. Si les hérons disparaissent, que deviennent les têtards ?',
  cliffAr='على ضفة الوادي: الشراغيف تأكل الطحالب، والضفادع تأكل الشراغيف، ومالك الحزين يأكل الضفادع. إذا اختفى مالك الحزين، ماذا يحدث للشراغيف؟'),
-dict(id='svt-1ac-relations-alimentaires',title='Les relations alimentaires',ar='العلاقات الغذائية',ill='chaine',
+dict(id='svt-1ac-relations-alimentaires',
+ bet={'q':'Sans hérons, les têtards vont :','qAr':'بدون مالك الحزين، ماذا سيحدث للشراغيف؟','o':[['rester aussi nombreux','تبقى بنفس العدد'],['diminuer','يتناقص عددها'],['augmenter','تتكاثر']],
+  'cap':'Plus de grenouilles, donc moins de têtards : un maillon touche toute la chaîne.','capAr':'ضفادع أكثر، إذن شراغيف أقل: حلقة واحدة تمس السلسلة كلها.'},title='Les relations alimentaires',ar='العلاقات الغذائية',ill='chaine',
  key={'q':'Un seau de 10 L d’eau de rivière contient environ :','o':['70 mL de dioxygène','2100 mL de dioxygène','7 mL de dioxygène'],'a':0,'h':'7 × 10.'},
  hook='Au bord de l’oued : les têtards mangent les algues, les grenouilles mangent les têtards, et le héron mange les grenouilles. Des chasseurs font fuir tous les hérons. Hamza dit : « Ça ne change rien pour les têtards, le héron ne les mange pas. » A-t-il raison ?',
  hookAr='على ضفة الوادي: الشراغيف تأكل الطحالب، والضفادع تأكل الشراغيف، ومالك الحزين يأكل الضفادع. صيادون يطردون كل طيور مالك الحزين. يقول حمزة: «هذا لا يغير شيئا للشراغيف، مالك الحزين لا يأكلها». هل هو محق؟',
@@ -50,7 +61,9 @@ dict(id='svt-1ac-relations-alimentaires',title='Les relations alimentaires',ar='
  revealAr='لا. بدون مالك الحزين لا تؤكل الضفادع فتتكاثر. وضفادع أكثر تأكل شراغيف أكثر: فيتناقص عدد الشراغيف. المس حلقة واحدة من السلسلة تتغير كل الحلقات.',
  cliff='Le professeur montre cinq animaux de l’oued : grenouille, héron, poisson, couleuvre, escargot. Hamza dit : « La couleuvre n’a pas de pattes, ce n’est pas un vertébré. » Combien y a-t-il de vertébrés ?',
  cliffAr='يعرض الأستاذ خمسة حيوانات من الوادي: ضفدع، مالك الحزين، سمكة، ثعبان الماء، حلزون. يقول حمزة: «الثعبان بلا أرجل، إذن ليس فقاريا». كم عدد الفقريات؟'),
-dict(id='svt-1ac-classification',title='La classification',ar='تصنيف الكائنات الحية',ill='animaux',
+dict(id='svt-1ac-classification',
+ bet={'q':'Parmi les 5 animaux, les vertébrés sont :','qAr':'كم من الحيوانات الخمسة فقاريات؟','o':[['3 : pas la couleuvre ni l’escargot','3: بدون الثعبان والحلزون'],['4 : tous sauf l’escargot','4: كلها إلا الحلزون'],['5 : tous','5: كلها']],
+  'cap':'La couleuvre a une colonne vertébrale (pointillés) : 4 vertébrés, seul l’escargot n’en est pas un.','capAr':'للثعبان عمود فقري (الخط المنقط): 4 فقاريات، والحلزون وحده ليس فقاريا.'},title='La classification',ar='تصنيف الكائنات الحية',ill='animaux',
  key={'q':'Dans algues → têtard → grenouille → héron, il y a :','o':['3 consommateurs','4 consommateurs','1 consommateur'],'a':0,'h':'Tous sauf les algues.'},
  hook='Le professeur montre cinq animaux de l’oued : une grenouille, un héron, un poisson, une couleuvre et un escargot. Hamza dit : « La couleuvre n’a pas de pattes, donc ce n’est pas un vertébré. » Combien de ces animaux sont des vertébrés ?',
  hookAr='يعرض الأستاذ خمسة حيوانات من الوادي: ضفدعا ومالك الحزين وسمكة وثعبان ماء وحلزونا. يقول حمزة: «الثعبان بلا أرجل، إذن ليس فقاريا». كم من هذه الحيوانات فقاريات؟',

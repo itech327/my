@@ -28,11 +28,22 @@ A new chapter is **one card file and nothing else**: the engine `bab.js` never c
 3. Write the card with `tools/mk_card.py` (a Python dict → the JS file; see `examples/svt-1ac-oued.py`), or by hand from a close card.
 4. Page: `sed "s/maths-3ac-nombres/<id>/" maths-3ac-nombres.html > <id>.html`.
 
+## 2b. Living scene and bet (lecon-accroche, since 22 December 2026)
+
+Every new card has them; the engine (`bab.js`) supports them and cards without them still work.
+
+- **Motion**: put an engine class on the SVG element that carries the idea: `a-float` (swims, floats), `a-sway`, `a-pulse` (the open question, a flame), `a-blink` (a cross on what disappears), `a-flow` on a line (arrows, a beam), `a-rise` with `d1`/`d2` (bubbles, steam). All stop under « reduce motion ».
+- **Two states of the same drawing**: wrap the question marks and what the answer removes in `<g class="scn-pre">`; put what the answer shows (the gauge that drops, ▲▼, ✓, the right value) in `<g class="scn-rev">`. The reveal card shows the drawing with class `rev`: `scn-pre` hidden, `scn-rev` shown.
+- **Bet** on each of the three doors: `bet:{q, qAr, o:[[fr, ar], …], cap, capAr}`. Two or three options, one of them the character's mistake. No verdict before the end of the door; `cap` is the one-line explanation under the revealed drawing, and the pupil's bet is recalled there.
+- To add these to an existing card: `tools/vivant.py` (`patch(card, scenes, bets)`), see `examples/svt-1ac-oued.py` for a card written with them.
+- Check: `python3 tools/scene.py <id>.html --shots DIR` (moves, hidden before, shown after, bet without verdict, nothing moves with reduced motion, 390 px, light and dark). Then look at every drawing in both states side by side: no label on a line, no text over a revealed element.
+
 ## 3. Check
 
 - `test/verif-<id>.mjs`: recompute every number independently (answers, keys, traps, chest), check each door id is a Pro slug, positive `num` answers, 3 options per `qcm`. Copy `examples/verif-svt-1ac-oued.mjs`. Compare numbers as numbers (a string in `Math.abs` gives NaN).
 - Look at every illustration (render the `ill` strings to PNG): no label over a line, nothing cut at the edge, colours that show the answer only where intended.
 - `python3 test/play.py <id>.html`: plays the 4 doors, hints, chest, teacher view, 420 px.
+- `python3 test/scene.py <id>.html`: the living scene and the bet (section 2b).
 
 ## 4. Voice (Fanous)
 
