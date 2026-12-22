@@ -1,0 +1,486 @@
+{
+ "meta": {
+  "kicker": "Mathématiques · 1re année collège · Le concept en main",
+  "title": "Priorités des opérations : × avant +",
+  "titleAr": "أسبقية العمليات: الضرب قبل الجمع",
+  "short": "Priorités",
+  "classes": [
+   "1APIC"
+  ],
+  "footer": "Textes et valeurs originaux. Non relu par un professeur."
+ },
+ "misconceptions": {
+  "gauche_droite": {
+   "fr": "On ne calcule pas toujours de gauche à droite : la multiplication se fait avant l'addition et la soustraction.",
+   "ar": "لا نحسب دائما من اليسار إلى اليمين: الضرب يسبق الجمع والطرح."
+  },
+  "parenthese_ignoree": {
+   "fr": "Ce qui est entre parenthèses se calcule en premier, même si c'est une addition.",
+   "ar": "ما بين القوسين يُحسب أولا حتى لو كان جمعا."
+  },
+  "op_confondue": {
+   "fr": "Il faut garder chaque opération : × ne devient pas + et − ne devient pas +.",
+   "ar": "يجب الحفاظ على كل عملية: الضرب لا يتحول إلى جمع."
+  },
+  "prix_confondu": {
+   "fr": "Les 4 stylos coûtent 4 × 2 DH, pas 4 DH de plus : on calcule d'abord le prix des stylos, puis on ajoute le cahier.",
+   "ar": "ثمن الأقلام الأربعة هو 4 × 2 دراهم: نحسب ثمن الأقلام أولا ثم نضيف الدفتر."
+  }
+ },
+ "hook": {
+  "title": "Le prix du cahier et des stylos",
+  "text": "Un cahier coûte 3 DH et un stylo 2 DH.\nTu achètes 1 cahier et 4 stylos.\nAdam écrit : 3 + 4 × 2 = 14.\nNora écrit : 3 + 4 × 2 = 11.\nQui a raison ?",
+  "ar": "دفتر بـ3 دراهم وقلم بـ2 دراهم.\nتشتري دفترا واحدا و4 أقلام.\nيكتب آدم: 3 + 4 × 2 = 14.\nوتكتب نورة: 3 + 4 × 2 = 11.\nمن على حق؟",
+  "audio": "audio/maths-1ac-priorites-histoire.mp3",
+  "audioText": "الدفتر بتلاثة دراهم، والقلم بدرهمين. كتشري دفتر واحد وأربعة ديال الأقلام. آدم كيقول: تلاتة زائد أربعة ضرب جوج كيعطيو أربعطاش. ونورة كتقول: وحداشر. شكون عندو الحق؟ دير التوقع ديالك.",
+  "scene": {
+   "w": 330,
+   "h": 150,
+   "items": [
+    {
+     "type": "rect",
+     "x": 25,
+     "y": 30,
+     "w": 30,
+     "h": 40,
+     "fill": "blue",
+     "op": 0.8
+    },
+    {
+     "type": "text",
+     "x": 40,
+     "y": 55,
+     "text": "3",
+     "size": 16,
+     "bold": true
+    },
+    {
+     "type": "rect",
+     "x": "85+i*18",
+     "y": 30,
+     "w": 10,
+     "h": 40,
+     "fill": "orange",
+     "op": 0.8,
+     "repeat": {
+      "n": 4,
+      "as": "i"
+     }
+    },
+    {
+     "type": "text",
+     "x": 140,
+     "y": 98,
+     "text": "1 cahier : 3 DH",
+     "size": 12
+    },
+    {
+     "type": "text",
+     "x": 250,
+     "y": 98,
+     "text": "4 stylos : 2 DH chacun",
+     "size": 12
+    },
+    {
+     "type": "text",
+     "x": 165,
+     "y": 135,
+     "text": "3 + 4 × 2 = ?",
+     "size": 18,
+     "bold": true
+    }
+   ]
+  }
+ },
+ "predict": [
+  {
+   "q": "Un cahier coûte 3 DH et 4 stylos à 2 DH.\nLe prix total est :",
+   "ar": "دفتر بـ3 دراهم و4 أقلام بـ2 درهمين للقلم.\nالثمن الكلي:",
+   "options": [
+    [
+     "11 DH",
+     ""
+    ],
+    [
+     "14 DH",
+     "gauche_droite"
+    ],
+    [
+     "24 DH",
+     "op_confondue"
+    ]
+   ]
+  },
+  {
+   "q": "Dans 5 + 3 × 2, on calcule d'abord :",
+   "ar": "في 5 + 3 × 2 نحسب أولا:",
+   "options": [
+    [
+     "3 × 2",
+     ""
+    ],
+    [
+     "5 + 3",
+     "gauche_droite"
+    ],
+    [
+     "2 + 5",
+     "op_confondue"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "Le panier",
+  "titleAr": "السلة",
+  "intro": "Change le prix du cahier, le nombre de stylos et leur prix. Compare le vrai prix avec le calcul de gauche à droite.",
+  "introAr": "غيّر ثمن الدفتر وعدد الأقلام وثمنها. قارن الثمن الصحيح بحساب اليسار إلى اليمين.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "a",
+     "label": "Cahier (DH)",
+     "min": 2,
+     "max": 9,
+     "step": 1,
+     "value": 3,
+     "ar": "الدفتر"
+    },
+    {
+     "id": "b",
+     "label": "Nombre de stylos",
+     "min": 2,
+     "max": 6,
+     "step": 1,
+     "value": 4,
+     "ar": "عدد الأقلام"
+    },
+    {
+     "id": "c",
+     "label": "Prix d'un stylo (DH)",
+     "min": 2,
+     "max": 9,
+     "step": 1,
+     "value": 2,
+     "ar": "ثمن القلم"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "vrai",
+     "label": "Vrai prix a + b × c",
+     "unit": "DH",
+     "expr": "a+b*c",
+     "digits": 0,
+     "ar": "الثمن الصحيح"
+    },
+    {
+     "id": "faux",
+     "label": "Gauche à droite (a + b) × c",
+     "unit": "DH",
+     "expr": "(a+b)*c",
+     "digits": 0,
+     "ar": "من اليسار إلى اليمين"
+    },
+    {
+     "id": "ecart",
+     "label": "Écart",
+     "unit": "DH",
+     "expr": "(a+b)*c-(a+b*c)",
+     "digits": 0,
+     "ar": "الفرق"
+    }
+   ],
+   "scene": {
+    "w": 330,
+    "h": 150,
+    "items": [
+     {
+      "type": "rect",
+      "x": 20,
+      "y": 22,
+      "w": "2*a",
+      "h": 28,
+      "fill": "blue",
+      "op": 0.85
+     },
+     {
+      "type": "rect",
+      "x": "20+2*a+2*c*i",
+      "y": 22,
+      "w": "2*c",
+      "h": 28,
+      "fill": "orange",
+      "op": 0.85,
+      "repeat": {
+       "n": "b",
+       "as": "i"
+      }
+     },
+     {
+      "type": "rect",
+      "x": 20,
+      "y": 22,
+      "w": 280,
+      "h": 28,
+      "fill": "none",
+      "stroke": "ink",
+      "sw": 2
+     },
+     {
+      "type": "text",
+      "x": 20,
+      "y": 68,
+      "text": "{vrai:0} DH : un cahier puis {b:0} stylos",
+      "size": 12,
+      "anchor": "start"
+     },
+     {
+      "type": "rect",
+      "x": 20,
+      "y": 86,
+      "w": "2*(a+b)*c",
+      "h": 28,
+      "fill": "sand",
+      "op": 0.9
+     },
+     {
+      "type": "rect",
+      "x": 20,
+      "y": 86,
+      "w": 280,
+      "h": 28,
+      "fill": "none",
+      "stroke": "ink",
+      "sw": 2
+     },
+     {
+      "type": "text",
+      "x": 20,
+      "y": 132,
+      "text": "{faux:0} DH : de gauche à droite (faux)",
+      "size": 12,
+      "anchor": "start"
+     }
+    ]
+   }
+  },
+  "missions": [
+   {
+    "id": "hook",
+    "type": "condition",
+    "expr": "a == 3 && b == 4 && c == 2",
+    "text": "Remets 3 DH, 4 stylos et 2 DH le stylo.\nLequel des deux prix est le vrai ?",
+    "ar": "أعد 3 دراهم و4 أقلام و2 درهمين للقلم.\nأي الثمنين هو الصحيح؟"
+   },
+   {
+    "id": "gros",
+    "type": "condition",
+    "expr": "b == 6 && c == 9",
+    "text": "Mets 6 stylos à 9 DH.\nL'écart grandit-il ?",
+    "ar": "ضع 6 أقلام بـ9 دراهم.\nهل يكبر الفرق؟"
+   },
+   {
+    "id": "petit",
+    "type": "condition",
+    "expr": "b == 2 && c == 2",
+    "text": "Mets 2 stylos à 2 DH.\nLes deux prix se rapprochent-ils ?",
+    "ar": "ضع قلمين بـ2 درهمين.\nهل يقترب الثمنان؟"
+   }
+  ],
+  "required": [
+   "hook",
+   "gros"
+  ],
+  "note": "La barre du haut garde le cahier puis chaque stylo : c'est le vrai prix. Calculer de gauche à droite revient à payer le cahier au prix d'un stylo."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "× et ÷ avant + et −",
+    "text": "Dans un calcul sans parenthèses, on fait d'abord les multiplications et les divisions, puis les additions et les soustractions.",
+    "ar": "في عملية بدون أقواس نجري الضرب والقسمة أولا ثم الجمع والطرح."
+   },
+   {
+    "formula": "( ) en premier",
+    "text": "Ce qui est entre parenthèses se calcule avant tout le reste.",
+    "ar": "ما بين القوسين يُحسب أولا قبل أي شيء."
+   },
+   {
+    "formula": "3 + 4 × 2 = 3 + 8 = 11",
+    "text": "On écrit chaque étape : d'abord 4 × 2 = 8, puis 3 + 8 = 11.",
+    "ar": "نكتب كل مرحلة: أولا 4 × 2 = 8 ثم 3 + 8 = 11."
+   }
+  ],
+  "seen": "3 DH pour le cahier plus 4 stylos à 2 DH : 3 + 8 = 11 DH. Calculer 3 + 4 = 7 puis × 2 reviendrait à acheter 7 stylos.",
+  "audio": "audio/maths-1ac-priorites-regle.mp3",
+  "audioText": "القاعدة هي هادي. فعملية بلا أقواس، كنبداو بالضرب والقسمة، من بعد الجمع والطرح. وما بين القوسين كيتحسب الأول. تلاتة زائد أربعة ضرب جوج: أربعة ضرب جوج بتمنية، ومن بعد تلاتة زائد تمنية بوحداشر."
+ },
+ "proof": {
+  "title": "Pourquoi la multiplication passe avant ?",
+  "firstIsFormula": true,
+  "paras": [
+   "4 × 2 = 2 + 2 + 2 + 2 : c'est une addition répétée",
+   "3 + 4 × 2 = 3 + (2 + 2 + 2 + 2) = 11",
+   "4 × 2 est une seule quantité, le prix des 4 stylos. On la calcule en entier avant d'y ajouter le cahier."
+  ],
+  "ar": "4 × 2 جمع مكرر: ثمن الأقلام الأربعة كمية واحدة نحسبها كاملة قبل إضافة الدفتر."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "a",
+      "pick 3 4 5 6"
+     ],
+     [
+      "b",
+      "pick 2 3 4"
+     ],
+     [
+      "c",
+      "pick 5 6 7"
+     ]
+    ],
+    "q": "Calcule : {a:0} + {b:0} × {c:0}",
+    "unit": " ",
+    "answer": "a+b*c",
+    "digits": 0,
+    "traps": [
+     [
+      "(a+b)*c",
+      "gauche_droite"
+     ],
+     [
+      "a+b+c",
+      "op_confondue"
+     ]
+    ],
+    "ar": "احسب: {a:0} + {b:0} × {c:0}"
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "a",
+      "pick 30 40 50"
+     ],
+     [
+      "b",
+      "pick 3 4 5"
+     ],
+     [
+      "c",
+      "pick 2 3 6"
+     ]
+    ],
+    "q": "Calcule : {a:0} − {b:0} × {c:0}",
+    "unit": " ",
+    "answer": "a-b*c",
+    "digits": 0,
+    "traps": [
+     [
+      "(a-b)*c",
+      "gauche_droite"
+     ],
+     [
+      "a-b+c",
+      "op_confondue"
+     ]
+    ],
+    "ar": "احسب: {a:0} − {b:0} × {c:0}"
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "a",
+      "pick 2 3 4"
+     ],
+     [
+      "b",
+      "pick 5 6 7"
+     ],
+     [
+      "c",
+      "pick 3 4 5"
+     ]
+    ],
+    "q": "Calcule : ({a:0} + {b:0}) × {c:0}",
+    "unit": " ",
+    "answer": "(a+b)*c",
+    "digits": 0,
+    "traps": [
+     [
+      "a+b*c",
+      "parenthese_ignoree"
+     ],
+     [
+      "a+b+c",
+      "op_confondue"
+     ]
+    ],
+    "ar": "احسب: ({a:0} + {b:0}) × {c:0}"
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "Calcule : 2 + 5 × 4",
+   "ar": "احسب: 2 + 5 × 4",
+   "options": [
+    [
+     "22",
+     ""
+    ],
+    [
+     "28",
+     "gauche_droite"
+    ],
+    [
+     "11",
+     "op_confondue"
+    ]
+   ]
+  },
+  {
+   "q": "Calcule : (2 + 5) × 4",
+   "ar": "احسب: (2 + 5) × 4",
+   "options": [
+    [
+     "28",
+     ""
+    ],
+    [
+     "22",
+     "parenthese_ignoree"
+    ],
+    [
+     "11",
+     "op_confondue"
+    ]
+   ]
+  },
+  {
+   "q": "Un cahier à 4 DH et 3 stylos à 5 DH. Le prix total s'écrit :",
+   "ar": "دفتر بـ4 دراهم و3 أقلام بـ5 دراهم. الثمن الكلي يُكتب:",
+   "options": [
+    [
+     "4 + 3 × 5",
+     ""
+    ],
+    [
+     "(4 + 3) × 5",
+     "prix_confondu"
+    ],
+    [
+     "4 × 3 + 5",
+     "op_confondue"
+    ]
+   ]
+  }
+ ]
+}
