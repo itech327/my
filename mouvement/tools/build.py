@@ -346,6 +346,8 @@ def build():
             shutil.copy(MV / 'core' / f, d / 'core' / f)
         shutil.copytree(ROOT / 'fonts', d / 'fonts')
         shutil.copytree(ROOT / 'icons', d / 'icons')
+        if (MV / 'audio' / s).exists():
+            shutil.copytree(MV / 'audio' / s, d / 'audio')                               # récits en darija des scènes d'ouverture (écoutés par le propriétaire avant publication)
         if (MV / 'thumbs' / s).exists():
             shutil.copytree(MV / 'thumbs' / s, d / 'thumbs')                             # vignettes des leçons (tools/thumbs/make_thumbs.py)
         if s in SEO:

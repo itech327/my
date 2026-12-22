@@ -33,7 +33,20 @@
     ouverture: {
       vb: '0 0 360 210', label: 'Une eau boueuse',
       hud: [['a', 'aspect'], ['t', 'type'], ['q', 'la rendre limpide ?']],
-      draw: function (svg) { var e = {}; e.b = becher(svg, 130); return e; },
+      draw: function (svg) {
+        // au bord d'un oued après l'orage : eau brune qui coule, on en prélève un bécher
+        var keep = function (el) { el.setAttribute('data-keep', 1); return el; };
+        var e = {};
+        keep(S('rect', { x: 0, y: 0, width: 360, height: 210, fill: '#1f2833' }, svg));
+        keep(S('path', { d: 'M0 150 Q90 136 180 148 T360 144 L360 210 L0 210 Z', fill: '#7a5a3a' }, svg));
+        keep(S('path', { d: 'M0 170 Q90 160 180 170 T360 166 L360 210 L0 210 Z', fill: '#8a6a45', opacity: 0.85 }, svg));
+        [[30, 160], [300, 168], [340, 176]].forEach(function (p, k) { keep(S('path', { d: 'M' + p[0] + ' 166 q8 -4 16 0', stroke: '#b08a5e', 'stroke-width': 1.4, fill: 'none', 'class': 'amb-glow', style: 'animation-delay:' + k * 0.5 + 's' }, svg)); });
+        keep(S('path', { d: 'M0 90 Q60 70 120 86 L120 150 L0 150 Z', fill: '#2c3a2a' }, svg));                         // berge
+        keep(S('path', { d: 'M260 80 Q310 66 360 78 L360 150 L260 150 Z', fill: '#2c3a2a' }, svg));
+        [[40, 1], [70, -1], [300, 1]].forEach(function (r) { var g = keep(S('g', { 'class': 'amb-sway' }, svg)); S('path', { d: 'M' + r[0] + ' 120 q' + r[1] * 4 + ' -30 ' + r[1] * 8 + ' -56', stroke: '#6f8a4a', 'stroke-width': 2.5, fill: 'none' }, g); });
+        e.b = becher(svg, 130);
+        return e;
+      },
       steps: [
         { cap: 'Après l\'orage, on recueille l\'eau d\'une **flaque**.', hud: { a: ['trouble'], t: '–', q: '–' }, run: function (e) { e.b.set(0); } },
         { cap: 'On voit des **grains de terre** dans l\'eau : c\'est un mélange.', hud: { a: 'trouble', t: ['mélange'], q: '–' }, run: function (e) { e.b.set(0); } },

@@ -33,16 +33,29 @@
       vb: '0 0 360 260', label: 'Du pain au muscle',
       hud: [['a', 'aliment'], ['m', 'utilisé par'], ['c', 'comment ?']],
       draw: function (svg) {
-        var e = {};
+        // un khobz rond sur la table, la paroi de l'intestin au milieu, un muscle de la jambe en train de courir
+        var keep = function (el) { el.setAttribute('data-keep', 1); return el; };
+        var e = {}, df = S('defs', {}, svg);
+        var br = S('radialGradient', { id: 'dbr', cx: 0.45, cy: 0.35, r: 0.7 }, df); S('stop', { offset: 0, 'stop-color': '#e6bf78' }, br); S('stop', { offset: 1, 'stop-color': '#a8743a' }, br);
+        var mu = S('linearGradient', { id: 'dmu', x1: 0, y1: 0, x2: 0, y2: 1 }, df); S('stop', { offset: 0, 'stop-color': '#c86a5e' }, mu); S('stop', { offset: 1, 'stop-color': '#8a3e38' }, mu);
+        keep(S('rect', { x: 0, y: 0, width: 360, height: 260, fill: '#1c1d24' }, svg));
+        keep(S('rect', { x: 0, y: 172, width: 160, height: 88, fill: '#5a3e2a' }, svg));                           // table en bois
+        keep(S('path', { d: 'M0 180 H160 M0 200 H160 M0 222 H160', stroke: '#4a3222', 'stroke-width': 1.5 }, svg));
+        keep(S('rect', { x: 200, y: 0, width: 160, height: 260, fill: '#24202a' }, svg));
         e.pain = S('g', {}, svg);
-        S('path', { d: 'M30 150 q0 -50 55 -50 q55 0 55 50 v20 h-110 z', fill: '#c9a35a', stroke: '#e0c27f', 'stroke-width': 2 }, e.pain);
+        S('ellipse', { cx: 85, cy: 170, rx: 62, ry: 12, fill: '#2a1d14', opacity: 0.5 }, e.pain);
+        S('path', { d: 'M25 160 Q25 112 85 110 Q145 112 145 160 Q145 172 85 172 Q25 172 25 160 Z', fill: 'url(#dbr)', stroke: '#8a5a2a', 'stroke-width': 1.5 }, e.pain);
+        [[60, 132], [86, 126], [110, 134], [72, 148], [100, 150]].forEach(function (p) { S('circle', { cx: p[0], cy: p[1], r: 1.6, fill: '#5a3a1a' }, e.pain); });   // graines de nigelle
         T(e.pain, 85, 196, 'pain', 'lbl');
         e.muscle = S('g', {}, svg);
-        S('ellipse', { cx: 285, cy: 140, rx: 48, ry: 26, fill: '#a8584f', stroke: '#d07a70', 'stroke-width': 2 }, e.muscle);
-        S('path', { d: 'M237 140 h-14 M333 140 h14', stroke: '#cfd3d8', 'stroke-width': 4 }, e.muscle);
+        S('path', { d: 'M232 140 Q240 112 285 112 Q330 112 338 140 Q330 168 285 168 Q240 168 232 140 Z', fill: 'url(#dmu)', stroke: '#d07a70', 'stroke-width': 1.5 }, e.muscle);
+        for (var i = 0; i < 6; i++) S('path', { d: 'M' + (248 + i * 12) + ' 118 Q' + (252 + i * 12) + ' 140 ' + (248 + i * 12) + ' 162', stroke: '#e3958a', 'stroke-width': 1, fill: 'none', opacity: 0.6 }, e.muscle);   // fibres
+        S('path', { d: 'M232 140 h-14 M338 140 h14', stroke: '#e8e2d6', 'stroke-width': 5, 'stroke-linecap': 'round' }, e.muscle);   // tendons
+        S('path', { d: 'M222 108 C 250 90, 320 90, 348 108', stroke: '#e5484d', 'stroke-width': 2, fill: 'none', opacity: 0.55 }, e.muscle);   // capillaire
         T(e.muscle, 285, 196, 'muscle', 'lbl');
         e.mur = S('g', {}, svg);
-        S('line', { x1: 180, y1: 90, x2: 180, y2: 190, stroke: '#9aa0a8', 'stroke-width': 3, 'stroke-dasharray': '3 6' }, e.mur);
+        for (i = 0; i < 6; i++) S('path', { d: 'M174 ' + (92 + i * 17) + ' q10 4 0 9 q-10 4 0 8', fill: '#c98f8a', opacity: 0.7 }, e.mur);     // villosités
+        S('line', { x1: 180, y1: 90, x2: 180, y2: 190, stroke: '#9aa0a8', 'stroke-width': 2, 'stroke-dasharray': '3 6' }, e.mur);
         T(e.mur, 180, 80, 'paroi de l\'intestin', 'tag');
         e.q = S('g', {}, svg);
         S('path', { d: 'M140 130 C 175 60, 200 60, 232 125', fill: 'none', stroke: 'var(--acc)', 'stroke-width': 3, 'stroke-dasharray': '7 6' }, e.q);

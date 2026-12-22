@@ -37,8 +37,21 @@
       vb: '0 0 360 220', label: 'Un chauffe-eau dans une salle de bain',
       hud: [['l', 'lieu'], ['a', 'air'], ['q', 'danger ?']],
       draw: function (svg) {
+        // une petite salle de bain carrelée, un chauffe-eau à gaz au mur, une petite fenêtre ; la bouteille de butane
+        var keep = function (el) { el.setAttribute('data-keep', 1); return el; };
         var e = {};
-        S('rect', { x: 40, y: 20, width: 280, height: 180, fill: 'none', stroke: '#5b6068', 'stroke-width': 3 }, svg);
+        keep(S('rect', { x: 40, y: 20, width: 280, height: 180, fill: '#2e3640' }, svg));
+        var tl = keep(S('g', { opacity: 0.5 }, svg));
+        for (var y = 20; y <= 200; y += 20) S('line', { x1: 40, y1: y, x2: 320, y2: y, stroke: '#46525e', 'stroke-width': 1 }, tl);
+        for (var x = 40; x <= 320; x += 20) S('line', { x1: x, y1: 20, x2: x, y2: 200, stroke: '#46525e', 'stroke-width': 1 }, tl);
+        keep(S('rect', { x: 40, y: 182, width: 280, height: 18, fill: '#3a3a40' }, svg));
+        keep(S('rect', { x: 150, y: 34, width: 56, height: 86, rx: 8, fill: '#e3e5e8' }, svg));                  // chauffe-eau
+        keep(S('rect', { x: 166, y: 82, width: 24, height: 12, rx: 3, fill: '#1d2329' }, svg));
+        keep(S('circle', { cx: 178, cy: 88, r: 3, fill: '#4c7bf2', 'class': 'amb-glow' }, svg));
+        keep(S('path', { d: 'M178 34 V14 M166 120 V150 Q166 160 140 160 H130', stroke: '#9aa0a8', 'stroke-width': 4, fill: 'none' }, svg));
+        keep(S('path', { d: 'M232 150 h50 v32 h-50 Z', fill: '#d9dde3' }, svg));                                   // lavabo
+        keep(S('path', { d: 'M256 150 v-16 h14', stroke: '#9aa0a8', 'stroke-width': 3, fill: 'none' }, svg));
+        [0, 1.6].forEach(function (d) { keep(S('circle', { cx: 196, cy: 30, r: 8, fill: '#9aa0a8', 'class': 'amb-smoke', style: 'animation-delay:' + d + 's' }, svg)); });   // fumées
         e.fen = S('rect', { x: 250, y: 40, width: 50, height: 40, fill: '#1d3a52', stroke: '#9aa0a8', 'stroke-width': 2 }, svg);
         e.fl = flamme(svg, 110, 150);
         e.q = T(svg, 220, 140, 'danger ?', 'lbl big acc');

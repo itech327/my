@@ -101,14 +101,50 @@
       nav.insertBefore(pb, dots);
       pb.onclick = function () { if (playing) stop(); else { if (k === def.steps.length - 1) go(0); play(); } };
     }
-    prev.onclick = function () { stop(); go(k - 1); };
-    next.onclick = function () { stop(); if (k === def.steps.length - 1) onEnd(); else go(k + 1); };
-    return { go: go, svg: svg, els: els, play: function () { if (pb && !CALM) play(); }, stop: stop };
+    /* récit en darija (facultatif) : def.audio = fichier, def.cues = début de chaque étape en secondes.
+       Jamais lancé tout seul : l'élève appuie sur « Écouter », la scène suit alors la voix. */
+    var snd = null, sb = null;
+    if (def.audio && window.Audio) {
+      sb = H('button', 'btn listen', '🔊 Écouter', null); sb.setAttribute('aria-label', 'Écouter le récit en darija');
+      card.insertBefore(sb, stage);
+      sb.onclick = function () {
+        if (snd && !snd.paused) { snd.pause(); sb.textContent = '🔊 Écouter'; return; }
+        stop();
+        if (!snd) {
+          snd = new Audio(def.audio); snd.preload = 'auto';
+          snd.addEventListener('timeupdate', function () {
+            var c = def.cues || [], j = 0; while (j < c.length && snd.currentTime >= c[j]) j++;
+            j = Math.min(j, def.steps.length - 1); if (j !== k) go(j);
+          });
+          snd.addEventListener('ended', function () { sb.textContent = '🔊 Réécouter'; if (opt.autoEnd) setTimeout(onEnd, 500); });
+        }
+        if (snd.ended || snd.currentTime === 0) { snd.currentTime = 0; go(0); }
+        snd.play().then(function () { sb.textContent = '❚❚ Pause'; })['catch'](function () {});
+      };
+    }
+    function hush() { if (snd && !snd.paused) { snd.pause(); sb.textContent = '🔊 Écouter'; } }
+    prev.onclick = function () { stop(); hush(); go(k - 1); };
+    next.onclick = function () { stop(); hush(); if (k === def.steps.length - 1) onEnd(); else go(k + 1); };
+    return { go: go, svg: svg, els: els, play: function () { if (pb && !CALM) play(); }, stop: function () { stop(); hush(); } };
   }
 
   /* ---------- petits outils d'exercice ---------- */
+  // jours d'activité (série) : un jour compte dès une réponse juste
+  function touchDay() {
+    try {
+      var d = JSON.parse(store.get('mv_days') || '[]'), t = dayNo();
+      if (d[d.length - 1] !== t) { d.push(t); d = d.slice(-60); store.set('mv_days', JSON.stringify(d)); }
+    } catch (_) {}
+  }
+  function daysInfo() {
+    var d = []; try { d = JSON.parse(store.get('mv_days') || '[]'); } catch (_) {}
+    var set = {}, t = dayNo(); d.forEach(function (x) { set[x] = 1; });
+    var n = 0, k = set[t] ? t : t - 1; while (set[k]) { n++; k--; }
+    var week = []; for (var i = 6; i >= 0; i--) week.push(!!set[t - i]);
+    return { n: n, week: week, today: !!set[t] };
+  }
   function feedback(fb, ok, msg) {
-    fb.className = 'fb ' + (ok ? 'ok' : 'ko'); fb.textContent = msg; buzz(ok);
+    fb.className = 'fb ' + (ok ? 'ok' : 'ko'); fb.textContent = msg; buzz(ok); if (ok) touchDay();
     if (!CALM) { void fb.offsetWidth; fb.classList.add(ok ? 'win' : 'shake'); }
     if (ok && MV.progress) MV.progress();
   }
@@ -540,9 +576,17 @@
     var r = H('a', 'btn', '', c); r.href = 'revision/';
     r.textContent = nDue ? 'Révision du jour · ' + nDue + (nDue > 1 ? ' cartes à revoir' : ' carte à revoir') : 'Révision du jour · 5 minutes';
     badgeCheck(true);
-    var nb = Object.keys(badgeEarned()).length;
-    var pl = H('a', 'small', '', c); pl.href = 'parcours/'; pl.style.display = 'block'; pl.style.marginTop = '10px';
-    pl.textContent = 'Mon parcours : ' + nb + ' étape' + (nb > 1 ? 's' : '') + ' sur ' + BADGES.length + ' ▶';
+    // ma série : les 7 derniers jours, et la prochaine étape à franchir
+    var di = daysInfo(), DJ = ['L', 'M', 'M', 'J', 'V', 'S', 'D'], wd = (new Date().getDay() + 6) % 7;
+    var sr = H('div', 'streak', '', c);
+    sr.innerHTML = '<div class="days" aria-hidden="true">' + di.week.map(function (on, i) { return '<i class="' + (on ? 'on' : '') + (i === 6 ? ' now' : '') + '"><b>' + DJ[(wd - 6 + i + 14) % 7] + '</b></i>'; }).join('') + '</div>' +
+      '<div class="st"><b>' + (di.n ? di.n + ' jour' + (di.n > 1 ? 's' : '') + ' de suite' : 'Commence ta série') + '</b><span class="small">' +
+      (di.today ? 'Aujourd\'hui compte déjà.' : di.n ? 'Une réponse juste aujourd\'hui pour la garder.' : 'Une réponse juste par jour suffit.') + '</span></div>';
+    var got = badgeEarned(), st = badgeStats(), nb = Object.keys(got).length;
+    var nextB = BADGES.filter(function (b) { return !got[b.id]; }).sort(function (a, b) { return (b.t ? st[b.k] / b.t : 0) - (a.t ? st[a.k] / a.t : 0); })[0];
+    var pl = H('a', 'parc', '', c); pl.href = 'parcours/';
+    pl.innerHTML = '<span class="chips">' + BADGES.map(function (b) { return '<i class="' + (got[b.id] ? 'on' : '') + '" title="' + b.n + '"></i>'; }).join('') + '</span>' +
+      '<span><b>Mon parcours : ' + nb + ' / ' + BADGES.length + '</b>' + (nextB ? '<span class="small">Prochaine étape : ' + nextB.n + ' · ' + Math.min(st[nextB.k], nextB.t) + ' / ' + nextB.t + '</span>' : '') + '</span><span aria-hidden="true">▶</span>';
   }
 
   // accueil : un seul niveau visible, les 3 prochaines leçons, le reste derrière un bouton
@@ -614,8 +658,8 @@
     { id: 'lec5', fam: 'Compréhension', n: 'Cinq leçons', ar: 'خمسة دروس', d: 'Terminer cinq leçons', k: 'lessons', t: 5 },
     { id: 'lec15', fam: 'Compréhension', n: 'Quinze leçons', ar: 'خمسة عشر درساً', d: 'Terminer quinze leçons', k: 'lessons', t: 15 },
     { id: 'exc3', fam: 'Excellence', n: 'Maîtrise nette', ar: 'إتقان واضح', d: 'Obtenir 16/20 ou plus à trois leçons', k: 'excel', t: 3 },
-    { id: 'reg3', fam: 'Régularité', n: 'Trois jours de suite', ar: 'ثلاثة أيام متتالية', d: 'Faire la révision du jour trois jours de suite', k: 'streak', t: 3 },
-    { id: 'reg7', fam: 'Régularité', n: 'Une semaine de suite', ar: 'أسبوع متتال', d: 'Faire la révision du jour sept jours de suite', k: 'streak', t: 7 },
+    { id: 'reg3', fam: 'Régularité', n: 'Trois jours de suite', ar: 'ثلاثة أيام متتالية', d: 'Travailler trois jours de suite (une leçon ou la révision)', k: 'streak', t: 3 },
+    { id: 'reg7', fam: 'Régularité', n: 'Une semaine de suite', ar: 'أسبوع متتال', d: 'Travailler sept jours de suite (une leçon ou la révision)', k: 'streak', t: 7 },
     { id: 'mem10', fam: 'Mémoire', n: 'Mémoire solide', ar: 'ذاكرة راسخة', d: 'Maîtriser dix cartes de révision', k: 'master', t: 10 },
     { id: 'mem30', fam: 'Mémoire', n: 'Mémoire d\'acier', ar: 'ذاكرة فولاذية', d: 'Maîtriser trente cartes de révision', k: 'master', t: 30 },
     { id: 'int5', fam: 'Intuition', n: 'Esprit curieux', ar: 'عقل فضولي', d: 'Faire cinq prédictions avant d\'apprendre', k: 'preds', t: 5 }
@@ -633,6 +677,7 @@
     var rev = null; try { rev = JSON.parse(store.get('mv_rev1') || 'null'); } catch (e) {}
     if (rev && rev.cards) o.master = Object.keys(rev.cards).filter(function (c) { return rev.cards[c][0] >= 3; }).length;
     if (rev && rev.streak && rev.streak.last >= dayNo() - 1) o.streak = rev.streak.n || 0;
+    o.streak = Math.max(o.streak, daysInfo().n);
     o.preds = Object.keys(predStats().by).length;
     return o;
   }

@@ -80,13 +80,29 @@
       vb: '0 0 360 300', label: 'Granite et basalte',
       hud: [['r', 'roche'], ['c', 'couleur'], ['x', 'cristaux']],
       draw: function (svg) {
-        var e = {};
+        // à gauche les boules de granite rose de Tafraout sous le soleil ; à droite une coulée de basalte noir près d'Azrou
+        var keep = function (el) { el.setAttribute('data-keep', 1); return el; };
+        var e = {}, df = S('defs', {}, svg);
+        var s1 = S('linearGradient', { id: 'gsky', x1: 0, y1: 0, x2: 0, y2: 1 }, df); S('stop', { offset: 0, 'stop-color': '#3a5a80' }, s1); S('stop', { offset: 1, 'stop-color': '#d9a37a' }, s1);
+        var s2 = S('linearGradient', { id: 'bsky', x1: 0, y1: 0, x2: 0, y2: 1 }, df); S('stop', { offset: 0, 'stop-color': '#24344a' }, s2); S('stop', { offset: 1, 'stop-color': '#5a6a6a' }, s2);
+        var gr = S('radialGradient', { id: 'ggr', cx: 0.4, cy: 0.35, r: 0.8 }, df); S('stop', { offset: 0, 'stop-color': '#f0bfae' }, gr); S('stop', { offset: 1, 'stop-color': '#b0706a' }, gr);
+        keep(S('rect', { x: 0, y: 0, width: 180, height: 300, fill: 'url(#gsky)' }, svg));
+        keep(S('rect', { x: 180, y: 0, width: 180, height: 300, fill: 'url(#bsky)' }, svg));
+        keep(S('rect', { x: 0, y: 220, width: 180, height: 80, fill: '#c98a5a' }, svg));
+        keep(S('rect', { x: 180, y: 220, width: 180, height: 80, fill: '#3d4a2c' }, svg));
+        keep(S('circle', { cx: 150, cy: 60, r: 14, fill: '#ffe2a0', opacity: 0.8 }, svg));
+        keep(S('line', { x1: 180, y1: 0, x2: 180, y2: 300, stroke: '#141517', 'stroke-width': 3 }, svg));
+        [[20, 205, 26], [150, 210, 18]].forEach(function (b) { keep(S('ellipse', { cx: b[0], cy: b[1], rx: b[2], ry: b[2] * 0.8, fill: '#c98f86' }, svg)); });   // autres boules
+        [[230, 70, 1], [320, 80, 0.8]].forEach(function (c) { var g = keep(S('g', {}, svg)); S('path', { d: 'M' + (c[0] - 18 * c[2]) + ' ' + 122 + ' L' + c[0] + ' ' + (122 - 40 * c[2]) + ' L' + (c[0] + 18 * c[2]) + ' 122 Z', fill: '#24402c' }, g); });   // cèdres
         e.gra = S('g', {}, svg);
-        S('path', { d: 'M20 220 Q40 120 110 110 Q170 120 160 220 Z', fill: '#d9a39a' }, e.gra);
-        [[60, 170], [90, 150], [120, 190], [80, 200], [130, 150], [100, 175]].forEach(function (p, i) { S('rect', { x: p[0], y: p[1], width: 12, height: 8, fill: ['#f2f2f2', '#1c1d20', '#e9a6a0'][i % 3] }, e.gra); });
+        S('path', { d: 'M20 220 Q40 120 110 110 Q170 120 160 220 Z', fill: 'url(#ggr)' }, e.gra);
+        S('path', { d: 'M50 150 Q80 140 96 160 M110 130 Q130 150 140 190', stroke: '#9a5a54', 'stroke-width': 1.4, fill: 'none', opacity: 0.6 }, e.gra);   // fissures
+        [[60, 170], [90, 150], [120, 190], [80, 200], [130, 150], [100, 175], [70, 135], [140, 170], [110, 205]].forEach(function (p, i) { S('rect', { x: p[0], y: p[1], width: 11, height: 7, rx: 1, fill: ['#f2f2f2', '#1c1d20', '#e9a6a0'][i % 3], transform: 'rotate(' + (i * 23 % 60 - 30) + ' ' + p[0] + ' ' + p[1] + ')' }, e.gra); });
         e.gra.appendChild(T(svg, 90, 250, 'granite, Tafraout', 'tag'));
         e.bas = S('g', {}, svg);
         S('path', { d: 'M200 220 Q215 130 270 125 Q335 135 330 220 Z', fill: '#26282c' }, e.bas);
+        [[230, 170], [260, 150], [290, 185], [305, 160], [245, 200], [275, 205]].forEach(function (p) { S('circle', { cx: p[0], cy: p[1], r: 2.2, fill: '#3e4046' }, e.bas); });   // bulles figées
+        S('path', { d: 'M220 160 L240 150 M300 140 L318 150', stroke: '#45484f', 'stroke-width': 1.5 }, e.bas);
         e.bas.appendChild(T(svg, 265, 250, 'basalte, Azrou', 'tag'));
         e.q = T(svg, 180, 50, 'même origine ?', 'lbl big acc');
         return e;

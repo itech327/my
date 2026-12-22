@@ -34,7 +34,20 @@
     ouverture: {
       vb: '0 0 360 210', label: 'Le sel de la mer',
       hud: [['m', 'eau de mer'], ['f', 'après filtre'], ['q', 'le sel ?']],
-      draw: function (svg) { var e = {}; e.b = becher(svg, 130); return e; },
+      draw: function (svg) {
+        // les marais salants près de la mer : bassins blancs, petits tas de sel, la mer au fond ; un bécher d'eau de mer
+        var keep = function (el) { el.setAttribute('data-keep', 1); return el; };
+        var e = {}, df = S('defs', {}, svg), sk = S('linearGradient', { id: 'ssky', x1: 0, y1: 0, x2: 0, y2: 1 }, df);
+        S('stop', { offset: 0, 'stop-color': '#2b4a66' }, sk); S('stop', { offset: 1, 'stop-color': '#9ab8c8' }, sk);
+        keep(S('rect', { x: 0, y: 0, width: 360, height: 210, fill: 'url(#ssky)' }, svg));
+        keep(S('rect', { x: 0, y: 70, width: 360, height: 24, fill: '#2f6a8a' }, svg));                                  // la mer
+        keep(S('circle', { cx: 300, cy: 34, r: 14, fill: '#fff2c4', opacity: 0.85, 'class': 'amb-glow' }, svg));
+        keep(S('rect', { x: 0, y: 94, width: 360, height: 116, fill: '#b8a88a' }, svg));
+        [[10, 104, 100, 36], [250, 104, 100, 36], [10, 150, 100, 50], [250, 150, 100, 50]].forEach(function (r) { keep(S('rect', { x: r[0], y: r[1], width: r[2], height: r[3], fill: '#d8e2e6', stroke: '#9a8a6a', 'stroke-width': 2 }, svg)); });   // bassins
+        [[40, 140], [70, 186], [300, 140], [330, 190]].forEach(function (p) { keep(S('path', { d: 'M' + (p[0] - 12) + ' ' + p[1] + ' L' + p[0] + ' ' + (p[1] - 14) + ' L' + (p[0] + 12) + ' ' + p[1] + ' Z', fill: '#ffffff' }, svg)); });   // tas de sel
+        e.b = becher(svg, 130);
+        return e;
+      },
       steps: [
         { cap: 'L\'eau de mer est **limpide**, et pourtant elle est salée.', hud: { m: ['limpide, salée'], f: '–', q: '–' }, run: function (e) { e.b.set(4); } },
         { cap: 'On la **filtre** : elle reste salée. Le sel passe à travers le filtre.', hud: { m: 'limpide, salée', f: ['toujours salée'], q: '–' }, run: function (e) { e.b.set(4); } },
