@@ -1,0 +1,457 @@
+{
+ "meta": {
+  "kicker": "Mathématiques · 1re année collège · Le concept en main",
+  "title": "Le cercle : rayon, diamètre et corde",
+  "titleAr": "الدائرة: الشعاع والقطر والوتر",
+  "short": "Cercle",
+  "classes": [
+   "1APIC"
+  ],
+  "footer": "Textes et valeurs originaux. Non relu par un professeur."
+ },
+ "misconceptions": {
+  "rayon_diametre": {
+   "fr": "Le diamètre est le double du rayon : il traverse le cercle en passant par le centre, le rayon va seulement du centre au cercle.",
+   "ar": "القطر ضعف الشعاع: يعبر الدائرة مارا بالمركز بينما الشعاع يصل المركز بالدائرة فقط."
+  },
+  "carre": {
+   "fr": "On ne multiplie pas le rayon par lui-même : le diamètre se calcule en doublant le rayon.",
+   "ar": "لا نضرب الشعاع في نفسه: نحصل على القطر بمضاعفة الشعاع."
+  },
+  "soustrait": {
+   "fr": "Le rayon est la moitié du diamètre : on divise par 2, on ne soustrait pas.",
+   "ar": "الشعاع نصف القطر: نقسم على 2 ولا نطرح."
+  },
+  "double_diametre": {
+   "fr": "Deux cercles qui se touchent sont à une distance égale à la somme des rayons, pas des diamètres.",
+   "ar": "المسافة بين مركزي دائرتين متماستين تساوي مجموع شعاعيهما لا قطريهما."
+  }
+ },
+ "hook": {
+  "title": "L'assiette de rayon 12 cm",
+  "text": "Le rayon d'une assiette est 12 cm.\nAdam dit : « Elle fait 12 cm de large. »\nNora dit : « Elle fait 24 cm de large. »\nQui a raison ?",
+  "ar": "شعاع صحن 12 سم.\nيقول آدم: «عرضه 12 سم».\nوتقول نورة: «عرضه 24 سم».\nمن على حق؟",
+  "audio": "audio/maths-1ac-cercle-histoire.mp3",
+  "audioText": "الشعاع ديال صحن تناعش سنتيمتر. آدم كيقول: الصحن عرضو تناعش. ونورة كتقول: عرضو أربعة وعشرين. شكون عندو الحق؟ دير التوقع ديالك.",
+  "scene": {
+   "w": 330,
+   "h": 150,
+   "items": [
+    {
+     "type": "circle",
+     "cx": 165,
+     "cy": 72,
+     "r": 58,
+     "fill": "sand",
+     "stroke": "ink",
+     "sw": 3
+    },
+    {
+     "type": "line",
+     "x1": 107,
+     "y1": 72,
+     "x2": 223,
+     "y2": 72,
+     "stroke": "blue",
+     "sw": 2,
+     "dash": "5 4"
+    },
+    {
+     "type": "line",
+     "x1": 165,
+     "y1": 72,
+     "x2": 223,
+     "y2": 72,
+     "stroke": "orange",
+     "sw": 4
+    },
+    {
+     "type": "circle",
+     "cx": 165,
+     "cy": 72,
+     "r": 4,
+     "fill": "ink"
+    },
+    {
+     "type": "text",
+     "x": 195,
+     "y": 64,
+     "text": "12 cm",
+     "size": 13,
+     "bold": true
+    },
+    {
+     "type": "text",
+     "x": 165,
+     "y": 146,
+     "text": "rayon 12 cm : largeur ?",
+     "size": 13,
+     "bold": true
+    }
+   ]
+  }
+ },
+ "predict": [
+  {
+   "q": "Le rayon d'un cercle est 5 cm.\nLe diamètre est :",
+   "ar": "شعاع دائرة 5 سم.\nالقطر هو:",
+   "options": [
+    [
+     "10 cm",
+     ""
+    ],
+    [
+     "5 cm",
+     "rayon_diametre"
+    ],
+    [
+     "25 cm",
+     "carre"
+    ]
+   ]
+  },
+  {
+   "q": "Un cercle a un diamètre de 14 cm.\nSon rayon est :",
+   "ar": "قطر دائرة 14 سم.\nشعاعها هو:",
+   "options": [
+    [
+     "7 cm",
+     ""
+    ],
+    [
+     "28 cm",
+     "rayon_diametre"
+    ],
+    [
+     "12 cm",
+     "soustrait"
+    ]
+   ]
+  }
+ ],
+ "experiment": {
+  "title": "Le cercle et sa corde",
+  "titleAr": "الدائرة ووترها",
+  "intro": "Change le rayon r. Descends ou monte la corde avec h, sa distance au centre.",
+  "introAr": "غيّر الشعاع r. حرّك الوتر بالتغيير في h بعده عن المركز.",
+  "widget": "curseurs",
+  "params": {
+   "inputs": [
+    {
+     "id": "r",
+     "label": "Rayon r (cm)",
+     "min": 3,
+     "max": 6,
+     "step": 1,
+     "value": 5,
+     "ar": "الشعاع r"
+    },
+    {
+     "id": "h",
+     "label": "Distance h de la corde au centre",
+     "min": 0,
+     "max": 6,
+     "step": 1,
+     "value": 3,
+     "ar": "بعد الوتر h عن المركز"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "d",
+     "label": "Diamètre 2 × r",
+     "unit": "cm",
+     "expr": "2*r",
+     "digits": 0,
+     "ar": "القطر"
+    },
+    {
+     "id": "c",
+     "label": "Longueur de la corde",
+     "unit": "cm",
+     "expr": "2*sqrt(max(r*r-h*h,0))",
+     "digits": 1,
+     "ar": "طول الوتر"
+    }
+   ],
+   "scene": {
+    "w": 330,
+    "h": 150,
+    "items": [
+     {
+      "type": "circle",
+      "cx": 110,
+      "cy": 75,
+      "r": "11*r",
+      "fill": "sand",
+      "stroke": "ink",
+      "sw": 3,
+      "op": 0.9
+     },
+     {
+      "type": "line",
+      "x1": "110-11*sqrt(max(r*r-h*h,0))",
+      "y1": "75-11*h",
+      "x2": "110+11*sqrt(max(r*r-h*h,0))",
+      "y2": "75-11*h",
+      "stroke": "orange",
+      "sw": 4,
+      "show": "h < r"
+     },
+     {
+      "type": "line",
+      "x1": "110-11*r",
+      "y1": 75,
+      "x2": "110+11*r",
+      "y2": 75,
+      "stroke": "blue",
+      "sw": 2,
+      "dash": "5 4"
+     },
+     {
+      "type": "circle",
+      "cx": 110,
+      "cy": 75,
+      "r": 4,
+      "fill": "ink"
+     },
+     {
+      "type": "text",
+      "x": 110,
+      "y": 93,
+      "text": "O",
+      "size": 12,
+      "bold": true
+     },
+     {
+      "type": "text",
+      "x": 250,
+      "y": 50,
+      "text": "diamètre",
+      "size": 12,
+      "bold": true
+     },
+     {
+      "type": "text",
+      "x": 250,
+      "y": 68,
+      "text": "{d:0} cm",
+      "size": 14,
+      "bold": true
+     },
+     {
+      "type": "text",
+      "x": 250,
+      "y": 100,
+      "text": "corde",
+      "size": 12,
+      "bold": true
+     },
+     {
+      "type": "text",
+      "x": 250,
+      "y": 118,
+      "text": "{c:1} cm",
+      "size": 14,
+      "bold": true
+     }
+    ]
+   }
+  },
+  "missions": [
+   {
+    "id": "centre",
+    "type": "condition",
+    "expr": "h == 0",
+    "text": "Mets h = 0 : la corde passe par le centre.\nCompare sa longueur au diamètre.",
+    "ar": "ضع h = 0: يمر الوتر بالمركز.\nقارن طوله بالقطر."
+   },
+   {
+    "id": "plus",
+    "type": "condition",
+    "expr": "h >= 3 && r >= 5",
+    "text": "Éloigne la corde du centre (h ≥ 3, r ≥ 5).\nLa corde devient-elle plus longue ou plus courte que le diamètre ?",
+    "ar": "أبعد الوتر عن المركز (h ≥ 3 وr ≥ 5).\nهل يصير أطول من القطر أم أقصر؟"
+   },
+   {
+    "id": "hors",
+    "type": "condition",
+    "expr": "h >= r",
+    "text": "Mets h ≥ r.\nExiste-t-il encore une corde ?",
+    "ar": "ضع h ≥ r.\nهل يوجد وتر؟"
+   }
+  ],
+  "required": [
+   "centre",
+   "plus"
+  ],
+  "note": "La plus longue corde est le diamètre. Toute autre corde est plus courte. Valeurs arrondies à 0,1 cm."
+ },
+ "rule": {
+  "blocks": [
+   {
+    "formula": "diamètre = 2 × rayon",
+    "text": "Le diamètre passe par le centre : il vaut deux rayons. Le rayon est la moitié du diamètre.",
+    "ar": "القطر يمر بالمركز: يساوي شعاعين. الشعاع نصف القطر."
+   },
+   {
+    "formula": "corde ≤ diamètre",
+    "text": "Une corde relie deux points du cercle. La plus longue est celle qui passe par le centre : le diamètre.",
+    "ar": "الوتر يصل بين نقطتين من الدائرة. أطولها ما يمر بالمركز وهو القطر."
+   },
+   {
+    "formula": "cercles tangents : r₁ + r₂",
+    "text": "Deux cercles qui se touchent par l'extérieur ont leurs centres à une distance égale à la somme des rayons.",
+    "ar": "دائرتان متماستان من الخارج مركزاهما على مسافة مجموع الشعاعين."
+   }
+  ],
+  "seen": "Rayon 5 cm : diamètre 10 cm. La corde la plus longue mesure 10 cm. Dès qu'on l'éloigne du centre, elle raccourcit.",
+  "audio": "audio/maths-1ac-cercle-regle.mp3",
+  "audioText": "القاعدة هي هادي. القطر كيمشي من نقطة لنقطة وكيدوز من المركز، يعني هو جوج مرات الشعاع. والشعاع هو نص القطر. والوتر هو خط كيربط جوج نقاط فالدائرة، وأطول وتر هو القطر."
+ },
+ "proof": {
+  "title": "Pourquoi le diamètre est-il la plus longue corde ?",
+  "firstIsFormula": true,
+  "paras": [
+   "Diamètre = rayon + rayon = 2r",
+   "Une corde qui ne passe pas par le centre forme avec les deux rayons un triangle : son côté est plus court que la somme des deux rayons, donc plus court que 2r."
+  ],
+  "ar": "وتر لا يمر بالمركز يكوّن مع الشعاعين مثلثا، وضلعه أقصر من مجموع الشعاعين أي أقصر من 2r."
+ },
+ "exercises": {
+  "levels": [
+   {
+    "label": "Niveau 1",
+    "vars": [
+     [
+      "r",
+      "pick 4 6 7 9"
+     ]
+    ],
+    "q": "Le rayon d'un cercle est {r:0} cm. Quel est son diamètre, en cm ?",
+    "unit": " ",
+    "answer": "2*r",
+    "digits": 0,
+    "traps": [
+     [
+      "r",
+      "rayon_diametre"
+     ],
+     [
+      "r*r",
+      "carre"
+     ]
+    ],
+    "ar": "شعاع دائرة {r:0} سم. ما قطرها بالسنتيمتر؟"
+   },
+   {
+    "label": "Niveau 2",
+    "vars": [
+     [
+      "d",
+      "pick 8 10 12 14"
+     ]
+    ],
+    "q": "Le diamètre d'un cercle est {d:0} cm. Quel est son rayon, en cm ?",
+    "unit": " ",
+    "answer": "d/2",
+    "digits": 0,
+    "traps": [
+     [
+      "2*d",
+      "rayon_diametre"
+     ],
+     [
+      "d-2",
+      "soustrait"
+     ]
+    ],
+    "ar": "قطر دائرة {d:0} سم. ما شعاعها بالسنتيمتر؟"
+   },
+   {
+    "label": "Niveau 3",
+    "vars": [
+     [
+      "a",
+      "pick 2 3 4"
+     ],
+     [
+      "b",
+      "pick 5 6 7"
+     ]
+    ],
+    "q": "Deux cercles se touchent par l'extérieur. Leurs rayons sont {a:0} cm et {b:0} cm. Quelle est la distance entre leurs centres, en cm ?",
+    "unit": " ",
+    "answer": "a+b",
+    "digits": 0,
+    "traps": [
+     [
+      "b-a",
+      "soustrait"
+     ],
+     [
+      "2*a+2*b",
+      "double_diametre"
+     ]
+    ],
+    "ar": "دائرتان متماستان من الخارج شعاعاهما {a:0} سم و{b:0} سم. ما المسافة بين مركزيهما بالسنتيمتر؟"
+   }
+  ]
+ },
+ "check": [
+  {
+   "q": "Un cercle a pour rayon 8 cm. Sa plus longue corde mesure :",
+   "ar": "شعاع دائرة 8 سم. أطول وتر فيها يساوي:",
+   "options": [
+    [
+     "16 cm",
+     ""
+    ],
+    [
+     "8 cm",
+     "rayon_diametre"
+    ],
+    [
+     "64 cm",
+     "carre"
+    ]
+   ]
+  },
+  {
+   "q": "Le diamètre est :",
+   "ar": "القطر هو:",
+   "options": [
+    [
+     "la corde qui passe par le centre",
+     ""
+    ],
+    [
+     "une corde quelconque",
+     "rayon_diametre"
+    ],
+    [
+     "la moitié du rayon",
+     "soustrait"
+    ]
+   ]
+  },
+  {
+   "q": "Un cercle de diamètre 20 cm a pour rayon :",
+   "ar": "دائرة قطرها 20 سم شعاعها:",
+   "options": [
+    [
+     "10 cm",
+     ""
+    ],
+    [
+     "40 cm",
+     "rayon_diametre"
+    ],
+    [
+     "18 cm",
+     "soustrait"
+    ]
+   ]
+  }
+ ]
+}
