@@ -916,10 +916,17 @@ box.innerHTML = `<figure>${SVG}<figcaption aria-live="polite"></figcaption></fig
 <p class="note">Aucun nom demandé. Une visite anonyme (page, heure, pays) est signalée à l’enseignant. <a href="../confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></p>`;
 const head = $('#head'), brand = head.querySelector('.brand');
 brand.after(box);
+// le pari est enregistré ; la réponse n'apparaît qu'après 3 réponses justes du premier coup
+let bet = '', open = false;
+const reveal = () => { open = true;
+  box.querySelector('.scn').classList.add('rev');
+  box.querySelector('figcaption').innerHTML = `Ton pari : <bdi dir="ltr">${bet}</bdi>. Les trois angles du triangle, posés côte à côte, forment une ligne droite : 180°. Il suffit d’en connaître deux.<span class="ar" dir="rtl" lang="ar">زوايا المثلث الثلاث، جنباً إلى جنب، تكوّن خطاً مستقيماً: <bdi dir="ltr">180°</bdi>. تكفي معرفة اثنتين.</span>`;
+};
 box.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
   box.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === b));
-  box.querySelector('.scn').classList.add('rev');
-  box.querySelector('figcaption').innerHTML = 'Les trois angles du triangle, posés côte à côte, forment une ligne droite : 180°. Il suffit d’en connaître deux.<span class="ar" dir="rtl" lang="ar">زوايا المثلث الثلاث، جنباً إلى جنب، تكوّن خطاً مستقيماً: <bdi dir="ltr">180°</bdi>. تكفي معرفة اثنتين.</span>';
+  bet = b.textContent;
+  if (open) return reveal();
+  box.querySelector('figcaption').innerHTML = 'Pari noté. Fais la tâche : la réponse reviendra ici.<span class="ar" dir="rtl" lang="ar">سُجّل رهانك. أنجز المهمة وسيظهر الجواب هنا.</span>';
   box.querySelector('.go').hidden = false;
 }));
 // mots-clés : repliés
@@ -939,6 +946,7 @@ const base = window.score;
 window.score = (id, ok, code, assisted) => { const first = !(id in S.first); base(id, ok, code, assisted);
   if (!first) return; row = ok && !assisted ? row + 1 : 0;
   paint(row >= 3 ? `${row} d’affilée · ${Math.min(180, Math.round(good() * 180 / GOAL))}°` : '');
+  if (bet && !open && good() >= 3) { reveal(); paint('Réponse à ton pari : en haut ↑'); }
   meter.classList.remove('pop'); void meter.offsetWidth; if (ok && !assisted) meter.classList.add('pop'); };
 paint();
 // session : proposée quand l'élève arrive à « Je me prépare »
