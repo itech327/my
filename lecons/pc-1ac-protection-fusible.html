@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multiprise et fusible : la sécurité du circuit · Le concept en main</title>
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+/* STYLE:BEGIN · Le concept en main · engine v1.6 · do not edit in a lesson */
+:root{color-scheme:light dark;--bg:#FBFAF6;--ink:#1b2440;--soft:#5d647a;--card:#fff;--line:#dcd8cb;--glow-text:#9a5800;--heat-text:#c42a12;--blue:#2f5bd3;--ok:#1f7a4d;--bad:#c0392b;--glow:#f5a300;--heat:#ff4b2b}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11151e;--ink:#ebe7db;--soft:#a3a9bb;--card:#191e2a;--line:#2c3243;--glow-text:#f5a300;--heat-text:#ff6b4b;--blue:#86a8ff;--ok:#5fd39a;--bad:#ff7b6b}}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#11151e;--ink:#ebe7db;--soft:#a3a9bb;--card:#191e2a;--line:#2c3243;--glow-text:#f5a300;--heat-text:#ff6b4b;--blue:#86a8ff;--ok:#5fd39a;--bad:#ff7b6b}@media (min-width:1200px){html{zoom:1.2}}@media (min-width:1700px){html{zoom:1.5}}@media (min-width:2400px){html{zoom:2}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+h1,h2,h3,.hand{font-family:Kalam,"Comic Sans MS",cursive;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,6vw,44px)}h2{font-size:26px;margin:2px 0 8px}h3{font-size:20px;margin:12px 0 6px}
+p{margin:6px 0}
+.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:right;color:var(--soft);font-size:17px;margin:4px 0}
+.num{font:700 15px Kalam,cursive;color:var(--soft)}
+.moment>.num{display:none}  /* le fil d'Ariane (étapes) dit déjà « 1 · Question » : pas de doublon */
+.note{font-size:15px;color:var(--soft)}
+header{padding:20px 0 6px}
+.steps{position:sticky;top:0;z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
+.steps .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:4px;padding-bottom:4px;scrollbar-width:none}
+.steps button{flex:none;min-height:44px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 14px "Atkinson Hyperlegible",sans-serif;padding:0 10px;cursor:pointer}
+.steps button.done{border-color:var(--ok);color:var(--ok)}
+.steps button.cur{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.steps button:disabled{opacity:.45;cursor:default}
+summary{cursor:pointer;padding:11px 0}
+section.moment{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:16px 0;scroll-margin-top:60px}
+section.moment[hidden]{display:none}
+button.b{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button.b.primary{background:var(--ink);color:var(--bg)}
+button.b:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.opts button{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.opts button.pick{border-color:var(--blue);background:var(--card);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
+.opts button:disabled{cursor:default}
+.q{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+/* a "\n" in a lesson text puts the data and the question on separate lines */
+#m1>p,.q p,#exq,#exqa,.missions li{white-space:pre-line}
+.q:first-child{border-top:0;margin-top:0;padding-top:0}
+.fig{width:100%;display:block}
+.ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.card{border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center}
+.card small{display:block;color:var(--soft);font-size:14px}
+.card b{font:700 20px Kalam,cursive;white-space:nowrap}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 20px}
+label{display:block;font-weight:700}
+label span{font-weight:400;color:var(--soft);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.seg button{min-height:44px;padding:4px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.seg button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.bars{display:grid;gap:4px;margin-top:6px;font-size:14px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.missions{list-style:none;padding:0;margin:8px 0}
+.missions li{padding:4px 0 4px 30px;position:relative}
+.missions li::before{content:"";position:absolute;left:0;top:7px;width:18px;height:18px;border:2px solid var(--line);border-radius:5px}
+.missions li.ok::before{border-color:var(--ok);background:var(--ok)}
+.rule{border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px;margin:8px 0}
+.formula{font:700 clamp(24px,6vw,34px) Kalam,cursive;margin:4px 0}
+.flapw{position:relative;margin-top:8px;border-radius:12px;overflow:hidden;min-height:140px}
+.proof{padding:12px;border:1.5px dashed var(--line);border-radius:12px}
+.flap{position:absolute;inset:0;width:100%;border-radius:12px;border:2px solid var(--ink);background:var(--card);background:repeating-linear-gradient(135deg,var(--card) 0 10px,color-mix(in srgb,var(--line) 70%,var(--card)) 10px 12px);transform-origin:top;transition:transform .7s,opacity .7s;font:700 19px Kalam,cursive;color:var(--ink);cursor:pointer}
+.flap.open{transform:rotateX(-100deg);opacity:0;pointer-events:none}
+.verdict{border-radius:10px;padding:8px 10px;margin:6px 0;font-size:15px}
+.verdict.ok{background:var(--card);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.verdict.no{background:var(--card);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.ex{border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
+.ex input{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;width:9em;background:var(--card);color:var(--ink)}
+.fb{min-height:1.4em;margin-top:6px;font-weight:700}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.report{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.report .card b{font-size:26px}
+select{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:4px 8px}
+.lt{white-space:nowrap}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.voice button{font:700 15px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:6px 14px;border-radius:22px;border:2px solid var(--blue);background:var(--card);color:var(--blue);cursor:pointer}
+.voice button.on{background:var(--blue);color:var(--bg)}
+.voice details{font-size:14px;color:var(--soft);flex-basis:100%}
+#problems{border:2px solid var(--bad);border-radius:12px;padding:10px;margin:12px 0;font-size:14px}
+footer{padding:20px 0 40px}
+@media(max-width:560px){.report{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* experiment: the figure (and the readout under it) stays pinned while the controls scroll, so a phone shows cause and effect together */
+.stick{position:sticky;top:56px;z-index:4;background:var(--bg);padding:2px 0 4px;border-bottom:1px solid var(--line)}
+.stick>svg,.stick>.fscene-host svg{max-height:min(210px,28vh)}
+.stick .readout{margin:6px 0 0;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:4px}
+.stick .card{padding:2px 4px}
+.stick .card small{font-size:12px;line-height:1.25}
+.stick .card b{font-size:19px;line-height:1.2}
+/* STYLE:END */
+</style>
+</head>
+<body>
+<header><div class="wrap" id="hd"></div></header>
+<nav class="steps" aria-label="Moments de la leçon"><div class="wrap" id="steps"></div></nav>
+<main class="wrap" id="main"></main>
+<footer><div class="wrap note" id="ft"></div></footer>
+
+<script>
+/* LESSON:BEGIN · PC 1AC · Multiprise et fusible */
+const LESSON = {
+  meta: {
+    kicker: 'Physique-chimie · 1re année collège · Le concept en main',
+    title: 'Multiprise et fusible : la sécurité du circuit',
+    titleAr: 'المقبس المتعدد والصهيرة: سلامة الدارة',
+    short: 'Fusible',
+    classes: ['1APIC'],
+    footer: 'Intensités d\'appareils simplifiées, fusible de 16 A. Montre le principe : ne jamais manipuler une installation réelle sans un adulte. Non relu par un professeur.'
+  },
+
+  misconceptions: {
+    oublie_somme: { fr: "Appareils sur la même prise : leurs intensités s'additionnent. Le fil de la prise porte la somme, pas la plus grande valeur.", ar: 'أجهزة في المقبس نفسه: شداتها تُجمع. السلك يحمل المجموع لا القيمة الأكبر.' },
+    moyenne_courants: { fr: "On ne fait pas la moyenne : chaque appareil ajoute son courant, le total est la somme.", ar: 'لا نحسب المتوسط: كل جهاز يضيف تياره والمجموع هو الجمع.' },
+    fusible_inutile: { fr: "Le fusible coupe le courant quand l'intensité dépasse son calibre. Il protège les fils contre l'échauffement.", ar: 'تقطع الصهيرة التيار حين تتجاوز الشدة معيارها. تحمي الأسلاك من السخونة.' },
+    surcharge_ignore: { fr: "Au-dessus de 16 A le fusible de 16 A fond : on ne peut pas dépasser son calibre.", ar: 'فوق 16 A تنصهر صهيرة 16 A: لا يمكن تجاوز معيارها.' },
+    remplace_fil: { fr: "Un fusible fondu se remplace par un fusible identique, après avoir débranché les appareils. Jamais par un fil de cuivre ni par un calibre plus grand.", ar: 'الصهيرة المنصهرة تُستبدل بصهيرة مماثلة بعد فصل الأجهزة. ليس بسلك نحاسي ولا بمعيار أكبر.' },
+    depasse_calibre: { fr: "Si le total dépasse le calibre avec un appareil de plus, le fusible fond : on s'arrête avant, au dernier appareil permis.", ar: 'إذا تجاوز المجموع المعيار بجهاز إضافي تنصهر الصهيرة: نتوقف عند آخر جهاز مسموح.' },
+    confond_nombre_total: { fr: "On demande un nombre d'appareils, pas des ampères : on divise le calibre par l'intensité d'un appareil.", ar: 'المطلوب عدد الأجهزة لا الأمبيرات: نقسم المعيار على شدة جهاز واحد.' },
+    appareil_oublie: { fr: "Il faut retirer les deux appareils : ils prennent chacun du courant sur le même fil.", ar: 'يجب طرح الجهازين معا: كل منهما يأخذ تيارا من السلك نفسه.' },
+    total_pas_reste: { fr: "On demande ce qu'il reste avant le calibre : calibre moins total, pas le total lui-même.", ar: 'المطلوب ما تبقى قبل المعيار: المعيار ناقص المجموع لا المجموع نفسه.' }
+  },
+
+  hook: {
+    title: 'Tout s\'arrête d\'un coup',
+    svg: `<svg class="fig" viewBox="0 0 400 150" role="img" aria-label="Trois appareils sur une multiprise et un fusible fondu">
+      <rect class="ink" x="30" y="86" width="340" height="26" rx="8" style="fill:var(--card)"/>
+      <circle cx="70" cy="99" r="5" fill="var(--ink)"/><circle cx="130" cy="99" r="5" fill="var(--ink)"/><circle cx="190" cy="99" r="5" fill="var(--ink)"/><circle cx="250" cy="99" r="5" fill="var(--ink)"/><circle cx="310" cy="99" r="5" fill="var(--ink)"/>
+      <path class="ink" d="M70 99 V60 M130 99 V60 M190 99 V60" style="fill:none"/>
+      <rect class="ink" x="50" y="26" width="40" height="34" rx="6" style="fill:var(--card)"/><rect class="ink" x="110" y="26" width="40" height="34" rx="6" style="fill:var(--card)"/><rect class="ink" x="170" y="26" width="40" height="34" rx="6" style="fill:var(--card)"/>
+      <text x="70" y="48" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="14" fill="var(--ink)">9 A</text><text x="130" y="48" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="14" fill="var(--ink)">5 A</text><text x="190" y="48" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="14" fill="var(--ink)">8 A</text>
+      <path class="ink" d="M310 99 H340 M370 99 H385" style="fill:none"/>
+      <text x="290" y="64" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="38" fill="var(--heat-text)">?</text>
+      <text x="200" y="138" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="16" fill="var(--ink)">plus de courant, plus rien</text></svg>`,
+    text: "On branche un radiateur, un fer et une bouilloire sur la même prise. D'un coup, tout s'éteint.\nPourquoi ?",
+    ar: 'نوصل مدفأة ومكواة وغلاية بالمقبس نفسه. فجأة ينطفئ كل شيء.\nلماذا؟',
+    audio: 'audio/pc-1ac-protection-question.mp3',
+    audioText: "كنوصلو مدفأة ومكواة وغلاية فمقبس واحد، وفجأة كلشي كيتقطع. علاش هادشي كيوقع؟ دير التوقع ديالك."
+  },
+
+  predict: [
+    { q: "Sur la même prise, un radiateur (9 A) et un fer (5 A) fonctionnent ensemble.\nL'intensité dans le fil de la prise est :", ar: 'في المقبس نفسه تعمل مدفأة (9 A) ومكواة (5 A) معا.\nالشدة في سلك المقبس:',
+      options: [['14 A', ''], ['9 A, la plus grande', 'oublie_somme'], ['7 A, la moyenne', 'moyenne_courants']] },
+    { q: "Un fusible de 16 A est sur la prise. On branche des appareils qui demandent 22 A en tout.\nLe fusible :", ar: 'صهيرة 16 A في المقبس. نوصل أجهزة تحتاج 22 A في المجموع.\nالصهيرة:',
+      options: [['fond et coupe le courant', ''], ['laisse passer, 22 A est proche de 16 A', 'surcharge_ignore'], ['ne change rien : seul l\'interrupteur coupe', 'fusible_inutile']] }
+  ],
+
+  experiment: {
+    title: 'Charge la multiprise',
+    intro: "Allume les appareils un à un. Le total des intensités s'affiche face au calibre du fusible : 16 A.",
+    html: `<svg class="fig" id="cc" viewBox="0 0 400 230" role="img" aria-label="Fusible, barre du total des intensités et cinq appareils" aria-live="polite">
+      <g id="dyn"></g></svg>
+    <div class="readout" id="rd"></div>
+    <div class="ctl" style="margin-top:6px">
+      <div><label>Appareils allumés <span class="ar" style="font-size:14px">الأجهزة المشغلة</span></label><div class="seg" id="ap"></div></div>
+      <div class="row" style="margin-top:8px"><button class="b" id="fz">Remplacer le fusible</button></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="b" id="note">Noter dans mon carnet</button></div>
+    <div class="scroll"><table><thead><tr><th>Appareils</th><th>Total</th><th>Fusible</th></tr></thead><tbody id="log"><tr><td colspan="3" class="note">Aucune note pour l'instant.</td></tr></tbody></table></div>`,
+    missions: [
+      { id: 'somme', text: "Allume seulement le radiateur et le fer à repasser.\nQuel est le total des intensités ?" },
+      { id: 'fond', text: "Allume en plus la bouilloire.\nQue devient le fusible ?" },
+      { id: 'max', text: "Remplace le fusible, puis allume quatre appareils sans le faire fondre.\nQuels appareils as-tu choisis ?" }
+    ],
+    required: ['somme', 'fond'],
+    note: "Les appareils d'une même prise sont en dérivation : leurs intensités s'additionnent. Le fusible fond dès que le total dépasse son calibre. Intensités simplifiées.",
+    mount(root, api) {
+      const $ = s => root.querySelector(s), $$ = s => [...root.querySelectorAll(s)];
+      const AP = [
+        { fr: 'radiateur', ar: 'مدفأة', t: 90 }, { fr: 'fer à repasser', ar: 'مكواة', t: 50 }, { fr: 'bouilloire', ar: 'غلاية', t: 80 },
+        { fr: 'télévision', ar: 'تلفاز', t: 5 }, { fr: 'lampe', ar: 'مصباح', t: 3 }
+      ];
+      const CAL = 160, on = [0, 0, 0, 0, 0]; let blown = false;
+      const ink = 'fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round';
+      const total = () => on.reduce((s, v, i) => s + v * AP[i].t, 0);
+      const fmt = t => api.nf(t / 10, 1);
+      $('#ap').innerHTML = AP.map((a, i) => `<button data-i="${i}" aria-pressed="false">${a.fr} · ${fmt(a.t)} A</button>`).join('');
+      const draw = () => {
+        const t = total(); let g = '';
+        /* fuse */
+        g += `<path d="M20 36 H130 M270 36 H380" style="${ink}"/>`;
+        g += `<rect x="130" y="22" width="140" height="28" rx="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2.6"/>`;
+        g += blown ? `<path d="M142 36 H180 M220 36 H258" style="${ink};stroke-width:2"/><path d="M190 24 L200 36 L190 48 M210 24 L200 36 L210 48" style="${ink};stroke:var(--heat-text);stroke-width:2.4"/>` : `<path d="M142 36 H258" style="${ink};stroke-width:2"/>`;
+        g += `<text x="200" y="68" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="15" fill="${blown ? 'var(--heat-text)' : 'var(--ink)'}">${blown ? 'fusible fondu' : 'fusible 16 A'}</text>`;
+        /* bar */
+        const W = 320, x0 = 40, y0 = 90, f = Math.min(t / (CAL * 1.5), 1);
+        g += `<rect x="${x0}" y="${y0}" width="${W}" height="24" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:2.2"/>`;
+        if (t > 0) g += `<rect x="${x0 + 2}" y="${y0 + 2}" width="${Math.max(6, (W - 4) * f).toFixed(1)}" height="20" rx="6" style="fill:${t > CAL ? 'var(--heat)' : 'var(--blue)'};opacity:.9"/>`;
+        const lx = x0 + W / 1.5;
+        g += `<path d="M${lx} ${y0 - 8} V${y0 + 32}" style="${ink};stroke-width:2.8;stroke:var(--heat-text)"/><text x="${lx}" y="${y0 + 48}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--heat-text)">16 A</text>`;
+        g += `<text x="${x0}" y="${y0 + 48}" font-size="13" font-weight="700" fill="var(--ink)">0</text>`;
+        g += `<text x="${x0 + W}" y="${y0 + 48}" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">24 A</text>`;
+        /* appliances */
+        AP.forEach((a, i) => { const x = 22 + i * 74, lit = on[i] === 1; g += `<rect x="${x}" y="164" width="64" height="48" rx="8" style="fill:${lit ? 'var(--glow)' : 'var(--card)'};stroke:var(--ink);stroke-width:2.4;stroke-dasharray:${blown && !lit ? '5 4' : 'none'}"/><text x="${x + 32}" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${a.fr.split(' ')[0]}</text><text x="${x + 32}" y="203" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="16" fill="var(--ink)">${fmt(a.t)} A</text>`; });
+        $('#dyn').innerHTML = g;
+      };
+      const update = () => {
+        draw();
+        const t = total();
+        $('#rd').innerHTML = `<div class="card"><small>Total</small><small class="ar" dir="rtl">المجموع</small><b>${fmt(t)} A</b></div><div class="card"><small>Fusible 16 A</small><small class="ar" dir="rtl">الصهيرة</small><b>${blown ? 'fondu' : 'intact'}</b></div><div class="card" style="grid-column:1/-1"><small>${blown ? 'Le total a dépassé 16 A : le courant est coupé.' : t === 0 ? 'Aucun appareil allumé.' : 'Il reste ' + fmt(CAL - t) + ' A avant que le fusible fonde.'}</small><small class="ar" dir="rtl">${api.iso(blown ? 'تجاوز المجموع 16 A: قُطع التيار.' : t === 0 ? 'لا جهاز مشغل.' : 'يبقى ' + fmt(CAL - t) + ' A قبل أن تنصهر الصهيرة.')}</small></div>`;
+        $$('#ap button').forEach((b, i) => { const v = on[i] === 1; b.classList.toggle('on', v); b.setAttribute('aria-pressed', v); b.disabled = blown; });
+        $('#fz').disabled = !blown;
+      };
+      const check = () => {
+        if (!blown && on[0] && on[1] && !on[2] && !on[3] && !on[4]) api.done('somme');
+        if (blown) api.done('fond');
+        if (!blown && on.reduce((s, v) => s + v, 0) === 4) api.done('max');
+      };
+      $$('#ap button').forEach((b, i) => b.onclick = () => {
+        if (blown) return;
+        on[i] = on[i] ? 0 : 1;
+        if (total() > CAL) { on.fill(0); blown = true; api.done('fond'); }
+        update(); check();
+      });
+      $('#fz').onclick = () => { blown = false; update(); };
+      const runs = [];
+      $('#note').onclick = () => { runs.push([on.map((v, i) => v ? AP[i].fr.split(' ')[0] : null).filter(Boolean).join(', ') || (blown ? 'trop de courant' : 'aucun'), blown ? '> 16 A' : fmt(total()) + ' A', blown ? 'fondu' : 'intact']); $('#log').innerHTML = runs.slice(-8).map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join(''); };
+      update();
+    }
+  },
+
+  rule: {
+    blocks: [
+      { formula: "sur une même prise : I total = I1 + I2 + …", text: "Les appareils branchés sur la même multiprise prennent chacun du courant : l'intensité dans le fil d'arrivée est la somme de leurs intensités.", ar: 'كل جهاز في المقبس نفسه يأخذ تيارا: شدة سلك الوصول هي مجموع شداتها.' },
+      { formula: "total > calibre : le fusible fond", text: "Un fusible de 16 A fond quand le total dépasse 16 A. Il coupe le courant avant que les fils chauffent trop.", ar: 'صهيرة 16 A تنصهر حين يتجاوز المجموع 16 A. تقطع التيار قبل أن تسخن الأسلاك كثيرا.' },
+      { formula: "fusible fondu : même calibre, jamais un fil", text: "On débranche les appareils, puis on remplace le fusible par un fusible de même calibre. Jamais par un fil de cuivre.", ar: 'نفصل الأجهزة ثم نستبدل الصهيرة بأخرى من المعيار نفسه. ليس بسلك نحاسي أبدا.' }
+    ],
+    seen: "Radiateur 9 A plus fer 5 A : 14 A, le fusible tient. Avec la bouilloire de 8 A le total est 22 A : il fond.",
+    audio: 'audio/pc-1ac-protection-regle.mp3',
+    audioText: "القاعدة هي هادي. الأجهزة لي فنفس المقبس كتجمع الشدات ديالها، وهادشي كيدوز فسلك واحد. إيلا فات المجموع القيمة ديال الفيزيبل، مثلا ستاش أمبير، الفيزيبل كيذوب وكيقطع التيار قبل ما تسخن الأسلاك. وإيلا ذاب، كنفصلو الأجهزة وكنبدلوه بفيزيبل بحالو. عمرنا نبدلوه بسلك."
+  },
+
+  proof: {
+    title: 'Pourquoi le fil chauffe-t-il quand on ajoute des appareils ?',
+    html: `<p>Un fil laisse passer le courant en chauffant un peu. Plus l'intensité est grande, plus il chauffe. Chaque appareil ajouté fait monter l'intensité dans le fil d'arrivée.</p>
+      <p>Au-delà d'une valeur, le fil pourrait devenir dangereux. Le fusible, calibré, fond avant : il sacrifie un petit fil pour protéger l'installation.</p>`,
+    ar: 'السلك يسخن قليلا عند مرور التيار، وكلما زادت الشدة زادت السخونة. كل جهاز يزيد الشدة في سلك الوصول. الصهيرة تنصهر قبل أن يصير السلك خطرا.'
+  },
+
+  exercises: {
+    levels: [
+      { label: 'Niveau 1', make(R) {
+        const a = R.pick([5, 8, 9]), b = R.pick([3, 4, 6]);
+        return { q: `Deux appareils sont sur la même prise : l'un demande ${a} A, l'autre ${b} A.\nQuelle intensité dans le fil d'arrivée ?\nكم الشدة في سلك الوصول؟`, unit: 'A', ans: a + b, digits: 0,
+          traps: [[Math.max(a, b), 'oublie_somme'], [(a + b) / 2, 'moyenne_courants']] }; } },
+      { label: 'Niveau 2', make(R) {
+        const a = R.pick([6, 7]), b = R.pick([3, 5]);
+        return { q: `Fusible de 16 A. Deux appareils sont allumés : ${a} A et ${b} A.\nCombien d'ampères reste-t-il avant que le fusible fonde ?\nكم أمبيرا يتبقى قبل انصهار الصهيرة؟`, unit: 'A', ans: 16 - a - b, digits: 0,
+          traps: [[16 - a, 'appareil_oublie'], [a + b, 'total_pas_reste']] }; } },
+      { label: 'Niveau 3', make(R) {
+        const F = R.pick([10, 16, 20]), c = R.pick([3, 4, 6]), n = Math.floor(F / c);
+        return { q: `Un fusible de ${F} A protège une prise. Chaque appareil identique demande ${c} A.\nCombien d'appareils au maximum peut-on allumer ensemble ?\nكم جهازا على الأكثر يمكن تشغيله معا؟`, unit: 'appareils', ans: n, digits: 0,
+          traps: [[n + 1, 'depasse_calibre'], [n * c, 'confond_nombre_total']] }; } }
+    ]
+  },
+
+  check: [
+    { q: "Quel est le rôle d'un fusible ?", ar: 'ما دور الصهيرة؟',
+      options: [["couper le courant quand l'intensité dépasse son calibre", ''], ['faire briller plus fort les lampes', 'fusible_inutile'], ['augmenter la tension de la prise', 'fusible_inutile']] },
+    { q: 'Un fusible de 10 A a fondu. On le remplace par :', ar: 'انصهرت صهيرة 10 A. نستبدلها بـ:',
+      options: [['un fusible de 10 A, après avoir débranché les appareils', ''], ['un fil de cuivre, plus solide', 'remplace_fil'], ['un fusible de 32 A, pour ne plus avoir de panne', 'remplace_fil']] },
+    { q: 'Une télévision (0,5 A) et une lampe (0,3 A) sont sur la même prise.\nIntensité totale :', ar: 'تلفاز (0,5 A) ومصباح (0,3 A) في المقبس نفسه.\nالشدة الكلية:',
+      options: [['0,8 A', ''], ['0,5 A, la plus grande', 'oublie_somme'], ['0,4 A, la moyenne', 'moyenne_courants']] }
+  ]
+};
+/* LESSON:END */
+</script>
+
+<script>
+/* ENGINE:BEGIN · Le concept en main · engine v1.5 · do not edit in a lesson; update it with tools/build_lesson.py sync */
+(() => {
+const L = LESSON, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nf = (x, d = 1) => Number(x).toLocaleString('fr-FR', { maximumFractionDigits: d });
+// Arabic text: keep each Latin or numeric expression left-to-right and on one line (returns HTML)
+const iso = t => { /* Latin runs go into an LTR isolate; works on escaped text, < and > included */
+  const raw = String(t).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&'); let out = '', i = 0;
+  raw.replace(/[A-Za-z0-9√(−αδπρΩ][A-Za-z0-9'/²³¹⁰-⁹⁺⁻₀-₉·=+\-−×÷√,.();°αδπρΩ∥→≈≤≥<>≠ ]*[A-Za-z0-9'²³¹⁰-⁹⁺⁻₀-₉)°αδπρΩ]/g, (m, at) => { out += esc(raw.slice(i, at)) + `<bdi dir="ltr" class="lt">${esc(m)}</bdi>`; i = at + m.length; return m; });
+  return out + esc(raw.slice(i)); };
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const R = { int: (a, b, st = 1) => a + st * Math.floor(Math.random() * ((b - a) / st + 1)), pick: a => a[Math.floor(Math.random() * a.length)], nf };
+const MIS = L.misconceptions || {};
+const STEPS = (L.meta.steps || ['Question', 'Je prédis', 'Je teste', 'La règle', 'Pourquoi', 'Entraînement', 'Je vérifie']);
+const S = { open: 1, pred: {}, check: {}, ex: {}, errs: {}, missions: new Set(), cur: null, lvl: 0 };
+const near = (x, y) => Math.abs(x - y) <= Math.max(.02 * Math.abs(y), .05);
+
+/* validation: shown to the author, caught by the flow test */
+function validate() {
+  const P = [], codeOk = c => c === '' || (MIS[c] && MIS[c].fr && MIS[c].ar);
+  ['kicker', 'title', 'titleAr'].forEach(k => { if (!L.meta || !L.meta[k]) P.push(`meta.${k} manquant`); });
+  for (const [set, name] of [[L.predict, 'predict'], [L.check, 'check']]) {
+    if (!set || !set.length) P.push(`${name} vide`);
+    (set || []).forEach((q, i) => {
+      if (!q.q || !q.ar) P.push(`${name}[${i}] : texte ou arabe manquant`);
+      const good = q.options.filter(o => o[1] === '').length; if (good !== 1) P.push(`${name}[${i}] : ${good} bonnes réponses au lieu d'une`);
+      q.options.forEach(o => { if (!codeOk(o[1])) P.push(`${name}[${i}] : code « ${o[1]} » absent de misconceptions`); });
+    });
+  }
+  const ex = L.experiment;
+  if (!ex || !ex.missions || !ex.missions.length) P.push('experiment.missions vide');
+  else (ex.required || [ex.missions[0].id]).forEach(id => { if (!ex.missions.some(m => m.id === id)) P.push(`mission requise « ${id} » inconnue`); });
+  (L.exercises && L.exercises.levels || []).forEach((lv, l) => {
+    for (let k = 0; k < 300; k++) {
+      let e; try { e = lv.make(R); } catch (err) { P.push(`niveau ${l + 1} : ${err.message}`); break; }
+      if (!e.q || !e.unit || !isFinite(e.ans)) { P.push(`niveau ${l + 1} : question, unité ou réponse invalide`); break; }
+      for (const [v, c] of e.traps || []) {
+        if (!codeOk(c) || !c) { P.push(`niveau ${l + 1} : code de piège « ${c} » inconnu`); return; }
+        if (!isFinite(v)) { P.push(`niveau ${l + 1} : piège ${c} non fini`); return; }
+        if (near(v, e.ans)) { P.push(`niveau ${l + 1} : le piège ${c} donne la bonne réponse pour « ${e.q} »`); return; }
+      }
+      const T = e.traps || [];
+      for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++)
+        if (T[i][1] !== T[j][1] && near(T[i][0], T[j][0])) { P.push(`niveau ${l + 1} : les pièges ${T[i][1]} et ${T[j][1]} donnent la même valeur pour « ${e.q} »`); return; }
+    }
+  });
+  if (!L.exercises || !L.exercises.levels || !L.exercises.levels.length) P.push('exercises.levels vide');
+  [['hook', L.hook], ['rule', L.rule]].forEach(([k, o]) => { if (o && o.audio && !/^([\w./-]+\.(mp3|ogg|m4a)|data:audio\/[\w-]+;base64,[\w+/=]+)$/.test(o.audio)) P.push(`${k}.audio : chemin invalide « ${o.audio} »`); });
+  return P;
+}
+
+/* optional Darija voice: { audio: 'audio/file.mp3', audioText: 'texte en darija' } */
+function voice(o) {
+  if (!o || !o.audio) return '';
+  return `<div class="voice"><button type="button" data-audio="${esc(o.audio)}" aria-label="Écouter l'explication en darija">▶ Écouter en darija · <span lang="ar">استمع بالدارجة</span></button>`
+    + (o.audioText ? `<details><summary>Texte de l'audio</summary><p class="ar">${iso(esc(o.audioText))}</p></details>` : '') + '</div>';
+}
+let player = null;
+function bindVoice() {
+  $$('[data-audio]').forEach(b => b.onclick = () => {
+    if (player && player.src.endsWith(b.dataset.audio) && !player.paused) { player.pause(); return; }
+    if (player) player.pause();
+    $$('[data-audio]').forEach(x => x.classList.remove('on'));
+    player = new Audio(b.dataset.audio); b.classList.add('on');
+    const box = b.parentNode, warn = msg => { b.classList.remove('on'); let w = box.querySelector('.vwarn'); if (!w) { w = document.createElement('p'); w.className = 'vwarn note'; box.appendChild(w); } w.textContent = msg; };
+    player.onended = player.onpause = () => b.classList.remove('on');
+    player.onerror = () => warn("Fichier audio introuvable : ouvre la leçon avec son dossier audio/. · الملف الصوتي غير موجود.");
+    player.play().catch(e => { if (e && e.name === 'NotAllowedError') warn('Lecture bloquée par le navigateur : touche de nouveau le bouton. · اضغط مرة أخرى.'); else b.classList.remove('on'); });
+  });
+}
+
+/* rendering */
+function qBlock(arr, prefix) { return arr.map((q, i) => `<div class="q" id="${prefix}${i}"></div>`).join(''); }
+function render() {
+  const m = L.meta, h = L.hook, x = L.experiment, r = L.rule, p = L.proof;
+  document.title = `${m.title} · Le concept en main`;
+  $('#hd').innerHTML = `<div class="num">${m.kicker}</div><h1>${m.title}</h1><p class="ar">${iso(esc(m.titleAr))}</p>`;
+  $('#ft').textContent = m.footer || '';
+  $('#main').innerHTML = `
+  <section class="moment" id="m1"><div class="num">1 · La question</div><h2>${h.title}</h2>${h.svg || ''}<p>${h.text}</p><p class="ar">${iso(esc(h.ar))}</p>${voice(h)}
+    <div class="row"><button class="b primary" data-next="2">Je fais ma prédiction</button></div></section>
+  <section class="moment" id="m2" hidden><div class="num">2 · Je prédis</div><h2>Avant toute explication, choisis</h2>
+    <p class="note">Il n'y a pas de piège : ta prédiction sert à voir ce que tu penses maintenant.</p>${qBlock(L.predict, 'p')}
+    <div class="row"><button class="b primary" data-next="3" id="next2" disabled>Je teste</button></div></section>
+  <section class="moment" id="m3" hidden><div class="num">3 · Je teste</div><h2>${x.title}</h2>${x.titleAr ? `<p class="ar">${iso(esc(x.titleAr))}</p>` : ''}<p>${x.intro || ''}</p>${x.introAr ? `<p class="ar">${iso(esc(x.introAr))}</p>` : ''}<div id="exp">${x.html}</div>
+    <h3>Mes missions <span class="ar" style="display:inline;font-size:16px">${iso('مهامي')}</span></h3><ul class="missions">${x.missions.map(mi => `<li data-m="${mi.id}">${mi.text}${mi.ar ? `<span class="ar" style="display:block">${iso(esc(mi.ar))}</span>` : ''}</li>`).join('')}</ul>
+    ${x.note ? `<p class="note">${x.note}</p>` : ''}
+    <div class="row"><button class="b primary" data-next="4" id="next3" disabled>J'ai observé, je nomme la règle</button><span class="note" id="next3n">Termine les missions marquées comme nécessaires.</span></div></section>
+  <section class="moment" id="m4" hidden><div class="num">4 · Je nomme la règle</div><h2>La règle</h2>
+    ${r.blocks.map(b => `<div class="rule"><div class="formula">${b.formula}</div><p>${b.text || ''}</p>${b.ar ? `<p class="ar">${iso(esc(b.ar))}</p>` : ''}</div>`).join('')}
+    ${voice(r)}${r.seen ? `<p><b>Ce que tu as vu :</b> ${r.seen}</p>` : ''}
+    <div class="row"><button class="b primary" data-next="5">Je comprends pourquoi</button></div></section>
+  <section class="moment" id="m5" hidden><div class="num">5 · Je comprends pourquoi</div><h2>${p.title}</h2>
+    <div class="flapw"><div class="proof" id="proof" inert aria-hidden="true">${p.html}${p.ar ? `<p class="ar">${iso(esc(p.ar))}</p>` : ''}</div><button class="flap" id="flap">Soulever le rabat</button></div>
+    <h3>Et ma prédiction ?</h3><div id="pv"></div>
+    <div class="row"><button class="b primary" data-next="6">Je m'entraîne</button></div></section>
+  <section class="moment" id="m6" hidden><div class="num">6 · Je m'entraîne</div><h2>Exercices sans fin</h2>
+    <p class="ar">${iso('كل تمرين جديد بأعداد مختلفة.')}</p>
+    <div class="seg" id="lv">${L.exercises.levels.map((lv, i) => `<button data-l="${i}" class="${i ? '' : 'on'}">${lv.label}</button>`).join('')}</div>
+    <div class="ex"><p id="exq"></p><p id="exqa" class="ar" hidden></p><div class="row"><input id="exa" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span id="exu" class="hand" style="font-size:20px"></span><button class="b" id="exc">Vérifier</button><button class="b" id="exn">Nouvel exercice</button></div><div class="fb" id="exf" aria-live="polite"></div></div>
+    <p class="note" id="exs"></p>
+    <div class="row"><button class="b primary" data-next="7">Je vérifie ce que j'ai compris</button></div></section>
+  <section class="moment" id="m7" hidden><div class="num">7 · Je vérifie</div><h2>Pour finir</h2>${qBlock(L.check, 'c')}
+    <div id="rep" hidden><h3>Mon bilan</h3><div class="report"><div class="card"><small>Prédictions justes</small><b id="r1"></b></div><div class="card"><small>Vérifications justes</small><b id="r2"></b></div><div class="card"><small>Exercices du premier coup</small><b id="r3"></b></div></div>
+    <div id="r4"></div>
+    <div class="row"><label for="cls" style="font-weight:400">Ma classe</label><select id="cls"><option value="">non indiquée</option>${[...new Set((m.classes || []).map(c => String(c).replace(/-\d+$/, '')))].map(c => `<option>${esc(c)}</option>`).join('')}</select><button class="b" id="copy">Copier le bilan</button><span class="note" id="cpn"></span></div>
+    <p class="note">Le bilan ne contient aucun nom. Il reste sur cet appareil.</p></div></section>`;
+}
+
+/* steps */
+function steps() {
+  $('#steps').innerHTML = STEPS.map((n, i) => `<button data-s="${i + 1}" class="${i + 1 < S.open ? 'done' : ''} ${i + 1 === S.open ? 'cur' : ''}" ${i + 1 > S.open ? 'disabled' : ''}>${i + 1} · ${n}</button>`).join('');
+  $$('#steps button').forEach(b => b.onclick = () => $('#m' + b.dataset.s).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }));
+}
+/* figures: a label that would be drawn under 12 px on screen is enlarged to 12 px (at most x1.3, so it keeps its place) */
+function legible() {
+  const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+  $$('svg text').forEach(t => {
+    const m = t.getScreenCTM && t.getScreenCTM(); if (!m) return;
+    const sc = Math.hypot(m.a, m.b) * z; if (!sc) return;
+    if (!t.dataset.fs0) t.dataset.fs0 = parseFloat(getComputedStyle(t).fontSize) || 0;
+    const b = +t.dataset.fs0; if (!b) return;
+    const want = b * sc < 12 ? Math.min(b * 1.3, 12 / sc) : b;
+    t.style.fontSize = want === b ? '' : want.toFixed(2) + 'px';
+  });
+}
+addEventListener('resize', legible);
+function openStep(n) {
+  if (n > S.open) S.open = n;
+  for (let i = 1; i <= S.open; i++) $('#m' + i).hidden = false;
+  steps(); if (n === 5) verdicts(); if (n === 6 && !S.cur) newEx(); legible();
+  $('#m' + n).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}
+
+/* questions */
+function question(q, el, store, key, onDone) {
+  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
+  el.querySelectorAll('button').forEach(b => b.onclick = () => {
+    if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+    store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+  });
+}
+function verdicts() {
+  $('#pv').innerHTML = L.predict.map((q, k) => {
+    const a = S.pred[k]; if (!a) return ''; const right = q.options.find(o => o[1] === '')[0];
+    return `<div class="verdict ${a.ok ? 'ok' : 'no'}"><b>${a.ok ? 'Prédiction juste' : 'Prédiction à corriger'} :</b> tu avais choisi « ${q.options[a.i][0]} », la réponse est « ${right} ».${a.ok ? '' : ' ' + MIS[a.code].fr + `<div class="ar">${iso(esc(MIS[a.code].ar))}</div>`}</div>`;
+  }).join('');
+}
+
+/* experiment */
+function done(id) {
+  if (S.missions.has(id)) return; S.missions.add(id);
+  const li = $(`.missions li[data-m="${id}"]`); if (li) li.classList.add('ok');
+  const req = L.experiment.required || [L.experiment.missions[0].id], ok = req.every(r => S.missions.has(r));
+  $('#next3').disabled = !ok;
+  $('#next3n').textContent = !ok ? 'Termine les missions marquées comme nécessaires.' : S.missions.size === L.experiment.missions.length ? 'Toutes les missions sont faites.' : 'Tu peux continuer, ou finir les autres missions.';
+}
+
+/* exercises */
+function newEx() {
+  const lv = L.exercises.levels[S.lvl]; S.cur = lv.make(R);
+  $('#exq').textContent = S.cur.q; $('#exqa').hidden = !S.cur.ar; $('#exqa').innerHTML = S.cur.ar ? iso(esc(S.cur.ar)) : ''; $('#exu').textContent = S.cur.unit; $('#exa').value = ''; $('#exf').textContent = ''; $('#exf').className = 'fb'; $('#exc').disabled = false;
+}
+function checkEx() {
+  const x = parseFloat($('#exa').value.replace(/[\s ]/g, '').replace(',', '.')), c = S.cur;
+  if (!isFinite(x)) { $('#exf').textContent = 'Écris un nombre.'; $('#exf').className = 'fb no'; return; }
+  // st = [solved, tries, solved on the first try, exercises tried]: only first tries count as unassisted,
+  // because a wrong try shows the misconception message, which is help
+  const st = S.ex[S.lvl] || (S.ex[S.lvl] = [0, 0, 0, 0]); st[1]++; c.att = (c.att || 0) + 1; if (c.att === 1) st[3]++;
+  if (near(x, c.ans)) { st[0]++; if (c.att === 1) st[2]++; $('#exf').textContent = `Juste : ${nf(c.ans, c.digits ?? 2)} ${c.unit}.`; $('#exf').className = 'fb ok'; $('#exc').disabled = true; }
+  else {
+    const t = (c.traps || []).find(tp => near(x, tp[0]));
+    if (t) { S.errs[t[1]] = (S.errs[t[1]] || 0) + 1; $('#exf').innerHTML = MIS[t[1]].fr + `<div class="ar">${iso(esc(MIS[t[1]].ar))}</div>`; }
+    else $('#exf').textContent = 'Pas encore. Reprends le calcul étape par étape.';
+    $('#exf').className = 'fb no';
+  }
+  $('#exs').textContent = L.exercises.levels.map((lv, l) => { const s = S.ex[l] || [0, 0, 0, 0]; return `${lv.label} : ${s[2]} du premier coup sur ${s[3]}`; }).join(' · ');
+}
+
+/* report */
+function report() {
+  const p = L.predict.filter((q, k) => S.pred[k] && S.pred[k].ok).length, c = L.check.filter((q, k) => S.check[k].ok).length;
+  const sum = i => Object.values(S.ex).reduce((s, v) => s + v[i], 0), ok = sum(0), first = sum(2), tried = sum(3);
+  $('#r1').textContent = `${p} / ${L.predict.length}`; $('#r2').textContent = `${c} / ${L.check.length}`; $('#r3').textContent = `${first} / ${tried}`;
+  const codes = {}; [...Object.values(S.pred), ...Object.values(S.check)].forEach(a => { if (a.code) codes[a.code] = (codes[a.code] || 0) + 1; });
+  Object.entries(S.errs).forEach(([k, n]) => codes[k] = (codes[k] || 0) + n);
+  const list = Object.entries(codes).sort((a, b) => b[1] - a[1]);
+  const pr = p / L.predict.length, cr = c / L.check.length;
+  $('#r4').innerHTML = `<div class="verdict ${cr === 1 ? 'ok' : 'no'}">${cr > pr ? 'Tu as progressé depuis ta prédiction.' : cr === 1 ? "Tu avais déjà la bonne idée, et tu l'as confirmée." : 'Reviens au moment « Je teste » et refais les missions.'}</div>`
+    + (ok > first ? `<p class="note">${ok - first} exercice${ok - first > 1 ? 's' : ''} réussi${ok - first > 1 ? 's' : ''} après une aide : ils ne comptent pas dans « du premier coup ».</p>` : '')
+    + (list.length ? `<p><b>À retravailler :</b></p><ul>${list.map(([k, n]) => `<li>${MIS[k].fr} <span class="note">(${n} fois)</span></li>`).join('')}</ul>` : '<p>Aucune erreur type repérée.</p>');
+  S.summary = { p, c, ex: `${first}/${tried}`, exAfterHelp: ok - first, errs: list };
+  $('#rep').hidden = false; $('#rep').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}
+
+/* start */
+render(); steps(); bindVoice(); legible();
+$$('#main [data-next]').forEach(b => b.addEventListener('click', () => openStep(+b.dataset.next)));
+L.predict.forEach((q, k) => question(q, $('#p' + k), S.pred, k, () => { $('#next2').disabled = L.predict.some((x, j) => !S.pred[j]); }));
+L.check.forEach((q, k) => question(q, $('#c' + k), S.check, k, () => { if (L.check.every((x, j) => S.check[j])) report(); }));
+$('#flap').onclick = () => { $('#flap').classList.add('open'); $('#proof').inert = false; $('#proof').removeAttribute('aria-hidden'); };
+$('#exc').onclick = checkEx; $('#exn').onclick = newEx;
+$('#exa').addEventListener('keydown', e => { if (e.key === 'Enter') checkEx(); });
+$$('#lv button').forEach(b => b.onclick = () => { S.lvl = +b.dataset.l; $$('#lv button').forEach(x => x.classList.toggle('on', x === b)); newEx(); });
+$('#copy').onclick = async () => {
+  const s = S.summary, t = `${L.meta.short || L.meta.title} · classe ${$('#cls').value || 'non indiquée'} · prédictions ${s.p}/${L.predict.length} · vérification ${s.c}/${L.check.length} · exercices du premier coup ${s.ex}, après aide ${s.exAfterHelp} · erreurs ${s.errs.map(([k, n]) => k + '×' + n).join(', ') || 'aucune'}`;
+  try { await navigator.clipboard.writeText(t); $('#cpn').textContent = 'Copié.'; } catch (e) { $('#cpn').textContent = t; }
+};
+L.experiment.mount($('#exp'), { done, nf, iso, reduce });
+{ /* pin the figure, and the readout right under it, while the controls scroll */
+  const ex = $('#exp'), fig = [...ex.children].find(e => e.matches('svg,canvas,.fscene-host'));
+  /* only an experiment built around ONE figure pins it; with two figures, each would hide the other */
+  const bigs = [...ex.querySelectorAll('svg,canvas')].filter(e => { if (e.tagName === 'CANVAS') return true; const v = (e.getAttribute('viewBox') || '').split(/[ ,]+/).map(Number); return v.length === 4 && v[2] >= 200 && v[3] >= 100; });
+  if (fig && bigs.length === 1) {
+    const w = document.createElement('div'); w.className = 'stick';
+    ex.insertBefore(w, fig); w.appendChild(fig);
+    const r = w.nextElementSibling; if (r && r.matches('.readout')) {
+      w.appendChild(r);
+      /* the moment is hidden at mount, so measure when it first shows: a tall readout would swallow the screen, so it scrolls instead */
+      const ro = new ResizeObserver(() => { const h = r.getBoundingClientRect().height; if (!h) return; ro.disconnect(); if (h > 130) ex.insertBefore(r, w.nextSibling); });
+      ro.observe(r);
+    }
+  }
+}
+/* French punctuation never starts a line: the space before ? ! : ; » and after « does not break */
+const tie = n => {
+  const w = n.nodeType === 3 ? null : document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+  for (let t = w ? w.nextNode() : n; t; t = w && w.nextNode()) {
+    if (t.parentNode && /^(SCRIPT|STYLE|TEXTAREA)$/.test(t.parentNode.nodeName)) continue;
+    const s = t.data.replace(/ (?=[?!:;»])/g, ' ').replace(/« /g, '« ');
+    if (s !== t.data) t.data = s;
+  }
+};
+tie(document.body);
+new MutationObserver(ms => ms.forEach(m => m.type === 'characterData' ? tie(m.target) : m.addedNodes.forEach(tie)))
+  .observe(document.body, { subtree: true, childList: true, characterData: true });
+const problems = validate(), testMode = /[?&]test\b/.test(location.search);
+if (problems.length) { console.error('Leçon invalide :\n' + problems.join('\n')); $('#main').insertAdjacentHTML('afterbegin', `<div id="problems"><b>À corriger avant publication :</b><ul>${problems.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`); }
+if (testMode) window.__fikra = { S, L, done, openStep, problems, newEx };
+})();
+/* ENGINE:END */
+</script>
+</body>
+</html>
