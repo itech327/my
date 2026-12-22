@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La reproduction chez les animaux · Le concept en main</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* STYLE:BEGIN · Le concept en main · engine v1.6 · do not edit in a lesson */
+:root{color-scheme:light dark;--bg:#FBFAF6;--ink:#1b2440;--soft:#5d647a;--card:#fff;--line:#dcd8cb;--glow-text:#9a5800;--heat-text:#c42a12;--blue:#2f5bd3;--ok:#1f7a4d;--bad:#c0392b;--glow:#f5a300;--heat:#ff4b2b}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11151e;--ink:#ebe7db;--soft:#a3a9bb;--card:#191e2a;--line:#2c3243;--glow-text:#f5a300;--heat-text:#ff6b4b;--blue:#86a8ff;--ok:#5fd39a;--bad:#ff7b6b}}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#11151e;--ink:#ebe7db;--soft:#a3a9bb;--card:#191e2a;--line:#2c3243;--glow-text:#f5a300;--heat-text:#ff6b4b;--blue:#86a8ff;--ok:#5fd39a;--bad:#ff7b6b}@media (min-width:1200px){html{zoom:1.2}}@media (min-width:1700px){html{zoom:1.5}}@media (min-width:2400px){html{zoom:2}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+h1,h2,h3,.hand{font-family:Kalam,"Comic Sans MS",cursive;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,6vw,44px)}h2{font-size:26px;margin:2px 0 8px}h3{font-size:20px;margin:12px 0 6px}
+p{margin:6px 0}
+.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:right;color:var(--soft);font-size:17px;margin:4px 0}
+.num{font:700 15px Kalam,cursive;color:var(--soft)}
+.moment>.num{display:none}  /* le fil d'Ariane (étapes) dit déjà « 1 · Question » : pas de doublon */
+.note{font-size:15px;color:var(--soft)}
+header{padding:20px 0 6px}
+.steps{position:sticky;top:0;z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
+.steps .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:4px;padding-bottom:4px;scrollbar-width:none}
+.steps button{flex:none;min-height:44px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 14px "Atkinson Hyperlegible",sans-serif;padding:0 10px;cursor:pointer}
+.steps button.done{border-color:var(--ok);color:var(--ok)}
+.steps button.cur{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.steps button:disabled{opacity:.45;cursor:default}
+summary{cursor:pointer;padding:11px 0}
+section.moment{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:16px 0;scroll-margin-top:60px}
+section.moment[hidden]{display:none}
+button.b{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button.b.primary{background:var(--ink);color:var(--bg)}
+button.b:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.opts button{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.opts button.pick{border-color:var(--blue);background:var(--card);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
+.opts button:disabled{cursor:default}
+.q{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+/* a "\n" in a lesson text puts the data and the question on separate lines */
+#m1>p,.q p,#exq,#exqa,.missions li{white-space:pre-line}
+.q:first-child{border-top:0;margin-top:0;padding-top:0}
+.fig{width:100%;display:block}
+.ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.card{border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center}
+.card small{display:block;color:var(--soft);font-size:14px}
+.card b{font:700 20px Kalam,cursive;white-space:nowrap}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 20px}
+label{display:block;font-weight:700}
+label span{font-weight:400;color:var(--soft);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.seg button{min-height:44px;padding:4px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.seg button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.bars{display:grid;gap:4px;margin-top:6px;font-size:14px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.missions{list-style:none;padding:0;margin:8px 0}
+.missions li{padding:4px 0 4px 30px;position:relative}
+.missions li::before{content:"";position:absolute;left:0;top:7px;width:18px;height:18px;border:2px solid var(--line);border-radius:5px}
+.missions li.ok::before{border-color:var(--ok);background:var(--ok)}
+.rule{border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px;margin:8px 0}
+.formula{font:700 clamp(24px,6vw,34px) Kalam,cursive;margin:4px 0}
+.flapw{position:relative;margin-top:8px;border-radius:12px;overflow:hidden;min-height:140px}
+.proof{padding:12px;border:1.5px dashed var(--line);border-radius:12px}
+.flap{position:absolute;inset:0;width:100%;border-radius:12px;border:2px solid var(--ink);background:var(--card);background:repeating-linear-gradient(135deg,var(--card) 0 10px,color-mix(in srgb,var(--line) 70%,var(--card)) 10px 12px);transform-origin:top;transition:transform .7s,opacity .7s;font:700 19px Kalam,cursive;color:var(--ink);cursor:pointer}
+.flap.open{transform:rotateX(-100deg);opacity:0;pointer-events:none}
+.verdict{border-radius:10px;padding:8px 10px;margin:6px 0;font-size:15px}
+.verdict.ok{background:var(--card);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.verdict.no{background:var(--card);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.ex{border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
+.ex input{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;width:9em;background:var(--card);color:var(--ink)}
+.fb{min-height:1.4em;margin-top:6px;font-weight:700}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.report{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.report .card b{font-size:26px}
+select{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:4px 8px}
+.lt{white-space:nowrap}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.voice button{font:700 15px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:6px 14px;border-radius:22px;border:2px solid var(--blue);background:var(--card);color:var(--blue);cursor:pointer}
+.voice button.on{background:var(--blue);color:var(--bg)}
+.voice details{font-size:14px;color:var(--soft);flex-basis:100%}
+#problems{border:2px solid var(--bad);border-radius:12px;padding:10px;margin:12px 0;font-size:14px}
+footer{padding:20px 0 40px}
+@media(max-width:560px){.report{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* experiment: the figure (and the readout under it) stays pinned while the controls scroll, so a phone shows cause and effect together */
+.stick{position:sticky;top:56px;z-index:4;background:var(--bg);padding:2px 0 4px;border-bottom:1px solid var(--line)}
+.stick>svg,.stick>.fscene-host svg{max-height:min(210px,28vh)}
+.stick .readout{margin:6px 0 0;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:4px}
+.stick .card{padding:2px 4px}
+.stick .card small{font-size:12px;line-height:1.25}
+.stick .card b{font-size:19px;line-height:1.2}
+/* STYLE:END */
+</style>
+</head>
+<body>
+<header><div class="wrap" id="hd"></div></header>
+<nav class="steps" aria-label="Moments de la leçon"><div class="wrap" id="steps"></div></nav>
+<main class="wrap" id="main"></main>
+<footer><div class="wrap note" id="ft"></div></footer>
+
+<script>
+/* LESSON:BEGIN · SVT 2AC · La reproduction chez les animaux */
+const LESSON = {
+  meta: {
+    kicker: 'SVT · 2e année collège · Le concept en main',
+    title: 'La reproduction chez les animaux',
+    titleAr: 'التوالد عند الحيوانات',
+    short: 'Reproduction animale',
+    classes: ['2APIC'],
+    footer: 'Trois exemples : grenouille (fécondation externe, métamorphose), poule (interne, ovipare), chat (interne, vivipare). Nombres simplifiés. Non relu par un professeur.'
+  },
+
+  misconceptions: {
+    tetard_poisson: { fr: "Un têtard n'est pas un poisson : c'est le jeune de la grenouille. Il se transforme (métamorphose) en adulte à pattes.", ar: 'الشرغوف ليس سمكة: هو صغير الضفدعة ويتحول (تحوّل) إلى بالغ بأرجل.' },
+    oeuf_sans_coq: { fr: "Une poule peut pondre sans coq, mais l'œuf n'est pas fécondé : il ne donnera jamais de poussin.", ar: 'تبيض الدجاجة دون ديك لكن البيضة غير ملقحة: لن تعطي كتكوتا أبدا.' },
+    non_feconde_compte: { fr: "On demande les œufs fécondés, pas ceux qui ne le sont pas : seuls les œufs fécondés donnent un poussin.", ar: 'المطلوب البيض الملقح لا غير الملقح: فقط البيض الملقح يعطي كتكوتا.' },
+    oublie_non_feconde: { fr: "Un œuf non fécondé ne donne pas de têtard : il faut retirer les œufs non fécondés avant de compter.", ar: 'البيضة غير الملقحة لا تعطي شرغوفا: نطرحها قبل العد.' },
+    oublie_predation: { fr: "Les têtards mangés par les poissons ne deviennent pas des grenouilles : il faut aussi les retirer.", ar: 'الشراغيف التي تلتهمها الأسماك لا تصير ضفادع: نطرحها أيضا.' },
+    poule_vivipare: { fr: "Les oiseaux sont ovipares : leurs petits se développent dans un œuf pondu, pas dans le corps de la mère.", ar: 'الطيور بيوضة: ينمو صغارها داخل بيضة مبيضة لا داخل جسم الأم.' },
+    compte_portees: { fr: "On compte les petits, pas les portées : chaque portée a plusieurs chatons.", ar: 'نعد الصغار لا البطون: لكل بطن عدة قطط صغيرة.' },
+    vivipare_oeuf: { fr: "Chez les mammifères vivipares comme le chat, le petit se développe dans le corps de la mère et naît déjà formé.", ar: 'عند الثدييات الولودة كالقط ينمو الصغير داخل جسم الأم ويولد مكتمل التكوين.' },
+    fecondation_externe_interne: { fr: "Chez la grenouille la fécondation est externe : les gamètes se rencontrent dans l'eau. Chez la poule et le chat elle est interne.", ar: 'عند الضفدعة الإخصاب خارجي: يلتقي المشيجان في الماء. عند الدجاجة والقط هو داخلي.' },
+    beaucoup_oeufs: { fr: "La grenouille pond beaucoup d'œufs parce que dans l'eau beaucoup ne sont pas fécondés ou sont mangés. Elle ne protège pas chaque œuf.", ar: 'تبيض الضفدعة بيضا كثيرا لأن كثيرا منه في الماء لا يلقح أو يؤكل. لا تحمي كل بيضة.' }
+  },
+
+  hook: {
+    title: 'Des petits poissons dans la mare ?',
+    svg: `<svg class="fig" viewBox="0 0 400 150" role="img" aria-label="Des têtards dans l'eau et une grenouille adulte">
+      <rect x="10" y="40" width="190" height="90" rx="12" style="fill:var(--blue);opacity:.25;stroke:var(--ink);stroke-width:2"/>
+      <g style="fill:var(--card);stroke:var(--ink);stroke-width:2.2"><ellipse cx="60" cy="80" rx="16" ry="10"/><path d="M76 80 L98 70 L98 90 Z"/><ellipse cx="120" cy="106" rx="16" ry="10"/><path d="M136 106 L158 96 L158 116 Z"/></g>
+      <text x="105" y="30" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="16" fill="var(--ink)">têtards</text>
+      <text x="236" y="86" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="38" fill="var(--heat-text)">?</text>
+      <ellipse cx="320" cy="96" rx="40" ry="26" style="fill:var(--card);stroke:var(--ink);stroke-width:2.4"/><circle cx="296" cy="74" r="6" style="fill:var(--ink)"/><path d="M290 118 L276 134 M350 118 L370 134" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round"/>
+      <text x="320" y="30" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="16" fill="var(--ink)">plus tard</text></svg>`,
+    text: "Au printemps, des têtards nagent dans une mare, avec une queue comme les poissons.\nQue vont-ils devenir ?",
+    ar: 'في الربيع تسبح شراغيف في بركة بذيل مثل الأسماك.\nماذا ستصير؟',
+    audio: 'audio/svt-2ac-reproduction-animaux-question.mp3',
+    audioText: "فالربيع كاين الشراغيف كيعوموا فالبركة، عندهم ذيل بحال السمك. شنو غادي يوليو من بعد؟ دير التوقع ديالك."
+  },
+
+  predict: [
+    { q: 'Un têtard est :', ar: 'الشرغوف هو:',
+      options: [['le jeune de la grenouille', ''], ['un petit poisson', 'tetard_poisson'], ['un animal sans lien avec la grenouille', 'tetard_poisson']] },
+    { q: "Une poule pond un œuf sans avoir jamais vu de coq.\nCet œuf donnera :", ar: 'دجاجة تبيض دون أن ترى ديكا قط.\nستعطي هذه البيضة:',
+      options: [["rien : l'œuf n'est pas fécondé", ''], ['un poussin', 'oeuf_sans_coq'], ['un poussin plus petit', 'oeuf_sans_coq']] }
+  ],
+
+  experiment: {
+    title: 'De la fécondation à l\'adulte',
+    intro: "Choisis un animal, dis si le mâle est présent, puis avance de stade en stade. Compare où se fait la fécondation et où grandit le petit.",
+    html: `<svg class="fig" id="cc" viewBox="0 0 400 230" role="img" aria-label="Développement d'un animal de la fécondation à l'adulte" aria-live="polite">
+      <g id="dyn"></g></svg>
+    <div class="readout" id="rd"></div>
+    <div class="ctl" style="margin-top:6px">
+      <div><label>Animal <span class="ar" style="font-size:14px">الحيوان</span></label><div class="seg" data-k="an"><button data-v="0" class="on">grenouille</button><button data-v="1">poule</button><button data-v="2">chat</button></div></div>
+      <div><label>Mâle présent <span class="ar" style="font-size:14px">الذكر حاضر</span></label><div class="seg" data-k="ma"><button data-v="1" class="on">oui</button><button data-v="0">non</button></div></div>
+      <div><label>Stade <span class="ar" style="font-size:14px">المرحلة</span></label><div class="seg" data-k="st"><button data-v="1" class="on">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button></div></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="b" id="note">Noter dans mon carnet</button></div>
+    <div class="scroll"><table><thead><tr><th>Animal</th><th>Fécondation</th><th>Petit</th></tr></thead><tbody id="log"><tr><td colspan="3" class="note">Aucune note pour l'instant.</td></tr></tbody></table></div>`,
+    missions: [
+      { id: 'grenouille', text: "Choisis la grenouille avec un mâle et va au stade 3.\nCe que tu vois est-il un poisson ?" },
+      { id: 'poule', text: "Choisis la poule sans mâle et demande le stade 3.\nUn poussin apparaît-il ?" },
+      { id: 'chat', text: "Choisis le chat avec un mâle et va au stade 2.\nOù grandit le petit ?" }
+    ],
+    required: ['grenouille', 'poule'],
+    note: "Grenouille : fécondation externe dans l'eau, beaucoup d'œufs, métamorphose. Poule : fécondation interne, œuf pondu (ovipare), le poussin ressemble déjà à l'adulte. Chat : fécondation interne, le petit grandit dans la mère (vivipare). Sans mâle il n'y a pas de fécondation. Dessin simplifié.",
+    mount(root, api) {
+      const $ = s => root.querySelector(s), $$ = s => [...root.querySelectorAll(s)];
+      const S = { an: 0, ma: 1, st: 1 };
+      const AN = ['grenouille', 'poule', 'chat'], FEC = ['externe', 'interne', 'interne'], DEV = ['ovipare', 'ovipare', 'vivipare'];
+      const ink = 'stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round';
+      const maxSt = () => S.ma ? 4 : (S.an === 2 ? 1 : 2);
+      const eff = () => Math.min(S.st, maxSt());
+      const LAB = [
+        ['gamètes dans l\'eau', 'œufs dans l\'eau', 'têtard', 'grenouille adulte'],
+        ['fécondation dans la poule', 'œuf pondu', 'poussin', 'poule adulte'],
+        ['fécondation dans la chatte', 'embryon dans la mère', 'chaton né', 'chat adulte']
+      ];
+      const egg = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--card);${ink}"/><circle cx="${x}" cy="${y}" r="${r / 3}" style="fill:var(--ink)"/>`;
+      const draw = () => {
+        const a = S.an, st = eff(), m = S.ma; let g = '';
+        if (a === 0) g += `<rect x="10" y="70" width="380" height="150" rx="14" style="fill:var(--blue);opacity:.22;stroke:var(--ink);stroke-width:2"/>`;
+        if (st === 1) {
+          if (!m) { g += a < 2 ? '' : ''; g += `<text x="200" y="130" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="20" fill="var(--heat-text)">pas de mâle : pas de fécondation</text>`; }
+          else if (a === 0) g += `<circle cx="150" cy="140" r="22" style="fill:var(--card);${ink}"/><circle cx="238" cy="140" r="9" style="fill:var(--card);${ink}"/><path d="M247 140 H290" style="fill:none;${ink}"/><path d="M168 140 H226" style="fill:none;${ink};stroke-dasharray:5 5"/>`;
+          else g += `<ellipse cx="200" cy="140" rx="120" ry="60" style="fill:var(--card);${ink}"/><circle cx="170" cy="140" r="20" style="fill:var(--card);${ink}"/><circle cx="222" cy="140" r="8" style="fill:var(--card);${ink}"/><path d="M230 140 H260" style="fill:none;${ink}"/>`;
+        } else if (st === 2) {
+          if (a === 0) { [[130, 130], [170, 150], [210, 128], [250, 152], [150, 180], [200, 184], [260, 120]].forEach(p => g += egg(p[0], p[1], 14)); if (!m) g += `<text x="200" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="var(--heat-text)">œufs non fécondés</text>`; }
+          else if (a === 1) { g += `<path d="M120 190 Q200 210 280 190" style="fill:none;${ink};stroke-width:5;stroke:var(--heat-text)"/>` + `<ellipse cx="200" cy="150" rx="44" ry="56" style="fill:var(--card);${ink}"/>` + (m ? `<circle cx="200" cy="158" r="14" style="fill:var(--heat);opacity:.7;${ink}"/>` : '') + (!m ? `<text x="200" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--heat-text)">œuf non fécondé</text>` : ''); }
+          else g += `<ellipse cx="200" cy="140" rx="130" ry="64" style="fill:var(--card);${ink}"/><path d="M170 150 Q190 112 220 130 Q236 148 214 166 Q188 176 170 150 Z" style="fill:var(--heat);opacity:.65;${ink}"/><text x="200" y="224" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">utérus</text>`;
+        } else if (st === 3) {
+          if (a === 0) g += `<ellipse cx="190" cy="150" rx="30" ry="18" style="fill:var(--card);${ink}"/><path d="M220 150 L260 132 L260 168 Z" style="fill:var(--card);${ink}"/><circle cx="170" cy="144" r="4" style="fill:var(--ink)"/><path d="M180 166 L172 182 M200 166 L210 182" style="fill:none;${ink}"/>`;
+          else if (a === 1) g += `<circle cx="200" cy="160" r="28" style="fill:var(--glow);${ink}"/><circle cx="222" cy="130" r="16" style="fill:var(--glow);${ink}"/><path d="M236 128 L252 134 L236 138 Z" style="fill:var(--heat);${ink}"/><circle cx="226" cy="126" r="3" style="fill:var(--ink)"/><path d="M190 188 V204 M210 188 V204" style="fill:none;${ink}"/>`;
+          else g += `<ellipse cx="200" cy="168" rx="36" ry="22" style="fill:var(--card);${ink}"/><circle cx="244" cy="148" r="18" style="fill:var(--card);${ink}"/><path d="M232 134 L236 116 L248 130 M250 130 L262 116 L262 138" style="fill:var(--card);${ink}"/><path d="M164 168 Q140 160 142 146" style="fill:none;${ink}"/><circle cx="240" cy="146" r="2.6" style="fill:var(--ink)"/>`;
+        } else {
+          if (a === 0) g += `<ellipse cx="200" cy="150" rx="64" ry="38" style="fill:var(--card);${ink}"/><circle cx="160" cy="124" r="7" style="fill:var(--ink)"/><path d="M160 180 L130 212 L110 208 M240 180 L270 212 L292 208" style="fill:none;${ink};stroke-width:4"/>`;
+          else if (a === 1) g += `<ellipse cx="190" cy="156" rx="64" ry="48" style="fill:var(--card);${ink}"/><circle cx="256" cy="104" r="24" style="fill:var(--card);${ink}"/><path d="M270 98 L292 106 L270 114 Z" style="fill:var(--heat);${ink}"/><path d="M244 80 Q250 66 256 78 Q262 66 268 80" style="fill:var(--heat);${ink}"/><circle cx="260" cy="98" r="3" style="fill:var(--ink)"/><path d="M180 204 V222 M204 204 V222" style="fill:none;${ink}"/>`;
+          else g += `<ellipse cx="190" cy="154" rx="70" ry="40" style="fill:var(--card);${ink}"/><circle cx="268" cy="124" r="26" style="fill:var(--card);${ink}"/><path d="M250 106 L254 78 L272 98 M278 98 L296 78 L294 112" style="fill:var(--card);${ink}"/><path d="M120 150 Q86 140 94 106" style="fill:none;${ink};stroke-width:4"/><circle cx="262" cy="120" r="3" style="fill:var(--ink)"/><path d="M160 190 V214 M220 190 V214" style="fill:none;${ink}"/>`;
+        }
+        g += `<text x="200" y="28" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="20" fill="var(--ink)">${LAB[a][st - 1]}</text>`;
+        $('#dyn').innerHTML = g;
+      };
+      const update = () => {
+        draw();
+        const a = S.an, st = eff(), stuck = S.st > maxSt();
+        const why = !S.ma ? ["Sans mâle il n'y a pas de fécondation : aucun petit ne se développe.", 'دون ذكر لا إخصاب: لا ينمو أي صغير.'] : a === 0 ? ["Fécondation externe, métamorphose : le têtard devient grenouille.", 'إخصاب خارجي وتحوّل: الشرغوف يصير ضفدعة.'] : a === 1 ? ["Fécondation interne, puis un œuf pondu : le poussin ressemble déjà à la poule.", 'إخصاب داخلي ثم بيضة مبيضة: الكتكوت يشبه الدجاجة.'] : ["Fécondation interne, le petit grandit dans la mère et naît formé.", 'إخصاب داخلي وينمو الصغير في الأم ويولد مكتملا.'];
+        $('#rd').innerHTML = `<div class="card"><small>Fécondation</small><small class="ar" dir="rtl">الإخصاب</small><b>${S.ma ? FEC[a] : 'aucune'}</b></div><div class="card"><small>Mode</small><small class="ar" dir="rtl">النمط</small><b>${DEV[a]}</b></div><div class="card" style="grid-column:1/-1"><small>${why[0]}${stuck ? ' Le développement ne va pas plus loin.' : ''}</small><small class="ar" dir="rtl">${why[1]}</small></div>`;
+        $$('.seg[data-k]').forEach(g => $$('.seg[data-k="' + g.dataset.k + '"] button').forEach(b => { const v = +b.dataset.v === S[g.dataset.k]; b.classList.toggle('on', v); b.setAttribute('aria-pressed', v); }));
+      };
+      const check = () => {
+        if (S.an === 0 && S.ma === 1 && S.st === 3) api.done('grenouille');
+        if (S.an === 1 && S.ma === 0 && S.st === 3) api.done('poule');
+        if (S.an === 2 && S.ma === 1 && S.st === 2) api.done('chat');
+      };
+      $$('.seg[data-k] button').forEach(b => b.onclick = () => { S[b.parentNode.dataset.k] = +b.dataset.v; update(); check(); });
+      const runs = [];
+      $('#note').onclick = () => { runs.push([AN[S.an], S.ma ? FEC[S.an] : 'aucune', LAB[S.an][eff() - 1]]); $('#log').innerHTML = runs.slice(-8).map(r => '<tr>' + r.map(x => `<td>${x}</td>`).join('') + '</tr>').join(''); };
+      update();
+    }
+  },
+
+  rule: {
+    blocks: [
+      { formula: "fécondation = gamète mâle + gamète femelle", text: "Il faut un mâle et une femelle : les gamètes s'unissent. Chez la grenouille la fécondation est externe (dans l'eau), chez la poule et le chat elle est interne.", ar: 'يلزم ذكر وأنثى: يتحد المشيجان. عند الضفدعة الإخصاب خارجي (في الماء) وعند الدجاجة والقط داخلي.' },
+      { formula: "ovipares : œuf pondu · vivipares : petit dans la mère", text: "Les animaux ovipares pondent des œufs où se développe le petit. Les vivipares (comme le chat) développent le petit dans le corps de la mère.", ar: 'الحيوانات البيوضة تبيض بيضا ينمو فيه الصغير. الولودة (كالقط) ينمو الصغير في جسم الأم.' },
+      { formula: "métamorphose : le jeune ne ressemble pas à l'adulte", text: "Chez la grenouille le jeune est un têtard : il se transforme en adulte. Chez la poule et le chat, le petit ressemble déjà à l'adulte.", ar: 'عند الضفدعة الصغير شرغوف يتحول إلى بالغ. عند الدجاجة والقط يشبه الصغير البالغ منذ البداية.' }
+    ],
+    seen: "Grenouille avec mâle : œufs, têtard, grenouille. Poule sans mâle : un œuf, mais pas de poussin. Chat : le petit grandit dans la mère avant de naître.",
+    audio: 'audio/svt-2ac-reproduction-animaux-regle.mp3',
+    audioText: "القاعدة هي هادي. باش يتولد حيوان خاصنا ذكر وأنثى، والأمشاج ديالهم كيتحدو، وهادي هي الإخصاب. عند الضفدعة الإخصاب كيوقع فالماء، برا الجسم. عند الدجاجة والقط كيوقع فالجسم. الحيوانات لي كتبيض كنسميوها بيوضة، والقط ولود، الصغير كيكبر فجسم الأم. والضفدعة فيها تحول: الشرغوف كيولي ضفدعة."
+  },
+
+  proof: {
+    title: 'Pourquoi la grenouille pond-elle des milliers d\'œufs ?',
+    html: `<p>Dans l'eau, les gamètes se rencontrent au hasard : beaucoup d'œufs ne sont pas fécondés. Les têtards n'ont pas de protection : beaucoup sont mangés.</p>
+      <p>Pour que quelques-uns arrivent à l'âge adulte, la grenouille pond beaucoup d'œufs. La poule et le chat protègent leurs petits : ils en ont peu.</p>`,
+    ar: 'في الماء يلتقي المشيجان بالصدفة فكثير من البيض لا يلقح، والشراغيف بلا حماية فكثير منها يؤكل. لذلك تبيض الضفدعة بيضا كثيرا. الدجاجة والقطة تحميان صغارهما فيلدان القليل.'
+  },
+
+  exercises: {
+    levels: [
+      { label: 'Niveau 1', make(R) {
+        const n = R.pick([12, 15, 20]), f = R.pick([7, 8]);
+        return { q: `Une poule pond ${n} œufs. Un coq était présent, mais seulement ${f} œufs sont fécondés.\nCombien de poussins peut-on espérer au maximum ?\nكم كتكوتا نأمل على الأكثر؟`, unit: 'poussins', ans: f, digits: 0,
+          traps: [[n, 'oeuf_sans_coq'], [n - f, 'non_feconde_compte']] }; } },
+      { label: 'Niveau 2', make(R) {
+        const n = R.pick([200, 300]), s = R.pick([40, 50]), m = R.pick([60, 80]);
+        return { q: `Une grenouille pond ${n} œufs dans la mare. ${s} œufs ne sont pas fécondés. Parmi les têtards, ${m} sont mangés par des poissons. Les autres deviennent des grenouilles.\nCombien de grenouilles obtient-on ?\nكم ضفدعة نحصل عليها؟`, unit: 'grenouilles', ans: n - s - m, digits: 0,
+          traps: [[n - m, 'oublie_non_feconde'], [n - s, 'oublie_predation']] }; } },
+      { label: 'Niveau 3', make(R) {
+        const k = R.pick([2, 3]), c = R.pick([3, 4]), p = R.pick([5, 6]);
+        return { q: `Une chatte a eu ${k} portées de ${c} chatons. Une poule a couvé ${p} œufs fécondés qui ont éclos.\nCombien de petits se sont développés dans le corps de leur mère ?\nكم صغيرا نما داخل جسم أمه؟`, unit: 'petits', ans: k * c, digits: 0,
+          traps: [[k * c + p, 'poule_vivipare'], [k, 'compte_portees']] }; } }
+    ]
+  },
+
+  check: [
+    { q: 'Chez le chat, le petit se développe :', ar: 'عند القط ينمو الصغير:',
+      options: [['dans le corps de la mère', ''], ['dans un œuf pondu', 'vivipare_oeuf'], ['dans l\'eau', 'vivipare_oeuf']] },
+    { q: 'Chez la grenouille la fécondation a lieu :', ar: 'عند الضفدعة يحدث الإخصاب:',
+      options: [["dans l'eau, hors du corps", ''], ['dans le corps de la femelle', 'fecondation_externe_interne'], ['dans le corps du mâle', 'fecondation_externe_interne']] },
+    { q: 'Pourquoi la grenouille pond-elle autant d\'œufs ?', ar: 'لماذا تبيض الضفدعة هذا العدد من البيض؟',
+      options: [["parce que beaucoup ne seront pas fécondés ou seront mangés", ''], ['parce qu\'elle protège chaque œuf dans son corps', 'beaucoup_oeufs'], ['parce qu\'elle couve tous ses œufs', 'beaucoup_oeufs']] }
+  ]
+};
+/* LESSON:END */
+</script>
+
+<script>
+/* ENGINE:BEGIN · Le concept en main · engine v1.5 · do not edit in a lesson; update it with tools/build_lesson.py sync */
+(() => {
+const L = LESSON, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nf = (x, d = 1) => Number(x).toLocaleString('fr-FR', { maximumFractionDigits: d });
+// Arabic text: keep each Latin or numeric expression left-to-right and on one line (returns HTML)
+const iso = t => { /* Latin runs go into an LTR isolate; works on escaped text, < and > included */
+  const raw = String(t).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&'); let out = '', i = 0;
+  raw.replace(/[A-Za-z0-9√(−αδπρΩ][A-Za-z0-9'/²³¹⁰-⁹⁺⁻₀-₉·=+\-−×÷√,.();°αδπρΩ∥→≈≤≥<>≠ ]*[A-Za-z0-9'²³¹⁰-⁹⁺⁻₀-₉)°αδπρΩ]/g, (m, at) => { out += esc(raw.slice(i, at)) + `<bdi dir="ltr" class="lt">${esc(m)}</bdi>`; i = at + m.length; return m; });
+  return out + esc(raw.slice(i)); };
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const R = { int: (a, b, st = 1) => a + st * Math.floor(Math.random() * ((b - a) / st + 1)), pick: a => a[Math.floor(Math.random() * a.length)], nf };
+const MIS = L.misconceptions || {};
+const STEPS = (L.meta.steps || ['Question', 'Je prédis', 'Je teste', 'La règle', 'Pourquoi', 'Entraînement', 'Je vérifie']);
+const S = { open: 1, pred: {}, check: {}, ex: {}, errs: {}, missions: new Set(), cur: null, lvl: 0 };
+const near = (x, y) => Math.abs(x - y) <= Math.max(.02 * Math.abs(y), .05);
+
+/* validation: shown to the author, caught by the flow test */
+function validate() {
+  const P = [], codeOk = c => c === '' || (MIS[c] && MIS[c].fr && MIS[c].ar);
+  ['kicker', 'title', 'titleAr'].forEach(k => { if (!L.meta || !L.meta[k]) P.push(`meta.${k} manquant`); });
+  for (const [set, name] of [[L.predict, 'predict'], [L.check, 'check']]) {
+    if (!set || !set.length) P.push(`${name} vide`);
+    (set || []).forEach((q, i) => {
+      if (!q.q || !q.ar) P.push(`${name}[${i}] : texte ou arabe manquant`);
+      const good = q.options.filter(o => o[1] === '').length; if (good !== 1) P.push(`${name}[${i}] : ${good} bonnes réponses au lieu d'une`);
+      q.options.forEach(o => { if (!codeOk(o[1])) P.push(`${name}[${i}] : code « ${o[1]} » absent de misconceptions`); });
+    });
+  }
+  const ex = L.experiment;
+  if (!ex || !ex.missions || !ex.missions.length) P.push('experiment.missions vide');
+  else (ex.required || [ex.missions[0].id]).forEach(id => { if (!ex.missions.some(m => m.id === id)) P.push(`mission requise « ${id} » inconnue`); });
+  (L.exercises && L.exercises.levels || []).forEach((lv, l) => {
+    for (let k = 0; k < 300; k++) {
+      let e; try { e = lv.make(R); } catch (err) { P.push(`niveau ${l + 1} : ${err.message}`); break; }
+      if (!e.q || !e.unit || !isFinite(e.ans)) { P.push(`niveau ${l + 1} : question, unité ou réponse invalide`); break; }
+      for (const [v, c] of e.traps || []) {
+        if (!codeOk(c) || !c) { P.push(`niveau ${l + 1} : code de piège « ${c} » inconnu`); return; }
+        if (!isFinite(v)) { P.push(`niveau ${l + 1} : piège ${c} non fini`); return; }
+        if (near(v, e.ans)) { P.push(`niveau ${l + 1} : le piège ${c} donne la bonne réponse pour « ${e.q} »`); return; }
+      }
+      const T = e.traps || [];
+      for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++)
+        if (T[i][1] !== T[j][1] && near(T[i][0], T[j][0])) { P.push(`niveau ${l + 1} : les pièges ${T[i][1]} et ${T[j][1]} donnent la même valeur pour « ${e.q} »`); return; }
+    }
+  });
+  if (!L.exercises || !L.exercises.levels || !L.exercises.levels.length) P.push('exercises.levels vide');
+  [['hook', L.hook], ['rule', L.rule]].forEach(([k, o]) => { if (o && o.audio && !/^([\w./-]+\.(mp3|ogg|m4a)|data:audio\/[\w-]+;base64,[\w+/=]+)$/.test(o.audio)) P.push(`${k}.audio : chemin invalide « ${o.audio} »`); });
+  return P;
+}
+
+/* optional Darija voice: { audio: 'audio/file.mp3', audioText: 'texte en darija' } */
+function voice(o) {
+  if (!o || !o.audio) return '';
+  return `<div class="voice"><button type="button" data-audio="${esc(o.audio)}" aria-label="Écouter l'explication en darija">▶ Écouter en darija · <span lang="ar">استمع بالدارجة</span></button>`
+    + (o.audioText ? `<details><summary>Texte de l'audio</summary><p class="ar">${iso(esc(o.audioText))}</p></details>` : '') + '</div>';
+}
+let player = null;
+function bindVoice() {
+  $$('[data-audio]').forEach(b => b.onclick = () => {
+    if (player && player.src.endsWith(b.dataset.audio) && !player.paused) { player.pause(); return; }
+    if (player) player.pause();
+    $$('[data-audio]').forEach(x => x.classList.remove('on'));
+    player = new Audio(b.dataset.audio); b.classList.add('on');
+    const box = b.parentNode, warn = msg => { b.classList.remove('on'); let w = box.querySelector('.vwarn'); if (!w) { w = document.createElement('p'); w.className = 'vwarn note'; box.appendChild(w); } w.textContent = msg; };
+    player.onended = player.onpause = () => b.classList.remove('on');
+    player.onerror = () => warn("Fichier audio introuvable : ouvre la leçon avec son dossier audio/. · الملف الصوتي غير موجود.");
+    player.play().catch(e => { if (e && e.name === 'NotAllowedError') warn('Lecture bloquée par le navigateur : touche de nouveau le bouton. · اضغط مرة أخرى.'); else b.classList.remove('on'); });
+  });
+}
+
+/* rendering */
+function qBlock(arr, prefix) { return arr.map((q, i) => `<div class="q" id="${prefix}${i}"></div>`).join(''); }
+function render() {
+  const m = L.meta, h = L.hook, x = L.experiment, r = L.rule, p = L.proof;
+  document.title = `${m.title} · Le concept en main`;
+  $('#hd').innerHTML = `<div class="num">${m.kicker}</div><h1>${m.title}</h1><p class="ar">${iso(esc(m.titleAr))}</p>`;
+  $('#ft').textContent = m.footer || '';
+  $('#main').innerHTML = `
+  <section class="moment" id="m1"><div class="num">1 · La question</div><h2>${h.title}</h2>${h.svg || ''}<p>${h.text}</p><p class="ar">${iso(esc(h.ar))}</p>${voice(h)}
+    <div class="row"><button class="b primary" data-next="2">Je fais ma prédiction</button></div></section>
+  <section class="moment" id="m2" hidden><div class="num">2 · Je prédis</div><h2>Avant toute explication, choisis</h2>
+    <p class="note">Il n'y a pas de piège : ta prédiction sert à voir ce que tu penses maintenant.</p>${qBlock(L.predict, 'p')}
+    <div class="row"><button class="b primary" data-next="3" id="next2" disabled>Je teste</button></div></section>
+  <section class="moment" id="m3" hidden><div class="num">3 · Je teste</div><h2>${x.title}</h2>${x.titleAr ? `<p class="ar">${iso(esc(x.titleAr))}</p>` : ''}<p>${x.intro || ''}</p>${x.introAr ? `<p class="ar">${iso(esc(x.introAr))}</p>` : ''}<div id="exp">${x.html}</div>
+    <h3>Mes missions <span class="ar" style="display:inline;font-size:16px">${iso('مهامي')}</span></h3><ul class="missions">${x.missions.map(mi => `<li data-m="${mi.id}">${mi.text}${mi.ar ? `<span class="ar" style="display:block">${iso(esc(mi.ar))}</span>` : ''}</li>`).join('')}</ul>
+    ${x.note ? `<p class="note">${x.note}</p>` : ''}
+    <div class="row"><button class="b primary" data-next="4" id="next3" disabled>J'ai observé, je nomme la règle</button><span class="note" id="next3n">Termine les missions marquées comme nécessaires.</span></div></section>
+  <section class="moment" id="m4" hidden><div class="num">4 · Je nomme la règle</div><h2>La règle</h2>
+    ${r.blocks.map(b => `<div class="rule"><div class="formula">${b.formula}</div><p>${b.text || ''}</p>${b.ar ? `<p class="ar">${iso(esc(b.ar))}</p>` : ''}</div>`).join('')}
+    ${voice(r)}${r.seen ? `<p><b>Ce que tu as vu :</b> ${r.seen}</p>` : ''}
+    <div class="row"><button class="b primary" data-next="5">Je comprends pourquoi</button></div></section>
+  <section class="moment" id="m5" hidden><div class="num">5 · Je comprends pourquoi</div><h2>${p.title}</h2>
+    <div class="flapw"><div class="proof" id="proof" inert aria-hidden="true">${p.html}${p.ar ? `<p class="ar">${iso(esc(p.ar))}</p>` : ''}</div><button class="flap" id="flap">Soulever le rabat</button></div>
+    <h3>Et ma prédiction ?</h3><div id="pv"></div>
+    <div class="row"><button class="b primary" data-next="6">Je m'entraîne</button></div></section>
+  <section class="moment" id="m6" hidden><div class="num">6 · Je m'entraîne</div><h2>Exercices sans fin</h2>
+    <p class="ar">${iso('كل تمرين جديد بأعداد مختلفة.')}</p>
+    <div class="seg" id="lv">${L.exercises.levels.map((lv, i) => `<button data-l="${i}" class="${i ? '' : 'on'}">${lv.label}</button>`).join('')}</div>
+    <div class="ex"><p id="exq"></p><p id="exqa" class="ar" hidden></p><div class="row"><input id="exa" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span id="exu" class="hand" style="font-size:20px"></span><button class="b" id="exc">Vérifier</button><button class="b" id="exn">Nouvel exercice</button></div><div class="fb" id="exf" aria-live="polite"></div></div>
+    <p class="note" id="exs"></p>
+    <div class="row"><button class="b primary" data-next="7">Je vérifie ce que j'ai compris</button></div></section>
+  <section class="moment" id="m7" hidden><div class="num">7 · Je vérifie</div><h2>Pour finir</h2>${qBlock(L.check, 'c')}
+    <div id="rep" hidden><h3>Mon bilan</h3><div class="report"><div class="card"><small>Prédictions justes</small><b id="r1"></b></div><div class="card"><small>Vérifications justes</small><b id="r2"></b></div><div class="card"><small>Exercices du premier coup</small><b id="r3"></b></div></div>
+    <div id="r4"></div>
+    <div class="row"><label for="cls" style="font-weight:400">Ma classe</label><select id="cls"><option value="">non indiquée</option>${[...new Set((m.classes || []).map(c => String(c).replace(/-\d+$/, '')))].map(c => `<option>${esc(c)}</option>`).join('')}</select><button class="b" id="copy">Copier le bilan</button><span class="note" id="cpn"></span></div>
+    <p class="note">Le bilan ne contient aucun nom. Il reste sur cet appareil.</p></div></section>`;
+}
+
+/* steps */
+function steps() {
+  $('#steps').innerHTML = STEPS.map((n, i) => `<button data-s="${i + 1}" class="${i + 1 < S.open ? 'done' : ''} ${i + 1 === S.open ? 'cur' : ''}" ${i + 1 > S.open ? 'disabled' : ''}>${i + 1} · ${n}</button>`).join('');
+  $$('#steps button').forEach(b => b.onclick = () => $('#m' + b.dataset.s).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }));
+}
+/* figures: a label that would be drawn under 12 px on screen is enlarged to 12 px (at most x1.3, so it keeps its place) */
+function legible() {
+  const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+  $$('svg text').forEach(t => {
+    const m = t.getScreenCTM && t.getScreenCTM(); if (!m) return;
+    const sc = Math.hypot(m.a, m.b) * z; if (!sc) return;
+    if (!t.dataset.fs0) t.dataset.fs0 = parseFloat(getComputedStyle(t).fontSize) || 0;
+    const b = +t.dataset.fs0; if (!b) return;
+    const want = b * sc < 12 ? Math.min(b * 1.3, 12 / sc) : b;
+    t.style.fontSize = want === b ? '' : want.toFixed(2) + 'px';
+  });
+}
+addEventListener('resize', legible);
+function openStep(n) {
+  if (n > S.open) S.open = n;
+  for (let i = 1; i <= S.open; i++) $('#m' + i).hidden = false;
+  steps(); if (n === 5) verdicts(); if (n === 6 && !S.cur) newEx(); legible();
+  $('#m' + n).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}
+
+/* questions */
+function question(q, el, store, key, onDone) {
+  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
+  el.querySelectorAll('button').forEach(b => b.onclick = () => {
+    if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+    store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+  });
+}
+function verdicts() {
+  $('#pv').innerHTML = L.predict.map((q, k) => {
+    const a = S.pred[k]; if (!a) return ''; const right = q.options.find(o => o[1] === '')[0];
+    return `<div class="verdict ${a.ok ? 'ok' : 'no'}"><b>${a.ok ? 'Prédiction juste' : 'Prédiction à corriger'} :</b> tu avais choisi « ${q.options[a.i][0]} », la réponse est « ${right} ».${a.ok ? '' : ' ' + MIS[a.code].fr + `<div class="ar">${iso(esc(MIS[a.code].ar))}</div>`}</div>`;
+  }).join('');
+}
+
+/* experiment */
+function done(id) {
+  if (S.missions.has(id)) return; S.missions.add(id);
+  const li = $(`.missions li[data-m="${id}"]`); if (li) li.classList.add('ok');
+  const req = L.experiment.required || [L.experiment.missions[0].id], ok = req.every(r => S.missions.has(r));
+  $('#next3').disabled = !ok;
+  $('#next3n').textContent = !ok ? 'Termine les missions marquées comme nécessaires.' : S.missions.size === L.experiment.missions.length ? 'Toutes les missions sont faites.' : 'Tu peux continuer, ou finir les autres missions.';
+}
+
+/* exercises */
+function newEx() {
+  const lv = L.exercises.levels[S.lvl]; S.cur = lv.make(R);
+  $('#exq').textContent = S.cur.q; $('#exqa').hidden = !S.cur.ar; $('#exqa').innerHTML = S.cur.ar ? iso(esc(S.cur.ar)) : ''; $('#exu').textContent = S.cur.unit; $('#exa').value = ''; $('#exf').textContent = ''; $('#exf').className = 'fb'; $('#exc').disabled = false;
+}
+function checkEx() {
+  const x = parseFloat($('#exa').value.replace(/[\s ]/g, '').replace(',', '.')), c = S.cur;
+  if (!isFinite(x)) { $('#exf').textContent = 'Écris un nombre.'; $('#exf').className = 'fb no'; return; }
+  // st = [solved, tries, solved on the first try, exercises tried]: only first tries count as unassisted,
+  // because a wrong try shows the misconception message, which is help
+  const st = S.ex[S.lvl] || (S.ex[S.lvl] = [0, 0, 0, 0]); st[1]++; c.att = (c.att || 0) + 1; if (c.att === 1) st[3]++;
+  if (near(x, c.ans)) { st[0]++; if (c.att === 1) st[2]++; $('#exf').textContent = `Juste : ${nf(c.ans, c.digits ?? 2)} ${c.unit}.`; $('#exf').className = 'fb ok'; $('#exc').disabled = true; }
+  else {
+    const t = (c.traps || []).find(tp => near(x, tp[0]));
+    if (t) { S.errs[t[1]] = (S.errs[t[1]] || 0) + 1; $('#exf').innerHTML = MIS[t[1]].fr + `<div class="ar">${iso(esc(MIS[t[1]].ar))}</div>`; }
+    else $('#exf').textContent = 'Pas encore. Reprends le calcul étape par étape.';
+    $('#exf').className = 'fb no';
+  }
+  $('#exs').textContent = L.exercises.levels.map((lv, l) => { const s = S.ex[l] || [0, 0, 0, 0]; return `${lv.label} : ${s[2]} du premier coup sur ${s[3]}`; }).join(' · ');
+}
+
+/* report */
+function report() {
+  const p = L.predict.filter((q, k) => S.pred[k] && S.pred[k].ok).length, c = L.check.filter((q, k) => S.check[k].ok).length;
+  const sum = i => Object.values(S.ex).reduce((s, v) => s + v[i], 0), ok = sum(0), first = sum(2), tried = sum(3);
+  $('#r1').textContent = `${p} / ${L.predict.length}`; $('#r2').textContent = `${c} / ${L.check.length}`; $('#r3').textContent = `${first} / ${tried}`;
+  const codes = {}; [...Object.values(S.pred), ...Object.values(S.check)].forEach(a => { if (a.code) codes[a.code] = (codes[a.code] || 0) + 1; });
+  Object.entries(S.errs).forEach(([k, n]) => codes[k] = (codes[k] || 0) + n);
+  const list = Object.entries(codes).sort((a, b) => b[1] - a[1]);
+  const pr = p / L.predict.length, cr = c / L.check.length;
+  $('#r4').innerHTML = `<div class="verdict ${cr === 1 ? 'ok' : 'no'}">${cr > pr ? 'Tu as progressé depuis ta prédiction.' : cr === 1 ? "Tu avais déjà la bonne idée, et tu l'as confirmée." : 'Reviens au moment « Je teste » et refais les missions.'}</div>`
+    + (ok > first ? `<p class="note">${ok - first} exercice${ok - first > 1 ? 's' : ''} réussi${ok - first > 1 ? 's' : ''} après une aide : ils ne comptent pas dans « du premier coup ».</p>` : '')
+    + (list.length ? `<p><b>À retravailler :</b></p><ul>${list.map(([k, n]) => `<li>${MIS[k].fr} <span class="note">(${n} fois)</span></li>`).join('')}</ul>` : '<p>Aucune erreur type repérée.</p>');
+  S.summary = { p, c, ex: `${first}/${tried}`, exAfterHelp: ok - first, errs: list };
+  $('#rep').hidden = false; $('#rep').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}
+
+/* start */
+render(); steps(); bindVoice(); legible();
+$$('#main [data-next]').forEach(b => b.addEventListener('click', () => openStep(+b.dataset.next)));
+L.predict.forEach((q, k) => question(q, $('#p' + k), S.pred, k, () => { $('#next2').disabled = L.predict.some((x, j) => !S.pred[j]); }));
+L.check.forEach((q, k) => question(q, $('#c' + k), S.check, k, () => { if (L.check.every((x, j) => S.check[j])) report(); }));
+$('#flap').onclick = () => { $('#flap').classList.add('open'); $('#proof').inert = false; $('#proof').removeAttribute('aria-hidden'); };
+$('#exc').onclick = checkEx; $('#exn').onclick = newEx;
+$('#exa').addEventListener('keydown', e => { if (e.key === 'Enter') checkEx(); });
+$$('#lv button').forEach(b => b.onclick = () => { S.lvl = +b.dataset.l; $$('#lv button').forEach(x => x.classList.toggle('on', x === b)); newEx(); });
+$('#copy').onclick = async () => {
+  const s = S.summary, t = `${L.meta.short || L.meta.title} · classe ${$('#cls').value || 'non indiquée'} · prédictions ${s.p}/${L.predict.length} · vérification ${s.c}/${L.check.length} · exercices du premier coup ${s.ex}, après aide ${s.exAfterHelp} · erreurs ${s.errs.map(([k, n]) => k + '×' + n).join(', ') || 'aucune'}`;
+  try { await navigator.clipboard.writeText(t); $('#cpn').textContent = 'Copié.'; } catch (e) { $('#cpn').textContent = t; }
+};
+L.experiment.mount($('#exp'), { done, nf, iso, reduce });
+{ /* pin the figure, and the readout right under it, while the controls scroll */
+  const ex = $('#exp'), fig = [...ex.children].find(e => e.matches('svg,canvas,.fscene-host'));
+  /* only an experiment built around ONE figure pins it; with two figures, each would hide the other */
+  const bigs = [...ex.querySelectorAll('svg,canvas')].filter(e => { if (e.tagName === 'CANVAS') return true; const v = (e.getAttribute('viewBox') || '').split(/[ ,]+/).map(Number); return v.length === 4 && v[2] >= 200 && v[3] >= 100; });
+  if (fig && bigs.length === 1) {
+    const w = document.createElement('div'); w.className = 'stick';
+    ex.insertBefore(w, fig); w.appendChild(fig);
+    const r = w.nextElementSibling; if (r && r.matches('.readout')) {
+      w.appendChild(r);
+      /* the moment is hidden at mount, so measure when it first shows: a tall readout would swallow the screen, so it scrolls instead */
+      const ro = new ResizeObserver(() => { const h = r.getBoundingClientRect().height; if (!h) return; ro.disconnect(); if (h > 130) ex.insertBefore(r, w.nextSibling); });
+      ro.observe(r);
+    }
+  }
+}
+/* French punctuation never starts a line: the space before ? ! : ; » and after « does not break */
+const tie = n => {
+  const w = n.nodeType === 3 ? null : document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+  for (let t = w ? w.nextNode() : n; t; t = w && w.nextNode()) {
+    if (t.parentNode && /^(SCRIPT|STYLE|TEXTAREA)$/.test(t.parentNode.nodeName)) continue;
+    const s = t.data.replace(/ (?=[?!:;»])/g, ' ').replace(/« /g, '« ');
+    if (s !== t.data) t.data = s;
+  }
+};
+tie(document.body);
+new MutationObserver(ms => ms.forEach(m => m.type === 'characterData' ? tie(m.target) : m.addedNodes.forEach(tie)))
+  .observe(document.body, { subtree: true, childList: true, characterData: true });
+const problems = validate(), testMode = /[?&]test\b/.test(location.search);
+if (problems.length) { console.error('Leçon invalide :\n' + problems.join('\n')); $('#main').insertAdjacentHTML('afterbegin', `<div id="problems"><b>À corriger avant publication :</b><ul>${problems.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`); }
+if (testMode) window.__fikra = { S, L, done, openStep, problems, newEx };
+})();
+/* ENGINE:END */
+</script>
+</body>
+</html>
