@@ -15,7 +15,7 @@ Keep this order; on a phone the pupil must see the scene first, without scrollin
 2. **Small title.**
 3. **One surprising sentence**, large, FR then AR. It is the hook: a number or a contradiction the pupil did not expect («Ta chambre contient environ 60 kg d'air»). Compute every number; a wrong one destroys trust. A calm description of the situation is not a hook.
 4. Two or three lines of context.
-5. **« Ton estimation · تخمينك »** (never « رهان » / « pari » : owner's rule), then a sharp question with 2 or 3 options.
+5. **« Ton estimation · تقديرك »** (never « رهان » / « pari » : owner's rule), then a sharp question with 2 or 3 options.
 6. After the click, the **same scene** shows why (second state), with a short FR + AR caption. Before the click nothing in the picture gives the answer away. Do not print « juste / faux » here: it is a bet, the lesson settles it.
 
 Then short sessions: manipulate (a live model computed from the equations) **before** the text cards, words FR/AR, mini-quiz with an explanation for every right answer, summary with a small moving model.
