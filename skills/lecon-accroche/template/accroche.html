@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Accroche : la poussée dans l’air</title>
+<style>
+:root{--bg:#f6f7fb;--ink:#14213d;--soft:#5b6478;--card:#fff;--a:#e8590c;--b:#1c6dd0}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--ink:#eef1f8;--soft:#a9b1c4;--card:#19202f;--a:#ff8a4c;--b:#6fb0ff}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:12px}
+figure{margin:0;background:var(--card);border-radius:14px;overflow:hidden}
+.scn{display:block;width:100%;height:auto}
+figcaption{padding:0 12px}figcaption:not(:empty){padding:8px 12px 12px}
+h1{font-size:15px;color:var(--soft);margin:14px 0 4px}
+.tease{font-size:22px;font-weight:700;margin:6px 0 0}
+.ar{direction:rtl;text-align:right}
+button{display:block;width:100%;min-height:48px;margin:8px 0;border:2px solid var(--soft);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+button[aria-pressed=true]{border-color:var(--b);border-width:3px}
+.ink{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.ball{fill:var(--a);stroke:var(--ink);stroke-width:2}
+.air{fill:var(--b)}
+.beam{transform-origin:180px 70px;transition:transform .7s ease-in-out}.scn.rev .beam{transform:rotate(-6deg)}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.scn-rev{opacity:0;transition:opacity .4s}.scn.rev .scn-rev{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<figure><svg class="scn" viewBox="0 0 360 220" role="img" aria-label="Deux ballons identiques sur une balance à deux bras">
+<path class="ink" d="M180 210V70M130 210H230"/>
+<g class="beam"><path class="ink" d="M70 70H290M70 70V130M290 70V130"/>
+<g class="bob"><circle class="ball" cx="70" cy="155" r="28"/><g class="scn-rev"><circle class="air" cx="60" cy="148" r="5"/><circle class="air" cx="78" cy="162" r="5"/><circle class="air" cx="72" cy="142" r="5"/></g></g>
+<g class="bob" style="animation-delay:-1.2s"><circle class="ball" cx="290" cy="155" r="28"/></g>
+</g>
+</svg><figcaption id="cap" aria-live="polite"></figcaption></figure>
+<h1>L’air a-t-il une masse ?</h1>
+<p class="tease">L’air est invisible. Pourtant, une chambre en contient des dizaines de kilogrammes.</p>
+<p class="tease ar" dir="rtl" lang="ar">الهواء لا يُرى. ومع ذلك تحتوي الغرفة على عشرات الكيلوغرامات منه.</p>
+<p><strong>Ton pari</strong> · <span lang="ar">رهانك</span> : on gonfle davantage le ballon de gauche. Il devient…</p>
+<button type="button" class="opt">plus lourd · أثقل</button>
+<button type="button" class="opt">plus léger · أخف</button>
+<button type="button" class="opt">pareil · نفس الكتلة</button>
+</main>
+<script>
+document.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelector('.scn').classList.add('rev');
+  document.querySelector('#cap').innerHTML = 'On a ajouté de l’air, et l’air a une masse : environ 1,2 g par litre dans les conditions ordinaires.<div class="ar" dir="rtl" lang="ar">أضفنا هواءً، وللهواء كتلة: حوالي <bdi dir="ltr">1,2 g</bdi> في اللتر في الظروف العادية.</div>';
+}));
+</script></body></html>
