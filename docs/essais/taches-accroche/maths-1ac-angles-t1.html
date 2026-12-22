@@ -888,7 +888,7 @@ document.getElementById('foot').textContent = TASK.meta.footer;
 /* Prototype : accroche en tête d'une tâche explicite (méthode skills/lecon-accroche). Ajouté après le moteur, sans le modifier. */
 (() => {
 const served = /^https?:$/.test(location.protocol);
-// la fenêtre de session ne coupe plus le début : elle est proposée à « Je vérifie »
+// la fenêtre de session ne coupe plus le début : elle est proposée au premier exercice, avant toute réponse notée
 let hadSkip = false;
 try { hadSkip = sessionStorage.getItem('lab_skip') === '1'; sessionStorage.setItem('lab_skip', '1'); } catch (_) {}
 const $ = s => document.querySelector(s);
@@ -941,9 +941,9 @@ window.score = (id, ok, code, assisted) => { const first = !(id in S.first); bas
   paint(row >= 3 ? `${row} d’affilée · ${Math.min(180, Math.round(good() * 180 / GOAL))}°` : '');
   meter.classList.remove('pop'); void meter.offsetWidth; if (ok && !assisted) meter.classList.add('pop'); };
 paint();
-// session : proposée quand l'élève arrive à « Je vérifie »
+// session : proposée quand l'élève arrive à « Je me prépare »
 if (served) {
-  const target = $('#s-verifie'); let asked = hadSkip;
+  const target = $('#s-prep'); let asked = hadSkip;
   if (target) new IntersectionObserver((es, o) => { if (asked || !es[0].isIntersecting || !(window.Lab && Lab.openStart)) return;
     asked = true; o.disconnect(); if (!(Lab.Session && Lab.Session.cur())) Lab.openStart(); }, { rootMargin: '0px 0px -40% 0px' }).observe(target);
   addEventListener('load', () => setTimeout(() => { try { if (!hadSkip) sessionStorage.removeItem('lab_skip'); } catch (_) {} }, 1500));
