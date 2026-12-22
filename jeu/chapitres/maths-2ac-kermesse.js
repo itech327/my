@@ -21,25 +21,25 @@ window.BAB_CHAPTER = {
    for(var k=1;k<4;k++){var n=[];lv[k-1].forEach(function(x){var w=k===1?80:k===2?26:8.6;[-w,0,w].forEach(function(d){n.push(x+d)})});lv.push(n)}
    for(var k=1;k<4;k++)lv[k].forEach(function(x,i){var px=lv[k-1][Math.floor(i/3)];o+='<line x1="'+px+'" y1="'+(18+(k-1)*38)+'" x2="'+x+'" y2="'+(18+k*38)+'" stroke="#aaa3bf" stroke-opacity=".35"/>'});
    lv.forEach(function(r,k){r.forEach(function(x){o+='<circle cx="'+x+'" cy="'+(18+k*38)+'" r="'+(k<3?6:3.2)+'" fill="'+cols[k]+'"/>'})});return o})()+
-  T(290,22,'1','#ffcf5c',11,1)+T(290,60,'3','#6ccdb6',11,1)+T(290,98,'9','#9b92dc',11,1)+T(290,136,'27','#e371cb',11,1)+T(160,156,'4e tour : ?','#f27b60',12,1)+'</svg>',
+  T(290,22,'1','#ffcf5c',11,1)+T(290,60,'3','#6ccdb6',11,1)+T(290,98,'9','#9b92dc',11,1)+T(290,136,'27','#e371cb',11,1)+'<g class="scn-pre a-pulse">'+T(160,156,'4e tour : ?','#f27b60',12,1)+'</g>'+'<g class="scn-rev">'+T(160,156,'4e tour : 3⁴ = 81','#ffcf5c',12,1)+'</g>'+'</svg>',
  stand:'<svg class="illu" '+W+'>'+
   '<rect x="60" y="40" width="200" height="70" fill="#6ccdb6" fill-opacity=".25" stroke="#6ccdb6" stroke-width="2"/>'+
-  '<line x1="200" y1="40" x2="200" y2="110" stroke="#6ccdb6" stroke-dasharray="4 4"/>'+
+  '<line class="a-flow" x1="200" y1="40" x2="200" y2="110" stroke="#6ccdb6"/>'+
   T(130,80,'x','#f2eff9',16,1)+T(230,80,'3','#f2eff9',16,1)+
   '<path d="M60 124 H260" stroke="#ffcf5c" stroke-width="1.5"/>'+T(160,140,'x + 3 (m)','#ffcf5c',12,1)+
-  '<path d="M48 40 V110" stroke="#ffcf5c" stroke-width="1.5"/>'+T(34,80,'4 m','#ffcf5c',12,1)+T(160,28,'aire du stand ?','#f27b60',12,1)+'</svg>',
+  '<path d="M48 40 V110" stroke="#ffcf5c" stroke-width="1.5"/>'+T(34,80,'4 m','#ffcf5c',12,1)+'<g class="scn-pre">'+T(160,28,'aire du stand ?','#f27b60',12,1)+'</g>'+'<g class="scn-rev">'+'<rect x="200" y="40" width="60" height="70" fill="#ffcf5c" fill-opacity=".35"/>'+T(230,100,'4 × 3 = 12','#ffcf5c',10,1)+T(160,28,'4x + 12, pas 4x + 3','#ffcf5c',12,1)+'</g>'+'</svg>',
  tickets:'<svg class="illu" '+W+'>'+
   [0,1,2,3].map(function(i){return '<rect x="'+(24+i*14)+'" y="'+(44+i*10)+'" width="70" height="36" rx="5" fill="#ffcf5c" fill-opacity="'+(.35+i*.15)+'" stroke="#ffcf5c"/>'}).join('')+
   T(101,97,'5 DH','#1e1a2b',13,1)+
   '<rect x="200" y="56" width="96" height="50" rx="8" fill="#9b92dc" fill-opacity=".55"/><circle cx="222" cy="110" r="8" fill="#2f2942" stroke="#aaa3bf"/><circle cx="276" cy="110" r="8" fill="#2f2942" stroke="#aaa3bf"/>'+
-  T(248,86,'bus : 400 DH','#f2eff9',12,1)+T(100,30,'caisse : 120 DH','#6ccdb6',12,1)+T(160,150,'combien de tickets ?','#f27b60',12,1)+'</svg>',
+  T(248,86,'bus : 400 DH','#f2eff9',12,1)+T(100,30,'caisse : 120 DH','#6ccdb6',12,1)+'<g class="scn-pre a-pulse">'+T(160,150,'combien de tickets ?','#f27b60',12,1)+'</g>'+'<g class="scn-rev">'+T(160,150,'5x + 120 = 400 : 56 tickets','#ffcf5c',12,1)+'</g>'+'</svg>',
  defi:'<svg class="illu" '+W+'>'+
   '<rect x="70" y="16" width="180" height="128" rx="6" fill="#f2eff9" fill-opacity=".08" stroke="#aaa3bf"/>'+
   T(160,38,'Défi du semestre','#ffcf5c',13,1)+
   T(160,68,'1) 2⁵ = ?','#f2eff9',13,1)+T(160,94,'2) 4(x + 3) = ?','#f2eff9',13,1)+T(160,120,'3) 4(x + 3) = 2⁵','#f27b60',13,1)+'</svg>'
 }; })(),
   doors: [
-{id:'maths-2ac-puissances',title:'Les puissances',ar:'القوى',ill:'message',
+{bet:{"q": "Au 4e tour, le message touche :", "qAr": "في الدور الرابع تصل الرسالة إلى:", "o": [["12 personnes (3 × 4)", "12 شخصا (3 × 4)"], ["81 personnes (3⁴)", "81 شخصا (3⁴)"]], "cap": "À chaque tour, × 3 : 3, 9, 27, 81.", "capAr": "في كل دور × 3: 3، 9، 27، 81."},id:'maths-2ac-puissances',title:'Les puissances',ar:'القوى',ill:'message',
  hook:'Pour annoncer la kermesse, Rim envoie le message à 3 amis. Chacun l’envoie à 3 autres, et ainsi de suite. Au 4e tour, combien de nouvelles personnes reçoivent le message ? Rim dit : « 3 × 4 = 12. » A-t-elle raison ?',
  hookAr:'لتعلن عن الحفل الخيري ترسل ريم الرسالة إلى 3 أصدقاء. كل واحد يرسلها إلى 3 آخرين، وهكذا. في الدور الرابع، كم شخصا جديدا يتلقى الرسالة؟ تقول ريم: «3 × 4 = 12». هل هي محقة؟',
  frags:[
@@ -55,7 +55,7 @@ window.BAB_CHAPTER = {
  revealAr:'لا. في كل دور يُضرب العدد في 3: 3 ثم 9 ثم 27 ثم 81. في الدور الرابع يتلقى الرسالة 3⁴ = 3 × 3 × 3 × 3 = 81 شخصا، لا 12.',
  cliff:'La classe tient un stand rectangulaire : 4 m de large, et x + 3 mètres de long. Rim écrit l’aire : 4(x + 3) = 4x + 3. Est-ce juste ?',
  cliffAr:'يقيم القسم رواقا مستطيلا: عرضه 4 m وطوله x + 3 متر. تكتب ريم المساحة: 4(x + 3) = 4x + 3. هل هذا صحيح؟'},
-{id:'maths-2ac-calcul-litteral',title:'Le calcul littéral',ar:'الحساب الحرفي',ill:'stand',
+{bet:{"q": "L’aire 4(x + 3) est égale à :", "qAr": "المساحة 4(x + 3) تساوي:", "o": [["4x + 3", "4x + 3"], ["4x + 12", "4x + 12"]], "cap": "Le 4 multiplie aussi le 3 : la bande jaune vaut 12 m².", "capAr": "العدد 4 يضرب 3 أيضا: الشريط الأصفر 12 m²."},id:'maths-2ac-calcul-litteral',title:'Le calcul littéral',ar:'الحساب الحرفي',ill:'stand',
  key:{q:'Au 4e tour, le message atteint :',o:['81 personnes','12 personnes','64 personnes'],a:0,h:'3⁴.'},
  hook:'Le stand de la classe est un rectangle de 4 m de large et de x + 3 mètres de long. Rim écrit son aire : 4(x + 3) = 4x + 3. Avec x = 5, quelle est la vraie aire du stand ?',
  hookAr:'رواق القسم مستطيل عرضه 4 m وطوله x + 3 متر. تكتب ريم مساحته: 4(x + 3) = 4x + 3. مع x = 5، ما المساحة الحقيقية للرواق؟',
@@ -72,7 +72,7 @@ window.BAB_CHAPTER = {
  revealAr:'لا: العدد 4 يضرب كلا الحدين. 4(x + 3) = 4x + 12. مع x = 5: 4 × 5 + 12 = 32 m²، مثل 4 × 8 = 32. صيغة ريم تعطي 23 m²، وهذا خطأ.',
  cliff:'La caisse de la classe contient déjà 120 DH. Le bus de la sortie coûte 400 DH, et un ticket de kermesse se vend 5 DH. Combien de tickets faut-il vendre ?',
  cliffAr:'صندوق القسم فيه مسبقا 120 DH. حافلة الرحلة تكلف 400 DH، وتذكرة الحفل تباع بـ 5 DH. كم تذكرة يجب بيعها؟'},
-{id:'maths-2ac-equations',title:'Les équations',ar:'المعادلات',ill:'tickets',
+{bet:{"q": "Pour payer le bus, il faut vendre :", "qAr": "لأداء ثمن الحافلة يجب بيع:", "o": [["80 tickets (400 ÷ 5)", "80 تذكرة (400 ÷ 5)"], ["56 tickets", "56 تذكرة"]], "cap": "La caisse a déjà 120 DH : 5x = 280, donc x = 56.", "capAr": "في الصندوق 120 DH: 5x = 280، إذن x = 56."},id:'maths-2ac-equations',title:'Les équations',ar:'المعادلات',ill:'tickets',
  key:{q:'Pour x = 5, l’aire 4(x + 3) vaut :',o:['32 m²','23 m²','20 m²'],a:0,h:'4 × 8.'},
  hook:'La caisse de la classe contient déjà 120 DH. Le bus de la sortie coûte 400 DH, et chaque ticket de la kermesse se vend 5 DH. Combien de tickets faut-il vendre, exactement, pour payer le bus ?',
  hookAr:'صندوق القسم فيه مسبقا 120 DH. حافلة الرحلة تكلف 400 DH، وكل تذكرة للحفل تباع بـ 5 DH. كم تذكرة يجب بيعها بالضبط لأداء ثمن الحافلة؟',

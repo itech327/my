@@ -21,22 +21,22 @@ window.BAB_CHAPTER = {
  oranges:'<svg class="illu" '+W+'>'+bag(70,60,70,'#ffcf5c')+bag(190,60,60,'#f27b60')+
   [[86,72],[104,66],[120,76],[94,88]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="#ffcf5c"/>'}).join('')+
   [[206,82],[224,78],[240,86]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="#f27b60"/>'}).join('')+
-  T(100,150,'2,5 kg','#ffcf5c',13,1)+T(220,150,'2,15 kg','#f27b60',13,1)+T(160,30,'le plus lourd ?','#aaa3bf',12,1)+'</svg>',
+  T(100,150,'2,5 kg','#ffcf5c',13,1)+T(220,150,'2,15 kg','#f27b60',13,1)+'<g class="scn-pre a-pulse">'+T(160,30,'le plus lourd ?','#aaa3bf',12,1)+'</g>'+'<g class="scn-rev">'+T(160,30,'2,50 > 2,15 : de 0,35 kg','#ffcf5c',12,1)+'</g>'+'</svg>',
  pasteque:'<svg class="illu" '+W+'>'+(function(){var o='',cx=100,cy=80,r=56;for(var i=0;i<12;i++){var a0=i*Math.PI/6-Math.PI/2,a1=a0+Math.PI/6;
    o+='<path d="M'+cx+' '+cy+' L'+(cx+r*Math.cos(a0)).toFixed(1)+' '+(cy+r*Math.sin(a0)).toFixed(1)+' A'+r+' '+r+' 0 0 1 '+(cx+r*Math.cos(a1)).toFixed(1)+' '+(cy+r*Math.sin(a1)).toFixed(1)+' Z" fill="'+(i<9?'#f27b60':'#2f2942')+'" stroke="#6ccdb6" stroke-width="2"/>'}return o})()+
   T(100,152,'9 parts vendues sur 12','#f27b60',11,1)+
   [0,1,2,3].map(function(i){return '<rect x="'+(196+i*24)+'" y="60" width="20" height="40" rx="3" fill="'+(i<3?'#e371cb':'#2f2942')+'" stroke="#e371cb"/>'}).join('')+
-  T(240,124,'dattes : 3 boîtes','#e371cb',11,1)+T(240,140,'vendues sur 4','#e371cb',11,1)+T(240,40,'qui a vendu plus ?','#aaa3bf',11,1)+'</svg>',
+  T(240,124,'dattes : 3 boîtes','#e371cb',11,1)+T(240,140,'vendues sur 4','#e371cb',11,1)+'<g class="scn-pre a-pulse">'+T(240,40,'qui a vendu plus ?','#aaa3bf',11,1)+'</g>'+'<g class="scn-rev">'+T(240,40,'9/12 = 3/4 : pareil !','#ffcf5c',12,1)+'</g>'+'</svg>',
  parasol:'<svg class="illu" '+W+'>'+(function(){var o='',cx=120,cy=80,r=62;for(var i=0;i<6;i++){var a0=i*Math.PI/3-Math.PI/2,a1=a0+Math.PI/3;
-   o+='<path d="M'+cx+' '+cy+' L'+(cx+r*Math.cos(a0)).toFixed(1)+' '+(cy+r*Math.sin(a0)).toFixed(1)+' A'+r+' '+r+' 0 0 1 '+(cx+r*Math.cos(a1)).toFixed(1)+' '+(cy+r*Math.sin(a1)).toFixed(1)+' Z" fill="'+(i%2?'#ffcf5c':'#9b92dc')+'" fill-opacity=".7" stroke="#1e1a2b" stroke-width="2"/>'}return o})()+
-  '<circle cx="120" cy="80" r="4" fill="#1e1a2b"/>'+T(250,60,'6 parts égales','#aaa3bf',12,1)+T(250,90,'angle d’une part ?','#f27b60',12,1)+'</svg>',
+   o+='<path class="'+(i===0?'a-pulse':'')+'" d="M'+cx+' '+cy+' L'+(cx+r*Math.cos(a0)).toFixed(1)+' '+(cy+r*Math.sin(a0)).toFixed(1)+' A'+r+' '+r+' 0 0 1 '+(cx+r*Math.cos(a1)).toFixed(1)+' '+(cy+r*Math.sin(a1)).toFixed(1)+' Z" fill="'+(i%2?'#ffcf5c':'#9b92dc')+'" fill-opacity=".7" stroke="#1e1a2b" stroke-width="2"/>'}return o})()+
+  '<circle cx="120" cy="80" r="4" fill="#1e1a2b"/>'+T(250,60,'6 parts égales','#aaa3bf',12,1)+'<g class="scn-pre">'+T(250,90,'angle d’une part ?','#f27b60',12,1)+'</g>'+'<g class="scn-rev">'+T(250,90,'360 ÷ 6 = 60° : aigu','#ffcf5c',12,1)+'</g>'+'</svg>',
  defi:'<svg class="illu" '+W+'>'+
   '<rect x="60" y="14" width="200" height="132" rx="6" fill="#f2eff9" fill-opacity=".08" stroke="#aaa3bf"/>'+
   T(160,36,'Défi du semestre','#ffcf5c',13,1)+
   T(160,66,'1) 0,8 ou 0,75 ?','#f2eff9',13,1)+T(160,92,'2) 3/5 = ?/20','#f2eff9',13,1)+T(160,118,'3) 3 parts sur 10 : ?°','#f27b60',13,1)+'</svg>'
 }; })(),
   doors: [
-{id:'maths-1ac-nombres-decimaux',title:'Les nombres décimaux',ar:'الأعداد العشرية',ill:'oranges',
+{bet:{"q": "Le sac le plus lourd est :", "qAr": "الكيس الأثقل هو:", "o": [["celui de 2,15 kg", "كيس 2,15 kg"], ["celui de 2,5 kg", "كيس 2,5 kg"]], "cap": "2,5 = 2,50 : 5 dixièmes contre 1 dixième.", "capAr": "2,5 = 2,50: 5 أعشار مقابل عشر واحد."},id:'maths-1ac-nombres-decimaux',title:'Les nombres décimaux',ar:'الأعداد العشرية',ill:'oranges',
  hook:'Au souk, la mère de Yassir achète deux sacs d’oranges : l’un pèse 2,5 kg, l’autre 2,15 kg. Yassir dit : « Le deuxième est plus lourd, parce que 15 est plus grand que 5. » A-t-il raison ?',
  hookAr:'في السوق تشتري أم ياسر كيسين من البرتقال: الأول يزن 2,5 kg والثاني 2,15 kg. يقول ياسر: «الثاني أثقل، لأن 15 أكبر من 5». هل هو محق؟',
  frags:[
@@ -52,7 +52,7 @@ window.BAB_CHAPTER = {
  revealAr:'لا. 2,5 = 2,50. الجزآن الصحيحان متساويان (2)، فنقارن الأعشار: 5 أعشار مقابل عُشر واحد. كيس 2,5 kg هو الأثقل، بفارق 0,35 kg.',
  cliff:'Plus loin, le marchand de pastèques a vendu 9 tranches sur 12. Le marchand de dattes a vendu 3 boîtes sur 4. Lequel a vendu la plus grande part de son stock ?',
  cliffAr:'أبعد قليلا، باع بائع الدلاح 9 شرائح من 12. وباع بائع التمر 3 علب من 4. أيهما باع الجزء الأكبر من سلعته؟'},
-{id:'maths-1ac-fractions-egales',title:'Les fractions égales',ar:'الكسور المتساوية',ill:'pasteque',
+{bet:{"q": "La plus grande part de son stock a été vendue par :", "qAr": "الجزء الأكبر من السلعة باعه:", "o": [["le marchand de pastèques", "بائع الدلاح"], ["le marchand de dattes", "بائع التمر"], ["les deux, pareil", "الاثنان بالتساوي"]], "cap": "9/12 = 3/4 : les deux ont vendu les trois quarts.", "capAr": "9/12 = 3/4: كل واحد باع ثلاثة أرباع."},id:'maths-1ac-fractions-egales',title:'Les fractions égales',ar:'الكسور المتساوية',ill:'pasteque',
  key:{q:'2,5 kg − 2,15 kg =',o:['0,35 kg','0,1 kg','0,65 kg'],a:0,h:'2,50 − 2,15.'},
  hook:'Le marchand de pastèques a coupé une pastèque en 12 tranches égales et en a vendu 9. Le marchand de dattes a vendu 3 boîtes sur 4. Chacun dit avoir vendu la plus grande part de son stock. Qui a raison ?',
  hookAr:'قطع بائع الدلاح دلاحة إلى 12 شريحة متساوية وباع منها 9. وباع بائع التمر 3 علب من 4. كل واحد يقول إنه باع الجزء الأكبر من سلعته. من المحق؟',
@@ -69,7 +69,7 @@ window.BAB_CHAPTER = {
  revealAr:'لا أحد منهما: باعا الجزء نفسه. 9/12 = (3 × 3)/(4 × 3) = 3/4. كل بائع باع ثلاثة أرباع سلعته.',
  cliff:'Le parasol du stand est partagé en 6 parts égales depuis le centre. Quel angle fait chaque part ? Et 5 parts d’un parasol de 12, est-ce un angle aigu ou obtus ?',
  cliffAr:'مظلة المحل مقسمة إلى 6 أجزاء متساوية من المركز. ما زاوية كل جزء؟ و 5 أجزاء من مظلة بـ 12 جزءا، هل هي زاوية حادة أم منفرجة؟'},
-{id:'maths-1ac-angles',title:'Les angles',ar:'الزوايا',ill:'parasol',
+{bet:{"q": "Chaque part du parasol de 6 parts fait :", "qAr": "كل جزء من المظلة ذات 6 أجزاء زاويته:", "o": [["6°", "6°"], ["36°", "36°"], ["60°", "60°"]], "cap": "360 ÷ 6 = 60°, un angle aigu.", "capAr": "360 ÷ 6 = 60°، زاوية حادة."},id:'maths-1ac-angles',title:'Les angles',ar:'الزوايا',ill:'parasol',
  key:{q:'9/12 est égal à :',o:['3/4','2/3','9/4'],a:0,h:'On simplifie par 3.'},
  hook:'Le parasol du stand est partagé en 6 parts égales depuis le centre. Le tour complet fait 360°. Quel angle fait chaque part ? Et un autre parasol, partagé en 12 : 5 de ses parts forment-elles un angle aigu ou obtus ?',
  hookAr:'مظلة المحل مقسمة إلى 6 أجزاء متساوية من المركز. الدورة الكاملة 360°. ما زاوية كل جزء؟ ومظلة أخرى مقسمة إلى 12 جزءا: هل تكوّن 5 من أجزائها زاوية حادة أم منفرجة؟',
