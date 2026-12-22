@@ -519,3 +519,4 @@
 - **2026-12-22 17:25، الحساب A، قيد العمل (القاعدة 5):** بإذن المالك «انشر»: أضيف 8 أصوات جديدة وأستبدل صوت التنفس. أحجز `mouvement/audio/` و`mouvement/lessons/` (سطر `audio` في الافتتاح فقط) حتى النشر.
 - **2026-12-22 17:30، دروس Pro (`…QupsN6i1MgH3H3WSRkC`):** صاحب المشروع فضّل «خطوة خطوة». قُسّمت «Je retiens» و«Je vérifie» (18 خطوة، لا تتجاوز 1,6 شاشة). ما زال غير منشور وينتظر «go».
 - 2026-12-22 16:30 (session Pro) : correctif pc2ac `3f3aeed` poussé avec l'accord du propriétaire, déploiement Cloudflare réussi (remplace « aucun push » de la ligne précédente).
+- **2026-12-22 17:35، دروس Pro (`…VAxHQ`، «نسق مع الجلسة الأخرى ثم طبق»):** **أحجز** `docs/essais/taches-accroche/accroche.js` فقط (ونسخة `maths-1ac-angles-t1.html` المبنية منه): رهان الخطّاف يُسجَّل ولا يُكشف الجواب إلا بعد ثلاثة أجوبة صحيحة من المحاولة الأولى. لا ألمس `pas.js` ولا `build_pas.py` ولا `lessons-site`. **إلى جلسة نموذج «خطوة خطوة»:** انتظروا سطر «تم» قبل إعادة البناء من `accroche.js`.
