@@ -66,8 +66,8 @@ sims.atmosphere = {
     const g = root.querySelector('#at'), Y = h => 285 - h * 2.3, X = t => 200 + (t + 100) * 0.6;
     const base = LAYERS.map(([a, b, n, , c]) => `<rect x="10" y="${Y(b)}" width="140" height="${Y(a) - Y(b)}" fill="${c}" opacity=".85"/><text x="16" y="${Y(b) + 14}" font-size="11" fill="#fff" font-weight="600">${n}</text>`).join('')
       + `<rect x="10" y="${Y(30)}" width="140" height="${Y(20) - Y(30)}" fill="#F2B134" opacity=".35"/>`
-      + MARKS.map(([h, n]) => `<line x1="150" x2="158" y1="${Y(h)}" y2="${Y(h)}" stroke="var(--soft)"/><text x="160" y="${Y(h) + 3}" font-size="9" fill="var(--soft)">${n}</text>`).join('')
       + `<path d="${Array.from({ length: 121 }, (_, h) => (h ? 'L' : 'M') + X(tempAt(h)).toFixed(1) + ' ' + Y(h).toFixed(1)).join(' ')}" fill="none" stroke="var(--rx)" stroke-width="2.5"/>`
+      + MARKS.map(([h, n]) => `<line x1="150" x2="158" y1="${Y(h)}" y2="${Y(h)}" stroke="var(--soft)"/><text x="160" y="${Y(h) + 3}" font-size="9" fill="var(--soft)" stroke="var(--surface2)" stroke-width="3" paint-order="stroke">${n}</text>`).join('')
       + [-80, -40, 0, 40, 80].map(t => `<text x="${X(t)}" y="298" font-size="8" text-anchor="middle" fill="var(--soft)">${t}°</text>`).join('');
     const inp = root.querySelector('#h');
     const draw = () => {
