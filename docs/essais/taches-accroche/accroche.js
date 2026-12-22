@@ -59,7 +59,7 @@ const base = window.score;
 window.score = (id, ok, code, assisted) => { const first = !(id in S.first); base(id, ok, code, assisted);
   if (!first) return; row = ok && !assisted ? row + 1 : 0;
   paint(row >= 3 ? `${row} d’affilée · ${Math.min(180, Math.round(good() * 180 / GOAL))}°` : '');
-  if (bet && !open && good() >= 3) { reveal(); paint('Voir la réponse ↑');
+  if (bet && !open && good() >= 3) { reveal(); paint('Voir la réponse à ton estimation ↑');
     // en mode « une étape à la fois », le message ramène à la scène
     meter.style.cursor = 'pointer'; meter.style.pointerEvents = 'auto'; meter.tabIndex = 0; meter.setAttribute('role', 'button');
     meter.onclick = () => { location.hash = ''; setTimeout(() => box.scrollIntoView(), 60); };
