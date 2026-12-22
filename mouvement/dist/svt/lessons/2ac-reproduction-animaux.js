@@ -44,8 +44,25 @@
       vb: '0 0 360 220', label: 'Des têtards dans une mare',
       hud: [['v', 'on voit'], ['r', 'ressemble à'], ['q', 'deviendra']],
       draw: function (svg) {
-        var e = {};
-        S('rect', { x: 0, y: 60, width: 360, height: 160, fill: '#1d3a52' }, svg);
+        // une mare près d'Ifrane : cèdres, rochers, nénuphars, roseaux, d'autres têtards qui nagent
+        var keep = function (el) { el.setAttribute('data-keep', 1); return el; };
+        var e = {}, df = S('defs', {}, svg);
+        var sk = S('linearGradient', { id: 'msky', x1: 0, y1: 0, x2: 0, y2: 1 }, df); S('stop', { offset: 0, 'stop-color': '#27384e' }, sk); S('stop', { offset: 1, 'stop-color': '#4a6a5a' }, sk);
+        var wt = S('linearGradient', { id: 'mwat', x1: 0, y1: 0, x2: 0, y2: 1 }, df); S('stop', { offset: 0, 'stop-color': '#2a5a5e' }, wt); S('stop', { offset: 1, 'stop-color': '#13303a' }, wt);
+        keep(S('rect', { x: 0, y: 0, width: 360, height: 70, fill: 'url(#msky)' }, svg));
+        [[30, 64, 1], [70, 66, 0.8], [300, 62, 1.1], [336, 66, 0.8]].forEach(function (c) {      // cèdres
+          var g = keep(S('g', {}, svg));
+          [0, 1, 2].forEach(function (k) { S('path', { d: 'M' + (c[0] - (22 - k * 5) * c[2]) + ' ' + (c[1] - k * 12 * c[2]) + ' L' + c[0] + ' ' + (c[1] - (k * 12 + 16) * c[2]) + ' L' + (c[0] + (22 - k * 5) * c[2]) + ' ' + (c[1] - k * 12 * c[2]) + ' Z', fill: '#24402c' }, g); });
+        });
+        keep(S('rect', { x: 0, y: 60, width: 360, height: 160, fill: 'url(#mwat)' }, svg));
+        keep(S('path', { d: 'M0 62 Q40 56 80 62 T160 62 T240 62 T320 62 T360 62', stroke: '#9fcfd2', 'stroke-width': 1.4, fill: 'none', opacity: 0.6 }, svg));
+        [[60, 90, 16], [290, 100, 20], [250, 196, 14]].forEach(function (n) { keep(S('path', { d: 'M' + (n[0] + n[2]) + ' ' + n[1] + ' A' + n[2] + ' ' + (n[2] * 0.45) + ' 0 1 1 ' + (n[0] + n[2] * 0.7) + ' ' + (n[1] - n[2] * 0.3) + ' L' + n[0] + ' ' + n[1] + ' Z', fill: '#3f7a4a' }, svg)); });
+        [[12, 0], [24, 4], [344, -4]].forEach(function (r) { var g = keep(S('g', { 'class': 'amb-sway' }, svg)); S('path', { d: 'M' + r[0] + ' 220 Q' + (r[0] + r[1]) + ' 150 ' + (r[0] + r[1] * 2) + ' 96', stroke: '#6f8a4a', 'stroke-width': 2.5, fill: 'none' }, g); });
+        [[80, 170], [110, 120], [260, 150]].forEach(function (t, k) {                          // d'autres têtards
+          var g = keep(S('g', {}, svg)), f = S('g', { 'class': 'amb-swim', style: 'animation-delay:' + k * 0.5 + 's' }, g);
+          S('ellipse', { cx: t[0], cy: t[1], rx: 9, ry: 7, fill: '#3a3a30' }, f); S('path', { d: 'M' + (t[0] + 7) + ' ' + t[1] + ' q16 -6 26 0 q-12 6 -26 0', fill: '#3a3a30' }, f);
+        });
+        [0, 1.4].forEach(function (d) { keep(S('circle', { cx: 172, cy: 118, r: 2.4, fill: 'none', stroke: '#bfe3f2', 'stroke-width': 1.1, 'class': 'amb-rise', style: 'animation-delay:' + d + 's' }, svg)); });
         e.g = grenouille(svg, 180, 140);
         return e;
       },

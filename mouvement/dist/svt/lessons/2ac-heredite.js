@@ -34,10 +34,21 @@
       vb: '0 0 360 200', label: 'Fille ou garçon ?',
       hud: [['p', 'père'], ['m', 'mère'], ['q', 'qui décide ?']],
       draw: function (svg) {
-        var e = {};
+        // portrait de famille : le père et la mère, une double hélice qui les relie, et l'enfant au centre
+        var keep = function (el) { el.setAttribute('data-keep', 1); return el; };
+        var e = {}, df = S('defs', {}, svg), bg = S('radialGradient', { id: 'hbg', cx: 0.5, cy: 0.4, r: 0.8 }, df);
+        S('stop', { offset: 0, 'stop-color': '#2a2a3e' }, bg); S('stop', { offset: 1, 'stop-color': '#16161c' }, bg);
+        keep(S('rect', { x: 0, y: 0, width: 360, height: 200, fill: 'url(#hbg)' }, svg));
+        var hel = keep(S('g', { opacity: 0.35 }, svg));                                       // double hélice en arrière-plan
+        for (var i = 0; i <= 24; i++) { var x = 132 + i * 4, a = Math.sin(i / 3.8 * Math.PI) * 14;
+          S('line', { x1: x, y1: 150 + a, x2: x, y2: 150 - a, stroke: i % 2 ? '#7fb2ff' : '#f29bb4', 'stroke-width': 1.4 }, hel);
+          S('circle', { cx: x, cy: 150 + a, r: 1.8, fill: '#7fb2ff' }, hel); S('circle', { cx: x, cy: 150 - a, r: 1.8, fill: '#f29bb4' }, hel); }
+        function bust(x, col) { var g = keep(S('g', { opacity: 0.5 }, svg)); S('circle', { cx: x, cy: 70, r: 15, fill: col }, g); S('path', { d: 'M' + (x - 28) + ' 124 Q' + (x - 26) + ' 92 ' + x + ' 90 Q' + (x + 26) + ' 92 ' + (x + 28) + ' 124 Z', fill: col }, g); }
+        bust(80, '#4a6a9a'); bust(280, '#9a5a72');
         e.p = cellule(svg, 80, 90, 48, '#7fb2ff'); e.p.setAttribute('data-keep', 1); e.p.set('papa');
         e.m = cellule(svg, 280, 90, 48, '#f29bb4'); e.m.setAttribute('data-keep', 1); e.m.set('maman');
-        e.q = T(svg, 180, 96, '?', 'lbl big acc'); e.q.style.fontSize = '40px';
+        var kid = keep(S('g', {}, svg)); S('circle', { cx: 180, cy: 106, r: 10, fill: '#8a7aa8' }, kid); S('path', { d: 'M162 140 Q163 120 180 118 Q197 120 198 140 Z', fill: '#8a7aa8' }, kid);
+        e.q = T(svg, 180, 80, '?', 'lbl big acc'); e.q.style.fontSize = '34px';
         return e;
       },
       steps: [

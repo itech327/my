@@ -35,11 +35,26 @@
       vb: '0 0 360 230', label: 'Balcon en fer et fenêtre en aluminium',
       hud: [['f', 'fer'], ['a', 'aluminium'], ['q', 'pourquoi ?']],
       draw: function (svg) {
-        var e = {};
-        S('rect', { x: 30, y: 40, width: 300, height: 170, fill: '#2b2e33' }, svg);
-        e.balc = S('g', {}, svg); for (var i = 0; i < 8; i++) S('rect', { x: 50 + i * 16, y: 120, width: 5, height: 70, fill: '#9aa0a8' }, e.balc);
-        S('rect', { x: 45, y: 115, width: 130, height: 6, fill: '#9aa0a8' }, e.balc);
+        // une façade face à la mer (Essaouira) : air humide et salé, balcon en fer forgé, fenêtre en aluminium
+        var keep = function (el) { el.setAttribute('data-keep', 1); return el; };
+        var e = {}, df = S('defs', {}, svg), sk = S('linearGradient', { id: 'fsky', x1: 0, y1: 0, x2: 0, y2: 1 }, df);
+        S('stop', { offset: 0, 'stop-color': '#2b4560' }, sk); S('stop', { offset: 1, 'stop-color': '#6a8aa0' }, sk);
+        keep(S('rect', { x: 0, y: 0, width: 360, height: 230, fill: 'url(#fsky)' }, svg));
+        keep(S('rect', { x: 0, y: 26, width: 360, height: 14, fill: '#2f6a8a' }, svg));                         // la mer au loin
+        [40, 120, 200, 280].forEach(function (x, k) { keep(S('path', { d: 'M' + x + ' 32 q6 -3 12 0', stroke: '#cfe6f2', 'stroke-width': 1.2, fill: 'none', 'class': 'amb-glow', style: 'animation-delay:' + k * 0.4 + 's' }, svg)); });
+        keep(S('path', { d: 'M300 16 q5 -5 10 0 q5 -5 10 0', stroke: '#e9e9ea', 'stroke-width': 1.6, fill: 'none' }, svg));   // goéland
+        keep(S('rect', { x: 30, y: 40, width: 300, height: 190, fill: '#d9d2c3' }, svg));                         // mur blanchi à la chaux
+        keep(S('rect', { x: 30, y: 40, width: 300, height: 190, fill: '#2b2e33', opacity: 0.55 }, svg));
+        keep(S('rect', { x: 58, y: 60, width: 100, height: 120, rx: 50, fill: '#1e2a36' }, svg));                  // porte-fenêtre du balcon
+        e.balc = S('g', {}, svg); for (var i = 0; i < 8; i++) S('rect', { x: 50 + i * 16, y: 120, width: 5, height: 70, rx: 2, fill: '#9aa0a8' }, e.balc);
+        S('rect', { x: 45, y: 115, width: 130, height: 6, rx: 3, fill: '#9aa0a8' }, e.balc); S('rect', { x: 42, y: 188, width: 136, height: 8, fill: '#6b6f76' }, e.balc);
+        for (i = 0; i < 7; i++) S('circle', { cx: 60 + i * 16, cy: 140, r: 4, fill: 'none', stroke: '#9aa0a8', 'stroke-width': 2 }, e.balc);   // volutes
         e.rouille = S('g', {}, svg); for (i = 0; i < 8; i++) S('rect', { x: 50 + i * 16, y: 150 + (i % 3) * 8, width: 5, height: 18, fill: '#a0522d' }, e.rouille);
+        [[70, 118, 10], [120, 190, 14], [150, 118, 8], [90, 172, 7]].forEach(function (b) { S('ellipse', { cx: b[0], cy: b[1], rx: b[2], ry: 3, fill: '#8a4423', opacity: 0.85 }, e.rouille); });
+        S('path', { d: 'M74 196 v14 M122 196 v22 M138 196 v10', stroke: '#8a4423', 'stroke-width': 2, opacity: 0.6 }, e.rouille);          // coulures sur le mur
+        keep(S('rect', { x: 223, y: 73, width: 74, height: 84, fill: '#3c5a72' }, svg));
+        keep(S('path', { d: 'M230 80 L258 80 L232 120 Z', fill: '#e9f2f8', opacity: 0.18 }, svg));                 // reflet de la vitre
+        keep(S('line', { x1: 260, y1: 73, x2: 260, y2: 157, stroke: '#d8dce2', 'stroke-width': 3 }, svg));
         e.fen = S('rect', { x: 220, y: 70, width: 80, height: 90, fill: 'none', stroke: '#d8dce2', 'stroke-width': 6 }, svg);
         e.fen.setAttribute('data-keep', 1);
         return e;

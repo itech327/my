@@ -43,7 +43,20 @@
     ouverture: {
       vb: '0 0 360 260', label: 'Lézards et criquets',
       hud: [['f', 'lézards'], ['c', 'criquets'], ['q', 'lien ?']],
-      draw: function (svg) { var e = reseau(svg); return { ctl: e }; },
+      draw: function (svg) {
+        // une plaine du Saïs en fin d'après-midi : ciel, collines, chaume, buissons ; le réseau se pose dessus
+        var keep = function (el) { el.setAttribute('data-keep', 1); return el; };
+        var df = S('defs', {}, svg), sk = S('linearGradient', { id: 'csky', x1: 0, y1: 0, x2: 0, y2: 1 }, df);
+        S('stop', { offset: 0, 'stop-color': '#1e2a3c' }, sk); S('stop', { offset: 1, 'stop-color': '#4e4a36' }, sk);
+        keep(S('rect', { x: 0, y: 0, width: 360, height: 260, fill: 'url(#csky)' }, svg));
+        keep(S('circle', { cx: 60, cy: 40, r: 16, fill: '#f2c14e', opacity: 0.5 }, svg));
+        keep(S('path', { d: 'M0 120 Q80 96 160 114 T320 104 L360 110 L360 260 L0 260 Z', fill: '#3d4a2c' }, svg));
+        keep(S('path', { d: 'M0 170 Q120 152 240 168 T360 160 L360 260 L0 260 Z', fill: '#4a5530' }, svg));
+        for (var i = 0; i < 26; i++) { var x = 6 + i * 14, h = 14 + (i * 7) % 12, g = keep(S('g', { 'class': 'amb-sway', style: 'animation-delay:' + (i % 5) * 0.4 + 's' }, svg));
+          S('path', { d: 'M' + x + ' 260 Q' + (x + 2) + ' ' + (260 - h / 2) + ' ' + (x + 4) + ' ' + (260 - h), stroke: '#a39a5a', 'stroke-width': 1.6, fill: 'none', opacity: 0.55 }, g); }
+        [[20, 150], [330, 140], [190, 132]].forEach(function (p) { keep(S('ellipse', { cx: p[0], cy: p[1], rx: 18, ry: 10, fill: '#2f3d24' }, svg)); });
+        var e = reseau(svg); return { ctl: e };
+      },
       steps: [
         { cap: 'Dans une plaine vivent des **lézards** et des criquets.', hud: { f: ['nombreux'], c: 'limités', q: '–' }, run: function (e) { e.ctl.show(['criquet', 'lezard'], []); } },
         { cap: 'On capture presque tous les lézards. L\'année suivante, les **criquets** envahissent les champs.', hud: { f: ['capturés'], c: ['très nombreux'], q: '–' }, run: function (e) { e.ctl.show(['criquet', 'herbe'], []); } },

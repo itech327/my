@@ -36,7 +36,29 @@
     ouverture: {
       vb: '0 0 360 210', label: 'La chèvre et le piquet',
       hud: [['c', 'corde'], ['z', 'zone broutée'], ['q', 'forme de la limite ?']],
-      draw: function (svg) { var e = {}; e.s = scene(svg); return e; },
+      draw: function (svg) {
+        // un pré : herbe haute autour, une barrière au fond, la chèvre au bout de sa corde
+        var keep = function (el) { el.setAttribute('data-keep', 1); return el; };
+        var e = {}, R = 5 * K, df = S('defs', {}, svg), gr = S('linearGradient', { id: 'cgr', x1: 0, y1: 0, x2: 0, y2: 1 }, df);
+        S('stop', { offset: 0, 'stop-color': '#2c4a2c' }, gr); S('stop', { offset: 1, 'stop-color': '#1d331f' }, gr);
+        keep(S('rect', { x: 0, y: 0, width: 360, height: 210, fill: 'url(#gr)'.replace('gr', 'cgr') }, svg));
+        var fn = keep(S('g', { opacity: 0.55 }, svg));                                                   // barrière
+        S('line', { x1: 0, y1: 14, x2: 360, y2: 14, stroke: '#8a6a48', 'stroke-width': 3 }, fn); S('line', { x1: 0, y1: 24, x2: 360, y2: 24, stroke: '#8a6a48', 'stroke-width': 3 }, fn);
+        for (var x = 10; x < 360; x += 40) S('rect', { x: x, y: 6, width: 5, height: 26, fill: '#7a5a3a' }, fn);
+        for (var i = 0; i < 60; i++) { var gx = (i * 61) % 360, gy = 34 + (i * 37) % 172, dd = Math.hypot(gx - O[0], gy - O[1]);
+          if (dd < R + 6) continue;                                                                       // l'herbe haute seulement hors d'atteinte
+          var g = keep(S('g', { 'class': 'amb-sway', style: 'animation-delay:' + (i % 6) * 0.3 + 's' }, svg));
+          S('path', { d: 'M' + gx + ' ' + gy + ' l-3 -9 M' + gx + ' ' + gy + ' l1 -11 M' + gx + ' ' + gy + ' l4 -8', stroke: '#6f9a4a', 'stroke-width': 1.5 }, g); }
+        e.s = scene(svg);
+        var gx0 = O[0] + R * 0.8 + 10, gy0 = O[1] - R * 0.6, goat = keep(S('g', {}, svg));                 // la chèvre au bout de la corde
+        S('ellipse', { cx: gx0 + 14, cy: gy0, rx: 16, ry: 9, fill: '#e9e3d6' }, goat);
+        S('path', { d: 'M' + (gx0 + 4) + ' ' + (gy0 + 6) + ' v10 M' + (gx0 + 10) + ' ' + (gy0 + 7) + ' v10 M' + (gx0 + 20) + ' ' + (gy0 + 7) + ' v10 M' + (gx0 + 26) + ' ' + (gy0 + 6) + ' v10', stroke: '#c9c2b2', 'stroke-width': 2.5 }, goat);
+        S('ellipse', { cx: gx0 - 2, cy: gy0 - 6, rx: 7, ry: 5, fill: '#e9e3d6' }, goat);
+        S('path', { d: 'M' + (gx0 - 2) + ' ' + (gy0 - 10) + ' q-2 -8 3 -10 M' + (gx0 + 2) + ' ' + (gy0 - 10) + ' q2 -8 7 -8', stroke: '#8a7a5a', 'stroke-width': 1.6, fill: 'none' }, goat);
+        S('circle', { cx: gx0 - 5, cy: gy0 - 7, r: 1.2, fill: '#141517' }, goat);
+        keep(S('rect', { x: O[0] - 2, y: O[1] - 12, width: 4, height: 14, fill: '#7a5a3a' }, svg));         // le piquet
+        return e;
+      },
       steps: [
         { cap: 'Une chèvre est attachée au **piquet O** par une corde de **5 m**.', hud: { c: ['5 m'], z: '–', q: '–' }, run: function (e) { e.s.set({ rayon: 1 }); } },
         { cap: 'Elle broute tout ce qu\'elle peut atteindre.', hud: { c: '5 m', z: ['un disque'], q: '–' }, run: function (e) { e.s.set({ rayon: 1, disque: 1 }); } },

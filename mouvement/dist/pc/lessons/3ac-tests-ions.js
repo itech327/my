@@ -40,7 +40,22 @@
     ouverture: {
       vb: '0 0 360 220', label: 'Trois flacons sans étiquette',
       hud: [['f', 'flacons'], ['i', 'indice'], ['q', 'quels ions ?']],
-      draw: function (svg) { var e = {}; e.a = tube(svg, 80); e.b = tube(svg, 180); e.c = tube(svg, 280); return e; },
+      draw: function (svg) {
+        // la paillasse du labo : carrelage, étagère de flacons, portoir en bois ; les trois tubes sans étiquette
+        var keep = function (el) { el.setAttribute('data-keep', 1); return el; };
+        var e = {};
+        keep(S('rect', { x: 0, y: 0, width: 360, height: 220, fill: '#1f2329' }, svg));
+        var tl = keep(S('g', { opacity: 0.35 }, svg));
+        for (var y = 0; y < 190; y += 22) S('line', { x1: 0, y1: y, x2: 360, y2: y, stroke: '#3a4048', 'stroke-width': 1 }, tl);
+        for (var x = 0; x < 360; x += 22) S('line', { x1: x, y1: 0, x2: x, y2: 190, stroke: '#3a4048', 'stroke-width': 1 }, tl);
+        keep(S('rect', { x: 0, y: 190, width: 360, height: 30, fill: '#3b3a37' }, svg));                                 // paillasse
+        keep(S('rect', { x: 0, y: 186, width: 360, height: 5, fill: '#56544f' }, svg));
+        keep(S('rect', { x: 40, y: 150, width: 280, height: 10, rx: 2, fill: '#8a6a48' }, svg));                         // portoir
+        [44, 312].forEach(function (x) { keep(S('rect', { x: x, y: 150, width: 6, height: 38, fill: '#7a5a3a' }, svg)); });
+        e.a = tube(svg, 80); e.b = tube(svg, 180); e.c = tube(svg, 280);
+        [80, 180, 280].forEach(function (x) { var g = keep(S('g', {}, svg)); S('rect', { x: x - 14, y: 96, width: 28, height: 22, rx: 3, fill: '#efe6cf', opacity: 0.85 }, g); T(g, x, 112, '?', 'lbl').style.fill = '#141517'; });
+        return e;
+      },
       steps: [
         { cap: 'Trois **flacons** ont perdu leur étiquette.', hud: { f: ['3'], i: '–', q: '–' }, run: function (e) { e.a.set(null); e.b.set(null); e.c.set(null); } },
         { cap: 'On sait qu\'ils contiennent des ions **cuivre**, **fer III** et **zinc**.', hud: { f: '3', i: ['Cu²⁺, Fe³⁺, Zn²⁺'], q: '–' }, run: function (e) { e.a.set(null); e.b.set(null); e.c.set(null); } },
