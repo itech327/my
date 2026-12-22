@@ -216,7 +216,7 @@ function hook(l, el, finish) {
     <h2 class="htitle">${esc(h.title.fr)}${h.title.ar ? ` <span class="ar">· ${ar(h.title)}</span>` : ''}</h2>
     ${h.tease ? `<p class="tease">${esc(h.tease.fr)}</p>${h.tease.ar ? `<p class="ar tease-ar">${ar(h.tease)}</p>` : ''}` : ''}
     <div class="ctx">${both(h.text)}</div>
-    <div class="bet"><span>Ton pari</span> <span class="ar">· رهانك</span></div>
+    <div class="bet"><span>Ton estimation</span> <span class="ar">· تقديرك</span></div>
     <div class="hookq">${fr(h.q)}${h.q.ar ? `<div class="ar">${ar(h.q)}</div>` : ''}</div>
     <div class="opts">${h.options.map((o, i) => `<button class="opt" type="button" data-i="${i}">${fr(o)}${o.ar ? `<span class="ar">${ar(o)}</span>` : ''}</button>`).join('')}</div>
     <div id="hr"></div>`;
