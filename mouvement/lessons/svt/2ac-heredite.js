@@ -31,6 +31,7 @@
     },
 
     ouverture: {
+      audio: '../audio/2ac-heredite.mp3', cues: [2.62, 5.91],   // récit en darija (Sada, voix akram), écouté et validé par le propriétaire
       vb: '0 0 360 200', label: 'Fille ou garçon ?',
       hud: [['p', 'père'], ['m', 'mère'], ['q', 'qui décide ?']],
       draw: function (svg) {

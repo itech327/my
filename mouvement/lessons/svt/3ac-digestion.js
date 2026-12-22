@@ -30,6 +30,7 @@
     },
 
     ouverture: {
+      audio: '../audio/3ac-digestion.mp3', cues: [1.96, 5.87, 9.07],   // récit en darija (Sada, voix akram), écouté et validé par le propriétaire
       vb: '0 0 360 260', label: 'Du pain au muscle',
       hud: [['a', 'aliment'], ['m', 'utilisé par'], ['c', 'comment ?']],
       draw: function (svg) {

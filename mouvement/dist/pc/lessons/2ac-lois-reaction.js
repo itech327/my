@@ -42,6 +42,7 @@
     },
 
     ouverture: {
+      audio: '../audio/2ac-lois-reaction.mp3', cues: [2.65, 5.62],   // récit en darija (Sada, voix akram), écouté et validé par le propriétaire
       vb: '0 0 360 240', label: 'Le charbon disparaît-il ?',
       hud: [['a', 'avant'], ['p', 'après'], ['q', 'question']],
       draw: function (svg) {

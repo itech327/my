@@ -41,6 +41,7 @@
     },
 
     ouverture: {
+      audio: '../audio/2ac-reproduction-animaux.mp3', cues: [4.39, 8.02],   // récit en darija (Sada, voix akram), écouté et validé par le propriétaire
       vb: '0 0 360 220', label: 'Des têtards dans une mare',
       hud: [['v', 'on voit'], ['r', 'ressemble à'], ['q', 'deviendra']],
       draw: function (svg) {

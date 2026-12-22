@@ -41,6 +41,7 @@
     },
 
     ouverture: {
+      audio: '../audio/3ac-immunite.mp3', cues: [3.35, 6.95],   // récit en darija (Sada, voix akram), écouté et validé par le propriétaire
       vb: '0 0 360 220', label: 'Une écharde dans le doigt',
       hud: [['j', 'jour'], ['o', 'on observe'], ['q', 'qui défend ?']],
       draw: function (svg) {

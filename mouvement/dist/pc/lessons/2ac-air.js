@@ -59,6 +59,7 @@
     },
 
     ouverture: {
+      audio: '../audio/2ac-air.mp3', cues: [2.38, 5.9],   // récit en darija (Sada, voix akram), écouté et validé par le propriétaire
       vb: '0 0 360 240', label: 'Un ballon qu\'on gonfle',
       hud: [['b', 'ballon'], ['a', 'air'], ['q', 'question']],
       draw: function (svg) {

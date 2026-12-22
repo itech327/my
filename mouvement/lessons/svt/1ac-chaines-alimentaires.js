@@ -41,6 +41,7 @@
     },
 
     ouverture: {
+      audio: '../audio/1ac-chaines-alimentaires.mp3', cues: [2.87, 7.97],   // récit en darija (Sada, voix akram), écouté et validé par le propriétaire
       vb: '0 0 360 260', label: 'Lézards et criquets',
       hud: [['f', 'lézards'], ['c', 'criquets'], ['q', 'lien ?']],
       draw: function (svg) {

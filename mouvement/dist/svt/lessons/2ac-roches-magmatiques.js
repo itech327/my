@@ -77,6 +77,7 @@
     },
 
     ouverture: {
+      audio: '../audio/2ac-roches-magmatiques.mp3', cues: [5.06, 10.03, 14.62],   // récit en darija (Sada, voix akram), écouté et validé par le propriétaire
       vb: '0 0 360 300', label: 'Granite et basalte',
       hud: [['r', 'roche'], ['c', 'couleur'], ['x', 'cristaux']],
       draw: function (svg) {
