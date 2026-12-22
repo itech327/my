@@ -365,3 +365,31 @@ a.btn{display:inline-block;text-decoration:none}
 .fx-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:fxdraw 1.1s ease-out forwards}
 @keyframes fxp{50%{transform:scale(1.1)}}@keyframes fxb{50%{opacity:.35}}@keyframes fxa{from{opacity:0}}@keyframes fxd{50%{transform:translateX(7px)}}@keyframes fxf{50%{transform:translateY(-4px)}}@keyframes fxdraw{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){[class^=fx-]{animation:none!important;stroke-dashoffset:0!important}}
+/* vie de la leçon : apparition, réponse, progression, lecture automatique */
+.flash{animation:mvflash .9s ease-out}
+@keyframes mvflash{0%{filter:drop-shadow(0 0 0 var(--acc))}35%{filter:drop-shadow(0 0 7px var(--acc))}100%{filter:drop-shadow(0 0 0 transparent)}}
+.fb.win::before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%;background:var(--ok);vertical-align:1px;animation:mvwin .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes mvwin{0%{transform:scale(0);box-shadow:0 0 0 0 var(--ok)}60%{transform:scale(1.4);box-shadow:0 0 0 8px transparent}100%{transform:scale(1)}}
+.fb.shake{animation:mvshake .32s}
+@keyframes mvshake{20%{transform:translateX(-4px)}50%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
+.btn.ok{animation:mvok .5s ease-out}
+@keyframes mvok{0%{box-shadow:0 0 0 0 var(--ok)}100%{box-shadow:0 0 0 10px transparent}}
+.mvbar{position:sticky;top:50px;z-index:5;height:4px;margin:-8px 0 10px;background:var(--line);border-radius:2px;overflow:hidden}
+.mvbar i{display:block;height:100%;width:0;background:var(--acc);border-radius:2px;transition:width .6s cubic-bezier(.3,.8,.3,1)}
+.mvbar.full i{background:var(--ok)}
+.btn.play{flex:none;min-width:40px;font-size:13px}
+.scn.playing .nav .dots i.on:last-of-type{animation:mvpulse 1.2s ease-in-out infinite}
+@keyframes mvpulse{50%{opacity:.35}}
+details.obj summary{list-style:none;cursor:pointer;display:block}
+details.obj summary::-webkit-details-marker{display:none}
+details.obj .obj1{display:block;margin-top:2px}
+details.obj summary .eyebrow::after{content:" · plus ▾";color:var(--dim)}
+details.obj[open] summary .eyebrow::after{content:" · moins ▴"}
+.pred.arrive{animation:mvarrive .5s cubic-bezier(.2,.9,.3,1)}
+@keyframes mvarrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.flash,.fb.win::before,.fb.shake,.btn.ok,.pred.arrive,.scn.playing .nav .dots i{animation:none!important}.mvbar i{transition:none}}
+/* vignette de leçon : la scène d'ouverture se reconstruit en petit */
+.lesson .th{flex:none;position:relative;width:96px;height:80px;border-radius:10px;overflow:hidden;background:#17181a;border:1px solid var(--line)}
+.lesson .th img{display:block;width:100%;height:100%;object-fit:cover}
+.lesson .th .n{position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:6px;font-size:11px;background:rgba(20,21,23,.82);color:#fff}
+.lesson:hover .th,.lesson:focus .th{border-color:var(--acc)}

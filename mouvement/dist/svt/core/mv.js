@@ -24,14 +24,23 @@
   }
   // valeur du HUD : police réduite quand le texte est long, pour ne pas le couper
   function fit(span, v) { v = String(v); span.textContent = v; span.style.fontSize = v.length > 12 ? '12px' : v.length > 8 ? '14px' : v.length > 6 ? '17px' : ''; }
-  function show(el, on) { el.style.opacity = on ? 1 : 0; el.style.pointerEvents = on ? '' : 'none'; }
+  var CALM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function show(el, on) {
+    var was = el.style.opacity === '1';
+    el.style.opacity = on ? 1 : 0; el.style.pointerEvents = on ? '' : 'none';
+    // un élément qui apparaît s'allume un instant : l'œil voit ce qui vient de changer
+    if (on && !was && !CALM && el.classList) { el.classList.remove('flash'); void el.getBoundingClientRect(); el.classList.add('flash'); }
+  }
+  // réaction à une réponse : petite vibration sur téléphone, éclat sur le message
+  function buzz(ok) { if (CALM) return; try { if (navigator.vibrate) navigator.vibrate(ok ? 12 : [8, 60, 8]); } catch (_) {} }
   // [[...]] dans un texte arabe : passage en sens gauche-droite (formules, lettres)
   function ar(s) { return (s || '').replace(/\[\[(.+?)\]\]/g, '<bdi dir="ltr">$1</bdi>'); }
   function parseNum(v) { return parseFloat(String(v).replace(/\s/g, '').replace(/[\u2212\u2013]/g, '-').replace(',', '.')); }
   function fmt(n, d) { if (Number.isInteger(n)) return String(n); return n.toFixed(d == null ? 2 : d).replace('.', ','); }
 
   /* ---------- scène : légende mot par mot, éléments nommés, HUD ---------- */
-  function scene(card, def, onEnd) {
+  function scene(card, def, onEnd, opt) {
+    opt = opt || {};
     card.classList.add('scn');
     var cap = H('div', 'cap', '', card);
     var stage = H('div', 'stage', '', card);
@@ -72,13 +81,37 @@
       prev.disabled = k === 0;
       next.textContent = k === def.steps.length - 1 ? (def.end || 'Continuer ▶') : 'Suivant ▶';
     }
-    prev.onclick = function () { go(k - 1); };
-    next.onclick = function () { if (k === def.steps.length - 1) onEnd(); else go(k + 1); };
-    return { go: go, svg: svg, els: els };
+    /* lecture automatique (ouverture) : les étapes avancent seules, au rythme de la légende ;
+       le bouton pause l'arrête, toucher ◀ ou ▶ reprend la main. Pas de lecture seule si l'élève a demandé moins de mouvement. */
+    var auto = null, playing = false, pb = null;
+    function stepTime() { var w = (def.steps[k].cap || '').split(/\s+/).length; return Math.max(2600, Math.min(6500, 1500 + w * 260)); }
+    function tick() {
+      clearTimeout(auto);
+      if (!playing) return;
+      auto = setTimeout(function () {
+        if (!playing || !card.offsetParent) { stop(); return; }
+        if (k < def.steps.length - 1) { go(k + 1); tick(); }
+        else { stop(); if (opt.autoEnd) onEnd(); }
+      }, stepTime());
+    }
+    function stop() { playing = false; clearTimeout(auto); if (pb) { pb.textContent = '▶'; pb.setAttribute('aria-label', 'Lire la scène'); card.classList.remove('playing'); } }
+    function play() { playing = true; if (pb) { pb.textContent = '❚❚'; pb.setAttribute('aria-label', 'Pause'); card.classList.add('playing'); } tick(); }
+    if (opt.auto && def.steps.length > 1) {
+      pb = H('button', 'btn play', '▶', null); pb.setAttribute('aria-label', 'Lire la scène');
+      nav.insertBefore(pb, dots);
+      pb.onclick = function () { if (playing) stop(); else { if (k === def.steps.length - 1) go(0); play(); } };
+    }
+    prev.onclick = function () { stop(); go(k - 1); };
+    next.onclick = function () { stop(); if (k === def.steps.length - 1) onEnd(); else go(k + 1); };
+    return { go: go, svg: svg, els: els, play: function () { if (pb && !CALM) play(); }, stop: stop };
   }
 
   /* ---------- petits outils d'exercice ---------- */
-  function feedback(fb, ok, msg) { fb.className = 'fb ' + (ok ? 'ok' : 'ko'); fb.textContent = msg; }
+  function feedback(fb, ok, msg) {
+    fb.className = 'fb ' + (ok ? 'ok' : 'ko'); fb.textContent = msg; buzz(ok);
+    if (!CALM) { void fb.offsetWidth; fb.classList.add(ok ? 'win' : 'shake'); }
+    if (ok && MV.progress) MV.progress();
+  }
 
   // question numérique : {q, a, tol, unit, hint, ok}
   function numQ(parent, o, done) {
@@ -306,6 +339,20 @@
     var stepper = H('nav', 'stepper', '', main); stepper.setAttribute('aria-label', 'Étapes de la séance');
     var secs = NAMES.map(function (n) { var s = H('section', 'mv-sec', '', main); s.dataset.t = n; return s; });
     var cur = 0, scenes = [], score = { prep: 0, seul: 0, done: 0 };
+    // barre de progression : chaque réponse juste et chaque étape franchie la fait avancer
+    var bar = H('div', 'mvbar', '<i></i>', null); stepper.parentNode.insertBefore(bar, stepper.nextSibling);
+    bar.setAttribute('role', 'progressbar'); bar.setAttribute('aria-label', 'Progression dans la leçon'); bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', '100');
+    var guideN = 0; (def.faisons || []).forEach(function () { guideN += 3; });
+    var pTotal = def.prepare.length + def.seul.length + guideN + 6, pDone = 0, seen = {};
+    function progress(key) {
+      if (key) { if (seen[key]) return; seen[key] = 1; }
+      pDone = key === 'sec5' ? pTotal : Math.min(pTotal - 1, pDone + 1);
+      var pc = Math.round(100 * pDone / pTotal);
+      bar.firstChild.style.width = pc + '%'; bar.setAttribute('aria-valuenow', pc); bar.classList.toggle('full', pc >= 100);
+    }
+    MV.progress = function () { progress(); };
+    function barTop() { bar.style.top = (stepper.offsetHeight - 1) + 'px'; }
+    barTop(); window.addEventListener('resize', barTop);
     store.set('mv_last', def.id);
     fullscreenBtn();
     NAMES.forEach(function (n, i) { var b = H('button', '', (i + 1) + '. ' + n, stepper); b.onclick = function () { go(i); }; });
@@ -315,7 +362,9 @@
       [].forEach.call(stepper.children, function (b, j) { b.classList.toggle('on', j === i); if (j < i) b.classList.add('done'); });
       var b = stepper.children[i]; if (b.scrollIntoView) b.scrollIntoView({ inline: 'center', block: 'nearest' });
       window.scrollTo(0, 0);
-      if (scenes[i]) scenes[i].go(0);
+      if (scenes[i]) { scenes[i].stop(); scenes[i].go(0); }
+      progress('sec' + i);
+      if (i === 0 && scenes[0]) scenes[0].play();
       if (i === 5) { store.set('mv_done_' + def.id, '1'); showScore(); }
     }
     function nextBtn(parent, label, to) { var b = H('button', 'btn pri', label, parent); b.style.marginTop = '12px'; b.onclick = function () { go(to); }; return b; }
@@ -324,7 +373,8 @@
     // durée estimée : étapes à regarder, cartes de préparation, exercices seuls ; arrondie à 5 min
     var nSteps = (def.ouverture && def.ouverture.steps ? def.ouverture.steps.length : 0) + (def.regarde && def.regarde.steps ? def.regarde.steps.length : 0);
     var mins = Math.max(5, Math.round((1 + nSteps * 0.3 + def.prepare.length * 0.4 + def.seul.length * 1.5) / 5) * 5);
-    H('div', 'card obj', '<div class="eyebrow">Objectif de la séance · environ ' + mins + ' min</div><div>' + def.objectif.fr + '</div><div class="ar">' + ar(def.objectif.ar) + '</div>' +
+    // objectif replié : la scène reste visible dès l'arrivée sur la page
+    H('details', 'card obj', '<summary><span class="eyebrow">Objectif · environ ' + mins + ' min</span><span class="obj1">' + def.objectif.fr + '</span></summary><div class="ar">' + ar(def.objectif.ar) + '</div>' +
       (def.prerequis ? '<div class="eyebrow" style="margin-top:12px">Avant de commencer · قبل أن تبدأ</div><div class="small">' + def.prerequis.fr + '</div><div class="ar small">' + ar(def.prerequis.ar) + '</div>' : ''), secs[0]);
     var c0 = H('div', 'card', '', secs[0]);
     var cp = null;
@@ -335,10 +385,10 @@
         var all = predStats(); all.by[def.id] = score.pred; store.set(PRED_KEY, JSON.stringify(all));
       }, function () { go(1); });
       cp.style.display = 'none';
-      scenes[0] = scene(c0, def.ouverture, function () { cp.style.display = ''; if (cp.scrollIntoView) cp.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+      scenes[0] = scene(c0, def.ouverture, function () { if (cp.style.display === 'none') { cp.style.display = ''; cp.classList.add('arrive'); } if (cp.scrollIntoView) cp.scrollIntoView({ block: 'center', behavior: CALM ? 'auto' : 'smooth' }); }, { auto: true, autoEnd: true });
     } else {
       def.ouverture.end = def.ouverture.end || 'Je me prépare ▶';
-      scenes[0] = scene(c0, def.ouverture, function () { go(1); });
+      scenes[0] = scene(c0, def.ouverture, function () { go(1); }, { auto: true });
     }
 
     // figure facultative (core/fig.js) : chaîne SVG ou fonction qui la renvoie
@@ -352,7 +402,7 @@
       c1.insertBefore(d, go2);
       var bs = d.querySelectorAll('button'), fb = d.querySelector('.fb');
       function ans(x) {
-        var ok = x === p[1]; if (ok) score.prep++; feedback(fb, ok, (ok ? 'Juste. ' : 'Pas tout à fait. ') + p[2]);
+        var ok = x === p[1]; if (ok) score.prep++; else progress(); feedback(fb, ok, (ok ? 'Juste. ' : 'Pas tout à fait. ') + p[2]);
         bs[0].disabled = bs[1].disabled = true; bs[x ? 0 : 1].classList.add(ok ? 'ok' : 'ko');
         if (--left === 0) go2.style.display = '';
       }
@@ -367,7 +417,7 @@
       var lastSt = def.regarde.steps[def.regarde.steps.length - 1], prevRun = lastSt.run;
       lastSt.run = function (e, svg) { if (prevRun) prevRun(e, svg); showVerdict(); };
     }
-    scenes[2] = scene(c2, def.regarde, function () { go(3); });
+    scenes[2] = scene(c2, def.regarde, function () { progress('regarde'); go(3); });
     function showVerdict() {
       var pr = def.predire;
       if (score.pred == null) { verdict.style.display = 'none'; return; }
@@ -382,7 +432,7 @@
     def.faisons.forEach(function (f, i) {
       var c = H('div', 'card', '<div class="eyebrow">Nous faisons · ' + (i + 1) + '. ' + f.title + '</div>', secs[3]);
       if (f.intro) H('p', 'small', f.intro, c);
-      f.build(c, MV, function () { if (i === def.faisons.length - 1) nextBtn(c, 'Je fais seul ▶', 4); });
+      f.build(c, MV, function () { progress('f' + i); if (i === def.faisons.length - 1) nextBtn(c, 'Je fais seul ▶', 4); });
     });
 
     // 5. Je fais seul

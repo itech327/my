@@ -63,12 +63,32 @@
       hud: [['l', 'lieu'], ['r', 'roche'], ['a', 'activité']],
       draw: function (svg) {
         var e = {};
-        S('rect', { x: 0, y: 200, width: 360, height: 100, fill: '#6f7a3a' }, svg).setAttribute('data-keep', 1);
-        e.c1 = S('path', { d: 'M40 200 Q90 120 140 200 Z', fill: '#4a3a32' }, svg);
-        e.c2 = S('path', { d: 'M180 200 Q240 100 300 200 Z', fill: '#4a3a32' }, svg);
-        S('path', { d: 'M226 132 Q240 124 254 132', stroke: '#141517', 'stroke-width': 4, fill: 'none' }, e.c2);
+        // paysage du Moyen Atlas au soir : ciel, crêtes lointaines, deux cônes à cratère, cèdres, coulée figée
+        var keep = function (el) { el.setAttribute('data-keep', 1); return el; };
+        var df = S('defs', {}, svg);
+        var sky = S('linearGradient', { id: 'vsky', x1: 0, y1: 0, x2: 0, y2: 1 }, df);
+        S('stop', { offset: 0, 'stop-color': '#1b2436' }, sky); S('stop', { offset: 1, 'stop-color': '#6b4f44' }, sky);
+        var cone = S('linearGradient', { id: 'vcone', x1: 0, y1: 0, x2: 1, y2: 0 }, df);
+        S('stop', { offset: 0, 'stop-color': '#6a4b3c' }, cone); S('stop', { offset: 0.55, 'stop-color': '#4a342b' }, cone); S('stop', { offset: 1, 'stop-color': '#2e221d' }, cone);
+        keep(S('rect', { x: 0, y: 0, width: 360, height: 210, fill: 'url(#vsky)' }, svg));
+        keep(S('path', { d: 'M0 175 L40 150 L85 165 L130 140 L180 160 L230 138 L280 158 L320 145 L360 160 L360 210 L0 210 Z', fill: '#3a3f4f', opacity: 0.7 }, svg));
+        keep(S('rect', { x: 0, y: 200, width: 360, height: 100, fill: '#55602f' }, svg));
+        keep(S('path', { d: 'M0 214 Q90 206 180 216 T360 212 L360 300 L0 300 Z', fill: '#4b552a' }, svg));
+        e.c1 = S('path', { d: 'M28 204 Q62 176 76 150 L104 150 Q118 176 152 204 Z', fill: 'url(#vcone)' }, svg);
+        S('ellipse', { cx: 90, cy: 151, rx: 14, ry: 3.5, fill: '#1f1714' }, e.c1);
+        e.c2 = S('path', { d: 'M170 206 Q214 168 228 124 L256 124 Q270 168 314 206 Z', fill: 'url(#vcone)' }, svg);
+        S('ellipse', { cx: 242, cy: 125, rx: 15, ry: 4, fill: '#1f1714' }, e.c2);
+        [[22, 212], [158, 214], [330, 210], [345, 222]].forEach(function (p) {   // cèdres
+          var g = keep(S('g', {}, svg));
+          S('rect', { x: p[0] - 1.5, y: p[1] - 4, width: 3, height: 8, fill: '#2a1f17' }, g);
+          S('path', { d: 'M' + (p[0] - 10) + ' ' + (p[1] - 3) + ' L' + p[0] + ' ' + (p[1] - 26) + ' L' + (p[0] + 10) + ' ' + (p[1] - 3) + ' Z', fill: '#25402c' }, g);
+        });
         e.roche = S('g', {}, svg);
-        [[60, 250], [120, 262], [200, 255], [280, 248], [320, 266]].forEach(function (p) { S('ellipse', { cx: p[0], cy: p[1], rx: 14, ry: 8, fill: '#1c1d20' }, e.roche); });
+        S('path', { d: 'M232 206 Q250 232 296 240 Q330 246 352 262', stroke: '#26211f', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round' }, e.roche);
+        [[60, 250], [120, 262], [200, 255], [280, 248], [320, 266]].forEach(function (p) {
+          S('ellipse', { cx: p[0], cy: p[1], rx: 14, ry: 8, fill: '#1c1d20' }, e.roche);
+          [[-5, -2], [3, 1], [6, -3]].forEach(function (h) { S('circle', { cx: p[0] + h[0], cy: p[1] + h[1], r: 1.4, fill: '#3a3b40' }, e.roche); });   // pierres poreuses
+        });
         T(svg, 180, 290, 'Azrou, Moyen Atlas', 'tag');
         e.q = T(svg, 180, 50, 'coulée ou explosion ?', 'lbl big acc');
         return e;

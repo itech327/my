@@ -10,6 +10,7 @@ import html
 import json
 import os
 import re
+import hashlib
 import shutil
 import subprocess
 from pathlib import Path
@@ -244,7 +245,10 @@ def home_page(s, cfg, lessons):
         if not mine:
             out.append('<p class="empty">Les leçons de ce niveau arrivent bientôt.</p>\n')
         for i, m in enumerate(mine, 1):
-            out.append(f'<a class="lesson" href="{m["id"]}/" data-lesson="{m["id"]}"><span class="n">{i}</span><span>'
+            th = MV / 'thumbs' / s / f'{m["id"]}.svg'
+            num = (f'<span class="th"><img src="thumbs/{m["id"]}.svg?v={hashlib.sha1(th.read_bytes()).hexdigest()[:8]}" alt="" width="96" height="80" loading="lazy" decoding="async"><span class="n">{i}</span></span>'
+                   if th.exists() else f'<span class="n">{i}</span>')
+            out.append(f'<a class="lesson" href="{m["id"]}/" data-lesson="{m["id"]}">{num}<span>'
                        f'<span class="eyebrow">{E(m["theme"])}</span><b>{E(m["title"])}</b><span class="ar">{E(m["ar"])}</span></span></a>\n')
     out.append(footer(s) + '\n</main>\n</body>\n</html>\n')
     return ''.join(out)
@@ -342,6 +346,8 @@ def build():
             shutil.copy(MV / 'core' / f, d / 'core' / f)
         shutil.copytree(ROOT / 'fonts', d / 'fonts')
         shutil.copytree(ROOT / 'icons', d / 'icons')
+        if (MV / 'thumbs' / s).exists():
+            shutil.copytree(MV / 'thumbs' / s, d / 'thumbs')                             # vignettes des leçons (tools/thumbs/make_thumbs.py)
         if s in SEO:
             shutil.copy(MV / 'og' / f'og-{s}.png', d / 'og.png')                     # image de partage 1200x630
         lessons = lessons_of(s)
