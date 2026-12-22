@@ -119,6 +119,7 @@
     '.lab-bar2{bottom:calc(12px + env(safe-area-inset-bottom,0px));opacity:.96}',
     '.lab-bar2.min{padding:4px 8px;gap:4px;border-radius:999px}',
     '.lab-bar2.min b,.lab-bar2.min button:not([data-a=tog]){display:none}',
+    '.lab-bar2.min>span:not(.lab-dot){display:none}body:has(.lab-bar2){padding-bottom:64px}.lab-bar2{transition:transform .25s,opacity .25s}.lab-bar2.away{transform:translateY(140%);opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){.lab-bar2{transition:none}}',
     '.lab-bar2 [data-a=tog]{min-width:34px;padding:4px 8px}',
     'body.lab-has-bar{padding-bottom:96px}',
     '.lab-dot{width:9px;height:9px;border-radius:50%;background:var(--teal);display:inline-block}',
@@ -826,7 +827,17 @@
   /* ---------- barre de session ---------- */
   var bar = null;
   function render() {
-    if (!bar) { bar = h('div', { 'class': 'lab-bar2 lab-noprint', role: 'region', 'aria-label': 'Session' }); document.body.appendChild(bar); }
+    if (!bar) {
+      bar = h('div', { 'class': 'lab-bar2 lab-noprint', role: 'region', 'aria-label': 'Session' }); document.body.appendChild(bar);
+      // réduite, la barre s'efface pendant qu'on descend dans la page et revient dès qu'on remonte : elle ne cache plus le contenu
+      var lastY = window.scrollY || 0;
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY || 0;
+        if (Math.abs(y - lastY) < 8) return;
+        bar.classList.toggle('away', bar.classList.contains('min') && y > lastY && y > 80);
+        lastY = y;
+      }, { passive: true });
+    }
     var s = Sess.cur();
     if (!s) {
       bar.innerHTML = '<span class="lab-dot off"></span><span>Sans session</span><button type="button" data-a="start">Démarrer</button>' + (Sess.hist().length ? '<button type="button" data-a="last">Dernier rapport</button>' : '') + (CFG.map ? '<button type="button" data-a="week">Défi</button>' : '') + '<button type="button" data-a="tog" aria-label="Réduire ou agrandir la barre">' + (isMin() ? '▴' : '▾') + '</button>';

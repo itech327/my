@@ -5,7 +5,7 @@ Usage : python3 tools/taches_index.py   (puis python3 tools/build.py)
 Pour ajouter une leçon : une ligne dans LECONS (fichier, titre FR, titre AR) et ses trois tâches dans taches/.
 Les titres des tâches sont lus dans taches/LECONS.json, tenu à jour par ce script.
 """
-import html, json, os, re
+import hashlib, html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'taches', 'LECONS.json')
@@ -48,7 +48,11 @@ def page(lecons, head_css):
         for L in ls:
             links = ''.join(f'<a href="taches/{t["id"]}.html"><b aria-hidden="true">{i}</b><span>{E(t["fr"])}<i lang="ar" dir="rtl">{E(t["ar"])}</i></span></a>'
                             for i, t in enumerate(L['taches'], 1))
-            items.append(f'<details class="lec"><summary><span>{E(L["fr"])}<i lang="ar" dir="rtl">{E(L["ar"])}</i></span></summary><div class="taches">{links}</div></details>')
+            key = re.sub(r'-t\d+$', '', L['taches'][0]['id'])
+            th = os.path.join(ROOT, 'taches', 'thumbs', key + '.svg')
+            img = (f'<img src="taches/thumbs/{key}.svg?v={hashlib.sha1(open(th, "rb").read()).hexdigest()[:8]}" alt="" width="84" height="56" loading="lazy" decoding="async">'
+                   if os.path.exists(th) else '')
+            items.append(f'<details class="lec"><summary>{img}<span>{E(L["fr"])}<i lang="ar" dir="rtl">{E(L["ar"])}</i></span></summary><div class="taches">{links}</div></details>')
         secs.append(f'<section class="year" id="{sid}"><div class="yhead"><h2>{SUBJ[subj][0]} · {fr}</h2><p lang="ar" dir="rtl">{SUBJ[subj][1]} · {ar}</p></div>\n' + '\n'.join(items) + '\n</section>')
     return f'''<!DOCTYPE html>
 <html lang="fr">
@@ -72,6 +76,7 @@ def page(lecons, head_css):
 .yhead h2{{margin:0;font-size:18px}}.yhead p{{margin:0;font-family:var(--f-ar);font-weight:700;color:var(--muted)}}
 .lec{{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:8px 0}}
 .lec summary{{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px}}
+.lec summary img{{flex:none;width:84px;height:56px;border-radius:9px;border:1px solid var(--line);object-fit:cover;background:#141322}}
 .lec summary::-webkit-details-marker{{display:none}}
 .lec summary span{{flex:1;display:flex;flex-direction:column;font-weight:700;font-size:15px;line-height:1.35}}
 .lec summary span i{{font-style:normal;font-weight:500;font-family:var(--f-ar);font-size:14px;color:var(--muted);text-align:right}}
