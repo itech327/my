@@ -56,6 +56,21 @@ a.course{color:var(--teal);font-size:.95rem;text-decoration:none;border-bottom:1
 .steps span{flex:1;height:5px;border-radius:9px;background:var(--line)}
 .steps span.on{background:var(--lamp)}
 .illu{width:100%;height:auto;display:block;border-radius:14px;background:var(--surface-2)}
+/* Scène vivante (lecon-accroche) : classes d’animation pour les dessins des cartes, état révélé .rev */
+.illu .scn-rev{opacity:0;transition:opacity .7s}.illu.rev .scn-rev{opacity:1}.illu.rev .scn-pre{opacity:0;transition:opacity .7s}
+.illu .a-float,.illu .a-pulse,.illu .a-sway{transform-box:fill-box;transform-origin:center}
+.illu .a-float{animation:aFloat 3.2s ease-in-out infinite}.illu .a-sway{animation:aSway 2.6s ease-in-out infinite}
+.illu .a-pulse{animation:aPulse 1.8s ease-in-out infinite}.illu .a-blink{animation:aBlink 1.6s steps(2,start) infinite}
+.illu .a-flow{stroke-dasharray:6 6;animation:aFlow 1.4s linear infinite}
+.illu .a-rise{transform-box:fill-box;animation:aRise 2.8s ease-in infinite}.illu .a-rise.d1{animation-delay:.9s}.illu .a-rise.d2{animation-delay:1.8s}
+@keyframes aFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,-4px)}}@keyframes aSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes aPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.8}}@keyframes aBlink{to{visibility:hidden}}
+@keyframes aFlow{to{stroke-dashoffset:-24}}@keyframes aRise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
+.bet{border:1px dashed var(--lamp);border-radius:14px;padding:10px 12px;margin-top:12px}.bet p{margin:4px 0;font-weight:700}
+.bet .opts{display:flex;flex-direction:column;gap:8px;margin-top:8px}.bet .opts button{min-height:44px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:8px 12px}
+.bet .opts button.on{border-color:var(--lamp);box-shadow:0 0 0 2px var(--lamp) inset}.bet small{display:block;margin-top:6px;color:var(--muted)}
+.scn-cap{margin:6px 0 10px;font-size:.95rem}
+@media (prefers-reduced-motion:reduce){.illu *{animation:none!important;transition:none!important}}
 .blur{filter:blur(7px) saturate(.8);animation:unveil 1.6s ease forwards}
 @keyframes unveil{from{filter:blur(14px)}to{filter:blur(6px) saturate(.85)}}
 .veil{position:relative}
@@ -313,7 +328,7 @@ function renderStep(n){
   var i=cur,d=DOORS[i],b=$('#dBody');b.innerHTML='';steps(n);
   if(n===0){
     var m=h('div');mentor(m,'Une énigme pour commencer. Ne cherche pas encore la réponse : garde-la en tête.','لغز للبداية. لا تبحث عن الجواب الآن، احتفظ به في ذهنك.');b.appendChild(m);
-    var c=h('div',{'class':'card'});c.innerHTML=ILL[d.ill]+'<p class="hook">'+d.hook+'</p><div class="ar">'+d.hookAr+'</div>'+listen(i);b.appendChild(c);
+    var c=h('div',{'class':'card'});c.innerHTML=ILL[d.ill]+'<p class="hook">'+d.hook+'</p><div class="ar">'+d.hookAr+'</div>'+listen(i);b.appendChild(c);betBox(c,i,d);
     b.appendChild(h('button',{'class':'btn full',on:{click:function(){st._seenHook=st._seenHook||{};st._seenHook[i]=1;save();renderStep(1)}}},'Chercher les 3 parties'));
     if(hasCourse(d))b.appendChild(h('p',{style:'text-align:center;margin:12px 0 0'},'<a class="course" href="'+courseUrl(d)+'" target="_blank" rel="noopener">Ouvrir le cours complet</a>'));
     return;
@@ -376,13 +391,23 @@ function renderStep(n){
   b.appendChild(c);
   var m2=h('div');mentor(m2,'Rappel de l’énigme : «'+d.hook+'»',null);b.appendChild(m2);
 }
+function betLabel(o){return '<span style="display:block">'+o[0]+'</span><span dir="rtl" style="display:block;text-align:right;font-family:var(--f-ar)">'+o[1]+'</span>'}
+/* « Ton pari · رهانك » (lecon-accroche) : facultatif (d.bet), aucun verdict avant la fin de la porte. */
+function betBox(c,i,d){if(!d.bet)return;st.bet=st.bet||{};
+  var w=h('div',{'class':'bet'});w.innerHTML='<div class="eyebrow">Ton pari · رهانك</div><p>'+d.bet.q+'</p><div class="ar">'+d.bet.qAr+'</div>';
+  var o=h('div',{'class':'opts'}),note=h('small');
+  d.bet.o.forEach(function(op,k){var bt=h('button',{type:'button','class':st.bet[i]===k?'on':'',on:{click:function(){st.bet[i]=k;save();[].forEach.call(o.children,function(x,j){x.className=j===k?'on':''});note.textContent='Pari noté. La réponse arrive à la fin de la porte. · سُجّل رهانك، والجواب في آخر الباب.'}}},betLabel(op));o.appendChild(bt)});
+  if(st.bet[i]!=null)note.textContent='Pari noté. La réponse arrive à la fin de la porte. · سُجّل رهانك، والجواب في آخر الباب.';
+  w.appendChild(o);w.appendChild(note);c.appendChild(w)}
+function revealScene(i,d){if(!d.bet)return '';var p=st.bet&&st.bet[i]!=null?'<p class="scn-cap" style="color:var(--muted)">Ton pari : '+betLabel(d.bet.o[st.bet[i]])+'</p>':'';
+  return ILL[d.ill].replace('class="illu"','class="illu rev"')+(d.bet.cap?'<p class="scn-cap">'+d.bet.cap+'</p><div class="ar scn-cap">'+d.bet.capAr+'</div>':'')+p}
 function renderReveal(){
   var i=cur,d=DOORS[i],b=$('#dBody');
   if(!st.done[i]){st.done[i]=1;track('done',i);save()}
   var nx=DOORS[i+1];
   var c=h('div',{'class':'card reveal'});
   c.innerHTML='<div class="frags" style="justify-content:center;margin:2px 0 8px"><i class="on"></i><i class="on"></i><i class="on"></i></div>'+
-   '<h2>Énigme résolue</h2><p style="margin:0 0 4px">'+d.reveal+'</p><div class="ar">'+d.revealAr+'</div>'+
+   '<h2>Énigme résolue</h2>'+revealScene(i,d)+'<p style="margin:0 0 4px">'+d.reveal+'</p><div class="ar">'+d.revealAr+'</div>'+
    '<div class="next"><div class="eyebrow">Derrière la porte suivante · وراء الباب الموالي</div>'+
    '<div class="veil">'+ILL[nx.ill].replace('class="illu"','class="illu blur"')+'<div class="q">?</div></div>'+
    '<p style="margin:10px 0 2px;font-weight:700">'+d.cliff+'</p><div class="ar">'+d.cliffAr+'</div></div>';
