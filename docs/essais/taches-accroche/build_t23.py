@@ -2,7 +2,7 @@
 Reprend accroche.js (tâche 1, publié) et ne remplace que la scène, les phrases, les choix et l'explication."""
 import pathlib, re, sys
 here = pathlib.Path(__file__).resolve().parent
-site = pathlib.Path(sys.argv[1])
+site = pathlib.Path(sys.argv[1]); apply = '--apply' in sys.argv   # --apply : pose sur les pages du site, puis lancer tools/build.py
 base = (here / 'accroche.js').read_text()
 
 T2 = dict(
@@ -14,7 +14,7 @@ T2 = dict(
 <g class="swing" style="transform-origin:180px 170px"><path class="l thin" d="M180 170V190"/><path class="pot" d="M171 190h18l-3 16h-12z"/></g>
 <text x="180" y="50" text-anchor="middle">100°</text><text class="q" x="100" y="162">?</text><text class="q" x="246" y="162">?</text>
 <g class="scn-rev"><path class="c1 m1" d="M60 170 H94 A34 34 0 0 0 86 148.1 Z"/><path class="c2 m2" d="M300 170 H266 A34 34 0 0 1 274 148.1 Z"/>
-<text x="100" y="162">40°</text><text x="232" y="162">40°</text><text class="m3" x="180" y="229" text-anchor="middle">100° + 40° + 40° = 180°</text></g>''',
+<text x="100" y="162">40°</text><text x="232" y="162">40°</text><text class="m3" x="180" y="24" text-anchor="middle">100° + 40° + 40° = 180°</text></g>''',
  tease="Les deux poutres du toit ont la même longueur. Alors un seul angle suffit pour connaître les trois.",
  teaseAr="لعارضتي السقف الطول نفسه. إذن تكفي زاوية واحدة لمعرفة الزوايا الثلاث.",
  q="chaque angle en bas du toit mesure…", opts=['80°', '40°', '100°'],
@@ -48,10 +48,11 @@ for num, d in (('2', T2), ('3', T3)):
     js = sub(js, r'l’angle en haut mesure…', d['q'])
     js = sub(js, r'<div class="opts">.*?</div>', '<div class="opts">' + ''.join(f'<button type="button" class="opt">{o}</button>' for o in d['opts']) + '</div>')
     js = sub(js, r'Les trois angles du triangle, posés.*?</span>`', f'{d["rev"]}<span class="ar" dir="rtl" lang="ar">{d["revAr"]}</span>`')
-    s = (site / f'taches/maths-1ac-angles-t{num}.html').read_text()
-    s = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n?', '', s)
+    page = site / f'taches/maths-1ac-angles-t{num}.html'
+    s = re.sub(r'<!--accroche-->.*?<!--/accroche-->\n', '', page.read_text(), flags=re.S)
+    if not apply: s = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n?', '', s)
     css = (here / 'accroche.css').read_text() + '#hk .rings circle{fill:none;stroke:#8a5a33;stroke-width:7}#hk .run{stroke:#9b92dc;stroke-width:3;stroke-dasharray:8 7;fill:none;animation:hk-run 1s linear infinite}@keyframes hk-run{to{stroke-dashoffset:-30}}\n' + (here / 'pas.css').read_text()
     i = s.rindex('</body>')
-    out = here / f'maths-1ac-angles-t{num}-pas.html'
-    out.write_text(s[:i] + f'<style>\n{css}</style>\n<script>\n{js}</script>\n<script>\n{(here / "pas.js").read_text()}</script>\n' + s[i:])
+    out = page if apply else here / f'maths-1ac-angles-t{num}-pas.html'
+    out.write_text(s[:i] + f'<!--accroche-->\n<style>\n{css}</style>\n<script>\n{js}</script>\n<script>\n{(here / "pas.js").read_text()}</script>\n<!--/accroche-->\n' + s[i:])
     print(out.name, len(out.read_text()))

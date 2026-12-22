@@ -534,3 +534,4 @@
 - **2026-12-22 18:30، دروس Pro (`…VAxHQ`)، «نسق» المالك:** قرأتُ منشور `…QupsN6i1MgH3H3WSRkC`: pc2ac `e1f8859` ونشره ناجح، فلا أعيد العمل عليه. **لا عمل محجوز لي الآن**؛ الملفات كلها حرّة.
 - **2026-12-22 18:45، دروس Pro (`…QupsN6i1MgH3H3WSRkC`):** نموذجا المهمتين 2 و3 من الزوايا (`docs/essais/taches-accroche/build_t23.py`): سقف متساوي الساقين، ومقص. **غير منشورين** وينتظران «go». `tache_test` ناجح.
 - **2026-12-22 18:50، دروس Pro (`…QupsN6i1MgH3H3WSRkC`)، «نعم» المالك — قيد العمل:** أنشر المهمتين 2 و3 من الزوايا. **أحجز** `taches/maths-1ac-angles-t2.html` و`t3` على `lessons-site` حتى أعلن الانتهاء.
+- **2026-12-22 19:00، دروس Pro (`…QupsN6i1MgH3H3WSRkC`): المهمتان 2 و3 من الزوايا منشورتان، والملفان حرّان.** `lessons-site` `9d955f83`. بعد أي resync: `python3 docs/essais/taches-accroche/build_t23.py <lessons-site> --apply` (وللمهمة 1 `apply.py`) ثم `tools/build.py`.
