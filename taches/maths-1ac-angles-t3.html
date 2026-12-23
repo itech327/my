@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; https://static.cloudflareinsights.com https://challenges.cloudflare.com &#x27;sha256-RDVbDMfSnZu7qHrT5j0pdWTr83/+sSYi3Nc0UylM+H0=&#x27; &#x27;sha256-MG5zLy7wiJLCsx6ztDhq3SkoD/yKD/GfhD+5GZdkt5M=&#x27; &#x27;sha256-HJ1CdSjN+GzWFsJRmC5YQoOl5bUeYH8rINceCfN1iKI=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://relay.taalim.men https://cloudflareinsights.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; https://static.cloudflareinsights.com https://challenges.cloudflare.com &#x27;sha256-RDVbDMfSnZu7qHrT5j0pdWTr83/+sSYi3Nc0UylM+H0=&#x27; &#x27;sha256-MG5zLy7wiJLCsx6ztDhq3SkoD/yKD/GfhD+5GZdkt5M=&#x27; &#x27;sha256-HJ1CdSjN+GzWFsJRmC5YQoOl5bUeYH8rINceCfN1iKI=&#x27; &#x27;sha256-ku3l3gxUSle00DVl3vpWHvcO5h5oEyWc72nXQMK/4vg=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://relay.taalim.men https://cloudflareinsights.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com; media-src &#x27;self&#x27;">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Complémentaires, supplémentaires, opposés · Les angles du triangle · Maths 1AC | المتتامة والمتكاملة والمتقابلة بالرأس</title><!--seo:tache--><meta name="description" content="مهمة صريحة في الرياضيات (1AC): المتتامة والمتكاملة والمتقابلة بالرأس، من درس «زوايا المثلث». Tâche explicite de maths 1AC : complémentaires, supplémentaires, opposés (Les angles du triangle). Gratuit, avec aide pas à pas."><link rel="canonical" href="https://taalim.men/taches/maths-1ac-angles-t3"><!--/seo:tache-->
 <link rel="stylesheet" href="../fonts/fonts.css">
@@ -1027,6 +1027,28 @@ show();
 })();
 </script>
 <!--/accroche-->
+<!--voix-->
+<style>
+#voix{display:block;width:100%;min-height:48px;margin:8px 0 0;border:0;border-radius:12px;background:#1d1733;color:#fff;font-weight:700;font-size:1.1rem;cursor:pointer;animation:vx 1.6s ease-in-out infinite}#voix.on{animation:none;background:#b8328f}@keyframes vx{50%{box-shadow:0 0 0 7px rgba(184,50,143,.3)}}@media(prefers-reduced-motion:reduce){#voix{animation:none}}#rep{margin:8px 0 0;padding:8px 12px;border-radius:12px;background:#fff;color:#1d1733;border-inline-start:5px solid #ffc766;font-weight:700;line-height:1.6}#rep.s{border-color:#b8328f}
+</style>
+<script>
+addEventListener('DOMContentLoaded', () => { const VOIX = 'audio/angles-t3.mp3', LIGNES = [[0, "إلياس", "باش نعرف الزاوية من جهة المقبضين، خاصني المنقلة."], [3.01, "سلمى", "بلا منقلة. كل شفرة خط واحد، من الراس حتى للمقبض."], [8.26, "إلياس", "خط واحد... وأشنو يعني؟"], [10.28, "سلمى", "يعني جوج خطوط مقاطعين. دابا عطيني تقديرك: شحال هي الزاوية من جهة المقبضين؟"]];
+/* Deux voix discutent la question, avec la réplique écrite. Rien ne joue sans un geste de l'élève. */
+(() => {
+const fig = document.querySelector('#hk figure'); if (!fig) return;
+const a = new Audio(VOIX), b = document.createElement('button'), c = document.createElement('p');
+b.type = 'button'; b.id = 'voix'; c.id = 'rep'; c.dir = 'rtl'; c.lang = 'ar'; c.hidden = true;
+const paint = on => { b.innerHTML = on ? '❚❚ <span lang="ar">وقّف</span>' : '▶ <span lang="ar">سمع النقاش</span>'; b.classList.toggle('on', on); };
+paint(false);
+b.onclick = () => a.paused ? a.play().catch(() => paint(false)) : a.pause();
+a.onplay = () => paint(true); a.onpause = a.onended = () => paint(false);
+a.ontimeupdate = () => { const l = [...LIGNES].reverse().find(x => a.currentTime >= x[0]); if (!l) return; c.hidden = false; c.innerHTML = '<b></b> '; c.firstChild.textContent = l[1] + ':'; c.append(l[2]); c.className = l[1] === 'سلمى' ? 's' : 'i'; };
+fig.after(b, c);
+addEventListener('hashchange', () => a.pause());
+})();
+});
+</script>
+<!--/voix-->
 <!--cfwa--><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "db549cb3bc67427fb5d07718f9c3ca52"}'></script><!--/cfwa-->
 </body>
 </html>

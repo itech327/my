@@ -269,7 +269,7 @@ for f in sorted(os.listdir(_td)) if os.path.isdir(_td) else []:
         _th = re.sub(r'<!--seo:tache-->.*?<!--/seo:tache-->', '', _th, flags=re.S)
         _th = re.sub(r'<title>[^<]*</title>', '<title>' + _html.escape(f"{_m['fr'][:1].upper()}{_m['fr'][1:]} · {_m['chfr']} · Maths {_m['niv']} | {_m['ar']}") + '</title>' + _tags, _th, count=1)
         wr('taches/' + f, _th)
-    _th = add_beacon(_th); wr('taches/' + f, meta_csp(_th, csp_for(_th, False)))
+    _th = add_beacon(_th); wr('taches/' + f, meta_csp(_th, csp_for(_th, False) + ("; media-src 'self'" if '<!--voix-->' in _th else '')))
     urls.append(SITE + 'taches/' + f[:-5])
 # leçons Pro offertes à l'essai (essai-pro/*.html) : autonomes, avec leur son (media-src) et leurs polices
 _ed = os.path.join(ROOT, 'essai-pro')

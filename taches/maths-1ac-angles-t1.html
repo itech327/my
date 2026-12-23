@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; https://static.cloudflareinsights.com https://challenges.cloudflare.com &#x27;sha256-YXN6jpyf/zd6ghXArZ8Hr7tEQnqgwvlKl8tw6267y58=&#x27; &#x27;sha256-Ewg9MlWfupyBUZiw8IgxI1dCmhaHqn9r6eVGItA/gEg=&#x27; &#x27;sha256-HJ1CdSjN+GzWFsJRmC5YQoOl5bUeYH8rINceCfN1iKI=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://relay.taalim.men https://cloudflareinsights.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; https://static.cloudflareinsights.com https://challenges.cloudflare.com &#x27;sha256-YXN6jpyf/zd6ghXArZ8Hr7tEQnqgwvlKl8tw6267y58=&#x27; &#x27;sha256-Ewg9MlWfupyBUZiw8IgxI1dCmhaHqn9r6eVGItA/gEg=&#x27; &#x27;sha256-HJ1CdSjN+GzWFsJRmC5YQoOl5bUeYH8rINceCfN1iKI=&#x27; &#x27;sha256-wHevYY57SuO9rA/M5j8D8r54yrkRR8zOmAJ7kyjSohY=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://relay.taalim.men https://cloudflareinsights.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com; media-src &#x27;self&#x27;">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La somme des angles · Les angles du triangle · Maths 1AC | مجموع قياسات الزوايا</title><!--seo:tache--><meta name="description" content="مهمة صريحة في الرياضيات (1AC): مجموع قياسات الزوايا، من درس «زوايا المثلث». Tâche explicite de maths 1AC : la somme des angles (Les angles du triangle). Gratuit, avec aide pas à pas."><link rel="canonical" href="https://taalim.men/taches/maths-1ac-angles-t1"><!--/seo:tache-->
 <link rel="stylesheet" href="../fonts/fonts.css">
@@ -1030,6 +1030,28 @@ show();
 })();
 </script>
 <!--/accroche-->
+<!--voix-->
+<style>
+#voix{display:block;width:100%;min-height:48px;margin:8px 0 0;border:0;border-radius:12px;background:#1d1733;color:#fff;font-weight:700;font-size:1.1rem;cursor:pointer;animation:vx 1.6s ease-in-out infinite}#voix.on{animation:none;background:#b8328f}@keyframes vx{50%{box-shadow:0 0 0 7px rgba(184,50,143,.3)}}@media(prefers-reduced-motion:reduce){#voix{animation:none}}#rep{margin:8px 0 0;padding:8px 12px;border-radius:12px;background:#fff;color:#1d1733;border-inline-start:5px solid #ffc766;font-weight:700;line-height:1.6}#rep.s{border-color:#b8328f}
+</style>
+<script>
+addEventListener('DOMContentLoaded', () => { const VOIX = 'audio/angles-t1.mp3', LIGNES = [[0, "إلياس", "باش نعرف الزاوية اللي الفوق، خاصني نطلع ونقيسها."], [2.62, "سلمى", "بلا ما تطلع. شوف التحت: السلّوم داير 75 درجة مع الأرض، والحيط واقف على 90."], [8.32, "إلياس", "وأشنو دخل هادو فالزاوية اللي الفوق؟"], [10.13, "سلمى", "الأرض والحيط والسلّوم، شنو الشكل اللي كيديرو؟ فكر فيها، وعطيني تقديرك."]];
+/* Deux voix discutent la question, avec la réplique écrite. Rien ne joue sans un geste de l'élève. */
+(() => {
+const fig = document.querySelector('#hk figure'); if (!fig) return;
+const a = new Audio(VOIX), b = document.createElement('button'), c = document.createElement('p');
+b.type = 'button'; b.id = 'voix'; c.id = 'rep'; c.dir = 'rtl'; c.lang = 'ar'; c.hidden = true;
+const paint = on => { b.innerHTML = on ? '❚❚ <span lang="ar">وقّف</span>' : '▶ <span lang="ar">سمع النقاش</span>'; b.classList.toggle('on', on); };
+paint(false);
+b.onclick = () => a.paused ? a.play().catch(() => paint(false)) : a.pause();
+a.onplay = () => paint(true); a.onpause = a.onended = () => paint(false);
+a.ontimeupdate = () => { const l = [...LIGNES].reverse().find(x => a.currentTime >= x[0]); if (!l) return; c.hidden = false; c.innerHTML = '<b></b> '; c.firstChild.textContent = l[1] + ':'; c.append(l[2]); c.className = l[1] === 'سلمى' ? 's' : 'i'; };
+fig.after(b, c);
+addEventListener('hashchange', () => a.pause());
+})();
+});
+</script>
+<!--/voix-->
 <!--cfwa--><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "db549cb3bc67427fb5d07718f9c3ca52"}'></script><!--/cfwa-->
 </body>
 </html>
