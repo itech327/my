@@ -29,8 +29,8 @@ box.innerHTML = `<figure>${SVG}<figcaption aria-live="polite"></figcaption></fig
 <p class="note">Aucun nom demandé. Une visite anonyme (page, heure, pays) est signalée à l’enseignant. <a href="../confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></p>`;
 const head = $('#head'), brand = head.querySelector('.brand');
 brand.after(box);
-// le pari est enregistré ; la réponse n'apparaît qu'après 3 réponses justes du premier coup
-let bet = '', open = false;
+// le pari est enregistré ; la réponse n'apparaît qu'après 3 réponses justes du premier coup, ou à la fin de la série « Je vérifie »
+let bet = '', open = false, ended = false;
 const reveal = () => { open = true;
   box.querySelector('.scn').classList.add('rev');
   box.querySelector('figcaption').innerHTML = `Ton estimation : <bdi dir="ltr">${bet}</bdi>. Les trois angles du triangle, posés côte à côte, forment une ligne droite : 180°. Il suffit d’en connaître deux.<span class="ar" dir="rtl" lang="ar">زوايا المثلث الثلاث، جنباً إلى جنب، تكوّن خطاً مستقيماً: <bdi dir="ltr">180°</bdi>. تكفي معرفة اثنتين.</span>`;
@@ -39,6 +39,7 @@ box.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
   box.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === b));
   bet = b.textContent;
   if (open) return reveal();
+  if (ended) return announce();
   box.querySelector('figcaption').innerHTML = 'Estimation notée. Fais la tâche : la réponse reviendra ici.<span class="ar" dir="rtl" lang="ar">سُجّل تقديرك. أنجز المهمة وسيظهر الجواب هنا.</span>';
   box.querySelector('.go').hidden = false;
 }));
@@ -55,15 +56,21 @@ const good = () => Object.values(S.first).filter(Boolean).length;
 const paint = msg => { const deg = Math.min(180, Math.round(good() * 180 / GOAL));
   meter.querySelector('.fg').style.strokeDasharray = `${deg / 1.8} 100`;
   meter.querySelector('span').textContent = msg || `${deg}° / 180°`; meter.classList.toggle('full', deg === 180); meter.hidden = !Object.keys(S.first).length; };
+const announce = () => { if (!bet || open) return;
+  reveal(); meter.hidden = false; paint('Voir la réponse à ton estimation ↑');
+  // en mode « une étape à la fois », le message ramène à la scène
+  meter.style.cursor = 'pointer'; meter.style.pointerEvents = 'auto'; meter.tabIndex = 0; meter.setAttribute('role', 'button');
+  meter.onclick = () => { location.hash = ''; setTimeout(() => box.scrollIntoView(), 60); };
+  meter.onkeydown = e => { if (e.key === 'Enter') meter.onclick(); };
+};
+// fin de tâche : la série « Je vérifie » est terminée, quel que soit le score
+const series = window.labSeries;
+window.labSeries = (...a) => { if (series) series(...a); ended = true; announce(); };
 const base = window.score;
 window.score = (id, ok, code, assisted) => { const first = !(id in S.first); base(id, ok, code, assisted);
   if (!first) return; row = ok && !assisted ? row + 1 : 0;
   paint(row >= 3 ? `${row} d’affilée · ${Math.min(180, Math.round(good() * 180 / GOAL))}°` : '');
-  if (bet && !open && good() >= 3) { reveal(); paint('Voir la réponse à ton estimation ↑');
-    // en mode « une étape à la fois », le message ramène à la scène
-    meter.style.cursor = 'pointer'; meter.style.pointerEvents = 'auto'; meter.tabIndex = 0; meter.setAttribute('role', 'button');
-    meter.onclick = () => { location.hash = ''; setTimeout(() => box.scrollIntoView(), 60); };
-    meter.onkeydown = e => { if (e.key === 'Enter') meter.onclick(); }; }
+  if (good() >= 3) announce();
   meter.classList.remove('pop'); void meter.offsetWidth; if (ok && !assisted) meter.classList.add('pop'); };
 paint();
 // session : proposée quand l'élève arrive à « Je me prépare »
