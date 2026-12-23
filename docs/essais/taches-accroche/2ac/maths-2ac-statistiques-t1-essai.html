@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Effectifs et fréquences · Statistiques · Maths 2AC | الحصيصات والترددات</title><!--seo:tache--><meta name="description" content="مهمة صريحة في الرياضيات (2AC): الحصيصات والترددات، من درس «الإحصاء». Tâche explicite de maths 2AC : effectifs et fréquences (Statistiques). Gratuit, avec aide pas à pas."><link rel="canonical" href="https://taalim.men/taches/maths-2ac-statistiques-t1"><!--/seo:tache-->
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* STYLE:BEGIN · Le concept en main · engine v1.3 · do not edit in a lesson */
+:root{color-scheme:dark light;--bg:#0d0b14;--ink:#f2eff9;--soft:#aaa3bf;--card:#161320;--line:#2f2942;--glow-text:#f5c26b;--heat-text:#b9b2ec;--blue:#e371cb;--ok:#6ccdb6;--bad:#f27b60;--glow:#f5c26b;--heat:#f27b60}
+/* identité taalim.men : sombre par défaut ; clair si l’appareil le demande. Variables simples, sans light-dark(), pour les télés */
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f7f5fb;--ink:#1d1830;--soft:#5b5470;--card:#fff;--line:#ddd7ea;--glow-text:#8a5a00;--heat-text:#6a5fc4;--blue:#c2409f;--ok:#2f9c84;--bad:#c0452c}}
+:root[data-theme=light]{--bg:#f7f5fb;--ink:#1d1830;--soft:#5b5470;--card:#fff;--line:#ddd7ea;--glow-text:#8a5a00;--heat-text:#6a5fc4;--blue:#c2409f;--ok:#2f9c84;--bad:#c0452c}
+:root[data-theme=dark]{--bg:#0d0b14;--ink:#f2eff9;--soft:#aaa3bf;--card:#161320;--line:#2f2942;--glow-text:#f5c26b;--heat-text:#b9b2ec;--blue:#e371cb;--ok:#6ccdb6;--bad:#f27b60}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+h1,h2,h3,.hand{font-family:Figtree,system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,6vw,44px)}h2{font-size:26px;margin:2px 0 8px}h3{font-size:20px;margin:12px 0 6px}
+p{margin:6px 0}
+.ar{font-family:Cairo,"Segoe UI",Tahoma,sans-serif;direction:rtl;text-align:right;color:var(--soft);font-size:17px;margin:4px 0}
+.num{font:700 15px Figtree,system-ui,sans-serif;color:var(--soft)}
+.note{font-size:15px;color:var(--soft)}
+.qq{font-weight:700}
+header{padding:20px 0 6px}
+.steps{position:sticky;top:0;z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
+.steps .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.steps button{flex:none;min-height:36px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 14px Figtree,sans-serif;padding:0 10px;cursor:pointer}
+.steps button.done{border-color:var(--ok);color:var(--ok)}
+.steps button.cur{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.steps button:disabled{opacity:.45;cursor:default}
+section.moment{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:16px 0;scroll-margin-top:60px}
+section.moment[hidden]{display:none}
+button.b{font:700 16px Figtree,sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button.b.primary{background:var(--ink);color:var(--bg)}
+button.b:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.opts button{font:700 16px Figtree,sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.opts button.pick{border-color:var(--blue);background:var(--card);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
+.opts button:disabled{cursor:default}
+.q{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.q:first-child{border-top:0;margin-top:0;padding-top:0}
+.fig{width:100%;display:block}
+.ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.card{border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center}
+.card small{display:block;color:var(--soft);font-size:14px}
+.card b{font:700 20px Figtree,system-ui,sans-serif;white-space:nowrap}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 20px}
+label{display:block;font-weight:700}
+label span{font-weight:400;color:var(--soft);white-space:nowrap}
+input[type=range]{width:100%;height:40px;accent-color:var(--blue)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.seg button{min-height:40px;padding:4px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Figtree,sans-serif;cursor:pointer}
+.seg button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.bars{display:grid;gap:4px;margin-top:6px;font-size:14px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.missions{list-style:none;padding:0;margin:8px 0}
+.missions li{padding:4px 0 4px 30px;position:relative}
+.missions li::before{content:"";position:absolute;left:0;top:7px;width:18px;height:18px;border:2px solid var(--line);border-radius:5px}
+.missions li.ok::before{border-color:var(--ok);background:var(--ok)}
+.rule{border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px;margin:8px 0}
+.formula{font:700 clamp(24px,6vw,34px) Figtree,system-ui,sans-serif;margin:4px 0}
+.flapw{position:relative;margin-top:8px;border-radius:12px;overflow:hidden;min-height:140px}
+.proof{padding:12px;border:1.5px dashed var(--line);border-radius:12px}
+.flap{position:absolute;inset:0;width:100%;border-radius:12px;border:2px solid var(--ink);background:var(--card);background:repeating-linear-gradient(135deg,var(--card) 0 10px,color-mix(in srgb,var(--line) 70%,var(--card)) 10px 12px);transform-origin:top;transition:transform .7s,opacity .7s;font:700 19px Figtree,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.flap.open{transform:rotateX(-100deg);opacity:0;pointer-events:none}
+.verdict{border-radius:10px;padding:8px 10px;margin:6px 0;font-size:15px}
+.verdict.ok{background:var(--card);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.verdict.no{background:var(--card);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.ex{border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
+.ex input{font:16px Figtree,sans-serif;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;width:9em;background:var(--card);color:var(--ink)}
+.fb{min-height:1.4em;margin-top:6px;font-weight:700}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.report{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.report .card b{font-size:26px}
+select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:4px 8px}
+.lt{white-space:nowrap}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.voice button{font:700 15px Figtree,sans-serif;min-height:44px;padding:6px 14px;border-radius:22px;border:2px solid var(--blue);background:var(--card);color:var(--blue);cursor:pointer}
+.voice button.on{background:var(--blue);color:var(--bg)}
+.voice details{font-size:14px;color:var(--soft);flex-basis:100%}
+#problems{border:2px solid var(--bad);border-radius:12px;padding:10px;margin:12px 0;font-size:14px}
+footer{padding:20px 0 40px}
+@media(max-width:560px){.report{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* large screens and TVs: the whole page is scaled, so it reads from a distance */
+@media(min-width:1200px){html{zoom:1.2}}
+@media(min-width:1700px){html{zoom:1.5}}
+@media(min-width:2400px){html{zoom:2}}
+/* STYLE:END */
+/* TSTYLE:BEGIN · tâche explicite · additions to the shared style */
+.brand{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin:0 0 10px;font:600 14px Figtree,system-ui,sans-serif}.brand a{color:var(--soft);text-decoration:none}.brand a:hover,.brand a:focus-visible{color:var(--ink);text-decoration:underline}.brand .mark{width:26px;height:18px;vertical-align:-4px;margin-inline-end:6px}.brand .mark path{fill:none;stroke:var(--soft);stroke-width:2.2;stroke-linecap:round}
+.big{font:700 64px/1 Figtree,system-ui,sans-serif;color:var(--line)}
+#nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px max(4vw,14px);background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
+#nav a{flex:none;font:700 14px Figtree,sans-serif;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:16px;padding:6px 10px;background:var(--card)}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.flip{min-height:96px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:15px Figtree,sans-serif;padding:10px;cursor:pointer;text-align:center}
+.flip .back{display:none}.flip.on .front{display:none}.flip.on .back{display:block}.flip.on{border-color:var(--blue)}
+.flip .front b{display:block;font:700 19px Figtree,system-ui,sans-serif}.flip .ar{text-align:center;margin:2px 0}
+.crit li,.meth li,.mini li{margin:4px 0}
+#main ol{list-style:none;padding-inline-start:0;counter-reset:n}
+#main ol>li{counter-increment:n;position:relative;padding-inline-start:30px;margin:6px 0}
+#main ol>li::before{content:counter(n);position:absolute;inset-inline-start:0;top:.15em;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);background:var(--card);font:700 12px/17px Figtree,sans-serif;text-align:center;box-sizing:border-box}
+#nav a i{font-style:normal;display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--blue);color:var(--bg);font:700 12px/20px Figtree,sans-serif;text-align:center;margin-inline-end:6px;vertical-align:1px}
+.mini{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.mini h3 .ar{display:inline;font-size:16px}
+.sys{display:flex;align-items:center;gap:6px;margin:10px 0;font:700 clamp(18px,4.6vw,22px) Figtree,sans-serif}
+.sys .brace{font:300 clamp(48px,12vw,60px)/1 serif;transform:scaleX(.7)}
+.eq{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.mk{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:15px}
+.mk.m1{background:#6b2f8f}.mk.m2{background:#a84e00}.mk.m3{background:#3a3354}.mk.m4{background:#1f7a4d}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tabs button{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Figtree,sans-serif;padding:6px 12px;cursor:pointer}
+.tabs button[aria-selected=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.step{border-left:4px solid var(--blue);padding:6px 10px;margin:8px 0;background:var(--card);background:color-mix(in srgb,var(--blue) 6%,var(--card))}
+.step .op{display:inline-block;font:700 14px Figtree,sans-serif;color:var(--heat-text);margin-bottom:2px}
+.step .lines{font:700 19px Figtree,sans-serif}.step .why{color:var(--soft);font-size:14px;margin:2px 0}
+.pred{border:1.5px dashed var(--blue);border-radius:12px;padding:8px;margin:8px 0}.pred.done{border-style:solid;border-color:var(--ok)}
+.b.small{min-height:36px;font-size:14px;padding:4px 10px;margin-top:6px}
+.pair label{display:flex;align-items:center;gap:6px}.pair input{width:6em}
+ul.chk{margin:4px 0;padding-left:18px;font-size:15px}
+.graph svg{max-width:420px;margin:auto;background:var(--card)}
+.gl{stroke:var(--line);stroke-width:1}.ax{stroke:var(--soft);stroke-width:1.6}
+.dl{stroke-width:3.5;fill:none}.d1{stroke:var(--blue)}.d2{stroke:var(--heat)}.kpt{fill:var(--ink)}.klab{font:700 14px Figtree,system-ui,sans-serif;fill:var(--ink)}
+.gtxt{font-weight:700}.gtxt .ar{display:block}
+.q input,.pair input{font:16px Figtree,sans-serif;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;width:7em;background:var(--card);color:var(--ink)}
+.bl{line-height:2.4}.bl select{margin:0 4px;max-width:100%}.bl.wrong select{border-color:var(--bad)}
+.verdict:not(.ok):not(.no){background:var(--card);background:color-mix(in srgb,var(--line) 40%,transparent)}
+.sys.expr{flex-direction:column;align-items:flex-start;gap:2px}.sys.expr span{white-space:normal;overflow-wrap:anywhere}
+/* variables used by the site's session bar (lab/lab.js) */
+:root{--fg:var(--ink);--surface:var(--card);--surface-2:var(--card);--muted:var(--soft);--teal:var(--ok);--coral:var(--bad);--pink:var(--heat-text);--lav:var(--blue);--grad:linear-gradient(90deg,var(--blue),var(--ok));--f-ar:Cairo,"Segoe UI",Tahoma,sans-serif;--f-display:"Lobster Two",Georgia,serif;--f-body:Figtree,system-ui,sans-serif}
+body.lab-has-bar{padding-bottom:64px}
+.lab-card label span,.lab-chk span{white-space:normal;color:inherit;font-weight:400}
+.lab-modal .btn,#lab-report .btn{font:700 16px Figtree,sans-serif;min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.lab-modal .btn.ghost,#lab-report .btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.lab-chk input{width:24px;height:24px}
+.fig{display:block;width:100%;height:auto;max-height:46vh;margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.fig.small{max-height:120px;background:none;border:0;margin:0 auto 6px}
+.figbox{margin:6px 0 10px}
+.flip .front .fig{max-height:84px;margin:0 auto 4px}
+[class^=fx-]{transform-box:fill-box;transform-origin:center}.fx-pulse{animation:fxp 1.6s ease-in-out infinite}.fx-float{animation:fxf 2.4s ease-in-out infinite}
+.fx-blink{animation:fxb 1.4s ease-in-out infinite}.fx-drift{animation:fxd 3s ease-in-out infinite}.fx-appear{animation:fxa .7s ease-out both}
+.fx-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:fxdraw 1.1s ease-out forwards}
+@keyframes fxp{50%{transform:scale(1.1)}}@keyframes fxf{50%{transform:translateY(-4px)}}@keyframes fxb{50%{opacity:.35}}@keyframes fxd{50%{transform:translateX(7px)}}
+@keyframes fxa{from{opacity:0;transform:translateY(6px)}}@keyframes fxdraw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){[class^=fx-]{animation:none!important;stroke-dashoffset:0!important}}
+.explore{border:1px solid var(--line);border-radius:12px;padding:8px 10px 10px;margin:8px 0;background:var(--bg)}
+.explore .fig{touch-action:pan-y;cursor:grab}
+.explore label{display:flex;gap:10px;align-items:center;font-size:15px;margin:4px 0}
+.explore input[type=range]{flex:1;accent-color:var(--blue)}
+.explore .say{font-size:16px;margin:6px 0 0}
+.explore .goal{font-size:15px;color:var(--ink);margin:4px 0 0}.explore .goal.done::before{content:"✓ ";color:var(--ok);font-weight:700}
+.grab{fill:var(--blue);fill-opacity:.18;stroke:var(--blue);stroke-width:2;stroke-dasharray:4 3}
+/* TSTYLE:END */
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="Étapes de la tâche"></nav>
+<div class="wrap">
+<header id="head"></header>
+<main id="main"></main>
+<footer class="note" id="foot"></footer>
+</div>
+<script>
+/* FIG:BEGIN · tâche explicite · figures v1 · do not edit in a task: run tools/build_tache.py sync */
+/* Drawing helpers for TASK blocks. Every helper returns SVG markup; G.svg wraps it. Coordinates are SVG units (y downwards).
+   Colours: ink, soft, line, card, bg, blue (accent), ok, bad, glow, heat, glow-text, heat-text, or a plain #hex for fills.
+   Text uses ink, soft, glow-text, heat-text only (contrast is tested). Motion: fx = pulse | float | blink | drift | appear | draw, delay (s). */
+const G = (() => {
+  const T = { ink: 'var(--ink)', soft: 'var(--soft)', line: 'var(--line)', card: 'var(--card)', bg: 'var(--bg)', blue: 'var(--blue)', ok: 'var(--ok)', bad: 'var(--bad)',
+    glow: 'var(--glow)', heat: 'var(--heat)', 'glow-text': 'var(--glow-text)', 'heat-text': 'var(--heat-text)', none: 'none' };
+  const c = v => v == null ? 'none' : (T[v] || (/^#[0-9a-f]{3,8}$/i.test(v) ? v : 'var(--ink)'));
+  const n = v => Math.round(v * 10) / 10;
+  const e = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const fx = o => (o.fx ? ` class="fx-${o.fx}"` : '') + (o.delay ? ` style="animation-delay:${+o.delay}s"` : '');
+  const st = (o, d = {}) => ` fill="${c(o.fill ?? d.fill ?? 'none')}" stroke="${c(o.c ?? d.c ?? 'ink')}" stroke-width="${o.w ?? d.w ?? 2}"` +
+    (o.op != null ? ` opacity="${o.op}"` : '') + (o.dash ? ' stroke-dasharray="6 5"' : '') + ' stroke-linecap="round" stroke-linejoin="round"' + fx(o);
+  const P = (x, y) => [x, y];
+  const rad = d => d * Math.PI / 180;
+  /* point at angle a (degrees, counterclockwise, maths convention) and distance r from (x, y) */
+  const at = (x, y, a, r) => [x + r * Math.cos(rad(a)), y - r * Math.sin(rad(a))];
+  const dirOf = (A, B) => Math.atan2(-(B[1] - A[1]), B[0] - A[0]) * 180 / Math.PI;
+  const G = {
+    P, at, dirOf,
+    svg(w, h, body, o = {}) { return `<svg class="fig${o.small ? ' small' : ''}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${e(o.label || 'figure')}">${body}</svg>`; },
+    line(x1, y1, x2, y2, o = {}) { return `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}"${st(o)}${o.fx === 'draw' ? ' pathLength="1"' : ''}/>`; },
+    seg(A, B, o = {}) { return G.line(A[0], A[1], B[0], B[1], o); },
+    arrow(x1, y1, x2, y2, o = {}) { const a = Math.atan2(y2 - y1, x2 - x1), k = o.head || 9;
+      const h1 = [x2 - k * Math.cos(a - 0.45), y2 - k * Math.sin(a - 0.45)], h2 = [x2 - k * Math.cos(a + 0.45), y2 - k * Math.sin(a + 0.45)];
+      return `<g${fx(o)}>${G.line(x1, y1, x2, y2, { ...o, fx: null, delay: null })}<path d="M${n(h1[0])} ${n(h1[1])}L${n(x2)} ${n(y2)}L${n(h2[0])} ${n(h2[1])}"${st({ ...o, fx: null, delay: null })}/></g>`; },
+    circle(cx, cy, r, o = {}) { return `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}"${st(o)}/>`; },
+    dot(p, o = {}) { return G.circle(p[0], p[1], o.r || 4, { fill: o.fill || 'ink', c: 'none', ...o }); },
+    rect(x, y, w, h, o = {}) { return `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${o.rx || 0}"${st(o)}/>`; },
+    poly(pts, o = {}) { return `<path d="M${pts.map(p => n(p[0]) + ' ' + n(p[1])).join('L')}${o.open ? '' : 'Z'}"${st(o)}${o.fx === 'draw' ? ' pathLength="1"' : ''}/>`; },
+    text(x, y, t, o = {}) { const col = ['ink', 'soft', 'glow-text', 'heat-text'].includes(o.c) ? o.c : 'ink';
+      return `<text x="${n(x)}" y="${n(y)}" fill="${c(col)}" font-size="${o.size || 14}" text-anchor="${o.anchor || 'middle'}"${o.bold ? ' font-weight="700"' : ''}${o.ar ? ' direction="rtl" font-family="Cairo,\'Noto Naskh Arabic\',sans-serif"' : ''}${o.italic ? ' font-style="italic"' : ''}${fx(o)}>${e(t)}</text>`; },
+    /* sector from angle a1 to a2 (degrees, counterclockwise from the right) */
+    arc(cx, cy, r, a1, a2, o = {}) { let d = a2 - a1; while (d < 0) d += 360; const s = at(cx, cy, a1, r), f = at(cx, cy, a1 + d, r), big = d > 180 ? 1 : 0;
+      return o.open ? `<path d="M${n(s[0])} ${n(s[1])}A${r} ${r} 0 ${big} 0 ${n(f[0])} ${n(f[1])}"${st({ w: 2, ...o, fill: 'none' })}/>`
+        : `<path d="M${n(cx)} ${n(cy)}L${n(s[0])} ${n(s[1])}A${r} ${r} 0 ${big} 0 ${n(f[0])} ${n(f[1])}Z"${st({ c: 'none', ...o })}/>`; },
+    /* angle at vertex V between the rays V→A and V→B (the smaller one), filled, with an optional label on the bisector */
+    angle(V, A, B, o = {}) { let a1 = dirOf(V, A), a2 = dirOf(V, B), d = a2 - a1; while (d <= -180) d += 360; while (d > 180) d -= 360;
+      if (d < 0) { const t = a1; a1 = a2; a2 = t; d = -d; } const r = o.r || 26, mid = a1 + d / 2, L = at(V[0], V[1], mid, r + (o.lr || 16));
+      return `<g${fx(o)}>${G.arc(V[0], V[1], r, a1, a1 + d, { fill: o.fill || 'blue', op: o.op ?? 0.35 })}${G.arc(V[0], V[1], r, a1, a1 + d, { open: 1, c: o.c || 'blue', w: 2 })}` +
+        (o.label != null ? G.text(L[0], L[1] + 5, o.label, { size: o.size || 13, c: o.lc || 'ink', bold: o.bold }) : '') + '</g>'; },
+    right(V, A, B, s = 12, o = {}) { const u = (P1) => { const dx = P1[0] - V[0], dy = P1[1] - V[1], l = Math.hypot(dx, dy); return [dx / l * s, dy / l * s]; };
+      const a = u(A), b = u(B); return G.poly([[V[0] + a[0], V[1] + a[1]], [V[0] + a[0] + b[0], V[1] + a[1] + b[1]], [V[0] + b[0], V[1] + b[1]]], { open: 1, c: o.c || 'ink', w: 1.6 }); },
+    /* triangle on base A→B with angles a at A and b at B (degrees): returns C above the base */
+    apex(A, B, a, b) { const base = Math.hypot(B[0] - A[0], B[1] - A[1]), cc = 180 - a - b, AC = base * Math.sin(rad(b)) / Math.sin(rad(cc)), d0 = dirOf(A, B);
+      return at(A[0], A[1], d0 + a, AC); },
+    label(p, t, o = {}) { return G.text(p[0] + (o.dx || 0), p[1] + (o.dy || 0), t, { size: o.size || 15, bold: true, c: o.c || 'ink' }); },
+  };
+  return G;
+})();
+/* K · ready-made school figures built on G (number line, balance, fraction bar, pie, area model, plane, circle, right triangle, solids, bar chart) */
+const K = (() => {
+  const n = v => typeof v === 'number' ? String(Math.round(v * 1000) / 1000).replace('.', ',').replace('-', '−') : String(v);
+  const K = { n,
+    /* number line from a to b; marks: [{ v, label, c: 'blue'|'heat'|'ok'|'glow', up }], jumps: [{ from, to, label, c }] */
+    line(a, b, o = {}) { const W = o.w || 320, nj = (o.jumps || []).length, H = o.stack ? 70 + nj * 22 : o.h || 110, x0 = 22, x1 = W - 22, y = o.stack ? H - 46 : o.y || 70, X = v => x0 + (v - a) / (b - a) * (x1 - x0);
+      let s = G.arrow(x0 - 8, y, x1 + 10, y, { w: 2 }); const st = o.step || (b - a <= 20 ? 1 : (b - a) / 10);
+      for (let v = a; v <= b + 1e-9; v += st) { const z = Math.round(v * 1e6) / 1e6, big = o.every ? Math.abs(z / o.every - Math.round(z / o.every)) < 1e-6 : true;
+        s += G.line(X(z), y - (big ? 6 : 3), X(z), y + (big ? 6 : 3), { w: 1.6, c: z === 0 ? 'ink' : 'soft' }) + (big && o.ticks !== false ? G.text(X(z), y + 22, n(z), { size: 12, c: 'soft' }) : ''); }
+      if (o.stack) (o.jumps || []).forEach((j, i) => { const xa = X(j.from), xb = X(j.to), yy = y - 18 - (nj - 1 - i) * 22, c = j.c || 'blue';
+        s += G.line(xa, y, xa, yy, { c: 'line', w: 1, dash: 1 }) + G.arrow(xa, yy, xb, yy, { c, w: 2.6, head: 7 }) + G.text(Math.max(xa, xb) + 6, yy + 5, j.label ?? '', { size: 12, bold: true, anchor: 'start' }); });
+      else (o.jumps || []).forEach((j, i) => { const xa = X(j.from), xb = X(j.to), h = 26 + 8 * (i % 2), m = (xa + xb) / 2;
+        s += `<path d="M${xa} ${y - 4}Q${m} ${y - 4 - 2 * h} ${xb} ${y - 4}"${''} fill="none" stroke="var(--${j.c || 'blue'})" stroke-width="2.4"${j.fx ? ` class="fx-${j.fx}"` : ''}/>` +
+          G.arrow(xb + (xa < xb ? -6 : 6), y - 10, xb, y - 4, { c: j.c || 'blue', head: 7 }) + (j.label != null ? G.text(m, y - 8 - h, j.label, { size: 13, bold: true }) : ''); });
+      (o.marks || []).forEach(m => { s += G.circle(X(m.v), y, 6, { fill: m.c || 'blue', c: 'ink', w: 1.5, fx: m.label === '?' ? 'pulse' : m.fx });
+        if (m.label != null) s += G.text(X(m.v), m.up === false ? y + 40 : y - 14, m.label, { size: 14, bold: true }); });
+      return G.svg(W, H, s, { label: o.label || 'Droite graduée', small: o.small }); },
+    /* balance: left and right are lists of boxes { t, w, c } ; tilt in degrees (positive = left side down) */
+    balance(left, right, o = {}) { const W = 320, H = o.h || 170, cx = 160, py = 40, L = 100, t = (o.tilt || 0) * Math.PI / 180;
+      const A = [cx - L * Math.cos(t), py + L * Math.sin(t)], B = [cx + L * Math.cos(t), py - L * Math.sin(t)];
+      const pan = (P, items) => { let x = P[0], y = P[1] + 50, tot = items.reduce((a, b) => a + (b.w || 34) + 4, -4); let s = G.line(P[0], P[1], P[0] - 46, y, { w: 1.4, c: 'soft' }) + G.line(P[0], P[1], P[0] + 46, y, { w: 1.4, c: 'soft' }) + G.line(P[0] - 54, y, P[0] + 54, y, { w: 3 });
+        const sc = tot > 104 ? 104 / tot : 1; tot *= sc; let xx = x - tot / 2; items.forEach(it => { const w = (it.w || 34) * sc; s += G.rect(xx, y - 30, w, 28, { rx: 5, fill: it.c || 'card', c: 'ink', w: 1.6, fx: it.fx }) + G.text(xx + w / 2, y - 11, it.t, { size: (it.size || 14) * Math.max(0.75, sc), bold: true }); xx += w + 4 * sc; }); return s; };
+      const s = G.poly([[cx - 16, H - 8], [cx + 16, H - 8], [cx, py + 4]], { fill: 'line', c: 'soft' }) + G.seg(A, B, { w: 4 }) + G.dot([cx, py], { r: 5 }) + pan(A, left) + pan(B, right) + (o.over || '');
+      return G.svg(W, H, s, { label: o.label || 'Balance', small: o.small }); },
+    /* fraction bar: parts equal parts, the first k filled; several bars stacked with rows: [[parts, k, label], ...] */
+    bars(rows, o = {}) { const W = o.w || 320, h = 30, gap = 18, x0 = o.label === false ? 10 : 60, w = W - x0 - 12; let s = '';
+      rows.forEach(([p, k, lab, c], i) => { const y = 12 + i * (h + gap); if (lab != null) s += G.text(x0 - 10, y + h / 2 + 6, lab, { size: 15, bold: true, anchor: 'end' });
+        if (p > 40) { s += G.rect(x0, y, w, h, { fill: 'card', c: 'ink', w: 1.4 }) + G.rect(x0, y, w * k / p, h, { fill: c || 'blue', op: 0.75, c: 'ink', w: 1.4 }); return; }
+        for (let j = 0; j < p; j++) s += G.rect(x0 + j * w / p, y, w / p, h, { fill: j < k ? (c || 'blue') : 'card', op: j < k ? 0.75 : 1, c: 'ink', w: 1.4 }); });
+      return G.svg(W, 12 + rows.length * (h + gap), s, { label: o.labelText || 'Barres de fractions', small: o.small }); },
+    pie(p, k, o = {}) { const r = o.r || 52, cx = o.cx || 70, cy = o.cy || 64; let s = G.circle(cx, cy, r, { fill: 'card', w: 2 });
+      for (let j = 0; j < p; j++) { const a1 = 90 - j * 360 / p, a2 = 90 - (j + 1) * 360 / p; if (j < k) s += G.arc(cx, cy, r, a2, a1, { fill: o.c || 'blue', op: 0.75 }); s += G.line(cx, cy, ...G.at(cx, cy, a1, r), { w: 1.4 }); }
+      return o.body ? s : G.svg(o.w || 140, o.h || 130, s, { label: o.label || `${k} parts sur ${p}`, small: o.small }); },
+    /* area model: cols [{ w, t }], rows [{ h, t }], cells[i][j] = text (row i, column j) */
+    area(cols, rows, cells = [], o = {}) { const W = o.w || 320, sx = (W - 60) / cols.reduce((a, c) => a + c.w, 0), sy = Math.min(sx, (o.maxh || 170) / rows.reduce((a, r) => a + r.h, 0));
+      let s = '', x = 44; const fills = ['blue', 'heat', 'glow', 'ok'];
+      cols.forEach((c, j) => { let y = 34; rows.forEach((r, i) => { s += G.rect(x, y, c.w * sx, r.h * sy, { fill: fills[(i * cols.length + j) % 4], op: 0.3, c: 'ink', w: 1.6 });
+        const t = (cells[i] || [])[j]; if (t != null) s += G.text(x + c.w * sx / 2, y + r.h * sy / 2 + 5, t, { size: 14, bold: true }); y += r.h * sy; });
+        s += G.text(x + c.w * sx / 2, 24, c.t, { size: 14, bold: true }); x += c.w * sx; });
+      let y = 34; rows.forEach(r => { s += G.text(30, y + r.h * sy / 2 + 5, r.t, { size: 14, bold: true, anchor: 'end' }); y += r.h * sy; });
+      return G.svg(W, y + 10, s, { label: o.label || 'Rectangle découpé', small: o.small }); },
+    /* plane with axes; pts [{ x, y, t, c }], segs [[p, q, opts]], polys [[pts, opts]], lines [{ f, c }] */
+    plane(x0, x1, y0, y1, o = {}) { const W = o.w || 320, u = Math.min((W - 30) / (x1 - x0), (o.maxh || 260) / (y1 - y0)), H = (y1 - y0) * u + 30, ox = 15 - x0 * u, oy = 15 + y1 * u, P = (x, y) => [ox + x * u, oy - y * u];
+      let s = ''; for (let x = Math.ceil(x0); x <= x1; x++) s += G.line(...P(x, y0), ...P(x, y1), { c: 'line', w: 1 }); for (let y = Math.ceil(y0); y <= y1; y++) s += G.line(...P(x0, y), ...P(x1, y), { c: 'line', w: 1 });
+      if (y0 <= 0 && y1 >= 0) s += G.arrow(...P(x0, 0), ...P(x1, 0), { w: 1.6, c: 'soft' }); if (x0 <= 0 && x1 >= 0) s += G.arrow(...P(0, y0), ...P(0, y1), { w: 1.6, c: 'soft' });
+      if (o.unit !== false && x0 <= 0 && x1 >= 1) s += G.text(...P(1, 0).map((v, i) => v + (i ? 16 : 0)), '1', { size: 11, c: 'soft' }) + G.text(...P(0, 1).map((v, i) => v - (i ? -4 : 10)), '1', { size: 11, c: 'soft' }) + G.text(...P(0, 0).map((v, i) => v + (i ? 16 : -9)), 'O', { size: 11, c: 'soft' });
+      (o.lines || []).forEach(l => { const pts = []; for (let k = 0; k <= 80; k++) { const x = x0 + (x1 - x0) * k / 80, y = l.f(x); if (y >= y0 - 0.01 && y <= y1 + 0.01) pts.push(P(x, y)); } if (pts.length > 1) s += G.poly(pts, { open: 1, c: l.c || 'blue', w: 2.6, fx: l.fx }); });
+      (o.polys || []).forEach(([pts, op]) => { s += G.poly(pts.map(p => P(p[0], p[1])), { fill: 'blue', op: 0.85, c: 'ink', w: 2, ...op }); });
+      (o.segs || []).forEach(([p, q, op]) => { s += G.seg(P(...p), P(...q), { w: 2.2, ...op }); });
+      (o.arrows || []).forEach(([p, q, op]) => { s += G.arrow(...P(...p), ...P(...q), { w: 2.4, c: 'heat', ...op }); });
+      (o.pts || []).forEach(p => { const q = P(p.x, p.y); s += G.circle(q[0], q[1], 5, { fill: p.c || 'blue', c: 'ink', w: 1.4, fx: p.t === '?' ? 'pulse' : p.fx }); if (p.t) { const R = q[0] > W * 0.55 && p.dx == null; s += G.text(q[0] + (p.dx ?? (R ? -10 : 10)), q[1] + (p.dy ?? -9), p.t, { size: 13, bold: true, anchor: R ? 'end' : 'start' }); } });
+      return G.svg(W, H, s + (o.over ? o.over(P) : ''), { label: o.label || 'Repère', small: o.small }); },
+    /* graph with independent x and y scales; fns [{ f, c, label }], pts [{ x, y, t, c }], vl / hl: vertical or horizontal guide values */
+    graph(x0, x1, y0, y1, o = {}) { const W = o.w || 320, H = o.h || 210, l = 34, r = 12, tp = 12, b = 26, X = x => l + (x - x0) / (x1 - x0) * (W - l - r), Y = y => H - b - (y - y0) / (y1 - y0) * (H - tp - b);
+      const nice = d => { const p = 10 ** Math.floor(Math.log10(d / 5)), m = d / 5 / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }, sx = o.sx || nice(x1 - x0), sy = o.sy || nice(y1 - y0);
+      let s = ''; for (let x = Math.ceil(x0 / sx) * sx; x <= x1 + 1e-9; x += sx) s += G.line(X(x), Y(y0), X(x), Y(y1), { c: 'line', w: 1 }) + G.text(X(x), H - 8, n(Math.round(x * 1e6) / 1e6), { size: 11, c: 'soft' });
+      for (let y = Math.ceil(y0 / sy) * sy; y <= y1 + 1e-9; y += sy) s += G.line(X(x0), Y(y), X(x1), Y(y), { c: 'line', w: 1 }) + G.text(l - 4, Y(y) + 4, n(Math.round(y * 1e6) / 1e6), { size: 11, c: 'soft', anchor: 'end' });
+      if (y0 <= 0 && y1 >= 0) s += G.line(X(x0), Y(0), X(x1), Y(0), { c: 'soft', w: 1.8 }); if (x0 <= 0 && x1 >= 0) s += G.line(X(0), Y(y0), X(0), Y(y1), { c: 'soft', w: 1.8 });
+      (o.hl || []).forEach(v => s += G.line(X(x0), Y(v), X(x1), Y(v), { c: 'heat', w: 1.6, dash: 1 })); (o.vl || []).forEach(v => s += G.line(X(v), Y(y0), X(v), Y(y1), { c: 'heat', w: 1.6, dash: 1 }));
+      (o.fns || []).forEach(F => { const pts = []; for (let k = 0; k <= 120; k++) { const x = x0 + (x1 - x0) * k / 120, y = F.f(x); if (isFinite(y) && y >= y0 - (y1 - y0) * 0.02 && y <= y1 + (y1 - y0) * 0.02) pts.push([X(x), Y(y)]); else if (pts.length > 1) break; }
+        if (pts.length > 1) s += G.poly(pts, { open: 1, c: F.c || 'blue', w: 2.8, fx: F.fx }); if (F.label && pts.length) s += G.text(pts[pts.length - 1][0] - 4, pts[pts.length - 1][1] + (F.dy ?? -8), F.label, { size: 13, bold: true, anchor: 'end' }); });
+      (o.pts || []).forEach(p => { s += G.circle(X(p.x), Y(p.y), 5.5, { fill: p.c || 'heat', c: 'ink', w: 1.4, fx: p.t === '?' ? 'pulse' : null }); if (p.guide) s += G.line(X(p.x), Y(p.y), X(p.x), Y(Math.max(y0, Math.min(0, y1))), { c: 'soft', dash: 1, w: 1.2 }) + G.line(X(p.x), Y(p.y), X(Math.max(x0, Math.min(0, x1))), Y(p.y), { c: 'soft', dash: 1, w: 1.2 });
+        if (p.t) { const R = X(p.x) > W * 0.6; s += G.text(X(p.x) + (R ? -9 : 9), Y(p.y) - 9, p.t, { size: 13, bold: true, anchor: R ? 'end' : 'start' }); } });
+      return G.svg(W, H, s + (o.over ? o.over(X, Y) : ''), { label: o.label || 'Graphique', small: o.small }); },
+    /* circle of radius r (in figure units), with optional radius, diameter, chord and labels */
+    circle(o = {}) { const W = 320, H = o.h || 200, cx = 160, cy = H / 2, R = o.R || 78; let s = G.circle(cx, cy, R, { fill: o.disk ? 'blue' : 'card', op: o.disk ? 0.3 : 1, w: 2.4 });
+      if (o.disk) s += G.circle(cx, cy, R, { w: 2.4 });
+      if (o.diam) { const a = o.diamAt ?? 0, P = G.at(cx, cy, a, R), Q = G.at(cx, cy, a + 180, R); s += G.seg(P, Q, { c: 'heat', w: 3, fx: o.diamFx }) + G.dot(P) + G.dot(Q) + (o.diam !== true ? G.text((cx + P[0]) / 2 + 2, (cy + P[1]) / 2 - 10, o.diam, { size: 14, bold: true }) : ''); }
+      if (o.rad) { const a = o.radAt ?? 50, P = G.at(cx, cy, a, R); s += G.seg([cx, cy], P, { c: 'blue', w: 3, fx: o.radFx }) + G.dot(P) + (o.rad !== true ? G.text((cx + P[0]) / 2 + 12, (cy + P[1]) / 2, o.rad, { size: 14, bold: true, anchor: 'start' }) : ''); }
+      if (o.chord) { const [a1, a2] = o.chord, P = G.at(cx, cy, a1, R), Q = G.at(cx, cy, a2, R); s += G.seg(P, Q, { c: 'ok', w: 3 }) + G.dot(P) + G.dot(Q); }
+      s += G.dot([cx, cy]) + G.text(cx - 10, cy + 18, o.centre || 'O', { size: 14, bold: true });
+      (o.pts || []).forEach(p => { const q = G.at(cx, cy, p.a, R * (p.k ?? 1)); s += G.circle(q[0], q[1], 5, { fill: p.c || 'heat', c: 'ink', w: 1.4 }) + G.text(q[0] + 10, q[1] - 6, p.t, { size: 13, bold: true, anchor: 'start' }); });
+      return G.svg(W, H, s + (o.extra || ''), { label: o.label || 'Cercle', small: o.small }); },
+    /* right triangle with legs a (horizontal) and b (vertical) drawn to scale; labels la, lb, lc (hypotenuse), names [right vertex, end of a, end of b] */
+    rtri(a, b, o = {}) { const W = 320, H = o.h || 190, sh = o.lb && String(o.lb).length > 4 ? String(o.lb).length * 7.5 - 22 : 0, sc = Math.min((230 - sh) / a, (H - 50) / b), A = [50 + sh, H - 26], B = [50 + sh + a * sc, H - 26], C = [50 + sh, H - 26 - b * sc];
+      let s = G.poly([A, B, C], { fill: 'card', w: 2.4 }) + G.right(A, B, C, 13);
+      s += G.seg(A, B, { c: 'blue', w: 3 }) + G.seg(A, C, { c: 'heat', w: 3 }) + G.seg(B, C, { c: o.hc || 'ink', w: 3 });
+      if (o.la != null) s += G.text((A[0] + B[0]) / 2, A[1] + 20, o.la, { size: 14, bold: true });
+      if (o.lb != null) s += G.text(A[0] - 10, (A[1] + C[1]) / 2 + 5, o.lb, { size: 14, bold: true, anchor: 'end' });
+      if (o.lc != null) s += G.text((B[0] + C[0]) / 2 + 12, (B[1] + C[1]) / 2 - 6, o.lc, { size: 14, bold: true, anchor: 'start', fx: o.lc === '?' ? 'pulse' : null });
+      const nm = o.names || ['A', 'B', 'C']; s += G.label([A[0] - 12, A[1] + 14], nm[0]) + G.label([B[0] + 12, B[1] + 6], nm[1]) + G.label([C[0] - 4, C[1] - 8], nm[2]);
+      if (o.squares) [[A, B, 1], [C, A, 1], [B, C, 1]].forEach(([P, Q], i) => { const dx = Q[0] - P[0], dy = Q[1] - P[1], nx = dy, ny = -dx, f = i === 2 ? -1 : 1;
+        s += G.poly([P, Q, [Q[0] + nx * f, Q[1] + ny * f], [P[0] + nx * f, P[1] + ny * f]], { fill: ['blue', 'heat', 'glow'][i], op: 0.28, c: ['blue', 'heat', 'ink'][i], w: 1.4 }); });
+      return G.svg(W, H, s, { label: o.label || 'Triangle rectangle', small: o.small }); },
+    /* cavalier box l × w × h (figure units), labels */
+    box(l, w, h, o = {}) { const W = o.w || 320, H = o.h || 190, sc = Math.min(170 / (l + w * 0.5), (H - 40) / (h + w * 0.5)), dx = w * sc * 0.5, dy = -w * sc * 0.5, x = (W - l * sc - dx) / 2, y = H - 18;
+      const p = (a, b, c) => [x + a * sc + c * dx / w * (w ? 1 : 0), y - b * sc + c * dy / w * (w ? 1 : 0)];
+      const A = p(0, 0, 0), B = p(l, 0, 0), C = p(l, h, 0), D = p(0, h, 0), E = p(0, 0, w), F = p(l, 0, w), Gp = p(l, h, w), Hh = p(0, h, w);
+      let s = G.poly([A, B, C, D], { fill: 'blue', op: 0.22, c: 'ink', w: 2.2 }) + G.poly([D, C, Gp, Hh], { fill: 'glow', op: 0.3, c: 'ink', w: 2.2 }) + G.poly([B, F, Gp, C], { fill: 'heat', op: 0.25, c: 'ink', w: 2.2 });
+      s += G.seg(A, E, { dash: 1, c: 'soft', w: 1.6 }) + G.seg(E, F, { dash: 1, c: 'soft', w: 1.6 }) + G.seg(E, Hh, { dash: 1, c: 'soft', w: 1.6 });
+      if (o.ll != null) s += G.text((A[0] + B[0]) / 2, A[1] + 16, o.ll, { size: 14, bold: true }); if (o.lh != null) s += G.text(A[0] - 8, (A[1] + D[1]) / 2 + 5, o.lh, { size: 14, bold: true, anchor: 'end' });
+      if (o.lw != null) s += G.text((B[0] + F[0]) / 2 + 10, (B[1] + F[1]) / 2 + 8, o.lw, { size: 14, bold: true, anchor: 'start' });
+      return G.svg(W, H, s + (o.extra || ''), { label: o.label || 'Pavé droit', small: o.small }); },
+    /* bar chart: data [[label, value]], hl = index to highlight */
+    chart(data, o = {}) { const W = o.w || 320, H = o.h || 190, max = o.max || Math.max(...data.map(d => d[1])) * 1.15, bw = (W - 50) / data.length, y0 = H - 28;
+      let s = G.line(38, y0, W - 6, y0, { w: 1.6 }) + G.line(38, y0, 38, 12, { w: 1.6 });
+      data.forEach(([lab, v], i) => { const h = v / max * (y0 - 20), x = 44 + i * bw; s += G.rect(x + bw * 0.15, y0 - h, bw * 0.7, h, { fill: o.hl === i ? 'heat' : 'blue', op: 0.8, c: 'ink', w: 1.2, fx: o.fx }) +
+        G.text(x + bw / 2, y0 + 18, lab, { size: 12 }) + (o.values !== false ? G.text(x + bw / 2, y0 - h - 6, n(v), { size: 12, bold: true }) : ''); });
+      if (o.mean != null) { const y = y0 - o.mean / max * (y0 - 20); s += G.line(38, y, W - 6, y, { c: 'ok', w: 2.4, dash: 1 }) + G.text(W - 8, y - 6, o.meanLabel || 'moyenne', { size: 12, anchor: 'end', c: 'ink', bold: true }); }
+      return G.svg(W, H, s, { label: o.label || 'Diagramme en bâtons', small: o.small }); },
+    /* tiles of an expression, each part coloured, the step being done highlighted */
+    chips(parts, o = {}) { const W = o.w || 320; let x = 8, s = '', y = 18, rows = 1; const fs = o.size || 18;
+      parts.forEach(p => { const t = typeof p === 'string' ? { t: p } : p, w = Math.max(18, String(t.t).length * fs * 0.6 + (t.c ? 16 : 6)); if (x + w > W - 8) { x = 8; y += 46; rows++; }
+        if (t.c) s += G.rect(x, y, w, 36, { rx: 8, fill: t.c, op: 0.35, c: t.c, w: 1.6, fx: t.fx }); s += G.text(x + w / 2, y + 25, t.t, { size: fs, bold: !!t.c }); x += w + 4; });
+      return G.svg(W, y + 46, s, { label: o.label || 'Expression', small: o.small }); },
+  };
+  return K;
+})();
+/* FIG:END */
+/* TASK:BEGIN · the only block that changes from one task to another */
+const r1 = x => Math.round(x * 10) / 10;
+const r2 = x => Math.round(x * 100) / 100;
+const N = v => String(v).replace('.', ',');
+
+const TASK = {
+  meta: {
+    kicker: 'Mathématiques · 2e année collège · Statistiques',
+    tache: 1, total: 3,
+    title: 'Effectifs et fréquences',
+    titleAr: 'الحصيصات والترددات',
+    objective: 'Lire un tableau statistique, calculer l’effectif total et la fréquence d’une valeur.',
+    objectiveAr: 'قراءة جدول إحصائي، وحساب الحصيص الإجمالي وتردد قيمة.',
+    footer: 'Tâche explicite originale de taalim.men : je me prépare, je regarde, nous faisons, je fais seul. Textes et valeurs originaux.'
+  },
+  misconceptions: {
+    total: { fr: 'L’effectif total est la somme des EFFECTIFS, pas la somme des valeurs.', ar: 'الحصيص الإجمالي هو مجموع الحصيصات وليس مجموع القيم.' },
+    frequence: { fr: 'Fréquence = effectif de la valeur ÷ effectif total.', ar: 'التردد = حصيص القيمة ÷ الحصيص الإجمالي.' },
+    inverse: { fr: 'La fréquence est entre 0 et 1 : c’est effectif ÷ total, pas total ÷ effectif.', ar: 'التردد بين 0 و 1: الحصيص ÷ المجموع وليس العكس.' },
+    pourcent: { fr: 'En pourcentage, on multiplie la fréquence par 100.', ar: 'بالنسبة المئوية نضرب التردد في 100.' },
+    valeur: { fr: 'La valeur est ce qu’on observe (la note), l’effectif est le nombre de fois (le nombre d’élèves).', ar: 'القيمة هي ما نلاحظه (النقطة) والحصيص هو عدد المرات (عدد التلاميذ).' },
+  },
+  keywords: [
+    { fr: 'Population', ar: 'الساكنة الإحصائية', def: 'L’ensemble étudié.', ex: 'les élèves d’une classe' },
+    { fr: 'Caractère', ar: 'الميزة', def: 'Ce qu’on étudie.', ex: 'la note, la pointure' },
+    { fr: 'Valeur', ar: 'القيمة', def: 'Un résultat possible du caractère.', ex: 'note 12' },
+    { fr: 'Effectif', ar: 'الحصيص', def: 'Nombre de fois qu’une valeur apparaît.', ex: '5 élèves ont 12' },
+    { fr: 'Effectif total', ar: 'الحصيص الإجمالي', def: 'Somme des effectifs.', ex: '30 élèves' },
+    { fr: 'Fréquence', ar: 'التردد', def: 'Effectif ÷ effectif total.', ex: '6/30 = 0,2 = 20 %' },
+  ],
+  prepare: [
+    { q: '3 + 7 + 5 + 5 = ?', ar: '3 + 7 + 5 + 5 = ؟', options: [['20', ''], ['15', 'total']] },
+    { q: '6 ÷ 24 = ?', ar: '6 ÷ 24 = ؟', options: [['0,25', ''], ['4', 'inverse']] },
+    { q: '0,15 en pourcentage :', ar: '0,15 بالنسبة المئوية:', options: [['15 %', ''], ['0,15 %', 'pourcent']] },
+  ],
+  target: {
+    task: 'Calculer l’effectif total et la fréquence d’une valeur.',
+    ar: 'حساب الحصيص الإجمالي وتردد قيمة.',
+    criteria: ['Je distingue valeurs et effectifs.', 'J’additionne les effectifs.', 'Je divise l’effectif par le total, et je convertis en % si demandé.'],
+    method: ['Repérer la ligne des effectifs.', 'Effectif total = somme des effectifs.', 'Fréquence = effectif ÷ total.', 'Pourcentage = fréquence × 100.'],
+  },
+  retiens: [
+    { title: 'Effectif total', ar: 'الحصيص الإجمالي', lines: ['Pointure : 37 | 38 | 39 | 40.', 'Effectif : 4 | 9 | 5 | 2.', 'Effectif total : 4 + 9 + 5 + 2 = 20.'],
+      check: { q: 'Notes : 8 | 10 | 14 ; effectifs : 5 | 12 | 8. Effectif total ?', ar: 'النقط: 8 | 10 | 14؛ الحصيصات: 5 | 12 | 8. الحصيص الإجمالي؟', options: [['25', ''], ['32', 'total'], ['57', 'total']] } },
+    { title: 'Fréquence', ar: 'التردد', lines: ['Pointure 38 : effectif 9 sur 20.', 'Fréquence : 9 ÷ 20 = 0,45.', 'En pourcentage : 45 %.'],
+      check: { q: 'Effectif 6 sur un total de 30. Fréquence en % ?', ar: 'حصيص 6 من مجموع 30. التردد بالنسبة المئوية؟', options: [['20 %', ''], ['5 %', 'inverse'], ['0,2 %', 'pourcent']] },
+      blanks: [
+        { text: 'L’effectif total est la somme des {0}.', answers: [0], code: 'total' },
+        { text: 'Fréquence = effectif ÷ {0}.', answers: [2], code: 'frequence' },
+        { text: 'Pour un pourcentage, je multiplie la fréquence par {0}.', answers: [4], code: 'pourcent' },
+      ],
+      bank: ['effectifs', 'valeurs', 'effectif total', 'valeur', '100', '10'] },
+  ],
+  example: {
+    intro: 'Nombre de frères et sœurs des élèves d’une classe :', expr: 'Valeur : 0 | 1 | 2 | 3\nEffectif : 4 | 10 | 8 | 3',
+    methods: [
+      { name: 'Pas à pas', ar: 'خطوة بخطوة', steps: [
+        { predict: { q: 'Effectif total = ?', options: [['25', ''], ['6', 'total']] }, op: 'somme', lines: ['4 + 10 + 8 + 3 = 25'], why: 'On additionne les effectifs.' },
+        { predict: { q: 'Fréquence de la valeur 2 :', options: [['8 ÷ 25 = 0,32', ''], ['25 ÷ 8', 'inverse'], ['2 ÷ 25', 'valeur']] }, op: '÷', lines: ['f = 8 ÷ 25 = 0,32'], why: '' },
+        { lines: ['0,32 = 32 %'], why: '32 % des élèves ont 2 frères et sœurs.', final: true },
+      ] },
+    ],
+  },
+  attention: [
+    { claim: 'Valeurs 1, 2, 3 avec effectifs 5, 5, 10 : l’effectif total est 6.', ar: 'القيم 1 و 2 و 3 بالحصيصات 5 و 5 و 10: الحصيص الإجمالي 6.', truth: false, code: 'total', why: '5 + 5 + 10 = 20.' },
+    { claim: 'Effectif 12 sur 48 : fréquence 0,25.', ar: 'حصيص 12 من 48: التردد 0,25.', truth: true, code: 'frequence', why: '12 ÷ 48.' },
+    { claim: 'Une fréquence peut valoir 1,5.', ar: 'يمكن أن يساوي تردد 1,5.', truth: false, code: 'inverse', why: 'une fréquence est entre 0 et 1.' },
+  ],
+  ensemble: {
+    intro: 'Temps de trajet (min) des élèves :', expr: 'Temps : 5 | 10 | 15 | 20\nEffectif : 6 | 14 | 12 | 8',
+    steps: [
+      { type: 'num', q: 'A. Effectif total = …', ans: 40, traps: [[50, 'total']], hint: '6 + 14 + 12 + 8.' },
+      { type: 'num', q: 'B. Fréquence de 15 min = …', ans: 0.3, traps: [[3.33, 'inverse'], [0.38, 'valeur']], hint: '12 ÷ 40.' },
+      { type: 'num', q: 'C. En pourcentage : … %', ans: 30, traps: [[0.3, 'pourcent']], hint: '0,3 × 100.' },
+    ],
+  },
+  practice: {
+    prompt: 'Calcule la valeur demandée.', newLabel: 'Nouvelle série',
+    levels: [
+      { label: 'Niveau 1 · Effectif total', make(R) {
+        const v = [R.int(6, 9), R.int(10, 12), R.int(13, 16), R.int(17, 20)], e = v.map(() => R.int(1, 12)), T = e.reduce((a, b) => a + b);
+        return numQ({ text: `Notes : ${v.join(' | ')} ; effectifs : ${e.join(' | ')}. Calcule l’effectif total.`, label: 'Total', ans: T, traps: [[v.reduce((a, b) => a + b), 'total'], [T + v.reduce((a, b) => a + b), 'total']].filter(t => t[0] !== T), hint: `${e.join(' + ')}.` });
+      } },
+      { label: 'Niveau 2 · Fréquence', make(R) {
+        const T = R.pick([20, 25, 50]), e = R.int(1, Math.floor(T / 2));
+        return numQ({ text: `Dans une classe de ${T} élèves, ${e} ont choisi le football. Calcule la fréquence (décimale).`, label: 'Fréquence', ans: r2(e / T), traps: [[r2(T / e), 'inverse'], [r2(e / T * 100), 'pourcent']].filter(t => t[0] !== r2(e / T)), hint: `${e} ÷ ${T}.` });
+      } },
+      { label: 'Niveau 3 · Fréquence en %', make(R) {
+        const e = [R.int(2, 10), R.int(2, 10), R.int(2, 10), R.int(2, 10)], T = e.reduce((a, b) => a + b); if (![20, 25, 40, 50, 10].includes(T)) return this.make(R);
+        const i = R.int(0, 3), v = [36, 37, 38, 39];
+        return numQ({ text: `Pointures : ${v.join(' | ')} ; effectifs : ${e.join(' | ')}. Fréquence de la pointure ${v[i]}, en % ?`, label: 'Fréquence', unit: '%', ans: r1(e[i] / T * 100), traps: [[r2(e[i] / T), 'pourcent'], [r1(T / e[i] * 100), 'inverse'], [r1(v[i] / T * 100), 'valeur']].filter(t => t[0] !== r1(e[i] / T * 100)), hint: `Total : ${T}.` });
+      } },
+    ],
+  },
+  life: {
+    q: 'Sur 250 personnes interrogées dans un quartier, 85 vont au travail en bus. Quel pourcentage ?',
+    ar: 'من بين 250 شخصًا تم استجوابهم في حي، 85 يذهبون إلى العمل بالحافلة. ما النسبة المئوية؟',
+    label: 'Pourcentage', unit: '%', ans: 34, traps: [[0.34, 'pourcent'], [294.12, 'inverse']],
+    hint: '85 ÷ 250 × 100.',
+  },
+  check: [
+    { type: 'mcq', q: 'Dans « 7 élèves ont eu la note 15 », l’effectif est…', ar: 'في «7 تلاميذ حصلوا على النقطة 15»، الحصيص هو…', options: [['7', ''], ['15', 'valeur']] },
+    { type: 'gen', level: 0 },
+    { type: 'gen', level: 1 },
+    { type: 'gen', level: 2 },
+    { type: 'mcq', q: 'La somme de toutes les fréquences vaut…', ar: 'مجموع كل الترددات يساوي…', options: [['1 (ou 100 %)', ''], ['l’effectif total', 'frequence']] },
+  ],
+  pass: 4,
+  challenge: { text: 'Dans une classe, 40 % des élèves sont des filles et il y a 15 garçons. Combien d’élèves en tout ?', label: 'Total', ans: 25,
+    hint: '15 garçons = 60 %.' },
+  summary: [
+    { text: 'Je calcule l’effectif total.', from: ['p0', 'ret0'] },
+    { text: 'Je calcule une fréquence.', from: ['p1', 'c2'] },
+    { text: 'J’écris une fréquence en %.', from: ['p2', 'c3'] },
+    { text: 'Je distingue valeur et effectif.', from: ['c0', 'blanks'] },
+  ],
+};
+/* figures · statistiques 2AC: bar charts, cumulative steps, the mean as a balance line */
+{
+  const T = TASK, t = T.meta.tache, n = K.n;
+  const wrap = (L, fn) => { const mk = L.make; L.make = function (R) { const q = mk.call(this, R); try { q.fig = fn(q, q.text || q.expr || ''); } catch (e) { } return q; }; };
+  /* "Notes : 6 | 12 | 14 ; effectifs : 9 | 8 | 2" */
+  const series = e => { const m = String(e).match(/:\s*([^;]+?)\s*;\s*effectifs\s*:\s*([^.]+)/); if (!m) return null; const f = s => s.split('|').map(x => +x.trim().replace(',', '.')); return [f(m[1]), f(m[2])]; };
+  const chart = (v, e, o = {}) => K.chart(v.map((x, i) => [n(x), e[i]]), o);
+  const cum = (v, e, o = {}) => { let c = 0; const cs = e.map(x => c += x); return K.chart(v.map((x, i) => [n(x), cs[i]]), { ...o, label: o.label || 'Effectifs cumulés croissants' }); };
+  if (t === 1) {
+    T.keywords[3].fig = chart([0, 1, 2, 3], [5, 9, 7, 4], { hl: 1, small: 1 }); T.keywords[4].fig = chart([0, 1, 2, 3], [5, 9, 7, 4], { small: 1 });
+    T.target.fig = chart([0, 1, 2, 3], [5, 9, 7, 4], { label: 'Frères et sœurs' });
+    T.retiens[0].explore = { title: 'Change un effectif', ar: 'غيّر تكرارًا', inputs: [{ id: 'k', label: 'effectif de 1', min: 0, max: 15, value: 9 }],
+      draw: v => chart([0, 1, 2, 3], [5, v.k, 7, 4], { hl: 1 }), say: v => `Effectif total : ${16 + v.k}. Fréquence de la valeur 1 : ${v.k} ÷ ${16 + v.k} ≈ ${n(Math.round(v.k / (16 + v.k) * 100) / 100)}.` };
+    T.retiens[1].fig = K.pie(25, 8, { w: 320, cx: 160, cy: 66, r: 56, label: '8 sur 25 = 0,32 = 32 %' });
+    T.example.fig = k => chart([0, 1, 2, 3], [4, 8, 9, 4], { hl: k >= 1 ? 1 : null });
+    T.ensemble.fig = chart([5, 10, 15, 20], [8, 12, 14, 6]);
+    T.practice.levels.forEach(L => wrap(L, (q, e) => { const s = series(e); if (s) return chart(s[0], s[1], { hl: /pointure (\d+)/.test(e) ? s[0].indexOf(+e.match(/pointure (\d+)/)[1]) : null }); const m = e.match(/(\d+) élèves, (\d+)/); return m ? K.pie(+m[1], +m[2], { w: 320, cx: 160, cy: 66, r: 56 }) : ''; }));
+    T.life.fig = K.pie(10, 3.4, { w: 320, cx: 160, cy: 66, r: 56, label: '85 sur 250' }).replace(/<path[^>]*fill="var\(--blue\)"[^>]*\/>/g, m => m); T.challenge.fig = K.bars([[10, 4, 'filles'], [10, 6, 'garçons', 'heat']]);
+  }
+  if (t === 2) {
+    T.keywords[0].fig = cum([0, 1, 2, 3, 4], [6, 8, 6, 3, 2]); T.target.fig = cum([0, 1, 2, 3, 4], [6, 8, 6, 3, 2]);
+    T.retiens[0].explore = { title: 'Lis un cumul', ar: 'اقرأ تكرارًا متجمعًا', inputs: [{ id: 'i', label: 'valeur', min: 0, max: 4, value: 2 }],
+      draw: v => cum([0, 1, 2, 3, 4], [6, 8, 6, 3, 2], { hl: v.i }), say: v => { const c = [6, 14, 20, 23, 25][v.i]; return `Au plus ${v.i} livre${v.i > 1 ? 's' : ''} : ${c} élèves. Au moins ${v.i + 1} : ${25 - c}.`; } };
+    T.retiens[1].fig = cum([0, 1, 2, 3, 4], [6, 8, 6, 3, 2], { hl: 2 });
+    T.example.fig = k => cum([0, 1, 2, 3, 4], [6, 8, 6, 3, 2].map((x, i) => i <= k + 1 ? x : 0), { hl: k >= 3 ? 2 : null });
+    T.ensemble.fig = chart([12, 13, 14, 15], [3, 7, 10, 5]);
+    T.practice.levels.forEach(L => wrap(L, (q, e) => { const s = series(e); return s ? cum(s[0], s[1]) : ''; }));
+    T.life.fig = cum([10, 20, 30, 40], [12, 15, 9, 4]); T.challenge.fig = K.chart([['1', 4], ['2', 11], ['3', 19], ['4', 25]], { hl: 2, label: 'Cumuls 4, 11, 19, 25' });
+  }
+  if (t === 3) {
+    const mean = (v, e) => v.reduce((a, x, i) => a + x * e[i], 0) / e.reduce((a, b) => a + b, 0);
+    T.keywords[0].fig = K.chart([['A', 12], ['B', 8], ['C', 16]], { mean: 12, small: 1 }); T.keywords[1].fig = chart([39, 40, 41, 42], [2, 4, 5, 1], { mean: 40.4, small: 1 });
+    T.target.fig = chart([39, 40, 41, 42], [2, 4, 5, 1], { label: 'Pointures de l’équipe' });
+    T.retiens[0].explore = { title: 'Change une note', ar: 'غيّر نقطة', inputs: [{ id: 'x', label: 'note C', min: 0, max: 20, value: 16 }],
+      draw: v => K.chart([['A', 12], ['B', 8], ['C', v.x]], { mean: (20 + v.x) / 3, max: 22 }), say: v => `Moyenne = (12 + 8 + ${v.x}) ÷ 3 = ${n(Math.round((20 + v.x) / 3 * 100) / 100)}.`, goal: { text: 'Défi : une moyenne de 14.', test: v => v.x === 22 - 0 || (20 + v.x) / 3 === 14 } };
+    T.retiens[1].fig = K.chart([['Maths ×4', 14], ['Fr ×1', 8], ['SVT ×3', 16]], { mean: 14, label: 'Moyenne pondérée' });
+    T.example.fig = k => chart([39, 40, 41, 42], [2, 4, 5, 1], k >= 3 ? { mean: 40.33 } : {});
+    T.ensemble.fig = chart([7, 8, 9], [4, 10, 6]);
+    T.practice.levels.forEach(L => wrap(L, (q, e) => { const s = series(e); if (s) return chart(s[0], s[1]); const nt = (e.match(/Notes : ([\d ;]+)/) || [])[1]; if (nt) return K.chart(nt.split(';').map((x, i) => [String.fromCharCode(65 + i), +x]));
+      const c = [...e.matchAll(/(\w+) (\d+) \(coef (\d+)\)/g)]; return c.length ? K.chart(c.map(m => [m[1] + ' ×' + m[3], +m[2]])) : ''; }));
+    T.life.fig = K.chart([['j1', 120], ['j2', 120], ['j3', 120], ['j4', 150], ['j5', 150], ['j6', 95], ['j7', 95]], { values: false, label: 'Œufs vendus par jour' });
+    T.challenge.fig = K.chart([['n1', 12], ['n2', 12], ['n3', 12], ['n4', 12], ['n5', 0]], { mean: 13, values: false }).replace(/>n5</, '>?<');
+  }
+}
+
+/* TASK:END */
+
+/* ENGINE:BEGIN · tâche explicite · engine v1.2 (figures) · do not edit in a task: run tools/build_tache.py sync */
+'use strict';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Latin and numeric runs inside Arabic keep their order and stay on one line
+const ISO_RE = /[A-Za-z0-9(−\-√?؟][A-Za-z0-9'’/⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ᵏᵐⁿᵖˣ′″·×÷=+−\-,.;<>≤≥≠≈π()√°?؟ ]*[A-Za-z0-9'’⁰¹²³⁴⁵⁶⁷⁸⁹ᵏᵐⁿᵖ′″)°?؟]/g;
+// The runs are cut from the raw text and escaped one by one, so an entity such as &lt; is never split by the match
+const iso = t => { const s = String(t); let out = '', last = 0, m; ISO_RE.lastIndex = 0; while ((m = ISO_RE.exec(s))) { out += esc(s.slice(last, m.index)) + `<bdi dir="ltr" class="lt">${esc(m[0])}</bdi>`; last = m.index + m[0].length; } return out + esc(s.slice(last)); };
+const nf = (x, d = 2) => { const v = Math.round(x * 10 ** d) / 10 ** d; return (v < 0 ? '−' : '') + String(Math.abs(v)).replace('.', ','); };
+const R = { int: (a, b, st = 1) => a + st * Math.floor(Math.random() * ((b - a) / st + 1)), pick: a => a[Math.floor(Math.random() * a.length)], nf };
+const parse = s => { s = String(s).trim().replace(/[−–]/g, '-').replace(',', '.').replace(/\s/g, ''); if (!s) return NaN;
+  const m = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/); return m ? +m[1] / +m[2] : (/^-?\d+(\.\d+)?$/.test(s) ? +s : NaN); };
+const same = (a, b) => Math.abs(a - b) < 1e-6;
+const MARK = ['①', '②', '③', '④'];
+
+/* equations: [a, b, c] means ax + by = c; {t, f, r} is any equation with its own text */
+function term(k, v, first) { if (!k) return ''; const s = k < 0 ? '−' : '+', a = Math.abs(k); return (first ? (k < 0 ? '−' : '') : ` ${s} `) + (a === 1 ? '' : a) + v; }
+// the challenge: a system may be written with [a, b, c] lines too
+const chal = () => TASK.challenge.sys ? { ...TASK.challenge, sys: TASK.challenge.sys.map(e => Array.isArray(e) ? eqObj(e, TASK.challenge.names) : e), traps: [] } : { ...TASK.challenge, traps: [] };
+function eqObj(e, names = ['x', 'y']) {
+  if (!Array.isArray(e)) return e; const [a, b, c] = e;
+  return { t: `${term(a, names[0], true)}${term(b, names[1], !a)} = ${nf(c)}`, f: (x, y) => a * x + b * y, r: c, lin: e };
+}
+function pairQ(eqs, ans, hint) {
+  const sys = eqs.map(e => eqObj(e)), [x, y] = ans, traps = [];
+  if (!same(x, y)) traps.push([[y, x], 'ordre']);
+  if (!same(y, 0)) traps.push([[x, -y], 'signe']);
+  const l = sys.every(e => e.lin) && sys.map(e => e.lin);
+  if (l && l[0][0]) { const [[a1, b1, c1], [a2, b2, c2]] = l, k = a2 * b1 - a1 * b2;   // eliminating x but forgetting to multiply the right side of ①
+    if (k) { const yy = (c1 - a1 * c2) / k, xx = (c1 - b1 * yy) / a1; if (isFinite(xx) && isFinite(yy)) traps.push([[xx, yy], 'membre']); } }
+  const seen = [[x, y]]; return { sys, ans, hint, traps: traps.filter(([p]) => { if (seen.some(q => same(q[0], p[0]) && same(q[1], p[1]))) return false; seen.push(p); return true; }) };
+}
+// one-number answer: an expression to compute, the classic wrong values as traps [value, code]
+// Statement (data) and question on separate lines: the last sentence that holds the question mark becomes its own paragraph
+const SPLITQ = /^([\s\S]*[.!:])\s+([^.!:]*[?؟][^.!]*)$/;
+function stmt(t, ar) { if (!t) return ''; const m = SPLITQ.exec(String(t)), f = ar ? iso : esc, at = ar ? ' dir="rtl"' : '', c = ar ? 'ar ' : '';
+  return m ? `<p${ar ? ' class="ar"' : ''}${at}>${f(m[1])}</p><p class="${c}qq"${at}>${f(m[2])}</p>` : `<p${ar ? ' class="ar"' : ''}${at}>${f(t)}</p>`; }
+function numQ(o) { const seen = [o.ans], traps = (o.traps || []).filter(([v]) => { if (!Number.isFinite(v) || seen.some(w => same(w, v))) return false; seen.push(v); return true; });
+  return { ...o, traps }; }
+const exprHTML = t => `<div class="sys expr" dir="ltr">${String(t).split('\n').map(l => `<div class="eq"><span>${esc(l)}</span></div>`).join('')}</div>`;   // one line per \n
+const givenHTML = o => o.sys ? sysHTML(o.sys, o.names) : o.expr ? exprHTML(o.expr) : '';
+/* figures (FIG block): a fig is SVG markup from G.svg, or a function returning it */
+const figOf = (f, ...a) => { try { return typeof f === 'function' ? (f(...a) || '') : (f || ''); } catch (err) { console.error(err); return ''; } };
+const figBox = (f, ...a) => { const h = figOf(f, ...a); return h ? `<div class="figbox">${h}</div>` : ''; };
+/* explore = a live figure: sliders, handles to drag on the picture, a sentence and an optional goal */
+function exploreBlock(E, id) {
+  const d = document.createElement('div'); d.className = 'explore'; const v = {}; (E.inputs || []).forEach(i => v[i.id] = i.value ?? i.min);
+  d.innerHTML = `${E.title ? `<p><b>${esc(E.title)}</b>${E.ar ? ` <span class="ar" dir="rtl">${iso(E.ar)}</span>` : ''}</p>` : ''}<div class="pic"></div>` +
+    (E.inputs || []).map(i => `<label>${esc(i.label)} <input type="range" min="${i.min}" max="${i.max}" step="${i.step || 1}" value="${v[i.id]}" data-k="${i.id}"><output>${nf(v[i.id], 2)}${i.unit ? ' ' + esc(i.unit) : ''}</output></label>`).join('') +
+    `<p class="say" aria-live="polite"></p>${E.goal ? `<p class="goal">${esc(E.goal.text)}</p>` : ''}`;
+  const pic = d.querySelector('.pic'), say = d.querySelector('.say'), goal = d.querySelector('.goal');
+  const clamp = (k, x) => { const i = E.inputs.find(z => z.id === k), stp = +(i.step || 1); return Math.max(i.min, Math.min(i.max, i.min + Math.round((x - i.min) / stp) * stp)); };
+  const draw = () => { let body = figOf(w => E.draw(w), v); (E.handles || []).forEach(h => { const p = h.at(v); body = body.replace('</svg>', `<circle class="grab fx-pulse" cx="${p[0]}" cy="${p[1]}" r="13"/></svg>`); });
+    pic.innerHTML = body; say.innerHTML = E.say ? esc(E.say(v)) : ''; d.querySelectorAll('input[type=range]').forEach(r => { r.value = v[r.dataset.k]; const i = E.inputs.find(z => z.id === r.dataset.k); r.nextElementSibling.textContent = nf(v[r.dataset.k], 2) + (i.unit ? ' ' + i.unit : ''); });
+    if (goal && E.goal.test(v)) { goal.classList.add('done'); if (!S.first['exp-' + id]) { S.first['exp-' + id] = true; } } };
+  d.querySelectorAll('input[type=range]').forEach(r => r.addEventListener('input', () => { v[r.dataset.k] = clamp(r.dataset.k, +r.value); draw(); }));
+  if (E.handles && E.handles.length) { let grab = null;
+    const pos = ev => { const svg = pic.querySelector('svg'), r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal; return [(ev.clientX - r.left) / r.width * vb.width, (ev.clientY - r.top) / r.height * vb.height]; };
+    pic.addEventListener('pointerdown', ev => { const [x, y] = pos(ev); let best = null, bd = 40; E.handles.forEach(h => { const p = h.at(v), dd = Math.hypot(p[0] - x, p[1] - y); if (dd < bd) { bd = dd; best = h; } });
+      if (!best) return; grab = best; ev.preventDefault(); pic.setPointerCapture(ev.pointerId); });
+    pic.addEventListener('pointermove', ev => { if (!grab) return; const [x, y] = pos(ev), nv = grab.move(v, x, y) || {}; Object.keys(nv).forEach(k => v[k] = clamp(k, nv[k])); draw(); });
+    const up = () => { grab = null; }; pic.addEventListener('pointerup', up); pic.addEventListener('pointercancel', up); }
+  draw(); return d;
+}
+const sysHTML = (sys, names) => `<div class="sys" dir="ltr"><span class="brace">{</span><div>${sys.map((e, i) => `<div class="eq"><span>${esc(eqObj(e, names).t)}</span><i class="mk m${i + 1}" aria-label="équation ${i + 1}">${MARK[i]}</i></div>`).join('')}</div></div>`;
+
+/* ---------- state, scoring: only first tries count as unassisted ---------- */
+const S = { first: {}, tries: {}, hinted: {}, errs: {}, blanks: false, gen: {}, quiz: [], open: new Set() };
+function score(id, ok, code, assisted) {
+  if (!(id in S.first)) { S.first[id] = ok && !assisted; labRecord(id, ok, assisted); } S.tries[id] = (S.tries[id] || 0) + 1;
+  if (!ok && code) S.errs[code] = (S.errs[code] || 0) + 1; save();
+}
+/* ---------- class session of the site (lab/lab.js), only when the page is served by the site ----------
+   Same session bar as the subject pages: the student starts a session with consent; each first try is logged,
+   and the final check is sent to the teacher as one series. Opened as a file, the page works without it. */
+// the session keeps 24 characters of the chapter id
+const BR = { chap: ('tache-' + (location.pathname.split('/').pop().replace(/\.html$/, '').replace(/^maths-/, '') || 'page')).replace(/[^\w-]/g, '').slice(0, 24), title: 'Tâche · ' + TASK.meta.title, sent: false };
+function labLoad() {
+  if (!/^https?:$/.test(location.protocol) || window.LAB_CONFIG) return;
+  window.LAB_CONFIG = { app: TASK.meta.app || 'maths', appName: TASK.meta.appName || 'Tâches explicites', map: null, bridge: true };
+  const add = (src, then) => { const sc = document.createElement('script'); sc.src = src; if (then) sc.onload = then; document.head.appendChild(sc); };
+  add('/lab/notify-config.js', () => add('/lab/lab.js', () => { if (window.Lab && Lab.Session) Lab.Session.on(() => setTimeout(resume, 0)); setTimeout(resume, 0); }));
+}
+const labSession = () => { try { return window.Lab && Lab.Session ? Lab.Session.cur() : null; } catch (_) { return null; } };
+function labRecord(id, ok, assisted) {
+  try { if (!window.Lab || !Lab.record) return; const lv = /^p(\d)-/.exec(id);
+    Lab.record(null, { chap: BR.chap, title: BR.title, topic: 'tache', d: lv ? +lv[1] + 1 : /^c\d$/.test(id) ? 2 : 1, ok: !!ok, hint: !!assisted, q: id }); } catch (_) {}
+}
+function labSeries(good, asked) { try { if (BR.sent || !window.Lab || !Lab.seriesDone) return; BR.sent = true; Lab.seriesDone(null, { chap: BR.chap, title: BR.title, d: 2, good, asked }); } catch (_) {} }
+function save() { try { localStorage.setItem('tache:' + location.pathname, JSON.stringify({ first: S.first, errs: S.errs })); } catch (_) {} }
+function mis(code) { const m = TASK.misconceptions[code]; return m ? `<p>${esc(m.fr)}</p><p class="ar" dir="rtl">${iso(m.ar)}</p>` : ''; }
+function verdict(el, ok, html) { el.className = 'verdict ' + (ok ? 'ok' : 'no'); el.innerHTML = (ok ? '<b>Juste ! · صحيح</b>' : '<b>Pas encore · ليس بعد</b>') + html; el.hidden = false; }
+
+/* ---------- validation at load ---------- */
+function validate() {
+  const P = [], T = TASK, M = T.misconceptions;
+  const mcq = (q, where) => { const r = q.options.filter(o => o[1] === '').length; if (r !== 1) P.push(`${where} : ${r} bonne(s) réponse(s) au lieu d’une`); q.options.forEach(o => o[1] && !M[o[1]] && P.push(`${where} : code « ${o[1]} » absent`)); };
+  T.prepare.forEach((q, i) => mcq(q, `Je me prépare ${i + 1}`));
+  T.retiens.forEach((c, i) => c.check && mcq(c.check, `Je retiens ${i + 1}`));
+  T.example.methods.forEach(m => m.steps.forEach((s, i) => s.predict && mcq(s.predict, `Exemple ${m.name} étape ${i + 1}`)));
+  T.attention.forEach((a, i) => !M[a.code] && P.push(`Attention ${i + 1} : code absent`));
+  T.ensemble.steps.forEach((s, i) => s.type === 'mcq' ? mcq(s, `Ensemble ${i + 1}`) : (s.traps || []).forEach(([v, c]) => { if (same(v, s.ans)) P.push(`Ensemble ${i + 1} : piège égal à la réponse`); if (!M[c]) P.push(`Ensemble ${i + 1} : code absent`); }));
+  T.check.forEach((q, i) => q.type === 'mcq' && mcq(q, `Je vérifie ${i + 1}`));
+  const pairOk = (q, where) => { const [x, y] = q.ans;
+    q.sys.forEach((e, k) => { if (!same(e.f(x, y), e.r)) P.push(`${where} : la réponse ne vérifie pas l’équation ${k + 1}`); });
+    q.traps.forEach(([p, c]) => { if (!M[c]) P.push(`${where} : code « ${c} » absent`); if (q.sys.every(e => same(e.f(p[0], p[1]), e.r))) P.push(`${where} : le piège ${c} est aussi solution`); });
+    const l = q.sys.map(e => e.lin).filter(Boolean); if (l.length === 2 && same(l[0][0] * l[1][1] - l[1][0] * l[0][1], 0)) P.push(`${where} : système sans solution unique`); };
+  const numOk = (q, where) => { if (!Number.isFinite(q.ans)) P.push(`${where} : réponse qui n’est pas un nombre`); if (q.irr && !M[q.irr]) P.push(`${where} : code « ${q.irr} » absent`); if (q.irr && !q.ansText) P.push(`${where} : ansText manquant pour une fraction irréductible`);
+    (q.traps || []).forEach(([v, c]) => { if (!M[c]) P.push(`${where} : code « ${c} » absent`); if (same(v, q.ans)) P.push(`${where} : piège ${c} égal à la réponse`); }); };
+  T.practice.levels.forEach((lv, l) => { let trapped = 0; for (let n = 0; n < 300; n++) { let q; try { q = lv.make(R); } catch (e) { P.push(`${lv.label} : ${e.message}`); break; }
+    if (q.sys) { if (!Number.isInteger(q.ans[0]) || !Number.isInteger(q.ans[1])) { P.push(`${lv.label} : solution non entière`); break; } pairOk(q, lv.label); } else numOk(q, lv.label);
+    if (q.traps.length) trapped++; if (P.length > 8) break; } if (!trapped) P.push(`${lv.label} : aucun piège, les erreurs ne seront pas diagnostiquées`); });
+  if (T.life.sys) pairOk(pairQ(T.life.sys, T.life.ans), 'Dans la vie'); else numOk(numQ(T.life), 'Dans la vie');
+  if (T.challenge.sys) pairOk(chal(), 'Défi'); else numOk({ ...T.challenge, traps: [] }, 'Défi');
+  T.retiens.forEach(c => { if (c.bank && new Set(c.bank.map(w => w.trim())).size < c.bank.length) P.push('Banque de mots : deux mots identiques, l’élève ne peut pas les distinguer'); });
+  T.retiens.forEach(c => (c.blanks || []).forEach((b, i) => { if (!M[b.code]) P.push(`Phrase ${i + 1} : code absent`); b.answers.forEach(a => a >= c.bank.length && P.push(`Phrase ${i + 1} : réponse hors banque`)); }));
+  return P;
+}
+
+/* ---------- building blocks ---------- */
+function mcqBlock(q, id, onDone) {
+  const d = document.createElement('div'); d.className = 'q';
+  d.innerHTML = `${figBox(q.fig)}<p>${esc(q.q)}</p>${q.ar ? `<p class="ar" dir="rtl">${iso(q.ar)}</p>` : ''}<div class="opts">${q.options.map((o, i) => `<button type="button" data-i="${i}">${esc(o[0])}</button>`).join('')}</div><div class="verdict" hidden></div>`;
+  d.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
+    const o = q.options[+b.dataset.i], ok = o[1] === ''; b.classList.add('pick'); score(id, ok, o[1]);
+    verdict(d.querySelector('.verdict'), ok, ok ? '' : mis(o[1]));
+    if (ok) { d.querySelectorAll('.opts button').forEach(x => x.disabled = true); onDone && onDone(); } else b.disabled = true;
+  });
+  return d;
+}
+// pair answer (x ; y): exact, with a computed check of each equation when it is wrong
+function pairBlock(q, id, names = ['x', 'y'], opts = {}) {
+  names = q.names || names;   // a problem can name its unknowns (a, e) ; q.hideSys hides the system the student must write himself
+  const d = document.createElement('div'); d.className = 'ex';
+  d.innerHTML = `${stmt(opts.text)}${stmt(opts.ar, 1)}${q.hideSys ? '' : sysHTML(q.sys, names)}
+    <div class="row pair"><label>${names[0]} = <input inputmode="decimal" autocomplete="off" aria-label="${names[0]}"></label><label>${names[1]} = <input inputmode="decimal" autocomplete="off" aria-label="${names[1]}"></label>
+    <button type="button" class="b primary go">Vérifier ✓</button>${q.hint && !opts.noHint ? '<button type="button" class="b hint">Besoin d’un indice ?</button>' : ''}</div><p class="hinttext note" hidden></p><div class="verdict" hidden></div>`;
+  const [ix, iy] = d.querySelectorAll('input'), v = d.querySelector('.verdict');
+  const h = d.querySelector('.hint'); if (h) h.onclick = () => { S.hinted[id] = true; const t = d.querySelector('.hinttext'); t.textContent = '💡 ' + q.hint; t.hidden = false; h.disabled = true; };
+  d.querySelector('.go').onclick = () => {
+    const x = parse(ix.value), y = parse(iy.value);
+    if (isNaN(x) || isNaN(y)) { v.className = 'verdict no'; v.hidden = false; v.innerHTML = 'Écris deux nombres, par exemple 3 et −2, ou une fraction 7/2.'; return; }
+    const ok = same(x, q.ans[0]) && same(y, q.ans[1]), trap = q.traps.find(([p]) => same(p[0], x) && same(p[1], y));
+    score(id, ok, ok ? '' : (trap ? trap[1] : 'verif'), !!S.hinted[id]);
+    const lines = q.sys.map((e, k) => { const val = e.f(x, y), good = same(val, e.r); return `<li>${MARK[k]} : ${esc(e.t.split('=')[0].trim())} → ${nf(val)} ${good ? '= ' + nf(e.r) + ' ✓' : '≠ ' + nf(e.r) + ' ✗'}</li>`; }).join('');
+    verdict(v, ok, `<ul class="chk" dir="ltr">${lines}</ul>` + (ok ? `<p>Solution : (${nf(x)} ; ${nf(y)})</p>` : (trap ? mis(trap[1]) : mis('verif'))));
+    if (ok) { d.querySelectorAll('input,.go,.hint').forEach(e => e.disabled = true); opts.onDone && opts.onDone(); }
+  };
+  return d;
+}
+// one-number answer, same look and behaviour as pairBlock
+function oneBlock(q, id, opts = {}) {
+  const d = document.createElement('div'); d.className = 'ex';
+  d.innerHTML = `${figBox(q.fig)}${stmt(opts.text)}${stmt(opts.ar, 1)}${q.expr ? exprHTML(q.expr) : ''}
+    <div class="row pair"><label>${esc(q.label || 'Résultat')} = <input inputmode="decimal" autocomplete="off" aria-label="${esc(q.label || 'résultat')}"></label>${q.unit ? `<span>${esc(q.unit)}</span>` : ''}
+    <button type="button" class="b primary go">Vérifier ✓</button>${q.hint && !opts.noHint ? '<button type="button" class="b hint">Besoin d’un indice ?</button>' : ''}</div><p class="hinttext note" hidden></p><div class="verdict" hidden></div>`;
+  const inp = d.querySelector('input'), v = d.querySelector('.verdict');
+  const h = d.querySelector('.hint'); if (h) h.onclick = () => { S.hinted[id] = true; const t = d.querySelector('.hinttext'); t.textContent = '💡 ' + q.hint; t.hidden = false; h.disabled = true; };
+  d.querySelector('.go').onclick = () => {
+    const x = parse(inp.value);
+    if (isNaN(x)) { v.className = 'verdict no'; v.hidden = false; v.innerHTML = 'Écris un nombre, par exemple 12, 3,5 ou une fraction −3/4.'; return; }
+    // q.irr = a misconception code: the value is right but the fraction must be irreducible
+    const unfinished = q.irr && same(x, q.ans) && !irreducible(inp.value);
+    const ok = same(x, q.ans) && !unfinished, trap = unfinished ? [x, q.irr] : (q.traps || []).find(([t]) => same(t, x));
+    score(id, ok, ok ? '' : (trap ? trap[1] : ''), !!S.hinted[id]);
+    verdict(v, ok, ok ? `<p dir="ltr">${q.label ? esc(q.label) + ' = ' : q.expr ? esc(q.expr) + ' = ' : ''}${q.ansText ? esc(q.ansText) : nf(q.ans, 6)}${q.unit ? ' ' + esc(q.unit) : ''}</p>` : (trap ? mis(trap[1]) : '<p>Ce n’est pas le résultat. Reprends la méthode, une opération à la fois. · أعد الحساب عملية بعد عملية.</p>'));
+    if (ok) { d.querySelectorAll('input,.go,.hint').forEach(e => e.disabled = true); opts.onDone && opts.onDone(); }
+  };
+  return d;
+}
+function irreducible(t) { const m = String(t).replace(/\s/g, '').replace(/[−–]/g, '-').match(/^-?(\d+)(?:\/(\d+))?$/); if (!m) return false; if (!m[2]) return true; const g = (a, b) => b ? g(b, a % b) : a; return +m[2] > 1 && g(+m[1], +m[2]) === 1; }
+const ansBlock = (q, id, names, opts) => q.sys ? pairBlock(q, id, names, opts) : oneBlock(q, id, opts);
+function numBlock(s, id) {
+  const d = document.createElement('div'); d.className = 'q';
+  d.innerHTML = `<p>${esc(s.q)}</p><div class="row"><input inputmode="decimal" autocomplete="off" aria-label="réponse"><button type="button" class="b primary">Vérifier ✓</button>${s.hint ? '<button type="button" class="b hint">Indice</button>' : ''}</div><p class="hinttext note" hidden></p><div class="verdict" hidden></div>`;
+  const inp = d.querySelector('input'), v = d.querySelector('.verdict'), h = d.querySelector('.hint');
+  if (h) h.onclick = () => { S.hinted[id] = true; const t = d.querySelector('.hinttext'); t.textContent = '💡 ' + s.hint; t.hidden = false; h.disabled = true; };
+  d.querySelector('.primary').onclick = () => { const x = parse(inp.value); if (isNaN(x)) return; const ok = same(x, s.ans), t = (s.traps || []).find(([val]) => same(val, x));
+    score(id, ok, t ? t[1] : '', !!S.hinted[id]); verdict(v, ok, ok ? '' : (t ? mis(t[1]) : '<p>Recalcule cette étape.</p>')); if (ok) d.querySelectorAll('input,button').forEach(e => e.disabled = true); };
+  return d;
+}
+
+/* ---------- the two lines y = mx + p ---------- */
+function graphBlock() {
+  const d = document.createElement('div'); d.className = 'graph';
+  const W = 320, H = 240, X = x => W / 2 + x * 24, Y = y => H / 2 - y * 24;
+  let grid = ''; for (let k = -6; k <= 6; k++) grid += `<path d="M${X(k)} 0V${H}M0 ${Y(k)}H${W}" class="gl"/>`;
+  d.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="fig" role="img" aria-label="Deux droites"><g>${grid}</g><path d="M0 ${H / 2}H${W}M${W / 2} 0V${H}" class="ax"/>
+    <path id="gD" class="dl d1"/><path id="gE" class="dl d2"/><circle id="gK" r="6" class="kpt"/><text id="gT" class="klab" x="0" y="0"></text></svg>
+    <div class="ctl">${[['m', 'm (D)', -3, 3, .5, 1], ['p', 'p (D)', -4, 4, .5, 1], ['m2', 'm′ (D′)', -3, 3, .5, -1], ['p2', 'p′ (D′)', -4, 4, .5, 3]].map(([id, l, a, b, st, v]) => `<label>${l} <span id="o-${id}"></span><input type="range" id="g-${id}" min="${a}" max="${b}" step="${st}" value="${v}"></label>`).join('')}</div>
+    <p class="gtxt" aria-live="polite"></p><ul class="missions"><li data-m="sec">Fais se couper les droites au point (2 ; 3).</li><li data-m="par">Rends-les parallèles.</li><li data-m="con">Rends-les confondues.</li></ul>`;
+  const g = id => +d.querySelector('#g-' + id).value, line = (m, p) => `M${X(-7)} ${Y(m * -7 + p)}L${X(7)} ${Y(m * 7 + p)}`;
+  const draw = () => {
+    const [m, p, m2, p2] = ['m', 'p', 'm2', 'p2'].map(g); ['m', 'p', 'm2', 'p2'].forEach(k => d.querySelector('#o-' + k).textContent = '= ' + nf(g(k)));
+    d.querySelector('#gD').setAttribute('d', line(m, p)); d.querySelector('#gE').setAttribute('d', line(m2, p2));
+    const K = d.querySelector('#gK'), T = d.querySelector('#gT'), txt = d.querySelector('.gtxt'); let kind;
+    if (m !== m2) { const x = (p2 - p) / (m - m2), y = m * x + p; kind = 'sec'; K.setAttribute('cx', X(x)); K.setAttribute('cy', Y(y)); K.style.display = ''; T.setAttribute('x', X(x) + 8); T.setAttribute('y', Y(y) - 8); T.textContent = `(${nf(x)} ; ${nf(y)})`;
+      txt.innerHTML = `Sécantes : une seule solution (${nf(x)} ; ${nf(y)}). <span class="ar" dir="rtl">${iso('متقاطعان: حل وحيد.')}</span>`; if (same(x, 2) && same(y, 3)) d.querySelector('[data-m=sec]').classList.add('ok'); }
+    else { K.style.display = 'none'; T.textContent = ''; kind = p === p2 ? 'con' : 'par'; txt.innerHTML = kind === 'par' ? `Parallèles : aucun point commun, pas de solution. <span class="ar" dir="rtl">${iso('متوازيان: لا حل.')}</span>` : `Confondues : une infinité de solutions. <span class="ar" dir="rtl">${iso('منطبقان: عدد لا نهائي من الحلول.')}</span>`; d.querySelector(`[data-m=${kind}]`).classList.add('ok'); }
+  };
+  d.querySelectorAll('input').forEach(i => i.oninput = draw); draw(); return d;
+}
+function blanksBlock(c) {
+  const d = document.createElement('div'); d.className = 'blanks';
+  d.innerHTML = c.blanks.map((b, i) => `<p class="bl" data-i="${i}">${esc(b.text).replace(/\{(\d)\}/g, (_, k) => `<select data-k="${k}" aria-label="choix"><option value="">…</option>${c.bank.map((w, j) => `<option value="${j}">${esc(w)}</option>`).join('')}</select>`)}</p>`).join('')
+    + '<button type="button" class="b primary">Vérifier ✓</button><div class="verdict" hidden></div>';
+  d.querySelector('button').onclick = () => {
+    let all = true, codes = [];
+    c.blanks.forEach((b, i) => { const ok = b.answers.every((a, k) => d.querySelector(`.bl[data-i="${i}"] select[data-k="${k}"]`).value === String(a)); d.querySelector(`.bl[data-i="${i}"]`).classList.toggle('wrong', !ok); if (!ok) { all = false; codes.push(b.code); } });
+    score('blanks', all, codes[0]); S.blanks = all; verdict(d.querySelector('.verdict'), all, all ? '' : codes.map(mis).join(''));
+  };
+  return d;
+}
+
+/* ---------- sections ---------- */
+const SECTIONS = [['mots', 'Mots-clés', 'كلمات مفتاحية'], ['prep', 'Je me prépare', 'أستعد'], ['tache', 'La tâche', 'المهمة'], ['retiens', 'Je retiens', 'أتذكر'], ['exemple', 'J’étudie l’exemple', 'أدرس المثال'],
+  ['attention', 'Attention', 'انتبه'], ['ensemble', 'On essaie ensemble', 'نجرب معًا'], ['entraine', 'Je m’entraîne', 'أتدرب'], ['vie', 'Dans la vie', 'في الحياة'], ['verifie', 'Je vérifie', 'أتحقق'], ['defi', 'Défi', 'تحدٍّ'], ['resume', 'Je résume', 'ألخص']];
+function section(id, n) { const [, fr, ar] = SECTIONS.find(s => s[0] === id); const s = document.createElement('section'); s.className = 'moment'; s.id = 's-' + id;
+  s.innerHTML = `<div class="num">${String(n).padStart(2, '0')}</div><h2>${esc(fr)}</h2><p class="ar" dir="rtl">${iso(ar)}</p>`; return s; }
+
+function render() {
+  const T = TASK, m = T.meta, main = $('#main');
+  document.title = `${m.title} · Tâche explicite`;
+  const yr = (location.pathname.match(/maths-([123]ac)-/) || [])[1];
+  const back = '../taches.html' + (yr ? '#maths-' + yr : '');
+  $('#head').innerHTML = `<p class="brand"><a href="../"><svg class="mark" viewBox="0 0 48 32" aria-hidden="true"><path d="M4 26Q24 -6 44 26"/><circle cx="10" cy="17.8" r="3.6" fill="#e371cb"/><circle cx="24" cy="10" r="3.6" fill="#9b92dc"/><circle cx="38" cy="17.8" r="3.6" fill="#6ccdb6"/></svg>taalim.men</a><a href="${back}">← Toutes les tâches · <span lang="ar" dir="rtl">كل المهام</span></a></p><p class="num">${esc(m.kicker)} · Tâche ${m.tache} sur ${m.total}</p><div class="big" aria-hidden="true">${String(m.tache).padStart(2, '0')}</div><h1>${esc(m.title)}</h1><p class="ar" dir="rtl">${iso(m.titleAr)}</p><p>${esc(m.objective)}</p><p class="ar" dir="rtl">${iso(m.objectiveAr)}</p>`;
+  $('#nav').innerHTML = SECTIONS.map(([id, fr], i) => `<a href="#s-${id}"><i aria-hidden="true">${i + 1}</i>${esc(fr)}</a>`).join('');
+  let n = 0; const add = id => { const s = section(id, ++n); main.appendChild(s); return s; };
+
+  let s = add('mots'); const fl = document.createElement('div'); fl.className = 'flips';
+  T.keywords.forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.className = 'flip'; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = `<span class="front">${figOf(k.fig)}<b>${esc(k.fr)}</b><span class="ar" dir="rtl">${iso(k.ar)}</span></span><span class="back">${esc(k.def)}<br><i dir="ltr">${esc(k.ex)}</i></span>`;
+    b.onclick = () => { const on = b.classList.toggle('on'); b.setAttribute('aria-pressed', on); }; fl.appendChild(b); }); s.appendChild(fl);
+
+  s = add('prep'); T.prepare.forEach((q, i) => s.appendChild(mcqBlock(q, 'prep' + i)));
+
+  s = add('tache'); s.insertAdjacentHTML('beforeend', `${figBox(T.target.fig)}<div class="rule"><p><b>${esc(T.target.task)}</b></p><p class="ar" dir="rtl">${iso(T.target.ar)}</p></div>
+    <h3>Je réussis si…</h3><ul class="crit">${T.target.criteria.map(c => `<li>${esc(c)}</li>`).join('')}</ul><h3>Ma méthode</h3><ol class="meth">${T.target.method.map(c => `<li>${esc(c)}</li>`).join('')}</ol>`);
+
+  s = add('retiens'); T.retiens.forEach((c, i) => { const d = document.createElement('div'); d.className = 'mini';
+    d.innerHTML = `<h3>${esc(c.title)} <span class="ar" dir="rtl">${iso(c.ar)}</span></h3><ol>${c.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ol>`;
+    if (c.fig) d.insertAdjacentHTML('beforeend', figBox(c.fig)); if (c.explore) d.appendChild(exploreBlock(c.explore, 'ret' + i));
+    if (c.graph) d.appendChild(graphBlock()); if (c.blanks) d.appendChild(blanksBlock(c)); if (c.check) d.appendChild(mcqBlock(c.check, 'ret' + i)); s.appendChild(d); });
+
+  s = add('exemple'); const ex = T.example; s.insertAdjacentHTML('beforeend', `<p>${esc(ex.intro || 'Résoudre le système :')}</p>${givenHTML(ex)}${ex.fig ? '<div class="figbox exfig"></div>' : ''}<p class="note">Prédis chaque étape avant de la découvrir.</p><div class="tabs" role="tablist"${ex.methods.length < 2 ? ' hidden' : ''}>${ex.methods.map((mm, i) => `<button type="button" role="tab" data-t="${i}" aria-selected="${!i}">${esc(mm.name)} · ${esc(mm.ar)}</button>`).join('')}</div>`);
+  const exFig = k => { const b = s.querySelector('.exfig'); if (b) b.innerHTML = figOf(ex.fig, k); }; exFig(0);
+  ex.methods.forEach((mm, mi) => { const box = document.createElement('div'); box.className = 'method'; box.dataset.t = mi; box.hidden = mi > 0; let shown = 0;
+    const next = document.createElement('button'); next.type = 'button'; next.className = 'b primary next'; next.textContent = 'Étape suivante →';
+    const steps = mm.steps.map((st, k) => { const e = document.createElement('div'); e.className = 'step'; e.hidden = true;
+      e.innerHTML = `${st.op ? `<span class="op">${esc(st.op)}</span>` : ''}<div class="lines" dir="ltr">${st.lines.map(l => `<div>${esc(l)}</div>`).join('')}</div><p class="why">${esc(st.why)}</p>`; box.appendChild(e); return e; });
+    const reveal = () => { const st = mm.steps[shown];
+      if (st.predict && !box.querySelector(`.pred[data-k="${shown}"]`)) { const k = shown, p = mcqBlock(st.predict, `ex${mi}-${k}`, () => { p.classList.add('done'); next.disabled = false; const sk = p.querySelector('.small'); if (sk) sk.remove(); }); p.classList.add('pred'); p.dataset.k = k; box.insertBefore(p, steps[k]); next.disabled = true;
+        const skip = document.createElement('button'); skip.type = 'button'; skip.className = 'b small'; skip.textContent = 'Je ne sais pas, montrer'; skip.onclick = () => { S.hinted[`ex${mi}-${k}`] = true; next.disabled = false; skip.remove(); next.click(); }; p.appendChild(skip); return; }
+      steps[shown].hidden = false; shown++; if (shown >= steps.length) next.hidden = true; exFig(shown); };
+    next.onclick = reveal; box.appendChild(next); s.appendChild(box); });
+  { const sx = s; sx.querySelectorAll('[role=tab]').forEach(b => b.onclick = () => { sx.querySelectorAll('[role=tab]').forEach(x => x.setAttribute('aria-selected', x === b)); sx.querySelectorAll('.method').forEach(x => x.hidden = x.dataset.t !== b.dataset.t); }); }
+
+  s = add('attention'); T.attention.forEach((a, i) => { const d = document.createElement('div'); d.className = 'q';
+    d.innerHTML = `${figBox(a.fig)}<p>« ${esc(a.claim)} »</p><p class="ar" dir="rtl">${iso(a.ar)}</p><div class="opts"><button type="button" data-v="1">Vrai</button><button type="button" data-v="0">Faux</button></div><div class="verdict" hidden></div>`;
+    d.querySelectorAll('button').forEach(b => b.onclick = () => { const ok = (b.dataset.v === '1') === a.truth; score('att' + i, ok, a.code); d.querySelectorAll('button').forEach(x => x.disabled = true); b.classList.add('pick');
+      verdict(d.querySelector('.verdict'), ok, `<p>${a.truth ? 'C’est vrai' : 'C’est faux'} : ${esc(a.why)}</p>` + (a.truth ? '' : mis(a.code))); }); s.appendChild(d); });
+
+  s = add('ensemble'); s.insertAdjacentHTML('beforeend', figBox(T.ensemble.fig) + (T.ensemble.intro ? `<p>${esc(T.ensemble.intro)}</p>` : '') + givenHTML(T.ensemble)); T.ensemble.steps.forEach((st, i) => s.appendChild(st.type === 'mcq' ? mcqBlock(st, 'ens' + i) : numBlock(st, 'ens' + i)));
+
+  s = add('entraine'); const sp = s; s.insertAdjacentHTML('beforeend', `<div class="seg" role="tablist">${T.practice.levels.map((l, i) => `<button type="button" data-l="${i}" class="${i ? '' : 'on'}">${esc(l.label)}</button>`).join('')}</div><div id="pz"></div><button type="button" class="b" id="pnew">${esc(T.practice.newLabel || 'Nouveau système')}</button><p class="note" id="pst"></p>`);
+  let lvl = 0, cnt = 0; const pz = s.querySelector('#pz');
+  const newP = () => { const q = T.practice.levels[lvl].make(R); S.cur = q; cnt++; const id = `p${lvl}-${cnt}`; pz.innerHTML = '';
+    pz.appendChild(ansBlock(q, id, ['x', 'y'], { text: q.text || T.practice.prompt || 'Résous le système. Écris x et y.', onDone: () => { S.gen[lvl] = S.gen[lvl] || [0, 0]; } })); S.curId = id; stat(); };
+  const stat = () => { const st = T.practice.levels.map((l, i) => { const ids = Object.keys(S.first).filter(k => k.startsWith(`p${i}-`)); return `${l.label} : ${ids.filter(k => S.first[k]).length} du premier coup sur ${ids.length}`; }); sp.querySelector('#pst').textContent = st.join(' · '); };
+  sp.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lvl = +b.dataset.l; sp.querySelectorAll('[data-l]').forEach(x => x.classList.toggle('on', x === b)); newP(); });
+  s.querySelector('#pnew').onclick = () => { stat(); newP(); }; newP();
+
+  s = add('vie'); const L = T.life; s.appendChild(L.sys ? pairBlock({ ...pairQ(L.sys, L.ans, L.hint), hideSys: L.hideSys }, 'life', L.names, { text: L.q, ar: L.ar }) : oneBlock(numQ(L), 'life', { text: L.q, ar: L.ar }));
+
+  s = add('verifie'); s.insertAdjacentHTML('beforeend', `<p>Cinq questions, sans indice. Réussis-en ${T.pass} du premier coup.</p><p class="ar" dir="rtl">${iso(`خمسة أسئلة بلا تلميح. أجب عن ${T.pass} منها صحيحًا من أول محاولة.`)}</p>`);
+  T.check.forEach((q, i) => { const id = 'c' + i; if (q.type === 'mcq') s.appendChild(mcqBlock(q, id, quizStat));
+    else { const g = T.practice.levels[q.level].make(R); S.quiz[i] = g; s.appendChild(ansBlock(g, id, ['x', 'y'], { text: `Question ${i + 1}. ${g.sys ? (g.text || 'Résous le système.') : (g.text || T.practice.prompt || '')}`, noHint: true, onDone: quizStat })); } });
+  s.insertAdjacentHTML('beforeend', '<div class="verdict" id="qres" hidden></div>'); s.addEventListener('click', () => setTimeout(quizStat, 0));
+
+  s = add('defi'); s.appendChild(ansBlock(chal(), 'defi', ['x', 'y'], { text: T.challenge.text || 'Un système avec des fractions. Commence par enlever les dénominateurs.' }));
+
+  s = add('resume'); s.insertAdjacentHTML('beforeend', `<ul class="missions" id="sum">${T.summary.map((x, i) => `<li data-i="${i}">${esc(x.text)}</li>`).join('')}</ul>
+    <div class="report"><div class="card"><small>Je me prépare</small><b id="r1">–</b></div><div class="card"><small>Exercices du premier coup</small><b id="r2">–</b></div><div class="card"><small>Je vérifie</small><b id="r3">–</b></div></div>
+    <div id="rerr"></div><p class="note">Je révise cette tâche dans deux jours, puis dans une semaine.</p><p class="note ar" dir="rtl">أراجع هذه المهمة بعد يومين ثم بعد أسبوع.</p>
+    <div class="row"><label>Code de la classe <input id="cls" placeholder="3APIC-2" autocomplete="off"></label><button type="button" class="b" id="copy">Copier le bilan</button></div><p class="note">Le bilan copié ne contient aucun nom : seulement le code de la classe.</p><div id="labline"></div>`);
+  { const sr = s; sr.querySelector('#copy').onclick = () => { const t = summaryText(); navigator.clipboard && navigator.clipboard.writeText(t).catch(() => {}); sr.querySelector('#copy').textContent = 'Bilan copié ✓'; }; }
+  document.addEventListener('click', () => setTimeout(resume, 0)); resume();
+}
+function quizStat() { const T = TASK, ids = T.check.map((_, i) => 'c' + i), done = ids.filter(k => k in S.first).length, first = ids.filter(k => S.first[k]).length, el = $('#qres'); if (!el || !done) return;
+  el.hidden = false; el.className = 'verdict ' + (first >= T.pass ? 'ok' : done === ids.length ? 'no' : '');
+  if (done === ids.length) labSeries(first, ids.length);
+  el.innerHTML = done < ids.length ? `${first} juste(s) du premier coup sur ${done} répondue(s).` : (first >= T.pass ? `<b>Tâche réussie : ${first} / ${ids.length} du premier coup.</b> · المهمة ناجحة.` : `<b>${first} / ${ids.length} du premier coup.</b> Reprends « J’étudie l’exemple » et « Attention », puis refais Je vérifie demain. · راجع المثال ثم أعد التحقق غدًا.`); }
+function resume() { const T = TASK; if (!$('#sum')) return;
+  const ses = labSession(), ll = $('#labline');
+  if (ll) { const two = (fr, ar) => `<p class="note">${esc(fr)}</p><p class="note ar" dir="rtl">${iso(ar)}</p>`;
+    ll.innerHTML = !window.Lab ? '' : ses ? two(`Session de ${ses.name}${ses.consent ? ' : le résultat de « Je vérifie » est envoyé à ton enseignant.' : ' : résultats gardés dans ce navigateur.'}`, ses.consent ? 'تُرسل نتيجة «أتحقق» إلى أستاذك.' : 'النتائج محفوظة في هذا المتصفح.') : two('Pour envoyer tes résultats à ton enseignant, clique « Démarrer » en bas de l’écran.', 'لإرسال نتائجك إلى أستاذك اضغط «Démarrer» أسفل الشاشة.'); }
+  if (ses && ses.cls && $('#cls') && !$('#cls').value) $('#cls').value = ses.cls;
+  const ok = k => k === 'blanks' ? S.blanks : k.startsWith('p') && k.length <= 2 ? Object.keys(S.first).some(x => x.startsWith(k + '-') && S.first[x]) : !!S.first[k];
+  T.summary.forEach((x, i) => $(`#sum [data-i="${i}"]`).classList.toggle('ok', x.from.some(ok)));
+  const cnt = pre => { const ids = Object.keys(S.first).filter(k => pre(k)); return `${ids.filter(k => S.first[k]).length} / ${ids.length}`; };
+  $('#r1').textContent = cnt(k => k.startsWith('prep')); $('#r2').textContent = cnt(k => /^p\d-/.test(k)); $('#r3').textContent = cnt(k => /^c\d$/.test(k));
+  const errs = Object.entries(S.errs).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  $('#rerr').innerHTML = errs.length ? '<p><b>À retravailler :</b></p>' + errs.map(([c, n]) => `<div class="verdict no"><b>${n === 1 ? 'Une fois · مرة واحدة' : n + ' fois · ' + n + ' مرات'}</b>${mis(c)}</div>`).join('') : ''; }
+function summaryText() { return `Tâche « ${TASK.meta.title} » · classe ${$('#cls').value || '—'} · prépare ${$('#r1').textContent} · exercices du premier coup ${$('#r2').textContent} · je vérifie ${$('#r3').textContent} · erreurs : ${Object.entries(S.errs).map(([c, n]) => c + '×' + n).join(', ') || 'aucune'}`; }
+
+const problems = validate();
+if (problems.length) $('#main').innerHTML = `<div id="problems"><b>Tâche à corriger avant usage :</b><ul>${problems.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`;
+else { render(); labLoad(); }
+if (/[?&]test\b/.test(location.search)) window.__tache = { S, TASK, problems, pairQ, numQ, parse, R, quizStat };
+/* ENGINE:END */
+
+document.getElementById('foot').textContent = TASK.meta.footer;
+</script>
+<!--cfwa--><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "db549cb3bc67427fb5d07718f9c3ca52"}'></script><!--/cfwa-->
+<!--accroche-->
+<style>
+#hk{margin:8px 0 18px}
+#hk figure{margin:0;background:#fff;border:1px solid #ddd8ee;border-radius:14px;overflow:hidden;color:#1d1733}
+#hk .scn{display:block;width:100%;height:auto}
+#hk .l{fill:none;stroke:#1d1733;stroke-width:3;stroke-linecap:round}#hk .thin{stroke-width:2}
+#hk .wall path{stroke:#9b92dc;stroke-width:2;fill:none}
+#hk .ladder{stroke:#8a5a33;stroke-width:8;stroke-linecap:round;fill:none}#hk .rung{stroke:#8a5a33;stroke-width:4;fill:none}
+#hk .pot{fill:#e371cb;stroke:#1d1733;stroke-width:1.5}
+#hk text{font:700 15px system-ui,sans-serif;fill:#1d1733}
+#hk .c1{fill:#f7a8dc}#hk .c2{fill:#b9b2ee}#hk .c3{fill:#ffc766}
+#hk .q{font-size:26px;fill:#b8328f;animation:hk-q 1.4s ease-in-out infinite}
+#hk .swing{transform-origin:250px 122px;animation:hk-swing 2.6s ease-in-out infinite alternate}
+@keyframes hk-q{50%{opacity:.35}}@keyframes hk-swing{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+#hk .scn-rev{opacity:0}#hk .scn.rev .scn-rev{opacity:1;transition:opacity .3s}#hk .scn.rev .q{display:none}
+#hk .scn.rev .m1{animation:hk-in .5s .1s both}#hk .scn.rev .m2{animation:hk-in .5s .7s both}#hk .scn.rev .m3{animation:hk-in .5s 1.3s both}
+@keyframes hk-in{from{opacity:0;transform:translateY(-22px)}}
+#hk figcaption:not(:empty){display:block;padding:10px 12px 12px;border-top:1px solid #ddd8ee}
+#hk figcaption .ar,#hk .tease.ar{display:block;direction:rtl;text-align:right}
+#hk .tease{font-size:1.22rem;font-weight:700;line-height:1.4;margin:10px 0 0}
+#hk .bet{margin:12px 0 6px}
+#hk .opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+#hk .opt{min-height:52px;font:700 1.15rem inherit;border:2px solid #1d1733;border-radius:12px;background:#fff;color:#1d1733;cursor:pointer}
+#hk .opt[aria-pressed=true]{background:#1d1733;color:#fff}
+#hk .go{display:block;margin-top:10px;min-height:48px;line-height:48px;text-align:center;border-radius:12px;background:#b8328f;color:#fff;font-weight:700;text-decoration:none}
+#hk .go[hidden]{display:none}
+#hk .note{font-size:.8rem;margin:10px 0 0;opacity:.85}#hk .note a{color:inherit}
+#s-mots summary{min-height:48px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:700}
+#mtr{position:fixed;inset-inline-end:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#1d1733;color:#fff;font-weight:700;font-size:.9rem;pointer-events:none}
+#mtr svg{width:36px;height:20px}#mtr path{fill:none;stroke-width:6;stroke-linecap:round}#mtr .bg{stroke:#5b5480}#mtr .fg{stroke:#ffc766;transition:stroke-dasharray .5s}
+#mtr.full{background:#14603f}#mtr.pop{animation:hk-pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes hk-pop{40%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){#hk *,#mtr,#mtr *{animation:none!important;transition:none!important}}
+#mtr[hidden],#mtr.cache{display:none}
+.pas-on [data-pas][hidden]{display:none!important}
+#pasbar{position:fixed;left:0;right:0;bottom:0;z-index:61;display:flex;align-items:center;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+#pasbar button{min-height:44px;border:2px solid var(--blue);border-radius:12px;background:var(--card);color:var(--ink);font:700 15px Figtree,sans-serif;padding:0 14px;cursor:pointer}
+#pasbar .next{background:var(--blue);color:#fff;flex:1}
+#pasbar button:disabled{visibility:hidden}
+#pasbar span{font:700 13px Figtree,sans-serif;min-width:44px;text-align:center}
+#pasbar .all{border:0;background:none;font-size:12px;text-decoration:underline;padding:0 2px}
+.pas-on body,body.pas-on{padding-bottom:76px}
+@media print{#pasbar{display:none}.pas-on [data-pas][hidden]{display:revert!important}}
+.pas-on .lab-bar2{bottom:66px!important}
+.pas-on #mtr:not([hidden]){bottom:122px!important;top:auto!important}
+body.pas-on{padding-bottom:130px}
+#voix{display:block;width:100%;min-height:48px;margin:8px 0 0;border:0;border-radius:12px;background:#1d1733;color:#fff;font-weight:700;font-size:1.1rem;cursor:pointer;animation:vx 1.6s ease-in-out infinite}#voix.on{animation:none;background:#b8328f}@keyframes vx{50%{box-shadow:0 0 0 7px rgba(184,50,143,.3)}}@media(prefers-reduced-motion:reduce){#voix{animation:none}}#rep{margin:8px 0 0;padding:8px 12px;border-radius:12px;background:#fff;color:#1d1733;border-inline-start:5px solid #ffc766;font-weight:700;line-height:1.6}#rep.s{border-color:#b8328f}
+</style>
+<script>
+/* Prototype : accroche en tête d'une tâche explicite (méthode skills/lecon-accroche). Ajouté après le moteur, sans le modifier. */
+(() => {
+const served = /^https?:$/.test(location.protocol);
+// la fenêtre de session ne coupe plus le début : elle est proposée au premier exercice, avant toute réponse notée
+let hadSkip = false;
+try { hadSkip = sessionStorage.getItem('lab_skip') === '1'; sessionStorage.setItem('lab_skip', '1'); } catch (_) {}
+const $ = s => document.querySelector(s);
+const SVG = `<svg class="scn" viewBox="0 0 360 230" role="img" aria-label="Classe A : 9 élèves sur 20 viennent à vélo. Classe B : 12 élèves sur 40">
+<rect x="30" y="35" width="140" height="90" rx="12" class="c1"/><text x="100" y="70" text-anchor="middle">Classe A</text><text x="100" y="105" text-anchor="middle" style="font-size:20px">9 sur 20</text><rect x="190" y="35" width="140" height="90" rx="12" class="c2"/><text x="260" y="70" text-anchor="middle">Classe B</text><text x="260" y="105" text-anchor="middle" style="font-size:20px">12 sur 40</text><text class="q" x="180" y="175" text-anchor="middle">?</text><g class="scn-rev"><text class="m1" x="100" y="160" text-anchor="middle">9 ÷ 20 = 0,45</text><text class="m2" x="260" y="160" text-anchor="middle">12 ÷ 40 = 0,30</text><text class="m3" x="180" y="205" text-anchor="middle">45 % &gt; 30 %</text></g>
+</svg>`;
+const box = document.createElement('section'); box.id = 'hk';
+box.innerHTML = `<figure>${SVG}<figcaption aria-live="polite"></figcaption></figure>
+<p class="tease">12 cyclistes d’un côté, 9 de l’autre. Où le vélo est-il le plus courant ?</p>
+<p class="tease ar" dir="rtl" lang="ar">12 دراجًا هنا و9 هناك. في أي قسم الدراجة أكثر انتشارًا؟</p>
+<p class="bet"><b>Ton estimation</b> · <span lang="ar">تقديرك</span> : <bdi dir="ltr">le vélo est plus courant en…</bdi></p>
+<div class="opts"><button type="button" class="opt">classe B</button><button type="button" class="opt">classe A</button><button type="button" class="opt">pareil</button></div>
+<a class="go" href="#s-prep" hidden>Je commence · <span lang="ar">أبدأ</span> ↓</a>
+<p class="note">Aucun nom demandé. Une visite anonyme (page, heure, pays) est signalée à l’enseignant. <a href="../confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></p>`;
+const head = $('#head'), brand = head.querySelector('.brand');
+brand.after(box);
+// le pari est enregistré ; la réponse n'apparaît qu'après 3 réponses justes du premier coup, ou à la fin de la série « Je vérifie »
+let bet = '', open = false, ended = false;
+const reveal = () => { open = true;
+  box.querySelector('.scn').classList.add('rev');
+  box.querySelector('figcaption').innerHTML = `Ton estimation : <bdi dir="ltr">${bet}</bdi>. On compare les fréquences : 9 ÷ 20 = 0,45 et 12 ÷ 40 = 0,30. C’est la classe A.<span class="ar" dir="rtl" lang="ar">نقارن الترددين، لا الحصيصين.</span>`;
+};
+box.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+  box.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === b));
+  bet = b.textContent;
+  if (open) return reveal();
+  if (ended) return announce();
+  box.querySelector('figcaption').innerHTML = 'Estimation notée. Fais la tâche : la réponse reviendra ici.<span class="ar" dir="rtl" lang="ar">سُجّل تقديرك. أنجز المهمة وسيظهر الجواب هنا.</span>';
+  box.querySelector('.go').hidden = false;
+}));
+// mots-clés : repliés
+const mots = $('#s-mots'), fl = mots.querySelector('.flips'), det = document.createElement('details');
+det.innerHTML = `<summary>Voir les ${fl.children.length} mots · <span lang="ar">الكلمات المفتاحية</span></summary>`;
+fl.before(det); det.appendChild(fl);
+// progression : un angle plat qui se remplit, une part par question réussie du premier coup
+const GOAL = 12, meter = document.createElement('div'); meter.id = 'mtr';
+meter.innerHTML = '<svg viewBox="0 0 44 24" aria-hidden="true"><path class="bg" d="M4 22A18 18 0 0 1 40 22"/><path class="fg" pathLength="100" d="M4 22A18 18 0 0 1 40 22"/></svg><span role="status"></span>';
+document.body.appendChild(meter);
+let row = 0;
+const good = () => Object.values(S.first).filter(Boolean).length;
+const paint = msg => { const deg = Math.min(180, Math.round(good() * 180 / GOAL));
+  meter.querySelector('.fg').style.strokeDasharray = `${deg / 1.8} 100`;
+  meter.querySelector('span').textContent = msg || `${Math.min(GOAL, good())} / ${GOAL}`; meter.classList.toggle('full', deg === 180); meter.hidden = !Object.keys(S.first).length; };
+const announce = () => { if (!bet || open) return;
+  reveal(); meter.hidden = false; paint('Voir la réponse à ton estimation ↑');
+  // en mode « une étape à la fois », le message ramène à la scène
+  meter.style.cursor = 'pointer'; meter.style.pointerEvents = 'auto'; meter.tabIndex = 0; meter.setAttribute('role', 'button');
+  meter.onclick = () => { location.hash = ''; setTimeout(() => box.scrollIntoView(), 60); };
+  meter.onkeydown = e => { if (e.key === 'Enter') meter.onclick(); };
+};
+// fin de tâche : la série « Je vérifie » est terminée, quel que soit le score
+const series = window.labSeries;
+window.labSeries = (...a) => { if (series) series(...a); ended = true; announce(); };
+const base = window.score;
+window.score = (id, ok, code, assisted) => { const first = !(id in S.first); base(id, ok, code, assisted);
+  if (!first) return; row = ok && !assisted ? row + 1 : 0;
+  paint(row >= 3 ? `${row} d’affilée · ${Math.min(GOAL, good())} / ${GOAL}` : '');
+  if (good() >= 3) announce();
+  meter.classList.remove('pop'); void meter.offsetWidth; if (ok && !assisted) meter.classList.add('pop'); };
+paint();
+// la barre de progression s'efface quand les choix de l'estimation sont à l'écran, pour ne pas les couvrir
+new IntersectionObserver(es => meter.classList.toggle('cache', es[es.length - 1].isIntersecting)).observe(box.querySelector('.opts'));
+// session : proposée quand l'élève arrive à « Je me prépare »
+if (served) {
+  const target = $('#s-prep'); let asked = hadSkip;
+  if (target) new IntersectionObserver((es, o) => { if (asked || !es[0].isIntersecting || !(window.Lab && Lab.openStart)) return;
+    asked = true; o.disconnect(); if (!(Lab.Session && Lab.Session.cur())) Lab.openStart(); }, { rootMargin: '0px 0px -40% 0px' }).observe(target);
+  addEventListener('load', () => setTimeout(() => { try { if (!hadSkip) sessionStorage.removeItem('lab_skip'); } catch (_) {} }, 1500));
+}
+})();
+</script>
+<script>
+/* Essai : la tâche une étape à la fois. L'étape suit le # de l'adresse (bouton retour du téléphone). Rien n'est verrouillé ni reconstruit. */
+(() => {
+const $ = s => document.querySelector(s);
+const head = $('#head'), secs = [...document.querySelectorAll('#main > [id^="s-"]')], foot = $('#foot');
+if (!secs.length) return;
+// sections longues : une règle, ou une question, par étape
+const SPLIT = { 's-retiens': ':scope > .mini', 's-verifie': ':scope > .q, :scope > .ex' };
+const steps = [{ el: head }], bar = document.createElement('div'); bar.id = 'pasbar';
+secs.forEach(el => { const parts = SPLIT[el.id] ? [...el.querySelectorAll(SPLIT[el.id])] : [];
+  if (parts.length < 2) steps.push({ el, hash: '#' + el.id });
+  else parts.forEach((part, k) => steps.push({ el, parts, k, hash: '#' + el.id + (k ? '.' + (k + 1) : '') })); });
+bar.innerHTML = '<button type="button" class="prev" aria-label="Retour · رجوع">←</button><span></span><button type="button" class="next">Suivant · <bdi lang="ar">التالي</bdi> →</button><button type="button" class="all">Tout</button>';
+document.body.appendChild(bar);
+[head, ...secs, foot].forEach(e => e && (e.dataset.pas = ''));
+steps.forEach(t => t.parts && [...t.el.children].forEach(c => c.dataset.pas = ''));
+let all = false, cur = 0;
+const index = () => Math.max(0, steps.findIndex(t => t.hash === location.hash));
+const go = i => { if (i === 0) { history.pushState(null, '', location.pathname + location.search); show(); } else location.hash = steps[i].hash; };
+function show() {
+  cur = index();
+  document.body.classList.toggle('pas-on', !all);
+  const now = steps[cur];
+  [head, ...secs].forEach(e => e.hidden = !all && e !== now.el);
+  // dans une section découpée : la partie courante, le titre, l'intro au début, le bilan à la fin
+  steps.forEach(t => { if (!t.parts || t.k) return; const on = !all && t.el === now.el, first = t.el.querySelector('h2');
+    [...t.el.children].forEach(c => { const i = t.parts.indexOf(c);
+      c.hidden = on && (i >= 0 ? i !== now.k : c.tagName === 'P' ? now.k > 0 : c.id === 'qres' ? now.k < t.parts.length - 1 : false); }); });
+  if (foot) foot.hidden = !all && cur !== steps.length - 1;
+  bar.querySelector('span').textContent = all ? '' : `${cur + 1} / ${steps.length}`;
+  bar.querySelector('.prev').disabled = all || cur === 0;
+  bar.querySelector('.next').disabled = all || cur === steps.length - 1;
+  bar.querySelector('.all').textContent = all ? 'Pas à pas · خطوة خطوة' : 'Tout';
+  if (!all) scrollTo(0, 0);
+}
+bar.querySelector('.prev').onclick = () => go(cur - 1);
+bar.querySelector('.next').onclick = () => go(cur + 1);
+bar.querySelector('.all').onclick = () => { all = !all; show(); };
+addEventListener('hashchange', show); addEventListener('popstate', show);
+show();
+})();
+</script>
+<!--/accroche-->
+<script>(()=>{const VOIX="data:audio/mpeg;base64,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qqr/81LEiQAAA0gAAAAAqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpMQU1FMy4xMDCqqqqqqqqqqqqqqv/zUsSJAAADSAAAAACqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqkxBTUUzLjEwMKqqqqqqqqqqqqqq//NQxIoAAANIAAAAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpMQU1FMy4xMDCqqqqqqqqqqqqqqv/zUsSJAAADSAAAAACqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqkxBTUUzLjEwMKqqqqqqqqqqqqqq//NQxIoAAANIAAAAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqTEFNRTMuMTAwqqqqqqqqqqqqqv/zUsSJAAADSAAAAACqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqkxBTUUzLjEwMKqqqqqqqqqqqqqq//NSxIkAAANIAAAAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqTEFNRTMuMTAwqqqqqqqqqqqqqqr/81DEigAAA0gAAAAAqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpMQU1FMy4xMDCqqqqqqqqqqqqq//NSxIkAAANIAAAAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqTEFNRTMuMTAwqqqqqqqqqqqqqqr/81LEiQAAA0gAAAAAqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqv/zUMSKAAADSAAAAACqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo=", LIGNES=[[0, "إلياس", "قسم فيه طناشر واحد جاي بالبيسكليت، ولاخر غير تسعود. فين البيسكليت كتر؟ ما تزربش!"]];
+/* Deux voix discutent la question, avec la réplique écrite. Rien ne joue sans un geste de l'élève. */
+(() => {
+const fig = document.querySelector('#hk figure'); if (!fig) return;
+const a = new Audio(VOIX), b = document.createElement('button'), c = document.createElement('p');
+b.type = 'button'; b.id = 'voix'; c.id = 'rep'; c.dir = 'rtl'; c.lang = 'ar'; c.hidden = true;
+const paint = on => { b.innerHTML = on ? '❚❚ <span lang="ar">وقّف</span>' : (LIGNES.length > 1 ? '▶ <span lang="ar">سمع النقاش</span>' : '▶ <span lang="ar">سمع التحدي</span>'); b.classList.toggle('on', on); };
+paint(false);
+b.onclick = () => a.paused ? a.play().catch(() => paint(false)) : a.pause();
+a.onplay = () => paint(true); a.onpause = a.onended = () => paint(false);
+a.ontimeupdate = () => { const l = [...LIGNES].reverse().find(x => a.currentTime >= x[0]); if (!l) return; c.hidden = false; c.innerHTML = '<b></b> '; c.firstChild.textContent = l[1] + ':'; c.append(l[2]); c.className = l[1] === 'سلمى' ? 's' : 'i'; };
+fig.after(b, c);
+addEventListener('hashchange', () => a.pause());
+})();
+})();</script>
+</body>
+</html>
