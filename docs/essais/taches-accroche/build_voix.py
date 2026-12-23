@@ -1,0 +1,9 @@
+"""Essai non publié : page publiée de la tâche 1 + voix. usage: python3 build_voix.py LESSONS_SITE_DIR"""
+import base64, pathlib, re, sys
+here = pathlib.Path(__file__).resolve().parent
+s = (pathlib.Path(sys.argv[1]) / 'taches/maths-1ac-angles-t1.html').read_text()
+s = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n?', '', s)
+uri = 'data:audio/mpeg;base64,' + base64.b64encode((here / 'voix-t1.mp3').read_bytes()).decode()
+css = '#voix{display:block;width:100%;min-height:48px;margin:8px 0 0;border:0;border-radius:12px;background:#1d1733;color:#fff;font-weight:700;font-size:1.1rem;cursor:pointer;animation:vx 1.6s ease-in-out infinite}#voix.on{animation:none;background:#b8328f}@keyframes vx{50%{box-shadow:0 0 0 7px rgba(184,50,143,.3)}}@media(prefers-reduced-motion:reduce){#voix{animation:none}}'
+i = s.rindex('</body>')
+(here / 'maths-1ac-angles-t1-voix.html').write_text(s[:i] + f'<style>{css}</style>\n<script>(()=>{{const VOIX="{uri}";\n{(here / "voix.js").read_text()}}})();</script>\n' + s[i:])
