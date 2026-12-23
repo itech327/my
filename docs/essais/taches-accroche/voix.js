@@ -3,7 +3,7 @@
 const fig = document.querySelector('#hk figure'); if (!fig) return;
 const a = new Audio(VOIX), b = document.createElement('button'), c = document.createElement('p');
 b.type = 'button'; b.id = 'voix'; c.id = 'rep'; c.dir = 'rtl'; c.lang = 'ar'; c.hidden = true;
-const paint = on => { b.innerHTML = on ? '❚❚ <span lang="ar">وقّف</span>' : '▶ <span lang="ar">سمع النقاش</span>'; b.classList.toggle('on', on); };
+const paint = on => { b.innerHTML = on ? '❚❚ <span lang="ar">وقّف</span>' : (LIGNES.length > 1 ? '▶ <span lang="ar">سمع النقاش</span>' : '▶ <span lang="ar">سمع التحدي</span>'); b.classList.toggle('on', on); };
 paint(false);
 b.onclick = () => a.paused ? a.play().catch(() => paint(false)) : a.pause();
 a.onplay = () => paint(true); a.onpause = a.onended = () => paint(false);
