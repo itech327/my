@@ -9,6 +9,7 @@ import hashlib, html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'taches', 'LECONS.json')
+LIBRES = os.path.join(ROOT, 'taches', 'LECONS_LIBRES.json')   # tâche → leçon gratuite (maths.taalim.men)
 YEARS = {'1ac': ('1re année', 'السنة الأولى إعدادي'), '2ac': ('2e année', 'السنة الثانية إعدادي'), '3ac': ('3e année', 'السنة الثالثة إعدادي')}
 SUBJ = {'maths': ('Maths', 'الرياضيات')}
 
@@ -38,6 +39,7 @@ def page(lecons, head_css):
         subj, year = L['taches'][0]['id'].split('-')[:2]
         groups.setdefault((subj, year), []).append(L)
     n_all = sum(len(L['taches']) for L in lecons)
+    libres = json.load(open(LIBRES, encoding='utf8')) if os.path.exists(LIBRES) else {}
     tiles, secs = [], []
     for (subj, year), ls in sorted(groups.items(), key=lambda kv: (kv[0][0], kv[0][1])):
         fr, ar = YEARS[year]
@@ -52,7 +54,9 @@ def page(lecons, head_css):
             th = os.path.join(ROOT, 'taches', 'thumbs', key + '.svg')
             img = (f'<img src="taches/thumbs/{key}.svg?v={hashlib.sha1(open(th, "rb").read()).hexdigest()[:8]}" alt="" width="84" height="56" loading="lazy" decoding="async">'
                    if os.path.exists(th) else '')
-            items.append(f'<details class="lec"><summary>{img}<span>{E(L["fr"])}<i lang="ar" dir="rtl">{E(L["ar"])}</i></span></summary><div class="taches">{links}</div></details>')
+            lecon = (f'<a class="lecon-libre" href="https://maths.taalim.men/{libres[key]}/"><span>Revoir la leçon animée<i lang="ar" dir="rtl">راجع الدرس المتحرك</i></span></a>'
+                     if key in libres else '')
+            items.append(f'<details class="lec"><summary>{img}<span>{E(L["fr"])}<i lang="ar" dir="rtl">{E(L["ar"])}</i></span></summary><div class="taches">{links}{lecon}</div></details>')
         secs.append(f'<section class="year" id="{sid}"><div class="yhead"><h2>{SUBJ[subj][0]} · {fr}</h2><p lang="ar" dir="rtl">{SUBJ[subj][1]} · {ar}</p></div>\n' + '\n'.join(items) + '\n</section>')
     return f'''<!DOCTYPE html>
 <html lang="fr">
@@ -83,6 +87,17 @@ def page(lecons, head_css):
 .lec summary::after{{content:"+";flex:none;font-size:22px;color:var(--lav);width:22px;text-align:center}}
 .lec[open] summary::after{{content:"−"}}
 .lec .taches{{margin:0;padding:0 10px 10px}}
+.lec .taches a .st{{flex:none;align-self:center;font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:auto}}
+.lec .taches a .st.done{{background:var(--mint,#7fe0c0);color:#141322}}
+.lec .taches a .st.started{{border:1px solid var(--line);color:var(--muted)}}
+.lec.touched summary{{box-shadow:inset 3px 0 0 var(--pink)}}
+.lecon-libre{{display:block;margin:6px 4px 2px;padding:9px 12px;border-radius:10px;border:1px dashed var(--line);color:var(--fg);text-decoration:none;font-size:14px}}
+.lecon-libre span{{display:flex;justify-content:space-between;gap:10px}}.lecon-libre i{{font-style:normal;font-family:var(--f-ar);color:var(--muted)}}
+.lecon-libre:hover,.lecon-libre:focus-visible{{border-color:var(--lav)}}
+#suite{{margin:14px 0 4px}}
+.suite{{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;background:var(--surface-2);border:1px solid var(--pink);color:var(--fg);text-decoration:none}}
+.suite .k{{font-size:13px;color:var(--pink)}}.suite b{{font-size:17px}}.suite .l,.suite .n{{font-size:13px;color:var(--muted)}}
+.suite:focus-visible{{outline:2px solid var(--lav);outline-offset:2px}}
 </style>
 </head>
 <body>
@@ -92,10 +107,12 @@ def page(lecons, head_css):
   <p class="lead-ar" lang="ar" dir="rtl">مهام صريحة</p>
   <p class="kicker">Une leçon, trois tâches guidées : je me prépare, on essaie ensemble, je m’entraîne, je vérifie. {n_all} tâches.</p>
   <p class="lead-ar" lang="ar" dir="rtl">درس واحد وثلاث مهام موجّهة: أستعد، نجرب معاً، أتمرن، أتحقق. {n_all} مهمة.</p>
+  <div id="suite" hidden></div>
   <nav class="ytiles" aria-label="Années">{''.join(tiles)}</nav>
 {chr(10).join(secs)}
   <footer class="foot"><p><a href="confidentialite.html">Confidentialité</a> · <a href="a-propos.html">À propos</a></p><p lang="ar" dir="rtl"><a href="confidentialite.html">الخصوصية</a> · <a href="a-propos.html">من نحن</a></p></footer>
 </main>
+<script src="taches/liste.js" defer></script>
 </body>
 </html>
 '''
