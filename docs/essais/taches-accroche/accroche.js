@@ -73,6 +73,8 @@ window.score = (id, ok, code, assisted) => { const first = !(id in S.first); bas
   if (good() >= 3) announce();
   meter.classList.remove('pop'); void meter.offsetWidth; if (ok && !assisted) meter.classList.add('pop'); };
 paint();
+// la barre de progression s'efface quand les choix de l'estimation sont à l'écran, pour ne pas les couvrir
+new IntersectionObserver(es => meter.classList.toggle('cache', es[es.length - 1].isIntersecting)).observe(box.querySelector('.opts'));
 // session : proposée quand l'élève arrive à « Je me prépare »
 if (served) {
   const target = $('#s-prep'); let asked = hadSkip;
