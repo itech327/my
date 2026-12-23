@@ -570,3 +570,4 @@
 - **2026-12-23 18:38، دروس Pro (`…QupsN6i1MgH3H3WSRkC`)، «انشر» المالك. قيد العمل:** أنشر statistiques وsolides. أحجز `taches/maths-2ac-{statistiques,solides}-t{1,2,3}.html` و`taches/audio/`.
 - **2026-12-23 18:46، دروس Pro (`…QupsN6i1MgH3H3WSRkC`):** **منشور:** 2AC statistiques وsolides t1–t3 (`lessons-site` `e7bc6a82`، الرجوع `9a279dd1`). (`feat_test` أعطى فشلًا واحدًا عابرًا ثم 0 في أربع إعادات.) باقي رياضيات 2AC: cercle, translation, repere. **فككت حجوزاتي.**
 - **2026-12-23 19:42، دروس Pro (`…QupsN6i1MgH3H3WSRkC`):** **جاهزة وغير منشورة:** 2AC cercle وtranslation وrepere t1–t3 (تحدٍّ بجملة، صدى الأصلي) في `essais/taches-accroche/2ac/`. بها تكتمل رياضيات 2AC بعد النشر. لا حجز قائمًا لي.
+- **2026-12-23 19:49، دروس Pro (`…QupsN6i1MgH3H3WSRkC`)، «انشر» المالك. قيد العمل:** أنشر cercle وtranslation وrepere. أحجز `taches/maths-2ac-{cercle,translation,repere}-t{1,2,3}.html` و`taches/audio/`.
