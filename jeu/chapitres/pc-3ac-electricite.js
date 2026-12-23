@@ -21,14 +21,14 @@ window.BAB_CHAPTER = {
       [0,1,2,3,4].map(function(i){return '<rect x="'+(52+i*19)+'" y="52" width="10" height="56" rx="4" fill="#f27b60" fill-opacity=".55"/>'}).join('')+
       '<path d="M150 80 h30 q10 0 10 10 v30 h20" fill="none" stroke="#f2eff9" stroke-width="2"/><rect x="210" y="112" width="14" height="16" rx="2" fill="#f2eff9"/>';
     return {
- radiateur:'<svg class="illu" '+W+'>'+RAD+T(268,50,'220 V','#ffcf5c',15,1)+T(268,74,'I = 2 A','#6ccdb6',15,1)+T(268,100,'R = ?','#f27b60',15,1)+T(95,140,'« 440 Ω », dit Hamid','#aaa3bf',11)+'</svg>',
+ radiateur:'<svg class="illu" '+W+'>'+RAD+T(268,50,'220 V','#ffcf5c',15,1)+T(268,74,'I = 2 A','#6ccdb6',15,1)+'<g class="scn-pre a-pulse">'+T(268,100,'R = ?','#f27b60',15,1)+'</g>'+T(95,140,'« 440 Ω », dit Hamid','#aaa3bf',11)+'<g class="scn-rev">'+T(268,100,'R = 220 ÷ 2 = 110 Ω','#ffcf5c',10,1)+'</g>'+'</svg>',
  etiquette:'<svg class="illu" '+W+'>'+RAD+
-  '<rect x="226" y="30" width="80" height="58" rx="4" fill="#f2eff9"/>'+T(266,50,'220 V','#1e1a2b',12,1)+T(266,66,'2 A','#1e1a2b',12,1)+T(266,82,'… W ?','#f27b60',12,1)+
-  T(266,112,'étiquette effacée','#aaa3bf',11)+'</svg>',
+  '<rect x="226" y="30" width="80" height="58" rx="4" fill="#f2eff9"/>'+T(266,50,'220 V','#1e1a2b',12,1)+T(266,66,'2 A','#1e1a2b',12,1)+'<g class="scn-pre a-pulse">'+T(266,82,'… W ?','#f27b60',12,1)+'</g>'+
+  T(266,112,'étiquette effacée','#aaa3bf',11)+'<g class="scn-rev">'+T(266,82,'440 W','#1e1a2b',12,1)+'</g>'+'</svg>',
  facture:'<svg class="illu" '+W+'>'+
   '<rect x="30" y="20" width="120" height="120" rx="6" fill="#f2eff9"/>'+T(90,42,'Facture','#1e1a2b',13,1)+
-  '<line x1="44" y1="56" x2="136" y2="56" stroke="#aaa3bf"/>'+T(90,76,'1,20 DH / kWh','#1e1a2b',11)+T(90,104,'? DH','#f27b60',18,1)+
-  T(236,52,'440 W','#ffcf5c',15,1)+T(236,76,'5 h par jour','#f2eff9',12)+T(236,96,'pendant 30 jours','#f2eff9',12)+T(236,124,'combien en plus ?','#f27b60',12,1)+'</svg>',
+  '<line x1="44" y1="56" x2="136" y2="56" stroke="#aaa3bf"/>'+T(90,76,'1,20 DH / kWh','#1e1a2b',11)+'<g class="scn-pre a-pulse">'+T(90,104,'? DH','#f27b60',18,1)+'</g>'+
+  T(236,52,'440 W','#ffcf5c',15,1)+T(236,76,'5 h par jour','#f2eff9',12)+T(236,96,'pendant 30 jours','#f2eff9',12)+'<g class="scn-pre">'+T(236,124,'combien en plus ?','#f27b60',12,1)+'</g>'+'<g class="scn-rev">'+T(90,104,'79,20 DH','#1e1a2b',13,1)+T(236,124,'66 kWh','#ffcf5c',12,1)+'</g>'+'</svg>',
  velo:'<svg class="illu" '+W+'><rect x="0" y="128" width="320" height="32" fill="#1e1a2b"/>'+
   '<circle cx="70" cy="110" r="18" fill="none" stroke="#f2eff9" stroke-width="3"/><circle cx="130" cy="110" r="18" fill="none" stroke="#f2eff9" stroke-width="3"/>'+
   '<path d="M70 110 l24 -30 h30 l6 30 M94 80 l12 30 h-36" fill="none" stroke="#9b92dc" stroke-width="3"/>'+
@@ -36,7 +36,7 @@ window.BAB_CHAPTER = {
   T(240,60,'« 30 km/h »,','#aaa3bf',12)+T(240,80,'dit Ahmed','#aaa3bf',12)+T(240,104,'vraiment ?','#f27b60',13,1)+'</svg>'
 }; })(),
   doors: [
-{id:'pc-3ac-loi-ohm',title:'La loi d’Ohm',ar:'قانون أوم',ill:'radiateur',
+{bet:{"q": "La résistance du radiateur vaut :", "qAr": "مقاومة المدفأة:", "o": [["440 Ω (220 × 2)", "440 Ω (220 × 2)"], ["110 Ω (220 ÷ 2)", "110 Ω (220 ÷ 2)"]], "cap": "R = U ÷ I = 110 Ω. 220 × 2 = 440, ce sont des watts.", "capAr": "R = U ÷ I = 110 Ω. و 220 × 2 = 440 هي واط."},id:'pc-3ac-loi-ohm',title:'La loi d’Ohm',ar:'قانون أوم',ill:'radiateur',
  hook:'Hamid branche le petit radiateur de sa chambre sur la prise de 220 V. L’ampèremètre indique 2 A. Hamid annonce : « Sa résistance fait 440 Ω, il suffit de multiplier ». A-t-il raison ?',
  hookAr:'يصل حميد المدفأة الصغيرة لغرفته بمأخذ 220 V. يشير الأمبيرمتر إلى 2 A. يعلن حميد: «مقاومتها 440 Ω، يكفي أن نضرب». هل هو محق؟',
  frags:[
@@ -52,7 +52,7 @@ window.BAB_CHAPTER = {
  revealAr:'حميد مخطئ: يجب أن نقسم. U = R × I تعطي R = U ÷ I = 220 ÷ 2 = 110 Ω. ضرب 220 في 2 يعطي 440، لكنه ليس مقاومة: إنه قدرة بالواط.',
  cliff:'L’étiquette du radiateur est effacée : on lit seulement 220 V et 2 A. Quelle est sa puissance ?',
  cliffAr:'ملصق المدفأة ممسوح: نقرأ فقط 220 V و 2 A. ما قدرتها؟'},
-{id:'pc-3ac-puissance-electrique',title:'La puissance électrique',ar:'القدرة الكهربائية',ill:'etiquette',
+{bet:{"q": "Avec 220 V et 2 A, le radiateur fait :", "qAr": "بـ 220 V و 2 A، المدفأة قدرتها:", "o": [["2 000 W", "2 000 W"], ["440 W", "440 W"]], "cap": "P = U × I = 440 W ; 2 000 W demanderaient environ 9 A.", "capAr": "P = U × I = 440 W؛ و 2 000 W تحتاج حوالي 9 A."},id:'pc-3ac-puissance-electrique',title:'La puissance électrique',ar:'القدرة الكهربائية',ill:'etiquette',
  key:{q:'Un radiateur traversé par 2 A sous 220 V a une résistance de :',o:['110 Ω','440 Ω','222 Ω'],a:0,h:'R = U ÷ I.'},
  hook:'L’étiquette du radiateur est effacée : on lit seulement 220 V et 2 A. Le vendeur dit qu’il fait 2 000 W, comme les gros radiateurs. Quelle est sa vraie puissance ?',
  hookAr:'ملصق المدفأة ممسوح: نقرأ فقط 220 V و 2 A. يقول البائع إن قدرتها 2 000 W مثل المدافئ الكبيرة. ما قدرتها الحقيقية؟',
@@ -69,7 +69,7 @@ window.BAB_CHAPTER = {
  revealAr:'P = U × I = 220 × 2 = 440 W. إنها مدفأة صغيرة، لا مدفأة 2 000 W: كانت 2 000 W تحتاج إلى 2 000 ÷ 220 ≈ 9 A. إذن الـ 440 في حساب حميد كانت واطات.',
  cliff:'Cet hiver, Hamid laisse son radiateur de 440 W allumé 5 h par jour, pendant 30 jours. Le kWh coûte 1,20 DH. Combien ajoute-t-il à la facture ?',
  cliffAr:'هذا الشتاء يترك حميد مدفأته ذات 440 W مشتعلة 5 h في اليوم، طيلة 30 يوما. ثمن الكيلوواط ساعة 1,20 DH. كم يضيف إلى الفاتورة؟'},
-{id:'pc-3ac-energie-electrique',title:'L’énergie électrique',ar:'الطاقة الكهربائية',ill:'facture',
+{bet:{"q": "Ce radiateur coûte en un mois :", "qAr": "هذه المدفأة تكلف في شهر:", "o": [["environ 2,60 DH", "حوالي 2,60 DH"], ["environ 80 DH", "حوالي 80 DH"]], "cap": "0,44 kW × 150 h = 66 kWh, × 1,20 = 79,20 DH.", "capAr": "0,44 kW × 150 h = 66 kWh، × 1,20 = 79,20 DH."},id:'pc-3ac-energie-electrique',title:'L’énergie électrique',ar:'الطاقة الكهربائية',ill:'facture',
  key:{q:'Un radiateur de 220 V traversé par 2 A a une puissance de :',o:['440 W','110 W','2 000 W'],a:0,h:'P = U × I.'},
  hook:'Cet hiver, Hamid laisse son radiateur de 440 W allumé 5 h par jour, pendant 30 jours. Le kWh coûte 1,20 DH. Combien ce radiateur ajoute-t-il à la facture ? Plus ou moins que le prix d’un sandwich ?',
  hookAr:'هذا الشتاء يترك حميد مدفأته ذات 440 W مشتعلة 5 h في اليوم، طيلة 30 يوما. ثمن الكيلوواط ساعة 1,20 DH. كم تضيف هذه المدفأة إلى الفاتورة؟ أكثر أم أقل من ثمن شطيرة؟',
