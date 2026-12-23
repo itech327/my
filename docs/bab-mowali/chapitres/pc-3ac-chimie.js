@@ -21,19 +21,19 @@ window.BAB_CHAPTER = {
   '<path d="M0 140 q40 -12 80 0 t80 0 t80 0 t80 0" fill="none" stroke="#9b92dc" stroke-width="3"/>'+
   [0,1,2,3,4,5].map(function(i){return '<line x1="'+(70+i*18)+'" y1="40" x2="'+(70+i*18)+'" y2="124" stroke="'+(i%2?'#f27b60':'#aaa3bf')+'" stroke-width="5"/>'}).join('')+
   '<line x1="62" y1="48" x2="168" y2="48" stroke="#aaa3bf" stroke-width="4"/><line x1="62" y1="116" x2="168" y2="116" stroke="#aaa3bf" stroke-width="4"/>'+
-  [[80,70],[116,94],[150,60],[96,104]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="#f27b60" fill-opacity=".7"/>'}).join('')+
-  T(250,56,'100 g de fer','#aaa3bf',12,1)+T(250,80,'→ rouille :','#aaa3bf',12)+T(250,104,'plus ou moins lourd ?','#f27b60',12,1)+'</svg>',
+  [[80,70],[116,94],[150,60],[96,104]].map(function(p){return '<circle class="a-pulse" cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="#f27b60" fill-opacity=".7"/>'}).join('')+
+  T(250,56,'100 g de fer','#aaa3bf',12,1)+T(250,80,'→ rouille :','#aaa3bf',12)+'<g class="scn-pre">'+T(250,104,'plus ou moins lourd ?','#f27b60',12,1)+'</g>'+'<g class="scn-rev">'+T(250,104,'143 g : + l’oxygène','#ffcf5c',12,1)+'</g>'+'</svg>',
  ph:'<svg class="illu" '+W+'>'+
   '<defs><linearGradient id="phg" x1="0" x2="1"><stop offset="0" stop-color="#f27b60"/><stop offset=".5" stop-color="#6ccdb6"/><stop offset="1" stop-color="#9b92dc"/></linearGradient></defs>'+
   '<rect x="30" y="90" width="260" height="16" rx="8" fill="url(#phg)"/>'+
   [[0,'0'],[7,'7'],[14,'14']].map(function(p){var x=30+p[0]*260/14;return T(x,124,p[1],'#f2eff9',11,1)}).join('')+
   [[3,'vinaigre','#f27b60'],[7,'eau pure','#6ccdb6'],[12,'javel','#9b92dc']].map(function(p){var x=30+p[0]*260/14;return '<line x1="'+x+'" y1="84" x2="'+x+'" y2="62" stroke="'+p[2]+'" stroke-width="2"/>'+T(x,56,p[1],p[2],11,1)}).join('')+
-  T(160,30,'pH','#ffcf5c',16,1)+T(160,148,'et si on dilue le vinaigre ?','#aaa3bf',11)+'</svg>',
+  T(160,30,'pH','#ffcf5c',16,1)+'<g class="scn-pre">'+T(160,148,'et si on dilue le vinaigre ?','#aaa3bf',11)+'</g>'+'<g class="scn-rev">'+'<path d="M'+(30+3*260/14)+' 78 Q'+(30+5*260/14)+' 66 '+(30+6.8*260/14)+' 78" fill="none" stroke="#ffcf5c" stroke-width="2"/>'+T(160,148,'il monte vers 7, sans le dépasser','#ffcf5c',11,1)+'</g>'+'</svg>',
  bulles:'<svg class="illu" '+W+'>'+
   '<path d="M110 30 v96 a14 14 0 0 0 28 0 v-96" fill="#6ccdb6" fill-opacity=".2" stroke="#f2eff9" stroke-width="2"/>'+
   '<line x1="124" y1="56" x2="124" y2="128" stroke="#aaa3bf" stroke-width="4"/>'+
-  [[118,110],[130,96],[120,82],[129,70],[122,60]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="none" stroke="#f2eff9"/>'}).join('')+
-  T(124,22,'acide chlorhydrique','#6ccdb6',11,1)+T(240,64,'des bulles !','#ffcf5c',14,1)+T(240,90,'quel gaz ?','#f27b60',13,1)+T(240,116,'(une flamme fait « pop »)','#aaa3bf',10)+'</svg>',
+  [[118,110],[130,96],[120,82],[129,70],[122,60]].map(function(p,i){return '<circle class="a-rise'+(i%3?' d'+(i%3):'')+'" cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="none" stroke="#f2eff9"/>'}).join('')+
+  T(124,22,'acide chlorhydrique','#6ccdb6',11,1)+T(240,64,'des bulles !','#ffcf5c',14,1)+'<g class="scn-pre">'+T(240,90,'quel gaz ?','#f27b60',13,1)+'</g>'+T(240,116,'(une flamme fait « pop »)','#aaa3bf',10)+'<g class="scn-rev">'+T(240,90,'H₂ : dihydrogène','#ffcf5c',12,1)+'</g>'+'</svg>',
  ions:'<svg class="illu" '+W+'>'+
   '<path d="M70 30 v90 a14 14 0 0 0 28 0 v-90" fill="#6ccdb6" fill-opacity=".35" stroke="#f2eff9" stroke-width="2"/>'+
   '<path d="M190 30 v90 a14 14 0 0 0 28 0 v-90" fill="#6ccdb6" fill-opacity=".35" stroke="#f2eff9" stroke-width="2"/>'+
@@ -42,7 +42,7 @@ window.BAB_CHAPTER = {
   T(270,60,'précipité','#6ccdb6',12,1)+T(270,78,'vert','#6ccdb6',12,1)+T(270,104,'quel ion ?','#f27b60',13,1)+'</svg>'
 }; })(),
   doors: [
-{id:'pc-3ac-metaux-oxydation',title:'L’oxydation des métaux',ar:'أكسدة الفلزات',ill:'portail',
+{bet:{"q": "100 g de fer complètement rouillé pèsent :", "qAr": "100 g من الحديد الصدئ كليا تزن:", "o": [["moins de 100 g", "أقل من 100 g"], ["plus de 100 g", "أكثر من 100 g"]], "cap": "Le fer a fixé l’oxygène de l’air : environ 143 g.", "capAr": "ثبت الحديد أكسجين الهواء: حوالي 143 g."},id:'pc-3ac-metaux-oxydation',title:'L’oxydation des métaux',ar:'أكسدة الفلزات',ill:'portail',
  hook:'Le portail en fer de la maison d’Essaouira, au bord de la mer, rouille en quelques mois. Le voisin pèse un vieux morceau de fer de 100 g complètement rouillé : il trouve environ 143 g. D’où viennent les 43 g en plus ?',
  hookAr:'باب الحديد في دار الصويرة، قرب البحر، يصدأ في بضعة أشهر. وزن الجار قطعة حديد قديمة كتلتها 100 g صدئت كلها: وجد تقريبا 143 g. من أين جاءت الـ 43 g الزائدة؟',
  frags:[
@@ -58,7 +58,7 @@ window.BAB_CHAPTER = {
  revealAr:'اتحد الحديد بثنائي الأكسجين الموجود في الهواء: 4 Fe + 3 O₂ → 2 Fe₂O₃. الـ 43 g الزائدة هي الأكسجين الذي ثبته الحديد. لم يختف شيء: الكتلة محفوظة، والصدأ يضم الحديد والأكسجين.',
  cliff:'Pour nettoyer la rouille, la voisine utilise du vinaigre. Son pH vaut 3. Si on ajoute beaucoup d’eau, peut-il devenir basique ?',
  cliffAr:'لتنظيف الصدأ تستعمل الجارة الخل. قيمة pH له 3. إذا أضفنا إليه ماء كثيرا، هل يمكن أن يصير قاعديا؟'},
-{id:'pc-3ac-ph',title:'Le pH',ar:'pH المحاليل',ill:'ph',
+{bet:{"q": "Si on ajoute beaucoup d’eau au vinaigre, il devient :", "qAr": "إذا أضفنا ماء كثيرا إلى الخل يصير:", "o": [["basique", "قاعديا"], ["de moins en moins acide", "أقل حمضية شيئا فشيئا"]], "cap": "Son pH monte vers 7 sans jamais le dépasser.", "capAr": "pH يرتفع نحو 7 دون أن يتجاوزه أبدا."},id:'pc-3ac-ph',title:'Le pH',ar:'pH المحاليل',ill:'ph',
  key:{q:'100 g de fer complètement rouillé pèsent environ :',o:['143 g','100 g','57 g'],a:0,h:'Le fer a fixé de l’oxygène.'},
  hook:'Dans la cuisine : du vinaigre (pH 3), de l’eau pure (pH 7) et de l’eau de Javel (pH 12). La voisine dit : « Si j’ajoute assez d’eau au vinaigre, il finira par devenir basique ». A-t-elle raison ?',
  hookAr:'في المطبخ: خل (pH 3)، وماء خالص (pH 7)، وماء جافيل (pH 12). تقول الجارة: «إذا أضفت إلى الخل ماء كافيا، سيصير في النهاية قاعديا». هل هي محقة؟',
@@ -75,7 +75,7 @@ window.BAB_CHAPTER = {
  revealAr:'لا. بإضافة الماء يرتفع pH الخل: 3 ثم 4 ثم 5… يقترب من 7 لكنه لا يتجاوزه أبدا. الحمض المخفف يبقى حمضيا ولا يصير قاعديا أبدا.',
  cliff:'Le voisin plonge un clou de fer dans de l’acide chlorhydrique. Des bulles apparaissent, et une flamme approchée fait « pop ». Quel est ce gaz ?',
  cliffAr:'يغمر الجار مسمارا من الحديد في حمض الكلوريدريك. تظهر فقاعات، وعند تقريب لهب يُسمع «بوب». ما هذا الغاز؟'},
-{id:'pc-3ac-metaux-acides',title:'Les métaux et les acides',ar:'تأثير المحاليل الحمضية على الفلزات',ill:'bulles',
+{bet:{"q": "Le gaz qui fait « pop » est :", "qAr": "الغاز الذي يحدث «بوب» هو:", "o": [["le dioxygène", "ثنائي الأكسجين"], ["le dihydrogène", "ثنائي الهيدروجين"]], "cap": "Fe + 2 H⁺ → Fe²⁺ + H₂ : le gaz vient de l’acide.", "capAr": "Fe + 2 H⁺ → Fe²⁺ + H₂: الغاز مصدره الحمض."},id:'pc-3ac-metaux-acides',title:'Les métaux et les acides',ar:'تأثير المحاليل الحمضية على الفلزات',ill:'bulles',
  key:{q:'La valeur du pH d’une solution neutre est :',o:['7','0','14'],a:0,h:'pH = 7 : neutre.'},
  hook:'Le voisin plonge un clou de fer dans de l’acide chlorhydrique. Des bulles apparaissent autour du clou. Quand il approche une flamme du tube, on entend un petit « pop ». Quel est ce gaz, et d’où vient-il ?',
  hookAr:'يغمر الجار مسمارا من الحديد في حمض الكلوريدريك. تظهر فقاعات حول المسمار. وحين يقرب لهبا من الأنبوب نسمع «بوب» صغيرا. ما هذا الغاز، ومن أين جاء؟',

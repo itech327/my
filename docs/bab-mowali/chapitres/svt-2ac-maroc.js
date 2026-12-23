@@ -20,18 +20,18 @@ window.BAB_CHAPTER = {
  dorsale:'<svg class="illu" '+W+'>'+
   '<rect x="10" y="70" width="140" height="22" fill="#9b92dc" fill-opacity=".55"/><rect x="170" y="70" width="140" height="22" fill="#9b92dc" fill-opacity=".55"/>'+
   '<rect x="150" y="70" width="20" height="22" fill="#f27b60" fill-opacity=".8"/>'+
-  '<path d="M160 130 v-36" stroke="#f27b60" stroke-width="2"/><path d="M154 102 l6 -8 l6 8" fill="none" stroke="#f27b60" stroke-width="2"/>'+
+  '<path class="a-flow" d="M160 130 v-36" stroke="#f27b60" stroke-width="2"/><path d="M154 102 l6 -8 l6 8" fill="none" stroke="#f27b60" stroke-width="2"/>'+
   '<path d="M132 60 h-40 M98 54 l-6 6 l6 6 M188 60 h40 M222 54 l6 6 l-6 6" fill="none" stroke="#ffcf5c" stroke-width="2"/>'+
-  T(60,52,'Amérique','#aaa3bf',11,1)+T(262,52,'Afrique · Maroc','#aaa3bf',11,1)+T(160,148,'dorsale','#f27b60',11,1)+T(160,28,'2 cm par an','#ffcf5c',13,1)+'</svg>',
+  T(60,52,'Amérique','#aaa3bf',11,1)+T(262,52,'Afrique · Maroc','#aaa3bf',11,1)+T(160,148,'dorsale','#f27b60',11,1)+T(160,28,'2 cm par an','#ffcf5c',13,1)+'<g class="scn-rev">'+T(244,114,'1 Ma : 20 km','#ffcf5c',12,1)+'</g>'+'</svg>',
  sismo:'<svg class="illu" '+W+'>'+
   '<line x1="20" y1="80" x2="300" y2="80" stroke="#aaa3bf" stroke-opacity=".4"/>'+
-  '<polyline points="20,80 60,80 64,70 68,90 72,74 76,86 80,80 150,80 154,52 158,108 162,56 166,104 170,64 174,96 178,80 300,80" fill="none" stroke="#6ccdb6" stroke-width="2"/>'+
+  '<polyline class="a-pulse" points="20,80 60,80 64,70 68,90 72,74 76,86 80,80 150,80 154,52 158,108 162,56 166,104 170,64 174,96 178,80 300,80" fill="none" stroke="#6ccdb6" stroke-width="2"/>'+
   T(66,60,'P','#ffcf5c',13,1)+T(162,40,'S','#f27b60',13,1)+
-  '<path d="M66 124 H162 M70 120 l-4 4 l4 4 M158 120 l4 4 l-4 4" fill="none" stroke="#f2eff9" stroke-width="1.5"/>'+T(114,144,'Δt = 15 s','#f2eff9',12,1)+T(250,40,'station de Fès','#aaa3bf',11)+'</svg>',
+  '<path d="M66 124 H162 M70 120 l-4 4 l4 4 M158 120 l4 4 l-4 4" fill="none" stroke="#f2eff9" stroke-width="1.5"/>'+T(114,144,'Δt = 15 s','#f2eff9',12,1)+T(250,40,'station de Fès','#aaa3bf',11)+'<g class="scn-rev">'+T(250,120,'d ≈ 8,4 × 15 = 126 km','#ffcf5c',11,1)+'</g>'+'</svg>',
  rif:'<svg class="illu" '+W+'>'+
   '<path d="M20 110 L100 110 L130 60 L150 80 L170 40 L195 75 L215 58 L240 110 L300 110" fill="#6ccdb6" fill-opacity=".35" stroke="#6ccdb6" stroke-width="2"/>'+
-  '<path d="M40 130 h40 M74 124 l6 6 l-6 6 M280 130 h-40 M246 124 l-6 6 l6 6" fill="none" stroke="#ffcf5c" stroke-width="2"/>'+
-  T(60,150,'Afrique','#aaa3bf',11,1)+T(262,150,'Europe','#aaa3bf',11,1)+T(165,28,'Rif','#6ccdb6',13,1)+T(160,150,'0,5 cm par an','#ffcf5c',11,1)+'</svg>',
+  '<path class="a-pulse" d="M40 130 h40 M74 124 l6 6 l-6 6 M280 130 h-40 M246 124 l-6 6 l6 6" fill="none" stroke="#ffcf5c" stroke-width="2"/>'+
+  T(60,150,'Afrique','#aaa3bf',11,1)+T(262,150,'Europe','#aaa3bf',11,1)+T(165,28,'Rif','#6ccdb6',13,1)+T(160,150,'0,5 cm par an','#ffcf5c',11,1)+'<g class="scn-rev">'+T(62,88,'− 100 km','#ffcf5c',12,1)+T(62,104,'croûte épaissie','#ffcf5c',10,1)+'</g>'+'</svg>',
  plis:'<svg class="illu" '+W+'>'+
   [0,1,2].map(function(i){var y=60+i*18;return '<path d="M20 '+y+' q25 -30 50 0 t50 0 t50 0" fill="none" stroke="'+['#e371cb','#ffcf5c','#9b92dc'][i]+'" stroke-width="7"/>'}).join('')+
   '<line x1="200" y1="40" x2="230" y2="130" stroke="#f27b60" stroke-width="2"/>'+
@@ -39,7 +39,7 @@ window.BAB_CHAPTER = {
   T(95,140,'plis','#f2eff9',12,1)+T(250,140,'faille','#f27b60',12,1)+T(160,22,'250 km → 150 km','#aaa3bf',12,1)+'</svg>'
 }; })(),
   doors: [
-{id:'svt-2ac-tectonique-3d',title:'La tectonique des plaques',ar:'تكتونية الصفائح',ill:'dorsale',
+{bet:{"q": "En un million d’années, l’Atlantique s’élargit :", "qAr": "في مليون سنة يتسع الأطلسي بـ:", "o": [["2 m", "2 m"], ["20 km", "20 km"], ["2 000 km", "2 000 km"]], "cap": "2 cm × 1 000 000 = 20 km ; la nouvelle croûte naît à la dorsale.", "capAr": "2 cm × 1 000 000 = 20 km؛ والقشرة الجديدة تولد عند الظهرة."},id:'svt-2ac-tectonique-3d',title:'La tectonique des plaques',ar:'تكتونية الصفائح',ill:'dorsale',
  hook:'L’océan Atlantique, entre le Maroc et l’Amérique, s’élargit d’environ 2 cm par an. Personne ne le sent. De combien de kilomètres s’élargit-il en un million d’années ? Et d’où vient le nouveau fond de l’océan ?',
  hookAr:'يتسع المحيط الأطلسي، بين المغرب وأمريكا، بحوالي 2 cm في السنة. لا أحد يشعر بذلك. بكم كيلومترا يتسع في مليون سنة؟ ومن أين يأتي القاع الجديد للمحيط؟',
  frags:[
@@ -55,7 +55,7 @@ window.BAB_CHAPTER = {
  revealAr:'2 cm × 1 000 000 = 2 000 000 cm، أي 20 km في مليون سنة. في وسط الأطلسي، عند الظهرة، تتباعد الصفيحتان ويصعد الصهير: فيكوّن قشرة محيطية جديدة.',
  cliff:'Au nord du Maroc, la plaque africaine frotte contre la plaque eurasienne. Une station de Fès enregistre un séisme : les ondes S arrivent 15 s après les ondes P. À quelle distance est l’épicentre ?',
  cliffAr:'في شمال المغرب تحتك الصفيحة الإفريقية بالصفيحة الأوراسية. محطة في فاس تسجل زلزالا: الموجات S تصل بعد 15 s من الموجات P. على أي بعد يوجد المركز السطحي؟'},
-{id:'svt-2ac-seismes',title:'Les séismes',ar:'الزلازل',ill:'sismo',
+{bet:{"q": "Une seule station suffit-elle pour placer l’épicentre ?", "qAr": "هل تكفي محطة واحدة لتحديد المركز السطحي؟", "o": [["oui", "نعم"], ["non, il en faut trois", "لا، يلزم ثلاث"]], "cap": "Une station donne une distance, un cercle ; trois cercles se croisent en un point.", "capAr": "المحطة تعطي مسافة، أي دائرة؛ وثلاث دوائر تتقاطع في نقطة."},id:'svt-2ac-seismes',title:'Les séismes',ar:'الزلازل',ill:'sismo',
  key:{q:'2 cm par an pendant un million d’années, cela fait :',o:['20 km','2 km','200 km'],a:0,h:'2 000 000 cm.'},
  hook:'Une station sismique à Fès enregistre un séisme. Les ondes P arrivent d’abord, puis les ondes S, 15 s plus tard. À quelle distance de Fès se trouve l’épicentre ? Et une seule station suffit-elle pour savoir où il est ?',
  hookAr:'محطة لرصد الزلازل في فاس تسجل زلزالا. تصل الموجات P أولا، ثم الموجات S بعد 15 s. على أي بعد من فاس يوجد المركز السطحي؟ وهل تكفي محطة واحدة لمعرفة مكانه؟',
@@ -72,7 +72,7 @@ window.BAB_CHAPTER = {
  revealAr:'d ≈ 8,4 × 15 = 126 km: المركز السطحي على بعد حوالي 126 km من فاس. لكن محطة واحدة تعطي مسافة فقط، أي دائرة حولها. وبثلاث محطات تتقاطع الدوائر الثلاث في نقطة: المركز السطحي.',
  cliff:'L’Afrique se rapproche de l’Europe d’environ 0,5 cm par an. Depuis 20 millions d’années, de combien de kilomètres la zone du Rif s’est-elle raccourcie ?',
  cliffAr:'تقترب إفريقيا من أوروبا بحوالي 0,5 cm في السنة. منذ 20 مليون سنة، بكم كيلومترا قصرت منطقة الريف؟'},
-{id:'svt-2ac-chaines-montagnes',title:'Les chaînes de montagnes',ar:'السلاسل الجبلية',ill:'rif',
+{bet:{"q": "La roche « perdue » par le raccourcissement :", "qAr": "الصخور «الضائعة» بالتقصير:", "o": [["a disparu", "اختفت"], ["a épaissi la croûte", "سمّكت القشرة"]], "cap": "10 × 0,5 × 20 = 100 km : la croûte monte et s’enfonce en racine.", "capAr": "10 × 0,5 × 20 = 100 km: القشرة ترتفع وتغوص جذرا."},id:'svt-2ac-chaines-montagnes',title:'Les chaînes de montagnes',ar:'السلاسل الجبلية',ill:'rif',
  key:{q:'Avec Δt = 15 s, l’épicentre est à environ :',o:['126 km','15 km','1 260 km'],a:0,h:'8,4 × 15.'},
  hook:'L’Afrique se rapproche de l’Europe d’environ 0,5 cm par an. Depuis 20 millions d’années, cette poussée lente a construit la chaîne du Rif. De combien de kilomètres la zone s’est-elle raccourcie ? Et où est passée la roche ?',
  hookAr:'تقترب إفريقيا من أوروبا بحوالي 0,5 cm في السنة. ومنذ 20 مليون سنة بنى هذا الدفع البطيء سلسلة الريف. بكم كيلومترا قصرت المنطقة؟ وأين ذهبت الصخور؟',

@@ -21,21 +21,21 @@ window.BAB_CHAPTER = {
  marmite:'<svg class="illu" '+W+'><rect x="0" y="140" width="320" height="20" fill="#1e1a2b"/>'+
   '<path d="M70 70 h120 v54 a12 12 0 0 1 -12 12 h-96 a12 12 0 0 1 -12 -12 z" fill="#2f2942" stroke="#aaa3bf" stroke-width="2"/>'+
   '<rect x="72" y="84" width="116" height="40" fill="#6ccdb6" fill-opacity=".35"/>'+
-  [90,120,150,170].map(function(x,i){return '<circle cx="'+x+'" cy="'+(96+(i%2)*14)+'" r="4" fill="none" stroke="#f2eff9"/>'}).join('')+
+  [90,120,150,170].map(function(x,i){return '<circle class="a-rise'+(i%3?' d'+(i%3):'')+'" cx="'+x+'" cy="'+(96+(i%2)*14)+'" r="4" fill="none" stroke="#f2eff9"/>'}).join('')+
   [100,130,160].map(function(x){return '<path d="M'+x+' 64 q-8 -12 0 -24 q8 -12 0 -24" fill="none" stroke="#aaa3bf" stroke-opacity=".6"/>'}).join('')+
-  [96,130,164].map(function(x){return '<path d="M'+x+' 152 q-6 -8 0 -14 q6 6 0 14" fill="#f27b60"/>'}).join('')+
+  [96,130,164].map(function(x){return '<path class="a-pulse" d="M'+x+' 152 q-6 -8 0 -14 q6 6 0 14" fill="#f27b60"/>'}).join('')+
   '<line x1="230" y1="30" x2="230" y2="120" stroke="#f2eff9" stroke-width="6" stroke-linecap="round"/><circle cx="230" cy="124" r="8" fill="#f27b60"/>'+
-  T(270,60,'100 °C','#ffcf5c',16,1)+T(270,84,'feu à fond :','#aaa3bf',11)+T(270,100,'plus chaud ?','#f27b60',12,1)+'</svg>',
+  T(270,60,'100 °C','#ffcf5c',16,1)+T(270,84,'feu à fond :','#aaa3bf',11)+'<g class="scn-pre">'+T(270,100,'plus chaud ?','#f27b60',12,1)+'</g>'+'<g class="scn-rev">'+T(278,100,'toujours','#ffcf5c',11,1)+T(278,114,'100 °C','#ffcf5c',11,1)+'</g>'+'</svg>',
  bouteille:'<svg class="illu" '+W+'>'+
   '<rect x="40" y="16" width="120" height="128" rx="8" fill="#2f2942" stroke="#9b92dc" stroke-width="2"/>'+T(100,34,'congélateur','#9b92dc',11,1)+
   '<path d="M84 56 h32 v8 l8 10 v58 a6 6 0 0 1 -6 6 h-36 a6 6 0 0 1 -6 -6 v-58 l8 -10 z" fill="#6ccdb6" fill-opacity=".45" stroke="#f2eff9" stroke-width="1.5"/>'+
   '<path d="M106 80 l-8 16 l10 6 l-6 18" fill="none" stroke="#f27b60" stroke-width="2"/>'+
-  T(240,56,'1 L d’eau = 1 000 g','#f2eff9',12,1)+T(240,82,'devient 1 090 cm³','#6ccdb6',12,1)+T(240,108,'de glace','#6ccdb6',12,1)+T(240,138,'la bouteille éclate !','#f27b60',12,1)+'</svg>',
+  T(240,56,'1 L d’eau = 1 000 g','#f2eff9',12,1)+T(240,82,'devient 1 090 cm³','#6ccdb6',12,1)+T(240,108,'de glace','#6ccdb6',12,1)+'<g class="scn-pre a-pulse">'+T(240,138,'la bouteille éclate !','#f27b60',12,1)+'</g>'+'<g class="scn-rev">'+T(240,138,'masse : toujours 1 000 g','#ffcf5c',11,1)+'</g>'+'</svg>',
  vinaigrette:'<svg class="illu" '+W+'>'+
   '<path d="M110 20 h40 v14 l16 16 v88 a8 8 0 0 1 -8 8 h-56 a8 8 0 0 1 -8 -8 v-88 l16 -16 z" fill="none" stroke="#f2eff9" stroke-width="2"/>'+
   '<rect x="96" y="62" width="68" height="34" fill="#ffcf5c" fill-opacity=".55"/><rect x="96" y="96" width="68" height="46" fill="#6ccdb6" fill-opacity=".45"/>'+
   T(224,76,'huile','#ffcf5c',12,1)+T(224,120,'eau + vinaigre','#6ccdb6',12,1)+
-  T(50,60,'on secoue…','#aaa3bf',11)+T(50,80,'puis','#aaa3bf',11)+T(50,100,'ça se sépare','#f27b60',12,1)+'</svg>',
+  T(50,60,'on secoue…','#aaa3bf',11)+T(50,80,'puis','#aaa3bf',11)+'<g class="scn-pre">'+T(50,100,'ça se sépare','#f27b60',12,1)+'</g>'+'<g class="scn-rev">'+T(50,100,'hétérogène','#ffcf5c',11,1)+'</g>'+'</svg>',
  guirlande:'<svg class="illu" '+W+'>'+
   '<path d="M20 40 q70 40 140 0 q70 40 140 0" fill="none" stroke="#aaa3bf" stroke-width="2"/>'+
   [50,90,130,190,230,270].map(function(x,i){var y=40+(i%3===1?18:10);return '<circle cx="'+x+'" cy="'+(y+8)+'" r="7" fill="'+(i===2?'#2f2942':'#2f2942')+'" stroke="#aaa3bf"/>'}).join('')+
@@ -43,7 +43,7 @@ window.BAB_CHAPTER = {
   '<circle cx="110" cy="128" r="9" fill="#ffcf5c"/><circle cx="210" cy="128" r="9" fill="#2f2942" stroke="#aaa3bf"/>'+T(160,150,'au salon : l’autre lampe reste allumée','#6ccdb6',11,1)+'</svg>'
 }; })(),
   doors: [
-{id:'pc-1ac-changements-etat',title:'Les changements d’état',ar:'تحولات الحالة الفيزيائية',ill:'marmite',
+{bet:{"q": "Avec le feu à fond, l’eau qui bout devient :", "qAr": "بالنار القوية، الماء الذي يغلي يصير:", "o": [["plus chaude que 100 °C", "أسخن من 100 °C"], ["toujours à 100 °C", "دائما عند 100 °C"]], "cap": "Palier d’ébullition : le feu fort vaporise seulement plus vite.", "capAr": "مرحلة ثبات الغليان: النار القوية تبخر أسرع فقط."},id:'pc-1ac-changements-etat',title:'Les changements d’état',ar:'تحولات الحالة الفيزيائية',ill:'marmite',
  hook:'L’eau des pâtes bout déjà. Pour aller plus vite, maman met le feu à fond. Le thermomètre de cuisine affiche toujours 100 °C. L’eau est-elle devenue plus chaude ? Les pâtes cuiront-elles plus vite ?',
  hookAr:'ماء المعكرونة يغلي. لتسريع الطبخ، تضع الأم النار على أقصاها. محرار المطبخ ما زال يشير إلى 100 °C. هل صار الماء أسخن؟ هل ستنضج المعكرونة أسرع؟',
  frags:[
@@ -59,7 +59,7 @@ window.BAB_CHAPTER = {
  revealAr:'لا. ما دام الماء يغلي تبقى درجة حرارته 100 °C: إنه درج الغليان. النار القوية تجعل الماء يتبخر أسرع فقط. المعكرونة تنضج في درجة الحرارة نفسها.',
  cliff:'Samir oublie une bouteille pleine d’eau au congélateur. Le lendemain, elle a éclaté. Pourtant, personne n’a ajouté d’eau. Que s’est-il passé ?',
  cliffAr:'نسي سمير قنينة مملوءة بالماء في المجمد. في الغد، وجدها منفجرة. ومع ذلك لم يُضف أحد ماء. ماذا حدث؟'},
-{id:'pc-1ac-masse-volumique',title:'La masse volumique',ar:'الكتلة الحجمية',ill:'bouteille',
+{bet:{"q": "En gelant, la masse de l’eau :", "qAr": "حين يتجمد الماء، كتلته:", "o": [["augmente", "تزداد"], ["ne change pas", "لا تتغير"], ["diminue", "تنقص"]], "cap": "1 000 g d’eau donnent 1 000 g de glace ; c’est le volume qui augmente.", "capAr": "1 000 g من الماء تعطي 1 000 g من الجليد؛ الحجم هو الذي يزيد."},id:'pc-1ac-masse-volumique',title:'La masse volumique',ar:'الكتلة الحجمية',ill:'bouteille',
  key:{q:'Pendant que l’eau pure bout, sa température :',o:['reste à 100 °C','monte sans arrêt','descend'],a:0,h:'C’est le palier d’ébullition.'},
  hook:'Samir oublie au congélateur une bouteille pleine de 1 L d’eau, soit 1 000 g. Le lendemain, elle a éclaté : la glace occupe 1 090 cm³. La masse a-t-elle changé ? Et pourquoi les glaçons flottent-ils dans le verre ?',
  hookAr:'نسي سمير في المجمد قنينة مملوءة بلتر واحد من الماء، أي 1 000 g. في الغد وجدها منفجرة: الجليد يشغل 1 090 cm³. هل تغيرت الكتلة؟ ولماذا تطفو مكعبات الجليد في الكأس؟',
@@ -76,7 +76,7 @@ window.BAB_CHAPTER = {
  revealAr:'الكتلة لا تتغير: 1 000 g من الماء تعطي 1 000 g من الجليد. لكن الحجم يصير 1 090 cm³، فلا تجد القنينة مكانا كافيا وتنفجر. الكتلة الحجمية للجليد هي 1 000 ÷ 1 090 ≈ 0,92 g/cm³، أقل من كتلة الماء الحجمية: لذلك يطفو الجليد.',
  cliff:'Dans la vinaigrette de maman, on secoue l’huile et le vinaigre. Une minute après, l’huile est de nouveau en haut. Pourquoi ne se mélangent-ils pas comme le sucre dans le thé ?',
  cliffAr:'في صلصة الأم، نرج الزيت والخل. بعد دقيقة يعود الزيت إلى الأعلى. لماذا لا يختلطان مثل السكر في الشاي؟'},
-{id:'pc-1ac-melanges',title:'Les mélanges',ar:'الخلائط',ill:'vinaigrette',
+{bet:{"q": "Huile et vinaigre forment un mélange :", "qAr": "الزيت والخل يكوّنان خليطا:", "o": [["homogène", "متجانسا"], ["hétérogène", "غير متجانس"]], "cap": "Non miscibles : l’huile, moins dense, remonte toujours.", "capAr": "لا يمتزجان: الزيت الأقل كثافة يصعد دائما."},id:'pc-1ac-melanges',title:'Les mélanges',ar:'الخلائط',ill:'vinaigrette',
  key:{q:'Un caillou de 60 g et de 20 cm³ a une masse volumique de :',o:['3 g/cm³','1 200 g/cm³','0,33 g/cm³'],a:0,h:'ρ = m ÷ V = 60 ÷ 20.'},
  hook:'Dans la vinaigrette, on secoue l’huile et le vinaigre. Une minute après, l’huile est de nouveau en haut. Dans le thé, le sucre disparaît et ne revient jamais. Pourquoi ces deux mélanges ne se comportent-ils pas pareil ?',
  hookAr:'في الصلصة نرج الزيت والخل. بعد دقيقة يعود الزيت إلى الأعلى. أما في الشاي فيختفي السكر ولا يعود أبدا. لماذا لا يتصرف هذان الخليطان بالطريقة نفسها؟',
