@@ -40,6 +40,7 @@ with sync_playwright() as pw:
                 if shots: p.screenshot(path=str(shots / f'{lid}-{name}-{theme}.jpg'), quality=70, type='jpeg', full_page=True)
             def next_ok(k): return p.evaluate("!document.querySelector('#nav a').hasAttribute('aria-disabled')")
             sess(1); shot('s1a')
+            if not p.evaluate("(async () => { const a = document.querySelector('#vaud'); return !!a && (await fetch(a.src)).ok; })()"): fail(f'{lid} spoken challenge missing')
             sc = p.evaluate("(() => { const s = document.querySelector('#scene .scn'); if (!s) return null; const r = s.getBoundingClientRect(); return {w: r.width, h: r.height, rev: s.classList.contains('rev'), an: s.getAnimations({subtree: true}).length}; })()")
             if not sc or sc['w'] < 200 or sc['h'] < 60: fail(f'{lid} hook scene missing or empty: {sc}')
             elif sc['rev']: fail(f'{lid} hook scene shows the answer before the click')

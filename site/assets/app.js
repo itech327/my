@@ -214,13 +214,21 @@ function hook(l, el, finish) {
   const h = l.hook;
   el.innerHTML = `${h.svg ? `<figure class="scene" id="scene">${h.svg}<figcaption id="scap"></figcaption></figure>` : ''}
     <h2 class="htitle">${esc(h.title.fr)}${h.title.ar ? ` <span class="ar">· ${ar(h.title)}</span>` : ''}</h2>
+    ${PC.VOIX && PC.VOIX[l.id] ? `<div class="voix"><button type="button" id="vbtn" aria-label="Écouter le défi">▶ <span class="ar">سمع التحدي</span></button><p class="ar" lang="ar">${PC.VOIX[l.id]}</p><audio id="vaud" preload="none" src="voix/${l.id}.mp3"></audio></div>` : ''}
     ${h.tease ? `<p class="tease">${esc(h.tease.fr)}</p>${h.tease.ar ? `<p class="ar tease-ar">${ar(h.tease)}</p>` : ''}` : ''}
     <div class="ctx">${both(h.text)}</div>
     <div class="bet"><span>Ton estimation</span> <span class="ar">· تقديرك</span></div>
     <div class="hookq">${fr(h.q)}${h.q.ar ? `<div class="ar">${ar(h.q)}</div>` : ''}</div>
     <div class="opts">${h.options.map((o, i) => `<button class="opt" type="button" data-i="${i}">${fr(o)}${o.ar ? `<span class="ar">${ar(o)}</span>` : ''}</button>`).join('')}</div>
     <div id="hr"></div>`;
+  const au = el.querySelector('#vaud'), vb = el.querySelector('#vbtn');
+  if (au) {
+    const set = on => vb.firstChild.textContent = on ? '❚❚ ' : '▶ ';
+    au.onplay = () => set(true); au.onpause = () => set(false);
+    vb.onclick = () => { if (au.paused) au.play().catch(() => set(false)); else au.pause(); };
+  }
   el.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (au) au.pause();
     const o = h.options[+b.dataset.i];
     el.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (h.options[+x.dataset.i].ok) x.classList.add('right'); });
     if (!o.ok) b.classList.add('wrong');
