@@ -22,24 +22,24 @@ window.BAB_CHAPTER = {
   T(36,104,'Casablanca','#f2eff9',11,1)+T(284,104,'Marrakech','#f2eff9',11,1)+
   '<rect x="120" y="66" width="86" height="38" rx="6" fill="#9b92dc"/><rect x="128" y="72" width="16" height="12" rx="2" fill="#161320"/><rect x="150" y="72" width="16" height="12" rx="2" fill="#161320"/><rect x="172" y="72" width="16" height="12" rx="2" fill="#161320"/>'+
   '<circle cx="138" cy="106" r="8" fill="#161320" stroke="#aaa3bf" stroke-width="2"/><circle cx="190" cy="106" r="8" fill="#161320" stroke="#aaa3bf" stroke-width="2"/>'+
-  T(160,30,'240 km en 3 h','#ffcf5c',14,1)+T(160,52,'0 aux arrêts · 120 km/h par moments','#aaa3bf',11)+T(270,30,'v = ?','#f27b60',14,1)+'</svg>',
+  T(160,30,'240 km en 3 h','#ffcf5c',14,1)+T(160,52,'0 aux arrêts · 120 km/h par moments','#aaa3bf',11)+'<g class="scn-pre a-pulse">'+T(270,30,'v = ?','#f27b60',14,1)+'</g>'+'<g class="scn-rev">'+T(270,30,'80 km/h','#ffcf5c',12,1)+'</g>'+'</svg>',
  lampe:'<svg class="illu" '+W+'><rect x="40" y="10" width="240" height="8" fill="#2f2942"/>'+
   '<line x1="160" y1="18" x2="160" y2="78" stroke="#f2eff9" stroke-width="2"/>'+
   '<path d="M138 78 h44 l-10 26 h-24 z" fill="#ffcf5c" fill-opacity=".85"/><circle cx="160" cy="110" r="7" fill="#ffcf5c"/>'+
   A(160,90,160,48,'#6ccdb6')+A(160,96,160,146,'#e371cb')+
-  T(214,56,'fil','#6ccdb6',12,1)+T(214,140,'Terre','#e371cb',12,1)+T(80,90,'elle ne bouge pas','#f27b60',12,1)+'</svg>',
+  T(214,56,'fil','#6ccdb6',12,1)+T(214,140,'Terre','#e371cb',12,1)+'<g class="scn-pre">'+T(80,90,'elle ne bouge pas','#f27b60',12,1)+'</g>'+'<g class="scn-rev">'+T(80,90,'T = P, sens opposés','#ffcf5c',11,1)+'</g>'+'</svg>',
  sac:'<svg class="illu" '+W+'><rect x="0" y="140" width="320" height="20" fill="#1e1a2b"/>'+
   '<line x1="110" y1="8" x2="110" y2="20" stroke="#aaa3bf" stroke-width="2"/><rect x="100" y="20" width="20" height="56" rx="4" fill="#2f2942" stroke="#aaa3bf"/>'+
   '<line x1="104" y1="34" x2="116" y2="34" stroke="#aaa3bf"/><line x1="104" y1="46" x2="116" y2="46" stroke="#aaa3bf"/><line x1="104" y1="58" x2="116" y2="58" stroke="#aaa3bf"/>'+
   '<line x1="110" y1="76" x2="110" y2="90" stroke="#aaa3bf" stroke-width="2"/>'+
   '<path d="M84 92 h52 l8 46 h-68 z" fill="#f2eff9" fill-opacity=".85"/>'+T(110,122,'25 kg','#161320',14,1)+
-  T(200,48,'245 N','#ffcf5c',20,1)+T(200,70,'sur le dynamomètre','#aaa3bf',11)+T(236,110,'triche ?','#f27b60',15,1)+'</svg>',
+  T(200,48,'245 N','#ffcf5c',20,1)+T(200,70,'sur le dynamomètre','#aaa3bf',11)+'<g class="scn-pre a-pulse">'+T(236,110,'triche ?','#f27b60',15,1)+'</g>'+'<g class="scn-rev">'+T(236,110,'P = 25 × 9,8','#ffcf5c',11,1)+'</g>'+'</svg>',
  voiture:'<svg class="illu" '+W+'><rect x="0" y="118" width="320" height="42" fill="#1e1a2b"/>'+
   [[78,'50 km/h','#6ccdb6'],[232,'100 km/h','#e371cb']].map(function(v){var x=v[0];return '<path d="M'+(x-40)+' 110 v-16 q4 -8 14 -10 l10 -12 h32 l12 12 q12 2 12 10 v16 z" fill="'+v[2]+'" fill-opacity=".8"/><circle cx="'+(x-22)+'" cy="112" r="8" fill="#161320" stroke="#aaa3bf" stroke-width="2"/><circle cx="'+(x+20)+'" cy="112" r="8" fill="#161320" stroke="#aaa3bf" stroke-width="2"/>'+T(x,60,v[1],v[2],14,1)}).join('')+
   T(78,146,'1 000 kg','#f2eff9',11)+T(232,146,'1 000 kg','#f2eff9',11)+T(160,30,'énergie × 2 ?','#f27b60',14,1)+'</svg>'
 }; })(),
   doors: [
-{id:'pc-3ac-vitesse-moyenne',title:'La vitesse moyenne',ar:'السرعة المتوسطة',ill:'car',
+{bet:{"q": "La vitesse moyenne du car est :", "qAr": "السرعة المتوسطة للحافلة:", "o": [["120 km/h", "120 km/h"], ["80 km/h", "80 km/h"]], "cap": "240 km ÷ 3 h = 80 km/h, même s’il n’a jamais roulé à 80.", "capAr": "240 km ÷ 3 h = 80 km/h، حتى لو لم يسر بها أبدا."},id:'pc-3ac-vitesse-moyenne',title:'La vitesse moyenne',ar:'السرعة المتوسطة',ill:'car',
  hook:'Un car va de Casablanca à Marrakech : 240 km en 3 heures. Par moments, le compteur affiche 120 km/h, et 0 aux arrêts. Alors, à quelle vitesse a-t-il roulé ?',
  hookAr:'حافلة تذهب من الدار البيضاء إلى مراكش: 240 km في 3 ساعات. أحيانا يشير العداد إلى 120 km/h، وإلى 0 في التوقفات. إذن، بأي سرعة سارت؟',
  frags:[
@@ -55,7 +55,7 @@ window.BAB_CHAPTER = {
  revealAr:'السرعة المتوسطة = 240 km ÷ 3 h = 80 km/h. ربما لم تسر الحافلة أبدا بـ 80 km/h بالضبط: إنها السرعة الثابتة التي تقطع نفس المسافة في نفس المدة. الـ 120 km/h تعوّض التوقفات.',
  cliff:'Une lampe pend au plafond, au bout d’un fil. La Terre l’attire vers le bas, et pourtant elle ne tombe pas. Qui la retient, et avec quelle force ?',
  cliffAr:'مصباح معلق في السقف بخيط. الأرض تجذبه نحو الأسفل، ومع ذلك لا يسقط. من يمسكه، وبأي قوة؟'},
-{id:'pc-3ac-equilibre-deux-forces',title:'Équilibre sous deux forces',ar:'توازن جسم خاضع لقوتين',ill:'lampe',
+{bet:{"q": "La lampe reste immobile parce que :", "qAr": "يبقى المصباح ساكنا لأن:", "o": [["la Terre ne l’attire plus", "الأرض لم تعد تجذبه"], ["le fil la retient avec la même force", "الخيط يمسكه بنفس القوة"]], "cap": "Tension et poids : même droite, sens opposés, même intensité.", "capAr": "التوتر والوزن: نفس المستقيم، منحيان متعاكسان، نفس الشدة."},id:'pc-3ac-equilibre-deux-forces',title:'Équilibre sous deux forces',ar:'توازن جسم خاضع لقوتين',ill:'lampe',
  key:{q:'240 km en 3 h : la vitesse moyenne est :',o:['80 km/h','120 km/h','720 km/h'],a:0,h:'v = d ÷ t.'},
  hook:'Une lampe pend au plafond, au bout d’un fil. La Terre l’attire vers le bas, et pourtant elle reste immobile. Qui la retient ? Et si son poids est de 6 N, avec quelle force ?',
  hookAr:'مصباح معلق في السقف بخيط. الأرض تجذبه نحو الأسفل، ومع ذلك يبقى ساكنا. من يمسكه؟ وإذا كان وزنه 6 N، فبأي قوة؟',
@@ -72,7 +72,7 @@ window.BAB_CHAPTER = {
  revealAr:'الخيط هو الذي يمسك المصباح. توتره له نفس خط تأثير الوزن (الخط الرأسي)، ومنحى معاكس (نحو الأعلى)، ونفس الشدة: 6 N. القوتان تتعادلان، فيبقى المصباح في توازن.',
  cliff:'Un sac de semoule porte « 25 kg ». Accroché à un dynamomètre, il affiche 245 N. Le vendeur a-t-il triché ?',
  cliffAr:'كيس سميد مكتوب عليه «25 kg». عند تعليقه في دينامومتر يشير إلى 245 N. هل غش البائع؟'},
-{id:'pc-3ac-poids-masse',title:'La masse et le poids',ar:'الكتلة والوزن',ill:'sac',
+{bet:{"q": "25 kg et 245 N :", "qAr": "25 kg و 245 N:", "o": [["le vendeur a triché", "البائع غش"], ["ce sont deux grandeurs différentes", "مقداران مختلفان"]], "cap": "Masse 25 kg, poids P = m × g = 245 N.", "capAr": "الكتلة 25 kg، والوزن P = m × g = 245 N."},id:'pc-3ac-poids-masse',title:'La masse et le poids',ar:'الكتلة والوزن',ill:'sac',
  key:{q:'Une lampe de 6 N est immobile. La tension du fil vaut :',o:['0 N','6 N','12 N'],a:1,h:'À l’équilibre, même intensité que le poids.'},
  hook:'Un sac de semoule porte l’étiquette « 25 kg ». Accroché à un dynamomètre, il affiche 245 N. Deux nombres différents pour le même sac : le vendeur a-t-il triché ?',
  hookAr:'كيس سميد مكتوب عليه «25 kg». عند تعليقه في دينامومتر يشير إلى 245 N. عددان مختلفان لنفس الكيس: هل غش البائع؟',

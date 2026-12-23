@@ -23,17 +23,17 @@ window.BAB_CHAPTER = {
   [[90,'A'],[230,'B']].map(function(f){return '<rect x="'+(f[0]-14)+'" y="104" width="28" height="30" rx="4" fill="#9b92dc"/><path d="M'+(f[0]-6)+' 104 q6 -18 12 0" fill="none" stroke="#6ccdb6" stroke-width="3"/>'+T(f[0],150,f[1],'#f2eff9',13,1)}).join('')+
   P(160,62,'#ffcf5c')+P(160,96,'#ffcf5c')+P(160,30,'#ffcf5c')+
   '<line x1="90" y1="104" x2="160" y2="62" stroke="#aaa3bf" stroke-dasharray="3 4"/><line x1="230" y1="104" x2="160" y2="62" stroke="#aaa3bf" stroke-dasharray="3 4"/>'+
-  T(250,40,'même distance ?','#f27b60',13,1)+'</svg>',
+  '<g class="scn-pre a-pulse">'+T(250,40,'même distance ?','#f27b60',13,1)+'</g>'+'<g class="scn-rev">'+T(250,40,'toute la médiatrice','#ffcf5c',11,1)+'</g>'+'</svg>',
  villages:'<svg class="illu" '+W+'>'+
   '<polygon points="60,128 250,120 150,26" fill="#6ccdb6" fill-opacity=".12" stroke="#6ccdb6" stroke-width="2"/>'+
   [[60,128,'A',-14,4],[250,120,'B',14,4],[150,26,'C',0,-8]].map(function(v){return '<rect x="'+(v[0]-8)+'" y="'+(v[1]-8)+'" width="16" height="14" fill="#9b92dc"/><polygon points="'+(v[0]-10)+','+(v[1]-8)+' '+v[0]+','+(v[1]-17)+' '+(v[0]+10)+','+(v[1]-8)+'" fill="#e371cb"/>'+T(v[0]+v[3],v[1]+v[4]+14,v[2],'#f2eff9',13,1)}).join('')+
-  T(154,92,'?','#ffcf5c',26,1)+T(278,40,'un seul puits','#f27b60',12,1)+'</svg>',
+  '<g class="scn-pre a-pulse">'+T(154,92,'?','#ffcf5c',26,1)+'</g>'+T(278,40,'un seul puits','#f27b60',12,1)+'<g class="scn-rev">'+T(154,92,'O','#ffcf5c',14,1)+T(278,58,'OA = OB = OC','#ffcf5c',10,1)+'</g>'+'</svg>',
  maisons:'<svg class="illu" '+W+'>'+
   '<circle cx="160" cy="98" r="76" fill="none" stroke="#aaa3bf" stroke-width="1.5" stroke-dasharray="4 5"/>'+
   '<polygon points="84,98 236,98 128,29" fill="#ffcf5c" fill-opacity=".12" stroke="#ffcf5c" stroke-width="2"/>'+
   '<path d="M123 37 L131 41 L136 34" fill="none" stroke="#f2eff9" stroke-width="1.5"/>'+
-  T(160,116,'10 km','#f2eff9',13,1)+T(244,24,'? km de chaque maison','#f27b60',12,1)+
-  P(84,98,'#9b92dc')+P(236,98,'#9b92dc')+P(128,29,'#9b92dc')+'</svg>',
+  T(160,116,'10 km','#f2eff9',13,1)+'<g class="scn-pre a-pulse">'+T(244,24,'? km de chaque maison','#f27b60',12,1)+'</g>'+
+  P(84,98,'#9b92dc')+P(236,98,'#9b92dc')+P(128,29,'#9b92dc')+'<g class="scn-rev">'+T(244,24,'5 km : milieu de l’hypoténuse','#ffcf5c',10,1)+'</g>'+'</svg>',
  planche:'<svg class="illu" '+W+'><rect x="0" y="136" width="320" height="24" fill="#1e1a2b"/>'+
   '<rect x="200" y="58" width="104" height="78" rx="4" fill="#9b92dc" fill-opacity=".55"/>'+
   '<line x1="40" y1="136" x2="200" y2="62" stroke="#ffcf5c" stroke-width="7" stroke-linecap="round"/>'+
@@ -41,7 +41,7 @@ window.BAB_CHAPTER = {
   '<line x1="40" y1="142" x2="200" y2="142" stroke="#aaa3bf" stroke-width="1.5"/>'+T(112,82,'2,5 m','#f2eff9',13,1)+T(120,156,'2 m au sol','#f2eff9',12,1)+T(250,30,'sans rapporteur','#f27b60',12,1)+'</svg>'
 }; })(),
   doors: [
-{id:'maths-2ac-symetrie-axiale-3d',title:'La symétrie axiale',ar:'التماثل المحوري',ill:'fontaines',
+{bet:{"q": "Combien de places pour le banc ?", "qAr": "كم مكانا للمقعد؟", "o": [["une seule", "مكان واحد"], ["une infinité, sur une droite", "ما لا نهاية، على مستقيم"]], "cap": "Tous les points de la médiatrice de [AB] conviennent.", "capAr": "كل نقط واسط [AB] مناسبة."},id:'maths-2ac-symetrie-axiale-3d',title:'La symétrie axiale',ar:'التماثل المحوري',ill:'fontaines',
  hook:'Deux fontaines A et B sont dans une place. On veut poser un banc exactement à la même distance des deux. Y a-t-il une seule place possible, ou plusieurs ?',
  hookAr:'نافورتان A و B في ساحة. نريد وضع كرسي على نفس المسافة تماما من النافورتين. هل هناك مكان واحد ممكن، أم أماكن كثيرة؟',
  frags:[
@@ -57,7 +57,7 @@ window.BAB_CHAPTER = {
  revealAr:'ليس هناك مكان واحد: كل نقط واسط القطعة [AB] تبعد بنفس المسافة عن A و B. هذا الواسط هو محور التماثل الذي يبادل A و B. يمكن وضع الكرسي في أي مكان على هذا المستقيم.',
  cliff:'Trois villages A, B et C veulent creuser un seul puits, à la même distance des trois. Où le creuser ? Et cette place existe-t-elle toujours ?',
  cliffAr:'ثلاثة دواوير A و B و C تريد حفر بئر واحدة، على نفس المسافة من الثلاثة. أين نحفرها؟ وهل هذا المكان موجود دائما؟'},
-{id:'maths-2ac-droites-remarquables',title:'Les droites remarquables',ar:'المستقيمات الهامة في مثلث',ill:'villages',
+{bet:{"q": "Le puits doit être :", "qAr": "يجب أن تكون البئر:", "o": [["au milieu de [AB]", "في منتصف [AB]"], ["là où se coupent les médiatrices", "حيث تتقاطع الواسطات"]], "cap": "Point O : OA = OB = OC, centre du cercle circonscrit.", "capAr": "النقطة O: OA = OB = OC، مركز الدائرة المحيطة."},id:'maths-2ac-droites-remarquables',title:'Les droites remarquables',ar:'المستقيمات الهامة في مثلث',ill:'villages',
  key:{q:'A est à 3,5 cm de l’axe. La distance AA′ est :',o:['3,5 cm','7 cm','1,75 cm'],a:1,h:'A′ est à 3,5 cm de l’autre côté.'},
  hook:'Trois villages A, B et C veulent creuser un seul puits, à la même distance des trois villages. Où faut-il le creuser ? Cette place existe-t-elle toujours ?',
  hookAr:'ثلاثة دواوير A و B و C تريد حفر بئر واحدة، على نفس المسافة من الدواوير الثلاثة. أين يجب حفرها؟ وهل هذا المكان موجود دائما؟',
@@ -75,7 +75,7 @@ window.BAB_CHAPTER = {
  revealAr:'البئر في النقطة O حيث تتقاطع الواسطات: OA = OB = OC. بواسطين نجدها، والواسط الثالث يمر أيضا من O. النقطة O هي مركز الدائرة التي تمر من الدواوير الثلاثة. المكان موجود دائما، لكن إذا كانت إحدى زوايا المثلث منفرجة فهو خارج المثلث.',
  cliff:'Cette fois, les trois maisons forment un triangle rectangle, et le grand côté mesure 10 km. Où tombe le puits ? À quelle distance de chaque maison ?',
  cliffAr:'هذه المرة تكوّن المنازل الثلاثة مثلثا قائم الزاوية، والضلع الأطول طوله 10 km. أين تقع البئر؟ وعلى أي مسافة من كل منزل؟'},
-{id:'maths-2ac-triangle-rectangle-cercle',title:'Triangle rectangle et cercle',ar:'المثلث القائم الزاوية والدائرة',ill:'maisons',
+{bet:{"q": "Le puits est à combien de chaque maison ?", "qAr": "على أي بعد البئر من كل منزل؟", "o": [["10 km", "10 km"], ["5 km", "5 km"]], "cap": "Milieu de l’hypoténuse : 10 ÷ 2 = 5 km.", "capAr": "منتصف الوتر: 10 ÷ 2 = 5 km."},id:'maths-2ac-triangle-rectangle-cercle',title:'Triangle rectangle et cercle',ar:'المثلث القائم الزاوية والدائرة',ill:'maisons',
  key:{q:'Le point à égale distance des trois sommets est l’intersection des :',o:['hauteurs','médiatrices','médianes'],a:1,h:'Pense au puits des trois villages.'},
  hook:'Trois maisons forment un triangle rectangle. Le grand côté, l’hypoténuse, mesure 10 km. On veut un puits à la même distance des trois maisons. Où tombe-t-il ? Et à combien de kilomètres de chaque maison ?',
  hookAr:'ثلاثة منازل تكوّن مثلثا قائم الزاوية. الضلع الأطول، أي الوتر، طوله 10 km. نريد بئرا على نفس المسافة من المنازل الثلاثة. أين تقع؟ وكم كيلومترا تبعد عن كل منزل؟',

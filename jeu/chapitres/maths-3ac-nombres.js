@@ -20,23 +20,23 @@ window.BAB_CHAPTER = {
  carre101:'<svg class="illu" '+W+'>'+
   '<rect x="60" y="24" width="100" height="100" fill="#9b92dc" fill-opacity=".5" stroke="#9b92dc" stroke-width="2"/>'+T(110,80,'100²','#f2eff9',16,1)+
   '<rect x="160" y="24" width="10" height="100" fill="#6ccdb6" fill-opacity=".6"/><rect x="60" y="124" width="100" height="10" fill="#6ccdb6" fill-opacity=".6"/><rect x="160" y="124" width="10" height="10" fill="#ffcf5c"/>'+
-  T(110,150,'100','#f2eff9',11,1)+T(166,150,'1','#f2eff9',11,1)+T(250,60,'101² = ?','#f27b60',18,1)+T(250,86,'de tête, en 5 s','#aaa3bf',12)+'</svg>',
+  T(110,150,'100','#f2eff9',11,1)+T(166,150,'1','#f2eff9',11,1)+'<g class="scn-pre a-pulse">'+T(250,60,'101² = ?','#f27b60',18,1)+'</g>'+T(250,86,'de tête, en 5 s','#aaa3bf',12)+'<g class="scn-rev">'+T(250,60,'10 000 + 200 + 1','#ffcf5c',12,1)+'</g>'+'</svg>',
  terrasse:'<svg class="illu" '+W+'>'+
   '<rect x="100" y="16" width="110" height="110" fill="#e371cb" fill-opacity=".18" stroke="#e371cb" stroke-width="2"/>'+
   [0,1,2,3,4].map(function(i){return '<line x1="'+(100+i*22)+'" y1="16" x2="'+(100+i*22)+'" y2="126" stroke="#e371cb" stroke-opacity=".35"/><line x1="100" y1="'+(16+i*22)+'" x2="210" y2="'+(16+i*22)+'" stroke="#e371cb" stroke-opacity=".35"/>'}).join('')+
-  T(155,76,'50 m²','#f2eff9',18,1)+T(155,146,'côté = ?','#f27b60',13,1)+T(268,60,'« 7 m »','#ffcf5c',14,1)+T(268,80,'dit le carreleur','#aaa3bf',11)+'</svg>',
+  T(155,76,'50 m²','#f2eff9',18,1)+'<g class="scn-pre a-pulse">'+T(155,146,'côté = ?','#f27b60',13,1)+'</g>'+T(268,60,'« 7 m »','#ffcf5c',14,1)+T(268,80,'dit le carreleur','#aaa3bf',11)+'<g class="scn-rev">'+T(155,146,'5√2 ≈ 7,07 m','#ffcf5c',12,1)+T(268,104,'7² = 49, pas 50','#f27b60',10,1)+'</g>'+'</svg>',
  balance:'<svg class="illu" '+W+'><rect x="0" y="140" width="320" height="20" fill="#1e1a2b"/><polygon points="160,56 146,140 174,140" fill="#2f2942"/>'+
   '<line x1="66" y1="56" x2="254" y2="56" stroke="#f2eff9" stroke-width="4" stroke-linecap="round"/>'+
   '<line x1="80" y1="56" x2="80" y2="90" stroke="#aaa3bf"/><line x1="240" y1="56" x2="240" y2="90" stroke="#aaa3bf"/>'+
   '<rect x="52" y="90" width="56" height="6" rx="3" fill="#9b92dc"/><rect x="212" y="90" width="56" height="6" rx="3" fill="#9b92dc"/>'+
-  T(80,82,'5√2','#ffcf5c',18,1)+T(240,82,'7','#6ccdb6',20,1)+T(160,30,'sans calculatrice : lequel est plus grand ?','#f27b60',12,1)+'</svg>',
+  T(80,82,'5√2','#ffcf5c',18,1)+T(240,82,'7','#6ccdb6',20,1)+'<g class="scn-pre">'+T(160,30,'sans calculatrice : lequel est plus grand ?','#f27b60',12,1)+'</g>'+'<g class="scn-rev">'+T(160,30,'50 > 49 : 5√2 > 7','#ffcf5c',12,1)+'</g>'+'</svg>',
  prix:'<svg class="illu" '+W+'>'+
   '<line x1="40" y1="130" x2="290" y2="130" stroke="#aaa3bf" stroke-width="1.5"/><line x1="40" y1="130" x2="40" y2="16" stroke="#aaa3bf" stroke-width="1.5"/>'+
   [[10,1200],[25,3000],[50,6000]].map(function(p){var x=40+p[0]*4.6,y=130-p[1]/60;return '<circle cx="'+x+'" cy="'+y+'" r="5" fill="#ffcf5c"/>'+T(x,y-10,p[1]+' DH','#f2eff9',10,1)}).join('')+
   T(270,148,'m²','#aaa3bf',11)+T(160,24,'120 DH le m²','#6ccdb6',13,1)+T(240,90,'prix = f(aire) ?','#f27b60',13,1)+'</svg>'
 }; })(),
   doors: [
-{id:'maths-3ac-identites-remarquables',title:'Les identités remarquables',ar:'المتطابقات الهامة',ill:'carre101',
+{bet:{"q": "Pour calculer 101² de tête, ton ami :", "qAr": "لحساب 101² ذهنيا، صديقك:", "o": [["l’a appris par cœur", "حفظه"], ["utilise (100 + 1)²", "يستعمل (100 + 1)²"]], "cap": "(100 + 1)² = 10 000 + 200 + 1 = 10 201.", "capAr": "(100 + 1)² = 10 000 + 200 + 1 = 10 201."},id:'maths-3ac-identites-remarquables',title:'Les identités remarquables',ar:'المتطابقات الهامة',ill:'carre101',
  hook:'Ton ami calcule 101 × 101 de tête en cinq secondes, sans poser l’opération. Il dit : 10 201. Est-ce un hasard ? Quel est son truc ?',
  hookAr:'صديقك يحسب 101 × 101 ذهنيا في خمس ثوان، دون وضع العملية. يقول: 10 201. هل هي صدفة؟ ما هي حيلته؟',
  frags:[
@@ -52,7 +52,7 @@ window.BAB_CHAPTER = {
  revealAr:'حيلته: 101 = 100 + 1، إذن 101² = (100 + 1)² = 100² + 2 × 100 × 1 + 1² = 10 000 + 200 + 1 = 10 201. في الرسم: المربع الكبير، والشريطان، والمربع الصغير.',
  cliff:'Une terrasse carrée a une aire de 50 m². Le carreleur dit : « son côté fait 7 m ». A-t-il raison ?',
  cliffAr:'شرفة مربعة مساحتها 50 m². يقول البلاط: «ضلعها 7 m». هل هو محق؟'},
-{id:'maths-3ac-racine-carree',title:'La racine carrée',ar:'الجذر المربع',ill:'terrasse',
+{bet:{"q": "Le côté de la terrasse de 50 m² :", "qAr": "ضلع السطح ذي 50 m²:", "o": [["fait exactement 7 m", "7 m بالضبط"], ["fait un peu plus de 7 m", "أكبر قليلا من 7 m"]], "cap": "√50 = 5√2 ≈ 7,07 m, car 7² = 49.", "capAr": "√50 = 5√2 ≈ 7,07 m، لأن 7² = 49."},id:'maths-3ac-racine-carree',title:'La racine carrée',ar:'الجذر المربع',ill:'terrasse',
  key:{q:'101² est égal à :',o:['10 201','1 021','10 001'],a:0,h:'(100 + 1)² = 10 000 + 200 + 1.'},
  hook:'Une terrasse carrée a une aire de 50 m². Le carreleur dit : « son côté fait 7 m ». A-t-il raison ? Sinon, quelle est la longueur exacte du côté ?',
  hookAr:'شرفة مربعة مساحتها 50 m². يقول البلاط: «ضلعها 7 m». هل هو محق؟ وإلا، فما الطول المضبوط للضلع؟',
@@ -69,7 +69,7 @@ window.BAB_CHAPTER = {
  revealAr:'الضلع المضبوط هو √50 = √(25 × 2) = 5√2 m، أي حوالي 7,07 m. البلاط ليس محقا تماما: 7² = 49 وليس 50. ينقصه 1 m² من البلاط.',
  cliff:'Sans calculatrice, qui est le plus grand : 5√2 ou 7 ?',
  cliffAr:'دون آلة حاسبة، أيهما أكبر: 5√2 أم 7؟'},
-{id:'maths-3ac-ordre',title:'Ordre et opérations',ar:'الترتيب والعمليات',ill:'balance',
+{bet:{"q": "Le plus grand est :", "qAr": "الأكبر هو:", "o": [["5√2", "5√2"], ["7", "7"]], "cap": "On compare les carrés : 50 > 49, donc 5√2 > 7.", "capAr": "نقارن المربعات: 50 > 49، إذن 5√2 > 7."},id:'maths-3ac-ordre',title:'Ordre et opérations',ar:'الترتيب والعمليات',ill:'balance',
  key:{q:'La racine carrée de 144 est :',o:['12','72','14'],a:0,h:'12 × 12 = 144.'},
  hook:'Sans calculatrice, qui est le plus grand : 5√2 ou 7 ? Les deux sont proches. Comment le prouver, et pas seulement le deviner ?',
  hookAr:'دون آلة حاسبة، أيهما أكبر: 5√2 أم 7؟ العددان متقاربان. كيف نبرهن على ذلك، لا أن نخمّن فقط؟',

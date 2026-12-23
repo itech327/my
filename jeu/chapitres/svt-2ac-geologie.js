@@ -19,23 +19,23 @@ window.BAB_CHAPTER = {
  fossile:'<svg class="illu" '+W+'>'+
   '<path d="M0 140 L70 70 L110 96 L170 30 L230 88 L270 62 L320 120 L320 160 L0 160 z" fill="#2f2942"/><path d="M150 50 L170 30 L190 50 z" fill="#f2eff9" fill-opacity=".8"/>'+
   '<g transform="translate(170 62)"><path d="M-12 8 q12 -24 24 0 z" fill="#ffcf5c"/><path d="M-6 6 l4 -12 M0 6 v-14 M6 6 l-4 -12" stroke="#2f2942" stroke-width="1.5"/></g>'+
-  T(230,24,'2000 m d’altitude','#f2eff9',12,1)+T(170,100,'coquillage marin','#ffcf5c',11,1)+T(60,152,'comment est-il monté ?','#f27b60',11,1)+'</svg>',
+  T(230,24,'2000 m d’altitude','#f2eff9',12,1)+T(170,100,'coquillage marin','#ffcf5c',11,1)+'<g class="scn-pre a-pulse">'+T(60,152,'comment est-il monté ?','#f27b60',11,1)+'</g>'+'<g class="scn-rev">'+T(92,152,'plaques qui se rapprochent','#ffcf5c',10,1)+'</g>'+'</svg>',
  seisme:'<svg class="illu" '+W+'>'+
   '<rect x="0" y="40" width="320" height="120" fill="#2f2942"/><rect x="0" y="40" width="320" height="6" fill="#6ccdb6" fill-opacity=".6"/>'+
   [24,44,64].map(function(r){return '<circle cx="110" cy="120" r="'+r+'" fill="none" stroke="#ffcf5c" stroke-width="2" stroke-opacity="'+(1-r/90)+'"/>'}).join('')+
   '<circle cx="110" cy="120" r="6" fill="#f27b60"/>'+T(110,150,'foyer','#f27b60',11,1)+'<line x1="110" y1="46" x2="110" y2="112" stroke="#f27b60" stroke-dasharray="3 4"/>'+T(110,34,'épicentre','#f27b60',11,1)+
-  '<rect x="238" y="22" width="18" height="18" fill="#aaa3bf"/><rect x="262" y="16" width="22" height="24" fill="#aaa3bf"/>'+T(262,12,'à ~70 km','#f2eff9',11,1)+'</svg>',
+  '<rect x="238" y="22" width="18" height="18" fill="#aaa3bf"/><rect x="262" y="16" width="22" height="24" fill="#aaa3bf"/>'+T(262,12,'à ~70 km','#f2eff9',11,1)+'<g class="scn-pre a-pulse">'+T(250,72,'d’où vient-il ?','#f27b60',11,1)+'</g>'+'<g class="scn-rev">'+T(250,72,'rupture au foyer','#ffcf5c',11,1)+'</g>'+'</svg>',
  plis:'<svg class="illu" '+W+'>'+
   [0,1,2,3].map(function(k){return '<path d="M10 '+(60+k*18)+' q35 -30 70 0 t70 0" fill="none" stroke="'+['#ffcf5c','#9b92dc','#6ccdb6','#f27b60'][k]+'" stroke-width="12" stroke-opacity=".7"/>'}).join('')+
   [0,1,2,3].map(function(k){var c=['#ffcf5c','#9b92dc','#6ccdb6','#f27b60'][k];return '<rect x="180" y="'+(40+k*18)+'" width="54" height="12" fill="'+c+'" fill-opacity=".7"/><rect x="240" y="'+(58+k*18)+'" width="64" height="12" fill="'+c+'" fill-opacity=".7"/>'}).join('')+
-  '<line x1="242" y1="30" x2="232" y2="132" stroke="#f2eff9" stroke-width="2.5"/>'+T(80,148,'des vagues ?','#f2eff9',12,1)+T(242,148,'coupées net ?','#f2eff9',12,1)+'</svg>',
+  '<line x1="242" y1="30" x2="232" y2="132" stroke="#f2eff9" stroke-width="2.5"/>'+'<g class="scn-pre a-pulse">'+T(80,148,'des vagues ?','#f2eff9',12,1)+'</g>'+'<g class="scn-pre">'+T(242,148,'coupées net ?','#f2eff9',12,1)+'</g>'+'<g class="scn-rev">'+T(80,148,'plis : souples','#ffcf5c',11,1)+T(242,148,'failles : cassantes','#ffcf5c',11,1)+'</g>'+'</svg>',
  montagnes:'<svg class="illu" '+W+'><rect x="0" y="130" width="320" height="30" fill="#1e1a2b"/>'+
   '<path d="M10 130 L50 70 L80 100 L110 56 L150 130 z" fill="#2f2942"/><path d="M104 62 l6 -8 l6 8 z" fill="#f27b60"/><path d="M110 50 q-4 -10 2 -18 q4 8 -2 18" fill="#f27b60" fill-opacity=".8"/>'+
   '<path d="M170 130 L210 60 L240 90 L270 40 L310 130 z" fill="#2f2942"/><path d="M262 52 L270 40 L278 52 z" fill="#f2eff9" fill-opacity=".85"/>'+
   T(80,148,'Andes : volcans','#f2eff9',12,1)+T(240,148,'Himalaya : presque pas','#f2eff9',12,1)+T(160,24,'pourquoi ?','#f27b60',14,1)+'</svg>'
 }; })(),
   doors: [
-{id:'svt-2ac-tectonique',title:'Les plaques bougent',ar:'الصفائح تتحرك',ill:'fossile',
+{bet:{"q": "Les fossiles marins sont en haut de l’Atlas parce que :", "qAr": "الأحافير البحرية في أعلى الأطلس لأن:", "o": [["la mer montait jusque-là", "البحر كان يصل إلى هناك"], ["les roches du fond de la mer ont été soulevées", "صخور قاع البحر رُفعت"]], "cap": "Le rapprochement des plaques a soulevé les roches marines.", "capAr": "تقارب الصفائح رفع الصخور البحرية."},id:'svt-2ac-tectonique',title:'Les plaques bougent',ar:'الصفائح تتحرك',ill:'fossile',
  hook:'En haut de l’Atlas, à plus de 2000 m d’altitude, on trouve des fossiles d’animaux marins. Comment des coquillages sont-ils arrivés si haut ?',
  hookAr:'في أعالي الأطلس، على ارتفاع يفوق 2000 m، نجد أحافير حيوانات بحرية. كيف وصلت هذه الأصداف إلى هذا العلو؟',
  frags:[
@@ -51,7 +51,7 @@ window.BAB_CHAPTER = {
  revealAr:'تكونت هذه الصخور في قاع بحر. الصفيحتان الإفريقية والأوراسية تقتربان ببطء. وعبر ملايين السنين طوى هذا الاقتراب الطبقات ورفعها حتى تكوّن الأطلس بأحافيره البحرية.',
  cliff:'Si les plaques bougent sans cesse, pourquoi le sol tremble-t-il d’un coup, comme à Al Haouz en septembre 2023 ?',
  cliffAr:'إذا كانت الصفائح تتحرك باستمرار، فلماذا تهتز الأرض فجأة، كما في الحوز في شتنبر 2023؟'},
-{id:'svt-2ac-seismes',title:'Les séismes',ar:'الزلازل',ill:'seisme',
+{bet:{"q": "Un séisme commence quand :", "qAr": "يبدأ الزلزال حين:", "o": [["la surface du sol bouge", "يتحرك سطح الأرض"], ["une roche casse en profondeur", "تنكسر صخرة في العمق"]], "cap": "Rupture au foyer, en profondeur ; l’épicentre est juste au-dessus.", "capAr": "انكسار في البؤرة في العمق؛ والمركز السطحي فوقها مباشرة."},id:'svt-2ac-seismes',title:'Les séismes',ar:'الزلازل',ill:'seisme',
  key:{q:'Quand deux plaques se rapprochent, c’est une :',o:['divergence','convergence','érosion'],a:1,h:'C’est ce qui a soulevé l’Atlas.'},
  hook:'Une nuit de septembre 2023, à plusieurs kilomètres sous la région d’Al Haouz, une roche casse. Le sol tremble jusqu’à Marrakech, à environ 70 km. Comment une cassure si profonde secoue-t-elle des villes si loin ?',
  hookAr:'في ليلة من شتنبر 2023، على عمق كيلومترات تحت منطقة الحوز، انكسرت صخرة. اهتزت الأرض حتى مراكش على بعد حوالي 70 km. كيف يهز انكسار عميق مدنا بعيدة إلى هذا الحد؟',
@@ -68,7 +68,7 @@ window.BAB_CHAPTER = {
  revealAr:'حركة الصفائح تراكم إجهادات في الصخور حتى تنكسر في البؤرة. تنطلق الطاقة المحررة على شكل موجات زلزالية في كل الاتجاهات. في بضع ثوان تصل إلى السطح وتهز الأرض بعيدا عن المركز السطحي. ويسجلها جهاز قياس الزلازل.',
  cliff:'Dans les gorges du Haut Atlas, les couches de roche dessinent des vagues, ou sont coupées net. Quelles forces les ont déformées ?',
  cliffAr:'في مضايق الأطلس الكبير، ترسم طبقات الصخور أمواجا، أو تبدو مقطوعة فجأة. ما القوى التي شوّهتها؟'},
-{id:'svt-2ac-deformations',title:'Les plis et les failles',ar:'الطيات والصدوع',ill:'plis',
+{bet:{"q": "Plis et failles viennent :", "qAr": "الطيات والصدوع ناتجة عن:", "o": [["de deux forces différentes", "قوتين مختلفتين"], ["de la même compression", "نفس الانضغاط"]], "cap": "Même compression : les roches souples se plissent, les cassantes se brisent.", "capAr": "نفس الانضغاط: الصخور اللينة تنطوي، والهشة تنكسر."},id:'svt-2ac-deformations',title:'Les plis et les failles',ar:'الطيات والصدوع',ill:'plis',
  key:{q:'Le point de la surface situé au-dessus du foyer s’appelle :',o:['l’épicentre','le sismographe','la faille'],a:0,h:'« Épi » veut dire « au-dessus ».'},
  hook:'Dans les gorges du Haut Atlas, certaines couches de roche dessinent des vagues. D’autres sont coupées net et décalées. Quelles forces ont pu tordre ou casser la pierre ?',
  hookAr:'في مضايق الأطلس الكبير، بعض طبقات الصخور ترسم أمواجا، وأخرى مقطوعة فجأة ومزاحة. ما القوى التي استطاعت أن تلوي الحجر أو تكسره؟',
