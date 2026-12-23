@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; https://static.cloudflareinsights.com https://challenges.cloudflare.com &#x27;sha256-RDVbDMfSnZu7qHrT5j0pdWTr83/+sSYi3Nc0UylM+H0=&#x27; &#x27;sha256-2drwP5n7vrspkuSd5ug0wv4/sZoBaKlAGUkWtL4iQfg=&#x27; &#x27;sha256-HJ1CdSjN+GzWFsJRmC5YQoOl5bUeYH8rINceCfN1iKI=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://relay.taalim.men https://cloudflareinsights.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; https://static.cloudflareinsights.com https://challenges.cloudflare.com &#x27;sha256-RDVbDMfSnZu7qHrT5j0pdWTr83/+sSYi3Nc0UylM+H0=&#x27; &#x27;sha256-MG5zLy7wiJLCsx6ztDhq3SkoD/yKD/GfhD+5GZdkt5M=&#x27; &#x27;sha256-HJ1CdSjN+GzWFsJRmC5YQoOl5bUeYH8rINceCfN1iKI=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://relay.taalim.men https://cloudflareinsights.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Complémentaires, supplémentaires, opposés · Les angles du triangle · Maths 1AC | المتتامة والمتكاملة والمتقابلة بالرأس</title><!--seo:tache--><meta name="description" content="مهمة صريحة في الرياضيات (1AC): المتتامة والمتكاملة والمتقابلة بالرأس، من درس «زوايا المثلث». Tâche explicite de maths 1AC : complémentaires, supplémentaires, opposés (Les angles du triangle). Gratuit, avec aide pas à pas."><link rel="canonical" href="https://taalim.men/taches/maths-1ac-angles-t3"><!--/seo:tache-->
 <link rel="stylesheet" href="../fonts/fonts.css">
@@ -886,7 +886,7 @@ document.getElementById('foot').textContent = TASK.meta.footer;
 #mtr.full{background:#14603f}#mtr.pop{animation:hk-pop .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes hk-pop{40%{transform:scale(1.18)}}
 @media (prefers-reduced-motion:reduce){#hk *,#mtr,#mtr *{animation:none!important;transition:none!important}}
-#mtr[hidden]{display:none}
+#mtr[hidden],#mtr.cache{display:none}
 #hk .rings circle{fill:none;stroke:#8a5a33;stroke-width:7}#hk .run{stroke:#9b92dc;stroke-width:3;stroke-dasharray:8 7;fill:none;animation:hk-run 1s linear infinite}@keyframes hk-run{to{stroke-dashoffset:-30}}
 .pas-on [data-pas][hidden]{display:none!important}
 #pasbar{position:fixed;left:0;right:0;bottom:0;z-index:61;display:flex;align-items:center;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
@@ -973,6 +973,8 @@ window.score = (id, ok, code, assisted) => { const first = !(id in S.first); bas
   if (good() >= 3) announce();
   meter.classList.remove('pop'); void meter.offsetWidth; if (ok && !assisted) meter.classList.add('pop'); };
 paint();
+// la barre de progression s'efface quand les choix de l'estimation sont à l'écran, pour ne pas les couvrir
+new IntersectionObserver(es => meter.classList.toggle('cache', es[es.length - 1].isIntersecting)).observe(box.querySelector('.opts'));
 // session : proposée quand l'élève arrive à « Je me prépare »
 if (served) {
   const target = $('#s-prep'); let asked = hadSkip;
