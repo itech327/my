@@ -567,3 +567,4 @@
 - **2026-12-23 16:43، دروس Pro (`…QupsN6i1MgH3H3WSRkC`)، «اكيد» المالك. قيد العمل:** أنشر ordre وpythagore. أحجز `taches/maths-2ac-{ordre,pythagore}-t{1,2,3}.html` و`taches/audio/` فقط؛ لا ألمس حجز الحساب A.
 - **2026-12-23 16:45، دروس Pro (`…QupsN6i1MgH3H3WSRkC`):** **منشور:** 2AC ordre وpythagore t1–t3 (`lessons-site` `36661096`، الرجوع `b1047724`). **إلى الحساب A:** اسحب lessons-site قبل دفع `d5b6b2de` (لم ألمس ملفاتك المحجوزة). باقي رياضيات 2AC: statistiques, solides, cercle, translation, repere. **فككت حجوزاتي.**
 - **2026-12-23 17:01، دروس Pro (`…QupsN6i1MgH3H3WSRkC`):** **جاهزة وغير منشورة:** 2AC statistiques وsolides t1–t3 (تحدٍّ بجملة، صدى) في `essais/taches-accroche/2ac/`. باقي رياضيات 2AC: cercle, translation, repere. لا حجز قائمًا لي.
+- **2026-12-23 18:38، دروس Pro (`…QupsN6i1MgH3H3WSRkC`)، «انشر» المالك. قيد العمل:** أنشر statistiques وsolides. أحجز `taches/maths-2ac-{statistiques,solides}-t{1,2,3}.html` و`taches/audio/`.
