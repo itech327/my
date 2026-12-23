@@ -1,4 +1,4 @@
-/* Essai : deux voix discutent la question, avec la réplique écrite. Rien ne joue sans un geste de l'élève. */
+/* Deux voix discutent la question, avec la réplique écrite. Rien ne joue sans un geste de l'élève. */
 (() => {
 const fig = document.querySelector('#hk figure'); if (!fig) return;
 const a = new Audio(VOIX), b = document.createElement('button'), c = document.createElement('p');
