@@ -31,6 +31,7 @@
     },
 
     ouverture: {
+      audio: '../audio/1ac-melanges.mp3', cues: [2.79, 6.33],   // récit en darija (Sada, voix akram), écouté et validé par le propriétaire
       vb: '0 0 360 210', label: 'Une eau boueuse',
       hud: [['a', 'aspect'], ['t', 'type'], ['q', 'la rendre limpide ?']],
       draw: function (svg) {

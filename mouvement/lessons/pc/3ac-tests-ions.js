@@ -38,6 +38,7 @@
     },
 
     ouverture: {
+      audio: '../audio/3ac-tests-ions.mp3', cues: [2.91, 6.86],   // récit en darija (Sada, voix akram), écouté et validé par le propriétaire
       vb: '0 0 360 220', label: 'Trois flacons sans étiquette',
       hud: [['f', 'flacons'], ['i', 'indice'], ['q', 'quels ions ?']],
       draw: function (svg) {

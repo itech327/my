@@ -32,6 +32,7 @@
     },
 
     ouverture: {
+      audio: '../audio/3ac-reactions-air.mp3', cues: [4.24, 8.57],   // récit en darija (Sada, voix akram), écouté et validé par le propriétaire
       vb: '0 0 360 230', label: 'Balcon en fer et fenêtre en aluminium',
       hud: [['f', 'fer'], ['a', 'aluminium'], ['q', 'pourquoi ?']],
       draw: function (svg) {

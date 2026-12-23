@@ -34,6 +34,7 @@
     },
 
     ouverture: {
+      audio: '../audio/2ac-combustions.mp3', cues: [2.54, 6.41],   // récit en darija (Sada, voix akram), écouté et validé par le propriétaire
       vb: '0 0 360 220', label: 'Un chauffe-eau dans une salle de bain',
       hud: [['l', 'lieu'], ['a', 'air'], ['q', 'danger ?']],
       draw: function (svg) {

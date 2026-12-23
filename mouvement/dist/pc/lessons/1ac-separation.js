@@ -32,6 +32,7 @@
     },
 
     ouverture: {
+      audio: '../audio/1ac-separation.mp3', cues: [3.02, 7.2],   // récit en darija (Sada, voix akram), écouté et validé par le propriétaire
       vb: '0 0 360 210', label: 'Le sel de la mer',
       hud: [['m', 'eau de mer'], ['f', 'après filtre'], ['q', 'le sel ?']],
       draw: function (svg) {
