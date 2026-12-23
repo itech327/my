@@ -19,24 +19,24 @@ window.BAB_CHAPTER = {
  eclipse:'<svg class="illu" '+W+'>'+
   '<circle cx="40" cy="80" r="34" fill="#ffcf5c"/><circle cx="168" cy="80" r="8" fill="#aaa3bf"/><circle cx="292" cy="80" r="22" fill="#4c7bf2" fill-opacity=".8"/>'+
   '<path d="M40 46 L292 74 M40 114 L292 86" stroke="#ffcf5c" stroke-width="1" stroke-opacity=".5"/><path d="M168 72 L282 78 L282 82 L168 88 z" fill="#161320" fill-opacity=".8"/>'+
-  T(40,134,'Soleil','#f2eff9',11,1)+T(168,104,'Lune','#f2eff9',11,1)+T(292,120,'Terre','#f2eff9',11,1)+T(160,26,'400 fois plus petite… et le cache ?','#f27b60',12,1)+'</svg>',
+  T(40,134,'Soleil','#f2eff9',11,1)+T(168,104,'Lune','#f2eff9',11,1)+T(292,120,'Terre','#f2eff9',11,1)+'<g class="scn-pre a-pulse">'+T(160,26,'400 fois plus petite… et le cache ?','#f27b60',12,1)+'</g>'+'<g class="scn-rev">'+T(160,26,'400 fois plus petite, 400 fois plus près','#ffcf5c',10,1)+'</g>'+'</svg>',
  loupe:'<svg class="illu" '+W+'>'+
   [40,62,84,106,128].map(function(y){return '<line x1="10" y1="'+y+'" x2="130" y2="'+y+'" stroke="#ffcf5c" stroke-width="2"/><line x1="140" y1="'+y+'" x2="226" y2="84" stroke="#ffcf5c" stroke-width="2"/>'}).join('')+
   '<ellipse cx="136" cy="84" rx="10" ry="56" fill="#9bd0ff" fill-opacity=".45" stroke="#9bd0ff" stroke-width="2"/>'+
   '<rect x="226" y="40" width="6" height="96" fill="#f2eff9" fill-opacity=".8"/><circle cx="226" cy="84" r="6" fill="#f27b60"/>'+
-  T(226,30,'feuille','#f2eff9',11,1)+T(226,150,'un point brûlant ?','#f27b60',12,1)+T(60,150,'Soleil','#aaa3bf',11)+'</svg>',
+  T(226,30,'feuille','#f2eff9',11,1)+'<g class="scn-pre a-pulse">'+T(226,150,'un point brûlant ?','#f27b60',12,1)+'</g>'+T(60,150,'Soleil','#aaa3bf',11)+'<g class="scn-rev">'+T(226,150,'foyer : lentille convergente','#ffcf5c',10,1)+'</g>'+'</svg>',
  oeil:'<svg class="illu" '+W+'>'+
   '<ellipse cx="200" cy="80" rx="70" ry="52" fill="#f2eff9" fill-opacity=".12" stroke="#f2eff9" stroke-width="2"/><ellipse cx="140" cy="80" rx="8" ry="22" fill="#9bd0ff" fill-opacity=".6"/>'+
   '<path d="M262 40 q16 40 0 80" fill="none" stroke="#f27b60" stroke-width="4"/>'+
   '<path d="M20 60 L140 66 L230 80 M20 100 L140 94 L230 80" fill="none" stroke="#ffcf5c" stroke-width="2"/><circle cx="230" cy="80" r="4" fill="#ffcf5c"/>'+
-  T(252,140,'rétine','#f27b60',11,1)+T(230,64,'image ici ?','#ffcf5c',11,1)+T(60,40,'tableau, au loin','#f2eff9',11,1)+T(140,124,'cristallin','#9bd0ff',11)+'</svg>',
+  T(252,140,'rétine','#f27b60',11,1)+'<g class="scn-pre a-pulse">'+T(230,64,'image ici ?','#ffcf5c',11,1)+'</g>'+T(60,40,'tableau, au loin','#f2eff9',11,1)+T(140,124,'cristallin','#9bd0ff',11)+'<g class="scn-rev">'+T(206,64,'devant la rétine','#f27b60',10,1)+'</g>'+'</svg>',
  prise:'<svg class="illu" '+W+'>'+
   '<rect x="34" y="40" width="80" height="80" rx="16" fill="#2f2942"/><circle cx="60" cy="80" r="7" fill="#161320"/><circle cx="88" cy="80" r="7" fill="#161320"/>'+T(74,136,'220 V · 50 Hz','#f2eff9',12,1)+
   '<path d="M140 80 '+(function(){var d='';for(var i=0;i<=60;i++){var x=140+i*2.6,y=80-34*Math.sin(i/60*Math.PI*6);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' '}return d})()+'" fill="none" stroke="#6ccdb6" stroke-width="2.5"/>'+
   '<line x1="140" y1="80" x2="300" y2="80" stroke="#aaa3bf" stroke-width="1"/>'+T(220,30,'change de sens 100 fois par seconde','#f2eff9',11,1)+T(220,140,'et la lampe ne clignote pas ?','#f27b60',12,1)+'</svg>'
 }; })(),
   doors: [
-{id:'pc-2ac-ombre-penombre-3d',title:'Ombre, pénombre et éclipses',ar:'الظل وشبه الظل والكسوفات',ill:'eclipse',
+{bet:{"q": "La Lune cache le Soleil parce que :", "qAr": "يحجب القمر الشمس لأن:", "o": [["elle est plus grande qu’on croit", "أكبر مما نظن"], ["elle est environ 400 fois plus près", "أقرب بحوالي 400 مرة"]], "cap": "400 fois plus petite et 400 fois plus près : même taille vue de la Terre.", "capAr": "أصغر بـ 400 مرة وأقرب بـ 400 مرة: نفس الحجم من الأرض."},id:'pc-2ac-ombre-penombre-3d',title:'Ombre, pénombre et éclipses',ar:'الظل وشبه الظل والكسوفات',ill:'eclipse',
  hook:'Lors d’une éclipse totale de Soleil, la Lune, environ 400 fois plus petite que le Soleil, arrive à le cacher entièrement. Comment est-ce possible ?',
  hookAr:'أثناء كسوف كلي للشمس، يستطيع القمر، وهو أصغر من الشمس بحوالي 400 مرة، أن يحجبها كليا. كيف يمكن ذلك؟',
  frags:[
@@ -52,7 +52,7 @@ window.BAB_CHAPTER = {
  revealAr:'الضوء ينتشر في خط مستقيم. الشمس أعرض من القمر بحوالي 400 مرة، لكنها أبعد منه أيضا بحوالي 400 مرة: من الأرض يبدو القرصان بنفس الحجم. وحين يصطفان يحجب القمر الأشعة ويقع ظله على الأرض.',
  cliff:'Avec une loupe, on concentre la lumière du Soleil en un point si brillant qu’il peut chauffer une feuille. Que se passe-t-il en ce point ?',
  cliffAr:'بواسطة مكبرة نركز ضوء الشمس في نقطة لامعة إلى حد أنها تُسخّن ورقة. ماذا يحدث في هذه النقطة؟'},
-{id:'pc-2ac-lentilles',title:'Les lentilles minces',ar:'العدسات الرقيقة',ill:'loupe',
+{bet:{"q": "La loupe qui brûle la feuille a des bords :", "qAr": "العدسة التي تحرق الورقة حافتاها:", "o": [["minces", "رقيقتان"], ["épais", "سميكتان"]], "cap": "Bords minces : convergente, elle concentre les rayons au foyer.", "capAr": "حافتان رقيقتان: مجمعة، تجمع الأشعة في البؤرة."},id:'pc-2ac-lentilles',title:'Les lentilles minces',ar:'العدسات الرقيقة',ill:'loupe',
  key:{q:'Dans un milieu transparent et homogène, la lumière se propage :',o:['en zigzag','en ligne droite','en cercle'],a:1,h:'C’est ce qui explique l’ombre et l’éclipse.'},
  hook:'Une loupe concentre la lumière du Soleil en un point si brillant qu’il chauffe une feuille. Un autre verre, lui, étale la lumière au lieu de la concentrer. Qu’est-ce qui les distingue ?',
  hookAr:'مكبرة تركز ضوء الشمس في نقطة لامعة تُسخّن ورقة. وزجاج آخر ينشر الضوء بدل أن يركزه. ما الذي يميز بينهما؟',
@@ -71,7 +71,7 @@ window.BAB_CHAPTER = {
  revealAr:'المكبرة عدسة مُجمِّعة: حافتاها رقيقتان. تحرف الأشعة المتوازية نحو نقطة واحدة هي البؤرة الصورة. يتركز فيها كل الضوء فتسخن الورقة. المسافة بين المركز والبؤرة هي المسافة البؤرية. تنبيه: لا تنظر أبدا إلى الشمس، ولو عبر مكبرة.',
  cliff:'Depuis le fond de la classe, Samir voit flou le tableau. Son œil contient une lentille. Quelles lunettes lui faut-il ?',
  cliffAr:'من آخر القسم يرى سمير السبورة ضبابية. عينه تحتوي على عدسة. أي نظارات يحتاج؟'},
-{id:'pc-2ac-loupe-oeil',title:'La loupe et l’œil',ar:'المكبرة والعين',ill:'oeil',
+{bet:{"q": "Samir voit flou au loin parce que l’image se forme :", "qAr": "يرى سمير البعيد غير واضح لأن الصورة تتكون:", "o": [["sur la rétine", "على الشبكية"], ["devant la rétine", "أمام الشبكية"]], "cap": "Œil trop convergent (myope) : une lentille divergente corrige.", "capAr": "عين مجمعة أكثر (حسر): عدسة مفرقة تصحح."},id:'pc-2ac-loupe-oeil',title:'La loupe et l’œil',ar:'المكبرة والعين',ill:'oeil',
  key:{q:'Après une loupe, les rayons parallèles se rejoignent :',o:['au foyer','au centre de la loupe','nulle part'],a:0,h:'C’est là que la feuille chauffait.'},
  hook:'Depuis le fond de la classe, Samir voit flou le tableau, mais il lit très bien son cahier. Son œil fonctionne comme une lentille. Que se passe-t-il, et quelles lunettes lui rendront une image nette ?',
  hookAr:'من آخر القسم يرى سمير السبورة ضبابية، لكنه يقرأ دفتره جيدا. عينه تعمل مثل عدسة. ماذا يحدث؟ وأي نظارات ستعيد له صورة واضحة؟',

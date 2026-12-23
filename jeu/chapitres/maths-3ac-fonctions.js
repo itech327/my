@@ -20,23 +20,23 @@ window.BAB_CHAPTER = {
   [[70,3],[160,6],[250,1.5]].map(function(p){var n=p[1]===1.5?2:p[1]===3?3:5,s='';for(var k=0;k<n;k++)s+='<circle cx="'+(p[0]-((n-1)*7)+k*14)+'" cy="92" r="8" fill="#ffcf5c" fill-opacity=".9"/>';
    return s+T(p[0],66,String(p[1]).replace('.',',')+' kg','#f2eff9',12,1)}).join('')+
   T(70,48,'18 DH','#6ccdb6',13,1)+T(160,48,'36 DH','#6ccdb6',13,1)+T(250,48,'9 DH','#6ccdb6',13,1)+
-  T(160,150,'sans calculatrice ?')+'</svg>',
+  '<g class="scn-pre a-pulse">'+T(160,150,'sans calculatrice ?')+'</g>'+'<g class="scn-rev">'+T(160,150,'f(x) = 6x : prix d’un kilo 6 DH','#ffcf5c',11,1)+'</g>'+'</svg>',
  taxi:'<svg class="illu" '+W+'><rect x="0" y="122" width="320" height="38" fill="#1e1a2b"/>'+
   '<g transform="translate(36 0)"><path d="M0 108 q2 -16 18 -18 l14 -14 h40 l16 14 q16 2 18 18 v8 h-106 z" fill="#ffcf5c" fill-opacity=".85"/><rect x="40" y="62" width="26" height="10" rx="2" fill="#f27b60"/>'+
   '<circle cx="24" cy="116" r="9" fill="#161320" stroke="#aaa3bf" stroke-width="2"/><circle cx="84" cy="116" r="9" fill="#161320" stroke="#aaa3bf" stroke-width="2"/></g>'+
-  '<rect x="184" y="40" width="108" height="64" rx="8" fill="#2f2942"/>'+T(238,62,'2 km → 13 DH','#f2eff9',12,1)+T(238,82,'4 km → 21 DH','#f2eff9',12,1)+T(238,98,'pas 26 ?','#f27b60',11,1)+
-  T(160,150,'5 DH à la montée, puis 4 DH par km')+'</svg>',
+  '<rect x="184" y="40" width="108" height="64" rx="8" fill="#2f2942"/>'+T(238,62,'2 km → 13 DH','#f2eff9',12,1)+T(238,82,'4 km → 21 DH','#f2eff9',12,1)+'<g class="scn-pre a-pulse">'+T(238,98,'pas 26 ?','#f27b60',11,1)+'</g>'+
+  T(160,150,'5 DH à la montée, puis 4 DH par km')+'<g class="scn-rev">'+T(238,98,'f(x) = 4x + 5','#ffcf5c',11,1)+'</g>'+'</svg>',
  droites:'<svg class="illu" '+W+'><rect x="0" y="0" width="320" height="160" fill="none"/>'+
   '<line x1="40" y1="140" x2="300" y2="140" stroke="#aaa3bf" stroke-width="1.5"/><line x1="40" y1="140" x2="40" y2="14" stroke="#aaa3bf" stroke-width="1.5"/>'+
   '<line x1="40" y1="118" x2="290" y2="22" stroke="#ffcf5c" stroke-width="3"/><line x1="40" y1="98" x2="290" y2="34" stroke="#6ccdb6" stroke-width="3"/>'+
-  T(276,18,'A','#ffcf5c',13,1)+T(296,48,'B','#6ccdb6',13,1)+'<circle cx="180" cy="62" r="7" fill="none" stroke="#f27b60" stroke-width="2.5"/>'+T(180,46,'?','#f27b60',18,1)+
-  T(170,156,'km')+T(24,20,'DH')+'</svg>',
+  T(276,18,'A','#ffcf5c',13,1)+T(296,48,'B','#6ccdb6',13,1)+'<circle cx="180" cy="62" r="7" fill="none" stroke="#f27b60" stroke-width="2.5"/>'+'<g class="scn-pre a-pulse">'+T(180,46,'?','#f27b60',18,1)+'</g>'+
+  T(170,156,'km')+T(24,20,'DH')+'<g class="scn-rev">'+T(180,46,'(6 ; 29)','#ffcf5c',12,1)+'</g>'+'</svg>',
  cinema:'<svg class="illu" '+W+'><rect x="0" y="130" width="320" height="30" fill="#1e1a2b"/>'+
   [[34,'#9b92dc','adulte'],[76,'#9b92dc','adulte'],[118,'#9b92dc','adulte'],[176,'#6ccdb6','enfant'],[218,'#6ccdb6','enfant']].map(function(t){return '<g transform="translate('+t[0]+' 46) rotate(-6)"><rect width="36" height="56" rx="5" fill="'+t[1]+'" fill-opacity=".85"/><circle cx="18" cy="0" r="5" fill="#161320"/>'+'<text x="18" y="34" text-anchor="middle" fill="#161320" font-size="9" font-weight="700" font-family="Figtree">'+t[2]+'</text></g>'}).join('')+
   T(278,74,'= 130 DH','#f2eff9',14,1)+T(160,124,'et 2 adultes + 4 enfants = 140 DH','#f2eff9',12)+T(160,152,'prix de chaque ticket ?','#f27b60',12,1)+'</svg>'
 }; })(),
   doors: [
-{id:'maths-3ac-fonction-lineaire',title:'La fonction linéaire',ar:'الدالة الخطية',ill:'souk',
+{bet:{"q": "Le prix des oranges :", "qAr": "ثمن البرتقال:", "o": [["est proportionnel à la masse", "يتناسب مع الكتلة"], ["n’est pas proportionnel", "لا يتناسب"]], "cap": "f(x) = 6x : masse doublée, prix doublé.", "capAr": "f(x) = 6x: الكتلة مضاعفة، الثمن مضاعف."},id:'maths-3ac-fonction-lineaire',title:'La fonction linéaire',ar:'الدالة الخطية',ill:'souk',
  hook:'Au souk, 3 kg d’oranges coûtent 18 DH. Le vendeur annonce aussitôt : 6 kg, 36 DH ; 1,5 kg, 9 DH. Sans calculatrice. Quel est son secret ?',
  hookAr:'في السوق، 3 kg من البرتقال بـ 18 DH. يقول البائع فورا: 6 kg بـ 36 DH، و 1,5 kg بـ 9 DH، دون آلة حاسبة. ما سره؟',
  frags:[
@@ -52,7 +52,7 @@ window.BAB_CHAPTER = {
  revealAr:'الثمن هو f(x) = 6x: دالة خطية معاملها 6، أي ثمن الكيلوغرام (18 ÷ 3). إذا تضاعفت الكتلة تضاعف الثمن، و f(0) = 0 فمستقيمها يمر من أصل المعلم.',
  cliff:'Un taxi : 5 DH à la montée, puis 4 DH par km. 2 km, 13 DH ; 4 km, 21 DH et non 26. Pourquoi le double de kilomètres ne double-t-il plus le prix ?',
  cliffAr:'طاكسي: 5 DH عند الركوب، ثم 4 DH لكل km. مسافة 2 km بـ 13 DH، و 4 km بـ 21 DH وليس 26. لماذا لم يعد ضعف المسافة يضاعف الثمن؟'},
-{id:'maths-3ac-fonction-affine',title:'La fonction affine',ar:'الدالة التآلفية',ill:'taxi',
+{bet:{"q": "4 km coûtent 21 DH et non 26, parce que :", "qAr": "4 km تكلف 21 DH لا 26، لأن:", "o": [["le compteur se trompe", "العداد مخطئ"], ["les 5 DH de départ ne se doublent pas", "الـ 5 DH الأولى لا تتضاعف"]], "cap": "f(x) = 4x + 5 : une fonction affine.", "capAr": "f(x) = 4x + 5: دالة تآلفية."},id:'maths-3ac-fonction-affine',title:'La fonction affine',ar:'الدالة التآلفية',ill:'taxi',
  key:{q:'Une fonction linéaire s’écrit :',o:['f(x) = a × x + b','f(x) = a × x','f(x) = x + a'],a:1,h:'Pas de nombre ajouté : le prix des oranges était 6 × masse.'},
  hook:'Au compteur du taxi : 5 DH dès la montée, puis 4 DH par kilomètre. 2 km coûtent 13 DH, mais 4 km coûtent 21 DH, pas 26. Où est passée la proportionnalité ?',
  hookAr:'في عداد الطاكسي: 5 DH منذ الركوب، ثم 4 DH لكل كيلومتر. 2 km بـ 13 DH، لكن 4 km بـ 21 DH وليس 26. أين ذهبت التناسبية؟',
@@ -69,7 +69,7 @@ window.BAB_CHAPTER = {
  revealAr:'الثمن هو f(x) = 4x + 5: دالة تآلفية، a = 4 (ثمن الكيلومتر) و b = 5 (ثمن الركوب). الـ 5 DH لا تتضاعف: 2 × 13 = 26 بينما f(4) = 21. و a = (21 − 13) ÷ (4 − 2) = 4.',
  cliff:'Deux taxis : A prend 5 DH + 4 DH/km, B prend 11 DH + 3 DH/km. À partir de combien de kilomètres B devient-il le moins cher ?',
  cliffAr:'طاكسيان: A يأخذ 5 DH + 4 DH لكل km، و B يأخذ 11 DH + 3 DH لكل km. ابتداء من كم كيلومترا يصبح B أرخص؟'},
-{id:'maths-3ac-systemes',title:'Les systèmes de deux équations',ar:'نظمة معادلتين',ill:'droites',
+{bet:{"q": "Les deux taxis coûtent pareil à :", "qAr": "تتساوى السيارتان عند:", "o": [["3 km", "3 km"], ["6 km", "6 km"], ["jamais", "أبدا"]], "cap": "4x + 5 = 3x + 11 : x = 6, 29 DH.", "capAr": "4x + 5 = 3x + 11: x = 6، 29 DH."},id:'maths-3ac-systemes',title:'Les systèmes de deux équations',ar:'نظمة معادلتين',ill:'droites',
  key:{q:'Pour f(x) = 4x + 5, le nombre 5 est :',o:['le coefficient','l’ordonnée à l’origine','le prix d’un km'],a:1,h:'C’est f(0) : le prix avant le premier kilomètre.'},
  hook:'Taxi A : 5 DH + 4 DH par km. Taxi B : 11 DH + 3 DH par km. Pour un court trajet A gagne, pour un long trajet B gagne. À quelle distance coûtent-ils exactement pareil ?',
  hookAr:'الطاكسي A: 5 DH + 4 DH لكل km. الطاكسي B: 11 DH + 3 DH لكل km. في مسافة قصيرة A أرخص، وفي مسافة طويلة B أرخص. في أي مسافة يتساوى الثمنان بالضبط؟',
