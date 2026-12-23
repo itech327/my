@@ -23,20 +23,20 @@ window.BAB_CHAPTER = {
       return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="3"/><polygon points="'+b[0]+','+b[1]+' '+h(.4)+' '+h(-.4)+'" fill="'+c+'"/>'};
     var A=P(4,5),B=P(12,11),M=P(8,8),C=P(2,3),C2=P(10,9);
     return {
- cour:'<svg class="illu" '+W+'>'+ax+'<line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+B[0]+'" y2="'+B[1]+'" stroke="#ffcf5c" stroke-width="2.5" stroke-dasharray="6 4"/>'+
+ cour:'<svg class="illu" '+W+'>'+ax+'<line class="a-flow" x1="'+A[0]+'" y1="'+A[1]+'" x2="'+B[0]+'" y2="'+B[1]+'" stroke="#ffcf5c" stroke-width="2.5"/>'+
   '<line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+B[0]+'" y2="'+A[1]+'" stroke="#6ccdb6" stroke-width="1.5"/><line x1="'+B[0]+'" y1="'+A[1]+'" x2="'+B[0]+'" y2="'+B[1]+'" stroke="#6ccdb6" stroke-width="1.5"/>'+
-  dot(A,'#ffcf5c','A',-12,4)+dot(B,'#f27b60','B',12,4)+'<circle cx="'+M[0]+'" cy="'+M[1]+'" r="5" fill="none" stroke="#f2eff9" stroke-width="2"/>'+T(M[0]-14,M[1]-8,'?','#f2eff9',15,1)+
-  T(290,132,'1 unité = 1 m')+'</svg>',
- translation:'<svg class="illu" '+W+'>'+ax+'<line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+C[0]+'" y2="'+C[1]+'" stroke="#aaa3bf" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="'+B[0]+'" y1="'+B[1]+'" x2="'+C2[0]+'" y2="'+C2[1]+'" stroke="#aaa3bf" stroke-width="1.5" stroke-dasharray="4 3"/>'+arrow(A,B,'#ffcf5c')+arrow(C,C2,'#6ccdb6')+dot(A,'#ffcf5c','A',-12,4)+dot(B,'#ffcf5c','B',12,4)+dot(C,'#6ccdb6','C',-12,4)+
-  '<circle cx="'+C2[0]+'" cy="'+C2[1]+'" r="5" fill="none" stroke="#6ccdb6" stroke-width="2"/>'+T(C2[0]+14,C2[1]+4,'C′ ?','#6ccdb6',13,1)+T(200,156,'même déplacement','#aaa3bf',11)+'</svg>',
+  dot(A,'#ffcf5c','A',-12,4)+dot(B,'#f27b60','B',12,4)+'<circle cx="'+M[0]+'" cy="'+M[1]+'" r="5" fill="none" stroke="#f2eff9" stroke-width="2"/>'+'<g class="scn-pre a-pulse">'+T(M[0]-14,M[1]-8,'?','#f2eff9',15,1)+'</g>'+
+  T(290,132,'1 unité = 1 m')+'<g class="scn-rev">'+T(M[0]-22,M[1]-10,'M(8 ; 8)','#f2eff9',11,1)+T(268,66,'AB = 10 m','#ffcf5c',13,1)+'</g>'+'</svg>',
+ translation:'<svg class="illu" '+W+'>'+ax+'<line class="a-flow" x1="'+A[0]+'" y1="'+A[1]+'" x2="'+C[0]+'" y2="'+C[1]+'" stroke="#aaa3bf" stroke-width="1.5"/><line x1="'+B[0]+'" y1="'+B[1]+'" x2="'+C2[0]+'" y2="'+C2[1]+'" stroke="#aaa3bf" stroke-width="1.5" stroke-dasharray="4 3"/>'+arrow(A,B,'#ffcf5c')+arrow(C,C2,'#6ccdb6')+dot(A,'#ffcf5c','A',-12,4)+dot(B,'#ffcf5c','B',12,4)+dot(C,'#6ccdb6','C',-12,4)+
+  '<circle cx="'+C2[0]+'" cy="'+C2[1]+'" r="5" fill="none" stroke="#6ccdb6" stroke-width="2"/>'+'<g class="scn-pre a-pulse">'+T(C2[0]+14,C2[1]+4,'C′ ?','#6ccdb6',13,1)+'</g>'+T(200,156,'même déplacement','#aaa3bf',11)+'<g class="scn-rev">'+T(270,112,'C′(10 ; 9)','#6ccdb6',12,1)+'</g>'+'</svg>',
  droite:'<svg class="illu" '+W+'>'+ax+'<line x1="'+P(0,2)[0]+'" y1="'+P(0,2)[1]+'" x2="'+P(14,12.5)[0]+'" y2="'+P(14,12.5)[1]+'" stroke="#ffcf5c" stroke-width="3"/>'+
-  dot(A,'#ffcf5c','A',-12,4)+dot(B,'#ffcf5c','B',12,4)+'<circle cx="30" cy="'+P(0,2)[1]+'" r="5" fill="#6ccdb6"/>'+T(60,P(0,2)[1]+14,'b = ?','#6ccdb6',12,1)+T(236,70,'a = ?','#f27b60',14,1)+'</svg>',
+  dot(A,'#ffcf5c','A',-12,4)+dot(B,'#ffcf5c','B',12,4)+'<circle cx="30" cy="'+P(0,2)[1]+'" r="5" fill="#6ccdb6"/>'+'<g class="scn-pre">'+T(60,P(0,2)[1]+14,'b = ?','#6ccdb6',12,1)+'</g>'+'<g class="scn-pre a-pulse">'+T(236,70,'a = ?','#f27b60',14,1)+'</g>'+'<g class="scn-rev">'+T(236,70,'y = 0,75x + 2','#ffcf5c',13,1)+T(60,P(0,2)[1]+14,'b = 2','#6ccdb6',12,1)+'</g>'+'</svg>',
  drones:'<svg class="illu" '+W+'>'+ax+'<line x1="'+P(0,2)[0]+'" y1="'+P(0,2)[1]+'" x2="'+P(14,12.5)[0]+'" y2="'+P(14,12.5)[1]+'" stroke="#ffcf5c" stroke-width="3"/>'+
   '<line x1="'+P(0,6)[0]+'" y1="'+P(0,6)[1]+'" x2="'+P(14,9.5)[0]+'" y2="'+P(14,9.5)[1]+'" stroke="#6ccdb6" stroke-width="3"/>'+
   '<circle cx="'+M[0]+'" cy="'+M[1]+'" r="8" fill="none" stroke="#f27b60" stroke-width="2.5"/>'+T(M[0],M[1]-16,'?','#f27b60',18,1)+T(250,34,'drone 1','#ffcf5c',12,1)+T(250,84,'drone 2','#6ccdb6',12,1)+'</svg>'
 }; })(),
   doors: [
-{id:'maths-3ac-repere',title:'Le repère : milieu et distance',ar:'المعلم: المنتصف والمسافة',ill:'cour',
+{bet:{"q": "Du drone au ballon, la distance est :", "qAr": "بين الطائرة والكرة المسافة:", "o": [["14 m (8 + 6)", "14 m (8 + 6)"], ["10 m", "10 m"]], "cap": "AB² = 8² + 6² = 100 : AB = 10 m, milieu M(8 ; 8).", "capAr": "AB² = 8² + 6² = 100: AB = 10 m، والمنتصف M(8 ; 8)."},id:'maths-3ac-repere',title:'Le repère : milieu et distance',ar:'المعلم: المنتصف والمسافة',ill:'cour',
  hook:'Dans la cour du lycée, Sara fait décoller son drone au point A(4 ; 5). Le ballon est au point B(12 ; 11). Une unité du repère vaut 1 m. Quelle distance sépare le drone du ballon ? Et où est le milieu de [AB] ?',
  hookAr:'في ساحة الثانوية، تُقلع سارة طائرتها المسيّرة من النقطة A(4 ; 5). والكرة في النقطة B(12 ; 11). وحدة المعلم تساوي 1 m. ما المسافة بين الطائرة والكرة؟ وأين منتصف [AB]؟',
  frags:[
@@ -52,7 +52,7 @@ window.BAB_CHAPTER = {
  revealAr:'AB² = 8² + 6² = 64 + 36 = 100، إذن AB = 10 m. ومنتصف [AB] هو M بإحداثيات ((4 + 12) ÷ 2 ; (5 + 11) ÷ 2) = (8 ; 8).',
  cliff:'Sara programme son drone pour aller de A à B d’un seul déplacement : comme si toute la cour glissait de 8 unités vers la droite et de 6 vers le haut. Comment décrire ce déplacement avec deux nombres ?',
  cliffAr:'تبرمج سارة طائرتها لتنتقل من A إلى B في حركة واحدة: كأن الساحة كلها انزلقت 8 وحدات نحو اليمين و6 نحو الأعلى. كيف نصف هذه الحركة بعددين؟'},
-{id:'maths-3ac-vecteurs-translation',title:'Vecteurs et translation',ar:'المتجهات والإزاحة',ill:'translation',
+{bet:{"q": "Par la même translation, C(2 ; 3) va en :", "qAr": "بنفس الإزاحة تذهب C(2 ; 3) إلى:", "o": [["(10 ; 9)", "(10 ; 9)"], ["(8 ; 6)", "(8 ; 6)"]], "cap": "On ajoute le vecteur (8 ; 6) : C′(10 ; 9).", "capAr": "نضيف المتجهة (8 ; 6): C′(10 ; 9)."},id:'maths-3ac-vecteurs-translation',title:'Vecteurs et translation',ar:'المتجهات والإزاحة',ill:'translation',
  key:{q:'Dans un repère orthonormé, la distance AB se calcule avec :',o:['le théorème de Pythagore','la somme des deux écarts','la moitié de la somme'],a:0,h:'AB² = écart horizontal² + écart vertical² : on a trouvé 10 m.'},
  hook:'Le drone doit aller de A à B d’un seul déplacement : 8 unités vers la droite, 6 vers le haut. Si toute la cour glisse de cette façon, où arrive le point C(2 ; 3) ? Deux nombres suffisent-ils pour décrire ce glissement ?',
  hookAr:'يجب أن تنتقل الطائرة من A إلى B في حركة واحدة: 8 وحدات نحو اليمين و6 نحو الأعلى. إذا انزلقت الساحة كلها بهذه الطريقة، أين تصل النقطة C(2 ; 3)؟ هل يكفي عددان لوصف هذا الانزلاق؟',
@@ -69,7 +69,7 @@ window.BAB_CHAPTER = {
  revealAr:'إحداثيات المتجه AB هي (12 − 4 ; 11 − 5) = (8 ; 6). والإزاحة ذات المتجه AB تحوّل C(2 ; 3) إلى C′(2 + 8 ; 3 + 6) = (10 ; 9). يكفي عددان: الفرق الأفقي والفرق العمودي.',
  cliff:'Le drone suit la ligne droite de A à B : chaque fois qu’il avance de 8 unités, il monte de 6. Une droite, c’est une fonction. Laquelle ? Quelle est l’équation de son trajet ?',
  cliffAr:'تتبع الطائرة الخط المستقيم من A إلى B: كلما تقدمت 8 وحدات صعدت 6. المستقيم دالة. أي دالة؟ ما معادلة مسارها؟'},
-{id:'maths-3ac-fonction-affine',title:'La fonction affine',ar:'الدالة التآلفية',ill:'droite',
+{bet:{"q": "Le coefficient a de la droite du drone vaut :", "qAr": "المعامل a لمستقيم الطائرة:", "o": [["8 ÷ 6", "8 ÷ 6"], ["6 ÷ 8 = 0,75", "6 ÷ 8 = 0,75"]], "cap": "Il monte de 6 quand il avance de 8 : a = 0,75, b = 2.", "capAr": "يصعد 6 حين يتقدم 8: a = 0,75، b = 2."},id:'maths-3ac-fonction-affine',title:'La fonction affine',ar:'الدالة التآلفية',ill:'droite',
  key:{q:'Pour A(4 ; 5) et B(12 ; 11), le vecteur AB est :',o:['(8 ; 6)','(16 ; 16)','(6 ; 8)'],a:0,h:'(12 − 4 ; 11 − 5) : abscisse d’abord, ordonnée ensuite.'},
  hook:'Le drone de Sara vole en ligne droite de A(4 ; 5) à B(12 ; 11). Chaque fois qu’il avance de 8 unités, il monte de 6. Quelle est l’équation de son trajet, sous la forme y = ax + b ?',
  hookAr:'تطير طائرة سارة في خط مستقيم من A(4 ; 5) إلى B(12 ; 11). كلما تقدمت 8 وحدات صعدت 6. ما معادلة مسارها على شكل y = ax + b؟',

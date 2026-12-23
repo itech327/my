@@ -23,18 +23,18 @@ window.BAB_CHAPTER = {
   T(70,138,'10 cm','#f2eff9',11,1)+T(132,76,'4 cm','#f2eff9',11,1)+T(30,94,'6','#f2eff9',11,1)+
   '<path d="M140 80 h22" stroke="#aaa3bf" stroke-width="2"/><path d="M162 75 l8 5 l-8 5 z" fill="#aaa3bf"/>'+
   [[200,56,40,24],[240,56,20,24],[260,56,40,24],[300,56,0,0],[180,56,20,24],[200,32,40,24],[200,80,40,24]].filter(function(r){return r[2]}).map(function(r){return '<rect x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" fill="#ffcf5c" fill-opacity=".25" stroke="#ffcf5c" stroke-width="1.5"/>'}).join('')+
-  T(240,128,'carton = ? cm²','#f27b60',13,1)+'</svg>',
+  '<g class="scn-pre a-pulse">'+T(240,128,'carton = ? cm²','#f27b60',13,1)+'</g>'+'<g class="scn-rev">'+T(240,128,'248 cm²','#ffcf5c',13,1)+'</g>'+'</svg>',
  cornet:'<svg class="illu" '+W+'><rect x="0" y="140" width="320" height="20" fill="#1e1a2b"/>'+
   '<path d="M60 40 L110 40 L85 130 Z" fill="#ffcf5c" fill-opacity=".8"/><ellipse cx="85" cy="40" rx="25" ry="7" fill="#f2eff9" fill-opacity=".8"/>'+
   '<rect x="200" y="40" width="50" height="90" fill="#6ccdb6" fill-opacity=".35" stroke="#6ccdb6" stroke-width="2"/><ellipse cx="225" cy="40" rx="25" ry="7" fill="none" stroke="#6ccdb6" stroke-width="2"/>'+
-  T(85,152,'cornet','#f2eff9',11,1)+T(225,152,'pot','#f2eff9',11,1)+T(155,74,'même base','#aaa3bf',11)+T(155,90,'même hauteur','#aaa3bf',11)+T(155,26,'combien de cornets ?','#f27b60',13,1)+'</svg>',
+  T(85,152,'cornet','#f2eff9',11,1)+T(225,152,'pot','#f2eff9',11,1)+T(155,74,'même base','#aaa3bf',11)+T(155,90,'même hauteur','#aaa3bf',11)+'<g class="scn-pre a-pulse">'+T(155,26,'combien de cornets ?','#f27b60',13,1)+'</g>'+'<g class="scn-rev">'+T(155,26,'3 cornets : V = B × h ÷ 3','#ffcf5c',11,1)+'</g>'+'</svg>',
  chapeau:'<svg class="illu" '+W+'>'+
   '<path d="M70 120 L100 30 L130 120 Z" fill="#e371cb" fill-opacity=".75"/><ellipse cx="100" cy="120" rx="30" ry="7" fill="#e371cb"/>'+
   [0,1,2].map(function(i){return '<circle cx="'+(90+i*10)+'" cy="'+(70+i*16)+'" r="3" fill="#ffcf5c"/>'}).join('')+
   '<path d="M150 80 h22" stroke="#aaa3bf" stroke-width="2"/><path d="M172 75 l8 5 l-8 5 z" fill="#aaa3bf"/>'+
   '<path d="M240 130 L240 26 A104 104 0 0 1 310 54 Z" fill="none" stroke="#aaa3bf" stroke-dasharray="4 4"/>'+
   '<path d="M240 130 L196 36 A104 104 0 0 1 300 46 Z" fill="#ffcf5c" fill-opacity=".3" stroke="#ffcf5c" stroke-width="2"/>'+
-  T(212,96,'13 cm','#f2eff9',11,1)+T(100,146,'rayon 5 cm','#f2eff9',11,1)+T(256,150,'quel morceau ?','#f27b60',13,1)+'</svg>',
+  T(212,96,'13 cm','#f2eff9',11,1)+T(100,146,'rayon 5 cm','#f2eff9',11,1)+'<g class="scn-pre a-pulse">'+T(256,150,'quel morceau ?','#f27b60',13,1)+'</g>'+'<g class="scn-rev">'+T(256,150,'secteur de 5/13','#ffcf5c',11,1)+'</g>'+'</svg>',
  hauteur:'<svg class="illu" '+W+'>'+
   '<path d="M110 130 L160 22 L210 130 Z" fill="#e371cb" fill-opacity=".35" stroke="#e371cb" stroke-width="2"/><ellipse cx="160" cy="130" rx="50" ry="10" fill="none" stroke="#e371cb" stroke-width="2"/>'+
   '<line x1="160" y1="22" x2="160" y2="130" stroke="#ffcf5c" stroke-width="2" stroke-dasharray="5 4"/><line x1="160" y1="130" x2="210" y2="130" stroke="#6ccdb6" stroke-width="2.5"/>'+
@@ -42,7 +42,7 @@ window.BAB_CHAPTER = {
   T(198,70,'13 cm','#f2eff9',12,1)+T(185,146,'5 cm','#6ccdb6',12,1)+T(138,80,'h = ?','#f27b60',14,1)+T(266,40,'l’an prochain','#aaa3bf',11)+'</svg>'
 }; })(),
   doors: [
-{id:'maths-2ac-patrons-3d',title:'Le patron du prisme',ar:'نشر الموشور',ill:'boite',
+{bet:{"q": "Le carton déplié de la boîte mesure :", "qAr": "كرتون العلبة المفتوح مساحته:", "o": [["240 cm² (10 × 6 × 4)", "240 cm² (10 × 6 × 4)"], ["248 cm²", "248 cm²"]], "cap": "6 rectangles : 2 × (60 + 40 + 24) = 248 cm². 240 est un volume.", "capAr": "6 مستطيلات: 2 × (60 + 40 + 24) = 248 cm². و 240 حجم."},id:'maths-2ac-patrons-3d',title:'Le patron du prisme',ar:'نشر الموشور',ill:'boite',
  hook:'On ouvre une boîte de jus de 10 cm sur 6 cm sur 4 cm et on la déplie à plat. Quelle forme a le carton étalé ? Et combien de cm² de carton a-t-il fallu, sans compter les rabats ?',
  hookAr:'نفتح علبة عصير أبعادها 10 cm و 6 cm و 4 cm ونبسطها. ما شكل الكرتون المبسوط؟ وكم cm² من الكرتون لزم، دون حساب الأجنحة؟',
  frags:[
@@ -58,7 +58,7 @@ window.BAB_CHAPTER = {
  revealAr:'الكرتون المبسوط هو نشر متوازي المستطيلات: 6 مستطيلات، كل اثنين متطابقان. المساحة = 2 × (10 × 6 + 10 × 4 + 6 × 4) = 2 × (60 + 40 + 24) = 248 cm². إذا طويناه يعود علبة.',
  cliff:'Un cornet de glace et un pot ont la même base et la même hauteur. Combien de cornets pleins faut-il pour remplir le pot ?',
  cliffAr:'قمع مثلجات وكأس لهما نفس القاعدة ونفس الارتفاع. كم قمعا مملوءا يلزم لملء الكأس؟'},
-{id:'maths-2ac-pyramides-cones',title:'Pyramides et cônes',ar:'الهرم والمخروط الدوراني',ill:'cornet',
+{bet:{"q": "Pour remplir le pot, il faut :", "qAr": "لملء الإناء يلزم:", "o": [["2 cornets", "2 قمعين"], ["3 cornets", "3 أقماع"]], "cap": "Volume du cône = un tiers du cylindre de même base et même hauteur.", "capAr": "حجم المخروط = ثلث الأسطوانة ذات نفس القاعدة والارتفاع."},id:'maths-2ac-pyramides-cones',title:'Pyramides et cônes',ar:'الهرم والمخروط الدوراني',ill:'cornet',
  key:{q:'Un cube d’arête 3 cm : l’aire de son patron est :',o:['54 cm²','27 cm²','9 cm²'],a:0,h:'6 faces de 9 cm².'},
  hook:'Un cornet de glace (un cône) et un pot (un cylindre) ont la même base et la même hauteur. On remplit le cornet de sable et on le verse dans le pot. Combien de cornets faut-il pour remplir le pot ?',
  hookAr:'قمع مثلجات (مخروط) وكأس (أسطوانة) لهما نفس القاعدة ونفس الارتفاع. نملأ القمع بالرمل ونفرغه في الكأس. كم قمعا يلزم لملء الكأس؟',
@@ -75,7 +75,7 @@ window.BAB_CHAPTER = {
  revealAr:'يلزم 3 أقماع. حجم المخروط (أو الهرم) هو ثلث حجم الأسطوانة (أو الموشور) التي لها نفس القاعدة ونفس الارتفاع: V = B × h ÷ 3.',
  cliff:'Pour fabriquer un chapeau d’anniversaire en forme de cône, on découpe un morceau de carton. Quelle forme a ce morceau ?',
  cliffAr:'لصنع قبعة عيد ميلاد على شكل مخروط، نقطع قطعة من الكرتون. ما شكل هذه القطعة؟'},
-{id:'maths-2ac-patrons-3d',title:'Le patron du cône',ar:'نشر المخروط',ill:'chapeau',
+{bet:{"q": "Pour un chapeau de rayon 5 cm, on découpe dans le carton de rayon 13 cm :", "qAr": "لقبعة شعاعها 5 cm نقطع من الكرتون ذي الشعاع 13 cm:", "o": [["un disque entier", "قرصا كاملا"], ["un secteur, une part du disque", "قطاعا، جزءا من القرص"]], "cap": "L’arc doit faire 2 × π × 5 ≈ 31,4 cm : 5/13 du grand cercle.", "capAr": "يجب أن يكون القوس 2 × π × 5 ≈ 31,4 cm: أي 5/13 من الدائرة الكبيرة."},id:'maths-2ac-patrons-3d',title:'Le patron du cône',ar:'نشر المخروط',ill:'chapeau',
  key:{q:'Pour remplir le pot, il faut :',o:['2 cornets','3 cornets','4 cornets'],a:1,h:'Le volume du cône est le tiers.'},
  hook:'Pour fabriquer un chapeau d’anniversaire en forme de cône, de rayon 5 cm, on découpe un morceau de carton de rayon 13 cm. Quelle forme a ce morceau ? Et quelle longueur doit avoir son bord courbé ?',
  hookAr:'لصنع قبعة عيد ميلاد على شكل مخروط شعاع قاعدته 5 cm، نقطع قطعة من الكرتون شعاعها 13 cm. ما شكل هذه القطعة؟ وما الطول الذي يجب أن تكون عليه حافتها المنحنية؟',

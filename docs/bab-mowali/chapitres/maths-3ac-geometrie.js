@@ -20,15 +20,15 @@ window.BAB_CHAPTER = {
     return {
  echelle:'<svg class="illu" '+W+'><rect x="0" y="136" width="320" height="24" fill="#1e1a2b"/><rect x="230" y="20" width="22" height="116" fill="#2f2942"/>'+
   ladder(140,136,230,40)+'<path d="M218 136 v-12 h12" fill="none" stroke="#aaa3bf" stroke-width="1.5"/>'+
-  T(172,80,'5 m','#ffcf5c',14,1)+T(185,152,'3 m','#6ccdb6',13,1)+T(270,92,'? m','#f27b60',15,1)+T(80,60,'« 5 − 3 = 2 m »','#f2eff9',12)+'</svg>',
+  T(172,80,'5 m','#ffcf5c',14,1)+T(185,152,'3 m','#6ccdb6',13,1)+'<g class="scn-pre a-pulse">'+T(270,92,'? m','#f27b60',15,1)+'</g>'+'<g class="scn-pre">'+T(80,60,'« 5 − 3 = 2 m »','#f2eff9',12)+'</g>'+'<g class="scn-rev">'+T(270,92,'4 m','#ffcf5c',14,1)+T(80,60,'3² + h² = 5²','#ffcf5c',11,1)+'</g>'+'</svg>',
  angle:'<svg class="illu" '+W+'><rect x="0" y="136" width="320" height="24" fill="#1e1a2b"/><rect x="230" y="20" width="22" height="116" fill="#2f2942"/>'+
   ladder(140,136,230,40)+'<path d="M166 136 A26 26 0 0 0 158 117" fill="none" stroke="#f27b60" stroke-width="2.5"/>'+T(178,128,'α','#f27b60',15,1)+
-  T(172,80,'5 m','#ffcf5c',14,1)+T(185,152,'3 m','#6ccdb6',13,1)+T(84,62,'conseillé : 75°','#f2eff9',12,1)+T(84,80,'et celle-ci ?','#aaa3bf',12)+'</svg>',
+  T(172,80,'5 m','#ffcf5c',14,1)+T(185,152,'3 m','#6ccdb6',13,1)+T(84,62,'conseillé : 75°','#f2eff9',12,1)+'<g class="scn-pre a-pulse">'+T(84,80,'et celle-ci ?','#aaa3bf',12)+'</g>'+'<g class="scn-rev">'+T(84,80,'cos α = 0,6 : 53°','#f27b60',11,1)+'</g>'+'</svg>',
  photo:'<svg class="illu" '+W+'><rect x="0" y="140" width="320" height="20" fill="#1e1a2b"/>'+
   '<rect x="34" y="78" width="40" height="60" rx="3" fill="#9b92dc" fill-opacity=".85"/><circle cx="54" cy="100" r="9" fill="#ffcf5c" fill-opacity=".8"/>'+
   '<rect x="130" y="18" width="80" height="120" rx="4" fill="#9b92dc" fill-opacity=".85"/><circle cx="170" cy="62" r="18" fill="#ffcf5c" fill-opacity=".8"/>'+
   T(54,70,'10 × 15','#f2eff9',11,1)+T(170,12,'20 × 30','#f2eff9',11,1)+'<path d="M82 108 h40" stroke="#6ccdb6" stroke-width="2.5"/>'+T(102,100,'k = 2','#6ccdb6',12,1)+
-  T(266,70,'prix au cm²','#f2eff9',12,1)+T(266,92,'× 2 ou × 4 ?','#f27b60',14,1)+'</svg>',
+  T(266,70,'prix au cm²','#f2eff9',12,1)+'<g class="scn-pre a-pulse">'+T(266,92,'× 2 ou × 4 ?','#f27b60',14,1)+'</g>'+'<g class="scn-rev">'+T(266,92,'aire × 4','#ffcf5c',12,1)+'</g>'+'</svg>',
  minaret:'<svg class="illu" '+W+'><rect x="0" y="130" width="320" height="30" fill="#1e1a2b"/>'+
   '<rect x="70" y="40" width="24" height="90" fill="#6ccdb6" fill-opacity=".85"/><rect x="66" y="32" width="32" height="10" fill="#6ccdb6"/><path d="M74 32 l8 -14 l8 14 z" fill="#6ccdb6"/>'+
   '<rect x="94" y="128" width="76" height="5" fill="#2f2942"/>'+
@@ -37,7 +37,7 @@ window.BAB_CHAPTER = {
   T(132,150,'ombre ?','#f27b60',12,1)+T(40,90,'maquette','#aaa3bf',11)+T(40,104,'30 cm · 1/100','#f2eff9',11,1)+'</svg>'
 }; })(),
   doors: [
-{id:'maths-3ac-pythagore',title:'Le théorème de Pythagore',ar:'مبرهنة فيثاغورس',ill:'echelle',
+{bet:{"q": "L’échelle touche le mur à :", "qAr": "السلم يلمس الحائط على ارتفاع:", "o": [["2 m (5 − 3)", "2 m (5 − 3)"], ["4 m", "4 m"]], "cap": "On soustrait les carrés : 25 − 9 = 16, h = 4 m.", "capAr": "نطرح المربعات: 25 − 9 = 16، h = 4 m."},id:'maths-3ac-pythagore',title:'Le théorème de Pythagore',ar:'مبرهنة فيثاغورس',ill:'echelle',
  hook:'Une échelle de 5 m est posée contre un mur, son pied à 3 m du mur. Le peintre annonce : « Elle touche le mur à 5 − 3 = 2 m. » Il se trompe. À quelle hauteur touche-t-elle vraiment ?',
  hookAr:'سُلّم طوله 5 m مسنود إلى حائط، وقدمه على بعد 3 m من الحائط. يقول الصبّاغ: «يلمس الحائط على ارتفاع 5 − 3 = 2 m». إنه مخطئ. على أي ارتفاع يلمس الحائط فعلا؟',
  frags:[
@@ -53,7 +53,7 @@ window.BAB_CHAPTER = {
  revealAr:'3² + h² = 5²، إذن h² = 25 − 9 = 16 و h = 4 m. لا نطرح الأطوال، بل نطرح مربعاتها ثم نأخذ الجذر المربع.',
  cliff:'Cette échelle penche-t-elle trop ? Peut-on connaître son angle avec le sol sans rapporteur ?',
  cliffAr:'هل هذا السلم مائل أكثر من اللازم؟ هل يمكن معرفة زاويته مع الأرض دون منقلة؟'},
-{id:'maths-3ac-trigonometrie-3d',title:'La trigonométrie',ar:'حساب المثلثات',ill:'angle',
+{bet:{"q": "Cette échelle est-elle sûre ?", "qAr": "هل هذا السلم آمن؟", "o": [["oui, elle fait environ 75°", "نعم، حوالي 75°"], ["non, elle fait environ 53°", "لا، حوالي 53°"]], "cap": "cos α = 3 ÷ 5 : α ≈ 53°, elle risque de glisser.", "capAr": "cos α = 3 ÷ 5: α ≈ 53°، قد ينزلق."},id:'maths-3ac-trigonometrie-3d',title:'La trigonométrie',ar:'حساب المثلثات',ill:'angle',
  key:{q:'Dans un triangle rectangle, l’hypoténuse c vérifie :',o:['c = a + b','c² = a² + b²','c² = a² − b²'],a:1,h:'Tu as calculé 3² + h² = 5².'},
  hook:'Pour être sûre, une échelle doit faire environ 75° avec le sol. Celle-ci mesure 5 m et son pied est à 3 m du mur. Est-elle sûre, sans rapporteur ?',
  hookAr:'ليكون السلم آمنا، يجب أن يصنع زاوية حوالي 75° مع الأرض. هذا السلم طوله 5 m وقدمه على بعد 3 m من الحائط. هل هو آمن؟ دون منقلة.',
@@ -70,7 +70,7 @@ window.BAB_CHAPTER = {
  revealAr:'cos α = 3 ÷ 5 = 0,6، إذن α ≈ 53°. بعيدة عن 75° الموصى بها: قد ينزلق السلم. للحصول على 75° يجب وضع قدمه على بعد 5 × cos 75° ≈ 1,3 m من الحائط.',
  cliff:'Le photographe double la largeur et la hauteur d’une photo. Il annonce un prix quatre fois plus cher. A-t-il raison ?',
  cliffAr:'المصوّر يضاعف عرض الصورة وطولها، ويعلن ثمنا أغلى بأربع مرات. هل هو محق؟'},
-{id:'maths-3ac-agrandissement-3d',title:'Agrandissement et réduction',ar:'التكبير والتصغير',ill:'photo',
+{bet:{"q": "Longueurs × 2 : le prix du papier est multiplié par :", "qAr": "الأطوال × 2: ثمن الورق يُضرب في:", "o": [["2", "2"], ["4", "4"], ["8", "8"]], "cap": "Aire × 2² = 4 : 150 cm² deviennent 600 cm².", "capAr": "المساحة × 2² = 4: 150 cm² تصير 600 cm²."},id:'maths-3ac-agrandissement-3d',title:'Agrandissement et réduction',ar:'التكبير والتصغير',ill:'photo',
  key:{q:'Dans un triangle rectangle, cos α est égal à :',o:['opposé ÷ hypoténuse','adjacent ÷ hypoténuse','opposé ÷ adjacent'],a:1,h:'Tu as calculé 3 ÷ 5 pour l’échelle.'},
  hook:'Une photo de 10 cm × 15 cm est agrandie : chaque longueur est multipliée par 2. Le papier se paie au cm². Le photographe demande quatre fois le prix. Pourquoi pas deux fois ?',
  hookAr:'صورة أبعادها 10 cm × 15 cm تُكبَّر: كل طول يُضرب في 2. الورق يُؤدّى ثمنه حسب cm². يطلب المصوّر أربعة أضعاف الثمن. لماذا ليس ضعفين؟',

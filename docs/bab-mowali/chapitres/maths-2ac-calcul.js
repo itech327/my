@@ -18,23 +18,23 @@ window.BAB_CHAPTER = {
     return {
  bacteries:'<svg class="illu" '+W+'>'+
   [[1,40],[2,90],[4,140],[8,190]].map(function(c,k){var s='';for(var i=0;i<c[0];i++){var y=80+(i-(c[0]-1)/2)*10.5;s+='<ellipse cx="'+c[1]+'" cy="'+y+'" rx="8" ry="4.5" fill="#6ccdb6" fill-opacity=".85"/>'}return s+T(c[1],140,k*20+' min','#aaa3bf',10)}).join('')+
-  T(240,84,'…','#f2eff9',22,1)+T(282,74,'3 h','#f2eff9',13,1)+T(282,96,'? bactéries','#f27b60',13,1)+T(160,18,'chaque bactérie se divise en deux toutes les 20 min','#f2eff9',11)+'</svg>',
+  T(240,84,'…','#f2eff9',22,1)+T(282,74,'3 h','#f2eff9',13,1)+'<g class="scn-pre a-pulse">'+T(282,96,'? bactéries','#f27b60',13,1)+'</g>'+T(160,18,'chaque bactérie se divise en deux toutes les 20 min','#f2eff9',11)+'<g class="scn-rev">'+T(282,96,'2⁹ = 512','#ffcf5c',12,1)+'</g>'+'</svg>',
  jardin:'<svg class="illu" '+W+'>'+
   '<rect x="90" y="30" width="80" height="80" fill="#6ccdb6" fill-opacity=".55" stroke="#6ccdb6" stroke-width="2"/>'+T(130,74,'x²','#161320',16,1)+
   '<rect x="170" y="30" width="44" height="80" fill="#9b92dc" fill-opacity=".45" stroke="#9b92dc" stroke-width="2"/>'+
   '<rect x="90" y="110" width="80" height="30" fill="#ffcf5c" fill-opacity=".45" stroke="#ffcf5c" stroke-width="2"/>'+
   '<rect x="170" y="110" width="44" height="30" fill="#f27b60" fill-opacity=".45" stroke="#f27b60" stroke-width="2"/>'+
-  T(130,22,'x','#f2eff9',12,1)+T(192,22,'3','#f2eff9',12,1)+T(78,74,'x','#f2eff9',12,1)+T(78,130,'2','#f2eff9',12,1)+T(266,84,'aire = ?','#f27b60',14,1)+'</svg>',
+  T(130,22,'x','#f2eff9',12,1)+T(192,22,'3','#f2eff9',12,1)+T(78,74,'x','#f2eff9',12,1)+T(78,130,'2','#f2eff9',12,1)+'<g class="scn-pre a-pulse">'+T(266,84,'aire = ?','#f27b60',14,1)+'</g>'+'<g class="scn-rev">'+T(266,84,'x² + 5x + 6','#ffcf5c',12,1)+'</g>'+'</svg>',
  velos:'<svg class="illu" '+W+'><rect x="0" y="134" width="320" height="26" fill="#1e1a2b"/>'+
   [[70,'#ffcf5c','A'],[230,'#6ccdb6','B']].map(function(v){var x=v[0];return '<circle cx="'+(x-22)+'" cy="112" r="16" fill="none" stroke="'+v[1]+'" stroke-width="3"/><circle cx="'+(x+22)+'" cy="112" r="16" fill="none" stroke="'+v[1]+'" stroke-width="3"/><path d="M'+(x-22)+' 112 L'+(x-4)+' 88 L'+(x+16)+' 88 L'+(x+22)+' 112 M'+(x-4)+' 88 L'+x+' 112 L'+(x-22)+' 112" fill="none" stroke="'+v[1]+'" stroke-width="3"/>'+T(x,70,v[2],v[1],16,1)}).join('')+
-  T(70,40,'10 DH + 4 DH/h','#f2eff9',12,1)+T(230,40,'25 DH + 1 DH/h','#f2eff9',12,1)+T(150,92,'= ?','#f27b60',16,1)+'</svg>',
+  T(70,40,'10 DH + 4 DH/h','#f2eff9',12,1)+T(230,40,'25 DH + 1 DH/h','#f2eff9',12,1)+'<g class="scn-pre a-pulse">'+T(150,92,'= ?','#f27b60',16,1)+'</g>'+'<g class="scn-rev">'+T(150,92,'5 h : 30 DH','#ffcf5c',12,1)+'</g>'+'</svg>',
  recette:'<svg class="illu" '+W+'><rect x="0" y="136" width="320" height="24" fill="#1e1a2b"/>'+
   '<path d="M60 96 h80 q-6 38 -40 38 q-34 0 -40 -38 z" fill="#9b92dc" fill-opacity=".8"/><ellipse cx="100" cy="96" rx="40" ry="8" fill="#f2eff9" fill-opacity=".8"/>'+
   T(100,72,'4 personnes : 300 g','#f2eff9',12,1)+'<path d="M160 100 h36" stroke="#aaa3bf" stroke-width="2"/><path d="M196 95 l8 5 l-8 5 z" fill="#aaa3bf"/>'+
   T(256,78,'6 personnes','#f2eff9',13,1)+T(256,100,'302 g ? 450 g ?','#f27b60',13,1)+'</svg>'
 }; })(),
   doors: [
-{id:'maths-2ac-puissances',title:'Les puissances',ar:'القوى',ill:'bacteries',
+{bet:{"q": "Au bout de 3 heures, il y a :", "qAr": "بعد 3 ساعات يكون العدد:", "o": [["18 bactéries (2 × 9)", "18 بكتيريا (2 × 9)"], ["512 bactéries (2⁹)", "512 بكتيريا (2⁹)"]], "cap": "9 périodes de 20 min : on double 9 fois, 2⁹ = 512.", "capAr": "9 فترات من 20 دقيقة: نضاعف 9 مرات، 2⁹ = 512."},id:'maths-2ac-puissances',title:'Les puissances',ar:'القوى',ill:'bacteries',
  hook:'Une bactérie se divise en deux toutes les 20 minutes. On part d’une seule bactérie. Combien sont-elles au bout de 3 heures ?',
  hookAr:'بكتيريا تنقسم إلى اثنتين كل 20 دقيقة. ننطلق من بكتيريا واحدة. كم يصبح عددها بعد 3 ساعات؟',
  frags:[
@@ -50,7 +50,7 @@ window.BAB_CHAPTER = {
  revealAr:'3 ساعات = 180 دقيقة = 9 فترات من 20 دقيقة. في كل فترة يتضاعف العدد: 2 × 2 × … تسع مرات، أي 2⁹ = 512 بكتيريا. القوة تحسب ضربا متكررا.',
  cliff:'Un jardin carré de côté x est agrandi de 3 m d’un côté et de 2 m de l’autre. Comment écrire sa nouvelle aire sans connaître x ?',
  cliffAr:'حديقة مربعة طول ضلعها x كُبّرت بـ 3 m من جهة و 2 m من الجهة الأخرى. كيف نكتب مساحتها الجديدة دون معرفة x؟'},
-{id:'maths-2ac-calcul-litteral',title:'Le calcul littéral',ar:'الحساب الحرفي',ill:'jardin',
+{bet:{"q": "L’aire du jardin agrandi est :", "qAr": "مساحة الحديقة الموسعة:", "o": [["x² + 6", "x² + 6"], ["x² + 5x + 6", "x² + 5x + 6"]], "cap": "Quatre rectangles : x², 2x, 3x et 6.", "capAr": "أربعة مستطيلات: x² و 2x و 3x و 6."},id:'maths-2ac-calcul-litteral',title:'Le calcul littéral',ar:'الحساب الحرفي',ill:'jardin',
  key:{q:'2⁹ est égal à :',o:['18','512','81'],a:1,h:'Le nombre de bactéries après 3 heures.'},
  hook:'Un jardin carré de côté x mètres est agrandi de 3 m d’un côté et de 2 m de l’autre. Quatre rectangles forment le nouveau jardin. Comment écrire son aire, pour n’importe quel x ?',
  hookAr:'حديقة مربعة طول ضلعها x مترا كُبّرت بـ 3 m من جهة و 2 m من الجهة الأخرى. أربعة مستطيلات تكوّن الحديقة الجديدة. كيف نكتب مساحتها مهما كان x؟',
@@ -67,7 +67,7 @@ window.BAB_CHAPTER = {
  revealAr:'المساحة = (x + 3)(x + 2) = x² + 2x + 3x + 6 = x² + 5x + 6. إنها المستطيلات الأربعة: x² و 2x و 3x و 6. من أجل x = 4: 16 + 20 + 6 = 42 m²، مثل 7 × 6.',
  cliff:'Location de vélos : A demande 10 DH + 4 DH par heure, B demande 25 DH + 1 DH par heure. Pour combien d’heures paie-t-on la même chose ?',
  cliffAr:'كراء الدراجات: A يطلب 10 DH + 4 DH للساعة، و B يطلب 25 DH + 1 DH للساعة. لكم ساعة ندفع نفس الثمن؟'},
-{id:'maths-2ac-equations',title:'Les équations du premier degré',ar:'المعادلات من الدرجة الأولى',ill:'velos',
+{bet:{"q": "Les deux locations coûtent pareil au bout de :", "qAr": "تتساوى الكراءان بعد:", "o": [["3 heures", "3 ساعات"], ["5 heures", "5 ساعات"]], "cap": "10 + 4x = 25 + x : x = 5, 30 DH chacune.", "capAr": "10 + 4x = 25 + x: x = 5، 30 DH لكل واحد."},id:'maths-2ac-equations',title:'Les équations du premier degré',ar:'المعادلات من الدرجة الأولى',ill:'velos',
  key:{q:'3x + 2x est égal à :',o:['5x²','6x','5x'],a:2,h:'On ajoute des x, comme 3 pommes + 2 pommes.'},
  hook:'Location de vélos : A coûte 10 DH + 4 DH par heure, B coûte 25 DH + 1 DH par heure. Pour une courte balade A est moins cher, pour une longue B. Pour combien d’heures paie-t-on exactement pareil ?',
  hookAr:'كراء الدراجات: A بـ 10 DH + 4 DH للساعة، و B بـ 25 DH + 1 DH للساعة. في نزهة قصيرة A أرخص، وفي نزهة طويلة B أرخص. لكم ساعة ندفع نفس الثمن بالضبط؟',

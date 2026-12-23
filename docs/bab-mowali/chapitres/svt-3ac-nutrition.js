@@ -21,16 +21,16 @@ window.BAB_CHAPTER = {
   '<path d="M40 128 v-52 q0 -26 30 -26 h40 q30 0 30 26 v52 z" fill="#ffcf5c" fill-opacity=".85"/><path d="M52 120 v-40 q0 -16 18 -16 h40 q18 0 18 16 v40 z" fill="#f2eff9" fill-opacity=".25"/>'+
   T(90,30,'pain : presque pas de sucre','#f2eff9',11,1)+'<path d="M156 92 h46" stroke="#6ccdb6" stroke-width="2.5"/><path d="M202 86 l10 6 l-10 6 z" fill="#6ccdb6"/>'+T(180,82,'2 min','#6ccdb6',12,1)+T(180,112,'mâché','#aaa3bf',11)+
   '<rect x="228" y="70" width="22" height="22" rx="3" fill="#f2eff9" fill-opacity=".9"/><rect x="254" y="70" width="22" height="22" rx="3" fill="#f2eff9" fill-opacity=".9"/><rect x="241" y="46" width="22" height="22" rx="3" fill="#f2eff9" fill-opacity=".9"/>'+
-  T(252,120,'goût sucré ?','#f27b60',13,1)+'</svg>',
+  '<g class="scn-pre a-pulse">'+T(252,120,'goût sucré ?','#f27b60',13,1)+'</g>'+'<g class="scn-rev">'+T(252,120,'amidon → maltose','#ffcf5c',11,1)+'</g>'+'</svg>',
  voyage:'<svg class="illu" '+W+'>'+
   '<rect x="18" y="62" width="64" height="12" rx="6" fill="#ffcf5c"/><rect x="20" y="74" width="60" height="9" fill="#f27b60" fill-opacity=".8"/><rect x="18" y="83" width="64" height="12" rx="6" fill="#ffcf5c"/>'+T(50,112,'sandwich','#f2eff9',11,1)+
   '<path d="M92 78 C 130 30, 170 130, 210 78" fill="none" stroke="#9b92dc" stroke-width="3" stroke-dasharray="6 6"/><path d="M208 70 l10 8 l-12 4 z" fill="#9b92dc"/>'+
-  T(150,40,'? ? ?','#f27b60',16,1)+
-  '<path d="M232 100 q20 -50 52 -26 q14 12 0 30 q-26 22 -52 -4 z" fill="#f27b60" fill-opacity=".75"/>'+T(258,128,'muscle','#f2eff9',11,1)+T(160,150,'quelques heures plus tard…')+'</svg>',
+  '<g class="scn-pre a-pulse">'+T(150,40,'? ? ?','#f27b60',16,1)+'</g>'+
+  '<path d="M232 100 q20 -50 52 -26 q14 12 0 30 q-26 22 -52 -4 z" fill="#f27b60" fill-opacity=".75"/>'+T(258,128,'muscle','#f2eff9',11,1)+T(160,150,'quelques heures plus tard…')+'<g class="scn-rev">'+T(150,40,'enzymes → nutriments → sang','#ffcf5c',11,1)+'</g>'+'</svg>',
  chaux:'<svg class="illu" '+W+'><rect x="0" y="136" width="320" height="24" fill="#1e1a2b"/>'+
   tube(70,'#f2eff9','.85','souffle')+tube(210,'#9b92dc','.25','air de la classe')+
   '<path d="M90 18 v70" stroke="#ffcf5c" stroke-width="4"/>'+[0,1,2,3].map(function(k){return '<circle cx="'+(84+k*4)+'" cy="'+(96+k*7)+'" r="3" fill="#f2eff9"/>'}).join('')+
-  T(90,62,'trouble','#161320',10,1)+T(230,62,'claire','#9b92dc',11,1)+T(160,30,'eau de chaux','#f2eff9',12,1)+T(160,96,'?','#f27b60',22,1)+'</svg>',
+  T(90,62,'trouble','#161320',10,1)+T(230,62,'claire','#9b92dc',11,1)+T(160,30,'eau de chaux','#f2eff9',12,1)+'<g class="scn-pre a-pulse">'+T(160,96,'?','#f27b60',22,1)+'</g>'+'<g class="scn-rev">'+T(160,14,'souffle : 4 % de CO₂ · air : 0,04 %','#ffcf5c',10,1)+'</g>'+'</svg>',
  coureur:'<svg class="illu" '+W+'><rect x="0" y="134" width="320" height="26" fill="#1e1a2b"/>'+
   '<rect x="30" y="58" width="56" height="10" rx="5" fill="#ffcf5c"/><rect x="32" y="68" width="52" height="8" fill="#f27b60" fill-opacity=".8"/><rect x="30" y="76" width="56" height="10" rx="5" fill="#ffcf5c"/>'+
   '<path d="M96 72 h28" stroke="#aaa3bf" stroke-width="2"/><path d="M124 67 l8 5 l-8 5 z" fill="#aaa3bf"/>'+
@@ -39,7 +39,7 @@ window.BAB_CHAPTER = {
   T(262,62,'20 min de course','#f2eff9',12,1)+T(262,84,'du pain au souffle :','#aaa3bf',11)+T(262,102,'5 étapes ?','#f27b60',14,1)+'</svg>'
 }; })(),
   doors: [
-{id:'svt-3ac-amylase',title:'L’amylase salivaire',ar:'الأميلاز اللعابي',ill:'pain',
+{bet:{"q": "Le pain devient sucré parce que :", "qAr": "يصير الخبز حلوا لأن:", "o": [["la salive contient du sucre", "اللعاب فيه سكر"], ["une enzyme découpe l’amidon", "أنزيما يقطع النشا"]], "cap": "L’amylase salivaire transforme l’amidon en maltose, à 37 °C.", "capAr": "أميلاز اللعاب يحول النشا إلى مالتوز، عند 37 °C."},id:'svt-3ac-amylase',title:'L’amylase salivaire',ar:'الأميلاز اللعابي',ill:'pain',
  hook:'Mâche un morceau de pain pendant deux minutes sans l’avaler : il devient sucré. Pourtant, le pain ne contient presque pas de sucre. D’où vient ce goût ?',
  hookAr:'امضغ قطعة خبز لمدة دقيقتين دون أن تبتلعها: يصبح طعمها حلوا. ومع ذلك فالخبز لا يحتوي تقريبا على السكر. من أين يأتي هذا الطعم؟',
  frags:[
@@ -57,7 +57,7 @@ window.BAB_CHAPTER = {
  revealAr:'يحتوي اللعاب على أنزيم هو الأميلاز اللعابي. عند 37 °C يفكك نشا الخبز إلى مالتوز، وهو سكر: لهذا يصبح الطعم حلوا. إنها أول مرحلة من الهضم، أي تبسيط الجزيئات.',
  cliff:'Le maltose est encore trop gros pour passer dans le sang. Où et comment le pain devient-il assez petit ?',
  cliffAr:'المالتوز ما زال كبيرا جدا ليمر إلى الدم. أين وكيف يصبح الخبز صغيرا بما يكفي؟'},
-{id:'svt-3ac-digestion',title:'La digestion et l’absorption',ar:'الهضم والامتصاص',ill:'voyage',
+{bet:{"q": "Le sandwich a disparu parce que :", "qAr": "اختفت الشطيرة لأن:", "o": [["il a été transformé en nutriments", "تحولت إلى مغذيات"], ["il est resté dans l’estomac", "بقيت في المعدة"]], "cap": "Les enzymes le simplifient ; les nutriments passent dans le sang.", "capAr": "الأنزيمات تبسطها؛ والمغذيات تمر إلى الدم."},id:'svt-3ac-digestion',title:'La digestion et l’absorption',ar:'الهضم والامتصاص',ill:'voyage',
  key:{q:'L’enzyme de la salive qui digère l’amidon s’appelle :',o:['la pepsine','l’amylase','la bile'],a:1,h:'C’est elle qui a rendu le pain sucré.'},
  hook:'Un sandwich (pain, fromage, huile d’olive) entre dans la bouche. Quelques heures plus tard, rien n’en est reconnaissable, et pourtant tes muscles l’utilisent. Par où est-il passé, et en quoi s’est-il transformé ?',
  hookAr:'شطيرة (خبز وجبن وزيت زيتون) تدخل الفم. بعد بضع ساعات لا يبقى منها شيء يُعرف، ومع ذلك تستعملها عضلاتك. من أين مرت؟ وإلى ماذا تحولت؟',
@@ -76,7 +76,7 @@ window.BAB_CHAPTER = {
  revealAr:'الفم ثم المريء ثم المعدة ثم المعي الدقيق: تبسّط الأنزيمات الأغذية إلى مغذيات (غلوكوز، أحماض أمينية، أحماض دهنية وغليسرول). تعبر هذه الجزيئات الصغيرة جدار المعي الدقيق وتمر إلى الدم الذي ينقلها إلى العضلات.',
  cliff:'Le glucose arrive au muscle. Mais sans un gaz de l’air, il ne libère presque pas d’énergie. Lequel ? Et que rejette-t-on en échange ?',
  cliffAr:'يصل الغلوكوز إلى العضلة. لكن دون غاز من الهواء لا يحرر تقريبا أي طاقة. ما هو؟ وماذا نطرح في المقابل؟'},
-{id:'svt-3ac-echanges-gazeux',title:'Les échanges gazeux respiratoires',ar:'التبادلات الغازية التنفسية',ill:'chaux',
+{bet:{"q": "L’eau de chaux se trouble avec l’air soufflé parce qu’il contient plus de :", "qAr": "يتعكر ماء الجير بالهواء المزفور لأنه فيه أكثر من:", "o": [["dioxygène", "ثنائي الأكسجين"], ["dioxyde de carbone", "ثنائي أكسيد الكربون"]], "cap": "L’air expiré contient environ 4 % de CO₂, 100 fois plus.", "capAr": "الهواء المزفور فيه حوالي 4 % من CO₂، أكثر بمئة مرة."},id:'svt-3ac-echanges-gazeux',title:'Les échanges gazeux respiratoires',ar:'التبادلات الغازية التنفسية',ill:'chaux',
  key:{q:'Où les nutriments passent-ils dans le sang ?',o:['Dans l’estomac','Dans l’intestin grêle','Dans la bouche'],a:1,h:'C’est l’organe aux villosités.'},
  hook:'Souffle avec une paille dans de l’eau de chaux : elle se trouble. Fais passer l’air de la classe : elle reste claire. Que contient ton souffle que l’air de la classe n’a presque pas ?',
  hookAr:'انفخ بقصبة في ماء الجير: يتعكر. مرّر هواء القسم: يبقى صافيا. ماذا يحتوي نفَسك ولا يكاد يوجد في هواء القسم؟',

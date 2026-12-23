@@ -22,18 +22,18 @@ window.BAB_CHAPTER = {
   '<line x1="60" y1="132" x2="276" y2="132" stroke="#9b92dc" stroke-width="5" stroke-opacity=".7"/>'+
   '<line x1="240" y1="132" x2="240" y2="105" stroke="#6ccdb6" stroke-width="3"/><line x1="240" y1="132" x2="276" y2="132" stroke="#6ccdb6" stroke-width="5"/>'+
   '<line x1="60" y1="24" x2="276" y2="132" stroke="#aaa3bf" stroke-dasharray="4 4"/>'+
-  T(28,80,'h = ?','#f27b60',14,1)+T(150,152,'ombre du poteau : 12 m','#9b92dc',11,1)+T(252,98,'1,5 m','#6ccdb6',11,1)+T(262,147,'2 m','#6ccdb6',11,1)+'</svg>',
+  '<g class="scn-pre a-pulse">'+T(28,80,'h = ?','#f27b60',14,1)+'</g>'+T(150,152,'ombre du poteau : 12 m','#9b92dc',11,1)+T(252,98,'1,5 m','#6ccdb6',11,1)+T(262,147,'2 m','#6ccdb6',11,1)+'<g class="scn-rev">'+T(28,80,'9 m','#ffcf5c',13,1)+'</g>'+'</svg>',
  coin:'<svg class="illu" '+W+'>'+
   '<polygon points="70,130 230,130 70,22" fill="#6ccdb6" fill-opacity=".14" stroke="#6ccdb6" stroke-width="2"/>'+
-  '<rect x="70" y="118" width="12" height="12" fill="none" stroke="#ffcf5c" stroke-width="1.5"/>'+T(76,112,'?','#ffcf5c',12,1)+
+  '<rect x="70" y="118" width="12" height="12" fill="none" stroke="#ffcf5c" stroke-width="1.5"/>'+'<g class="scn-pre a-pulse">'+T(76,112,'?','#ffcf5c',12,1)+'</g>'+
   T(150,148,'40 m','#f2eff9',12,1)+T(48,80,'30 m','#f2eff9',12,1)+T(168,70,'50 m','#f2eff9',12,1)+
-  T(270,60,'angle droit ?','#f27b60',13,1)+T(270,80,'sans équerre géante','#aaa3bf',11)+'</svg>',
+  '<g class="scn-pre">'+T(270,60,'angle droit ?','#f27b60',13,1)+'</g>'+T(270,80,'sans équerre géante','#aaa3bf',11)+'<g class="scn-rev">'+T(270,60,'30² + 40² = 50²','#ffcf5c',11,1)+T(76,112,'90°','#ffcf5c',11,1)+'</g>'+'</svg>',
  filets:'<svg class="illu" '+W+'>'+
   '<rect x="24" y="30" width="110" height="86" rx="6" fill="#2f2942"/>'+T(79,58,'Caisse du club','#aaa3bf',11)+T(79,86,'2 000 DH','#ffcf5c',18,1)+
   T(79,106,'peinture : 600 DH','#f2eff9',10)+
   [0,1,2,3,4,5].map(function(i){var x=160+(i%3)*50,y=30+Math.floor(i/3)*48;return '<rect x="'+x+'" y="'+y+'" width="40" height="36" fill="none" stroke="#9b92dc" stroke-width="1.5"/>'+
    '<path d="M'+(x+10)+' '+y+'v36M'+(x+20)+' '+y+'v36M'+(x+30)+' '+y+'v36M'+x+' '+(y+12)+'h40M'+x+' '+(y+24)+'h40" stroke="#9b92dc" stroke-opacity=".5"/>'}).join('')+
-  T(160,148,'350 DH le filet : combien au maximum ?','#f27b60',11,1)+'</svg>',
+  '<g class="scn-pre">'+T(160,148,'350 DH le filet : combien au maximum ?','#f27b60',11,1)+'</g>'+'<g class="scn-rev">'+T(160,148,'600 + 350x ≤ 2 000 : 4 filets','#ffcf5c',11,1)+'</g>'+'</svg>',
  buts:'<svg class="illu" '+W+'>'+
   '<line x1="40" y1="130" x2="290" y2="130" stroke="#aaa3bf" stroke-width="1.5"/>'+
   [[0,2],[1,3],[2,4],[5,1]].map(function(p,i){var x=70+i*60,h=p[1]*20;return '<rect x="'+(x-16)+'" y="'+(130-h)+'" width="32" height="'+h+'" fill="#e371cb" fill-opacity=".6"/>'+
@@ -41,7 +41,7 @@ window.BAB_CHAPTER = {
   T(160,18,'(0 + 1 + 2 + 5) ÷ 4 = 2 ?','#f27b60',12,1)+'</svg>'
 }; })(),
   doors: [
-{id:'maths-3ac-thales',title:'Le théorème de Thalès',ar:'مبرهنة طالس',ill:'poteau',
+{bet:{"q": "Le poteau mesure :", "qAr": "العمود طوله:", "o": [["1,5 m × 2 = 3 m", "1,5 m × 2 = 3 m"], ["9 m", "9 m"], ["16 m", "16 m"]], "cap": "Mêmes rayons, même forme : h = 12 × 1,5 ÷ 2 = 9 m.", "capAr": "نفس الأشعة، نفس الشكل: h = 12 × 1,5 ÷ 2 = 9 m."},id:'maths-3ac-thales',title:'Le théorème de Thalès',ar:'مبرهنة طالس',ill:'poteau',
  hook:'Le club veut changer l’ampoule du poteau d’éclairage, mais personne ne sait quelle échelle louer. À la même heure, un bâton de 1,5 m fait une ombre de 2 m, et le poteau fait une ombre de 12 m. Quelle est la hauteur du poteau ?',
  hookAr:'يريد نادي الحي تغيير مصباح عمود الإنارة، ولا أحد يعرف أي سلم يكتري. في الساعة نفسها، عصا طولها 1,5 m تلقي ظلا طوله 2 m، والعمود يلقي ظلا طوله 12 m. ما ارتفاع العمود؟',
  frags:[
@@ -57,7 +57,7 @@ window.BAB_CHAPTER = {
  revealAr:'العصا والعمود عموديان، وأشعة الشمس متوازية: للمثلثين الشكل نفسه. إذن h ÷ 12 = 1,5 ÷ 2، و h = 12 × 1,5 ÷ 2 = 9 m. نحتاج سلما يصل إلى 9 m.',
  cliff:'Pour tracer le coin du terrain, on mesure 30 m sur un côté, 40 m sur l’autre et 50 m entre les deux bouts. Le coin est-il vraiment un angle droit ?',
  cliffAr:'لرسم ركن الملعب، قسنا 30 m على ضلع و 40 m على الآخر و 50 m بين الطرفين. هل الركن زاوية قائمة حقا؟'},
-{id:'maths-3ac-pythagore-reciproque',title:'La réciproque de Pythagore',ar:'المبرهنة العكسية لفيثاغورس',ill:'coin',
+{bet:{"q": "Avec 30 m, 40 m et 50 m, le coin est :", "qAr": "بـ 30 m و 40 m و 50 m، الزاوية:", "o": [["droit", "قائمة"], ["pas droit", "ليست قائمة"], ["impossible à savoir sans équerre", "لا يمكن معرفتها بلا مزواة"]], "cap": "30² + 40² = 2 500 = 50² : la réciproque de Pythagore dit qu’il est droit.", "capAr": "30² + 40² = 2 500 = 50²: مبرهنة فيثاغورس العكسية تقول إنها قائمة."},id:'maths-3ac-pythagore-reciproque',title:'La réciproque de Pythagore',ar:'المبرهنة العكسية لفيثاغورس',ill:'coin',
  key:{q:'La hauteur du poteau d’éclairage est :',o:['9 m','16 m','6 m'],a:0,h:'h ÷ 12 = 1,5 ÷ 2.'},
  hook:'Pour tracer le coin du terrain, on mesure 30 m sur un côté, 40 m sur l’autre, et 50 m entre les deux bouts. On n’a pas d’équerre de 40 m. Le coin est-il vraiment un angle droit ?',
  hookAr:'لرسم ركن الملعب، قسنا 30 m على ضلع و 40 m على الآخر، و 50 m بين الطرفين. لا نملك كوسا طوله 40 m. هل الركن زاوية قائمة حقا؟',
@@ -74,7 +74,7 @@ window.BAB_CHAPTER = {
  revealAr:'أكبر ضلع طوله 50 m: 50² = 2 500. و 30² + 40² = 900 + 1 600 = 2 500. القيمتان متساويتان، إذن حسب المبرهنة العكسية لفيثاغورس، الركن زاوية قائمة فعلا.',
  cliff:'La caisse du club a 2 000 DH. La peinture des lignes coûte 600 DH, et chaque filet de but 350 DH. Combien de filets peut-on acheter au maximum ?',
  cliffAr:'في صندوق النادي 2 000 DH. صباغة الخطوط تكلف 600 DH، وكل شبكة مرمى 350 DH. كم شبكة يمكن شراؤها على الأكثر؟'},
-{id:'maths-3ac-inequations',title:'Les inéquations',ar:'المتراجحات',ill:'filets',
+{bet:{"q": "Le trésorier peut acheter au maximum :", "qAr": "يمكن لأمين المال أن يشتري على الأكثر:", "o": [["5 filets (2 000 ÷ 350)", "5 شباك (2 000 ÷ 350)"], ["4 filets", "4 شباك"]], "cap": "600 + 350x ≤ 2 000 donne x ≤ 4 : la peinture compte aussi.", "capAr": "600 + 350x ≤ 2 000 تعطي x ≤ 4: الصباغة تُحسب أيضا."},id:'maths-3ac-inequations',title:'Les inéquations',ar:'المتراجحات',ill:'filets',
  key:{q:'Un triangle de côtés 30 m, 40 m et 50 m est :',o:['rectangle','isocèle','équilatéral'],a:0,h:'30² + 40² = 2 500 = 50².'},
  hook:'La caisse du club a 2 000 DH. La peinture des lignes coûte 600 DH, et chaque filet de but coûte 350 DH. Le trésorier veut le plus de filets possible sans dépasser la caisse. Combien peut-il en acheter ?',
  hookAr:'في صندوق النادي 2 000 DH. صباغة الخطوط تكلف 600 DH، وكل شبكة مرمى تكلف 350 DH. يريد أمين المال أكبر عدد من الشبكات دون تجاوز ما في الصندوق. كم شبكة يمكنه شراؤها؟',
