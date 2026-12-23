@@ -1,0 +1,41 @@
+name: Veille des sites
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: veille
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - name: Vérifier les sites
+        id: check
+        run: |
+          set +e
+          python3 tools/veille.py > rapport.txt
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat rapport.txt
+      - name: Alerter ou clore
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CODE: ${{ steps.check.outputs.code }}
+        run: |
+          titre="Veille : panne sur les sites"
+          num=$(gh issue list --state open --search "in:title \"$titre\"" --json number --jq '.[0].number // empty')
+          if [ "$CODE" != "0" ]; then
+            { echo "@${{ github.repository_owner }}"; echo; head -c 60000 rapport.txt; } > corps.md
+            if [ -n "$num" ]; then gh issue comment "$num" --body-file corps.md
+            else gh issue create --title "$titre" --body-file corps.md; fi
+            exit 1
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "Tout répond de nouveau."
+          fi
