@@ -509,6 +509,7 @@
       '<div class="ar">' + ar(def.retenirAr) + '</div><table class="voc" style="margin-top:10px">' +
       def.voc.map(function (v) { return '<tr><td>' + v[0] + '</td><td>' + v[1] + '</td></tr>'; }).join('') + '</table>', secs[5]);
 
+    tacheCard(def.id, secs[5]);
     proCard(def.id, secs[5]);
     go(0);
     MV.go = go;
@@ -532,6 +533,17 @@
       '3ac-digestion': '3ac-digestion', '3ac-immunite': '3ac-immunite', '3ac-respiration-homme': '3ac-echanges-gazeux', '3ac-sang': '3ac-circulation' }
   };
   var ESSAI = { 'maths-3ac-repere': 1, 'svt-2ac-seismes': 1, 'pc-2ac-refraction': 1 };
+  // pont vers les tâches explicites du même chapitre (taalim.men/taches), d'après tools/taches_map.json
+  var TACHES = {"1ac-priorites":"maths-1ac-priorites","1ac-fractions":"maths-1ac-fractions","1ac-relatifs":"maths-1ac-relatifs","1ac-operations-relatifs":"maths-1ac-relatifs2","1ac-developpement":"maths-1ac-litteral","1ac-equations":"maths-1ac-equations","1ac-proportionnalite":"maths-1ac-proportionnalite","1ac-parallelogrammes":"maths-1ac-quadrilateres","1ac-cercle":"maths-1ac-cercle","1ac-angles":"maths-1ac-paralleles","2ac-rationnels":"maths-2ac-rationnels","2ac-puissances":"maths-2ac-puissances","2ac-calcul-litteral":"maths-2ac-litteral","2ac-equations":"maths-2ac-equations","2ac-ordre":"maths-2ac-ordre","2ac-pythagore":"maths-2ac-pythagore","2ac-statistique":"maths-2ac-statistiques","2ac-triangle-rectangle-cercle":"maths-2ac-cercle","2ac-translation":"maths-2ac-translation","3ac-racines-carrees":"maths-3ac-racines","3ac-identites":"maths-3ac-identites","3ac-ordre":"maths-3ac-ordre","3ac-equations":"maths-3ac-equations","3ac-systemes":"maths-3ac-systemes","3ac-trigonometrie":"maths-3ac-pythagore","3ac-fonctions":"maths-3ac-fonctions","3ac-thales":"maths-3ac-thales","3ac-repere":"maths-3ac-repere"};
+  function tacheCard(id, box) {
+    var sub = (location.hostname.split('.')[0] || ''), k = sub === 'maths' && TACHES[id];
+    if (!k) return;
+    var u = 'https://taalim.men/taches/' + k + '-t';
+    H('div', 'card tache-bridge', '<div class="eyebrow">Applique ce que tu viens d\'apprendre</div>' +
+      '<p>Trois tâches guidées sur ce chapitre : tu estimes, on essaie ensemble, puis tu vérifies seul.</p>' +
+      '<div class="ar">' + ar('ثلاث مهام موجّهة في هذا الدرس: تقدّر، نجرّب معًا، ثم تتحقق وحدك.') + '</div>' +
+      '<p class="tb" style="margin-top:10px"><a class="btn pri" href="' + u + '1">Tâche 1 ▶</a> <a class="btn" href="' + u + '2">Tâche 2</a> <a class="btn" href="' + u + '3">Tâche 3</a></p>', box);
+  }
   function proCard(id, box) {
     var sub = (location.hostname.split('.')[0] || '').replace(/^www$/, ''), m = PRO[sub], pid = m && m[id];
     if (!pid) return;
