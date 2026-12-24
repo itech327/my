@@ -9,10 +9,11 @@ html = (S / 'index.html').read_text()
 html = re.sub(r'<link rel="stylesheet" href="assets/app\.css\?v=\d+">', lambda m: f'<style>{css}</style>', html)
 def script(m):
     s = (S / f'assets/{m[1]}.js').read_text()
-    if m[1] == 'eq':   # the voice path is built in a template there
-        for f in sorted((S / 'voix').glob('*.mp3')):
-            s = s.replace("src=\"voix/${id}.mp3?v=1\"", 'src="${VOIX[id]}"')
-        s = 'const VOIX={' + ','.join(f'"{f.stem}":"{uri("voix/" + f.name, "audio/mpeg")}"' for f in [S / 'voix/boites.mp3']) + '};\n' + s
+    ids = re.findall(r"voix\('(\w+)',", s)   # voice paths built in a template
+    if ids:
+        v = f'VOIX_{m[1]}'
+        s = s.replace('src="voix/${id}.mp3?v=1"', 'src="${' + v + '[id]}"')
+        s = f'const {v}={{' + ','.join(f'"{i}":"{uri("voix/" + i + ".mp3", "audio/mpeg")}"' for i in ids) + '};\n' + s
     return f'<script>{voices(s)}</script>'
 html = re.sub(r'<script src="assets/(\w+)\.js\?v=\d+"></script>', script, html)
 assert 'src="assets/' not in html and 'href="assets/' not in html and 'voix/' not in html

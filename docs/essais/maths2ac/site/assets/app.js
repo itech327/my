@@ -41,11 +41,12 @@ function home() {
   <ol class="path">${SESS.map((s, i) => `<li><a href="#/${i + 1}" class="${S.done[i] ? 'done' : ''}"><span class="k">${S.done[i] ? '✓' : i + 1}</span><span><span class="t">${s[0]}</span> · <bdi class="ar keep">${s[1]}</bdi><small>${s[2]}</small></span></a></li>`).join('')}</ol>
   <p><a class="btn primary" href="#/eq">Leçon suivante : les équations · المعادلات</a></p>`;
 }
-function eqHome() {
-  const n = EQL.sess.filter((_, i) => S.done['eq' + i]).length, [t, ta, l, la] = EQL.title;
-  $('#view').innerHTML = `<a class="back" href="#/">← Calcul littéral</a>${EQL.art[0]}<h1>${t}</h1><p class="ar keep">${ta}</p><p>${l}</p><p class="ar">${la}</p>
-  <div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="${EQL.sess.length}" aria-valuenow="${n}"><i style="width:${n / EQL.sess.length * 100}%"></i></div>
-  <ol class="path">${EQL.sess.map((s, i) => `<li><a href="#/eq/${i + 1}" class="${S.done['eq' + i] ? 'done' : ''}"><span class="k">${S.done['eq' + i] ? '✓' : i + 1}</span><span><span class="t">${s[0]}</span> · <bdi class="ar keep">${s[1]}</bdi><small>${s[2]}</small></span></a></li>`).join('')}</ol>`;
+function lessonHome(id) {
+  const L = LS[id], n = L.sess.filter((_, i) => S.done[id + i]).length, [t, ta, l, la] = L.title;
+  const nextLink = id === 'eq' ? '<p><a class="btn primary" href="#/pw">Leçon suivante : les puissances · القوى</a></p>' : '';
+  $('#view').innerHTML = `<a class="back" href="${id === 'pw' ? '#/eq' : '#/'}">← Leçon précédente</a>${L.art[0]}<h1>${t}</h1><p class="ar keep">${ta}</p><p>${l}</p><p class="ar">${la}</p>
+  <div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="${L.sess.length}" aria-valuenow="${n}"><i style="width:${n / L.sess.length * 100}%"></i></div>
+  <ol class="path">${L.sess.map((s, i) => `<li><a href="#/${id}/${i + 1}" class="${S.done[id + i] ? 'done' : ''}"><span class="k">${S.done[id + i] ? '✓' : i + 1}</span><span><span class="t">${s[0]}</span> · <bdi class="ar keep">${s[1]}</bdi><small>${s[2]}</small></span></a></li>`).join('')}</ol>${nextLink}`;
 }
 
 /* ---- shared: a row of tiles ---- */
@@ -330,13 +331,14 @@ const ART = [
 ];
 
 const VIEWS = [magie, tuiles, detective, machine, train, creer];
-const EQL = window.EQ({ $, $$, esc, ar, both, toast, finish, pic, spark });
+const H = { $, $$, esc, ar, both, toast, finish, pic, spark };
+const LS = { eq: window.EQ(H), pw: window.PW(H) };
 function route() {
-  const m = location.hash.match(/^#\/(eq)?\/?(\d*)$/) || [];
-  const eq = !!m[1], k = +m[2] - 1, L = eq ? EQL : { sess: SESS, views: VIEWS, art: ART }, base = eq ? '#/eq' : '#/';
-  pre = eq ? 'eq' : '';
-  if (!L.views[k]) { eq ? eqHome() : home(); window.scrollTo(0, 0); return; }
-  $('#view').innerHTML = `<a class="back" href="${base}">← Les étapes</a>${L.art[k]}<section class="panel" id="body"></section><div class="row" id="next" hidden><a class="btn primary" href="${k < L.sess.length - 1 ? (eq ? '#/eq/' : '#/') + (k + 2) : base}">${k < L.sess.length - 1 ? 'Étape suivante' : 'Terminer'}</a></div>`;
+  const m = location.hash.match(/^#\/(eq|pw)?\/?(\d*)$/) || [];
+  const id = m[1] || '', k = +m[2] - 1, L = id ? LS[id] : { sess: SESS, views: VIEWS, art: ART }, base = '#/' + id, step = id ? base + '/' : '#/';
+  pre = id;
+  if (!L.views[k]) { id ? lessonHome(id) : home(); window.scrollTo(0, 0); return; }
+  $('#view').innerHTML = `<a class="back" href="${base}">← Les étapes</a>${L.art[k]}<section class="panel" id="body"></section><div class="row" id="next" hidden><a class="btn primary" href="${k < L.sess.length - 1 ? step + (k + 2) : base}">${k < L.sess.length - 1 ? 'Étape suivante' : 'Terminer'}</a></div>`;
   L.views[k]($('#body'));
   if (S.done[pre + k]) $('#next').hidden = false;
   window.scrollTo(0, 0);

@@ -31,3 +31,17 @@ console.log(bad ? 'FAIL ' + bad : `OK ${Object.keys(g.G).length * N} exercises`)
   }
   console.log('OK', count, 'équations');
 }
+
+// puissances
+{
+  const P = require('../site/assets/pw.js');
+  let count = 0;
+  for (const k of Object.keys(P.G)) for (let i = 0; i < 3000; i++) {
+    const ex = P.G[k](Math.random);
+    const fail = m => { throw new Error(k + ' ' + ex.q + ' sol=' + ex.sol + ' : ' + m); };
+    if (!P.close(ex.lhs, ex.rhs(ex.sol))) fail('solution ' + ex.lhs);
+    for (const v of ex.traps) if (P.close(ex.lhs, ex.rhs(v))) fail('trap ' + v);
+    count++;
+  }
+  console.log('OK', count, 'puissances');
+}
