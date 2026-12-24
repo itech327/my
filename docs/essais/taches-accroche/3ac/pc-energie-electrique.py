@@ -1,0 +1,8 @@
+"""Accroche, 3AC physique-chimie, énergie électrique (tâche pilote 1)."""
+LECON = 'pc-3ac-energie-electrique'
+T = {}
+T[1] = dict(aria="Un chargeur de téléphone de 20 watts deux heures par nuit, face à une bouilloire de 2000 watts dix minutes par jour, pendant un mois",
+ svg='<rect class="l" x="40" y="70" width="44" height="80" rx="8"/><path class="l thin" d="M62 150V185"/><text x="62" y="60" text-anchor="middle">20 W</text><text x="62" y="210" text-anchor="middle">2 h / nuit</text><path class="l" d="M225 150H305L295 85H235Z"/><path class="l" d="M300 95Q330 105 303 135"/><path class="l" d="M235 85Q265 70 295 85"/><text x="265" y="60" text-anchor="middle">2 000 W</text><text x="265" y="210" text-anchor="middle">10 min / jour</text><text class="q" x="160" y="120" text-anchor="middle">?</text><g class="scn-rev"><text class="m1" x="160" y="95" text-anchor="middle">1,2 kWh</text><text class="m2" x="160" y="125" text-anchor="middle">contre</text><text class="m3" x="160" y="155" text-anchor="middle">10 kWh</text></g>',
+ tease="Sur un mois, qui coûte le plus : le chargeur toutes les nuits, ou la bouilloire du thé ?", teaseAr="خلال شهر، أيهما أغلى: الشاحن كل ليلة أم غلاية الشاي؟",
+ q="le plus cher, c’est…", opts=['le chargeur', 'la bouilloire', 'pareil'], rev="Chargeur : 20 × 2 × 30 = 1 200 Wh = 1,2 kWh. Bouilloire : 2 000 W pendant 10 min (1/6 h) chaque jour, soit 2 000 × 30 ÷ 6 = 10 000 Wh = 10 kWh. La bouilloire, plus de huit fois plus.", revAr="الطاقة تتعلق بالقدرة وبالمدة معًا: E = P × t.",
+ voix=["الشارجور ديال التيليفون كل ليلة، ولا الغلاية ديال الما عشر دقايق فالنهار، شكون فيهم كياكل الضو كتر فالشهر؟"], qui=['إلياس'])
