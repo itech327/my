@@ -334,6 +334,10 @@ const ART = [
 const VIEWS = [magie, tuiles, detective, machine, train, creer];
 const H = { $, $$, esc, ar, both, toast, finish, pic, spark };
 const LS = { eq: window.EQ(H), pw: window.PW(H) };
+/* septième station, commune aux trois leçons */
+const Qs = window.QQ(H);
+SESS.push(Qs.sess); VIEWS.push(Qs.view('calc')); ART.push(Qs.art);
+for (const id of ['eq', 'pw']) { LS[id].sess.push(Qs.sess); LS[id].views.push(Qs.view(id)); LS[id].art.push(Qs.art); }
 function route() {
   const m = location.hash.match(/^#\/(eq|pw)?\/?(\d*)$/) || [];
   const id = m[1] || '', k = +m[2] - 1, L = id ? LS[id] : { sess: SESS, views: VIEWS, art: ART }, base = '#/' + id, step = id ? base + '/' : '#/';
