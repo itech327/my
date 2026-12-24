@@ -2,7 +2,7 @@
 (() => {
 const PC = window.PC2AC;
 PC.add({ id: 'animaux', n: 7, sym: 'An', sem: 2, title: ['La reproduction chez les animaux', 'التوالد عند الحيوانات'],
-  voix: 'عندو ذنب وكيعوم، ولكن ماشي حوتة. آشنو غادي يولّي؟',
+  voix: 'عندو ذيل وكيعوم، ولكن ماشي حوتة. آشنو غادي يولّي؟',
   hook: { title: ['Le nageur de la mare', 'سبّاح البركة'],
     tease: ['Au printemps, dans une mare près d’Ifrane, de petites bêtes à queue nagent.', 'في الربيع، في بركة قرب إفران، تسبح كائنات صغيرة بذيل.'],
     text: ['Elles respirent avec des branchies et ressemblent à de petits poissons.', 'تتنفس بالخياشيم وتشبه أسماكاً صغيرة.'],
@@ -62,18 +62,18 @@ PC.add({ id: 'homme', n: 9, sym: 'Hu', sem: 2, title: ['La reproduction chez l�
     text: ['Environ neuf mois plus tard naît un bébé d’environ 50 cm.', 'وبعد حوالي تسعة أشهر يولد رضيع طوله حوالي 50 cm.'],
     q: ['D’où vient cette première cellule ?', 'من أين تأتي هذه الخلية الأولى؟'],
     options: [['De l’union d’un spermatozoïde et d’un ovule.', 'من اتحاد حيوان منوي ببويضة.'], ['De la division d’une cellule de la mère seule.', 'من انقسام خلية من الأم وحدها.'], ['Du sang qui nourrit l’utérus.', 'من الدم الذي يغذي الرحم.']], ok: 0,
-    reveal: ['La fécondation, dans la trompe, donne la cellule-œuf. Elle se divise, puis se fixe dans l’utérus.', 'يعطي الإخصاب، في قناة البيض، البيضة الملقحة، فتنقسم ثم تنغرس في الرحم.'] },
+    reveal: ['La fécondation, dans la trompe, donne la cellule-œuf. Elle se divise, puis se fixe dans l’utérus.', 'يعطي الإخصاب، في قناة فالوب، البيضة الملقحة، فتنقسم ثم تنغرس في الرحم.'] },
   cards: [
     ['La puberté', 'البلوغ', 'Le corps change et les organes reproducteurs deviennent fonctionnels.', 'يتغير الجسم وتصبح الأعضاء التناسلية وظيفية.'],
     ['Les organes producteurs', 'الأعضاء المنتجة', 'Les testicules produisent des spermatozoïdes. Les ovaires libèrent des ovules, environ un par mois : l’ovulation.', 'تنتج الخصيتان الحيوانات المنوية. ويحرر المبيضان بويضة كل شهر تقريباً: الإباضة.'],
-    ['De la fécondation à la nidation', 'من الإخصاب إلى التعشيش', 'La fécondation a lieu dans la trompe. La cellule-œuf se divise et s’installe dans l’utérus.', 'يقع الإخصاب في قناة البيض، ثم تنقسم البيضة وتستقر في الرحم.'],
+    ['De la fécondation à la nidation', 'من الإخصاب إلى التعشيش', 'La fécondation a lieu dans la trompe. La cellule-œuf se divise et s’installe dans l’utérus.', 'يقع الإخصاب في قناة فالوب، ثم تنقسم البيضة وتستقر في الرحم.'],
     ['La grossesse', 'الحمل', 'Environ 9 mois : l’embryon puis le fœtus se développe, nourri par le placenta.', 'حوالي 9 أشهر: تنمو المضغة ثم الجنين، ويتغذى عبر المشيمة.'],
   ],
   lab: { tab: ['Les débuts de la vie', 'بدايات الحياة'], sim: 'pregnancy', intro: ['Suis la cellule-œuf, puis fais passer les mois.', 'تتبع البيضة ثم مرر الأشهر.'],
     missions: [['nid', 'Suis le trajet jusqu’à la nidation.', 'تتبع المسار حتى التعشيش.'], ['nais', 'Va jusqu’à la naissance.', 'تابع حتى الولادة.']] },
-  words: [['puberté', 'البلوغ', 'Période où le corps devient capable de se reproduire.'], ['ovulation', 'الإباضة', 'Libération d’un ovule.'], ['trompe', 'قناة البيض', 'Conduit entre l’ovaire et l’utérus.'], ['utérus', 'الرحم', 'Organe où se développe le bébé.'], ['nidation', 'التعشيش', 'Fixation dans l’utérus.'], ['embryon', 'المضغة', 'Premières semaines du développement.'], ['fœtus', 'الجنين', 'Suite du développement jusqu’à la naissance.'], ['placenta', 'المشيمة', 'Permet les échanges avec la mère.']],
+  words: [['puberté', 'البلوغ', 'Période où le corps devient capable de se reproduire.'], ['ovulation', 'الإباضة', 'Libération d’un ovule.'], ['trompe', 'قناة فالوب', 'Conduit entre l’ovaire et l’utérus.'], ['utérus', 'الرحم', 'Organe où se développe le bébé.'], ['nidation', 'التعشيش', 'Fixation dans l’utérus.'], ['embryon', 'المضغة', 'Premières semaines du développement.'], ['fœtus', 'الجنين', 'Suite du développement jusqu’à la naissance.'], ['placenta', 'المشيمة', 'Permet les échanges avec la mère.']],
   quiz: [
-    ['La fécondation a lieu :', 'يقع الإخصاب:', [['dans l’ovaire', 'في المبيض'], ['dans la trompe', 'في قناة البيض'], ['dans l’estomac', 'في المعدة']], 1, 'La cellule-œuf descend ensuite vers l’utérus.', 'ثم تنزل البيضة نحو الرحم.'],
+    ['La fécondation a lieu :', 'يقع الإخصاب:', [['dans l’ovaire', 'في المبيض'], ['dans la trompe', 'في قناة فالوب'], ['dans l’estomac', 'في المعدة']], 1, 'La cellule-œuf descend ensuite vers l’utérus.', 'ثم تنزل البيضة نحو الرحم.'],
     ['La nidation est :', 'التعشيش هو:', [['la libération de l’ovule', 'تحرير البويضة'], ['la naissance', 'الولادة'], ['la fixation dans l’utérus', 'الانغراس في الرحم']], 2, 'Elle a lieu quelques jours après la fécondation.', 'يقع بعد أيام من الإخصاب.'],
     ['Le fœtus est nourri par :', 'يتغذى الجنين عبر:', [['le placenta', 'المشيمة'], ['sa bouche', 'فمه'], ['ses poumons', 'رئتيه']], 0, 'Les échanges se font avec le sang de la mère.', 'تتم المبادلات مع دم الأم.'],
     ['Les spermatozoïdes sont produits par :', 'تنتج الحيوانات المنوية:', [['les ovaires', 'المبيضان'], ['les testicules', 'الخصيتان'], ['l’utérus', 'الرحم']], 1, 'Les ovaires, eux, libèrent les ovules.', 'أما المبيضان فيحرران البويضات.'],
@@ -106,6 +106,6 @@ PC.add({ id: 'heredite', n: 10, sym: 'Hé', sem: 2, title: ['L’hérédité', '
     ['Les caractères héréditaires sont portés par :', 'تحمل الصفات الوراثية:', [['la membrane', 'الغشاء'], ['le placenta', 'المشيمة'], ['les chromosomes', 'الصبغيات']], 2, 'Ils sont dans le noyau.', 'توجد في النواة.'],
     ['Sur 100 naissances, on attend environ :', 'من أصل 100 ولادة ننتظر حوالي:', [['une moitié de filles', 'النصف بنات'], ['toutes des filles', 'كلهن بنات'], ['aucune fille', 'ولا بنت']], 0, 'X ou Y : environ une chance sur deux.', 'X أو Y: حظ من اثنين تقريباً.'],
   ],
-  memo: { formula: '23 + 23 = 46 · XX fille · XY garçon', points: [['Les chromosomes portent les caractères héréditaires.', 'الصبغيات تحمل الصفات الوراثية.'], ['La moitié vient de chaque parent.', 'الالنصف من كل واحد من الأبوين.'], ['Le spermatozoïde apporte X ou Y.', 'الحيوان المنوي يحمل X أو Y.']] },
+  memo: { formula: '23 + 23 = 46 · XX fille · XY garçon', points: [['Les chromosomes portent les caractères héréditaires.', 'الصبغيات تحمل الصفات الوراثية.'], ['La moitié vient de chaque parent.', 'النصف من كل واحد من الأبوين.'], ['Le spermatozoïde apporte X ou Y.', 'الحيوان المنوي يحمل X أو Y.']] },
 });
 })();

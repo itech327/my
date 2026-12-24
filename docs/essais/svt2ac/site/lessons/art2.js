@@ -73,7 +73,7 @@ ART.homme = { rev: { fr: 'Un spermatozoïde et un ovule s’unissent, puis la ce
 
 const chromo = (x, y, l, c, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="${c}" stroke-width="7" stroke-linecap="round" fill="none"><path d="${l === 'Y' ? 'M-9 -16 L0 -2 L9 -16 M0 -2 V16' : 'M-10 -18 L10 18 M10 -18 L-10 18'}"/></g>`;
 ART.heredite = { rev: { fr: 'L’ovule porte X ; le spermatozoïde porte X ou Y.', ar: 'تحمل البويضة X والحيوان المنوي X أو Y.' },
-  hook: svg('Des chromosomes en forme de X et de Y', `${sky('sk10', '#101838', '#2F4C7A')}${stars}<g class="scn-rise">${chromo(108, 110, 'X', '#E86A8F', 2.3)}</g><g class="scn-pulse">${chromo(252, 110, 'X', '#8C7BF0', 2.3)}</g>${t(180, 130, '?', 'middle', '#FFD166', 64)}
+  hook: svg('Des chromosomes en forme de X et de Y', `${sky('sk10', '#101838', '#2F4C7A')}${stars}<g class="scn-pulse">${chromo(108, 110, 'X', '#E86A8F', 2.3)}</g><g class="scn-pulse">${chromo(252, 110, 'X', '#8C7BF0', 2.3)}</g>${t(180, 130, '?', 'middle', '#FFD166', 64)}
     <g class="scn-rev">${chip(24, 180, 100, 'ovule : X')}${chip(146, 180, 196, 'spermatozoïde : X ou Y')}${chromo(318, 74, 'Y', '#6AD6EF', 1.7)}</g>`),
   memo: memo('XX fille, XY garçon', 110, `${chromo(60, 46, 'X', '#E86A8F')}${chromo(94, 46, 'X', '#8C7BF0')}${chromo(248, 46, 'X', '#E86A8F')}${chromo(286, 46, 'Y', '#2B9FC4')}${t(78, 98, 'XX : fille')}${t(268, 98, 'XY : garçon')}`) };
 })();

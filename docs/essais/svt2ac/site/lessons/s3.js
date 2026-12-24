@@ -12,7 +12,7 @@ PC.add({ id: 'roches', n: 4, sym: 'Rm', sem: 1, title: ['Les roches magmatiques'
   cards: [
     ['Roche magmatique', 'الصخرة الصهارية', 'Elle se forme par refroidissement d’un magma. Elle est faite de cristaux appelés minéraux.', 'تتكون عند تبرد الصهارة، وهي مكونة من بلورات تسمى معادن.'],
     ['Structure grenue', 'البنية المحببة', 'Tous les cristaux sont visibles à l’œil nu. Refroidissement lent en profondeur. Exemple : le granite.', 'كل البلورات مرئية بالعين المجردة. تبرد بطيء في العمق. مثال: الغرانيت.'],
-    ['Les minéraux du granite', 'معادن الغرانيت', 'Quartz gris clair, feldspath rose ou blanc, mica noir et brillant.', 'المرو رمادي فاتح، الفلدسبات وردي أو أبيض، الميكا سوداء لامعة.'],
+    ['Les minéraux du granite', 'معادن الغرانيت', 'Quartz gris clair, feldspath rose ou blanc, mica noir et brillant.', 'الكوارتز رمادي فاتح، الفلدسبات وردي أو أبيض، الميكا سوداء لامعة.'],
     ['Structure microlitique', 'البنية الميكروليتية', 'Du verre et de minuscules cristaux. Refroidissement rapide en surface. Exemple : le basalte.', 'زجاج وبلورات دقيقة جداً. تبرد سريع على السطح. مثال: البازلت.'],
   ],
   lab: { tab: ['Refroidis le magma', 'برّد الصهارة'], sim: 'cooling', intro: ['Choisis la vitesse du refroidissement et regarde à la loupe.', 'اختر سرعة التبرد ولاحظ بالمكبرة.'],
@@ -22,7 +22,7 @@ PC.add({ id: 'roches', n: 4, sym: 'Rm', sem: 1, title: ['Les roches magmatiques'
     ['Le granite a une structure :', 'للغرانيت بنية:', [['grenue', 'محببة'], ['microlitique', 'ميكروليتية'], ['en couches', 'طبقية']], 0, 'Ses cristaux sont tous visibles à l’œil nu.', 'كل بلوراته مرئية بالعين المجردة.'],
     ['Un refroidissement rapide donne :', 'التبرد السريع يعطي:', [['de gros cristaux', 'بلورات كبيرة'], ['du verre et des microlites', 'زجاجاً وبلورات دقيقة'], ['du sable', 'رملاً']], 1, 'Les cristaux n’ont pas le temps de grandir.', 'لا تجد البلورات وقتاً لتكبر.'],
     ['Le granite s’est formé :', 'تكوّن الغرانيت:', [['à la surface', 'على السطح'], ['dans l’eau de mer', 'في ماء البحر'], ['en profondeur', 'في العمق']], 2, 'En profondeur, le refroidissement est lent.', 'في العمق يكون التبرد بطيئاً.'],
-    ['Lequel est un minéral du granite ?', 'أي من هذه معدن في الغرانيت؟', [['le mica', 'الميكا'], ['le basalte', 'البازلت'], ['la lave', 'اللابة']], 0, 'Quartz, feldspath et mica.', 'المرو والفلدسبات والميكا.'],
+    ['Lequel est un minéral du granite ?', 'أي من هذه معدن في الغرانيت؟', [['le mica', 'الميكا'], ['le basalte', 'البازلت'], ['la lave', 'اللابة']], 0, 'Quartz, feldspath et mica.', 'الكوارتز والفلدسبات والميكا.'],
     ['La taille des cristaux renseigne sur :', 'يخبرنا حجم البلورات عن:', [['la couleur du volcan', 'لون البركان'], ['la vitesse du refroidissement', 'سرعة التبرد'], ['le poids de la roche', 'وزن الصخرة']], 1, 'Lent : gros cristaux. Rapide : petits.', 'بطيء: بلورات كبيرة. سريع: دقيقة.'],
   ],
   memo: { formula: 'lent → grenue · rapide → microlitique', points: [['Une roche magmatique vient du refroidissement d’un magma.', 'تنتج الصخرة الصهارية عن تبرد الصهارة.'], ['Granite : lent, en profondeur, grenu (quartz, feldspath, mica).', 'الغرانيت: تبرد بطيء في العمق، محبب.'], ['Basalte : rapide, en surface, microlitique.', 'البازلت: تبرد سريع على السطح، ميكروليتي.']] },
