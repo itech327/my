@@ -67,7 +67,7 @@ function magie(el) {
       $('#ok', box).onclick = () => { i++; show(); };
       return;
     }
-    box.innerHTML = `<p class="big">Tu as trouvé… 3</p><p class="ar">النتيجة التي عندك هي [[3]]</p>
+    box.innerHTML = `<p class="big">Tu as trouvé… 3</p><p class="ar">النتيجة التي عندك هي 3</p>
       <h3>Pourquoi ton nombre n’a-t-il rien changé ?</h3><p class="ar">لماذا لم يغيّر العدد الذي اخترته شيئاً؟</p>
       <div class="opts">
         <button type="button" data-o="0">Le site a deviné le nombre que tu avais choisi.<span class="ar">الموقع خمّن العدد الذي اخترته.</span></button>
@@ -97,7 +97,7 @@ function reveal(el, ok) {
   const step = () => {
     const f = F[i];
     $('#fr', el).innerHTML = `${both(f[0], f[1])}<div class="mat">${f[2]}</div><div class="eq">${f[3]}</div>
-      <div class="row">${i < F.length - 1 ? '<button class="primary" type="button" id="nx">Étape suivante</button>' : `<p><b>x a disparu : quel que soit ton nombre, il reste 3.</b></p><p class="ar">اختفى [[x]]: مهما كان عددك يبقى [[3]].</p>`}</div>`;
+      <div class="row">${i < F.length - 1 ? '<button class="primary" type="button" id="nx">Étape suivante</button>' : `<p><b>x a disparu : quel que soit ton nombre, il reste 3.</b></p><p class="ar">اختفى <bdi dir="ltr">x</bdi>: مهما كان عددك يبقى 3.</p>`}</div>`;
     if (i < F.length - 1) $('#nx', el).onclick = () => { i++; step(); }; else finish(0);
   };
   step();
