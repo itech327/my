@@ -1,0 +1,277 @@
+/* pc2ac · Physique-chimie 2AC · style */
+:root{
+  color-scheme:light;
+  --bg:#F4F7FB; --surface:#FFFFFF; --surface2:#EAF0F8; --ink:#13203F; --soft:#56627E; --line:#D3DCE9;
+  --mat:#2BB6D6; --mat-t:#0A7591; --rx:#E9A23B; --rx-t:#8F5400; --env:#3DAE7C; --env-t:#1B6F4E;
+  --lum:#8C7BF0; --lum-t:#5A45C8; --elec:#E86A8F; --elec-t:#A8335A;
+  --ok:#1B6F4E; --bad:#B3261E; --focus:#2F5BD3;
+  /* names the lesson widgets (fikra-spec) expect */
+  --card:var(--surface); --blue:#2F5BD3; --glow:#F5A300; --heat:#FF4B2B; --glow-text:#8F5400; --heat-text:#B3261E;
+  --radius-l:22px; --radius-m:14px; --radius-s:9px;
+  --shadow:0 1px 0 rgba(19,32,63,.04),0 8px 24px -12px rgba(19,32,63,.18);
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0E1A38; --surface:#15244A; --surface2:#1B2D58; --ink:#E8EDF7; --soft:#A9B4CC; --line:#2C3D6A;
+  --mat-t:#6AD6EF; --rx-t:#F6C46C; --env-t:#79D7AA; --lum-t:#B6AAFF; --elec-t:#F49BB6;
+  --ok:#79D7AA; --bad:#FF8A80; --focus:#8FB0FF;
+  --blue:#8FB0FF; --glow-text:#F6C46C; --heat-text:#FF8A80;
+  --shadow:0 1px 0 rgba(0,0,0,.2),0 10px 30px -14px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+:root[data-theme=dark] body{background:radial-gradient(1200px 600px at 80% -10%,#1B3470 0,transparent 60%),var(--bg)}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;font-weight:700;line-height:1.08;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(32px,7vw,52px)}
+h2{font-size:clamp(24px,5vw,32px)}
+h3{font-size:19px}
+p{margin:6px 0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ar{font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic",sans-serif;direction:rtl;text-align:right;color:var(--soft);font-size:16px;line-height:1.7}
+.noar .ar{display:none!important}
+.lt{white-space:nowrap}
+.wrap{max-width:920px;margin:0 auto;padding:0 max(4vw,16px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar: the only glass surface */
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font:700 18px "Bricolage Grotesque",sans-serif}
+.brand svg{flex:none}
+.xp{flex:1;display:flex;align-items:center;gap:8px;min-width:0}
+.xp .lvl{font-weight:600;font-size:14px;white-space:nowrap}
+.xp .meter{flex:1;height:8px;border-radius:4px;background:var(--surface2);overflow:hidden;max-width:180px}
+.xp .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--mat),var(--env));border-radius:4px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.xp .pts{font-size:13px;color:var(--soft);white-space:nowrap}
+.icon-btn{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer}
+.icon-btn[aria-pressed=true]{border-color:var(--ink)}
+.icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.toggle-ar{width:auto;padding:0 10px;font:600 14px "IBM Plex Sans Arabic",sans-serif}
+
+/* home */
+.hero{padding-top:28px;padding-bottom:8px}
+.hero p{max-width:60ch;color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:12px 14px}
+.stat b{display:block;font:700 26px "Bricolage Grotesque",sans-serif}
+.stat span{font-size:13px;color:var(--soft)}
+.sem{margin:26px 0 10px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sem h2{font-size:22px}
+.sem small{color:var(--soft)}
+
+/* periodic-table tiles: one lesson = one element; its electrons are the five sessions */
+.table{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.tile{--f:var(--mat);--ft:var(--mat-t);position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:176px;padding:12px 12px 10px;border-radius:var(--radius-m);background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--f);text-decoration:none;box-shadow:var(--shadow);transition:transform .15s ease,border-color .15s ease}
+.tile:hover{transform:translateY(-2px)}
+.tile.rx{--f:var(--rx);--ft:var(--rx-t)}.tile.env{--f:var(--env);--ft:var(--env-t)}.tile.lum{--f:var(--lum);--ft:var(--lum-t)}.tile.elec{--f:var(--elec);--ft:var(--elec-t)}
+.tile .z{font:500 13px "IBM Plex Sans",sans-serif;color:var(--soft)}
+.tile .sym{font:800 44px/1 "Bricolage Grotesque",sans-serif;color:var(--ft);letter-spacing:-.03em;margin:2px 0 4px}
+.tile .nm{font-weight:600;font-size:15px;line-height:1.25}
+.tile .ar{font-size:14px;line-height:1.5}
+.tile .shell{position:absolute;top:10px;right:10px}
+.tile.soon{opacity:.55;box-shadow:none;border-top-color:var(--line);pointer-events:none}
+.tile.soon .sym{color:var(--soft)}
+.shell circle.orb{fill:none;stroke:var(--line);stroke-width:1.5}
+.shell circle.e{fill:var(--surface);stroke:var(--line);stroke-width:1.5;transition:fill .3s}
+.shell circle.e.on{fill:var(--f);stroke:var(--f)}
+.shell circle.nuc{fill:var(--ft)}
+
+/* lesson page */
+.lhead{display:flex;gap:16px;align-items:center;padding:22px 0 6px}
+.lhead .tile{min-height:auto;width:112px;flex:none;pointer-events:none;box-shadow:none}
+.lhead .tile .sym{font-size:38px}
+.lhead h1{font-size:clamp(26px,6vw,40px)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--soft);text-decoration:none;font-weight:500}
+.path{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.path a{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);text-decoration:none;min-height:64px}
+.path a .k{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font:700 17px "Bricolage Grotesque",sans-serif}
+.path a.done .k{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.path a .t{font-weight:600}
+.path a .d{font-size:13px;color:var(--soft)}
+.path a .min{font-size:13px;color:var(--soft);white-space:nowrap}
+
+/* session */
+.steps{display:flex;gap:6px;margin:14px 0 4px}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--surface2)}
+.steps i.done{background:var(--ok)}.steps i.cur{background:var(--ink)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-l);padding:18px;margin:12px 0;box-shadow:var(--shadow)}
+.panel h2{margin-bottom:6px}
+.kicker{font-size:14px;color:var(--soft);font-weight:500;margin:0 0 4px}
+.hookq{font:600 20px/1.35 "IBM Plex Sans",sans-serif;margin:10px 0}
+.opts{display:grid;gap:8px;margin:12px 0}
+.opt{text-align:start;min-height:52px;padding:10px 14px;border-radius:var(--radius-m);border:1.5px solid var(--line);background:var(--surface);cursor:pointer;display:block;width:100%}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt .ar{font-size:15px;margin:2px 0 0}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.opt:disabled{cursor:default}
+.why{border-radius:var(--radius-m);padding:10px 14px;margin:8px 0;background:var(--surface2);border-inline-start:4px solid var(--soft)}
+.why.ok{border-color:var(--ok)}.why.no{border-color:var(--bad)}
+.why b{display:block;margin-bottom:2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.btn{min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.4;cursor:default}
+.cards{display:grid;gap:10px;margin:12px 0}
+details.cc{background:var(--surface2);border-radius:var(--radius-m);padding:0 14px;border:1px solid var(--line)}
+details.cc summary{cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;list-style:none}
+details.cc summary::-webkit-details-marker{display:none}
+details.cc summary::after{content:"+";font:400 24px/1 "IBM Plex Sans",sans-serif;color:var(--soft);transition:transform .2s}
+details.cc[open] summary::after{transform:rotate(45deg)}
+details.cc .body{padding:0 0 12px}
+
+/* flashcards */
+.flash{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px;margin:12px 0}
+.fc{perspective:900px;min-height:150px;border:0;background:none;padding:0;cursor:pointer;text-align:center}
+.fc .in{position:relative;display:block;width:100%;height:100%;min-height:150px;transition:transform .45s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--radius-m);border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px;gap:4px}
+.fc .face.back{transform:rotateY(180deg);background:var(--surface2)}
+.fc .term{font:700 19px "Bricolage Grotesque",sans-serif}
+.fc .arterm{font:500 18px "IBM Plex Sans Arabic",sans-serif;direction:rtl}
+.fc .def{font-size:13px;color:var(--soft);line-height:1.4}
+.fc.seen .face.front{border-color:var(--ok)}
+.noar .fc .arterm{display:block!important}
+
+/* quiz */
+.qcount{font-size:14px;color:var(--soft)}
+.score{font:800 56px/1 "Bricolage Grotesque",sans-serif}
+
+/* résumé */
+.memo{border:2px solid var(--ink);border-radius:var(--radius-l);padding:16px;margin:12px 0;background:var(--surface)}
+.memo ul{margin:6px 0;padding-inline-start:20px}
+.memo li{margin:6px 0}
+.memo .formula{font:700 clamp(20px,5vw,28px) "Bricolage Grotesque",sans-serif;text-align:center;padding:10px;border-radius:var(--radius-m);background:var(--surface2);margin:10px 0;direction:ltr}
+
+/* badges and toast */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0 30px}
+.badge{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:var(--radius-m);border:1px dashed var(--line);color:var(--soft);font-size:14px}
+.badge.on{border-style:solid;border-color:var(--env-t);color:var(--ink);background:var(--surface)}
+.badge svg{flex:none;width:30px;height:30px}
+.toast{visibility:hidden;position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;z-index:50;transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 32px);text-align:center}
+.toast.show{visibility:visible;transform:translate(-50%,0)}
+canvas.burst{position:fixed;inset:0;pointer-events:none;z-index:40}
+footer{color:var(--soft);font-size:13px;padding:30px 0 40px}
+.reset{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+
+/* lab: the widgets of the lesson engine (fikra-spec) and our own simulations */
+.lab{margin-top:10px}
+.lab .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.lab .card{border:1px solid var(--line);border-radius:var(--radius-s);padding:6px 8px;text-align:center;background:var(--surface)}
+.lab .card small{display:block;color:var(--soft);font-size:13px}
+.lab .card b{font:700 20px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.lab .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 20px}
+.lab label,.lab .wlab{display:block;font-weight:600}
+.lab label span{font-weight:400;color:var(--soft);white-space:nowrap}
+.lab input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
+.lab .seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.lab .seg button{min-height:44px;padding:4px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+.lab .seg button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.lab .bars{display:grid;gap:4px;margin-top:6px;font-size:14px}
+.lab .bar{height:10px;border-radius:5px;background:var(--surface2);overflow:hidden}
+.lab .bar i{display:block;height:100%;border-radius:5px}
+.lab table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.lab th,.lab td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.lab th:first-child,.lab td:first-child{text-align:left}
+.lab .scroll{overflow-x:auto}
+.lab .fig{width:100%;display:block}
+.lab .ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lab .note{font-size:14px;color:var(--soft)}
+.lab button.b{min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);font-weight:600;cursor:pointer}
+.lab button.b.primary{background:var(--ink);color:var(--bg)}
+.missions{list-style:none;padding:0;margin:10px 0}
+.missions li{padding:6px 0 6px 32px;position:relative;white-space:pre-line}
+.missions li::before{content:"";position:absolute;left:0;top:9px;width:20px;height:20px;border:2px solid var(--line);border-radius:6px}
+.missions li.ok::before{border-color:var(--ok);background:var(--ok)}
+.missions li .ar{display:block}
+.simsvg{width:100%;height:auto;display:block;border-radius:var(--radius-m);background:var(--surface2)}
+.simsvg text{font-family:"IBM Plex Sans",sans-serif}
+/* the figure stays on screen while the student works the controls below it */
+@media (min-height:600px){.exp .fscene-host,.exp svg.simsvg,.exp svg.fig{position:sticky;top:64px;z-index:4;background-color:var(--surface2);border-radius:var(--radius-m)}}
+.tabs{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+
+@media (max-width:520px){
+  .stats{gap:6px}.stat{padding:10px}.stat b{font-size:22px}
+  .table{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile .sym{font-size:38px}
+  .xp .meter{max-width:none}
+  .xp .pts{display:none}
+  .lhead .tile{width:92px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.opt .ar{display:block}
+.opt,.opt:disabled{color:var(--ink);opacity:1}
+.opt .ar{color:var(--soft)}
+.noar .lab small[style*="Naskh"],.noar .lab small.ar,.noar .lab .seg small{display:none!important}
+/* lesson header: the tile is the element badge only (the title is beside it), electrons under the symbol */
+.lhead .tile{width:96px;min-height:118px;padding:10px}
+.lhead .tile .nm,.lhead .tile .ar{display:none}
+.lhead .tile .shell{top:auto;bottom:8px;right:auto;left:10px}
+.lhead .tile .sym{font-size:34px;margin-bottom:34px}
+/* scenes (lessons/art.js) */
+.scene{margin:12px 0;padding:0}
+.scene .scn{display:block;width:100%;height:auto;border-radius:var(--radius-m);background:var(--surface2)}
+.scene figcaption:empty{display:none}
+.scene figcaption{margin-top:8px}
+.memo .scn-m{display:block;width:100%;max-width:420px;margin:6px auto;height:auto}
+.scn-ln{fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.scn-w{stroke:var(--ink)}
+.scn-box{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.scn-pipe{fill:none;stroke:var(--soft);stroke-width:7;stroke-linecap:round}
+.scn-hole{fill:var(--ink)}
+.scn-pot{fill:var(--surface);stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
+.scn-fy{fill:var(--rx);opacity:.9}
+.scn-fo{fill:var(--elec);opacity:.55}
+.scn-soot{fill:#1d1d22;opacity:0;animation:scn-soot 7s ease-in .6s forwards}
+.scn-flk{transform-box:fill-box;transform-origin:50% 100%;animation:scn-flk .45s ease-in-out infinite alternate}
+.scn-o{fill:var(--mat)}
+.scn-c{fill:#1d1d22;stroke:var(--soft);stroke-width:.6}
+.scn-rev{opacity:0;transition:opacity .4s}
+.scn.rev .scn-rev{opacity:1}
+.scn.rev .scn-air{animation:scn-air 2.4s linear infinite}
+.scn.rev .scn-rise{animation:scn-rise 1.8s ease-out infinite}
+.scn-atC{fill:#2a2c33;stroke:var(--soft);stroke-width:1.5}
+.scn-atO{fill:var(--elec);stroke:var(--surface);stroke-width:2}
+.scn-arrow{fill:none;stroke:var(--soft);stroke-width:3;stroke-dasharray:6 6;animation:scn-dash 1s linear infinite}
+.scn-m .scn-out{transform-box:fill-box;transform-origin:center;animation:scn-pop 3s ease-in-out infinite}
+.scn-m .scn-in{animation:scn-fade 3s ease-in-out infinite}
+@keyframes scn-flk{from{transform:scaleY(1) skewX(0)}to{transform:scaleY(.88) skewX(4deg)}}
+@keyframes scn-soot{to{opacity:.8}}
+@keyframes scn-air{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(45px);opacity:0}}
+@keyframes scn-rise{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-9px);opacity:0}}
+@keyframes scn-dash{to{stroke-dashoffset:-12}}
+@keyframes scn-pop{0%,30%{opacity:.25;transform:scale(.9)}55%,100%{opacity:1;transform:scale(1)}}
+@keyframes scn-fade{0%,30%{opacity:1}55%,100%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.scn *{animation:none!important}.scn-soot{opacity:.8}.scn.rev .scn-rev{opacity:1}.scn-m .scn-in{opacity:1}}
+.scn-zl{fill:none;stroke:var(--soft);stroke-width:1;opacity:.18}
+.scn-g0{stop-color:var(--rx);stop-opacity:.45}.scn-g1{stop-color:var(--rx);stop-opacity:0}
+.scn-spout{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round}
+.scn-steam{fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;opacity:0;animation:scn-steam 2.7s ease-out infinite}
+.scn-bond{stroke:var(--soft);stroke-width:5}
+.scn-sym{font:700 15px "IBM Plex Sans",sans-serif;fill:#fff;text-anchor:middle}
+.scn-op{font:700 22px "IBM Plex Sans",sans-serif;fill:var(--soft);text-anchor:middle}
+@keyframes scn-steam{0%{opacity:0;transform:translateY(4px)}30%{opacity:.7}100%{opacity:0;transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.scn-steam{opacity:.5}}
+/* hook: picture first, one surprising line, then the bet */
+#body .scene{margin:0 0 14px}
+.htitle{font:600 15px/1.3 "IBM Plex Sans",sans-serif;color:var(--soft);margin:0 0 6px}
+.htitle .ar{display:inline;font-size:15px}
+.tease{font:700 clamp(22px,6.2vw,30px)/1.2 "Bricolage Grotesque",sans-serif;color:var(--ink);margin:4px 0 6px;letter-spacing:-.01em}
+.tease-ar{font-size:19px;font-weight:600;color:var(--ink);margin:0 0 12px}
+.ctx{font-size:15px;color:var(--soft);border-inline-start:3px solid var(--line);padding-inline-start:12px;margin:12px 0}
+.ctx p{margin:4px 0}
+.bet{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;background:var(--rx);color:#1d1d22;font:700 13px "IBM Plex Sans",sans-serif}
+.bet .ar{display:inline;color:#1d1d22}
+.noar .bet .ar{display:none}
+.voix{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:10px 0}
+.voix button{min-height:44px;padding:8px 18px;border:2px solid var(--rx);border-radius:999px;background:var(--rx);color:#1d1d22;font:700 15px "IBM Plex Sans",sans-serif;cursor:pointer}
+.voix button .ar{display:inline;color:#1d1d22}
+.voix p{margin:0;flex:1 1 100%;font-size:18px;text-align:right;direction:rtl}
+
+.shell .st{fill:none;stroke:var(--soft);stroke-width:1.2}.shell .st.on{fill:var(--env);stroke:var(--env-t)}
+.btn.primary .ar,.seg button.on .ar{color:inherit}
