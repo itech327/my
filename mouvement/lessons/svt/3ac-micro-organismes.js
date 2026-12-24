@@ -14,9 +14,10 @@
       var col = TYPES[type || 'bactérie'];
       for (var i = 0; i < n; i++) {
         var a = i * 2.39996, r = 8 + 78 * Math.sqrt((i + 0.5) / Math.max(n, 1)), x = 180 + r * Math.cos(a), y = 105 + r * Math.sin(a);
-        if (type === 'virus') { S('circle', { cx: x, cy: y, r: 3, fill: col }, pop); }
-        else if (type === 'levure') { S('ellipse', { cx: x, cy: y, rx: 5, ry: 4, fill: col }, pop); }
-        else S('rect', { x: x - 5, y: y - 2.5, width: 10, height: 5, rx: 2.5, fill: col, transform: 'rotate(' + (i * 37 % 180) + ' ' + x + ' ' + y + ')' }, pop);
+        var w = S('g', { 'class': 'amb-drift' }, pop); w.style.animationDelay = (i % 9) * 0.4 + 's'; w.style.animationDuration = (3 + (i % 4)) + 's';   // ils bougent sous le microscope
+        if (type === 'virus') { S('circle', { cx: x, cy: y, r: 3, fill: col }, w); }
+        else if (type === 'levure') { S('ellipse', { cx: x, cy: y, rx: 5, ry: 4, fill: col }, w); }
+        else S('rect', { x: x - 5, y: y - 2.5, width: 10, height: 5, rx: 2.5, fill: col, transform: 'rotate(' + (i * 37 % 180) + ' ' + x + ' ' + y + ')' }, w);
       }
       tl.textContent = lab || '';
     };

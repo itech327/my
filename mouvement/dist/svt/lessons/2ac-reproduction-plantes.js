@@ -6,7 +6,7 @@
   /* fleur en coupe ; f = 0 fleur, 1 fruit */
   function fleur(svg, cx, cy) {
     var e = { g: S('g', { 'data-keep': 1 }, svg) }, g = e.g;
-    e.pet = S('g', {}, g);
+    e.pet = S('g', { 'class': 'amb-sway' }, g);
     S('path', { d: 'M' + (cx - 10) + ' ' + cy + ' C ' + (cx - 90) + ' ' + (cy - 30) + ', ' + (cx - 80) + ' ' + (cy - 110) + ', ' + (cx - 20) + ' ' + (cy - 70) + ' Z', fill: '#f6c6d3' }, e.pet);
     S('path', { d: 'M' + (cx + 10) + ' ' + cy + ' C ' + (cx + 90) + ' ' + (cy - 30) + ', ' + (cx + 80) + ' ' + (cy - 110) + ', ' + (cx + 20) + ' ' + (cy - 70) + ' Z', fill: '#f6c6d3' }, e.pet);
     e.sep = S('path', { d: 'M' + (cx - 30) + ' ' + (cy + 4) + ' q30 20 60 0', fill: '#5fae5a' }, g);

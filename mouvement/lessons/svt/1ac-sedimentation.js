@@ -10,11 +10,13 @@
     S('path', { d: 'M0 200 L0 70 L40 40 L80 80 L120 120 L150 200 Z', fill: '#6b5a4a' }, g);
     var mer = S('path', { d: 'M150 100 H360 V200 H150 Z', fill: 'rgba(80,140,220,.35)' }, g);
     S('path', { d: 'M120 120 L150 100', stroke: '#7fb2ff', 'stroke-width': 3 }, g);
+    S('path', { d: 'M120 120 L150 100', stroke: '#cfe3f0', 'stroke-width': 1.5, 'class': 'amb-flow' }, g);   // la rivière coule
+    S('path', { d: 'M156 106 q14 -5 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0', stroke: '#9fc3f5', 'stroke-width': 1.5, fill: 'none', 'class': 'amb-drift' }, g);
     var coq = S('path', { d: 'M0 0 q8 -12 16 0 z', fill: '#f2e3c4', stroke: '#141517' }, g);
     g.set = function (n, grains, fossile) { // n couches, grains en transport, coquillage
       while (lay.firstChild) lay.removeChild(lay.firstChild); while (gr.firstChild) gr.removeChild(gr.firstChild);
       for (var i = 0; i < n; i++) S('rect', { x: 150, y: 192 - (i + 1) * 14, width: 210, height: 14, fill: COUL[i % 5], stroke: '#141517', 'stroke-width': .6 }, lay);
-      for (var k = 0; k < grains; k++) S('circle', { cx: 60 + k * 14, cy: 70 + k * 6, r: 3, fill: '#c9a36b' }, gr);
+      for (var k = 0; k < grains; k++) { var gw = S('g', { 'class': 'amb-drift' }, gr); gw.style.animationDelay = k * 0.3 + 's'; S('circle', { cx: 60 + k * 14, cy: 70 + k * 6, r: 3, fill: '#c9a36b' }, gw); }   // les grains roulent vers la mer
       coq.style.opacity = fossile ? 1 : 0; coq.setAttribute('transform', 'translate(260,' + (192 - 14 * Math.max(1, Math.min(n, 1)) + 4) + ')');
     };
     return g;

@@ -4,7 +4,7 @@
   var S = MV.S, T = MV.T;
 
   function cedre(svg, x, y, s) {
-    var g = S('g', {}, svg);
+    var g = S('g', { 'class': 'amb-sway' }, svg); g.style.animationDelay = (x % 7) * 0.3 + 's';   // le vent balance les cèdres
     S('rect', { x: x - 4 * s, y: y - 10 * s, width: 8 * s, height: 30 * s, fill: '#6b4f3a' }, g);
     [[0, 34, 30], [-12, 22, 22], [-24, 14, 16]].forEach(function (l) { S('path', { d: 'M' + (x - l[1] * s) + ' ' + (y + l[0] * s) + ' L' + x + ' ' + (y + (l[0] - 22) * s) + ' L' + (x + l[1] * s) + ' ' + (y + l[0] * s) + ' Z', fill: '#2f5d43' }, g); });
     return g;
@@ -12,15 +12,15 @@
   function foret(svg) {
     var e = {};
     S('rect', { x: 0, y: 200, width: 360, height: 100, fill: '#2a2620' }, svg);
-    S('circle', { cx: 300, cy: 40, r: 20, fill: '#f2c14e' }, svg);
+    S('circle', { cx: 300, cy: 40, r: 30, fill: '#f2c14e', opacity: 0.2, 'class': 'amb-glow' }, svg); S('circle', { cx: 300, cy: 40, r: 20, fill: '#f2c14e' }, svg);
     e.ombre = S('rect', { x: 0, y: 200, width: 170, height: 30, fill: 'rgba(0,0,0,.35)' }, svg);     cedre(svg, 50, 120, 1.6); cedre(svg, 130, 110, 1.9);
     e.mousses = S('g', {}, svg);
     for (var i = 0; i < 9; i++) S('ellipse', { cx: 20 + i * 16, cy: 206, rx: 8, ry: 5, fill: '#5fae5a' }, e.mousses);
     T(e.mousses, 85, 250, 'mousses, fougères', 'tag');
     e.herbes = S('g', {}, svg);
-    for (i = 0; i < 12; i++) S('path', { d: 'M' + (200 + i * 12) + ' 204 l-4 -18 M' + (200 + i * 12) + ' 204 l4 -16', stroke: '#c9b45a', 'stroke-width': 2 }, e.herbes);
+    for (i = 0; i < 12; i++) { var hw = S('g', { 'class': 'amb-sway' }, e.herbes); hw.style.animationDelay = (i % 4) * 0.35 + 's'; S('path', { d: 'M' + (200 + i * 12) + ' 204 l-4 -18 M' + (200 + i * 12) + ' 204 l4 -16', stroke: '#c9b45a', 'stroke-width': 2 }, hw); }
     T(e.herbes, 270, 250, 'graminées', 'tag');
-    e.herisson = S('g', {}, svg);
+    e.herisson = S('g', { 'class': 'amb-drift' }, svg);
     S('ellipse', { cx: 180, cy: 196, rx: 14, ry: 8, fill: '#7a6a5a' }, e.herisson); S('circle', { cx: 193, cy: 196, r: 3, fill: '#3a2f25' }, e.herisson);
     e.instr = S('g', {}, svg);
     [['thermomètre', 60, 280], ['luxmètre', 180, 280], ['hygromètre', 300, 280]].forEach(function (k) { S('rect', { x: k[1] - 44, y: k[2] - 16, width: 88, height: 22, rx: 6, fill: '#17181a', stroke: 'var(--acc)' }, e.instr); T(e.instr, k[1], k[2], k[0], 'tag'); });

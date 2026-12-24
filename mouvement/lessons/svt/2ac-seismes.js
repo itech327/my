@@ -14,6 +14,12 @@
     e.lf = T(svg, 238, 280, 'faille', 'tag', 'start');
     e.ondes = S('g', {}, svg);
     e.cercles = [0, 1, 2].map(function () { return S('circle', { cx: 196, cy: 210, r: 0, fill: 'none', stroke: '#ff5c5c', 'stroke-width': 2 }, e.ondes); });
+    // ondes qui continuent de partir du foyer, dans toutes les directions
+    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) [0, 1, 2].forEach(function (i) {
+      var w = S('circle', { cx: 196, cy: 210, r: 120, fill: 'none', stroke: '#ff8a5c', 'stroke-width': 1.5, 'data-nodraw': 1 }, e.ondes);
+      w.style.transformBox = 'view-box'; w.style.transformOrigin = '196px 210px';
+      if (w.animate) w.animate([{ transform: 'scale(.05)', opacity: 0.9 }, { transform: 'scale(1)', opacity: 0 }], { duration: 2400, delay: i * 800, iterations: Infinity, easing: 'cubic-bezier(.2,0,.4,1)' });
+    });
     e.foyer = S('g', {}, svg);
     S('path', { d: 'M196 198 l4 8 l9 1 l-7 6 l2 9 l-8 -5 l-8 5 l2 -9 l-7 -6 l9 -1 Z', fill: '#ffd166' }, e.foyer);
     e.foyer.appendChild(T(svg, 182, 214, 'foyer', 'lbl', 'end'));

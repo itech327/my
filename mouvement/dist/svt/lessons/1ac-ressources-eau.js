@@ -11,8 +11,9 @@
     S('path', { d: 'M120 150 L190 70 L250 150 H360 V210 H120 Z', fill: '#6b5a4a' }, g);
     var nappe = S('rect', { x: 200, y: 182, width: 160, height: 18, fill: 'rgba(80,140,220,.6)' }, g); nappe.style.transition = 'height .8s, y .8s'; T(g, 280, 196, 'nappe', 'tag');
     S('rect', { x: 318, y: 120, width: 12, height: 70, fill: '#2a2d33', stroke: '#9aa0a8' }, g); T(g, 324, 112, 'puits', 'tag');
+    S('path', { d: 'M6 160 q14 -5 28 0 t28 0 t28 0', stroke: '#9fc3f5', 'stroke-width': 1.5, fill: 'none', 'class': 'amb-drift' }, g);   // vague
     var nuage = S('path', { d: 'M110 50 a14 14 0 0 1 26 -8 a16 16 0 0 1 30 4 a12 12 0 0 1 -4 22 h-48 a10 10 0 0 1 -4 -18 z', fill: '#d9dde2' }, g);
-    var A = function (k, d, lab, lx, ly) { var p = S('g', {}, g); S('path', { d: d, stroke: '#7fb2ff', 'stroke-width': 3, fill: 'none', 'stroke-dasharray': '6 4' }, p); T(p, lx, ly, lab, 'tag'); fl[k] = p; };
+    var A = function (k, d, lab, lx, ly) { var p = S('g', {}, g); S('path', { d: d, stroke: '#7fb2ff', 'stroke-width': 3, fill: 'none', 'class': 'amb-flow' }, p); T(p, lx, ly, lab, 'tag'); fl[k] = p; };
     A('ev', 'M50 140 V70', 'évaporation', 52, 60);
     A('co', 'M60 64 Q90 40 110 54', 'condensation', 98, 28);
     A('pr', 'M170 75 V110 M182 75 V105 M194 75 V110', 'précipitations', 230, 70);

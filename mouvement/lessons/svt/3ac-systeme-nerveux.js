@@ -11,6 +11,7 @@
     var g = S('g', { 'data-keep': 1 }, svg), lk = {}, nd = {};
     [['rec', 'sens'], ['sens', 'moe'], ['moe', 'cer'], ['moe', 'mot'], ['mot', 'mus']].forEach(function (p) {
       lk[p.join('-')] = S('line', { x1: N[p[0]][0], y1: N[p[0]][1], x2: N[p[1]][0], y2: N[p[1]][1], stroke: '#5b6068', 'stroke-width': 4 }, g);
+      var m = S('line', { x1: N[p[0]][0], y1: N[p[0]][1], x2: N[p[1]][0], y2: N[p[1]][1], 'class': 'amb-cur' }, g); m.style.stroke = 'var(--acc)'; m.style.opacity = 0; lk[p.join('-')].msg = m;   // le message nerveux qui circule
     });
     Object.keys(N).forEach(function (k) {
       var n = N[k]; nd[k] = S('circle', { cx: n[0], cy: n[1], r: 11, fill: '#1d1f23', stroke: '#5b6068', 'stroke-width': 2.5 }, g);
@@ -19,7 +20,7 @@
     g.set = function (on) { // liste de nœuds allumés, dans l'ordre
       on = on || [];
       Object.keys(nd).forEach(function (k) { var a = on.indexOf(k) >= 0; nd[k].setAttribute('stroke', a ? 'var(--acc)' : '#5b6068'); nd[k].setAttribute('fill', a ? 'rgba(86,208,127,.35)' : '#1d1f23'); });
-      Object.keys(lk).forEach(function (k) { var p = k.split('-'), a = on.indexOf(p[0]) >= 0 && on.indexOf(p[1]) >= 0; lk[k].setAttribute('stroke', a ? 'var(--acc)' : '#5b6068'); });
+      Object.keys(lk).forEach(function (k) { var p = k.split('-'), a = on.indexOf(p[0]) >= 0 && on.indexOf(p[1]) >= 0; lk[k].setAttribute('stroke', a ? 'var(--acc)' : '#5b6068'); lk[k].msg.style.opacity = a ? 1 : 0; lk[k].setAttribute('stroke-opacity', a ? 0.45 : 1); });
     };
     return g;
   }
