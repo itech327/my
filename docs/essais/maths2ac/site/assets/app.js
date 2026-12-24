@@ -10,7 +10,7 @@ const ar = t => esc(t).replace(/\[\[(.*?)\]\]/g, '<bdi dir="ltr">$1</bdi>');
 const both = (f, a, tag = 'p') => `<${tag}>${esc(f)}</${tag}><${tag} class="ar">${ar(a)}</${tag}>`;
 const sg = v => v < 0 ? ` ${M} ${-v}` : ` + ${v}`;
 
-const KEY = 'maths2ac.v1';
+const KEY = 'maths2ac.v2';
 let S = { xp: 0, done: {}, m: [], ar: true };
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -26,6 +26,7 @@ const SESS = [
   ['Le tour de magie', 'خدعة الأعداد', 'Je devine ton résultat'],
   ['Les tuiles', 'القطع', 'Construire une expression avec les mains'],
   ['Le détective', 'المحقق', 'Un exemple guidé, puis trouver la faute'],
+  ['La machine', 'علّم الآلة', 'Donne-lui des règles et regarde-la passer l’examen'],
   ['L’entraînement', 'التمرين', 'Des exercices qui changent à chaque fois'],
   ['Ton tour à toi', 'خدعتك أنت', 'Fabrique un tour et piège un ami'],
 ];
@@ -34,7 +35,7 @@ function home() {
   const n = Object.keys(S.done).length;
   $('#view').innerHTML = `<h1>Calcul littéral</h1><p class="ar keep">الحساب الحرفي</p>
   <p>Une lettre, et tu peux deviner le résultat de quelqu’un d’autre.</p><p class="ar">بحرف واحد يمكنك أن تعرف نتيجة غيرك قبل أن يقولها.</p>
-  <div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${n}"><i style="width:${n * 20}%"></i></div>
+  <div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="${SESS.length}" aria-valuenow="${n}"><i style="width:${n / SESS.length * 100}%"></i></div>
   <ol class="path">${SESS.map((s, i) => `<li><a href="#/${i + 1}" class="${S.done[i] ? 'done' : ''}"><span class="k">${S.done[i] ? '✓' : i + 1}</span><span><span class="t">${s[0]}</span> · <bdi class="ar keep">${s[1]}</bdi><small>${s[2]}</small></span></a></li>`).join('')}</ol>`;
 }
 
@@ -112,13 +113,24 @@ function tuiles(el) {
     ['g3', 'Fais un carré dont l’aire contient 6x.', 'كوّن مربعاً في مساحته [[6x]].', (a, b) => a === 3 && b === 3],
   ];
   el.innerHTML = `<h2>Un rectangle, deux écritures</h2><p class="ar">مستطيل واحد وكتابتان</p>
-    <p>Un camarade écrit (x + 3)(x + 2) = x² + 6. Règle les tuiles et cherche ce qu’il a oublié.</p><p class="ar">كتب تلميذ <bdi dir="ltr">(x + 3)(x + 2) = x² + 6</bdi>. ابحث بالقطع عمّا نسيه.</p>
+    <form id="try" class="panel"><p><b>Avant les tuiles, tente ta chance.</b> Se tromper ici ne coûte rien.</p><p class="ar">قبل القطع، جرّب حظك. الخطأ هنا لا يُحسب عليك.</p>
+      <div class="eq">(x + 3)(x + 2)</div>
+      <div class="ans"><span>= x² +</span><span class="num"><input inputmode="numeric" aria-label="Coefficient de x"></span><span>x +</span><span class="num"><input inputmode="numeric" aria-label="Nombre seul"></span><button class="primary" type="submit">Je tente</button></div></form>
+    <div id="lab" hidden><p id="mine" aria-live="polite"></p>
     <div id="fig"></div>
     <label class="sl">a <input type="range" id="a" min="0" max="6" value="0"><b id="va"></b></label>
     <label class="sl">b <input type="range" id="b" min="0" max="6" value="0"><b id="vb"></b></label>
     <label class="sl">x vaut <input type="range" id="x" min="3" max="10" value="5"><b id="vx"></b></label>
     <div class="eq" id="e1" aria-live="polite"></div><div class="eq" id="e2"></div>
-    <ul class="missions">${goals.map(g => `<li data-m="${g[0]}">${esc(g[1])}<p class="ar">${ar(g[2])}</p></li>`).join('')}</ul>`;
+    <ul class="missions">${goals.map(g => `<li data-m="${g[0]}">${esc(g[1])}<p class="ar">${ar(g[2])}</p></li>`).join('')}</ul></div>`;
+  let guess = null;
+  $('#try', el).onsubmit = e => {
+    e.preventDefault();
+    const v = $$('#try input', el).map(i => /^\d+$/.test(i.value.trim()) ? +i.value : NaN);
+    if (v.some(Number.isNaN)) { toast('Écris un nombre dans chaque case (0 est permis)'); return; }
+    guess = v; $('#try', el).hidden = true; $('#lab', el).hidden = false;
+    $('#mine', el).innerHTML = `Ta tentative : <bdi dir="ltr">x² + ${v[0]}x + ${v[1]}</bdi>. Les tuiles vont trancher.<span class="ar" style="display:block">القطع ستحكم على محاولتك.</span>`;
+  };
   const got = new Set();
   const draw = () => {
     const a = +$('#a', el).value, b = +$('#b', el).value, x = +$('#x', el).value;
@@ -136,6 +148,10 @@ function tuiles(el) {
     $('#e1', el).textContent = `(x + ${a})(x + ${b}) = x² + ${a + b}x + ${a * b}`;
     $('#e2', el).textContent = `x = ${x} : ${x + a} × ${x + b} = ${(x + a) * (x + b)}`;
     goals.forEach(g => { if (!got.has(g[0]) && g[3](a, b)) { got.add(g[0]); $(`[data-m=${g[0]}]`, el).classList.add('ok'); toast('Mission réussie'); } });
+    if (guess && got.has('g1')) {
+      const y = 100 + 10 * guess[0] + guess[1];
+      $('#mine', el).innerHTML = `<b>Ta tentative avec x = 10 donne ${y}. Le rectangle 13 × 12 vaut 156.</b><span class="ar" style="display:block">${y === 156 ? 'محاولتك تعطي نفس المساحة.' : 'محاولتك لا تعطي نفس المساحة: ابحث في القطع عمّا ينقص.'}</span>`;
+    }
     if (got.size === goals.length) { finish(1); }
   };
   $$('input', el).forEach(i => i.oninput = draw);
@@ -177,7 +193,41 @@ function detective(el) {
   }
 }
 
-/* ---- 4 · generated practice ---- */
+/* ---- 4 · teach the machine ---- */
+const RULES = [
+  { show: 'k(x + a)', sample: 'Que fait-elle avec 3(x + 4) ?', ar: 'ماذا تفعل أمام قوس مضروب في عدد؟', opts: ['3x + 4', '3x + 12', '7x'],
+    exam: { q: '5(x + 2)', real: x => 5 * (x + 2), by: [['5x + 2', x => 5 * x + 2], ['5x + 10', x => 5 * x + 10], ['7x', x => 7 * x]] } },
+  { show: 'ax + b + cx', sample: 'Que fait-elle avec 4x + 3 + 2x ?', ar: 'كيف تختزل؟', opts: ['6x + 3', '9x', '6x² + 3'],
+    exam: { q: '7x + 4 + x', real: x => 8 * x + 4, by: [['8x + 4', x => 8 * x + 4], ['12x', x => 12 * x], ['8x² + 4', x => 8 * x * x + 4]] } },
+  { show: '(x + a)(x + b)', sample: 'Que fait-elle avec (x + 2)(x + 5) ?', ar: 'كيف تنشر جداء قوسين؟', opts: ['x² + 10', 'x² + 10x + 7', 'x² + 7x + 10'],
+    exam: { q: '(x + 4)(x + 6)', real: x => (x + 4) * (x + 6), by: [['x² + 24', x => x * x + 24], ['x² + 24x + 10', x => x * x + 24 * x + 10], ['x² + 10x + 24', x => x * x + 10 * x + 24]] } },
+];
+function machine(el) {
+  const pick = [null, null, null];
+  el.innerHTML = `<h2>Apprends à la machine</h2><p class="ar">أنت الأستاذ الآن</p>
+    <p>La machine ne sait rien. Elle applique exactement ce que tu lui apprends, même si c’est faux.</p><p class="ar">الآلة لا تعرف شيئاً، وتطبق ما تعلّمه لها حرفياً ولو كان خطأ.</p>
+    ${RULES.map((r, i) => `<div class="panel"><p><b>${r.sample}</b></p><p class="ar">${r.ar}</p><div class="row" role="group" aria-label="Règle ${i + 1}">${r.opts.map((o, j) => `<button type="button" data-r="${i}" data-o="${j}" aria-pressed="false"><bdi dir="ltr">${o}</bdi></button>`).join('')}</div></div>`).join('')}
+    <div class="row"><button class="primary" type="button" id="exam" disabled>Faire passer l’examen · امتحنها</button></div><div id="res" aria-live="polite"></div>`;
+  $$('[data-r]', el).forEach(b => b.onclick = () => {
+    pick[+b.dataset.r] = +b.dataset.o;
+    $$(`[data-r="${b.dataset.r}"]`, el).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    $('#exam', el).disabled = pick.includes(null); $('#res', el).innerHTML = '';
+  });
+  $('#exam', el).onclick = () => {
+    let good = 0;
+    const rows = RULES.map((r, i) => {
+      const [txt, f] = r.exam.by[pick[i]], A = r.exam.real(2), B = f(2), ok = A === B; if (ok) good++;
+      return `<div class="why ${ok ? '' : 'no'}"><div class="eq">${r.exam.q} → ${txt}</div><p>Contrôle avec x = 2 : la question vaut <b>${A}</b>, la réponse de la machine vaut <b>${B}</b> ${ok ? '✓' : '✗'}</p></div>`;
+    }).join('');
+    $('#res', el).innerHTML = rows + `<p class="big">${good} / 3</p>` + (good === 3
+      ? '<p><b>La machine a réussi : tes règles sont bonnes.</b></p><p class="ar">نجحت الآلة، إذن قواعدك صحيحة.</p>'
+      : '<p>Change la règle qui a échoué, puis repasse l’examen.</p><p class="ar">غيّر القاعدة التي فشلت ثم أعد الامتحان.</p>');
+    if (good === 3) finish(3);
+    $('#res', el).scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
+}
+
+/* ---- 5 · generated practice ---- */
 function train(el) {
   const GOAL = 8; let k = 0, good = 0, ex;
   el.innerHTML = `<div class="bar" role="progressbar" aria-label="Réponses justes" aria-valuemin="0" aria-valuemax="${GOAL}" aria-valuenow="0" id="pb"><i style="width:0"></i></div><p id="cnt"></p><div id="q"></div>`;
@@ -199,7 +249,7 @@ function train(el) {
         $('#fb', el).innerHTML = `<div class="why">Juste.${tries ? ' Il compte comme entraînement, pas dans la barre.' : ''}<p class="ar">صحيح.</p></div><div class="row"><button class="primary" type="button" id="nq">Suivant</button></div>`;
         $$('input, form button', el).forEach(x => x.disabled = true);
         $('#nq', el).onclick = next;
-        if (good >= GOAL) finish(3);
+        if (good >= GOAL) finish(4);
       } else {
         tries++;
         $('#fb', el).innerHTML = `<div class="why no">${both(res.msg, res.ar)}</div>${tries > 1 ? `<p>Réponse : <bdi dir="ltr">${ex.ans.map(GEN.n).join(' ; ')}</bdi></p><div class="row"><button type="button" id="nq">Un autre</button></div>` : ''}`;
@@ -230,17 +280,17 @@ function creer(el) {
     $('#rec', el).innerHTML = `<p>1. Pense à un nombre. 2. Ajoute ${p}. 3. Multiplie par ${m}.${r ? ` 4. Retire ${r}.` : ''} Puis divise par ${m} et retire ton nombre.</p>
       <div class="eq">(${m}(x + ${p})${r ? ` ${M} ${r}` : ''}) ÷ ${m} ${M} x = ${whole ? fin : `${String(c).replace('-', M)}/${m}`}</div>
       ${whole && q === 7 ? '<div class="why"><b>Ton tour est prêt.</b> Essaie-le sur quelqu’un à la maison.<p class="ar">خدعتك جاهزة. جرّبها على أحد في البيت.</p></div>' : `<p>Ton tour donne toujours ${whole ? fin : 'une fraction'}. Vise 7.</p>`}`;
-    if (whole && q === 7) finish(4);
+    if (whole && q === 7) finish(5);
   };
   $$('input', el).forEach(i => i.oninput = draw);
   draw();
 }
 
-const VIEWS = [magie, tuiles, detective, train, creer];
+const VIEWS = [magie, tuiles, detective, machine, train, creer];
 function route() {
   const k = +location.hash.replace(/^#\/?/, '') - 1;
   if (!VIEWS[k]) { home(); return; }
-  $('#view').innerHTML = `<a class="back" href="#/">← Les cinq étapes</a><section class="panel" id="body"></section><div class="row" id="next" hidden><a class="btn primary" href="#/${k < 4 ? k + 2 : ''}">${k < 4 ? 'Étape suivante' : 'Terminer'}</a></div>`;
+  $('#view').innerHTML = `<a class="back" href="#/">← Les étapes</a><section class="panel" id="body"></section><div class="row" id="next" hidden><a class="btn primary" href="#/${k < SESS.length - 1 ? k + 2 : ''}">${k < SESS.length - 1 ? 'Étape suivante' : 'Terminer'}</a></div>`;
   VIEWS[k]($('#body'));
   if (S.done[k]) $('#next').hidden = false;
   window.scrollTo(0, 0);
