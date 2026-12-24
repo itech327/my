@@ -33,7 +33,7 @@ const SESS = [
 
 function home() {
   const n = Object.keys(S.done).length;
-  $('#view').innerHTML = `<h1>Calcul littéral</h1><p class="ar keep">الحساب الحرفي</p>
+  $('#view').innerHTML = `${ART[1]}<h1>Calcul littéral</h1><p class="ar keep">الحساب الحرفي</p>
   <p>Une lettre, et tu peux deviner le résultat de quelqu’un d’autre.</p><p class="ar">بحرف واحد يمكنك أن تعرف نتيجة غيرك قبل أن يقولها.</p>
   <div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="${SESS.length}" aria-valuenow="${n}"><i style="width:${n / SESS.length * 100}%"></i></div>
   <ol class="path">${SESS.map((s, i) => `<li><a href="#/${i + 1}" class="${S.done[i] ? 'done' : ''}"><span class="k">${S.done[i] ? '✓' : i + 1}</span><span><span class="t">${s[0]}</span> · <bdi class="ar keep">${s[1]}</bdi><small>${s[2]}</small></span></a></li>`).join('')}</ol>`;
@@ -307,11 +307,24 @@ function creer(el) {
   draw();
 }
 
+/* ---- small pictures, one per stage ---- */
+const pic = (label, body) => `<svg class="art" viewBox="0 0 320 110" role="img" aria-label="${label}" direction="ltr">${body}</svg>`;
+const grid = (x, y, c, r, w, h, f) => Array.from({ length: c * r }, (_, i) => `<rect x="${x + (i % c) * w}" y="${y + Math.floor(i / c) * h}" width="${w - 2}" height="${h - 2}" rx="1" fill="${f}"/>`).join('');
+const spark = (x, y) => `<path fill="var(--u)" d="M${x} ${y - 9}l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z"/>`;
+const ART = [
+  pic('Cartes cachées et point d’interrogation', `<g transform="rotate(-14 120 60)"><rect class="c" x="92" y="20" width="52" height="74" rx="6"/><text x="118" y="66">7</text></g><g transform="rotate(12 200 60)"><rect class="c" x="174" y="20" width="52" height="74" rx="6"/><text x="200" y="66">12</text></g><rect x="132" y="10" width="56" height="84" rx="7" fill="var(--x2)"/><text x="160" y="66" class="w">?</text>${spark(62, 34)}${spark(262, 28)}${spark(250, 82)}`),
+  pic('Un jardin carré agrandi de deux côtés', `<rect x="96" y="8" width="62" height="62" fill="var(--x2)"/>${grid(160, 8, 3, 1, 14, 64, 'var(--x1)')}${grid(96, 72, 1, 2, 64, 14, 'var(--x1)')}${grid(160, 72, 3, 2, 14, 14, 'var(--u)')}<text x="127" y="45" class="w">x²</text><text class="s" x="52" y="44">Jardin</text><text class="s" x="258" y="92">+ allées</text>`),
+  pic('Une loupe sur une ligne de calcul', `<rect class="c" x="50" y="14" width="190" height="82" rx="8"/><path class="l" d="M68 36h120M68 76h96"/><path d="M68 56h130" stroke="var(--bad)" stroke-width="7" stroke-linecap="round"/><circle cx="212" cy="54" r="30" fill="none" stroke="var(--acc)" stroke-width="7"/><path d="M234 76l30 26" stroke="var(--acc)" stroke-width="11" stroke-linecap="round"/><text x="212" y="65">≠</text>`),
+  '',
+  pic('Une cible et une flèche', `<circle cx="160" cy="55" r="48" fill="var(--x2)"/><circle cx="160" cy="55" r="32" fill="var(--card)"/><circle cx="160" cy="55" r="17" fill="var(--x1)"/><circle cx="160" cy="55" r="5" fill="var(--u)"/><path d="M160 55L256 12M244 8l14 3-6 13" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>${spark(68, 30)}`),
+  pic('Une idée qui devient un tour', `<circle cx="160" cy="46" r="34" fill="var(--u)"/><path d="M146 84h28M149 94h22M154 104h12" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><text x="160" y="57">x</text><text class="s" x="72" y="62">+ 5</text><text class="s" x="248" y="62">× 2</text>${spark(100, 22)}${spark(222, 20)}`),
+];
+
 const VIEWS = [magie, tuiles, detective, machine, train, creer];
 function route() {
   const k = +location.hash.replace(/^#\/?/, '') - 1;
   if (!VIEWS[k]) { home(); return; }
-  $('#view').innerHTML = `<a class="back" href="#/">← Les étapes</a><section class="panel" id="body"></section><div class="row" id="next" hidden><a class="btn primary" href="#/${k < SESS.length - 1 ? k + 2 : ''}">${k < SESS.length - 1 ? 'Étape suivante' : 'Terminer'}</a></div>`;
+  $('#view').innerHTML = `<a class="back" href="#/">← Les étapes</a>${ART[k]}<section class="panel" id="body"></section><div class="row" id="next" hidden><a class="btn primary" href="#/${k < SESS.length - 1 ? k + 2 : ''}">${k < SESS.length - 1 ? 'Étape suivante' : 'Terminer'}</a></div>`;
   VIEWS[k]($('#body'));
   if (S.done[k]) $('#next').hidden = false;
   window.scrollTo(0, 0);
