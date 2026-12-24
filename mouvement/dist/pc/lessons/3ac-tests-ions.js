@@ -11,19 +11,44 @@
   function tube(svg, x) {
     var g = S('g', { 'data-keep': 1 }, svg);
     var liq = S('path', { d: 'M' + (x - 18) + ' 90 V170 a18 18 0 0 0 36 0 V90 Z', fill: 'rgba(127,178,255,.25)' }, g);
+    liq.style.transition = 'fill 1s';
+    var pr = S('g', {}, g);
     S('path', { d: 'M' + (x - 20) + ' 40 V170 a20 20 0 0 0 40 0 V40', fill: 'none', stroke: '#e9e9ea', 'stroke-width': 2.5 }, g);
-    var pr = S('g', {}, g), goutte = S('path', { d: 'M' + x + ' 18 q-6 10 0 14 q6 -4 0 -14 z', fill: '#e9e9ea' }, g);
-    var ti = T(g, x, 212, '', 'tag'); goutte.style.opacity = 0;
+    S('path', { d: 'M' + (x - 12) + ' 50 V168', stroke: '#fff', 'stroke-width': 2, opacity: 0.2, 'stroke-linecap': 'round' }, g);
+    // compte-gouttes au-dessus du tube, gouttes qui tombent
+    var cg = S('g', {}, g); S('path', { d: 'M' + (x - 6) + ' 0 H' + (x + 6) + ' V22 L' + x + ' 32 L' + (x - 6) + ' 22 Z', fill: 'rgba(233,233,234,.2)', stroke: '#e9e9ea', 'stroke-width': 1.5 }, cg);
+    S('rect', { x: x - 8, y: -6, width: 16, height: 10, rx: 4, fill: '#e5484d' }, cg);
+    var dr = []; [0, 0.7].forEach(function (d) { var q = S('path', { d: 'M' + x + ' 36 q-4 7 0 10 q4 -3 0 -10 z', fill: '#e9e9ea', 'class': 'amb-drop' }, cg); q.style.animationDelay = d + 's'; q.setAttribute('data-nodraw', 1); dr.push(q); });
+    var ti = T(g, x, 212, '', 'tag');
     g.set = function (ion, react) { // react : réactif ajouté ou null
       while (pr.firstChild) pr.removeChild(pr.firstChild);
-      ti.textContent = ion || ''; goutte.style.opacity = react ? 1 : 0;
+      ti.textContent = ion || ''; cg.style.opacity = react ? 1 : 0;
       var ok = ion && react && ION[ion][0] === react;
-      if (ok) for (var i = 0; i < 22; i++) S('circle', { cx: x - 14 + (i * 13) % 28, cy: 135 + (i * 7) % 48, r: 3.2, fill: ION[ion][1] }, pr);
+      // flocons : ils naissent en haut, là où tombent les gouttes, puis descendent au fond
+      if (ok) for (var i = 0; i < 26; i++) {
+        var c = S('circle', { cx: x - 14 + (i * 13) % 28, cy: 140 + (i * 7) % 44, r: 2.4 + (i % 3) * 0.8, fill: ION[ion][1] }, pr);
+        if (!CALM) { c.style.transform = 'translateY(' + (-40 - (i % 4) * 6) + 'px)'; c.style.opacity = 0; void c.getBoundingClientRect(); c.style.transition = 'transform ' + (1.4 + (i % 5) * 0.2) + 's cubic-bezier(.4,0,.6,1) ' + (0.2 + i * 0.04) + 's, opacity .4s ' + (0.2 + i * 0.04) + 's'; c.style.transform = 'none'; c.style.opacity = 1; }
+      }
       liq.setAttribute('fill', ion === 'Cu²⁺' ? 'rgba(80,150,230,.35)' : ion === 'Fe³⁺' ? 'rgba(220,170,80,.35)' : ion === 'Fe²⁺' ? 'rgba(150,200,140,.3)' : 'rgba(127,178,255,.2)');
       return ok;
     };
     return g;
   }
+  var CALM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  /* collection : un petit tube par test déjà vu, avec la couleur de son précipité */
+  function collection(svg) {
+    var g = S('g', { 'data-keep': 1 }, svg), mini = [];
+    ['Cu²⁺', 'Fe²⁺', 'Fe³⁺', 'Zn²⁺', 'Cl⁻'].forEach(function (ion, i) {
+      var x = 234 + i * 26, m = S('g', { opacity: 0.18 }, g); m.style.transition = 'opacity .6s';
+      S('path', { d: 'M' + (x - 7) + ' 120 V170 a7 7 0 0 0 14 0 V120', fill: 'none', stroke: '#e9e9ea', 'stroke-width': 1.5 }, m);
+      S('path', { d: 'M' + (x - 6) + ' 152 V170 a6 6 0 0 0 12 0 V152 Z', fill: ION[ion][1] }, m);
+      T(m, x, i % 2 ? 206 : 192, ion, 'tag'); mini.push(m);
+    });
+    T(g, 286, 104, 'déjà vus', 'tag');
+    g.upto = function (n) { mini.forEach(function (m, i) { m.setAttribute('opacity', i <= n ? 1 : 0.18); }); };
+    return g;
+  }
+
 
   MV.lesson({
     /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
@@ -82,13 +107,13 @@
     regarde: {
       vb: '0 0 360 220', label: 'Les tests',
       hud: [['i', 'ion'], ['r', 'réactif'], ['p', 'précipité']],
-      draw: function (svg) { var e = {}; e.t = tube(svg, 180); return e; },
+      draw: function (svg) { var e = {}; e.t = tube(svg, 110); e.col = collection(svg); return e; },
       steps: [
-        { cap: 'On ajoute quelques gouttes de **soude** à une solution d\'ions **Cu²⁺** : précipité **bleu**.', ar: 'نضيف قطرات من محلول الصودا إلى محلول أيونات النحاس فيتكون راسب أزرق.', hud: { i: ['Cu²⁺'], r: 'soude', p: ['bleu'] }, run: function (e) { e.t.set('Cu²⁺', 'soude'); } },
-        { cap: 'Avec les ions **Fe²⁺** : précipité **vert**.', ar: 'مع أيونات الحديد II: راسب أخضر.', hud: { i: ['Fe²⁺'], r: 'soude', p: ['vert'] }, run: function (e) { e.t.set('Fe²⁺', 'soude'); } },
-        { cap: 'Avec les ions **Fe³⁺** : précipité **rouille**.', ar: 'مع أيونات الحديد III: راسب بني.', hud: { i: ['Fe³⁺'], r: 'soude', p: ['rouille'] }, run: function (e) { e.t.set('Fe³⁺', 'soude'); } },
-        { cap: 'Avec les ions **Zn²⁺** : précipité **blanc**.', ar: 'مع أيونات الزنك: راسب أبيض.', hud: { i: ['Zn²⁺'], r: 'soude', p: ['blanc'] }, run: function (e) { e.t.set('Zn²⁺', 'soude'); } },
-        { cap: 'L\'ion **chlorure Cl⁻** se repère avec le **nitrate d\'argent** : précipité blanc qui **noircit** à la lumière.', ar: 'نكشف عن أيون الكلورور بنترات الفضة: راسب أبيض يسود في الضوء.', hud: { i: ['Cl⁻'], r: ['nitrate d\'argent'], p: 'blanc, noircit' }, run: function (e) { e.t.set('Cl⁻', 'nitrate d\'argent'); } }
+        { cap: 'On ajoute quelques gouttes de **soude** à une solution d\'ions **Cu²⁺** : précipité **bleu**.', ar: 'نضيف قطرات من محلول الصودا إلى محلول أيونات النحاس فيتكون راسب أزرق.', hud: { i: ['Cu²⁺'], r: 'soude', p: ['bleu'] }, run: function (e) { e.t.set('Cu²⁺', 'soude'); e.col.upto(0); } },
+        { cap: 'Avec les ions **Fe²⁺** : précipité **vert**.', ar: 'مع أيونات الحديد II: راسب أخضر.', hud: { i: ['Fe²⁺'], r: 'soude', p: ['vert'] }, run: function (e) { e.t.set('Fe²⁺', 'soude'); e.col.upto(1); } },
+        { cap: 'Avec les ions **Fe³⁺** : précipité **rouille**.', ar: 'مع أيونات الحديد III: راسب بني.', hud: { i: ['Fe³⁺'], r: 'soude', p: ['rouille'] }, run: function (e) { e.t.set('Fe³⁺', 'soude'); e.col.upto(2); } },
+        { cap: 'Avec les ions **Zn²⁺** : précipité **blanc**.', ar: 'مع أيونات الزنك: راسب أبيض.', hud: { i: ['Zn²⁺'], r: 'soude', p: ['blanc'] }, run: function (e) { e.t.set('Zn²⁺', 'soude'); e.col.upto(3); } },
+        { cap: 'L\'ion **chlorure Cl⁻** se repère avec le **nitrate d\'argent** : précipité blanc qui **noircit** à la lumière.', ar: 'نكشف عن أيون الكلورور بنترات الفضة: راسب أبيض يسود في الضوء.', hud: { i: ['Cl⁻'], r: ['nitrate d\'argent'], p: 'blanc, noircit' }, run: function (e) { e.t.set('Cl⁻', 'nitrate d\'argent'); e.col.upto(4); } }
       ]
     },
 

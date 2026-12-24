@@ -3,16 +3,86 @@
   'use strict';
   var S = MV.S, T = MV.T;
 
-  /* phagocytose : un globule blanc qui englobe des microbes */
+  /* une bactérie en bâtonnet, avec son flagelle ; elle dérive doucement */
+  function bact(g, x, y, r, d) {
+    var b = S('g', { transform: 'translate(' + x + ' ' + y + ') rotate(' + (r || 0) + ')' }, g);
+    var w = S('g', { 'class': 'amb-drift' }, b); w.style.animationDelay = (d || 0) + 's';
+    S('path', { d: 'M-9 0 q-6 -4 -11 0 t-9 0', stroke: '#8fd18a', 'stroke-width': 1, fill: 'none', opacity: 0.7 }, w);
+    S('rect', { x: -9, y: -4.5, width: 18, height: 9, rx: 4.5, fill: '#5fae5a', stroke: '#2f6b2c', 'stroke-width': 1 }, w);
+    S('ellipse', { cx: 1, cy: -1, rx: 4, ry: 1.6, fill: '#9fdc9a', opacity: 0.6 }, w);
+    return b;
+  }
+  /* coupe de peau : deux couches de cellules, le derme et un capillaire */
+  function peau(g, y, gap) {
+    for (var row = 0; row < 2; row++) for (var i = 0; i < 13; i++) {
+      var x = 12 + i * 26 + (row ? 13 : 0); if (x > 336) continue;
+      if (gap && x > gap[0] && x < gap[1]) continue;
+      S('rect', { x: x, y: y + row * 13, width: 24, height: 12, rx: 5, fill: row ? '#d9a585' : '#ecc3a5', stroke: '#b4836a', 'stroke-width': 1 }, g);
+    }
+    S('rect', { x: 0, y: y + 27, width: 360, height: 220 - y - 27, fill: '#b9785f', opacity: 0.55 }, g);
+    S('path', { d: 'M0 ' + (y + 46) + ' C 90 ' + (y + 36) + ' 160 ' + (y + 58) + ' 360 ' + (y + 44), stroke: '#e5484d', 'stroke-width': 5, fill: 'none', opacity: 0.55, 'stroke-linecap': 'round' }, g);
+  }
+  /* phagocytose : un globule blanc à pseudopodes qui va vers les microbes, les englobe puis les digère */
   function phago(svg) {
-    var g = S('g', { 'data-keep': 1 }, svg), m = [];
-    var gb = S('circle', { cx: 80, cy: 120, r: 30, fill: 'rgba(233,233,234,.25)', stroke: '#e9e9ea', 'stroke-width': 2 }, g); gb.style.transition = 'all 1.2s';
-    var noy = S('ellipse', { cx: 80, cy: 120, rx: 12, ry: 8, fill: '#7f6fd1' }, g); noy.style.transition = 'all 1.2s';
-    for (var i = 0; i < 4; i++) { var b = S('rect', { x: 220 + (i % 2) * 30, y: 90 + Math.floor(i / 2) * 40, width: 16, height: 9, rx: 4, fill: '#5fae5a' }, g); b.style.transition = 'all 1.2s'; m.push(b); }
-    g.set = function (k) { // 0 libre, 1 approche, 2 englobé, 3 digéré
-      var x = k >= 1 ? 230 : 80; gb.setAttribute('cx', x); noy.setAttribute('cx', x - 8); gb.setAttribute('r', k >= 2 ? 44 : 30);
-      m.forEach(function (b, i) { b.setAttribute('x', k >= 2 ? 222 + (i % 2) * 14 : 220 + (i % 2) * 30); b.setAttribute('y', k >= 2 ? 108 + Math.floor(i / 2) * 14 : 90 + Math.floor(i / 2) * 40); b.style.opacity = k >= 3 ? 0 : 1; });
+    var g = S('g', { 'data-keep': 1 }, svg);
+    S('rect', { x: 0, y: 0, width: 360, height: 220, fill: '#7a3b3b', opacity: 0.22 }, g);   // tissu sous la peau
+    peau(g, 6, [150, 205]);
+    T(g, 178, 50, 'plaie', 'tag');
+    var mic = S('g', {}, g); mic.style.transition = 'transform 1.2s cubic-bezier(.2,0,0,1), opacity .9s';
+    mic.style.transformOrigin = '255px 135px';
+    [[236, 120, 20], [262, 128, -15], [246, 148, 40], [274, 150, 5]].forEach(function (q, i) { bact(mic, q[0], q[1], q[2], i * 0.7); });
+    var deb = S('g', { opacity: 0 }, g); deb.style.transition = 'opacity .8s';
+    [[244, 128], [256, 140], [266, 132], [250, 150], [262, 152]].forEach(function (q) { S('circle', { cx: q[0], cy: q[1], r: 2, fill: '#9fdc9a', opacity: 0.8 }, deb); });
+    var cell = S('g', {}, g); cell.style.transition = 'transform 1.4s cubic-bezier(.2,0,0,1)';
+    var body = S('g', { 'class': 'amb-breathe' }, cell);
+    S('path', { d: 'M-34 2 C-40 -18 -22 -34 0 -32 C 14 -40 34 -26 36 -8 C 46 4 34 26 14 30 C 0 40 -24 34 -30 20 C -42 16 -40 8 -34 2 Z', fill: 'rgba(236,236,244,.82)', stroke: '#ffffff', 'stroke-width': 1.6 }, body);
+    [[-12, -6, 9, 6], [2, -12, 8, 6], [10, 2, 8, 6]].forEach(function (n) { S('ellipse', { cx: n[0], cy: n[1], rx: n[2], ry: n[3], fill: '#7f6fd1', stroke: '#5a4ab0', 'stroke-width': 1 }, body); });
+    [[-22, 12], [-4, 18], [20, -20], [24, 14], [-24, -14]].forEach(function (q) { S('circle', { cx: q[0], cy: q[1], r: 1.6, fill: '#b9b3e8' }, body); });
+    var arms = S('g', { opacity: 0 }, cell); arms.style.transition = 'opacity .6s';
+    S('path', { d: 'M24 -26 C 54 -44 92 -40 98 -10', stroke: '#fff', 'stroke-width': 1.6, fill: 'rgba(236,236,244,.4)' }, arms);
+    S('path', { d: 'M24 26 C 54 46 92 40 98 10', stroke: '#fff', 'stroke-width': 1.6, fill: 'rgba(236,236,244,.4)' }, arms);
+    function place(k) {
+      cell.style.transform = k >= 1 ? 'translate(186px,138px)' : 'translate(70px,150px)';
+      arms.setAttribute('opacity', k >= 2 ? 1 : 0);
+      mic.style.transform = k >= 2 ? 'translate(-10px,0) scale(.55)' : 'none';
+      mic.style.opacity = k >= 3 ? 0 : 1; deb.setAttribute('opacity', k >= 3 ? 1 : 0);
+    }
+    g.set = place; place(0);
+    return g;
+  }
+  /* anticorps : un lymphocyte libère des Y qui vont se fixer sur les microbes */
+  function anticorps(svg) {
+    var g = S('g', {}, svg), ys = [];
+    var ly = S('g', { transform: 'translate(62 112)' }, g);
+    S('circle', { r: 26, fill: 'rgba(127,178,255,.25)', stroke: '#7fb2ff', 'stroke-width': 1.6, 'class': 'amb-breathe' }, ly);
+    S('circle', { r: 17, fill: '#4f7fd6' }, ly);
+    T(g, 62, 158, 'lymphocyte', 'tag');
+    var tg = [[220, 70], [292, 92], [236, 150], [306, 160]];
+    tg.forEach(function (q, i) { bact(g, q[0], q[1], i * 30 - 20, i * 0.5); });
+    tg.forEach(function (q, i) {
+      [-1, 1].forEach(function (sd) {
+        var y = S('g', {}, g);
+        S('path', { d: 'M0 9 V0 M0 0 L-6 -7 M0 0 L6 -7', stroke: 'var(--acc)', 'stroke-width': 2.6, 'stroke-linecap': 'round', fill: 'none' }, y);
+        y.to = [q[0] + sd * 12, q[1] - 12]; ys.push(y);
+      });
+    });
+    T(g, 196, 205, 'anticorps (Y) fixés sur les microbes', 'tag');
+    g.go = function () {
+      ys.forEach(function (y, i) {
+        y.style.transition = 'none'; y.style.transform = 'translate(84px,112px) scale(.4)'; y.style.opacity = 0;
+        void y.getBoundingClientRect();
+        y.style.transition = 'transform 1.3s cubic-bezier(.2,0,0,1) ' + (i * 0.06) + 's, opacity .3s ' + (i * 0.06) + 's';
+        y.style.transform = 'translate(' + y.to[0] + 'px,' + y.to[1] + 'px) rotate(' + ((i % 2) ? 25 : -25) + 'deg)'; y.style.opacity = 1;
+      });
     };
+    return g;
+  }
+  /* seringue du vaccin */
+  function seringue(svg) {
+    var g = S('g', { transform: 'translate(96 96) rotate(-30)' }, svg);
+    S('rect', { x: 0, y: -6, width: 46, height: 12, rx: 2, fill: 'rgba(127,178,255,.35)', stroke: '#cfd8e8', 'stroke-width': 1.4 }, g);
+    S('rect', { x: 4, y: -4, width: 22, height: 8, fill: '#7fb2ff', opacity: 0.7 }, g);
+    S('path', { d: 'M46 0 H66 M-10 0 H0 M-10 -8 V8', stroke: '#cfd8e8', 'stroke-width': 1.6 }, g);
     return g;
   }
   /* courbes : quantité d'anticorps après 1er et 2e contact */
@@ -22,7 +92,7 @@
     T(g, 335, 208, 'temps', 'tag', 'end'); T(g, 34, 26, 'anticorps', 'tag', 'start');
     g.p1 = S('path', { d: 'M40 188 C 80 188, 100 150, 120 150 C 140 150, 150 175, 170 182', fill: 'none', stroke: '#7fb2ff', 'stroke-width': 3 }, g);
     g.p2 = S('path', { d: 'M200 182 C 215 182, 225 50, 250 50 C 275 50, 300 90, 330 110', fill: 'none', stroke: 'var(--acc)', 'stroke-width': 3 }, g);
-    T(g, 110, 140, '1er contact (ou vaccin)', 'tag'); g.t2 = T(g, 265, 40, '2e contact : rapide et fort', 'tag');
+    T(g, 110, 140, '1er contact (ou vaccin)', 'tag'); g.t2 = T(g, 340, 40, '2e contact : rapide et fort', 'tag', 'end');
     return g;
   }
 
@@ -89,21 +159,20 @@
       hud: [['l', 'ligne de défense'], ['a', 'acteur'], ['r', 'rôle']],
       draw: function (svg) {
         var e = {}; e.ph = phago(svg); e.ph.removeAttribute('data-keep');
-        e.bar = S('g', {}, svg); S('rect', { x: 20, y: 140, width: 320, height: 26, fill: '#e7b99a' }, e.bar); T(e.bar, 180, 158, 'peau et muqueuses', 'tag').style.fill = '#141517';
-        for (var i = 0; i < 5; i++) S('rect', { x: 50 + i * 60, y: 120, width: 16, height: 9, rx: 4, fill: '#5fae5a' }, e.bar);
-        e.ac = S('g', {}, svg);
-        for (i = 0; i < 4; i++) { var x = 80 + i * 60; S('rect', { x: x, y: 100, width: 16, height: 9, rx: 4, fill: '#5fae5a' }, e.ac); S('path', { d: 'M' + (x + 8) + ' 80 v12 m0 0 l-8 -8 m8 8 l8 -8', stroke: 'var(--acc)', 'stroke-width': 3, fill: 'none' }, e.ac); }
-        T(e.ac, 180, 150, 'anticorps (en Y) fixés sur les microbes', 'tag');
-        e.cb = courbes(svg);
+        e.bar = S('g', {}, svg); peau(e.bar, 132);
+        [[60, 104, 10], [120, 96, -20], [190, 110, 30], [250, 100, -5], [310, 108, 15]].forEach(function (q, i) { bact(e.bar, q[0], q[1], q[2], i * 0.6); });
+        T(e.bar, 180, 210, 'peau : les microbes restent dehors', 'tag');
+        e.ac = anticorps(svg);
+        e.cb = courbes(svg); e.vac = seringue(svg);
         return e;
       },
       steps: [
         { cap: 'Première défense : la **peau** et les muqueuses empêchent les microbes d\'entrer.', ar: 'خط الدفاع الأول: الجلد والأغشية المخاطية تمنع دخول الميكروبات.', on: ['bar'], hud: { l: ['barrières'], a: 'peau', r: 'bloquer' } },
         { cap: 'Si les microbes entrent, des **globules blancs** arrivent sur place : c\'est l\'inflammation.', ar: 'إذا دخلت الميكروبات تتجه إليها الكريات البيضاء: هذا هو الالتهاب.', on: ['ph'], hud: { l: ['réaction rapide'], a: 'phagocyte', r: 'arriver' }, run: function (e) { e.ph.set(0); setTimeout(function () { e.ph.set(1); }, 300); } },
         { cap: 'Le phagocyte **englobe** les microbes et les digère : c\'est la **phagocytose**.', ar: 'تبتلع البلعمية الميكروبات وتهضمها: هذه هي البلعمة.', on: ['ph'], hud: { l: 'réaction rapide', a: ['phagocyte'], r: ['phagocytose'] }, run: function (e) { e.ph.set(2); setTimeout(function () { e.ph.set(3); }, 1300); } },
-        { cap: 'Puis des **lymphocytes** fabriquent des **anticorps**, spécifiques de chaque microbe.', ar: 'ثم تنتج اللمفاويات مضادات أجسام خاصة بكل ميكروب.', on: ['ac'], hud: { l: ['réaction spécifique'], a: ['lymphocytes'], r: ['anticorps'] } },
+        { cap: 'Puis des **lymphocytes** fabriquent des **anticorps**, spécifiques de chaque microbe.', ar: 'ثم تنتج اللمفاويات مضادات أجسام خاصة بكل ميكروب.', on: ['ac'], hud: { l: ['réaction spécifique'], a: ['lymphocytes'], r: ['anticorps'] }, run: function (e) { e.ac.go(); } },
         { cap: 'Le corps garde une **mémoire** : au 2e contact, la réponse est plus rapide et plus forte.', ar: 'يحتفظ الجسم بذاكرة: عند الاتصال الثاني تكون الاستجابة أسرع وأقوى.', on: ['cb'], hud: { l: 'mémoire', a: 'lymphocytes', r: ['réponse rapide'] } },
-        { cap: 'Le **vaccin** crée ce premier contact sans danger, avec un microbe affaibli ou tué.', ar: 'يحدث اللقاح هذا الاتصال الأول دون خطر بميكروب مضعف أو ميت.', on: ['cb'], hud: { l: ['vaccination'], a: 'vaccin', r: ['prévenir'] } }
+        { cap: 'Le **vaccin** crée ce premier contact sans danger, avec un microbe affaibli ou tué.', ar: 'يحدث اللقاح هذا الاتصال الأول دون خطر بميكروب مضعف أو ميت.', on: ['cb', 'vac'], hud: { l: ['vaccination'], a: 'vaccin', r: ['prévenir'] } }
       ]
     },
 

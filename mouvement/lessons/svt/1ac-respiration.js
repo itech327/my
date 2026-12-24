@@ -4,21 +4,34 @@
   var S = MV.S, T = MV.T;
   var O2 = 'var(--acc)', CO2 = '#e9e9ea';
 
-  /* des points qui entrent (O2) et sortent (CO2) d'un organe en (x, y) */
+  /* le gaz qui entre (O2, sur une courbe venue de la gauche) et celui qui sort (CO2), en continu */
   function flux(svg, x, y) {
     var g = S('g', {}, svg), dots = [];
-    for (var i = 0; i < 6; i++) dots.push(S('circle', { r: 5, fill: i % 2 ? CO2 : O2 }, g));
-    var t0 = null, run = true;
+    for (var i = 0; i < 10; i++) dots.push(S('circle', { r: i % 2 ? 4.5 : 5, fill: i % 2 ? CO2 : O2, opacity: 0.9 }, g));
+    var t0 = null;
+    function bz(a, c, b, t) { return (1 - t) * (1 - t) * a + 2 * (1 - t) * t * c + t * t * b; }
     function tick(ts) {
-      if (!t0) t0 = ts; var p = ((ts - t0) / 2200) % 1;
+      if (!t0) t0 = ts; var p = ((ts - t0) / 3200) % 1;
       dots.forEach(function (d, i) {
-        var q = (p + i / 6) % 1, inn = i % 2 === 0, k = inn ? q : 1 - q;
-        d.setAttribute('cx', x - 120 + k * 110); d.setAttribute('cy', y + (i % 3 - 1) * 14);
+        var q = (p + Math.floor(i / 2) / 5) % 1, inn = i % 2 === 0, e = 0.5 - Math.cos(q * Math.PI) / 2;
+        if (inn) { d.setAttribute('cx', bz(24, 120, x, e)); d.setAttribute('cy', bz(62, 52, y - 8, e)); }
+        else { d.setAttribute('cx', bz(x, 120, 24, e)); d.setAttribute('cy', bz(y + 12, 200, 176, e)); }
+        d.setAttribute('opacity', (q < 0.12 ? q / 0.12 : q > 0.88 ? (1 - q) / 0.12 : 1) * 0.9);
       });
-      if (run) requestAnimationFrame(tick);
+      if (CALM) return;
+      if (svg.isConnected) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
     return g;
+  }
+  var CALM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  /* petites silhouettes, en bas à gauche : qui respire ainsi */
+  function mini(g, kind) {
+    var m = S('g', { fill: '#9aa0a8', opacity: 0.75 }, g);
+    if (kind === 'homme') { S('circle', { cx: 52, cy: 214, r: 9 }, m); S('path', { d: 'M34 252 q0 -26 18 -28 q18 2 18 28 z' }, m); S('path', { d: 'M92 236 q4 -14 18 -14 q16 0 22 10 l10 -8 v10 l-8 12 q-6 10 -24 10 q-18 0 -18 -20 z M104 216 l4 -8 4 8 M120 216 l4 -8 4 8' }, m); }
+    if (kind === 'poisson') { S('path', { d: 'M30 232 q34 -26 70 0 q-36 26 -70 0 z M100 232 l16 -12 v24 z' }, m); S('circle', { cx: 46, cy: 228, r: 2.5, fill: '#141517' }, m); }
+    if (kind === 'criquet') { S('ellipse', { cx: 70, cy: 232, rx: 34, ry: 9 }, m); S('circle', { cx: 34, cy: 228, r: 7 }, m); S('path', { d: 'M30 222 q-10 -16 -20 -18 M34 221 q-4 -18 -12 -22 M78 226 l18 -16 l14 26 M60 240 l-8 12 M84 240 l6 12', stroke: '#9aa0a8', 'stroke-width': 2, fill: 'none' }, m); }
+    return m;
   }
 
   MV.lesson({
@@ -107,28 +120,62 @@
       hud: [['a', 'être vivant'], ['o', 'organe'], ['m', 'milieu']],
       draw: function (svg) {
         var e = {};
-        e.flux = flux(svg, 300, 110);
+        e.flux = flux(svg, 262, 112);
         T(svg, 120, 40, 'entrée : dioxygène', 'tag').style.fill = 'var(--acc)';
         T(svg, 120, 190, 'sortie : dioxyde de carbone', 'tag');
         e.org = S('g', {}, svg);
-        e.poumon = S('path', { d: 'M270 70 q-30 0 -30 50 q0 40 25 40 q15 0 15 -30 z M300 70 q30 0 30 50 q0 40 -25 40 q-15 0 -15 -30 z', fill: '#d07a70' }, svg);
+        // poumons : arbre bronchique et deux poumons qui gonflent doucement
+        e.poumon = S('g', {}, svg);
+        var df = S('defs', {}, svg), lg = S('linearGradient', { id: 'rlung', x1: 0, y1: 0, x2: 0, y2: 1 }, df);
+        S('stop', { offset: 0, 'stop-color': '#f0a49a' }, lg); S('stop', { offset: 1, 'stop-color': '#b9564c' }, lg);
+        var lu = S('g', { 'class': 'amb-breathe' }, e.poumon);
+        S('path', { d: 'M252 70 C226 74 216 118 218 152 C220 170 240 174 254 164 C260 140 260 100 258 76 Z', fill: 'url(#rlung)' }, lu);
+        S('path', { d: 'M318 70 C344 74 354 118 352 152 C350 170 330 174 316 164 C310 140 310 100 312 76 Z', fill: 'url(#rlung)' }, lu);
+        S('path', { d: 'M285 34 V80 M285 80 Q270 90 258 102 M285 80 Q300 90 312 102 M262 98 l-10 14 M262 98 l0 20 M308 98 l10 14 M308 98 l0 20', stroke: '#f6dcd6', 'stroke-width': 3.2, fill: 'none', 'stroke-linecap': 'round' }, e.poumon);
+        mini(e.poumon, 'homme');
+        // branchies : un arc et ses filaments rouges, dans l'eau
         e.branchie = S('g', {}, svg);
-        for (var i = 0; i < 6; i++) S('path', { d: 'M260 ' + (70 + i * 16) + ' q40 -8 70 0', stroke: '#e5484d', 'stroke-width': 6, fill: 'none' }, e.branchie);
+        S('path', { d: 'M200 64 Q250 54 300 64 T360 64 V200 H200 Z', fill: '#3a7bd5', opacity: 0.14 }, e.branchie);
+        S('path', { d: 'M238 70 Q216 120 238 172', stroke: '#d9d2c8', 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, e.branchie);
+        for (var i = 0; i < 15; i++) { var yy = 74 + i * 6.7, xx = 238 - 22 * Math.sin(Math.PI * (yy - 70) / 102); S('path', { d: 'M' + xx + ' ' + yy + ' q30 -3 ' + (52 - Math.abs(7 - i) * 2) + ' 1', stroke: i % 2 ? '#c93c42' : '#e5484d', 'stroke-width': 2.4, fill: 'none', 'stroke-linecap': 'round' }, e.branchie); }
+        [0, 0.9, 1.7].forEach(function (d, j) { var bb = S('circle', { cx: 318 + j * 12, cy: 180, r: 3 + j, fill: 'none', stroke: '#9fc3f5', 'stroke-width': 1.2, 'class': 'amb-bub' }, e.branchie); bb.style.animationDelay = d + 's'; });
+        mini(e.branchie, 'poisson');
+        // trachées : un segment du corps, ses stigmates et des tubes où l'air circule
         e.trachee = S('g', {}, svg);
-        S('path', { d: 'M285 60 v120 M285 90 h40 M285 120 h-40 M285 150 h40 M325 90 v30 M245 120 v30', stroke: '#cfd3d8', 'stroke-width': 4, fill: 'none' }, e.trachee);
+        S('rect', { x: 222, y: 64, width: 126, height: 112, rx: 22, fill: '#7d8a3e', opacity: 0.3, stroke: '#a8b45e', 'stroke-width': 1.5 }, e.trachee);
+        var tub = 'M245 176 V140 Q245 120 262 112 M245 140 Q232 126 236 104 M285 176 V120 Q285 96 300 86 M285 120 Q270 104 272 82 M325 176 V140 Q325 118 310 108 M325 140 Q338 124 336 100';
+        S('path', { d: tub, stroke: '#cfd3d8', 'stroke-width': 3.5, fill: 'none', 'stroke-linecap': 'round' }, e.trachee);
+        S('path', { d: tub, stroke: O2, 'stroke-width': 1.8, fill: 'none', 'class': 'amb-flow' }, e.trachee);
+        [245, 285, 325].forEach(function (x) { S('ellipse', { cx: x, cy: 176, rx: 6, ry: 3.5, fill: '#141517', stroke: '#cfd3d8', 'stroke-width': 1.5 }, e.trachee); });
+        T(e.trachee, 285, 194, 'stigmates', 'tag');
+        mini(e.trachee, 'criquet');
+        // grenouille : poumons petits, peau humide qui laisse passer le dioxygène
+        e.gren = S('g', {}, svg);
+        S('path', { d: 'M236 168 q-20 4 -26 18 M334 168 q20 4 26 18', stroke: '#4f8a3c', 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, e.gren);
+        S('path', { d: 'M230 146 C228 108 256 86 285 86 C314 86 342 108 340 146 C338 170 318 180 285 180 C252 180 232 170 230 146 Z', fill: '#5f9e4a', stroke: '#3f7330', 'stroke-width': 1.5 }, e.gren);
+        [[262, 86], [308, 86]].forEach(function (q) { S('circle', { cx: q[0], cy: q[1], r: 10, fill: '#5f9e4a', stroke: '#3f7330', 'stroke-width': 1.5 }, e.gren); S('circle', { cx: q[0], cy: q[1], r: 4, fill: '#141517' }, e.gren); });
+        [[256, 120], [312, 118], [270, 160], [300, 156], [244, 146], [326, 146]].forEach(function (q) { S('circle', { cx: q[0], cy: q[1], r: 3.5, fill: '#3f7330', opacity: 0.6 }, e.gren); });
+        S('ellipse', { cx: 272, cy: 138, rx: 9, ry: 14, fill: '#e08a80', opacity: 0.85, 'class': 'amb-breathe' }, e.gren);
+        S('ellipse', { cx: 298, cy: 138, rx: 9, ry: 14, fill: '#e08a80', opacity: 0.85, 'class': 'amb-breathe' }, e.gren);
+        [[222, 110, 236, 118], [348, 110, 334, 118], [250, 198, 256, 182], [320, 198, 314, 182]].forEach(function (q) { S('path', { d: 'M' + q[0] + ' ' + q[1] + ' L' + q[2] + ' ' + q[3], stroke: O2, 'stroke-width': 2.2, 'stroke-linecap': 'round', 'class': 'amb-flow' }, e.gren); });
+        T(e.gren, 272, 214, 'O₂ aussi par la peau', 'tag');
+        // eau de chaux : on souffle dans la paille, des bulles montent
         e.chaux = S('g', {}, svg);
+        S('rect', { x: 253, y: 96, width: 64, height: 81, fill: '#cfe3f0', opacity: 0.25 }, e.chaux);
+        S('path', { d: 'M296 30 V160', stroke: '#e9e9ea', 'stroke-width': 4, 'stroke-linecap': 'round' }, e.chaux);
+        [0, 0.7, 1.4, 2.0].forEach(function (d, j) { var bb = S('circle', { cx: 290 + (j % 2) * 10, cy: 160, r: 3, fill: 'none', stroke: '#ffffff', 'stroke-width': 1.2, 'class': 'amb-bub' }, e.chaux); bb.style.animationDelay = d + 's'; });
         S('rect', { x: 250, y: 70, width: 70, height: 110, rx: 6, fill: 'none', stroke: '#cfd3d8', 'stroke-width': 3 }, e.chaux);
-        e.trouble = S('rect', { x: 253, y: 110, width: 64, height: 67, fill: '#e9e9ea' }, e.chaux); e.trouble.style.transition = 'opacity 1.5s';
+        e.trouble = S('rect', { x: 253, y: 96, width: 64, height: 81, fill: '#e9e9ea' }, e.chaux); e.trouble.style.transition = 'opacity 1.5s';
         T(e.chaux, 285, 200, 'eau de chaux', 'tag');
         return e;
       },
       steps: [
         { cap: 'Respirer, c\'est **prendre du dioxygène** et **rejeter du dioxyde de carbone**.', ar: 'التنفس هو أخذ ثنائي الأوكسجين وطرح ثنائي أوكسيد الكربون.', on: ['flux'], hud: { a: 'tous', o: '–', m: '–' } },
-        { cap: 'L\'**eau de chaux** se trouble en présence de dioxyde de carbone.', ar: 'ماء الجير يتعكر بوجود ثنائي أوكسيد الكربون.', on: ['chaux'], hud: { a: 'test', o: ['eau de chaux'], m: ['se trouble'] }, run: function (e) { e.trouble.style.opacity = 0; setTimeout(function () { e.trouble.style.opacity = 0.75; }, 300); } },
+        { cap: 'L\'**eau de chaux** se trouble en présence de dioxyde de carbone.', ar: 'ماء الجير يتعكر بوجود ثنائي أوكسيد الكربون.', on: ['chaux'], hud: { a: 'test', o: ['eau de chaux'], m: ['se trouble'] }, run: function (e) { e.trouble.style.opacity = 0; setTimeout(function () { e.trouble.style.opacity = 0.75; }, 1800); } },
         { cap: 'L\'Homme et le chat respirent avec des **poumons**, dans l\'air.', ar: 'الإنسان والقط يتنفسان برئتين في الهواء.', on: ['flux', 'poumon'], hud: { a: ['Homme, chat'], o: ['poumons'], m: ['air'] } },
         { cap: 'Le poisson respire avec des **branchies**, le dioxygène dissous dans l\'eau.', ar: 'السمك يتنفس بالغلاصم الأوكسجين المذاب في الماء.', on: ['flux', 'branchie'], hud: { a: ['poisson'], o: ['branchies'], m: ['eau'] } },
         { cap: 'Le criquet respire par des **trachées** : de petits tubes qui apportent l\'air.', ar: 'الجراد يتنفس بالقصيبات الهوائية.', on: ['flux', 'trachee'], hud: { a: ['criquet'], o: ['trachées'], m: ['air'] } },
-        { cap: 'La grenouille respire aussi par sa **peau** humide, en plus de ses poumons.', ar: 'الضفدع يتنفس أيضا عبر جلده الرطب إضافة إلى رئتيه.', on: ['flux', 'poumon'], hud: { a: ['grenouille'], o: ['poumons + peau'], m: 'air et eau' } }
+        { cap: 'La grenouille respire aussi par sa **peau** humide, en plus de ses poumons.', ar: 'الضفدع يتنفس أيضا عبر جلده الرطب إضافة إلى رئتيه.', on: ['flux', 'gren'], hud: { a: ['grenouille'], o: ['poumons + peau'], m: 'air et eau' } }
       ]
     },
 

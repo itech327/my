@@ -3,25 +3,34 @@
   'use strict';
   var S = MV.S, T = MV.T;
   var COL = { C: '#3a3a3a', O: '#e5484d', H: '#f2f2f2' };
-  function at(g, x, y, el, r) { S('circle', { cx: x, cy: y, r: r || 9, fill: COL[el], stroke: '#141517', 'stroke-width': 1.2 }, g); }
+  function at(g, x, y, el, r) { r = r || 9; S('circle', { cx: x, cy: y, r: r, fill: COL[el], stroke: '#141517', 'stroke-width': 1.2 }, g); S('circle', { cx: x - r * 0.35, cy: y - r * 0.35, r: r * 0.3, fill: '#fff', opacity: el === 'H' ? 0.5 : 0.25 }, g); }
   function draw(g, x, y, mol) { var M = { CH4: [['C', 0, 0, 11], ['H', -12, -10], ['H', 12, -10], ['H', -12, 10], ['H', 12, 10]], O2: [['O', -8, 0], ['O', 8, 0]], CO2: [['O', -17, 0], ['C', 0, 0, 11], ['O', 17, 0]], H2O: [['O', 0, 0], ['H', -12, 9, 7], ['H', 12, 9, 7]] }[mol]; M.forEach(function (a) { at(g, x + a[1], y + a[2], a[0], a[3] || (a[0] === 'H' ? 7 : 9)); }); }
 
   /* balance avec un flacon fermé */
   function balance(svg) {
     var g = S('g', { 'data-keep': 1 }, svg);
-    S('rect', { x: 110, y: 190, width: 140, height: 30, rx: 6, fill: '#2b2e33', stroke: '#9aa0a8' }, g);
-    var t = T(g, 180, 211, '', 'lbl big acc');
+    S('path', { d: 'M96 222 L110 196 H250 L264 222 Z', fill: '#2b2e33', stroke: '#9aa0a8', 'stroke-width': 1.5 }, g);   // balance
+    S('rect', { x: 120, y: 190, width: 120, height: 8, rx: 3, fill: '#4a4f57' }, g);
+    S('rect', { x: 146, y: 202, width: 68, height: 16, rx: 3, fill: '#0f1a12', stroke: '#3a5a3a' }, g);
+    var t = T(g, 180, 215, '', 'tag'); t.style.fill = '#7dff9a';
     S('path', { d: 'M150 80 h60 v20 l20 30 v60 h-100 v-60 l20 -30 z', fill: 'rgba(127,178,255,.12)', stroke: '#cfd3d8', 'stroke-width': 2.5 }, g);
-    S('rect', { x: 165, y: 70, width: 30, height: 12, fill: '#6b6f76' }, g);
+    S('path', { d: 'M140 132 v52', stroke: '#fff', 'stroke-width': 2, opacity: 0.25, 'stroke-linecap': 'round' }, g);
+    S('rect', { x: 165, y: 70, width: 30, height: 12, rx: 2, fill: '#6b6f76' }, g);
     var inn = S('g', {}, g);
+    function mol(x, y, m, d) { var w = S('g', { 'class': 'amb-drift' }, inn); w.style.animationDelay = d + 's'; draw(w, x, y, m); }
     g.set = function (etat, m) {
       while (inn.firstChild) inn.removeChild(inn.firstChild);
-      if (etat === 0) { at(inn, 180, 175, 'C', 14); draw(inn, 155, 135, 'O2'); draw(inn, 205, 140, 'O2'); draw(inn, 180, 115, 'O2'); }
-      else { draw(inn, 160, 150, 'CO2'); draw(inn, 205, 135, 'O2'); draw(inn, 180, 115, 'O2'); }
+      if (etat === 0) {
+        S('ellipse', { cx: 180, cy: 182, rx: 22, ry: 6, fill: '#ff6a3d', opacity: 0.35, 'class': 'amb-glow' }, inn);
+        at(inn, 180, 175, 'C', 14);
+        var f = S('path', { d: 'M180 162 q-8 -10 0 -22 q8 12 0 22', fill: '#ff9a3d', opacity: 0.8, 'class': 'amb-flick' }, inn); f.setAttribute('data-nodraw', 1);
+        mol(155, 135, 'O2', 0); mol(205, 140, 'O2', 0.8); mol(180, 112, 'O2', 1.6);
+      } else { mol(160, 150, 'CO2', 0); mol(205, 135, 'O2', 0.8); mol(180, 112, 'O2', 1.6); }
       t.textContent = m;
     };
     return g;
   }
+
 
   MV.lesson({
     /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
@@ -95,7 +104,11 @@
         var e = {}; e.bal = balance(svg);
         e.eq = S('g', {}, svg);
         draw(e.eq, 40, 60, 'CH4'); T(e.eq, 70, 64, '+', 'lbl'); draw(e.eq, 95, 60, 'O2'); draw(e.eq, 125, 60, 'O2');
-        T(e.eq, 160, 64, '→', 'lbl big acc'); draw(e.eq, 200, 60, 'CO2'); T(e.eq, 230, 64, '+', 'lbl'); draw(e.eq, 260, 60, 'H2O'); draw(e.eq, 300, 60, 'H2O');
+        T(e.eq, 160, 64, '→', 'lbl big acc');
+        var pr = S('g', {}, e.eq); draw(pr, 200, 60, 'CO2'); T(pr, 230, 64, '+', 'lbl'); draw(pr, 260, 60, 'H2O'); draw(pr, 300, 60, 'H2O');
+        e.eq.fly = function () { pr.style.transition = 'none'; pr.style.transform = 'translateX(-150px)'; pr.style.opacity = 0; void pr.getBoundingClientRect(); pr.style.transition = 'transform 1.4s cubic-bezier(.2,0,0,1), opacity .8s'; pr.style.transform = 'none'; pr.style.opacity = 1; };
+        e.ok = S('g', {}, svg); S('circle', { cx: 180, cy: 190, r: 22, fill: 'rgba(48,164,108,.18)', stroke: '#30a46c', 'stroke-width': 2 }, e.ok);
+        S('path', { d: 'M169 190 l8 8 l15 -16', stroke: '#30a46c', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, e.ok);
         e.eqt = T(e.eq, 180, 110, 'CH₄ + 2 O₂ → CO₂ + 2 H₂O', 'lbl big');
         e.cpt = T(e.eq, 180, 140, 'C : 1 = 1   H : 4 = 4   O : 4 = 4', 'tag');
         return e;
@@ -104,9 +117,9 @@
         { cap: 'On brûle du charbon dans un **flacon fermé** posé sur une balance.', ar: 'نحرق الفحم داخل قارورة مغلقة فوق ميزان.', hud: { m: ['85,0 g'], a: '–', e: '–' }, run: function (e) { e.bal.style.opacity = 1; e.bal.set(0, '85,0 g'); } },
         { cap: 'Après la réaction, le carbone a disparu… mais la balance indique **la même masse**.', ar: 'بعد التفاعل اختفى الكربون، لكن الكتلة بقيت نفسها.', hud: { m: ['85,0 g'], a: '–', e: '–' }, run: function (e) { e.bal.style.opacity = 1; e.bal.set(1, '85,0 g'); } },
         { cap: 'C\'est la **loi de conservation de la masse** (Lavoisier).', ar: 'هذا هو قانون انحفاظ الكتلة (لافوازيي).', hud: { m: ['conservée'], a: '–', e: 'C + O₂ → CO₂' }, run: function (e) { e.bal.style.opacity = 1; e.bal.set(1, '85,0 g'); } },
-        { cap: 'Pourquoi ? Les **atomes** ne disparaissent pas : ils changent seulement de partenaires.', ar: 'لأن الذرات لا تختفي، بل تتغير الروابط بينها فقط.', on: ['eq'], hud: { m: 'conservée', a: ['conservés'], e: '–' }, run: function (e) { e.bal.style.opacity = 0; } },
-        { cap: 'Le méthane brûle : il faut **2 O₂** pour avoir autant d\'atomes de chaque côté.', ar: 'يحترق الميثان: نحتاج [[2 O₂]] ليكون عدد الذرات متساويا في الطرفين.', on: ['eq'], hud: { m: '–', a: ['C 1 · H 4 · O 4'], e: ['CH₄ + 2 O₂ → CO₂ + 2 H₂O'] }, run: function (e) { e.bal.style.opacity = 0; } },
-        { cap: 'Une équation est **équilibrée** quand chaque sorte d\'atome est en même nombre des deux côtés.', ar: 'تكون المعادلة متوازنة عندما يتساوى عدد كل نوع من الذرات في الطرفين.', on: ['eq'], hud: { m: '–', a: 'autant de chaque côté', e: ['équilibrée'] }, run: function (e) { e.bal.style.opacity = 0; } }
+        { cap: 'Pourquoi ? Les **atomes** ne disparaissent pas : ils changent seulement de partenaires.', ar: 'لأن الذرات لا تختفي، بل تتغير الروابط بينها فقط.', on: ['eq'], hud: { m: 'conservée', a: ['conservés'], e: '–' }, run: function (e) { e.bal.style.opacity = 0; e.eq.fly(); } },
+        { cap: 'Le méthane brûle : il faut **2 O₂** pour avoir autant d\'atomes de chaque côté.', ar: 'يحترق الميثان: نحتاج [[2 O₂]] ليكون عدد الذرات متساويا في الطرفين.', on: ['eq', 'eqt', 'cpt'], hud: { m: '–', a: ['C 1 · H 4 · O 4'], e: ['CH₄ + 2 O₂ → CO₂ + 2 H₂O'] }, run: function (e) { e.bal.style.opacity = 0; } },
+        { cap: 'Une équation est **équilibrée** quand chaque sorte d\'atome est en même nombre des deux côtés.', ar: 'تكون المعادلة متوازنة عندما يتساوى عدد كل نوع من الذرات في الطرفين.', on: ['eq', 'eqt', 'cpt', 'ok'], hud: { m: '–', a: 'autant de chaque côté', e: ['équilibrée'] }, run: function (e) { e.bal.style.opacity = 0; } }
       ]
     },
 

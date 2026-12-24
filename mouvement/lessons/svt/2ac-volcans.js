@@ -7,22 +7,35 @@
   function volcan(svg) {
     var e = {};
     S('rect', { x: 0, y: 0, width: 360, height: 300, fill: '#1b2430' }, svg);
+    var df = S('defs', {}, svg), sk = S('linearGradient', { id: 'vsky', x1: 0, y1: 0, x2: 0, y2: 1 }, df);
+    S('stop', { offset: 0, 'stop-color': '#0f1520' }, sk); S('stop', { offset: 1, 'stop-color': '#2a3346' }, sk);
+    S('rect', { x: 0, y: 0, width: 360, height: 210, fill: 'url(#vsky)' }, svg);
     S('rect', { x: 0, y: 210, width: 360, height: 90, fill: '#4a3822' }, svg);
+    [228, 246, 288].forEach(function (y, i) { S('path', { d: 'M0 ' + y + ' Q90 ' + (y - 6 + i * 3) + ' 180 ' + y + ' T360 ' + y, stroke: '#5e4a2e', 'stroke-width': 3, fill: 'none' }, svg); });   // couches du sous-sol
     e.cone = S('path', { fill: '#3a3d42' }, svg);
-    e.chambre = S('ellipse', { cx: 180, cy: 270, rx: 70, ry: 20, fill: '#c8452f' }, svg);
-    e.chem = S('rect', { x: 174, y: 110, width: 12, height: 160, fill: '#e2672f' }, svg);
+    S('ellipse', { cx: 180, cy: 270, rx: 84, ry: 28, fill: '#ff8a3d', opacity: 0.3, 'class': 'amb-glow' }, e.chambre = S('g', {}, svg));
+    S('ellipse', { cx: 180, cy: 270, rx: 70, ry: 20, fill: '#c8452f' }, e.chambre);
+    e.chem = S('g', {}, svg); var ch = S('rect', { x: 174, y: 110, width: 12, height: 160, fill: '#e2672f' }, e.chem);
+    var mt = S('path', { d: 'M180 268 V112', stroke: '#ffd08a', 'stroke-width': 3, fill: 'none', 'class': 'amb-flow', opacity: 0.8 }, e.chem); mt.style.animationDirection = 'reverse';
+    e.fum = S('g', {}, svg); e.fum.style.opacity = 0; [0, 1.4, 2.8].forEach(function (d, i) { var f = S('circle', { cx: 176 + i * 6, cy: 96, r: 7, fill: '#9aa0a8', opacity: 0.5, 'class': 'amb-smoke' }, e.fum); f.style.animationDelay = d + 's'; });
     e.coulee = S('path', { fill: 'none', stroke: '#ff8a3d', 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
     e.panache = S('g', {}, svg);
     [[180, 70, 22], [160, 45, 26], [200, 35, 28], [175, 15, 30]].forEach(function (p) { S('circle', { cx: p[0], cy: p[1], r: p[2], fill: '#8a8d92', opacity: 0.85 }, e.panache); });
     e.bombes = S('g', {}, svg);
-    [[120, 60], [245, 50], [95, 95], [270, 85]].forEach(function (p) { S('circle', { cx: p[0], cy: p[1], r: 5, fill: '#141517', stroke: '#ff8a3d', 'stroke-width': 2 }, e.bombes); });
+    [[120, 60], [245, 50], [95, 95], [270, 85]].forEach(function (p, i) { var w = S('g', { 'class': 'amb-drift' }, e.bombes); w.style.animationDelay = i * 0.4 + 's'; S('circle', { cx: p[0], cy: p[1], r: 5, fill: '#141517', stroke: '#ff8a3d', 'stroke-width': 2 }, w); });
+    [[150, 30], [210, 22], [190, 60]].forEach(function (p) { S('circle', { cx: p[0], cy: p[1], r: 2, fill: '#c9ccd1', opacity: 0.8 }, e.panache); });   // cendres
+    // limites des plaques : deux plaques qui s'écartent sous le volcan
+    e.plaques = S('g', {}, svg); e.plaques.style.opacity = 0;
+    S('path', { d: 'M168 296 H60 M60 296 l12 -7 M60 296 l12 7 M192 296 H300 M300 296 l-12 -7 M300 296 l-12 7', stroke: 'var(--acc)', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }, e.plaques);
+    S('path', { d: 'M180 212 V300', stroke: 'var(--acc)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, e.plaques);
+    T(e.plaques, 100, 288, 'plaque', 'tag'); T(e.plaques, 260, 288, 'plaque', 'tag');
     e.lch = T(svg, 180, 274, 'chambre magmatique', 'tag');
     e.lchem = T(svg, 166, 190, 'cheminée', 'tag', 'end');
     e.crat = T(svg, 180, 92, 'cratère', 'tag');
     e.set = function (v, a) {
       var h = 110 - v * 30, w = 150 - v * 60;   // fluide : cône large et plat ; visqueuse : cône raide
       e.cone.setAttribute('d', 'M' + (180 - w) + ' 210 L172 ' + h + ' L188 ' + h + ' L' + (180 + w) + ' 210 Z');
-      e.chem.setAttribute('y', h); e.chem.setAttribute('height', 270 - h);
+      ch.setAttribute('y', h); ch.setAttribute('height', 270 - h); mt.setAttribute('d', 'M180 268 V' + (h + 2)); e.fum.style.transform = 'translateY(' + (h - 110) + 'px)';
       e.crat.setAttribute('y', h - 8);
       // la coulée descend le flanc droit puis s'étale au sol ; on n'en montre qu'une fraction p
       var p = a * (1 - v), fx = 180 + w, sol = 340 - fx;
@@ -120,14 +133,14 @@
     regarde: {
       vb: '0 0 360 300', label: 'Coupe d\'un volcan',
       hud: [['p', 'partie'], ['l', 'lave'], ['t', 'éruption']],
-      draw: function (svg) { var e = volcan(svg); return { chambre: e.chambre, lch: e.lch, chem: e.chem, lchem: e.lchem, crat: e.crat, ctl: e }; },
+      draw: function (svg) { var e = volcan(svg); return { chambre: e.chambre, lch: e.lch, chem: e.chem, lchem: e.lchem, crat: e.crat, fum: e.fum, plaques: e.plaques, ctl: e }; },
       steps: [
         { cap: 'En profondeur, des roches fondent : c\'est le **magma**. Il s\'accumule dans une **chambre magmatique**.', ar: 'في العمق تنصهر الصخور فتتكون الصهارة وتتجمع في الخزان الصهاري.', on: ['chambre', 'lch'], hud: { p: ['chambre'], l: 'magma', t: '–' }, run: function (e) { e.ctl.set(0.2, 0); } },
         { cap: 'Le magma monte par la **cheminée** et sort par le **cratère**.', ar: 'تصعد الصهارة عبر المدخنة وتخرج من الفوهة.', on: ['chambre', 'chem', 'lchem', 'crat'], hud: { p: ['cheminée', 'cratère'], l: 'magma', t: '–' }, run: function (e) { e.ctl.set(0.2, 0.3); } },
-        { cap: 'En surface, le magma qui a perdu une partie de ses gaz s\'appelle la **lave**.', ar: 'عندما تصل الصهارة إلى السطح وتفقد جزءا من غازاتها تسمى اللابة.', on: ['chem', 'crat'], hud: { p: 'cratère', l: ['lave'], t: '–' }, run: function (e) { e.ctl.set(0.2, 0.6); } },
-        { cap: 'Lave **fluide**, gaz qui s\'échappent facilement : elle coule en longues **coulées**. Éruption **effusive**.', ar: 'لابة مائعة وغازات تخرج بسهولة: تسيل في شكل سيول طويلة. ثوران انسيابي.', on: ['chem', 'crat'], hud: { p: 'coulée', l: ['fluide'], t: ['effusive'] }, run: function (e) { e.ctl.set(0.1, 1); } },
+        { cap: 'En surface, le magma qui a perdu une partie de ses gaz s\'appelle la **lave**.', ar: 'عندما تصل الصهارة إلى السطح وتفقد جزءا من غازاتها تسمى اللابة.', on: ['chem', 'crat', 'fum'], hud: { p: 'cratère', l: ['lave'], t: '–' }, run: function (e) { e.ctl.set(0.2, 0.6); } },
+        { cap: 'Lave **fluide**, gaz qui s\'échappent facilement : elle coule en longues **coulées**. Éruption **effusive**.', ar: 'لابة مائعة وغازات تخرج بسهولة: تسيل في شكل سيول طويلة. ثوران انسيابي.', on: ['chem', 'crat', 'fum'], hud: { p: 'coulée', l: ['fluide'], t: ['effusive'] }, run: function (e) { e.ctl.set(0.1, 1); } },
         { cap: 'Lave **visqueuse**, gaz piégés : la pression monte puis tout explose. **Cendres** et **bombes** volcaniques. Éruption **explosive**.', ar: 'لابة لزجة وغازات محبوسة: يرتفع الضغط ثم يحدث انفجار مع رماد وقذائف. ثوران انفجاري.', on: ['chem', 'crat'], hud: { p: 'panache', l: ['visqueuse'], t: ['explosive'] }, run: function (e) { e.ctl.set(0.95, 1); } },
-        { cap: 'Les volcans se trouvent surtout aux **limites des plaques** : là où elles s\'écartent et là où l\'une plonge sous l\'autre.', ar: 'توجد البراكين غالبا عند حدود الصفائح، حيث تتباعد أو حيث تنغرز إحداها تحت الأخرى.', on: ['chambre', 'chem'], hud: { p: 'limites', l: '–', t: '–' }, run: function (e) { e.ctl.set(0.5, 0.5); } }
+        { cap: 'Les volcans se trouvent surtout aux **limites des plaques** : là où elles s\'écartent et là où l\'une plonge sous l\'autre.', ar: 'توجد البراكين غالبا عند حدود الصفائح، حيث تتباعد أو حيث تنغرز إحداها تحت الأخرى.', on: ['chambre', 'chem', 'plaques'], hud: { p: 'limites', l: '–', t: '–' }, run: function (e) { e.ctl.set(0.5, 0.5); } }
       ]
     },
 

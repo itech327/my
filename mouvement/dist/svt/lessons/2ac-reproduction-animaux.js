@@ -94,11 +94,15 @@
       hud: [['g', 'gamètes'], ['f', 'fécondation'], ['d', 'développement']],
       draw: function (svg) {
         var e = {};
-        e.ovule = S('circle', { cx: 210, cy: 110, r: 34, fill: '#e9c46a' }, svg);
+        e.ovule = S('g', {}, svg);
+        S('circle', { cx: 210, cy: 110, r: 42, fill: 'none', stroke: '#e9c46a', 'stroke-width': 1, 'stroke-dasharray': '2 4', opacity: 0.7 }, e.ovule);
+        S('circle', { cx: 210, cy: 110, r: 34, fill: '#e9c46a' }, e.ovule);
+        S('circle', { cx: 200, cy: 102, r: 10, fill: '#c9a24a', 'class': 'amb-breathe' }, e.ovule);   // noyau
+        S('circle', { cx: 222, cy: 96, r: 6, fill: '#fff', opacity: 0.25 }, e.ovule);
         e.sperm = S('g', {}, svg);
-        for (var i = 0; i < 4; i++) { var y = 80 + i * 20; S('ellipse', { cx: 60 + i * 6, cy: y, rx: 6, ry: 4, fill: '#e9e9ea' }, e.sperm); S('path', { d: 'M' + (54 + i * 6) + ' ' + y + ' q-14 -6 -26 0', stroke: '#e9e9ea', fill: 'none', 'stroke-width': 1.5 }, e.sperm); }
+        for (var i = 0; i < 4; i++) { var y = 80 + i * 20, w = S('g', { 'class': 'amb-swim' }, e.sperm); w.style.animationDelay = i * 0.3 + 's'; S('ellipse', { cx: 60 + i * 6, cy: y, rx: 6, ry: 4, fill: '#e9e9ea' }, w); S('path', { d: 'M' + (54 + i * 6) + ' ' + y + ' q-7 -6 -13 0 t-13 0', stroke: '#e9e9ea', fill: 'none', 'stroke-width': 1.5 }, w); }
         e.sperm.style.transition = 'transform 1.4s ease-in';
-        e.oeuf = S('circle', { cx: 210, cy: 110, r: 36, fill: 'none', stroke: 'var(--acc)', 'stroke-width': 4 }, svg);
+        e.oeuf = S('g', {}, svg); S('circle', { cx: 210, cy: 110, r: 37, fill: 'none', stroke: 'var(--acc)', 'stroke-width': 4 }, e.oeuf); S('circle', { cx: 210, cy: 110, r: 12, fill: 'var(--acc)', opacity: 0.6, 'class': 'amb-glow' }, e.oeuf);
         e.lab = T(svg, 180, 200, '', 'lbl'); e.lab.setAttribute('data-keep', 1);
         e.cyc = grenouille(svg, 180, 110); e.cyc.removeAttribute('data-keep');
         e.int = S('g', {}, svg); T(e.int, 90, 90, 'externe', 'lbl acc'); T(e.int, 90, 115, 'dans l\'eau', 'tag'); T(e.int, 90, 135, 'grenouille, poissons', 'tag');

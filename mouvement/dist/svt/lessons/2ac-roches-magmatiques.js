@@ -53,7 +53,7 @@
     e.surf = S('g', {}, svg);
     S('path', { d: 'M220 80 L250 40 L270 40 L300 80 Z', fill: '#3a3d42' }, e.surf);
     S('path', { d: 'M268 46 Q300 70 350 78 L350 80 L270 80 Z', fill: '#ff8a3d' }, e.surf);
-    e.surf.appendChild(T(svg, 110, 30, 'lave en surface : refroidit vite', 'tag'));
+    e.surf.appendChild(T(svg, 110, 30, 'lave : refroidit vite', 'tag'));
     e.surf.appendChild(T(svg, 110, 56, 'basalte →', 'lbl acc'));
     e.dyke = S('rect', { x: 255, y: 80, width: 10, height: 150, fill: '#c8452f' }, svg);
     return e;
@@ -134,14 +134,32 @@
     regarde: {
       vb: '0 0 360 300', label: 'Où refroidit le magma ?',
       hud: [['l', 'lieu'], ['v', 'refroidissement'], ['s', 'structure']],
-      draw: function (svg) { var e = coupe(svg); return { prof: e.prof, surf: e.surf, dyke: e.dyke }; },
+      draw: function (svg) {
+        var e = coupe(svg), r = { prof: e.prof, surf: e.surf, dyke: e.dyke };
+        e.prof.insertBefore(S('ellipse', { cx: 110, cy: 230, rx: 84, ry: 48, fill: '#ff8a3d', opacity: 0.3, 'class': 'amb-glow' }, null), e.prof.firstChild);
+        // des cristaux qui grandissent lentement dans le magma
+        r.grow = S('g', {}, svg); var cr = [];
+        [[70, 220], [92, 244], [118, 214], [140, 238], [104, 228], [156, 222], [80, 236]].forEach(function (q, i) {
+          var c = S('path', { d: 'M' + q[0] + ' ' + (q[1] - 6) + ' l5 6 l-5 6 l-5 -6 z', fill: ['#f2f2f2', '#e9a6a0', '#1c1d20'][i % 3], stroke: '#141517', 'stroke-width': 0.6 }, r.grow);
+          c.style.transformBox = 'fill-box'; c.style.transformOrigin = 'center'; cr.push(c);
+        });
+        r.grow.go = function () { cr.forEach(function (c, i) { c.style.transition = 'none'; c.style.transform = 'scale(.2)'; void c.getBoundingClientRect(); c.style.transition = 'transform 3.2s cubic-bezier(.2,0,0,1) ' + i * 0.12 + 's'; c.style.transform = 'scale(1.6)'; }); };
+        // loupes : granite (cristaux jointifs) et basalte (verre et microlites)
+        var lg = loupe(svg, 282, 196, 50); lg.set(1); r.lg = lg.g;
+        T(lg.g, 282, 262, 'loupe : granite', 'tag');
+        r.min = S('g', {}, svg);
+        [['quartz', '#f2f2f2'], ['feldspath', '#e9a6a0'], ['mica', '#1c1d20']].forEach(function (m, i) { var y = 104 + i * 14, x = 240; S('rect', { x: x, y: y - 9, width: 10, height: 10, fill: m[1], stroke: '#cfd3d8', 'stroke-width': 0.8 }, r.min); T(r.min, x + 14, y, m[0], 'tag', 'start'); });
+        var lb = loupe(svg, 304, 178, 40); lb.set(0.1); r.lb = lb.g;
+        T(lb.g, 300, 236, 'loupe : basalte', 'tag');
+        return r;
+      },
       steps: [
         { cap: 'Le **magma** se forme en profondeur, par fusion de roches. En refroidissant, il donne une **roche magmatique**.', ar: 'تتكون الصهارة في العمق، وعندما تبرد تعطي صخرة صهارية.', on: ['prof'], hud: { l: 'profondeur', v: '–', s: '–' } },
-        { cap: 'Resté **en profondeur**, il refroidit très **lentement** : les cristaux grandissent.', ar: 'إذا بقيت في العمق تبرد ببطء شديد فتكبر البلورات.', on: ['prof'], hud: { l: ['profondeur'], v: ['lent'], s: '–' } },
-        { cap: 'On obtient une structure **grenue** : tous les cristaux sont visibles à l\'œil nu. Exemple : le **granite**.', ar: 'نحصل على بنية محببة، كل بلوراتها مرئية بالعين المجردة، مثل الغرانيت.', on: ['prof'], hud: { l: 'profondeur', v: 'lent', s: ['grenue'] } },
-        { cap: 'Le granite contient trois minéraux : **quartz** gris clair, **feldspath** rose ou blanc, **mica** noir et brillant.', ar: 'يحتوي الغرانيت على ثلاثة معادن: الكوارتز والفلدسبات والميكا.', on: ['prof'], hud: { l: 'profondeur', v: 'lent', s: 'quartz, feldspath, mica' } },
+        { cap: 'Resté **en profondeur**, il refroidit très **lentement** : les cristaux grandissent.', ar: 'إذا بقيت في العمق تبرد ببطء شديد فتكبر البلورات.', on: ['prof', 'grow'], hud: { l: ['profondeur'], v: ['lent'], s: '–' }, run: function (e) { e.grow.go(); } },
+        { cap: 'On obtient une structure **grenue** : tous les cristaux sont visibles à l\'œil nu. Exemple : le **granite**.', ar: 'نحصل على بنية محببة، كل بلوراتها مرئية بالعين المجردة، مثل الغرانيت.', on: ['prof', 'grow', 'lg'], hud: { l: 'profondeur', v: 'lent', s: ['grenue'] } },
+        { cap: 'Le granite contient trois minéraux : **quartz** gris clair, **feldspath** rose ou blanc, **mica** noir et brillant.', ar: 'يحتوي الغرانيت على ثلاثة معادن: الكوارتز والفلدسبات والميكا.', on: ['prof', 'lg', 'min'], hud: { l: 'profondeur', v: 'lent', s: 'quartz, feldspath, mica' } },
         { cap: 'Arrivée **en surface**, la lave refroidit très **vite**, au contact de l\'air ou de l\'eau.', ar: 'عندما تصل إلى السطح تبرد اللابة بسرعة عند ملامستها للهواء أو الماء.', on: ['prof', 'dyke', 'surf'], hud: { l: ['surface'], v: ['rapide'], s: '–' } },
-        { cap: 'On obtient une structure **microlitique** : du verre et de minuscules cristaux. Exemple : le **basalte**.', ar: 'نحصل على بنية ميكروليتية من زجاج وبلورات دقيقة، مثل البازلت.', on: ['prof', 'dyke', 'surf'], hud: { l: 'surface', v: 'rapide', s: ['microlitique'] } }
+        { cap: 'On obtient une structure **microlitique** : du verre et de minuscules cristaux. Exemple : le **basalte**.', ar: 'نحصل على بنية ميكروليتية من زجاج وبلورات دقيقة، مثل البازلت.', on: ['prof', 'dyke', 'surf', 'lb'], hud: { l: 'surface', v: 'rapide', s: ['microlitique'] } }
       ]
     },
 
@@ -182,7 +200,25 @@
     bilan: {
       vb: '0 0 360 300', label: 'Même magma, deux roches',
       hud: [['l', 'lieu'], ['v', 'refroidissement'], ['r', 'roche']],
-      draw: function (svg) { var e = coupe(svg); return { prof: e.prof, surf: e.surf, dyke: e.dyke }; },
+      draw: function (svg) {
+        var e = coupe(svg), r = { prof: e.prof, surf: e.surf, dyke: e.dyke };
+        e.prof.insertBefore(S('ellipse', { cx: 110, cy: 230, rx: 84, ry: 48, fill: '#ff8a3d', opacity: 0.3, 'class': 'amb-glow' }, null), e.prof.firstChild);
+        // des cristaux qui grandissent lentement dans le magma
+        r.grow = S('g', {}, svg); var cr = [];
+        [[70, 220], [92, 244], [118, 214], [140, 238], [104, 228], [156, 222], [80, 236]].forEach(function (q, i) {
+          var c = S('path', { d: 'M' + q[0] + ' ' + (q[1] - 6) + ' l5 6 l-5 6 l-5 -6 z', fill: ['#f2f2f2', '#e9a6a0', '#1c1d20'][i % 3], stroke: '#141517', 'stroke-width': 0.6 }, r.grow);
+          c.style.transformBox = 'fill-box'; c.style.transformOrigin = 'center'; cr.push(c);
+        });
+        r.grow.go = function () { cr.forEach(function (c, i) { c.style.transition = 'none'; c.style.transform = 'scale(.2)'; void c.getBoundingClientRect(); c.style.transition = 'transform 3.2s cubic-bezier(.2,0,0,1) ' + i * 0.12 + 's'; c.style.transform = 'scale(1.6)'; }); };
+        // loupes : granite (cristaux jointifs) et basalte (verre et microlites)
+        var lg = loupe(svg, 282, 196, 50); lg.set(1); r.lg = lg.g;
+        T(lg.g, 282, 262, 'loupe : granite', 'tag');
+        r.min = S('g', {}, svg);
+        [['quartz', '#f2f2f2'], ['feldspath', '#e9a6a0'], ['mica', '#1c1d20']].forEach(function (m, i) { var y = 104 + i * 14, x = 240; S('rect', { x: x, y: y - 9, width: 10, height: 10, fill: m[1], stroke: '#cfd3d8', 'stroke-width': 0.8 }, r.min); T(r.min, x + 14, y, m[0], 'tag', 'start'); });
+        var lb = loupe(svg, 304, 178, 40); lb.set(0.1); r.lb = lb.g;
+        T(lb.g, 300, 236, 'loupe : basalte', 'tag');
+        return r;
+      },
       steps: [
         { cap: 'En **profondeur** : refroidissement **lent**, gros cristaux, structure **grenue** : le **granite**.', on: ['prof'], hud: { l: ['profondeur'], v: 'lent', r: ['granite'] } },
         { cap: 'En **surface** : refroidissement **rapide**, verre et microlites, structure **microlitique** : le **basalte**.', on: ['prof', 'dyke', 'surf'], hud: { l: ['surface'], v: 'rapide', r: ['basalte'] } },

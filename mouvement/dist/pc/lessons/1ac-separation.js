@@ -7,18 +7,60 @@
   function becher(svg, X) {
     var g = S('g', { 'data-keep': 1 }, svg);
     var eau = S('rect', { x: X + 4, y: 70, width: 92, height: 106, fill: 'rgba(127,178,255,.35)' }, g);
-    var grains = S('g', {}, g), dep = S('rect', { x: X + 4, y: 176, width: 92, height: 0, fill: '#f2f2f2' }, g);
-    S('path', { d: 'M' + X + ' 50 V180 H' + (X + 100) + ' V50', fill: 'none', stroke: '#e9e9ea', 'stroke-width': 3 }, g);
+    var grains = S('g', {}, g), dep = S('rect', { x: X + 4, y: 176, width: 92, height: 0, fill: '#f2f2f2' }, g), cris = S('g', {}, g);
+    S('path', { d: 'M' + X + ' 50 V172 Q' + X + ' 180 ' + (X + 8) + ' 180 H' + (X + 92) + ' Q' + (X + 100) + ' 180 ' + (X + 100) + ' 172 V50', fill: 'none', stroke: '#e9e9ea', 'stroke-width': 3 }, g);
+    S('path', { d: 'M' + (X + 10) + ' 60 V168', stroke: '#ffffff', 'stroke-width': 2, opacity: 0.25, 'stroke-linecap': 'round' }, g);
+    [90, 110, 130, 150].forEach(function (y) { S('path', { d: 'M' + (X + 82) + ' ' + y + ' H' + (X + 96), stroke: '#e9e9ea', 'stroke-width': 1, opacity: 0.5 }, g); });
+    // cuillère et grains qui tombent puis disparaissent dans l'eau
+    var cu = S('g', {}, g); S('path', { d: 'M' + (X + 150) + ' 14 L' + (X + 92) + ' 40', stroke: '#cfd3d8', 'stroke-width': 4, 'stroke-linecap': 'round' }, cu);
+    S('ellipse', { cx: X + 84, cy: 42, rx: 14, ry: 6, fill: '#cfd3d8', transform: 'rotate(-20 ' + (X + 84) + ' 42)' }, cu);
+    var chute = []; for (var i = 0; i < 8; i++) { var c = S('rect', { x: X + 70 + (i * 7) % 20, y: 46, width: 3, height: 3, fill: '#ffffff', opacity: 0 }, g); chute.push(c); }
+    // chauffage pour l'évaporation : flamme et vapeur
+    var feu = S('g', { opacity: 0 }, g); feu.style.transition = 'opacity .6s';
+    var fl = S('g', { 'class': 'amb-flick' }, feu); S('path', { d: 'M' + (X + 50) + ' 206 q-10 -12 0 -24 q10 12 0 24', fill: '#4c7bf2' }, fl);
+    var vap = []; for (i = 0; i < 3; i++) { var v = S('circle', { cx: X + 30 + i * 20, cy: 60, r: 5, fill: '#e9e9ea', opacity: 0.5, 'class': 'amb-smoke' }, feu); v.style.animationDelay = i * 1.2 + 's'; vap.push(v); }
     eau.style.transition = dep.style.transition = 'all 1s';
+    g.pour = function () {
+      if (CALM) return;
+      chute.forEach(function (c, i) {
+        c.style.transition = 'none'; c.style.transform = 'none'; c.setAttribute('opacity', 1); void c.getBoundingClientRect();
+        c.style.transition = 'transform 1s cubic-bezier(.4,0,1,1) ' + i * 0.08 + 's, opacity .5s ' + (0.8 + i * 0.08) + 's';
+        c.style.transform = 'translateY(' + (60 + (i * 11) % 40) + 'px)'; c.setAttribute('opacity', 0);
+      });
+    };
     g.set = function (m, ev) { // m grammes de sel ajoutés ; ev fraction d'eau évaporée (0 à 1)
       while (grains.firstChild) grains.removeChild(grains.firstChild);
+      while (cris.firstChild) cris.removeChild(cris.firstChild);
       var h = 106 * (1 - (ev || 0)), cap = SOL * (1 - (ev || 0)), trop = Math.max(0, m - cap);
       eau.setAttribute('y', 176 - h); eau.setAttribute('height', h);
-      var d = Math.min(30, trop * 0.6); dep.setAttribute('y', 176 - d); dep.setAttribute('height', d);
-      for (var i = 0; i < Math.min(30, m - trop) / 1.5; i++) S('circle', { cx: X + 12 + (i * 37) % 76, cy: 176 - h * ((i * 53 % 90) / 100), r: 1.6, fill: 'rgba(255,255,255,.55)' }, grains);
+      var d = Math.min(30, trop * 0.6); dep.setAttribute('y', 176 - d); dep.setAttribute('height', d > 0 ? Math.min(d, 4) : 0);
+      for (var i = 0; i < Math.min(30, m - trop) / 1.5; i++) { var w = S('g', { 'class': 'amb-drift' }, grains); w.style.animationDelay = (i % 6) * 0.5 + 's'; S('circle', { cx: X + 12 + (i * 37) % 76, cy: 176 - h * ((i * 53 % 90) / 100), r: 1.6, fill: 'rgba(255,255,255,.55)' }, w); }
+      // dépôt en petits cristaux cubiques
+      for (i = 0; i < Math.min(18, Math.round(trop * 1.3)); i++) { var cx = X + 8 + (i * 29) % 80, cy = 170 - (i % 3) * 6; S('rect', { x: cx, y: cy, width: 7, height: 7, fill: '#f8f8f8', stroke: '#c9ced6', 'stroke-width': 0.8, transform: 'rotate(' + (i * 23 % 40 - 20) + ' ' + (cx + 3) + ' ' + (cy + 3) + ')' }, cris); }
+      feu.setAttribute('opacity', ev ? 1 : 0);
+      vap.forEach(function (v) { v.setAttribute('cy', 176 - h - 8); });
     };
     return g;
   }
+  var CALM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  /* étiquettes solvant / soluté */
+  function noms(svg, X) {
+    var g = S('g', {}, svg);
+    S('path', { d: 'M' + (X + 100) + ' 140 H' + (X + 130), stroke: '#7fb2ff', 'stroke-width': 1.5 }, g); T(g, X + 134, 144, 'eau : solvant', 'tag', 'start');
+    S('path', { d: 'M' + (X + 72) + ' 110 L' + (X + 130) + ' 104', stroke: '#e9e9ea', 'stroke-width': 1.5 }, g); T(g, X + 134, 108, 'sel : soluté', 'tag', 'start');
+    return g;
+  }
+  /* jauge de solubilité : 36 g au plus pour 100 mL */
+  function jauge(svg) {
+    var g = S('g', {}, svg);
+    S('rect', { x: 300, y: 50, width: 22, height: 130, rx: 6, fill: 'none', stroke: '#9aa0a8', 'stroke-width': 1.5 }, g);
+    var f = S('rect', { x: 302, y: 180, width: 18, height: 0, rx: 4, fill: 'var(--acc)' }, g); f.style.transition = 'all 1.4s cubic-bezier(.2,0,0,1)';
+    S('path', { d: 'M294 76 H328', stroke: '#ff5c5c', 'stroke-width': 2 }, g); T(g, 290, 80, '36 g', 'tag', 'end');
+    T(g, 311, 198, 'au plus', 'tag');
+    g.go = function () { f.style.transition = 'none'; f.setAttribute('y', 180); f.setAttribute('height', 0); void f.getBoundingClientRect(); f.style.transition = 'all 1.4s cubic-bezier(.2,0,0,1)'; f.setAttribute('y', 78); f.setAttribute('height', 102); };
+    return g;
+  }
+
 
   MV.lesson({
     /* FIGS:BEGIN */ figs: (function (G, K, P) { return ({
@@ -74,12 +116,12 @@
     regarde: {
       vb: '0 0 360 210', label: 'Dissoudre, saturer, évaporer',
       hud: [['s', 'sel ajouté'], ['e', 'état'], ['m', 'mot clé']],
-      draw: function (svg) { var e = {}; e.b = becher(svg, 130); return e; },
+      draw: function (svg) { var e = {}; e.b = becher(svg, 100); e.noms = noms(svg, 100); e.jauge = jauge(svg); return e; },
       steps: [
-        { cap: 'On verse 10 g de sel dans 100 mL d\'eau : il **se dissout**. On obtient une **solution**.', ar: 'نضيف 10 g من الملح إلى 100 mL من الماء فيذوب، ونحصل على محلول.', hud: { s: ['10 g'], e: 'tout dissous', m: ['dissolution'] }, run: function (e) { e.b.set(10); } },
-        { cap: 'L\'eau est le **solvant**, le sel est le **soluté**.', ar: 'الماء هو المذيب، والملح هو المذاب.', hud: { s: '10 g', e: 'solution', m: ['solvant, soluté'] }, run: function (e) { e.b.set(10); } },
-        { cap: 'À 36 g environ, plus rien ne se dissout : la solution est **saturée**, un dépôt apparaît.', ar: 'عند حوالي 36 g لا يذوب المزيد: المحلول مشبع ويظهر راسب.', hud: { s: ['45 g'], e: ['dépôt au fond'], m: ['saturée'] }, run: function (e) { e.b.set(45); } },
-        { cap: 'La masse maximale qu\'on peut dissoudre est la **solubilité** : environ 36 g pour 100 mL à 20 °C.', ar: 'أكبر كتلة يمكن إذابتها هي الذوبانية: حوالي 36 g في 100 mL عند 20 °C.', hud: { s: '45 g', e: 'saturée', m: ['solubilité'] }, run: function (e) { e.b.set(45); } },
+        { cap: 'On verse 10 g de sel dans 100 mL d\'eau : il **se dissout**. On obtient une **solution**.', ar: 'نضيف 10 g من الملح إلى 100 mL من الماء فيذوب، ونحصل على محلول.', hud: { s: ['10 g'], e: 'tout dissous', m: ['dissolution'] }, run: function (e) { e.b.set(0); e.b.pour(); setTimeout(function () { e.b.set(10); }, CALM ? 0 : 1300); } },
+        { cap: 'L\'eau est le **solvant**, le sel est le **soluté**.', ar: 'الماء هو المذيب، والملح هو المذاب.', on: ['noms'], hud: { s: '10 g', e: 'solution', m: ['solvant, soluté'] }, run: function (e) { e.b.set(10); } },
+        { cap: 'À 36 g environ, plus rien ne se dissout : la solution est **saturée**, un dépôt apparaît.', ar: 'عند حوالي 36 g لا يذوب المزيد: المحلول مشبع ويظهر راسب.', hud: { s: ['45 g'], e: ['dépôt au fond'], m: ['saturée'] }, run: function (e) { e.b.pour(); e.b.set(45); } },
+        { cap: 'La masse maximale qu\'on peut dissoudre est la **solubilité** : environ 36 g pour 100 mL à 20 °C.', ar: 'أكبر كتلة يمكن إذابتها هي الذوبانية: حوالي 36 g في 100 mL عند 20 °C.', on: ['jauge'], hud: { s: '45 g', e: 'saturée', m: ['solubilité'] }, run: function (e) { e.b.set(45); e.jauge.go(); } },
         { cap: 'On **évapore** l\'eau : le sel réapparaît, en cristaux. C\'est l\'**évaporation**.', ar: 'نبخر الماء فيظهر الملح من جديد على شكل بلورات: هذا هو التبخير.', hud: { s: '10 g', e: ['cristaux'], m: ['évaporation'] }, run: function (e) { e.b.set(10, 0.6); setTimeout(function () { e.b.set(10, 0.95); }, 1000); } }
       ]
     },
@@ -112,7 +154,7 @@
     bilan: {
       vb: '0 0 360 210', label: 'Les salines',
       hud: [['e', 'étape'], ['p', 'phénomène'], ['r', 'résultat']],
-      draw: function (svg) { var e = {}; e.b = becher(svg, 130); return e; },
+      draw: function (svg) { var e = {}; e.b = becher(svg, 100); e.noms = noms(svg, 100); e.jauge = jauge(svg); return e; },
       steps: [
         { cap: 'Le sel est **dissous** : le filtre ne peut pas le retenir.', hud: { e: ['filtrer'], p: 'dissolution', r: ['échec'] }, run: function (e) { e.b.set(10); } },
         { cap: 'Dans les bassins, le soleil et le vent **évaporent** l\'eau : le sel se dépose.', ar: 'في الملاحات تبخر الشمس والرياح الماء فيترسب الملح.', hud: { e: ['évaporer'], p: ['évaporation'], r: ['sel récupéré'] }, run: function (e) { e.b.set(10, 0.95); } }

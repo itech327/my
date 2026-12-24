@@ -5,6 +5,20 @@
   var COL = { C: '#3a3a3a', O: '#e5484d', H: '#f2f2f2' };
 
   function atome(g, x, y, el, r) { S('circle', { cx: x, cy: y, r: r || 10, fill: COL[el], stroke: '#141517', 'stroke-width': 1.2 }, g); }
+  /* atome en relief (reflet), pour la scène « Je regarde » */
+  function bille(g, x, y, el, r) {
+    r = r || 10; var c = S('g', {}, g);
+    S('circle', { cx: x, cy: y, r: r, fill: COL[el], stroke: '#141517', 'stroke-width': 1.2 }, c);
+    S('circle', { cx: x - r * 0.35, cy: y - r * 0.35, r: r * 0.32, fill: '#ffffff', opacity: el === 'H' ? 0.5 : 0.28 }, c);
+    return c;
+  }
+  /* braise de charbon : bloc sombre, fissures rouges qui pulsent, petite flamme */
+  function braise(g, x, y) {
+    S('path', { d: 'M' + (x - 34) + ' ' + (y + 18) + ' l8 -30 l22 -10 l26 6 l12 26 l-14 12 z', fill: '#2b2b2e', stroke: '#141517', 'stroke-width': 1.5 }, g);
+    S('path', { d: 'M' + (x - 22) + ' ' + (y + 8) + ' l14 -8 l10 6 l14 -12 M' + (x - 4) + ' ' + (y + 14) + ' l8 -10 l14 4', stroke: '#ff6a3d', 'stroke-width': 2.2, fill: 'none', 'class': 'amb-glow' }, g);
+    var f = S('path', { d: 'M' + x + ' ' + (y - 16) + ' q-12 -16 0 -34 q12 18 0 34', fill: '#ff9a3d', opacity: 0.85, 'class': 'amb-flick' }, g); f.setAttribute('data-nodraw', 1);
+  }
+
   /* flamme : couleur selon l'apport d'air (0 à 1) */
   function flamme(svg, x, y) {
     var g = S('g', { 'data-keep': 1 }, svg);
@@ -85,23 +99,52 @@
       hud: [['r', 'réactifs'], ['p', 'produits'], ['t', 'test']],
       draw: function (svg) {
         var e = {};
-        e.react = S('g', {}, svg); atome(e.react, 70, 110, 'C', 14); atome(e.react, 140, 110, 'O'); atome(e.react, 160, 110, 'O');
-        T(e.react, 70, 145, 'carbone', 'tag'); T(e.react, 150, 145, 'dioxygène', 'tag');
+        // réactifs : la braise (carbone) et des molécules de dioxygène qui arrivent de l'air
+        e.react = S('g', {}, svg); braise(e.react, 62, 112);
+        [[130, 96, 0], [150, 128, 1.2]].forEach(function (q) { var m = S('g', { 'class': 'amb-drift' }, e.react); m.style.animationDelay = q[2] + 's'; bille(m, q[0], q[1], 'O'); bille(m, q[0] + 18, q[1], 'O'); });
+        T(e.react, 62, 150, 'carbone', 'tag'); T(e.react, 148, 150, 'dioxygène', 'tag');
         e.fleche = T(svg, 205, 116, '→', 'lbl big acc');
-        e.prod = S('g', {}, svg); atome(e.prod, 270, 110, 'C', 14); atome(e.prod, 246, 110, 'O'); atome(e.prod, 294, 110, 'O');
+        // produit : les mêmes atomes, réarrangés ; ils partent de la gauche pour former CO2
+        e.prod = S('g', {}, svg); var pa = [[246, 110, 'O', 10, 130, 96], [270, 110, 'C', 14, 62, 104], [294, 110, 'O', 10, 168, 128]];
+        var ats = pa.map(function (q) { var b = bille(e.prod, q[0], q[1], q[2], q[3]); b.from = [q[4] - q[0], q[5] - q[1]]; return b; });
         T(e.prod, 270, 145, 'dioxyde de carbone', 'tag');
-        e.chaux = S('g', {}, svg); S('rect', { x: 240, y: 160, width: 60, height: 50, rx: 6, fill: '#e9e9ea', opacity: .8 }, e.chaux); T(e.chaux, 270, 225, 'eau de chaux troublée', 'tag');
+        e.prod.fly = function () {
+          ats.forEach(function (b, i) {
+            b.style.transition = 'none'; b.style.transform = 'translate(' + b.from[0] + 'px,' + b.from[1] + 'px)'; void b.getBoundingClientRect();
+            b.style.transition = 'transform 1.3s cubic-bezier(.2,0,0,1) ' + (0.15 + i * 0.08) + 's'; b.style.transform = 'none';
+          });
+        };
+        // eau de chaux : le gaz barbote, l'eau se trouble
+        e.chaux = S('g', {}, svg);
+        S('path', { d: 'M296 132 Q300 150 280 168', stroke: '#cfd3d8', 'stroke-width': 3, fill: 'none' }, e.chaux);
+        S('rect', { x: 250, y: 160, width: 50, height: 52, rx: 8, fill: 'none', stroke: '#cfd3d8', 'stroke-width': 2.5 }, e.chaux);
+        var lait = S('rect', { x: 253, y: 172, width: 44, height: 37, rx: 6, fill: '#e9e9ea' }, e.chaux); lait.style.transition = 'opacity 1.6s'; e.chaux.lait = lait;
+        [0, 0.8, 1.6].forEach(function (d, j) { var bb = S('circle', { cx: 272 + j * 5, cy: 204, r: 2.5, fill: 'none', stroke: '#fff', 'stroke-width': 1, 'class': 'amb-bub' }, e.chaux); bb.style.animationDelay = d + 's'; });
+        T(e.chaux, 210, 222, 'eau de chaux troublée', 'tag');
+        // réchaud à butane : flamme bleue, buée et CO2
         e.bu = S('g', {}, svg);
-        T(e.bu, 180, 50, 'butane + dioxygène', 'lbl'); T(e.bu, 180, 74, '→ dioxyde de carbone + eau', 'lbl');
+        T(e.bu, 180, 36, 'butane + dioxygène', 'lbl'); T(e.bu, 180, 58, '→ dioxyde de carbone + eau', 'lbl');
+        S('rect', { x: 78, y: 176, width: 64, height: 40, rx: 8, fill: '#e5484d' }, e.bu); T(e.bu, 110, 201, 'butane', 'tag').style.fill = '#fff';
+        S('path', { d: 'M90 176 V168 H130 V176 M84 168 H136', stroke: '#9aa0a8', 'stroke-width': 3, fill: 'none' }, e.bu);
+        var bleu = S('g', { 'class': 'amb-flick' }, e.bu); bleu.setAttribute('data-nodraw', 1);
+        S('path', { d: 'M110 166 q-20 -26 0 -64 q20 38 0 64', fill: '#4c7bf2', opacity: 0.9 }, bleu);
+        S('path', { d: 'M110 166 q-9 -14 0 -32 q9 18 0 32', fill: '#bcd0ff' }, bleu);
+        [[150, 96, 0], [162, 116, 0.9], [146, 132, 1.7]].forEach(function (q) { var d = S('g', { 'class': 'amb-rise' }, e.bu); d.style.animationDelay = q[2] + 's'; S('path', { d: 'M' + q[0] + ' ' + q[1] + ' q-4 6 0 9 q4 -3 0 -9', fill: '#9fc3f5' }, d); });
+        T(e.bu, 190, 120, 'eau (buée)', 'tag', 'start');
+        // combustion incomplète : flamme jaune, suie qui monte, CO invisible
         e.inc = S('g', {}, svg);
-        T(e.inc, 180, 178, 'manque d\'air :', 'tag').style.fill = '#ff5c5c'; T(e.inc, 180, 196, 'monoxyde de carbone (CO) + carbone (suie)', 'tag').style.fill = '#ff5c5c';
+        var jf = S('g', { 'class': 'amb-flick' }, e.inc); jf.setAttribute('data-nodraw', 1);
+        S('path', { d: 'M110 166 q-26 -34 0 -84 q26 50 0 84', fill: '#f2a23c' }, jf); S('path', { d: 'M110 166 q-12 -18 0 -42 q12 24 0 42', fill: '#f2c14e' }, jf);
+        for (var i = 0; i < 6; i++) { var su = S('circle', { cx: 100 + (i * 7) % 22, cy: 84, r: 3 + (i % 2), fill: '#2a2a2a', 'class': 'amb-smoke' }, e.inc); su.style.animationDelay = (i * 0.6) + 's'; }
+        S('rect', { x: 208, y: 150, width: 140, height: 52, rx: 10, fill: 'rgba(229,72,77,.14)', stroke: '#ff5c5c', 'stroke-width': 1.5 }, e.inc);
+        T(e.inc, 278, 170, 'CO : gaz toxique', 'tag').style.fill = '#ff5c5c'; T(e.inc, 278, 190, 'suie : du carbone', 'tag').style.fill = '#ff5c5c';
         return e;
       },
       steps: [
         { cap: 'Le charbon brûle : le **carbone** réagit avec le **dioxygène** de l\'air.', ar: 'يحترق الفحم: يتفاعل الكربون مع ثنائي الأوكسجين.', on: ['react'], hud: { r: ['carbone + dioxygène'], p: '–', t: '–' } },
-        { cap: 'Les atomes se **réarrangent** : il se forme du dioxyde de carbone.', ar: 'تترتب الذرات من جديد فيتكون ثنائي أوكسيد الكربون.', on: ['react', 'fleche', 'prod'], hud: { r: 'C + O₂', p: ['CO₂'], t: '–' } },
+        { cap: 'Les atomes se **réarrangent** : il se forme du dioxyde de carbone.', ar: 'تترتب الذرات من جديد فيتكون ثنائي أوكسيد الكربون.', on: ['react', 'fleche', 'prod'], hud: { r: 'C + O₂', p: ['CO₂'], t: '–' }, run: function (e) { e.prod.fly(); } },
         { cap: 'Les corps qui disparaissent sont les **réactifs**, ceux qui apparaissent les **produits**.', ar: 'الأجسام التي تختفي هي المتفاعلات، والتي تظهر هي النواتج.', on: ['react', 'fleche', 'prod'], hud: { r: ['réactifs'], p: ['produits'], t: '–' } },
-        { cap: 'Le produit trouble l\'**eau de chaux** : c\'est bien du dioxyde de carbone.', ar: 'الناتج يعكر ماء الجير: إنه ثنائي أوكسيد الكربون.', on: ['react', 'fleche', 'prod', 'chaux'], hud: { r: 'C + O₂', p: 'CO₂', t: ['eau de chaux'] } },
+        { cap: 'Le produit trouble l\'**eau de chaux** : c\'est bien du dioxyde de carbone.', ar: 'الناتج يعكر ماء الجير: إنه ثنائي أوكسيد الكربون.', on: ['react', 'fleche', 'prod', 'chaux'], hud: { r: 'C + O₂', p: 'CO₂', t: ['eau de chaux'] }, run: function (e) { var l = e.chaux.lait; l.style.opacity = 0; setTimeout(function () { l.style.opacity = 0.85; }, 1400); } },
         { cap: 'Le butane brûle en donnant du **dioxyde de carbone** et de l\'**eau**.', ar: 'يحترق البوتان فينتج ثنائي أوكسيد الكربون والماء.', on: ['bu'], hud: { r: ['butane + O₂'], p: ['CO₂ + eau'], t: 'buée, eau de chaux' } },
         { cap: 'Sans assez d\'air, la combustion est **incomplète** : du monoxyde de carbone, toxique et sans odeur.', ar: 'عند نقص الهواء يكون الاحتراق غير كامل وينتج أحادي أوكسيد الكربون السام وعديم الرائحة.', on: ['bu', 'inc'], hud: { r: 'butane + peu d\'O₂', p: ['CO + suie'], t: ['danger'] } }
       ]

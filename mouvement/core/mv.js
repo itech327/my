@@ -27,14 +27,38 @@
   var CALM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   function show(el, on) {
     var was = el.style.opacity === '1';
-    el.style.opacity = on ? 1 : 0; el.style.pointerEvents = on ? '' : 'none';
+    el.style.opacity = on ? 1 : 0; el.style.pointerEvents = on ? '' : 'none'; if (el.classList) el.classList.toggle('is-on', !!on);
     // un élément qui apparaît s'allume un instant : l'œil voit ce qui vient de changer
-    if (on && !was && !CALM && el.classList) { el.classList.remove('flash'); void el.getBoundingClientRect(); el.classList.add('flash'); }
+    if (on && !was && !CALM && el.classList) { el.classList.remove('flash'); void el.getBoundingClientRect(); el.classList.add('flash'); drawOn(el); }
+  }
+  // un trait qui apparaît se trace, comme au crayon (0,7 s) ; pas les pointillés ni ce qui porte data-nodraw
+  function drawOn(el) {
+    if (!el.querySelectorAll || el.hasAttribute('data-nodraw')) return;
+    var list = [].slice.call(el.querySelectorAll('line,path,polyline,circle,ellipse,rect'));
+    if (/^(line|path|polyline|circle|ellipse|rect)$/.test(el.tagName)) list.push(el);
+    list.slice(0, 24).forEach(function (n) {
+      var cs = getComputedStyle(n);
+      if (cs.stroke === 'none' || (cs.strokeDasharray && cs.strokeDasharray !== 'none') || !n.getTotalLength) return;
+      var f = cs.fill; if (f && f !== 'none' && !/rgba\(.*, 0\)/.test(f) && n.tagName !== 'line' && n.tagName !== 'polyline') return;
+      var L; try { L = n.getTotalLength(); } catch (_) { return; }
+      if (!(L > 8) || L > 4000) return;
+      n.style.transition = 'none'; n.style.strokeDasharray = L; n.style.strokeDashoffset = L;
+      void n.getBoundingClientRect();
+      n.style.transition = 'stroke-dashoffset .7s cubic-bezier(.2,0,0,1)'; n.style.strokeDashoffset = 0;
+      setTimeout(function () { n.style.transition = n.style.strokeDasharray = n.style.strokeDashoffset = ''; }, 800);
+    });
   }
   // réaction à une réponse : petite vibration sur téléphone, éclat sur le message
   function buzz(ok) { if (CALM) return; try { if (navigator.vibrate) navigator.vibrate(ok ? 12 : [8, 60, 8]); } catch (_) {} }
   // [[...]] dans un texte arabe : passage en sens gauche-droite (formules, lettres)
-  function ar(s) { return (s || '').replace(/\[\[(.+?)\]\]/g, '<bdi dir="ltr">$1</bdi>'); }
+  // sans [[...]] : toute suite latine ou chiffrée (AB = 10, d = 2 × r, OM < r) est isolée d'office, pour garder son ordre
+  var LTR = /[A-Za-z0-9(\[\u2212][A-Za-z0-9'’()\[\]=×÷<>≤≥≠+\-\u2212·.,\/²³°% ]*[A-Za-z0-9'’)\]²³°%]|[A-Za-z0-9]/g;
+  function ar(s) {
+    s = s || '';
+    if (s.indexOf('[[') >= 0) return s.replace(/\[\[(.+?)\]\]/g, '<bdi dir="ltr">$1</bdi>');
+    return s.replace(/<[^>]*>|&[#a-z0-9]+;/gi, function (m) { return '\u0000' + m + '\u0001'; })
+      .split(/(\u0000[^\u0001]*\u0001)/).map(function (p) { return p.charAt(0) === '\u0000' ? p.slice(1, -1) : p.replace(LTR, function (m) { return '<bdi dir="ltr">' + m + '</bdi>'; }); }).join('');
+  }
   function parseNum(v) { return parseFloat(String(v).replace(/\s/g, '').replace(/[\u2212\u2013]/g, '-').replace(',', '.')); }
   function fmt(n, d) { if (Number.isInteger(n)) return String(n); return n.toFixed(d == null ? 2 : d).replace('.', ','); }
 
@@ -52,8 +76,23 @@
     dots.innerHTML = def.steps.map(function () { return '<i></i>'; }).join('');
     var els = def.draw(svg, MV) || {};
     var named = Object.keys(els).filter(function (n) { return els[n] && els[n].nodeType === 1 && !els[n].hasAttribute('data-keep'); });
+    // une pièce rangée dans un groupe nommé suit son groupe, sauf si une étape la cite elle-même
+    var cited = {}; def.steps.forEach(function (st) { (st.on || []).forEach(function (n) { cited[n] = 1; }); });
+    named = named.filter(function (n) {
+      if (cited[n]) return true;
+      for (var p = els[n].parentNode; p && p !== svg; p = p.parentNode) if (named.some(function (m) { return els[m] === p; })) return false;
+      return true;
+    });
     named.forEach(function (n) { els[n].classList.add('fade'); });
-    var k = 0, timers = [];
+    var k = 0, timers = [], spot = null;
+    // glisser sur la scène : à gauche pour avancer, à droite pour revenir (téléphone)
+    var tx = null, ty = 0;
+    stage.addEventListener('touchstart', function (e) { var t = e.touches[0]; tx = t.clientX; ty = t.clientY; }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (tx == null) return; var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty; tx = null;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+      (dx < 0 ? next : prev).click();
+    }, { passive: true });
     function caption(s) {
       timers.forEach(clearTimeout); timers = [];
       var parts = s.split(/(\*\*[^*]+\*\*|\s+)/).filter(Boolean);
@@ -75,7 +114,15 @@
       var st = def.steps[k], on = st.on || [], hot = st.hot || [];
       caption(st.cap); arl.innerHTML = ar(st.ar);
       setHud(st.hud || {});
+      var fresh = named.filter(function (n) { return on.indexOf(n) >= 0 && els[n].style.opacity !== '1'; });
       named.forEach(function (n) { show(els[n], on.indexOf(n) >= 0); els[n].classList.toggle('hot', hot.indexOf(n) >= 0); });
+      // projecteur : ce qui vient d'apparaître (ou d'être souligné) reste vif, le reste s'efface un instant
+      var focus = hot.length ? hot : fresh;
+      clearTimeout(spot); svg.classList.remove('spot');
+      if (!CALM && focus.length && focus.length < on.length) {
+        named.forEach(function (n) { els[n].classList.toggle('focus', focus.indexOf(n) >= 0); });
+        svg.classList.add('spot'); spot = setTimeout(function () { svg.classList.remove('spot'); }, 1700);
+      }
       if (st.run) st.run(els, svg);
       [].forEach.call(dots.children, function (d, j) { d.classList.toggle('on', j <= k); });
       prev.disabled = k === 0;

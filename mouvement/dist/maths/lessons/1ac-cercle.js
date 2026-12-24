@@ -9,14 +9,37 @@
       while (dyn.firstChild) dyn.removeChild(dyn.firstChild);
       var R = 5 * K;
       if (o.disque) S('circle', { cx: O[0], cy: O[1], r: R, fill: 'rgba(86,208,127,.18)' }, dyn);
-      if (o.cercle) S('circle', { cx: O[0], cy: O[1], r: R, fill: 'none', stroke: 'var(--acc)', 'stroke-width': 3 }, dyn);
+      var calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), anim = !calm && dyn.animate;
+      if (o.cercle) {
+        var cc = S('circle', { cx: O[0], cy: O[1], r: R, fill: 'none', stroke: 'var(--acc)', 'stroke-width': 3, transform: 'rotate(-90 ' + O[0] + ' ' + O[1] + ')', 'data-nodraw': 1 }, dyn);
+        if (o.trace && anim) {
+          // le compas tourne autour de O et trace le cercle
+          var L = 2 * Math.PI * R; cc.style.strokeDasharray = L; cc.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 2400, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' });
+          var cp = S('g', {}, dyn);
+          S('path', { d: 'M' + O[0] + ' ' + O[1] + ' L' + (O[0] + R / 2) + ' ' + (O[1] - 70) + ' L' + (O[0] + R) + ' ' + O[1], stroke: '#cfd3d8', 'stroke-width': 3, fill: 'none', 'stroke-linejoin': 'round' }, cp);
+          S('circle', { cx: O[0] + R / 2, cy: O[1] - 70, r: 5, fill: '#9aa0a8' }, cp); S('circle', { cx: O[0] + R, cy: O[1], r: 3, fill: '#f2c14e' }, cp);
+          cp.style.transformOrigin = O[0] + 'px ' + O[1] + 'px';
+          cp.animate([{ transform: 'rotate(-90deg)', opacity: 1 }, { transform: 'rotate(270deg)', opacity: 1, offset: 0.9 }, { transform: 'rotate(270deg)', opacity: 0 }], { duration: 2700, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' });
+        }
+      }
       S('circle', { cx: O[0], cy: O[1], r: 4, fill: '#e9e9ea' }, dyn); T(dyn, O[0] - 8, O[1] + 16, 'O', 'lbl', 'end');
-      if (o.rayon) { S('line', { x1: O[0], y1: O[1], x2: O[0] + R * 0.8, y2: O[1] - R * 0.6, stroke: '#f2c14e', 'stroke-width': 3 }, dyn); T(dyn, O[0] + 40, O[1] - 36, 'r = 5', 'tag'); }
+      if (o.rayon) {
+        var ry = S('g', {}, dyn); S('line', { x1: O[0], y1: O[1], x2: O[0] + R * 0.8, y2: O[1] - R * 0.6, stroke: '#f2c14e', 'stroke-width': 3 }, ry); S('circle', { cx: O[0] + R * 0.8, cy: O[1] - R * 0.6, r: 4, fill: '#f2c14e' }, ry);
+        T(dyn, O[0] + 40, O[1] - 36, 'r = 5', 'tag');
+        // le rayon balaie le cercle : partout la même longueur
+        if (anim) { ry.style.transformOrigin = O[0] + 'px ' + O[1] + 'px'; ry.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-360deg)' }], { duration: 9000, iterations: Infinity, easing: 'linear', delay: 900 }); }
+      }
       if (o.diam) { S('line', { x1: O[0] - R, y1: O[1], x2: O[0] + R, y2: O[1], stroke: '#7fb2ff', 'stroke-width': 3 }, dyn); T(dyn, O[0] - R - 6, O[1] + 4, 'A', 'lbl', 'end'); T(dyn, O[0] + R + 6, O[1] + 4, 'B', 'lbl', 'start'); T(dyn, O[0] + 40, O[1] + 18, 'AB = 10', 'tag'); }
+      if (o.corde) [[150, 230], [110, 20], [250, 330]].forEach(function (q) { var b1 = q[0] * Math.PI / 180, b2 = q[1] * Math.PI / 180; S('line', { x1: O[0] + R * Math.cos(b1), y1: O[1] - R * Math.sin(b1), x2: O[0] + R * Math.cos(b2), y2: O[1] - R * Math.sin(b2), stroke: '#e5484d', 'stroke-width': 1.5, opacity: 0.35 }, dyn); });
       if (o.corde) { var a1 = 200 * Math.PI / 180, a2 = 300 * Math.PI / 180; S('line', { x1: O[0] + R * Math.cos(a1), y1: O[1] - R * Math.sin(a1), x2: O[0] + R * Math.cos(a2), y2: O[1] - R * Math.sin(a2), stroke: '#e5484d', 'stroke-width': 3 }, dyn); T(dyn, O[0] + 6, O[1] + R - 14, 'corde [CD]', 'tag'); }
       if (o.p) { var d = o.p[0] * K, an = o.p[1] * Math.PI / 180, P = [O[0] + d * Math.cos(an), O[1] - d * Math.sin(an)];
         S('line', { x1: O[0], y1: O[1], x2: P[0], y2: P[1], stroke: '#e9e9ea', 'stroke-dasharray': '4 4' }, dyn);
-        S('circle', { cx: P[0], cy: P[1], r: 6, fill: '#e9e9ea' }, dyn); T(dyn, P[0] + 10, P[1] - 6, 'M', 'lbl', 'start'); }
+        var pm = S('g', {}, dyn); S('circle', { cx: P[0], cy: P[1], r: 6, fill: '#e9e9ea' }, pm); T(pm, P[0] + 10, P[1] - 6, 'M', 'lbl', 'start');
+        // M glisse : dedans, sur le cercle, dehors ; le disque s'allume quand M est dedans
+        if (o.va && anim) {
+          var dx = Math.cos(an) * K, dy = -Math.sin(an) * K, f = function (dd) { return 'translate(' + ((dd - o.p[0]) * dx) + 'px,' + ((dd - o.p[0]) * dy) + 'px)'; };
+          pm.animate([{ transform: f(2) }, { transform: f(2), offset: 0.15 }, { transform: f(5), offset: 0.45 }, { transform: f(5), offset: 0.55 }, { transform: f(7), offset: 0.85 }, { transform: f(7) }], { duration: 6000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
+        } }
     };
     return g;
   }
@@ -87,11 +110,11 @@
       hud: [['m', 'mot'], ['d', 'définition'], ['v', 'valeur']],
       draw: function (svg) { var e = {}; e.s = scene(svg); return e; },
       steps: [
-        { cap: 'Le **cercle** de centre O et de rayon 5 : tous les points situés **à 5 de O**.', ar: 'الدائرة التي مركزها O وشعاعها 5: جميع النقط التي تبعد عن O بالمسافة 5.', hud: { m: ['cercle'], d: 'points à distance r de O', v: 'r = 5' }, run: function (e) { e.s.set({ cercle: 1 }); } },
+        { cap: 'Le **cercle** de centre O et de rayon 5 : tous les points situés **à 5 de O**.', ar: 'الدائرة التي مركزها O وشعاعها 5: جميع النقط التي تبعد عن O بالمسافة 5.', hud: { m: ['cercle'], d: 'points à distance r de O', v: 'r = 5' }, run: function (e) { e.s.set({ cercle: 1, trace: 1 }); } },
         { cap: 'Un **rayon** relie le centre à un point du cercle.', ar: 'الشعاع قطعة تصل المركز بنقطة من الدائرة.', hud: { m: ['rayon'], d: 'centre → cercle', v: '5' }, run: function (e) { e.s.set({ cercle: 1, rayon: 1 }); } },
         { cap: 'Un **diamètre** passe par le centre : **d = 2 × r**.', ar: 'القطر يمر من المركز: [[d = 2 × r]].', hud: { m: ['diamètre'], d: 'corde passant par O', v: ['10'] }, run: function (e) { e.s.set({ cercle: 1, diam: 1 }); } },
         { cap: 'Une **corde** relie deux points du cercle. Le diamètre est la plus longue des cordes.', ar: 'الوتر قطعة تصل نقطتين من الدائرة، والقطر أطول الأوتار.', hud: { m: ['corde'], d: 'deux points du cercle', v: '≤ 10' }, run: function (e) { e.s.set({ cercle: 1, diam: 1, corde: 1 }); } },
-        { cap: 'Un point M est **à l\'intérieur** si OM < r, **sur** le cercle si OM = r, **à l\'extérieur** si OM > r.', ar: 'تكون النقطة داخل الدائرة إذا كان [[OM < r]]، وعليها إذا كان [[OM = r]]، وخارجها إذا كان [[OM > r]].', hud: { m: ['position'], d: 'comparer OM et r', v: 'OM = 7 : extérieur' }, run: function (e) { e.s.set({ cercle: 1, p: [7, 30] }); } }
+        { cap: 'Un point M est **à l\'intérieur** si OM < r, **sur** le cercle si OM = r, **à l\'extérieur** si OM > r.', ar: 'تكون النقطة داخل الدائرة إذا كان [[OM < r]]، وعليها إذا كان [[OM = r]]، وخارجها إذا كان [[OM > r]].', hud: { m: ['position'], d: 'comparer OM et r', v: 'OM < r, = r, > r' }, run: function (e) { e.s.set({ cercle: 1, p: [7, 30], va: 1 }); } }
       ]
     },
 

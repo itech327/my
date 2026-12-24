@@ -5,19 +5,40 @@
 
   /* trois tubes avec un clou : air sec / eau sans air / eau + air */
   function tubes(svg) {
-    var g = S('g', { 'data-keep': 1 }, svg), clous = [];
+    var g = S('g', { 'data-keep': 1 }, svg), clous = [], rou = [];
+    g.style.transition = 'opacity .6s';
     [['air sec', false, false], ['eau bouillie + huile', true, false], ['eau + air', true, true]].forEach(function (t, i) {
       var x = 60 + i * 120;
-      S('rect', { x: x - 22, y: 40, width: 44, height: 150, rx: 18, fill: 'none', stroke: '#cfd3d8', 'stroke-width': 2.5 }, g);
       if (t[1]) S('rect', { x: x - 20, y: 100, width: 40, height: 88, rx: 16, fill: 'rgba(76,155,242,.35)' }, g);
-      if (i === 1) S('rect', { x: x - 20, y: 92, width: 40, height: 10, fill: '#e9c46a' }, g);
-      if (i === 0) for (var k = 0; k < 4; k++) S('circle', { cx: x - 10 + k * 7, cy: 178, r: 3, fill: '#e9e9ea' }, g);
-      var c = S('rect', { x: x - 3, y: 70, width: 6, height: 100, fill: '#9aa0a8' }, g); c.style.transition = 'fill 1.5s'; clous.push(c);
+      if (i === 1) S('rect', { x: x - 20, y: 90, width: 40, height: 12, fill: '#e9c46a', opacity: 0.9 }, g);
+      if (i === 0) for (var k = 0; k < 6; k++) S('circle', { cx: x - 12 + k * 5, cy: 180 - (k % 2) * 4, r: 3, fill: '#e9e9ea' }, g);   // grains desséchants
+      if (i === 2) [0, 0.9, 1.8].forEach(function (d, j) { var bb = S('circle', { cx: x - 10 + j * 10, cy: 180, r: 2.5, fill: 'none', stroke: '#cfe3f0', 'stroke-width': 1, 'class': 'amb-bub' }, g); bb.style.animationDelay = d + 's'; });
+      // clou : tige, tête, pointe
+      var c = S('path', { d: 'M' + (x - 3) + ' 72 H' + (x + 3) + ' V164 L' + x + ' 174 L' + (x - 3) + ' 164 Z', fill: '#9aa0a8', stroke: '#6b6f76', 'stroke-width': 1 }, g); c.style.transition = 'fill 1.5s'; clous.push(c);
+      S('rect', { x: x - 9, y: 66, width: 18, height: 6, rx: 2, fill: '#b5bac2' }, g);
+      var r = S('g', { opacity: 0 }, g); r.style.transition = 'opacity 1.8s'; rou.push(r);
+      [[0, 96, 4], [-1, 120, 3.5], [1, 140, 4.5], [0, 156, 3]].forEach(function (q) { S('ellipse', { cx: x + q[0], cy: q[1], rx: q[2], ry: q[2] * 1.6, fill: '#a0522d' }, r); });
+      S('rect', { x: x - 22, y: 40, width: 44, height: 150, rx: 18, fill: 'none', stroke: '#cfd3d8', 'stroke-width': 2.5 }, g);
+      S('path', { d: 'M' + (x - 14) + ' 52 V176', stroke: '#fff', 'stroke-width': 2, opacity: 0.2, 'stroke-linecap': 'round' }, g);
       T(g, x, 214, t[0], 'tag');
     });
-    g.set = function (r) { clous.forEach(function (c, i) { c.setAttribute('fill', r && i === 2 ? '#a0522d' : '#9aa0a8'); }); };
+    g.set = function (r) { clous.forEach(function (c, i) { c.setAttribute('fill', r && i === 2 ? '#8a4a2a' : '#9aa0a8'); rou[i].setAttribute('opacity', r && i === 2 ? 1 : 0); }); };
     return g;
   }
+  /* une plaque de métal vue en coupe : métal, couche qui se forme en surface */
+  function plaque(svg, metal, couche, txt, pores) {
+    var g = S('g', {}, svg);
+    S('rect', { x: 40, y: 120, width: 280, height: 50, rx: 4, fill: metal }, g);
+    S('path', { d: 'M52 132 H300', stroke: '#fff', 'stroke-width': 2, opacity: 0.25 }, g);
+    var c = S('g', {}, g); c.style.transition = 'transform 1.6s cubic-bezier(.2,0,0,1)'; c.style.transformOrigin = '180px 120px'; c.style.transform = 'scaleY(0)';
+    S('rect', { x: 40, y: pores ? 96 : 112, width: 280, height: pores ? 24 : 8, fill: couche, opacity: 0.95 }, c);
+    if (pores) for (var i = 0; i < 9; i++) S('path', { d: 'M' + (60 + i * 30) + ' 96 l4 24', stroke: '#141517', 'stroke-width': 3 }, c);
+    for (i = 0; i < 6; i++) { var o = S('g', { 'class': 'amb-drift' }, g); o.style.animationDelay = i * 0.5 + 's'; S('circle', { cx: 60 + i * 48, cy: 70 + (i % 2) * 12, r: 5, fill: '#e5484d' }, o); S('circle', { cx: 70 + i * 48, cy: 70 + (i % 2) * 12, r: 5, fill: '#e5484d' }, o); }
+    T(g, 180, 60, 'O₂ de l\'air', 'tag'); T(g, 180, 196, txt, 'tag');
+    g.go = function () { c.style.transition = 'none'; c.style.transform = 'scaleY(0)'; void c.getBoundingClientRect(); c.style.transition = 'transform 1.6s cubic-bezier(.2,0,0,1) .3s'; c.style.transform = 'none'; };
+    return g;
+  }
+
 
   MV.lesson({
     /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
@@ -86,18 +107,18 @@
       vb: '0 0 360 230', label: 'L\'expérience des trois tubes',
       hud: [['c', 'conditions'], ['r', 'résultat'], ['e', 'équation']],
       draw: function (svg) {
-        var e = {}; e.t = tubes(svg);
+        var e = {}; e.t = tubes(svg); e.fe = plaque(svg, '#8a8f96', '#a0522d', 'rouille poreuse : l\'air passe', true); e.al = plaque(svg, '#c9ced6', '#eef1f5', 'alumine : couche fine et étanche'); e.cu = plaque(svg, '#c87533', '#2f2a28', 'oxyde de cuivre, puis vert-de-gris');
         e.eqs = S('g', {}, svg); S('rect', { x: 10, y: 10, width: 340, height: 34, rx: 8, fill: '#17181a', stroke: 'var(--acc)' }, e.eqs);
         e.eq = T(e.eqs, 180, 32, '', 'lbl');
         return e;
       },
       steps: [
-        { cap: 'Trois clous en fer : dans l\'air **sec**, dans de l\'eau **sans air**, dans l\'eau **avec air**.', ar: 'ثلاثة مسامير: في هواء جاف، في ماء بدون هواء، في ماء مع هواء.', hud: { c: '3 tubes', r: '–', e: '–' }, run: function (e) { e.t.set(false); } },
-        { cap: 'Une semaine plus tard : **seul** le clou dans l\'eau avec de l\'air a rouillé.', ar: 'بعد أسبوع: صدئ فقط المسمار الموجود في الماء مع الهواء.', hud: { c: 'eau + air', r: ['rouille'], e: '–' }, run: function (e) { e.t.set(true); } },
-        { cap: 'La rouille se forme avec **le dioxygène et l\'eau**. Le sel de la mer l\'accélère.', ar: 'يتكون الصدأ بوجود ثنائي الأوكسجين والماء، والملح يسرعه.', hud: { c: ['O₂ + eau'], r: 'rouille', e: '–' }, run: function (e) { e.t.set(true); } },
-        { cap: 'La rouille est **poreuse** : le fer continue à rouiller en profondeur.', ar: 'الصدأ مسامي فيستمر تآكل الحديد في العمق.', on: ['eqs'], hud: { c: 'O₂ + eau', r: ['poreuse'], e: '–' }, run: function (e) { e.t.set(true); e.eq.textContent = '4 Fe + 3 O₂ → 2 Fe₂O₃ (rouille, simplifiée)'; } },
-        { cap: 'L\'aluminium se couvre d\'une fine couche d\'**alumine** imperméable qui le protège.', ar: 'يتغطى الألومنيوم بطبقة رقيقة من الألومين غير منفذة تحميه.', on: ['eqs'], hud: { c: 'aluminium', r: ['couche protectrice'], e: ['4 Al + 3 O₂ → 2 Al₂O₃'] }, run: function (e) { e.t.set(true); e.eq.textContent = '4 Al + 3 O₂ → 2 Al₂O₃ (alumine)'; } },
-        { cap: 'Le cuivre noircit en surface (oxyde de cuivre), puis verdit avec le temps.', ar: 'يسود سطح النحاس بأوكسيد النحاس ثم يخضر مع الزمن.', on: ['eqs'], hud: { c: 'cuivre', r: ['couche en surface'], e: ['2 Cu + O₂ → 2 CuO'] }, run: function (e) { e.t.set(true); e.eq.textContent = '2 Cu + O₂ → 2 CuO'; } }
+        { cap: 'Trois clous en fer : dans l\'air **sec**, dans de l\'eau **sans air**, dans l\'eau **avec air**.', ar: 'ثلاثة مسامير: في هواء جاف، في ماء بدون هواء، في ماء مع هواء.', hud: { c: '3 tubes', r: '–', e: '–' }, run: function (e) { e.t.style.opacity = 1; e.t.set(false); } },
+        { cap: 'Une semaine plus tard : **seul** le clou dans l\'eau avec de l\'air a rouillé.', ar: 'بعد أسبوع: صدئ فقط المسمار الموجود في الماء مع الهواء.', hud: { c: 'eau + air', r: ['rouille'], e: '–' }, run: function (e) { e.t.style.opacity = 1; e.t.set(true); } },
+        { cap: 'La rouille se forme avec **le dioxygène et l\'eau**. Le sel de la mer l\'accélère.', ar: 'يتكون الصدأ بوجود ثنائي الأوكسجين والماء، والملح يسرعه.', hud: { c: ['O₂ + eau'], r: 'rouille', e: '–' }, run: function (e) { e.t.style.opacity = 1; e.t.set(true); } },
+        { cap: 'La rouille est **poreuse** : le fer continue à rouiller en profondeur.', ar: 'الصدأ مسامي فيستمر تآكل الحديد في العمق.', on: ['eqs', 'eq', 'fe'], hud: { c: 'O₂ + eau', r: ['poreuse'], e: '–' }, run: function (e) { e.t.style.opacity = 0; e.fe.go(); e.eq.textContent = '4 Fe + 3 O₂ → 2 Fe₂O₃ (rouille, simplifiée)'; } },
+        { cap: 'L\'aluminium se couvre d\'une fine couche d\'**alumine** imperméable qui le protège.', ar: 'يتغطى الألومنيوم بطبقة رقيقة من الألومين غير منفذة تحميه.', on: ['eqs', 'eq', 'al'], hud: { c: 'aluminium', r: ['couche protectrice'], e: ['4 Al + 3 O₂ → 2 Al₂O₃'] }, run: function (e) { e.t.style.opacity = 0; e.al.go(); e.eq.textContent = '4 Al + 3 O₂ → 2 Al₂O₃ (alumine)'; } },
+        { cap: 'Le cuivre noircit en surface (oxyde de cuivre), puis verdit avec le temps.', ar: 'يسود سطح النحاس بأوكسيد النحاس ثم يخضر مع الزمن.', on: ['eqs', 'eq', 'cu'], hud: { c: 'cuivre', r: ['couche en surface'], e: ['2 Cu + O₂ → 2 CuO'] }, run: function (e) { e.t.style.opacity = 0; e.cu.go(); e.eq.textContent = '2 Cu + O₂ → 2 CuO'; } }
       ]
     },
 

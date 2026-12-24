@@ -7,17 +7,69 @@
   function becher(svg, X) {
     var g = S('g', { 'data-keep': 1 }, svg);
     var eau = S('rect', { x: X + 4, y: 70, width: 92, height: 106, fill: 'rgba(127,178,255,.35)' }, g);
-    var boue = S('g', {}, g), dep = S('rect', { x: X + 4, y: 176, width: 92, height: 0, fill: '#8a6a45' }, g);
-    for (var i = 0; i < 26; i++) S('circle', { cx: X + 10 + (i * 37) % 80, cy: 80 + (i * 53) % 90, r: 3, fill: '#8a6a45' }, boue);
-    S('path', { d: 'M' + X + ' 50 V180 H' + (X + 100) + ' V50', fill: 'none', stroke: '#e9e9ea', 'stroke-width': 3 }, g);
+    var boue = S('g', {}, g), dep = S('rect', { x: X + 4, y: 176, width: 92, height: 0, fill: '#8a6a45' }, g), gr = [];
+    for (var i = 0; i < 26; i++) {
+      var cy = 80 + (i * 53) % 90, w = S('g', {}, boue), d = S('g', { 'class': 'amb-drift' }, w);
+      d.style.animationDelay = (i % 7) * 0.5 + 's';
+      S('circle', { cx: X + 10 + (i * 37) % 80, cy: cy, r: 2 + (i % 3), fill: i % 4 ? '#8a6a45' : '#6f5233' }, d);
+      w.dy = 172 - cy - (i % 4) * 3; w.style.transition = 'transform ' + (1 + (i % 5) * 0.25) + 's cubic-bezier(.4,0,1,1)'; gr.push(w);
+    }
+    S('path', { d: 'M' + X + ' 50 V172 Q' + X + ' 180 ' + (X + 8) + ' 180 H' + (X + 92) + ' Q' + (X + 100) + ' 180 ' + (X + 100) + ' 172 V50', fill: 'none', stroke: '#e9e9ea', 'stroke-width': 3 }, g);
+    S('path', { d: 'M' + (X - 4) + ' 50 H' + (X + 4) + ' M' + (X + 96) + ' 50 H' + (X + 104), stroke: '#e9e9ea', 'stroke-width': 3 }, g);
+    S('path', { d: 'M' + (X + 10) + ' 60 V168', stroke: '#ffffff', 'stroke-width': 2, opacity: 0.25, 'stroke-linecap': 'round' }, g);   // reflet du verre
+    [90, 110, 130, 150].forEach(function (y) { S('path', { d: 'M' + (X + 82) + ' ' + y + ' H' + (X + 96), stroke: '#e9e9ea', 'stroke-width': 1, opacity: 0.5 }, g); });
     eau.style.transition = boue.style.transition = dep.style.transition = 'all 1.2s';
     g.set = function (k) { // 0 trouble, 1 décanté, 2 limpide (filtré)
-      boue.style.opacity = k === 0 ? 1 : 0;
-      dep.setAttribute('y', k === 1 ? 162 : 176); dep.setAttribute('height', k === 1 ? 14 : 0);
+      boue.style.opacity = k === 2 ? 0 : 1;
+      gr.forEach(function (w) { w.style.transform = k >= 1 ? 'translateY(' + w.dy + 'px)' : 'none'; });
+      dep.setAttribute('y', k === 1 ? 166 : 176); dep.setAttribute('height', k === 1 ? 10 : 0);
       eau.setAttribute('fill', k === 0 ? 'rgba(160,130,90,.55)' : k === 1 ? 'rgba(150,170,200,.4)' : 'rgba(127,178,255,.35)');
     };
     return g;
   }
+  /* entonnoir, papier filtre plié, gouttes qui tombent dans un second bécher qui se remplit d'eau limpide */
+  function filtre(svg) {
+    var g = S('g', {}, svg);
+    S('path', { d: 'M214 56 L326 56 L280 112 L260 112 Z', fill: 'rgba(233,233,234,.12)', stroke: '#e9e9ea', 'stroke-width': 2 }, g);
+    S('path', { d: 'M222 60 L318 60 L270 108 Z', fill: '#f4efe4' }, g);   // papier filtre
+    S('path', { d: 'M270 60 L270 108 M246 60 L270 108 M294 60 L270 108', stroke: '#d8cfbd', 'stroke-width': 1 }, g);
+    S('path', { d: 'M232 62 Q270 76 308 62 L298 70 Q270 82 242 70 Z', fill: '#8a6a45', opacity: 0.85 }, g);   // résidu retenu
+    S('rect', { x: 265, y: 112, width: 10, height: 24, fill: 'rgba(233,233,234,.2)', stroke: '#e9e9ea', 'stroke-width': 1.5 }, g);
+    [0, 0.6, 1.2].forEach(function (d) { var dr = S('path', { d: 'M270 138 q-3 5 0 8 q3 -3 0 -8', fill: '#9fc3f5', 'class': 'amb-drop' }, g); dr.style.animationDelay = d + 's'; dr.setAttribute('data-nodraw', 1); });
+    var lv = S('rect', { x: 234, y: 198, width: 72, height: 0, fill: 'rgba(127,178,255,.45)' }, g); lv.style.transition = 'all 2.4s ease-out';
+    S('path', { d: 'M230 150 V196 Q230 202 236 202 H304 Q310 202 310 196 V150', fill: 'none', stroke: '#e9e9ea', 'stroke-width': 2.5 }, g);
+    T(g, 270, 46, 'filtre', 'tag'); T(g, 352, 144, 'filtrat', 'tag', 'end');
+    g.fill = function () { lv.style.transition = 'none'; lv.setAttribute('y', 198); lv.setAttribute('height', 0); void lv.getBoundingClientRect(); lv.style.transition = 'all 2.4s ease-out'; lv.setAttribute('y', 174); lv.setAttribute('height', 24); };
+    g.full = function () { lv.style.transition = 'none'; lv.setAttribute('y', 174); lv.setAttribute('height', 24); };
+    return g;
+  }
+  /* loupe sur l'eau limpide : des sels dissous, invisibles à l'œil */
+  function loupe(svg) {
+    var g = S('g', {}, svg);
+    S('path', { d: 'M250 186 L214 136', stroke: '#e9e9ea', 'stroke-width': 1, 'stroke-dasharray': '3 3' }, g);
+    S('circle', { cx: 192, cy: 112, r: 30, fill: 'rgba(127,178,255,.22)', stroke: '#e9e9ea', 'stroke-width': 2 }, g);
+    for (var i = 0; i < 12; i++) { var d = S('g', { 'class': 'amb-drift' }, g); d.style.animationDelay = (i % 5) * 0.4 + 's'; S('circle', { cx: 176 + (i * 13) % 34, cy: 96 + (i * 17) % 34, r: i % 2 ? 2.4 : 3.2, fill: i % 2 ? '#f2c14e' : '#e9e9ea' }, d); }
+    T(g, 192, 158, 'sels dissous', 'tag');
+    return g;
+  }
+  /* distillation : ballon chauffé, vapeur dans le tube refroidi, gouttes d'eau pure */
+  function distil(svg) {
+    var g = S('g', {}, svg);
+    var fl = S('g', { 'class': 'amb-flick' }, g); fl.setAttribute('data-nodraw', 1);
+    S('path', { d: 'M232 200 q-12 -14 0 -30 q12 16 0 30', fill: '#4c7bf2' }, fl);
+    S('circle', { cx: 232, cy: 146, r: 24, fill: 'rgba(160,130,90,.45)', stroke: '#e9e9ea', 'stroke-width': 2 }, g);
+    S('path', { d: 'M232 122 V96 L318 72', fill: 'none', stroke: '#e9e9ea', 'stroke-width': 3 }, g);
+    S('path', { d: 'M262 80 L314 66 L320 84 L268 98 Z', fill: 'rgba(127,178,255,.25)', stroke: '#7fb2ff', 'stroke-width': 1.5 }, g);   // réfrigérant
+    T(g, 290, 60, 'eau froide', 'tag');
+    [0, 1.1, 2.2].forEach(function (d) { var v = S('circle', { cx: 232, cy: 116, r: 4, fill: '#e9e9ea', opacity: 0.6, 'class': 'amb-smoke' }, g); v.style.animationDelay = d + 's'; });
+    S('path', { d: 'M318 72 V108', stroke: '#e9e9ea', 'stroke-width': 2.5 }, g);
+    [0, 0.9].forEach(function (d) { var dr = S('path', { d: 'M318 112 q-3 5 0 8 q3 -3 0 -8', fill: '#9fc3f5', 'class': 'amb-drop' }, g); dr.style.animationDelay = d + 's'; dr.setAttribute('data-nodraw', 1); });
+    S('path', { d: 'M302 160 V196 Q302 202 308 202 H328 Q334 202 334 196 V160', fill: 'none', stroke: '#e9e9ea', 'stroke-width': 2.5 }, g);
+    S('rect', { x: 305, y: 184, width: 26, height: 15, fill: 'rgba(127,178,255,.5)' }, g);
+    T(g, 214, 198, 'chauffage', 'tag', 'end'); T(g, 318, 150, 'eau pure', 'tag');
+    return g;
+  }
+
 
   MV.lesson({
     /* FIGS:BEGIN */ figs: (function (G, K, P) { return ({
@@ -75,15 +127,14 @@
       hud: [['m', 'mélange'], ['t', 'technique'], ['r', 'résultat']],
       draw: function (svg) {
         var e = {}; e.b = becher(svg, 40);
-        e.f = S('g', {}, svg); S('path', { d: 'M220 60 L320 60 L280 110 L260 110 Z', fill: '#e9e9ea' }, e.f); S('rect', { x: 265, y: 110, width: 10, height: 30, fill: '#e9e9ea' }, e.f); T(e.f, 270, 50, 'filtre', 'tag');
-        e.dist = S('g', {}, svg); S('circle', { cx: 250, cy: 150, r: 26, fill: 'rgba(160,130,90,.55)', stroke: '#e9e9ea', 'stroke-width': 2 }, e.dist); S('path', { d: 'M262 128 L320 80 V150', fill: 'none', stroke: '#7fb2ff', 'stroke-width': 4 }, e.dist); T(e.dist, 250, 196, 'chauffage', 'tag'); T(e.dist, 322, 166, 'eau pure', 'tag');
+        e.f = filtre(svg); e.zoom = loupe(svg); e.dist = distil(svg);
         return e;
       },
       steps: [
         { cap: 'On distingue les grains à l\'œil nu : mélange **hétérogène**.', ar: 'نميز المكونات بالعين المجردة: خليط غير متجانس.', hud: { m: ['hétérogène'], t: '–', r: 'trouble' }, run: function (e) { e.b.set(0); } },
         { cap: 'On attend : la terre tombe au fond. C\'est la **décantation**.', ar: 'ننتظر فتترسب الأتربة في القعر: هذا هو التصفيق.', hud: { m: 'hétérogène', t: ['décantation'], r: 'dépôt au fond' }, run: function (e) { e.b.set(1); } },
-        { cap: 'On verse l\'eau sur un **filtre** : il retient les fines particules. C\'est la **filtration**.', ar: 'نصب الماء على ورق الترشيح فيحتجز الدقائق: هذا هو الترشيح.', on: ['f'], hud: { m: 'hétérogène', t: ['filtration'], r: ['limpide'] }, run: function (e) { e.b.set(2); } },
-        { cap: 'L\'eau limpide contient encore des sels dissous : mélange **homogène**.', ar: 'الماء الرائق ما زال يحتوي على أملاح ذائبة: خليط متجانس.', on: ['f'], hud: { m: ['homogène'], t: 'filtration', r: 'limpide, pas pure' }, run: function (e) { e.b.set(2); } },
+        { cap: 'On verse l\'eau sur un **filtre** : il retient les fines particules. C\'est la **filtration**.', ar: 'نصب الماء على ورق الترشيح فيحتجز الدقائق: هذا هو الترشيح.', on: ['f'], hud: { m: 'hétérogène', t: ['filtration'], r: ['limpide'] }, run: function (e) { e.b.set(2); e.f.fill(); } },
+        { cap: 'L\'eau limpide contient encore des sels dissous : mélange **homogène**.', ar: 'الماء الرائق ما زال يحتوي على أملاح ذائبة: خليط متجانس.', on: ['f', 'zoom'], hud: { m: ['homogène'], t: 'filtration', r: 'limpide, pas pure' }, run: function (e) { e.b.set(2); e.f.full(); } },
         { cap: 'On chauffe : la vapeur se condense en **eau pure**. C\'est la **distillation**.', ar: 'نسخن فيتكثف البخار ماء خالصا: هذا هو التقطير.', on: ['dist'], hud: { m: 'homogène', t: ['distillation'], r: ['eau pure'] }, run: function (e) { e.b.set(2); } }
       ]
     },

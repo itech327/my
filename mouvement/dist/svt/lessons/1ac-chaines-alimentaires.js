@@ -5,20 +5,36 @@
   var N = { herbe: [50, 200, '#5fae5a'], criquet: [140, 150, '#c9b45a'], lezard: [230, 100, '#8fa36b'], faucon: [310, 45, '#9a7b5a'], souris: [140, 230, '#9aa0a8'], couleuvre: [240, 200, '#6b8f6b'] };
   var NOMS = { herbe: 'herbe', criquet: 'criquet', lezard: 'lézard', faucon: 'faucon', souris: 'souris', couleuvre: 'couleuvre' };
 
+  /* petites icônes dessinées, centrées sur (0, 0) */
+  function icone(g, k, c) {
+    var st = { stroke: c, 'stroke-width': 2, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+    function P(d, o) { var a = {}; for (var q in st) a[q] = st[q]; for (q in (o || {})) a[q] = o[q]; a.d = d; return S('path', a, g); }
+    if (k === 'herbe') { P('M-10 12 Q-12 -2 -6 -12 M-3 12 Q-2 -6 2 -15 M4 12 Q6 0 12 -9 M-14 12 H14'); }
+    if (k === 'criquet') { P('M-12 2 Q0 -6 13 1 Q2 6 -12 2 Z', { fill: c, opacity: 0.85 }); P('M-12 0 q-6 -8 -4 -14 M2 3 l8 8 M6 1 l-2 -10 l10 8'); }
+    if (k === 'lezard') { P('M-15 4 Q-6 -6 4 0 T16 -6', { 'stroke-width': 4 }); P('M-6 -2 l-4 8 M6 0 l4 8 M-3 -4 l-3 -7 M8 -3 l4 -7'); }
+    if (k === 'faucon') { P('M-16 -4 Q-8 -10 0 2 Q8 -10 16 -4 M-6 -2 Q0 8 6 -2', { 'stroke-width': 2.4 }); P('M0 2 l-3 8 h6 z', { fill: c }); }
+    if (k === 'souris') { P('M-11 4 Q-10 -8 4 -6 Q12 -4 12 4 Z', { fill: c, opacity: 0.85 }); P('M-11 4 q-6 2 -6 -6', {}); S('circle', { cx: 6, cy: -7, r: 4, fill: c }, g); S('circle', { cx: 9, cy: 0, r: 1.3, fill: '#141517' }, g); }
+    if (k === 'couleuvre') { P('M-15 8 Q-10 -4 -2 4 T12 0 Q16 -6 12 -10', { 'stroke-width': 4 }); S('circle', { cx: 12, cy: -10, r: 2.5, fill: c }, g); }
+  }
   function reseau(svg) {
     var e = { g: S('g', { 'data-keep': 1 }, svg), node: {}, arr: {} };
     function fl(a, b) {
       var A = N[a], B = N[b], dx = B[0] - A[0], dy = B[1] - A[1], L = Math.sqrt(dx * dx + dy * dy), ux = dx / L, uy = dy / L;
       var x1 = A[0] + ux * 24, y1 = A[1] + uy * 24, x2 = B[0] - ux * 26, y2 = B[1] - uy * 26;
-      var g = S('g', {}, e.g); S('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: 'var(--acc)', 'stroke-width': 3 }, g);
+      var g = S('g', {}, e.g); S('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: 'var(--acc)', 'stroke-width': 3, opacity: 0.55 }, g);
+      S('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: '#ffffff', 'stroke-width': 2, 'class': 'amb-flow', opacity: 0.8 }, g);   // la matière passe de l'un à l'autre
       S('path', { d: 'M' + x2 + ' ' + y2 + ' l' + (-ux * 10 - uy * 6) + ' ' + (-uy * 10 + ux * 6) + ' l' + (uy * 12) + ' ' + (-ux * 12) + ' z', fill: 'var(--acc)' }, g);
       g.style.transition = 'opacity .6s'; e.arr[a + '-' + b] = g;
     }
     [['herbe', 'criquet'], ['criquet', 'lezard'], ['lezard', 'faucon'], ['herbe', 'souris'], ['souris', 'couleuvre'], ['couleuvre', 'faucon'], ['criquet', 'couleuvre']].forEach(function (p) { fl(p[0], p[1]); });
     Object.keys(N).forEach(function (k) {
-      var g = S('g', {}, e.g); S('circle', { cx: N[k][0], cy: N[k][1], r: 22, fill: N[k][2], stroke: '#141517', 'stroke-width': 2 }, g);
-      T(g, N[k][0], N[k][1] + 4, NOMS[k], 'tag').style.fill = '#141517'; g.style.transition = 'opacity .6s'; e.node[k] = g;
+      var g = S('g', {}, e.g); S('circle', { cx: N[k][0], cy: N[k][1], r: 22, fill: '#1d2023', stroke: N[k][2], 'stroke-width': 2.5 }, g);
+      var ic = S('g', { transform: 'translate(' + N[k][0] + ' ' + N[k][1] + ')', 'class': k === 'herbe' ? 'amb-sway' : 'amb-drift' }, g); icone(ic, k, N[k][2]);
+      var lb = T(g, N[k][0], N[k][1] + (k === 'souris' ? -28 : 36), NOMS[k], 'tag'); lb.style.fill = '#e9e9ea'; g.style.transition = 'opacity .6s'; e.node[k] = g;
     });
+    var sol = S('g', { 'class': 'amb-glow' }, e.g); S('circle', { cx: 34, cy: 40, r: 14, fill: '#f2c14e' }, sol);
+    for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4; S('line', { x1: 34 + Math.cos(a) * 19, y1: 40 + Math.sin(a) * 19, x2: 34 + Math.cos(a) * 25, y2: 40 + Math.sin(a) * 25, stroke: '#f2c14e', 'stroke-width': 2, 'stroke-linecap': 'round' }, sol); }
+    S('line', { x1: 44, y1: 56, x2: 50, y2: 172, stroke: '#f2c14e', 'stroke-width': 1.5, 'class': 'amb-flow', opacity: 0.7 }, sol);
     e.show = function (nodes, arrows) {
       Object.keys(e.node).forEach(function (k) { e.node[k].style.opacity = nodes.indexOf(k) >= 0 ? 1 : 0.08; });
       Object.keys(e.arr).forEach(function (k) { e.arr[k].style.opacity = arrows.indexOf(k) >= 0 ? 1 : 0; });

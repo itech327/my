@@ -116,15 +116,26 @@
       hud: [['v', 'volume'], ['n', 'particules'], ['p', 'pression']],
       draw: function (svg) {
         var e = {};
+        // 100 particules d'air : d'abord mêlées et en mouvement, puis rangées par sorte (78, 21, 1)
         e.compo = S('g', {}, svg);
-        var cols = [['diazote', 78, 'var(--acc)'], ['dioxygène', 21, '#e9e9ea'], ['autres gaz', 1, '#f2c14e']], n = 0;
-        cols.forEach(function (c, j) { for (var i = 0; i < c[1]; i++, n++) S('circle', { cx: 30 + (n % 20) * 15, cy: 30 + Math.floor(n / 20) * 15, r: 5, fill: c[2] }, e.compo); T(e.compo, 40 + j * 110, 120, c[0] + ' ' + c[1] + ' %', 'tag', 'start'); });
+        var cols = [['diazote', 78, 'var(--acc)'], ['dioxygène', 21, '#e9e9ea'], ['autres gaz', 1, '#f2c14e']], n = 0, pts = [], leg = S('g', { opacity: 0 }, e.compo);
+        leg.style.transition = 'opacity .8s .6s';
+        cols.forEach(function (c, j) {
+          for (var i = 0; i < c[1]; i++, n++) {
+            var a = (n * 137.5) * Math.PI / 180, r = 12 + 92 * Math.sqrt(((n * 61) % 100) / 100), mx = 180 + r * Math.cos(a) * 1.5, my = 70 + r * Math.sin(a) * 0.55;
+            var w = S('g', {}, e.compo), d = S('g', { 'class': 'amb-drift' }, w); d.style.animationDelay = (n % 9) * 0.4 + 's';
+            S('circle', { cx: mx, cy: my, r: 5, fill: c[2] }, d);
+            w.sorted = [30 + (n % 20) * 15 - mx, 30 + Math.floor(n / 20) * 15 - my]; w.style.transition = 'transform 1.4s cubic-bezier(.2,0,0,1) ' + (n % 20) * 0.02 + 's'; pts.push(w);
+          }
+          T(leg, [30, 128, 250][j], 120, (j === 2 ? 'autres' : c[0]) + ' ' + c[1] + ' %', 'tag', 'start');
+        });
+        e.compo.sort = function (on) { pts.forEach(function (w) { w.style.transform = on ? 'translate(' + w.sorted[0] + 'px,' + w.sorted[1] + 'px)' : 'none'; }); leg.setAttribute('opacity', on ? 1 : 0); };
         e.ser = seringue(svg, 160); e.mano = mano(svg, 300, 70);
         return e;
       },
       steps: [
-        { cap: 'L\'air est un **mélange** de gaz. Sur 100 particules :', ar: 'الهواء خليط من عدة غازات.', on: ['compo'], hud: { v: '–', n: '100', p: '–' } },
-        { cap: 'environ **78** de diazote, **21** de dioxygène et 1 d\'autres gaz.', ar: 'حوالي 78% ثنائي الأزوت و 21% ثنائي الأوكسجين و 1% غازات أخرى.', on: ['compo'], hud: { v: '–', n: ['78 + 21 + 1'], p: '–' } },
+        { cap: 'L\'air est un **mélange** de gaz. Sur 100 particules :', ar: 'الهواء خليط من عدة غازات.', on: ['compo'], hud: { v: '–', n: '100', p: '–' }, run: function (e) { e.compo.sort(false); } },
+        { cap: 'environ **78** de diazote, **21** de dioxygène et 1 d\'autres gaz.', ar: 'حوالي 78% ثنائي الأزوت و 21% ثنائي الأوكسجين و 1% غازات أخرى.', on: ['compo'], hud: { v: '–', n: ['78 + 21 + 1'], p: '–' }, run: function (e) { e.compo.sort(true); } },
         { cap: 'Dans une seringue **bouchée**, les particules d\'air bougent sans arrêt.', ar: 'في محقنة مسدودة تتحرك دقائق الهواء باستمرار.', on: ['ser', 'mano'], hud: { v: ['40 mL'], n: '24', p: '1 bar' }, run: function (e) { e.ser.vol(40); e.mano.p(1); } },
         { cap: 'On pousse le piston : le volume diminue. L\'air est **compressible**.', ar: 'ندفع المكبس فيصغر الحجم: الهواء قابل للانضغاط.', on: ['ser', 'mano'], hud: { v: ['20 mL'], n: '24', p: ['2 bar'] }, run: function (e) { e.ser.vol(20); e.mano.p(2); } },
         { cap: 'Même nombre de particules, mais **plus serrées** : la pression augmente.', ar: 'نفس عدد الدقائق لكنها تتقارب، فيرتفع الضغط.', on: ['ser', 'mano'], hud: { v: '20 mL', n: ['24'], p: ['2 bar'] }, run: function (e) { e.ser.vol(20); e.mano.p(2); } },

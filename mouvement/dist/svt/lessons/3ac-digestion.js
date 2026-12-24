@@ -90,6 +90,11 @@
       vb: '0 0 360 320', label: 'La bouchée traverse le tube digestif',
       hud: [['o', 'organe'], ['d', 'digestion'], ['m', 'molécule']],
       draw: function (svg) {
+        // silhouette du corps, derrière le tube digestif
+        S('circle', { cx: 100, cy: 18, r: 20, fill: '#1f2226', stroke: '#2c2f34', 'stroke-width': 2 }, svg);
+        S('path', { d: 'M88 40 H112 V54 Q166 58 172 84 V306 H28 V84 Q34 58 88 54 Z', fill: '#1f2226', stroke: '#2c2f34', 'stroke-width': 2 }, svg);
+        S('ellipse', { cx: 124, cy: 132, rx: 30, ry: 20, fill: 'rgba(229,72,77,.18)' }, svg);
+        S('rect', { x: 86, y: 162, width: 70, height: 84, rx: 8, fill: 'rgba(242,161,60,.10)' }, svg);
         var z = tube(svg), e = {};
         e.estomac = z.estomac; e.grele = z.grele; e.gros = z.gros; e.bouche = z.bouche;
         ['estomac', 'grele', 'gros', 'bouche'].forEach(function (n) { e[n].style.opacity = 1; });
@@ -109,11 +114,17 @@
           c.style.cssText = 'transition:transform 1s ease-in-out;transform-box:view-box;transition-delay:' + (i * 60) + 'ms';
           beads.push(c);
         }
+        e.enz = S('g', {}, svg);   // enzymes : de petits ciseaux qui coupent les liaisons
+        for (i = 0; i < 5; i++) { var cz = S('g', { 'class': 'amb-breathe', transform: 'translate(' + (233 + i * 26) + ' 132)' }, e.enz); cz.style.animationDelay = i * 0.2 + 's';
+          S('circle', { cx: -4, cy: 6, r: 3, fill: 'none', stroke: '#f2c14e', 'stroke-width': 1.5 }, cz); S('circle', { cx: 4, cy: 6, r: 3, fill: 'none', stroke: '#f2c14e', 'stroke-width': 1.5 }, cz);
+          S('path', { d: 'M-3 3 L4 -8 M3 3 L-4 -8', stroke: '#f2c14e', 'stroke-width': 1.5 }, cz); }
+        T(e.enz, 274, 160, 'enzymes', 'tag');
         e.paroi = S('g', {}, svg);
         S('rect', { x: 206, y: 150, width: 136, height: 16, fill: '#3b3e44' }, e.paroi);
-        for (i = 0; i < 6; i++) S('rect', { x: 214 + i * 22, y: 150, width: 8, height: 16, fill: '#17181a' }, e.paroi);
-        T(e.paroi, 274, 182, 'paroi de l\'intestin grêle', 'tag');
+        for (i = 0; i < 6; i++) S('path', { d: 'M' + (212 + i * 22) + ' 166 V146 q6 -10 12 0 V166', fill: '#5a4a52', stroke: '#8a6f7a', 'stroke-width': 1 }, e.paroi);   // villosités
+        T(e.paroi, 274, 182, 'paroi de l\'intestin', 'tag');
         S('rect', { x: 206, y: 226, width: 136, height: 40, rx: 20, fill: 'none', stroke: SANG, 'stroke-width': 3 }, e.paroi);
+        S('path', { d: 'M222 246 H326', stroke: SANG, 'stroke-width': 2, 'class': 'amb-flow', opacity: 0.6 }, e.paroi);
         T(e.paroi, 274, 286, 'vaisseau sanguin', 'tag');
         e.chaine.state = function (s) {
           // s : 0 chaîne, 1 coupée, 2 dans le sang
@@ -132,7 +143,7 @@
         { cap: 'Le **tube digestif** va de la bouche à l\'anus.', ar: 'الأنبوب الهضمي يمتد من الفم إلى الشرج.', on: ['bouche', 'estomac', 'grele', 'gros'], hud: { o: '–', d: '–', m: '–' }, run: function (e) { e.bol.go('bouche'); e.chaine.state(0); e.bol.style.opacity = 0; } },
         { cap: 'Dans la **bouche**, on mâche. La salive commence à couper l\'amidon.', ar: 'في الفم نمضغ الطعام، واللعاب يبدأ تفكيك النشا.', on: ['bouche', 'estomac', 'grele', 'gros', 'bol', 'encart', 'chaine'], hot: ['bouche'], hud: { o: ['bouche'], d: 'mécanique', m: 'amidon' }, run: function (e) { e.bol.go('bouche'); e.chaine.state(0); } },
         { cap: 'L\'**estomac** brasse la bouchée et continue la digestion.', ar: 'المعدة تخلط الطعام وتواصل الهضم.', on: ['bouche', 'estomac', 'grele', 'gros', 'bol', 'encart', 'chaine'], hud: { o: ['estomac'], d: 'brassage', m: 'amidon' }, run: function (e) { e.bol.go('estomac'); e.chaine.state(0); } },
-        { cap: 'Dans l\'**intestin grêle**, les enzymes coupent l\'amidon en **glucose**.', ar: 'في المعي الدقيق تفكك الأنزيمات النشا إلى كليكوز.', on: ['bouche', 'estomac', 'grele', 'gros', 'bol', 'encart', 'chaine'], hud: { o: ['intestin grêle'], d: ['chimique'], m: ['glucose'] }, run: function (e) { e.bol.go('grele'); e.chaine.state(1); } },
+        { cap: 'Dans l\'**intestin grêle**, les enzymes coupent l\'amidon en **glucose**.', ar: 'في المعي الدقيق تفكك الأنزيمات النشا إلى كليكوز.', on: ['bouche', 'estomac', 'grele', 'gros', 'bol', 'encart', 'chaine', 'enz'], hud: { o: ['intestin grêle'], d: ['chimique'], m: ['glucose'] }, run: function (e) { e.bol.go('grele'); e.chaine.state(1); } },
         { cap: 'Petit, le glucose **traverse la paroi** et passe dans le **sang**.', ar: 'الكليكوز صغير، فيعبر جدار المعي ويمر إلى الدم: هذا هو الامتصاص.', on: ['bouche', 'estomac', 'grele', 'gros', 'bol', 'encart', 'chaine', 'paroi'], hud: { o: 'intestin grêle', d: ['absorption'], m: 'glucose' }, run: function (e) { e.bol.go('grele'); e.chaine.state(2); } },
         { cap: 'Ce qui n\'est pas digéré continue vers le **gros intestin**.', ar: 'ما لم يهضم يتابع طريقه نحو المعي الغليظ.', on: ['bouche', 'estomac', 'grele', 'gros', 'bol'], hud: { o: ['gros intestin'], d: '–', m: 'restes' }, run: function (e) { e.bol.go('gros'); e.chaine.state(2); } }
       ]

@@ -51,6 +51,8 @@ h2{font-size:18px;margin:18px 0 8px}
 .tag{font:500 11px ui-monospace,Menlo,monospace;fill:var(--mute)}
 .acc{fill:var(--acc)}
 .fade{transition:opacity .5s}
+svg.spot .fade.is-on:not(.focus){opacity:.38!important;transition:opacity .35s}
+svg .fade.focus{transition:opacity .5s}
 .side{stroke:#9aa0a8;stroke-width:3;transition:stroke .4s,stroke-width .4s}
 .hot.side,.side.hot{stroke:var(--acc);stroke-width:5}
 .tf{display:flex;gap:8px;margin-top:8px}
@@ -422,3 +424,16 @@ details.obj[open] summary .eyebrow::after{content:" · moins ▴"}
 .gate .chips i.on{background:var(--ok)}
 .btn.listen{display:block;margin:0 auto 8px;font-size:14px}
 .tache-bridge .tb{display:flex;gap:8px;flex-wrap:wrap}
+.amb-drift{animation:ambdrift 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes ambdrift{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(5px,-3px) rotate(7deg)}100%{transform:translate(-4px,3px) rotate(-6deg)}}
+.amb-breathe{animation:ambbreathe 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ambbreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.amb-flick{animation:ambflick 1.1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes ambflick{0%{transform:scale(1,1)}100%{transform:scale(.93,1.08) skewX(2deg)}}
+.amb-bub{animation:ambbub 2.6s ease-in infinite;transform-box:fill-box}
+@keyframes ambbub{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-56px);opacity:0}}
+.amb-drop{animation:ambdrop 1.8s ease-in infinite;transform-box:fill-box}
+@keyframes ambdrop{0%{transform:translateY(0);opacity:0}10%{opacity:1}85%{transform:translateY(40px);opacity:1}100%{transform:translateY(44px);opacity:0}}
+.amb-flow{stroke-dasharray:6 10;animation:ambflow 1.4s linear infinite}
+@keyframes ambflow{to{stroke-dashoffset:-32}}
+@media (prefers-reduced-motion:reduce){.amb-drift,.amb-breathe,.amb-flick,.amb-bub,.amb-drop,.amb-flow{animation:none!important}}

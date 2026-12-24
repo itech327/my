@@ -5,12 +5,30 @@
 
   /* une cellule avec son nombre de chromosomes et la paire sexuelle */
   function cellule(svg, x, y, r, col) {
-    var g = S('g', {}, svg);
-    S('circle', { cx: x, cy: y, r: r, fill: 'rgba(233,233,234,.08)', stroke: col || '#e9e9ea', 'stroke-width': 2 }, g);
-    g.n = T(g, x, y - 2, '', 'lbl big'); g.s = T(g, x, y + 20, '', 'lbl acc');
-    g.set = function (n, s) { g.n.textContent = n; g.s.textContent = s || ''; };
+    var g = S('g', {}, svg), rn = r * 0.66;
+    S('circle', { cx: x, cy: y, r: r, fill: 'rgba(233,233,234,.07)', stroke: col || '#e9e9ea', 'stroke-width': 2, 'class': 'amb-breathe' }, g);
+    S('circle', { cx: x, cy: y, r: rn, fill: 'rgba(127,111,209,.22)', stroke: '#7f6fd1', 'stroke-width': 1.5 }, g);   // noyau
+    var ch = S('g', {}, g);
+    g.n = T(g, x, y - r - 8, '', 'lbl acc'); g.s = T(g, x, y + r + 18, '', 'tag');
+    g.set = function (n, s) {
+      while (ch.firstChild) ch.removeChild(ch.firstChild);
+      var k = n === '46' ? 46 : n === '23' ? 23 : 0;
+      g.n.textContent = k ? (r > 50 ? k + ' chromosomes' : k + ' chr.') : n === 'noyau' ? 'noyau' : n || ''; g.s.textContent = s || '';
+      var pairs = k === 46, m = pairs ? 23 : k;
+      for (var i = 0; i < m; i++) {
+        var a = i * 2.4, d = rn * 0.82 * Math.sqrt((i + 0.5) / m), cx = x + d * Math.cos(a), cy = y + d * Math.sin(a), last = i === m - 1;
+        var c = last ? 'var(--acc)' : 'hsl(' + (i * 47 % 360) + ',55%,68%)', sz = r > 50 ? 3.4 : 2.6;
+        (pairs ? [-sz, sz] : [0]).forEach(function (o, j) {
+          var w = S('g', { transform: 'translate(' + (cx + o) + ' ' + cy + ')' }, ch);
+          S('path', { d: 'M' + -sz * 0.6 + ' ' + -sz + ' L' + sz * 0.6 + ' ' + sz + ' M' + sz * 0.6 + ' ' + -sz + ' L' + -sz * 0.6 + ' ' + sz, stroke: c, 'stroke-width': 1.8, 'stroke-linecap': 'round' }, w);
+          if (!CALM) { w.style.opacity = 0; w.style.transition = 'opacity .4s ' + (i * 0.025) + 's'; requestAnimationFrame(function () { requestAnimationFrame(function () { w.style.opacity = 1; }); }); }
+        });
+      }
+    };
     return g;
   }
+  var CALM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
 
   MV.lesson({
     /* FIGS:BEGIN */ figs: (function (G, K, P) { return (function () {
@@ -81,7 +99,7 @@
         var e = {};
         e.a = cellule(svg, 180, 100, 60); e.a.setAttribute('data-keep', 1);
         e.sp = cellule(svg, 70, 100, 36, '#7fb2ff'); e.ov = cellule(svg, 290, 100, 44, '#f29bb4');
-        e.ar = S('path', { d: 'M108 100 h22 M252 100 h-22', stroke: 'var(--acc)', 'stroke-width': 3 }, svg);
+        e.ar = S('g', {}, svg); S('path', { d: 'M108 100 h14 M252 100 h-14', stroke: 'var(--acc)', 'stroke-width': 3 }, e.ar); S('path', { d: 'M122 94 l8 6 l-8 6 M238 94 l-8 6 l8 6', stroke: 'var(--acc)', 'stroke-width': 3, fill: 'none', 'stroke-linejoin': 'round' }, e.ar);
         return e;
       },
       steps: [
