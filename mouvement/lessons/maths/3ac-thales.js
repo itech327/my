@@ -11,7 +11,13 @@
     var bc = S('line', { x1: B[0], y1: B[1], x2: C[0], y2: C[1], stroke: '#56d07f', 'stroke-width': 4 }, g);
     T(g, A[0] - 6, A[1] + 16, 'A', 'lbl'); T(g, B[0] + 4, B[1] + 16, 'B', 'lbl'); T(g, C[0] + 12, C[1] + 4, 'C', 'lbl');
     var tm = T(g, 0, 0, 'M', 'lbl'), tn = T(g, 0, 0, 'N', 'lbl', 'end');
-    g.set = function (k) { // k = AM / AB
+    var cur = 0.12;
+    g.set = function (k) {   // M glisse jusqu'à sa place : (MN) reste parallèle à (BC) tout le long
+      if (cur === null || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { cur = k; draw(k); return; }
+      var k0 = cur, t0 = null; cur = k;
+      (function step(ts) { if (!t0) t0 = ts; var u = Math.min(1, (ts - t0) / 1200), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; draw(k0 + (k - k0) * e); if (u < 1 && cur === k) requestAnimationFrame(step); })(performance.now());
+    };
+    function draw(k) { // k = AM / AB
       var M = [A[0] + k * (B[0] - A[0]), A[1]], N = [A[0] + k * (C[0] - A[0]), A[1] + k * (C[1] - A[1])];
       mn.setAttribute('x1', M[0]); mn.setAttribute('y1', M[1]); mn.setAttribute('x2', N[0]); mn.setAttribute('y2', N[1]);
       mp.setAttribute('cx', M[0]); mp.setAttribute('cy', M[1]); np.setAttribute('cx', N[0]); np.setAttribute('cy', N[1]);

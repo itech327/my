@@ -14,11 +14,12 @@
     g.set = function (v, o) { // o.img, o.toutes, o.cible
       o = o || {};
       while (dyn.firstChild) dyn.removeChild(dyn.firstChild);
-      var poly = function (pts, f, s, d) { S('path', { d: 'M' + pts.map(function (p) { return px(p).join(' '); }).join(' L') + ' Z', fill: f, stroke: s, 'stroke-width': 2.5, 'stroke-dasharray': d || '' }, dyn); };
+      var poly = function (pts, f, s, d) { return S('path', { d: 'M' + pts.map(function (p) { return px(p).join(' '); }).join(' L') + ' Z', fill: f, stroke: s, 'stroke-width': 2.5, 'stroke-dasharray': d || '' }, dyn); };
       if (o.cible) poly(F.map(function (p) { return [p[0] + o.cible[0], p[1] + o.cible[1]]; }), 'none', '#56d07f', '5 4');
       poly(F, 'rgba(255,122,47,.3)', 'var(--acc)');
       var G = F.map(function (p) { return [p[0] + v[0], p[1] + v[1]]; });
-      if (o.img) poly(G, 'rgba(127,178,255,.3)', '#7fb2ff');
+      if (o.img) { var im = poly(G, 'rgba(127,178,255,.3)', '#7fb2ff'), P0 = px(F[0]), G0 = px(G[0]);   // l'image glisse depuis la figure, le long du vecteur
+        if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && im.animate) im.animate([{ transform: 'translate(' + (P0[0] - G0[0]) + 'px,' + (P0[1] - G0[1]) + 'px)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 1300, easing: 'cubic-bezier(.4,0,.2,1)' }); }
       (o.toutes ? F : [F[0]]).forEach(function (p, k) { if (v[0] || v[1]) fl(p, G[k], '#e9e9ea', 2); });
       T(dyn, px(F[0])[0] - 8, px(F[0])[1] + 14, 'A', 'tag', 'end'); if (o.img) T(dyn, px(G[0])[0] + 4, px(G[0])[1] + 14, 'A\'', 'tag', 'start');
     };

@@ -15,6 +15,8 @@
       var B = [120, 170], C = [60, 150], P = [A, B, C], Q = P.map(function (p) { return [2 * AX - p[0], p[1]]; });
       tri.setAttribute('d', 'M' + P.map(function (p) { return p.join(' '); }).join(' L') + ' Z');
       img.setAttribute('d', 'M' + Q.map(function (p) { return p.join(' '); }).join(' L') + ' Z'); img.style.opacity = opts.img ? 1 : 0; t2.style.opacity = opts.img ? 1 : 0;
+      // on plie la feuille le long de (Δ) : la figure bascule de l'autre côté
+      if (opts.img && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && img.animate) { img.style.transformBox = 'view-box'; img.style.transformOrigin = AX + 'px 0'; img.animate([{ transform: 'scaleX(-1)', opacity: 0.3 }, { transform: 'scaleX(0)', opacity: 0.6, offset: 0.5 }, { transform: 'scaleX(1)', opacity: 1 }], { duration: 1400, easing: 'cubic-bezier(.4,0,.2,1)' }); }
       t1.setAttribute('x', A[0] - 12); t1.setAttribute('y', A[1] - 6); t2.setAttribute('x', Q[0][0] + 12); t2.setAttribute('y', Q[0][1] - 6);
       seg.setAttribute('x1', A[0]); seg.setAttribute('y1', A[1]); seg.setAttribute('x2', Q[0][0]); seg.setAttribute('y2', Q[0][1]);
       mk.setAttribute('d', 'M' + (AX - 10) + ' ' + A[1] + ' v-10 h10 M' + ((A[0] + AX) / 2) + ' ' + (A[1] - 5) + ' v10 M' + ((Q[0][0] + AX) / 2) + ' ' + (A[1] - 5) + ' v10');

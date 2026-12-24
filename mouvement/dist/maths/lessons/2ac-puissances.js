@@ -6,10 +6,12 @@
   /* 2^n points rangés en grille */
   function points(svg) {
     var g = S('g', { 'data-keep': 1 }, svg);
+    var prev = 0;
     g.set = function (n) {
       while (g.firstChild) g.removeChild(g.firstChild);
+      var old = prev; prev = Math.pow(2, n);
       var N = Math.pow(2, n), cols = Math.ceil(Math.sqrt(N * 1.6)), r = Math.max(2, Math.min(14, 120 / cols)), gap = r * 2.4;
-      for (var i = 0; i < N; i++) { var x = 180 - (cols - 1) * gap / 2 + (i % cols) * gap, y = 40 + Math.floor(i / cols) * gap; S('circle', { cx: x, cy: y, r: r, fill: 'var(--acc)' }, g); }
+      for (var i = 0; i < N; i++) { var x = 180 - (cols - 1) * gap / 2 + (i % cols) * gap, y = 40 + Math.floor(i / cols) * gap; var c = S('circle', { cx: x, cy: y, r: r, fill: 'var(--acc)' }, g); if (i >= old && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && c.animate) c.animate([{ opacity: 0, transform: 'scale(.2)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 400, delay: (i - old) * Math.min(25, 500 / N), fill: 'backwards', easing: 'cubic-bezier(.2,0,0,1)' }), c.style.transformBox = 'fill-box', c.style.transformOrigin = 'center'; }   // les nouveaux points apparaissent : le nombre double
     };
     return g;
   }
