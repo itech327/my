@@ -595,12 +595,20 @@
   // leçons 2AC : le labo du site 2AC (pc2ac, svt2ac), séance 2 de la leçon correspondante
   var LABS = {
     svt: { site: 'svt2ac', m: { '2ac-tectonique': 'tectonique', '2ac-seismes': 'seismes', '2ac-volcans': 'volcans', '2ac-roches-magmatiques': 'roches', '2ac-deformations': 'deformations', '2ac-chaines-montagnes': 'montagnes', '2ac-reproduction-animaux': 'animaux', '2ac-reproduction-plantes': 'plantes', '2ac-reproduction-homme': 'homme', '2ac-heredite': 'heredite' } },
+    maths: { site: 'maths2ac', m: { '2ac-calcul-litteral': '#/', '2ac-equations': '#/eq', '2ac-puissances': '#/pw' } },
     pc: { site: 'pc2ac', m: { '2ac-air': 'air', '2ac-molecules': 'molecules', '2ac-combustions': 'combustions', '2ac-lois-reaction': 'lois', '2ac-matieres': 'matieres', '2ac-pollution-air': 'pollution', '2ac-lumiere': 'sources', '2ac-couleurs': 'couleurs', '2ac-propagation': 'propagation', '2ac-lentilles': 'lentilles', '2ac-loupe-oeil': 'lentilles', '2ac-courant-alternatif': 'alternatif', '2ac-installation-domestique': 'installation' } }
   };
   function labCard(id, box) {
     var sub = (location.hostname.split('.')[0] || ''), L = LABS[sub], k = L && L.m[id];
     if (!k) return;
     var u = 'https://' + L.site + '.taalim.men/#/l/' + k;
+    if (k.charAt(0) === '#') {   // maths2ac : une leçon par page, pas de séances numérotées
+      H('div', 'card tache-bridge', '<div class="eyebrow">La leçon 2AC</div>' +
+        '<p>Cette notion en version longue : tu manipules, tu devines, puis tu t\'entraînes avec des exercices qui changent à chaque fois.</p>' +
+        '<div class="ar">' + ar('هذا الدرس في نسخة مطوّلة: تحرّك وتخمّن، ثم تتمرّن على تمارين تتغيّر في كل مرة.') + '</div>' +
+        '<p class="tb" style="margin-top:10px"><a class="btn pri" href="https://' + L.site + '.taalim.men/' + k + '">Ouvrir la leçon ▶</a></p>', box);
+      return;
+    }
     H('div', 'card tache-bridge', '<div class="eyebrow">Le labo 2AC</div>' +
       '<p>La même leçon en cinq séances courtes : une énigme, un labo que tu manipules, le lexique, un quiz, un mémo.</p>' +
       '<div class="ar">' + ar('نفس الدرس في خمس حصص قصيرة: لغز، ومختبر تحرّكه بيدك، ومعجم، واختبار، وخلاصة.') + '</div>' +
