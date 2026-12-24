@@ -10,6 +10,7 @@ const pts = (a, dx) => a.map(([x, y]) => `${(x + dx).toFixed(1)},${y}`).join(' '
 sims.drift = {
   html: () => `<svg class="simsvg" viewBox="0 0 320 220" role="img" aria-label="L’Amérique du Sud et l’Afrique, schéma"><g id="dr"></g></svg>
     <div class="ctl" style="margin-top:8px">${range('t', 'Il y a', 'منذ', 0, 200, 5, 0)}</div>
+    <div class="actions"><button class="btn primary" type="button" id="play">▶ Remonter le temps <span class="ar" style="display:inline">· ارجع بالزمن</span></button></div>
     <div class="actions"><button class="btn" type="button" data-k="fos" aria-pressed="false">Fossiles <span class="ar" style="display:inline">· المستحاثات</span></button><button class="btn" type="button" data-k="roc" aria-pressed="false">Roches anciennes <span class="ar" style="display:inline">· الصخور</span></button></div>
     <div class="readout">${card('gap', 'Océan entre les deux', 'المحيط بينهما')}</div>
     <p class="note" id="dn">Formes très simplifiées. L’Atlantique Sud a commencé à s’ouvrir il y a environ 130 millions d’années.</p>`,
@@ -32,6 +33,8 @@ sims.drift = {
     };
     root.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; on[k] = !on[k]; b.setAttribute('aria-pressed', String(on[k])); b.classList.toggle('primary', on[k]); api.done(k); draw(); });
     inp.addEventListener('input', draw); draw();
+    let run = false, v = 0; PC.loop(root, dt => { if (!run) return; v += dt * 45; if (v >= 200) { v = 200; run = false; } inp.value = v; draw(); });
+    root.querySelector('#play').onclick = () => { v = 0; run = true; };
   },
 };
 
@@ -41,6 +44,7 @@ sims.bounds = {
   html: () => `<svg class="simsvg" viewBox="0 0 320 180" role="img" aria-label="Deux plaques vues en coupe"><g id="bd"></g></svg>
     <div class="seg" role="group" aria-label="Mouvement">${Object.entries(KINDS).map(([k, [f, a]], i) => `<button type="button" data-v="${k}" class="${i ? '' : 'on'}" aria-pressed="${!i}">${f} <span class="ar" style="display:inline">· ${a}</span></button>`).join('')}</div>
     <div class="ctl" style="margin-top:8px">${range('ty', 'Vitesse', 'السرعة', 1, 10, 1, 2)}${range('T', 'Durée', 'المدة', 0, 20, 1, 0)}</div>
+    <div class="actions"><button class="btn primary" type="button" id="play">▶ Faire avancer les plaques <span class="ar" style="display:inline">· حرّك الصفائح</span></button></div>
     <div class="readout">${card('dk', 'Déplacement relatif', 'الانتقال النسبي')}${card('rs', 'Résultat', 'النتيجة')}</div>
     <p class="note">Schéma simplifié, hauteurs exagérées. 1 cm par an pendant 1 million d’années = 10 km.</p>`,
   mount(root, api) {
@@ -78,8 +82,10 @@ sims.bounds = {
       root.querySelector('#dk').textContent = nf(d, 0) + ' km';
       root.querySelector('#rs').textContent = res;
     };
-    root.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { root.querySelectorAll('[data-v]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }); kind = b.dataset.v; T.value = 0; draw(); });
-    v.addEventListener('input', draw); T.addEventListener('input', draw); draw();
+    root.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { root.querySelectorAll('[data-v]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }); kind = b.dataset.v; run = false; T.value = 0; draw(); });
+    let run = false, x = 0; v.addEventListener('input', draw); T.addEventListener('input', () => { run = false; draw(); }); draw();
+    PC.loop(root, dt => { if (!run) return; x += dt * 5; if (x >= 20) { x = 20; run = false; } T.value = x; draw(); });
+    root.querySelector('#play').onclick = () => { x = 0; run = true; };
   },
 };
 })();

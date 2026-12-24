@@ -53,7 +53,7 @@ PC.lessons.push({
     { q: b('Lequel est un argument de Wegener ?', 'أي من الآتي حجة من حجج فيجنر؟'), options: [b('La Lune attire les continents.', 'القمر يجذب القارات.'), b('Les mêmes fossiles des deux côtés de l’Atlantique.', 'نفس المستحاثات على ضفتي الأطلسي.'), b('Il pleut autant en Afrique qu’au Brésil.', 'تسقط نفس الأمطار في إفريقيا والبرازيل.')], ok: 1,
       why: b('Un reptile comme Mesosaurus ne pouvait pas traverser un océan : les deux continents étaient réunis.', 'زاحف مثل الميزوزور لا يستطيع عبور محيط: كانت القارتان ملتحمتين.') },
     { q: b('À la dorsale océanique, les plaques :', 'عند الذروة المحيطية، الصفائح:'), options: [b('se rapprochent', 'تتقارب'), b('restent immobiles', 'تبقى ثابتة'), b('s’écartent', 'تتباعد')], ok: 2,
-      why: b('Elles s’écartent ; du magma monte et forme un plancher océanique neuf.', 'تتباعد، فتصعد الصهارة ويكوّن قاعاً محيطياً جديداً.') },
+      why: b('Elles s’écartent ; du magma monte et forme un plancher océanique neuf.', 'تتباعد، فتصعد الصهارة وتكوّن قاعاً محيطياً جديداً.') },
     { q: b('Une plaque avance de 2 cm par an. En 1 million d’années, elle parcourt :', 'تتحرك صفيحة بسرعة 2 cm في السنة. في مليون سنة تقطع:'), options: [b('20 km', '20 km'), b('2 km', '2 km'), b('200 km', '200 km')], ok: 0,
       why: b('2 cm × 1 000 000 = 2 000 000 cm = 20 000 m = 20 km.', '2 cm × 1 000 000 = 2 000 000 cm = 20 km.') },
     { q: b('Quand une plaque océanique rencontre une plaque continentale :', 'عندما تلتقي صفيحة محيطية بصفيحة قارية:'), options: [b('la continentale plonge dessous', 'تنغرز القارية تحتها'), b('les deux s’arrêtent', 'تتوقف الصفيحتان'), b('l’océanique plonge dessous', 'تنغرز المحيطية تحتها')], ok: 2,
@@ -68,7 +68,6 @@ PC.lessons.push({
     b('Convergence : subduction ou collision, montagnes et séismes.', 'التقارب: طمر أو اصطدام، جبال وزلازل.'),
   ] },
 });
-[[2, 'Ss', 'Les séismes', 'الزلازل', 1], [3, 'Vo', 'Les volcans', 'البراكين', 1], [4, 'Rm', 'Les roches magmatiques', 'الصخور الصهارية', 1], [5, 'Df', 'Les déformations tectoniques', 'التشوهات التكتونية', 1], [6, 'Cm', 'Les chaînes de montagnes', 'السلاسل الجبلية', 1],
- [7, 'An', 'La reproduction chez les animaux', 'التوالد عند الحيوانات', 2], [8, 'Pf', 'La reproduction des plantes', 'التوالد عند النباتات', 2], [9, 'Hu', 'La reproduction chez l’Homme', 'التوالد عند الإنسان', 2], [10, 'Hé', 'L’hérédité', 'الوراثة', 2]]
-  .forEach(([n, sym, f, a, sem]) => PC.lessons.push({ id: 'l' + n, n, sym, fam: sem === 1 ? 'env' : 'elec', sem, soon: true, title: b(f, a) }));
+PC.stubs = [[2, 'seismes', 'Ss', 'Les séismes', 'الزلازل', 1], [3, 'volcans', 'Vo', 'Les volcans', 'البراكين', 1], [4, 'roches', 'Rm', 'Les roches magmatiques', 'الصخور الصهارية', 1], [5, 'deformations', 'Df', 'Les déformations tectoniques', 'التشوهات التكتونية', 1], [6, 'montagnes', 'Cm', 'Les chaînes de montagnes', 'السلاسل الجبلية', 1],
+  [7, 'animaux', 'An', 'La reproduction chez les animaux', 'التوالد عند الحيوانات', 2], [8, 'plantes', 'Pf', 'La reproduction des plantes', 'التوالد عند النباتات', 2], [9, 'homme', 'Hu', 'La reproduction chez l’Homme', 'التوالد عند الإنسان', 2], [10, 'heredite', 'Hé', 'L’hérédité', 'الوراثة', 2]];
 })();

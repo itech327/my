@@ -49,10 +49,12 @@ with sync_playwright() as pw:
             if not p.evaluate("!!document.querySelector('#scene .scn.rev') && !!document.querySelector('#scap .ar')"): fail(f'{lid} hook scene does not reveal')
             if not next_ok(1): fail(f'{lid} hook does not open the next session')
             sess(2); shot('s2a')
+            if p.query_selector('.missions li.ok') or next_ok(2): fail(f'{lid} a lab mission is ticked before the pupil does anything')
             for li, steps in enumerate(SOL.get(lid, [])):
                 if L['labs'] > 1: p.click(f'[data-t="{li}"]')
                 for st in steps:
-                    if 'click' in st: p.click(f'[data-lab="{li}"] ' + st['click'])
+                    if 'wait' in st: p.wait_for_timeout(st['wait'])
+                    elif 'click' in st: p.click(f'[data-lab="{li}"] ' + st['click'])
                     else:
                         p.evaluate("""([li, st]) => { const root = document.querySelector(`[data-lab="${li}"]`);
                           for (const [k, v] of Object.entries(st)) { const el = root.querySelector('#w-' + k) || root.querySelector('#' + k); if (!el) throw new Error('no input ' + k); el.value = v; el.dispatchEvent(new Event('input', {bubbles: true})); } }""", [li, st])
