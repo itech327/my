@@ -17,7 +17,9 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 let tt;
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2400); }
 const paint = () => { $('#pts').textContent = S.xp + ' XP'; document.body.classList.toggle('noar', !S.ar); $('#arbtn').setAttribute('aria-pressed', String(S.ar)); };
-function finish(k) {
+let pre = '';   // lesson prefix for saved progress
+function finish(n) {
+  const k = pre + n;
   if (!S.done[k]) { S.done[k] = true; S.xp += 20; save(); paint(); toast('+20 XP'); }
   const nx = $('#next'); if (nx) nx.hidden = false;
 }
@@ -32,11 +34,18 @@ const SESS = [
 ];
 
 function home() {
-  const n = Object.keys(S.done).length;
+  const n = SESS.filter((_, i) => S.done[i]).length;
   $('#view').innerHTML = `${ART[1]}<h1>Calcul littéral</h1><p class="ar keep">الحساب الحرفي</p>
   <p>Une lettre, et tu peux deviner le résultat de quelqu’un d’autre.</p><p class="ar">بحرف واحد يمكنك أن تعرف نتيجة غيرك قبل أن يقولها.</p>
   <div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="${SESS.length}" aria-valuenow="${n}"><i style="width:${n / SESS.length * 100}%"></i></div>
-  <ol class="path">${SESS.map((s, i) => `<li><a href="#/${i + 1}" class="${S.done[i] ? 'done' : ''}"><span class="k">${S.done[i] ? '✓' : i + 1}</span><span><span class="t">${s[0]}</span> · <bdi class="ar keep">${s[1]}</bdi><small>${s[2]}</small></span></a></li>`).join('')}</ol>`;
+  <ol class="path">${SESS.map((s, i) => `<li><a href="#/${i + 1}" class="${S.done[i] ? 'done' : ''}"><span class="k">${S.done[i] ? '✓' : i + 1}</span><span><span class="t">${s[0]}</span> · <bdi class="ar keep">${s[1]}</bdi><small>${s[2]}</small></span></a></li>`).join('')}</ol>
+  <p><a class="btn primary" href="#/eq">Leçon suivante : les équations · المعادلات</a></p>`;
+}
+function eqHome() {
+  const n = EQL.sess.filter((_, i) => S.done['eq' + i]).length, [t, ta, l, la] = EQL.title;
+  $('#view').innerHTML = `<a class="back" href="#/">← Calcul littéral</a>${EQL.art[0]}<h1>${t}</h1><p class="ar keep">${ta}</p><p>${l}</p><p class="ar">${la}</p>
+  <div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="${EQL.sess.length}" aria-valuenow="${n}"><i style="width:${n / EQL.sess.length * 100}%"></i></div>
+  <ol class="path">${EQL.sess.map((s, i) => `<li><a href="#/eq/${i + 1}" class="${S.done['eq' + i] ? 'done' : ''}"><span class="k">${S.done['eq' + i] ? '✓' : i + 1}</span><span><span class="t">${s[0]}</span> · <bdi class="ar keep">${s[1]}</bdi><small>${s[2]}</small></span></a></li>`).join('')}</ol>`;
 }
 
 /* ---- shared: a row of tiles ---- */
@@ -321,12 +330,15 @@ const ART = [
 ];
 
 const VIEWS = [magie, tuiles, detective, machine, train, creer];
+const EQL = window.EQ({ $, $$, esc, ar, both, toast, finish, pic, spark });
 function route() {
-  const k = +location.hash.replace(/^#\/?/, '') - 1;
-  if (!VIEWS[k]) { home(); return; }
-  $('#view').innerHTML = `<a class="back" href="#/">← Les étapes</a>${ART[k]}<section class="panel" id="body"></section><div class="row" id="next" hidden><a class="btn primary" href="#/${k < SESS.length - 1 ? k + 2 : ''}">${k < SESS.length - 1 ? 'Étape suivante' : 'Terminer'}</a></div>`;
-  VIEWS[k]($('#body'));
-  if (S.done[k]) $('#next').hidden = false;
+  const m = location.hash.match(/^#\/(eq)?\/?(\d*)$/) || [];
+  const eq = !!m[1], k = +m[2] - 1, L = eq ? EQL : { sess: SESS, views: VIEWS, art: ART }, base = eq ? '#/eq' : '#/';
+  pre = eq ? 'eq' : '';
+  if (!L.views[k]) { eq ? eqHome() : home(); window.scrollTo(0, 0); return; }
+  $('#view').innerHTML = `<a class="back" href="${base}">← Les étapes</a>${L.art[k]}<section class="panel" id="body"></section><div class="row" id="next" hidden><a class="btn primary" href="${k < L.sess.length - 1 ? (eq ? '#/eq/' : '#/') + (k + 2) : base}">${k < L.sess.length - 1 ? 'Étape suivante' : 'Terminer'}</a></div>`;
+  L.views[k]($('#body'));
+  if (S.done[pre + k]) $('#next').hidden = false;
   window.scrollTo(0, 0);
 }
 $('#arbtn').onclick = () => { S.ar = !S.ar; save(); paint(); };

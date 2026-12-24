@@ -13,3 +13,21 @@ for (const k in g.G) for (let i = 0; i < N; i++) {
   for (const [w] of e.traps) if (!w.every((a, j) => a === e.ans[j]) && g.check(e, w).ok) bad++;
 }
 console.log(bad ? 'FAIL ' + bad : `OK ${Object.keys(g.G).length * N} exercises`);
+
+// équations
+{
+  const E = require('../site/assets/eq.js');
+  let count = 0;
+  for (const k of Object.keys(E.G)) for (let i = 0; i < 4000; i++) {
+    const ex = E.G[k](Math.random);
+    const fail = m => { throw new Error(k + ' ' + ex.q + ' sol=' + ex.sol + ' : ' + m); };
+    if (ex.fL(ex.sol) !== ex.fR(ex.sol)) fail('solution');
+    for (let x = -60; x <= 60; x++) if (x !== ex.sol && ex.fL(x) === ex.fR(x)) fail('not unique');
+    // recompute both sides from the printed text
+    const [L, R] = ex.q.split(' = ').map(s => Function('x', 'return ' + s.replace(/−/g, '-').replace(/(\d)\(/g, '$1*(').replace(/(\d)x/g, '$1*x')));
+    for (const x of [-3, 0, 2, 7]) if (L(x) !== ex.fL(x) || R(x) !== ex.fR(x)) fail('text');
+    for (const [v] of ex.traps) if (ex.fL(v) === ex.fR(v)) fail('trap ' + v);
+    count++;
+  }
+  console.log('OK', count, 'équations');
+}
