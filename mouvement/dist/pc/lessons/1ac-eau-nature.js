@@ -16,15 +16,17 @@
     e.nappeZ = S('rect', { x: 190, y: 252, width: 170, height: 22, rx: 6, fill: '#1d3a52', opacity: .8 }, svg); e.nappeZ.style.opacity = 1;
     T(svg, 280, 292, 'nappe souterraine', 'tag');
     S('path', { d: 'M262 140 C 240 180, 220 200, 150 222', fill: 'none', stroke: '#3d6f96', 'stroke-width': 5 }, svg); // oued
-    S('circle', { cx: 40, cy: 40, r: 18, fill: '#f2c14e' }, svg);                      // soleil
-    e.nuage = S('g', {}, svg);
+    S('path', { d: 'M262 140 C 240 180, 220 200, 150 222', 'class': 'amb-flow', fill: 'none', stroke: '#9fc3f5', 'stroke-width': 2, opacity: 0.8 }, svg);   // l'eau coule
+    [0, 1.3].forEach(function (d) { var v = S('path', { d: 'M8 ' + (236 + d * 18) + ' q20 -6 40 0 t40 0 t40 0', stroke: '#3d6f96', 'stroke-width': 2, fill: 'none', 'class': 'amb-drift' }, svg); v.style.animationDelay = d + 's'; });   // vagues
+    S('circle', { cx: 40, cy: 40, r: 26, fill: '#f2c14e', opacity: 0.2, 'class': 'amb-glow' }, svg); S('circle', { cx: 40, cy: 40, r: 18, fill: '#f2c14e' }, svg);                      // soleil
+    e.nuage = S('g', { 'class': 'amb-drift' }, svg); e.nuage.style.animationDuration = '7s';
     [[180, 62, 22], [205, 52, 26], [232, 62, 22]].forEach(function (c) { S('circle', { cx: c[0], cy: c[1], r: c[2], fill: '#cfd3d8' }, e.nuage); });
     e.evap = S('g', {}, svg);
-    [60, 85, 110].forEach(function (x) { S('path', { d: 'M' + x + ' 210 q-6 -15 0 -30 q6 -15 0 -30', fill: 'none', stroke: 'var(--acc)', 'stroke-width': 2, 'stroke-dasharray': '3 4' }, e.evap); });
+    [60, 85, 110].forEach(function (x, i) { var w = S('g', { 'class': 'amb-rise' }, e.evap); w.style.animationDelay = i * 0.6 + 's'; S('path', { d: 'M' + x + ' 210 q-6 -15 0 -30 q6 -15 0 -30', fill: 'none', stroke: 'var(--acc)', 'stroke-width': 2, 'stroke-dasharray': '3 4' }, w); });
     T(e.evap, 92, 140, 'vapeur invisible', 'tag');
     e.pluie = S('g', {}, svg);
-    for (var i = 0; i < 6; i++) S('line', { x1: 235 + i * 9, y1: 90, x2: 230 + i * 9, y2: 104, stroke: 'var(--acc)', 'stroke-width': 2 }, e.pluie);
-    e.infil = S('path', { d: 'M232 182 V250', stroke: 'var(--acc)', 'stroke-width': 2, 'stroke-dasharray': '4 4', fill: 'none' }, svg);
+    for (var i = 0; i < 6; i++) { var r = S('line', { x1: 235 + i * 9, y1: 90, x2: 230 + i * 9, y2: 104, stroke: 'var(--acc)', 'stroke-width': 2, 'class': 'amb-drop' }, e.pluie); r.style.animationDelay = (i % 3) * 0.4 + 's'; r.setAttribute('data-nodraw', 1); }
+    e.infil = S('path', { d: 'M232 182 V250', stroke: 'var(--acc)', 'stroke-width': 2, 'stroke-dasharray': '4 4', fill: 'none', 'class': 'amb-flow' }, svg);
     // la goutte
     var g = S('circle', { cx: 0, cy: 0, r: 8, fill: 'var(--acc)', stroke: '#fff', 'stroke-width': 2 }, svg);
     g.style.cssText = 'transition:transform 1.2s ease-in-out;transform-box:view-box';

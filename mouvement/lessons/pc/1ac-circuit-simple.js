@@ -14,7 +14,8 @@
     S('path', { d: 'M286 101 L314 129 M314 101 L286 129', stroke: '#e9e9ea', 'stroke-width': 2.5 }, g); T(g, 308, 158, 'lampe', 'tag', 'start');
     var inter = S('line', { x1: 150, y1: 60, stroke: '#e9e9ea', 'stroke-width': 3 }, g); S('circle', { cx: 150, cy: 60, r: 3.5, fill: '#e9e9ea' }, g); S('circle', { cx: 210, cy: 60, r: 3.5, fill: '#e9e9ea' }, g); T(g, 180, 36, 'interrupteur', 'tag');
     var obj = S('rect', { x: 145, y: 163, width: 70, height: 14, rx: 4 }, g), to = T(g, 180, 198, '', 'tag');
-    var flux = S('path', { d: 'M90 50 H140 M220 50 H290', stroke: '#f2c14e', 'stroke-width': 2, 'stroke-dasharray': '4 8', fill: 'none' }, g);
+    // le courant : des points qui sortent de la borne + et font le tour du circuit
+    var flux = S('path', { d: 'M60 95 V60 H300 V170 H60 V125', 'class': 'amb-cur' }, g); g.insertBefore(flux, lampe);
     g.set = function (ferme, mat) { // mat : objet dans le trou (null = fil)
       inter.setAttribute('x2', ferme ? 210 : 200); inter.setAttribute('y2', ferme ? 60 : 36);
       var cond = mat == null ? 1 : MAT[mat];

@@ -17,6 +17,7 @@
       if (a[1] !== 'lampe') S('line', { x1: a[0], y1: 154, x2: a[0], y2: 190, stroke: '#9bc53d', 'stroke-width': 2, 'stroke-dasharray': '4 3' }, g);
     });
     S('circle', { cx: 142, cy: 90, r: 5, fill: '#f2c14e' }, g); T(g, 14, 120, 'interrupteur', 'tag', 'start');
+    S('path', { d: 'M104 40 H345', 'class': 'amb-cur', 'stroke-width': 2 }, g);   // le courant arrive par la phase
     var dyn = S('g', {}, g);
     g.set = function (o) { // o.test : 'phase' ou 'neutre' ; o.hot : liste d'éléments mis en avant
       o = o || {};

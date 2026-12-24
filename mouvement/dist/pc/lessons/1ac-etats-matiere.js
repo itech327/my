@@ -95,16 +95,30 @@
         e.gaz = S('g', {}, svg);
         S('rect', { x: 110, y: 40, width: 140, height: 200, rx: 8, fill: 'none', stroke: '#cfd3d8', 'stroke-width': 3 }, e.gaz);
         e.gaz.pts = [];
-        for (var i = 0; i < 26; i++) e.gaz.pts.push(S('circle', { cx: 0, cy: 0, r: 4, fill: '#e9e9ea' }, e.gaz));
+        for (var i = 0; i < 26; i++) { var gw = S('g', { 'class': 'amb-drift' }, e.gaz); gw.style.animationDuration = (1.6 + (i % 4) * 0.4) + 's'; gw.style.animationDelay = (i % 6) * 0.2 + 's'; e.gaz.pts.push(S('circle', { cx: 0, cy: 0, r: 4, fill: '#e9e9ea' }, gw)); }
         e.gaz.spread = function (full) { e.gaz.pts.forEach(function (c, i) { var x = full ? 122 + (i * 53 % 116) : 160 + (i % 5) * 8, y = full ? 52 + (i * 71 % 176) : 210 + Math.floor(i / 5) * 5; c.style.transition = 'all 1.2s'; c.setAttribute('cx', x); c.setAttribute('cy', y); }); };
         e.ml = T(svg, 180, 30, '200 mL', 'lbl big acc');
+        // loupe sur les particules : rangées et qui vibrent (solide), serrées mais qui glissent (liquide)
+        function loupe(kind) {
+          var g = S('g', {}, svg), cx = 306, cy = 76;
+          S('circle', { cx: cx, cy: cy, r: 40, fill: 'rgba(233,233,234,.06)', stroke: '#cfd3d8', 'stroke-width': 2 }, g);
+          for (var i = 0; i < 16; i++) {
+            var x = cx - 24 + (i % 4) * 16, y = cy - 24 + Math.floor(i / 4) * 16;
+            if (kind === 'l') { x += ((i * 7) % 9) - 4; y += ((i * 5) % 7) - 3 + 4; }
+            var w = S('g', { 'class': kind === 's' ? 'amb-jig' : 'amb-drift' }, g); w.style.animationDelay = (i % 5) * 0.13 + 's';
+            S('circle', { cx: x, cy: y, r: 6, fill: kind === 's' ? '#cfe6f7' : 'var(--acc)', stroke: '#141517', 'stroke-width': 1 }, w);
+          }
+          T(g, cx - 4, cy + 56, kind === 's' ? 'rangées' : 'qui glissent', 'tag');
+          return g;
+        }
+        e.zs = loupe('s'); e.zl = loupe('l');
         return e;
       },
       steps: [
-        { cap: 'Un glaçon dans un verre étroit : il garde **sa forme**.', ar: 'قطعة الجليد تحتفظ بشكلها.', on: ['cube', 'r1', 'r2'], hud: { f: ['oui'], v: 'oui', e: ['solide'] }, run: function (e) { e.cube.style.transform = 'translate(50px,188px)'; } },
-        { cap: 'Dans un récipient large : **même forme**. Un solide a une forme propre.', ar: 'في إناء واسع: نفس الشكل. للجسم الصلب شكل خاص به.', on: ['cube', 'r1', 'r2'], hud: { f: ['oui'], v: 'oui', e: 'solide' }, run: function (e) { e.cube.style.transform = 'translate(245px,188px)'; } },
-        { cap: '200 mL d\'eau dans le verre étroit : l\'eau prend **sa forme**.', ar: 'الماء يأخذ شكل الإناء.', on: ['r1', 'r2', 'l1', 'ml'], hud: { f: ['non'], v: '200 mL', e: ['liquide'] } },
-        { cap: 'Versée dans le récipient large : autre forme, **même volume**.', ar: 'نفس الحجم بشكل مختلف: للسائل حجم خاص به وليس له شكل خاص.', on: ['r1', 'r2', 'l2', 'ml'], hud: { f: 'non', v: ['200 mL'], e: 'liquide' } },
+        { cap: 'Un glaçon dans un verre étroit : il garde **sa forme**.', ar: 'قطعة الجليد تحتفظ بشكلها.', on: ['cube', 'r1', 'r2', 'zs'], hud: { f: ['oui'], v: 'oui', e: ['solide'] }, run: function (e) { e.cube.style.transform = 'translate(50px,188px)'; } },
+        { cap: 'Dans un récipient large : **même forme**. Un solide a une forme propre.', ar: 'في إناء واسع: نفس الشكل. للجسم الصلب شكل خاص به.', on: ['cube', 'r1', 'r2', 'zs'], hud: { f: ['oui'], v: 'oui', e: 'solide' }, run: function (e) { e.cube.style.transform = 'translate(245px,188px)'; } },
+        { cap: '200 mL d\'eau dans le verre étroit : l\'eau prend **sa forme**.', ar: 'الماء يأخذ شكل الإناء.', on: ['r1', 'r2', 'l1', 'ml', 'zl'], hud: { f: ['non'], v: '200 mL', e: ['liquide'] } },
+        { cap: 'Versée dans le récipient large : autre forme, **même volume**.', ar: 'نفس الحجم بشكل مختلف: للسائل حجم خاص به وليس له شكل خاص.', on: ['r1', 'r2', 'l2', 'ml', 'zl'], hud: { f: 'non', v: ['200 mL'], e: 'liquide' } },
         { cap: 'On penche le verre : la surface de l\'eau reste **horizontale**.', ar: 'نميل الكأس: يبقى السطح الحر للسائل أفقيا.', on: ['verre'], hud: { f: 'non', v: 'oui', e: ['surface libre plane et horizontale'] }, run: function (e) { e.verre.set(0, 0.45); setTimeout(function () { e.verre.set(25, 0.45); }, 700); } },
         { cap: 'Un gaz occupe **tout** le récipient : ni forme propre, ni volume propre.', ar: 'الغاز يشغل كل الإناء: ليس له شكل خاص ولا حجم خاص.', on: ['gaz'], hud: { f: ['non'], v: ['non'], e: ['gaz'] }, run: function (e) { e.gaz.spread(false); setTimeout(function () { e.gaz.spread(true); }, 300); } }
       ]

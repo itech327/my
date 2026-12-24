@@ -23,6 +23,13 @@
       S('path', { d: 'M' + pts.map(function (p) { return p.join(' '); }).join(' L'), fill: 'none', stroke: 'rgba(255,255,255,.2)', 'stroke-width': 2 }, dyn);
       pts.forEach(function (p, k) { S('circle', { cx: p[0], cy: p[1], r: 6, fill: 'var(--acc)', opacity: 0.35 + k * 0.08 }, dyn); T(dyn, p[0], p[1] + 20, k, 'tag'); });
       T(dyn, 350, 207, 'une position toutes les 0,1 s', 'tag', 'end');
+      // le mobile rejoue le mouvement : une position toutes les 0,1 s (ralenti 6 fois), puis une pause
+      var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, b = S('circle', { cx: pts[0][0], cy: pts[0][1], r: 8, fill: '#fff', stroke: 'var(--acc)', 'stroke-width': 3 }, dyn);
+      if (!calm && b.animate) {
+        var kf = pts.map(function (p, k) { return { transform: 'translate(' + (p[0] - pts[0][0]) + 'px,' + (p[1] - pts[0][1]) + 'px)', offset: k / 8 * 0.8 }; });
+        kf.push({ transform: kf[8].transform, offset: 1 });
+        b.animate(kf, { duration: 6000, iterations: Infinity, easing: 'linear', delay: 600 });
+      }
     };
     return g;
   }

@@ -15,7 +15,12 @@
       if (f === 0) { var yc = Y0 - DIV * 1.5; S('line', { x1: X0, y1: yc, x2: X0 + W, y2: yc, stroke: '#56d07f', 'stroke-width': 2.5 }, dyn); return; }
       var d = '';
       for (var x = 0; x <= W; x += 2) { var t = x / DIV * 5e-3, y = Y0 - umax * Math.sin(2 * Math.PI * f * t) / 200 * DIV; d += (d ? ' L' : 'M') + (X0 + x) + ' ' + y.toFixed(1); }
-      S('path', { d: d, fill: 'none', stroke: '#56d07f', 'stroke-width': 2.5 }, dyn);
+      var tr = S('path', { d: d, fill: 'none', stroke: '#56d07f', 'stroke-width': 2.5, 'data-nodraw': 1 }, dyn);
+      // le spot balaie l'écran de gauche à droite et redessine la courbe
+      if (tr.animate && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        var L = tr.getTotalLength(); tr.style.strokeDasharray = L;
+        tr.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0, offset: 0.85 }, { strokeDashoffset: 0 }], { duration: 2600, iterations: Infinity, easing: 'linear' });
+      }
       if (o.T) { var tx = 1 / f / 5e-3 * DIV; S('path', { d: 'M' + X0 + ' ' + (Y0 + H / 2 - 10) + ' h' + tx, stroke: '#f2c14e', 'stroke-width': 2.5 }, dyn); T(dyn, X0 + tx / 2, Y0 + H / 2 - 16, 'T', 'lbl'); }
       if (o.max) { var ym = Y0 - umax / 200 * DIV; S('line', { x1: X0, y1: ym, x2: X0 + W, y2: ym, stroke: '#e5484d', 'stroke-dasharray': '4 4' }, dyn); T(dyn, X0 + W - 4, ym - 6, 'Umax', 'tag', 'end'); }
     };

@@ -14,11 +14,17 @@
       pile(dyn);
       if (mode === 'serie') {
         S('path', { d: 'M50 98 V40 H310 V180 H50 V112', fill: 'none', stroke: '#e9e9ea', 'stroke-width': 3 }, dyn);
+        S('path', { d: 'M50 98 V40 H310 V180 H50 V112', 'class': 'amb-cur' }, dyn);   // un seul chemin : le même courant partout
         lampe(dyn, 150, 40, 1); lampe(dyn, 250, 40, 1);
         T(dyn, 150, 74, 'U₁ = ' + (o.u1 || '3,5') + ' V', 'tag acc'); T(dyn, 250, 74, 'U₂ = ' + (o.u2 || '2,5') + ' V', 'tag acc');
         T(dyn, 180, 160, 'U = ' + (o.u || '6') + ' V (générateur)', 'lbl');
       } else {
         S('path', { d: 'M50 98 V40 H130 M130 40 H300 V70 M300 110 V180 H130 M130 180 H50 V112 M130 40 V70 M130 110 V180', fill: 'none', stroke: '#e9e9ea', 'stroke-width': 3 }, dyn);
+        // le courant se partage au nœud : plus de points (plus vite) dans la branche principale
+        function cur(d, i) { var c = S('path', { d: d, 'class': 'amb-cur' }, dyn); c.style.animationDuration = (0.9 * (+String(o.i).replace(',', '.') || 0.5) / Math.max(0.05, +String(i).replace(',', '.') || 0.05)).toFixed(2) + 's'; }
+        cur('M50 98 V40 H130', o.i); cur('M130 180 H50 V112', o.i);
+        if (o.l1 !== 0) cur('M130 40 V180', o.i1);
+        cur('M130 40 H300 V180 H130', o.i2);
         lampe(dyn, 130, 90, o.l1 !== 0); lampe(dyn, 300, 90, 1);
         S('circle', { cx: 130, cy: 40, r: 5, fill: 'var(--acc)' }, dyn); S('circle', { cx: 130, cy: 180, r: 5, fill: 'var(--acc)' }, dyn); T(dyn, 138, 30, 'nœud', 'tag', 'start');
         T(dyn, 62, 30, 'I = ' + o.i + ' A', 'tag acc', 'start'); T(dyn, 140, 128, 'I₁ = ' + o.i1 + ' A', 'tag acc', 'start'); T(dyn, 290, 152, 'I₂ = ' + o.i2 + ' A', 'tag acc', 'end');

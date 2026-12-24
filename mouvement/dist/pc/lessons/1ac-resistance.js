@@ -11,6 +11,7 @@
     g.set = function (R) {
       while (dyn.firstChild) dyn.removeChild(dyn.firstChild);
       var I = U / (RL + R), k = Math.min(1, I / 0.3);
+      var cu = S('path', { d: 'M60 104 V40 H300 V180 H60 V118', 'class': 'amb-cur' }, dyn); cu.style.animationDuration = (1.3 / Math.max(0.15, k)).toFixed(2) + 's';   // plus R est grande, plus le courant est lent
       var lp = S('circle', { cx: 300, cy: 110, r: 16, fill: 'rgba(242,193,78,' + (0.1 + 0.9 * k) + ')', stroke: '#e9e9ea', 'stroke-width': 2.5 }, dyn); lp.style.filter = 'drop-shadow(0 0 ' + Math.round(14 * k) + 'px #f2c14e)';
       S('path', { d: 'M289 99 l22 22 M311 99 l-22 22', stroke: '#141517', 'stroke-width': 2 }, dyn);
       if (R > 0) { S('rect', { x: 150, y: 172, width: 60, height: 16, fill: '#1d1f23', stroke: 'var(--acc)', 'stroke-width': 2.5 }, dyn); T(dyn, 180, 202, 'R = ' + R + ' Ω', 'tag'); }

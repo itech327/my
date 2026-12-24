@@ -18,6 +18,13 @@
       if (!o.melange) {
         [[80, t1, m1, 'A'], [190, t2, m2, 'B']].forEach(function (v) { S('rect', { x: v[0] - 30, y: 150 - v[2] * 0.5, width: 60, height: v[2] * 0.5, fill: couleur(v[1]), opacity: 0.7 }, dyn); S('path', { d: 'M' + (v[0] - 32) + ' 60 V152 H' + (v[0] + 32) + ' V60', fill: 'none', stroke: '#e9e9ea', 'stroke-width': 2 }, dyn); T(dyn, v[0], 180, v[3] + ' : ' + v[2] + ' g', 'tag'); });
         thermo(dyn, 300, Math.max(t1, t2), 'plus chaud');
+        if (t1 !== t2) {   // la chaleur passe du plus chaud au plus froid
+          var hx = t1 > t2 ? 80 : 190, cx2 = t1 > t2 ? 190 : 80;
+          S('path', { d: 'M' + hx + ' 46 Q135 20 ' + cx2 + ' 46', stroke: '#ff8a3d', 'stroke-width': 3, fill: 'none', 'class': 'amb-flow' }, dyn);
+          S('path', { d: 'M' + cx2 + ' 46 l' + (cx2 > hx ? -9 : 9) + ' -6 M' + cx2 + ' 46 l' + (cx2 > hx ? -10 : 10) + ' 3', stroke: '#ff8a3d', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }, dyn);
+          T(dyn, 135, 16, 'chaleur', 'tag');
+          if (Math.max(t1, t2) > 60) [0, 0.9, 1.8].forEach(function (d, i) { var v = S('path', { d: 'M' + (hx - 12 + i * 12) + ' 92 q-5 -8 0 -16 t0 -16', stroke: '#e9e9ea', 'stroke-width': 1.6, fill: 'none', opacity: 0.6, 'class': 'amb-rise' }, dyn); v.style.animationDelay = d + 's'; });
+        }
       } else {
         var tf = (m1 * t1 + m2 * t2) / (m1 + m2);
         S('rect', { x: 100, y: 150 - (m1 + m2) * 0.16, width: 110, height: (m1 + m2) * 0.16, fill: couleur(tf), opacity: 0.75 }, dyn);

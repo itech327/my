@@ -71,16 +71,21 @@
         e.aig = S('line', { x1: 120, y1: 110, x2: 120, y2: 70, stroke: 'var(--acc)', 'stroke-width': 3, 'data-keep': 1 }, e.mano); e.aig.style.cssText = 'transition:transform .8s;transform-box:view-box;transform-origin:120px 110px';
         T(e.mano, 120, 180, 'manomètre', 'tag');
         S('path', { d: 'M170 110 h60 v-30 h70 v60 h-70 v-30', fill: 'none', stroke: '#cfd3d8', 'stroke-width': 3 }, e.mano); T(e.mano, 265, 160, 'ballon d\'air', 'tag');
+        for (var j = 0; j < 7; j++) S('line', { x1: 120 + 42 * Math.cos(Math.PI * (0.75 + j * 0.25)), y1: 110 + 42 * Math.sin(Math.PI * (0.75 + j * 0.25)), x2: 120 + 48 * Math.cos(Math.PI * (0.75 + j * 0.25)), y2: 110 + 48 * Math.sin(Math.PI * (0.75 + j * 0.25)), stroke: '#9aa0a8', 'stroke-width': 2 }, e.mano);
+        // particules d'air dans le ballon : elles cognent les parois, c'est la pression
+        e.mano.pts = []; for (j = 0; j < 14; j++) { var pw = S('g', { 'class': 'amb-drift' }, e.mano); pw.style.animationDuration = (1.2 + (j % 4) * 0.3) + 's'; pw.style.animationDelay = (j % 5) * 0.2 + 's'; e.mano.pts.push(S('circle', { cx: 240 + (j * 23) % 52, cy: 88 + (j * 17) % 44, r: 3, fill: '#7fb2ff', opacity: j < 7 ? 1 : 0 }, pw)); }
+        e.mano.dense = function (n) { e.mano.pts.forEach(function (c, j) { c.setAttribute('opacity', j < n ? 1 : 0); }); };
         e.col = S('g', {}, svg);
         for (var i = 0; i < 6; i++) S('rect', { x: 60, y: 20 + i * 30, width: 240, height: 28, fill: 'rgba(127,178,255,' + (0.08 + i * 0.06) + ')' }, e.col);
-        T(e.col, 180, 225, 'plus d\'air au-dessus en bas : pression plus forte', 'tag');
+        for (i = 0; i < 6; i++) for (var k = 0; k < 2 + i * 2; k++) { var cw = S('g', { 'class': 'amb-drift' }, e.col); cw.style.animationDelay = (k % 6) * 0.3 + 's'; S('circle', { cx: 70 + (k * 53 + i * 19) % 220, cy: 26 + i * 30 + (k * 7) % 16, r: 2.6, fill: '#cfe3f0', opacity: 0.8 }, cw); }   // l'air est plus serré en bas
+        T(e.col, 180, 225, 'en bas : pression plus forte', 'tag');
         e.alt = S('g', {}, svg); montagne(e.alt).removeAttribute('data-keep');
         return e;
       },
       steps: [
-        { cap: 'Un gaz enfermé pousse sur les parois : il exerce une **pression**.', ar: 'الغاز المحصور يضغط على جدران الإناء: إنه يحدث ضغطا.', on: ['mano'], hud: { p: '–', u: '–', i: '–' }, run: function (e) { e.aig.style.transform = 'rotate(-30deg)'; } },
-        { cap: 'On la mesure avec un **manomètre**, en pascals (Pa), hectopascals (hPa) ou bars.', ar: 'نقيسه بالمانومتر بوحدة الباسكال أو الهيكتوباسكال أو البار.', on: ['mano'], hud: { p: '?', u: ['Pa, hPa, bar'], i: ['manomètre'] }, run: function (e) { e.aig.style.transform = 'rotate(-30deg)'; } },
-        { cap: 'On gonfle le ballon : plus d\'air, la pression **augmente**.', ar: 'ننفخ الكرة: يزداد الضغط.', on: ['mano'], hud: { p: ['augmente'], u: 'bar', i: 'manomètre' }, run: function (e) { e.aig.style.transform = 'rotate(40deg)'; } },
+        { cap: 'Un gaz enfermé pousse sur les parois : il exerce une **pression**.', ar: 'الغاز المحصور يضغط على جدران الإناء: إنه يحدث ضغطا.', on: ['mano'], hud: { p: '–', u: '–', i: '–' }, run: function (e) { e.aig.style.transform = 'rotate(-30deg)'; e.mano.dense(7); } },
+        { cap: 'On la mesure avec un **manomètre**, en pascals (Pa), hectopascals (hPa) ou bars.', ar: 'نقيسه بالمانومتر بوحدة الباسكال أو الهيكتوباسكال أو البار.', on: ['mano'], hud: { p: '?', u: ['Pa, hPa, bar'], i: ['manomètre'] }, run: function (e) { e.aig.style.transform = 'rotate(-30deg)'; e.mano.dense(7); } },
+        { cap: 'On gonfle le ballon : plus d\'air, la pression **augmente**.', ar: 'ننفخ الكرة: يزداد الضغط.', on: ['mano'], hud: { p: ['augmente'], u: 'bar', i: 'manomètre' }, run: function (e) { e.aig.style.transform = 'rotate(40deg)'; e.mano.dense(14); } },
         { cap: 'L\'air de l\'atmosphère pousse sur tout : c\'est la **pression atmosphérique**.', ar: 'هواء الغلاف الجوي يضغط على كل شيء: هذا هو الضغط الجوي.', on: ['col'], hud: { p: ['≈ 1 013 hPa'], u: 'hPa', i: ['baromètre'] } },
         { cap: 'Au niveau de la mer, elle vaut environ **1 013 hPa**. On la mesure avec un baromètre.', ar: 'عند مستوى سطح البحر يساوي حوالي [[1013 hPa]]، ونقيسه بالبارومتر.', on: ['col'], hud: { p: '1 013 hPa', u: 'hPa', i: ['baromètre'] } },
         { cap: 'En montagne, il y a moins d\'air au-dessus : la pression **diminue** avec l\'altitude.', ar: 'في الجبل يقل الهواء فوقنا فينخفض الضغط الجوي مع الارتفاع.', on: ['alt'], hud: { p: ['≈ 740 hPa à 2 600 m'], u: 'hPa', i: 'baromètre' } }

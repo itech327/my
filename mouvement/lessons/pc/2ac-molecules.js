@@ -9,9 +9,21 @@
     s = s || 1;
     var g = S('g', {}, svg);
     atoms.forEach(function (a) {
-      S('circle', { cx: x + a[1] * s, cy: y + a[2] * s, r: R[a[0]] * s, fill: COL[a[0]], stroke: '#141517', 'stroke-width': 1.5 }, g);
-      var t = T(g, x + a[1] * s, y + a[2] * s + 4, a[0], 'lbl'); t.style.fill = a[0] === 'H' ? '#141517' : '#fff';
+      var w = S('g', {}, g), r = R[a[0]] * s;
+      S('circle', { cx: x + a[1] * s, cy: y + a[2] * s, r: r, fill: COL[a[0]], stroke: '#141517', 'stroke-width': 1.5 }, w);
+      S('circle', { cx: x + a[1] * s - r * 0.35, cy: y + a[2] * s - r * 0.35, r: r * 0.3, fill: '#fff', opacity: a[0] === 'H' ? 0.5 : 0.25 }, w);   // reflet
+      var t = T(w, x + a[1] * s, y + a[2] * s + 4, a[0], 'lbl'); t.style.fill = a[0] === 'H' ? '#141517' : '#fff';
+      w.dir = [a[1] || 0, a[2] || 0];
     });
+    // les atomes arrivent de loin et se lient
+    g.join = function () {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      [].forEach.call(g.children, function (w, i) {
+        var d = w.dir || [0, 0], n = Math.hypot(d[0], d[1]) || 1, k = 60 / n;
+        w.style.transition = 'none'; w.style.transform = 'translate(' + (d[0] ? d[0] * k : (i % 2 ? 50 : -50)) + 'px,' + (d[1] * k) + 'px)'; w.style.opacity = 0; void w.getBoundingClientRect();
+        w.style.transition = 'transform 1.2s cubic-bezier(.2,0,0,1) ' + i * 0.12 + 's, opacity .5s ' + i * 0.12 + 's'; w.style.transform = 'none'; w.style.opacity = 1;
+      });
+    };
     return g;
   }
   var M = {
@@ -86,11 +98,11 @@
       },
       steps: [
         { cap: 'La matière est faite d\'**atomes**. Chacun a un symbole et une couleur de modèle.', ar: 'تتكون المادة من ذرات، لكل ذرة رمز.', on: ['atomes'], hud: { m: '–', f: 'H, O, C, N', a: '–' } },
-        { cap: 'Des atomes liés forment une **molécule**. Voici la molécule d\'eau.', ar: 'تترابط الذرات فتكون جزيئة. هذه جزيئة الماء.', on: ['h2o'], hud: { m: ['eau'], f: '–', a: '–' } },
+        { cap: 'Des atomes liés forment une **molécule**. Voici la molécule d\'eau.', ar: 'تترابط الذرات فتكون جزيئة. هذه جزيئة الماء.', on: ['h2o'], hud: { m: ['eau'], f: '–', a: '–' }, run: function (e) { e.h2o.join(); } },
         { cap: 'Deux H et un O : sa **formule** est H₂O.', ar: 'ذرتا هيدروجين وذرة أوكسجين: صيغتها [[H₂O]].', on: ['h2o'], hud: { m: 'eau', f: ['H₂O'], a: ['2 H + 1 O'] } },
         { cap: 'Le chiffre en bas à droite donne le **nombre** d\'atomes. Pas de chiffre : 1.', ar: 'الرقم المكتوب أسفل الرمز يدل على عدد الذرات.', on: ['h2o'], hud: { m: 'eau', f: 'H₂O', a: ['3 atomes'] } },
-        { cap: 'Le dioxygène : **O₂**, deux atomes d\'oxygène.', ar: 'ثنائي الأوكسجين: [[O₂]].', on: ['o2'], hud: { m: ['dioxygène'], f: ['O₂'], a: '2 O' } },
-        { cap: 'Le dioxyde de carbone : **CO₂**.', ar: 'ثنائي أوكسيد الكربون: [[CO₂]].', on: ['co2'], hud: { m: ['dioxyde de carbone'], f: ['CO₂'], a: '1 C + 2 O' } },
+        { cap: 'Le dioxygène : **O₂**, deux atomes d\'oxygène.', ar: 'ثنائي الأوكسجين: [[O₂]].', on: ['o2'], hud: { m: ['dioxygène'], f: ['O₂'], a: '2 O' }, run: function (e) { e.o2.join(); } },
+        { cap: 'Le dioxyde de carbone : **CO₂**.', ar: 'ثنائي أوكسيد الكربون: [[CO₂]].', on: ['co2'], hud: { m: ['dioxyde de carbone'], f: ['CO₂'], a: '1 C + 2 O' }, run: function (e) { e.co2.join(); } },
         { cap: 'Une seule sorte d\'atome : **corps simple**. Plusieurs sortes : **corps composé**.', ar: 'نوع واحد من الذرات: جسم بسيط. عدة أنواع: جسم مركب.', on: ['simple', 'comp'], hud: { m: '–', f: 'O₂, N₂ | H₂O, CO₂', a: '–' } }
       ]
     },

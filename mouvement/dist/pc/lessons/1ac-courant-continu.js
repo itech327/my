@@ -26,6 +26,7 @@
         S('path', { d: 'M300 85 V92 M300 118 V125', stroke: '#e9e9ea', 'stroke-width': 3 }, dyn); T(dyn, 324, 110, 'diode', 'tag', 'start');
         passe = !inv;
       }
+      if (passe) S('path', { d: inv ? 'M60 125 V180 H300 V40 H60 V85' : 'M60 85 V40 H300 V180 H60 V125', 'class': 'amb-cur' }, dyn);   // le courant circule
       if (passe) { // flèches du sens conventionnel : de + vers − à l'extérieur de la pile
         S('path', { d: inv ? 'M180 180 l10 -6 m-10 6 l10 6 M180 40 l-10 -6 m10 6 l-10 6' : 'M180 40 l-10 -6 m10 6 l-10 6 M180 180 l10 -6 m-10 6 l10 6', stroke: '#f2c14e', 'stroke-width': 3, fill: 'none' }, dyn);
         T(dyn, 180, 28, 'I', 'lbl');

@@ -12,7 +12,9 @@
       var I = liste.reduce(function (s, k) { return s + APP[k]; }, 0), coupe = I > CAL, chaud = I > 12;
       S('rect', { x: 30, y: 30, width: 70, height: 40, rx: 6, fill: '#1d1f23', stroke: coupe ? '#e5484d' : '#56d07f', 'stroke-width': 3 }, dyn);
       T(dyn, 65, 54, coupe ? 'coupé' : CAL + ' A', 'lbl'); T(dyn, 65, 88, o.dis ? 'disjoncteur' : 'fusible', 'tag');
-      S('path', { d: 'M100 50 H150 V110', stroke: coupe ? '#5b6068' : '#f2c14e', 'stroke-width': 4, fill: 'none' }, dyn);
+      S('path', { d: 'M100 50 H150 V110', stroke: coupe ? '#5b6068' : '#8a6d2a', 'stroke-width': 4, fill: 'none' }, dyn);
+      if (!coupe) { var cu = S('path', { d: 'M100 50 H150 V110', 'class': 'amb-cur' }, dyn); cu.style.animationDuration = (1.6 / Math.max(0.2, I / 8)).toFixed(2) + 's'; }   // plus d'appareils : plus de courant
+      if (chaud && !coupe) { S('rect', { x: 106, y: 106, width: 238, height: 40, rx: 10, fill: 'none', stroke: '#e5484d', 'stroke-width': 2, 'class': 'amb-glow' }, dyn); [0, 1].forEach(function (d) { var f = S('path', { d: 'M' + (200 + d * 60) + ' 108 q-5 -8 0 -16 t0 -16', stroke: '#ff8a3d', 'stroke-width': 2, fill: 'none', 'class': 'amb-rise' }, dyn); f.style.animationDelay = d * 0.8 + 's'; }); }
       S('rect', { x: 110, y: 110, width: 230, height: 32, rx: 8, fill: chaud && !coupe ? 'rgba(229,72,77,.5)' : '#2a2d33', stroke: '#9aa0a8', 'stroke-width': 2 }, dyn);
       liste.forEach(function (k, i) { var x = 135 + i * 56; S('circle', { cx: x, cy: 126, r: 9, fill: '#141517', stroke: '#e9e9ea' }, dyn); S('line', { x1: x, y1: 135, x2: x, y2: 165, stroke: coupe ? '#5b6068' : '#e9e9ea', 'stroke-width': 3 }, dyn); T(dyn, x, i % 2 ? 194 : 180, k.split(' ')[0], 'tag'); });
       T(dyn, 340, 100, 'I = ' + String(Math.round(I * 10) / 10).replace('.', ',') + ' A', 'lbl acc', 'end');

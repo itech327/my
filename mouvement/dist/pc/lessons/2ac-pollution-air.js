@@ -9,14 +9,20 @@
     S('rect', { x: 0, y: 180, width: 360, height: 30, fill: '#2a2d33' }, g);
     [[20, 90, 40], [70, 60, 30], [250, 100, 36], [300, 70, 44]].forEach(function (b) { S('rect', { x: b[0], y: 180 - b[1], width: b[2], height: b[1], fill: '#3a3e46' }, g); });
     var us = S('g', {}, g); S('rect', { x: 150, y: 120, width: 70, height: 60, fill: '#4a4f58' }, us); S('rect', { x: 196, y: 80, width: 12, height: 40, fill: '#4a4f58' }, us);
-    for (var i = 0; i < 6; i++) { var c = S('rect', { x: 20 + i * 55, y: 186, width: 34, height: 14, rx: 4, fill: 'var(--acc)' }, g); car.push(c); }
+    for (var i = 0; i < 6; i++) {   // voitures qui roulent, avec leur pot d'échappement qui fume
+      var c = S('g', { 'class': 'amb-drive' }, g); c.style.animationDelay = (-i * 1.5) + 's'; c.style.animationDuration = (8 + (i % 3)) + 's';
+      S('rect', { x: 0, y: 188, width: 34, height: 11, rx: 4, fill: 'var(--acc)' }, c); S('rect', { x: 7, y: 182, width: 18, height: 8, rx: 3, fill: 'var(--acc)', opacity: 0.8 }, c);
+      S('circle', { cx: 8, cy: 200, r: 3, fill: '#141517' }, c); S('circle', { cx: 26, cy: 200, r: 3, fill: '#141517' }, c);
+      var ex = S('circle', { cx: -4, cy: 194, r: 3, fill: '#9aa0a8', opacity: 0.6, 'class': 'amb-smoke' }, c); ex.style.animationDelay = i * 0.3 + 's'; car.push(c);
+    }
+    var fume = S('g', {}, g); for (i = 0; i < 4; i++) { var fm = S('circle', { cx: 202, cy: 74, r: 6 + i, fill: '#7a7f88', opacity: 0.6, 'class': 'amb-smoke' }, fume); fm.style.animationDelay = i * 0.7 + 's'; }
     var fil = S('rect', { x: 192, y: 74, width: 20, height: 8, fill: '#56d07f' }, g);
     g.set = function (nv, usine, filtre) { // nv voitures (0 à 6), usine 0/1, filtre 0/1
       car.forEach(function (c, i) { c.style.opacity = i < nv ? 1 : 0; });
-      fil.style.opacity = filtre ? 1 : 0;
+      fil.style.opacity = filtre ? 1 : 0; fume.style.opacity = usine ? (filtre ? 0.25 : 1) : 0;
       while (pol.firstChild) pol.removeChild(pol.firstChild);
       var n = nv * 6 + (usine ? (filtre ? 4 : 24) : 0);
-      for (var k = 0; k < n; k++) S('circle', { cx: 10 + (k * 67) % 340, cy: 20 + (k * 41) % 120, r: 4 + (k % 3) * 2, fill: 'rgba(150,150,150,.45)' }, pol);
+      for (var k = 0; k < n; k++) { var w = S('g', { 'class': 'amb-drift' }, pol); w.style.animationDelay = (k % 7) * 0.5 + 's'; S('circle', { cx: 10 + (k * 67) % 340, cy: 20 + (k * 41) % 120, r: 4 + (k % 3) * 2, fill: 'rgba(150,150,150,.45)' }, w); }
       return n;
     };
     return g;

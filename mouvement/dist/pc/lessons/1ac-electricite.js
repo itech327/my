@@ -13,13 +13,33 @@
     var g = S('g', { 'data-keep': 1 }, svg), boxes = [];
     ['source', 'récepteur', 'effet'].forEach(function (n, i) {
       var x = 12 + i * 118, r = S('rect', { x: x, y: 70, width: 108, height: 64, rx: 10, fill: '#1d1f23', stroke: '#5b6068', 'stroke-width': 2 }, g);
-      T(g, x + 54, 60, n, 'tag'); var t = T(g, x + 54, 106, '', 'lbl'); t.style.fontSize = '11px'; boxes.push({ r: r, t: t });
+      T(g, x + 54, 60, n, 'tag'); var t = T(g, x + 54, 128, '', 'lbl'); t.style.fontSize = '10px'; var ic = S('g', { transform: 'translate(' + (x + 54) + ' 96)' }, g); boxes.push({ r: r, t: t, ic: ic });
       if (i < 2) S('path', { d: 'M' + (x + 109) + ' 102 h8 l-4 -4 m4 4 l-4 4', stroke: '#9aa0a8', fill: 'none', 'stroke-width': 2 }, g);
     });
     var cut = S('path', { d: 'M60 150 l10 18 h-8 l8 18', stroke: '#e5484d', 'stroke-width': 3, fill: 'none' }, g), tc = T(g, 76, 190, 'coupure', 'tag', 'start');
+    var fil = S('path', { d: 'M120 150 H248', stroke: '#5b6068', 'stroke-width': 2 }, g), cur = S('path', { d: 'M120 150 H248', 'class': 'amb-cur' }, g);
+    T(g, 184, 166, 'courant', 'tag');
+    /* petites icônes : source, appareil, effet (centrées sur 0, 0) */
+    function ico(gr, k, on) {
+      while (gr.firstChild) gr.removeChild(gr.firstChild);
+      var st = { fill: 'none', stroke: '#e9e9ea', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+      function P(d, o) { var a = {}, q; for (q in st) a[q] = st[q]; for (q in (o || {})) a[q] = o[q]; a.d = d; return S('path', a, gr); }
+      if (k === 'piles' || k === 'batterie') { P('M-16 -8 h28 v16 h-28 z M12 -3 h4 v6 h-4'); P('M-10 -2 v4 M-4 0 h-12', { stroke: '#56d07f' }); }
+      else if (k === 'secteur 220 V') { P('M-14 -14 h28 v28 h-28 z'); S('circle', { cx: -5, cy: 0, r: 2.5, fill: '#e9e9ea' }, gr); S('circle', { cx: 5, cy: 0, r: 2.5, fill: '#e9e9ea' }, gr); P('M-2 -20 l-4 6 h5 l-3 6', { stroke: '#f2c14e' }); }
+      else if (k === 'lampe de poche') { P('M-18 -6 h20 l10 -6 v24 l-10 -6 h-20 z'); }
+      else if (k === 'radiateur') { P('M-16 -12 v24 M-8 -12 v24 M0 -12 v24 M8 -12 v24 M16 -12 v24 M-18 12 h36'); }
+      else if (k === 'ventilateur') { var f = S('g', { 'class': on ? 'amb-spin' : '' }, gr); ['M0 0 q-6 -14 4 -16 q4 8 -4 16', 'M0 0 q14 -4 14 6 q-8 2 -14 -6', 'M0 0 q-8 12 -14 4 q6 -6 14 -4'].forEach(function (d) { var a = {}, q; for (q in st) a[q] = st[q]; a.d = d; a.fill = 'rgba(233,233,234,.25)'; S('path', a, f); }); }
+      else if (k === 'télévision' || k === 'téléphone') { P(k === 'téléphone' ? 'M-8 -15 h16 v30 h-16 z' : 'M-18 -12 h36 v22 h-36 z M-6 14 h12'); }
+      else if (k === 'lumière' || k === 'lumière et son') { var l = S('g', { 'class': on ? 'amb-glow' : '' }, gr); S('circle', { r: 7, fill: on ? '#f2c14e' : '#3a3d42' }, l); for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4; S('line', { x1: Math.cos(a) * 11, y1: Math.sin(a) * 11, x2: Math.cos(a) * 16, y2: Math.sin(a) * 16, stroke: on ? '#f2c14e' : '#3a3d42', 'stroke-width': 2, 'stroke-linecap': 'round' }, l); }
+        if (k === 'lumière et son') P('M22 -8 q6 8 0 16 M28 -12 q9 12 0 24', { stroke: on ? '#7fb2ff' : '#3a3d42' }); }
+      else if (k === 'chaleur') { [-10, 0, 10].forEach(function (x, i) { var w = S('g', { 'class': on ? 'amb-rise' : '' }, gr); w.style.animationDelay = i * 0.4 + 's'; var a = {}, q; for (q in st) a[q] = st[q]; a.d = 'M' + x + ' 12 q-5 -6 0 -12 t0 -12'; a.stroke = on ? '#ff8a3d' : '#3a3d42'; S('path', a, w); }); }
+      else if (k === 'mouvement') { P('M-14 0 a14 14 0 1 1 6 11', { stroke: on ? '#56d07f' : '#3a3d42' }); P('M-8 11 l-1 -7 m1 7 l-7 -1', { stroke: on ? '#56d07f' : '#3a3d42' }); }
+      else if (k === 'rien') { P('M-10 -10 l20 20 M10 -10 l-20 20', { stroke: '#e5484d' }); }
+    }
     g.set = function (app, coupure) {
       var a = APP[app], marche = !(coupure && a[2]);
       boxes[0].t.textContent = a[0]; boxes[1].t.textContent = app; boxes[2].t.textContent = marche ? a[1] : 'rien';
+      ico(boxes[0].ic, a[0], marche); ico(boxes[1].ic, app, marche); ico(boxes[2].ic, marche ? a[1] : 'rien', marche); cur.style.opacity = marche ? 1 : 0;
       boxes.forEach(function (b, i) { b.r.setAttribute('stroke', marche ? 'var(--acc)' : (i === 0 ? '#e5484d' : '#5b6068')); });
       cut.style.opacity = tc.style.opacity = coupure ? 1 : 0;
       return marche;

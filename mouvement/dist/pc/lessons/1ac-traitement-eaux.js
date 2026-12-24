@@ -14,9 +14,9 @@
       var w = S('rect', { x: x + 2, y: 100, width: 66, height: 58, fill: cols[i] }, g); w.style.transition = 'fill .8s'; eau.push(w);
       var b = S('rect', { x: x - 2, y: 76, width: 78, height: 88, rx: 6, fill: 'none', stroke: 'var(--acc)', 'stroke-width': 3 }, g); b.style.opacity = 0; box.push(b);
       T(g, x + 35, 186, et[0], 'tag'); T(g, x + 35, 70, et[1], 'tag');
-      if (i < 3) S('path', { d: 'M' + (x + 72) + ' 120 h12 l-5 -4 m5 4 l-5 4', stroke: '#9aa0a8', fill: 'none', 'stroke-width': 2 }, g);
+      if (i < 3) { S('path', { d: 'M' + (x + 72) + ' 120 h12 l-5 -4 m5 4 l-5 4', stroke: '#9aa0a8', fill: 'none', 'stroke-width': 2 }, g); S('path', { d: 'M' + (x + 56) + ' 112 H' + (x + 100), stroke: '#9fc3f5', 'stroke-width': 2, fill: 'none', 'class': 'amb-flow', opacity: 0.7 }, g); }   // l'eau passe d'un bassin au suivant
     });
-    var mic = S('g', {}, g); for (var k = 0; k < 6; k++) S('circle', { cx: 290 + (k * 11) % 50, cy: 112 + (k * 17) % 40, r: 3, fill: '#5fae5a' }, mic);
+    var mic = S('g', {}, g); for (var k = 0; k < 6; k++) { var mw = S('g', { 'class': 'amb-drift' }, mic); mw.style.animationDelay = k * 0.4 + 's'; S('rect', { x: 286 + (k * 11) % 50, y: 110 + (k * 17) % 40, width: 8, height: 4, rx: 2, fill: '#5fae5a' }, mw); }
     g.set = function (n, hot) { // n étapes déjà faites
       eau.forEach(function (w, i) { w.setAttribute('fill', cols[Math.min(i, n)]); });
       box.forEach(function (b, i) { b.style.opacity = i === hot ? 1 : 0; });

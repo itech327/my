@@ -14,7 +14,10 @@
       while (dyn.firstChild) dyn.removeChild(dyn.firstChild);
       var E = P * h, w = Math.min(280, E / 2000 * 280);
       S('rect', { x: 40, y: 150, width: w, height: 24, rx: 6, fill: 'var(--acc)' }, dyn);
-      var n = Math.min(10, Math.round(P / 20) + 1); for (var i = 0; i < n; i++) S('path', { d: 'M' + (90 + i * 22) + ' 120 l6 -14 h-5 l4 -12', stroke: '#f2c14e', 'stroke-width': 2.5, fill: 'none' }, dyn);
+      var n = Math.min(10, Math.round(P / 20) + 1); for (var i = 0; i < n; i++) { var z = S('path', { d: 'M' + (90 + i * 22) + ' 120 l6 -14 h-5 l4 -12', stroke: '#f2c14e', 'stroke-width': 2.5, fill: 'none', 'class': 'amb-glow' }, dyn); z.style.animationDelay = (i * 0.15) + 's'; }
+      // le disque du compteur tourne d'autant plus vite que la puissance est grande
+      var dk = S('g', { 'class': 'amb-spin' }, dyn); dk.style.animationDuration = (60 / Math.max(10, P)).toFixed(2) + 's';
+      S('circle', { cx: 330, cy: 70, r: 16, fill: '#1d1f23', stroke: '#9aa0a8', 'stroke-width': 2 }, dk); S('rect', { x: 328, y: 55, width: 4, height: 10, fill: '#e5484d' }, dk);
       T(dyn, 180, 60, lab || '', 'lbl'); T(dyn, 180, 140, P + ' W × ' + h + ' h = ' + E + ' Wh', 'lbl acc');
       return E;
     };

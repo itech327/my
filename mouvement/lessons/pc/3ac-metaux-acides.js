@@ -17,7 +17,7 @@
       while (bul.firstChild) bul.removeChild(bul.firstChild);
       met.setAttribute('fill', COLM[metal]); m.textContent = metal; t.textContent = sol ? 'soude' : 'acide (HCl)';
       liq.setAttribute('fill', sol ? 'rgba(180,140,255,.3)' : 'rgba(255,170,110,.3)');
-      if (REA[metal][sol]) for (var i = 0; i < 9; i++) S('circle', { cx: x - 9 + (i * 7) % 18, cy: 100 + (i * 17) % 62, r: 2 + (i % 3), fill: 'none', stroke: '#fff', 'stroke-width': 1.2 }, bul);
+      if (REA[metal][sol]) for (var i = 0; i < 9; i++) { var b = S('circle', { cx: x - 9 + (i * 7) % 18, cy: 162 - (i % 3) * 4, r: 2 + (i % 3), fill: 'none', stroke: '#fff', 'stroke-width': 1.2, 'class': 'amb-bub' }, bul); b.style.animationDelay = (i * 0.29) + 's'; b.style.animationDuration = (1.8 + (i % 3) * 0.4) + 's'; }   // les bulles montent du métal
       return REA[metal][sol];
     };
     return g;

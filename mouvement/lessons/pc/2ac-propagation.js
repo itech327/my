@@ -13,7 +13,7 @@
       var h = r * (EX - SX) / (d - SX); // demi-hauteur de l'ombre portée
       S('path', { d: 'M' + SX + ' ' + SY + ' L' + EX + ' ' + (SY - h) + ' L' + EX + ' ' + (SY + h) + ' Z', fill: 'rgba(0,0,0,.35)' }, dyn);
       S('path', { d: 'M' + SX + ' ' + SY + ' L' + EX + ' ' + Math.max(15, SY - h - 60) + ' L' + EX + ' ' + (SY - h) + ' Z M' + SX + ' ' + SY + ' L' + EX + ' ' + (SY + h) + ' L' + EX + ' ' + Math.min(195, SY + h + 60) + ' Z', fill: 'rgba(242,193,78,.18)' }, dyn);
-      [-1, 1].forEach(function (s) { S('line', { x1: SX, y1: SY, x2: EX, y2: SY + s * h, stroke: '#f2c14e', 'stroke-width': 1.5 }, dyn); });
+      [-1, 1].forEach(function (s) { S('line', { x1: SX, y1: SY, x2: EX, y2: SY + s * h, stroke: '#f2c14e', 'stroke-width': 1.5 }, dyn); S('line', { x1: SX, y1: SY, x2: EX, y2: SY + s * h, 'class': 'amb-cur', 'stroke-width': 2 }, dyn); });   // la lumière file en ligne droite
       S('circle', { cx: d, cy: SY, r: r, fill: '#3a3027', stroke: '#141517' }, dyn); S('path', { d: 'M' + d + ' ' + (SY - r) + ' A' + r + ' ' + r + ' 0 0 0 ' + d + ' ' + (SY + r) + ' Z', fill: '#d9b98a' }, dyn);
       S('line', { x1: EX, y1: Math.max(15, SY - h), x2: EX, y2: Math.min(195, SY + h), stroke: '#141517', 'stroke-width': 6 }, dyn);
       T(dyn, EX - 8, SY + 4, 'ombre portée', 'tag', 'end');
