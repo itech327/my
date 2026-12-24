@@ -1,0 +1,83 @@
+/* svt2ac · lessons 4 to 6 */
+(() => {
+const PC = window.PC2AC;
+PC.add({ id: 'roches', n: 4, sym: 'Rm', sem: 1, title: ['Les roches magmatiques', 'الصخور الصهارية'],
+  voix: 'بجوج جايين من الصهارة، وحدة فيها حبوب كتشوفها، ولخرى كحلة وحبوبها ما كيبانوش. علاش؟',
+  hook: { title: ['Granite rose, basalte noir', 'غرانيت وردي وبازلت أسود'],
+    tease: ['À Tafraout, des rochers roses à gros grains. Près d’Azrou, des pierres noires presque lisses.', 'في تافراوت صخور وردية بحبيبات كبيرة، وقرب أزرو حجارة سوداء شبه ملساء.'],
+    text: ['Les deux roches viennent d’un magma.', 'كلتا الصخرتين أصلها صهارة.'],
+    q: ['Pourquoi sont-elles si différentes ?', 'لماذا هما مختلفتان إلى هذا الحد؟'],
+    options: [['L’une est beaucoup plus jeune que l’autre.', 'إحداهما أحدث بكثير من الأخرى.'], ['La pluie a usé l’une et pas l’autre.', 'أكل المطر إحداهما دون الأخرى.'], ['Leur magma n’a pas refroidi à la même vitesse.', 'لم تتبرد صهارتهما بنفس السرعة.']], ok: 2,
+    reveal: ['En profondeur, le magma refroidit lentement et les cristaux grandissent. En surface, la lave refroidit vite et les cristaux restent minuscules.', 'في العمق تتبرد الصهارة ببطء فتكبر البلورات. وعلى السطح تتبرد اللابة بسرعة فتبقى البلورات دقيقة.'] },
+  cards: [
+    ['Roche magmatique', 'الصخرة الصهارية', 'Elle se forme par refroidissement d’un magma. Elle est faite de cristaux appelés minéraux.', 'تتكون عند تبرد الصهارة، وهي مكونة من بلورات تسمى معادن.'],
+    ['Structure grenue', 'البنية المحببة', 'Tous les cristaux sont visibles à l’œil nu. Refroidissement lent en profondeur. Exemple : le granite.', 'كل البلورات مرئية بالعين المجردة. تبرد بطيء في العمق. مثال: الغرانيت.'],
+    ['Les minéraux du granite', 'معادن الغرانيت', 'Quartz gris clair, feldspath rose ou blanc, mica noir et brillant.', 'المرو رمادي فاتح، الفلدسبات وردي أو أبيض، الميكا سوداء لامعة.'],
+    ['Structure microlitique', 'البنية الميكروليتية', 'Du verre et de minuscules cristaux. Refroidissement rapide en surface. Exemple : le basalte.', 'زجاج وبلورات دقيقة جداً. تبرد سريع على السطح. مثال: البازلت.'],
+  ],
+  lab: { tab: ['Refroidis le magma', 'برّد الصهارة'], sim: 'cooling', intro: ['Choisis la vitesse du refroidissement et regarde à la loupe.', 'اختر سرعة التبرد ولاحظ بالمكبرة.'],
+    missions: [['gren', 'Fabrique une roche grenue.', 'كوّن صخرة محببة.'], ['micro', 'Fabrique une roche microlitique.', 'كوّن صخرة ميكروليتية.']] },
+  words: [['roche magmatique', 'صخرة صهارية', 'Roche formée par refroidissement d’un magma.'], ['cristal', 'بلورة', 'Solide de forme régulière.'], ['minéral', 'معدن', 'Matière dont sont faits les cristaux des roches.'], ['granite', 'الغرانيت', 'Roche grenue.'], ['basalte', 'البازلت', 'Roche microlitique sombre.'], ['grenue', 'محببة', 'Structure à cristaux tous visibles.'], ['microlitique', 'ميكروليتية', 'Structure à verre et petits cristaux.'], ['refroidissement', 'التبرد', 'Baisse de température.']],
+  quiz: [
+    ['Le granite a une structure :', 'للغرانيت بنية:', [['grenue', 'محببة'], ['microlitique', 'ميكروليتية'], ['en couches', 'طبقية']], 0, 'Ses cristaux sont tous visibles à l’œil nu.', 'كل بلوراته مرئية بالعين المجردة.'],
+    ['Un refroidissement rapide donne :', 'التبرد السريع يعطي:', [['de gros cristaux', 'بلورات كبيرة'], ['du verre et des microlites', 'زجاجاً وبلورات دقيقة'], ['du sable', 'رملاً']], 1, 'Les cristaux n’ont pas le temps de grandir.', 'لا تجد البلورات وقتاً لتكبر.'],
+    ['Le granite s’est formé :', 'تكوّن الغرانيت:', [['à la surface', 'على السطح'], ['dans l’eau de mer', 'في ماء البحر'], ['en profondeur', 'في العمق']], 2, 'En profondeur, le refroidissement est lent.', 'في العمق يكون التبرد بطيئاً.'],
+    ['Lequel est un minéral du granite ?', 'أي من هذه معدن في الغرانيت؟', [['le mica', 'الميكا'], ['le basalte', 'البازلت'], ['la lave', 'اللابة']], 0, 'Quartz, feldspath et mica.', 'المرو والفلدسبات والميكا.'],
+    ['La taille des cristaux renseigne sur :', 'يخبرنا حجم البلورات عن:', [['la couleur du volcan', 'لون البركان'], ['la vitesse du refroidissement', 'سرعة التبرد'], ['le poids de la roche', 'وزن الصخرة']], 1, 'Lent : gros cristaux. Rapide : petits.', 'بطيء: بلورات كبيرة. سريع: دقيقة.'],
+  ],
+  memo: { formula: 'lent → grenue · rapide → microlitique', points: [['Une roche magmatique vient du refroidissement d’un magma.', 'تنتج الصخرة الصهارية عن تبرد الصهارة.'], ['Granite : lent, en profondeur, grenu (quartz, feldspath, mica).', 'الغرانيت: تبرد بطيء في العمق، محبب.'], ['Basalte : rapide, en surface, microlitique.', 'البازلت: تبرد سريع على السطح، ميكروليتي.']] },
+});
+
+PC.add({ id: 'deformations', n: 5, sym: 'Df', sem: 1, title: ['Les déformations tectoniques', 'التشوهات التكتونية'],
+  voix: 'الحجر قاصح، وفالجبل كتلقاه معوّج بحال الثوب. شكون قدر عليه؟',
+  hook: { title: ['Des roches en vagues', 'صخور على شكل أمواج'],
+    tease: ['Dans les gorges du Haut Atlas, des couches de roche dessinent des vagues.', 'في مضايق الأطلس الكبير ترسم طبقات الصخر أمواجاً.'],
+    text: ['Ces sédiments se sont pourtant déposés à plat, au fond de l’eau.', 'مع أن هذه الرواسب ترسبت أفقية في قاع الماء.'],
+    q: ['Qu’est-ce qui les a pliées ?', 'ما الذي طواها؟'],
+    options: [['Le vent et la pluie les ont tordues.', 'لوتها الرياح والأمطار.'], ['Des forces énormes dues au rapprochement des plaques.', 'قوى هائلة ناتجة عن تقارب الصفائح.'], ['Elles se sont déposées directement en vagues.', 'ترسبت مباشرة على شكل أمواج.']], ok: 1,
+    reveal: ['Quand les plaques se rapprochent, la compression plisse les couches, lentement, sur des millions d’années.', 'عندما تتقارب الصفائح يطوي الانضغاط الطبقات ببطء خلال ملايين السنين.'] },
+  cards: [
+    ['Compression et distension', 'الانضغاط والتمدد', 'Compression : les plaques se rapprochent et les couches se raccourcissent. Distension : elles s’écartent et les couches s’étirent.', 'الانضغاط: تتقارب الصفائح فتقصر الطبقات. التمدد: تتباعد فتمتد الطبقات.'],
+    ['Le pli', 'الطية', 'La partie bombée vers le haut est l’anticlinal, la partie en creux le synclinal.', 'الجزء المحدب إلى الأعلى طية محدبة، والمقعر طية مقعرة.'],
+    ['La faille', 'الصدع', 'Une cassure avec déplacement des blocs. Le décalage est le rejet.', 'انكسار مع انزلاق الكتلتين، والإزاحة تسمى الرمية.'],
+    ['Inverse ou normale', 'معكوس أو عادي', 'Compression : faille inverse, le bloc du dessus monte. Distension : faille normale, il descend.', 'الانضغاط: صدع معكوس، تصعد الكتلة العليا. التمدد: صدع عادي، تنزل.'],
+  ],
+  lab: { tab: ['Pousse ou tire', 'ادفع أو اسحب'], sim: 'strata', intro: ['Choisis la roche et la force, puis applique-la.', 'اختر الصخرة والقوة ثم طبقها.'],
+    missions: [['pli', 'Forme un pli.', 'كوّن طية.'], ['inv', 'Forme une faille inverse.', 'كوّن صدعاً معكوساً.'], ['norm', 'Forme une faille normale.', 'كوّن صدعاً عادياً.']] },
+  words: [['pli', 'طية', 'Couches courbées.'], ['anticlinal', 'طية محدبة', 'Partie bombée vers le haut.'], ['synclinal', 'طية مقعرة', 'Partie en creux.'], ['faille', 'صدع', 'Cassure avec déplacement.'], ['rejet', 'الرمية', 'Décalage le long d’une faille.'], ['compression', 'الانضغاط', 'Forces qui rapprochent.'], ['distension', 'التمدد', 'Forces qui écartent.'], ['faille inverse', 'صدع معكوس', 'Le bloc du dessus monte.']],
+  quiz: [
+    ['Un anticlinal est un pli :', 'الطية المحدبة طية:', [['en creux', 'مقعرة'], ['bombé vers le haut', 'محدبة إلى الأعلى'], ['cassé', 'مكسورة']], 1, 'Le creux s’appelle synclinal.', 'المقعرة تسمى synclinal.'],
+    ['Une faille normale est due à :', 'ينتج الصدع العادي عن:', [['une compression', 'انضغاط'], ['un refroidissement', 'تبرد'], ['une distension', 'تمدد']], 2, 'Les blocs s’écartent et celui du dessus descend.', 'تتباعد الكتلتان وتنزل العليا.'],
+    ['Le décalage d’une couche le long d’une faille est :', 'إزاحة الطبقة على طول الصدع هي:', [['le rejet', 'الرمية'], ['le foyer', 'البؤرة'], ['le pli', 'الطية']], 0, 'On le mesure entre les deux blocs.', 'تقاس بين الكتلتين.'],
+    ['Des roches souples comprimées donnent plutôt :', 'الصخور اللينة المنضغطة تعطي غالباً:', [['une coulée', 'تدفقاً'], ['des plis', 'طيات'], ['une faille normale', 'صدعاً عادياً']], 1, 'Elles se courbent sans casser.', 'تنحني دون أن تنكسر.'],
+    ['Dans une faille inverse, le bloc du dessus :', 'في الصدع المعكوس، الكتلة العليا:', [['descend', 'تنزل'], ['ne bouge pas', 'لا تتحرك'], ['monte', 'تصعد']], 2, 'La compression le fait monter.', 'الانضغاط يرفعها.'],
+  ],
+  memo: { formula: 'compression → plis, faille inverse · distension → faille normale', points: [['Les mouvements des plaques déforment les roches.', 'حركة الصفائح تشوه الصخور.'], ['Pli : anticlinal et synclinal.', 'الطية: محدبة ومقعرة.'], ['Faille : cassure avec un rejet.', 'الصدع: انكسار مع رمية.']] },
+});
+
+PC.add({ id: 'montagnes', n: 6, sym: 'Cm', sem: 1, title: ['Les chaînes de montagnes', 'السلاسل الجبلية'],
+  voix: 'الأنديز عامرة بالبراكين، والهيمالايا تقريبا ما فيها والو. علاش؟',
+  hook: { title: ['Andes et Himalaya', 'الأنديز والهيمالايا'],
+    tease: ['Les Andes ont beaucoup de volcans actifs. L’Himalaya n’en a presque pas.', 'في الأنديز براكين نشيطة كثيرة، أما الهيمالايا فتكاد تخلو منها.'],
+    text: ['Ce sont pourtant deux très grandes chaînes de montagnes.', 'مع أن كلتيهما سلسلة جبلية عظيمة.'],
+    q: ['Comment expliquer cette différence ?', 'كيف نفسر هذا الاختلاف؟'],
+    options: [['Elles ne sont pas nées du même type de rencontre de plaques.', 'لم تنشآ عن نفس نوع التقاء الصفائح.'], ['Il fait trop froid en Himalaya pour les volcans.', 'البرد في الهيمالايا شديد على البراكين.'], ['Les volcans de l’Himalaya sont cachés par la neige.', 'براكين الهيمالايا مخفية تحت الثلج.']], ok: 0,
+    reveal: ['Andes : une plaque océanique plonge sous un continent, du magma se forme. Himalaya : deux continents se heurtent après la fermeture d’un océan.', 'الأنديز: صفيحة محيطية تنغرز تحت قارة فتتكون الصهارة. الهيمالايا: قارتان تصطدمان بعد انغلاق محيط.'] },
+  cards: [
+    ['Chaîne de subduction', 'سلسلة الطمر', 'Une plaque océanique, plus dense, plonge sous une plaque continentale : fosse, séismes, volcans. Exemple : les Andes.', 'صفيحة محيطية أكثف تنغرز تحت صفيحة قارية: حفرة محيطية وزلازل وبراكين. مثال: الأنديز.'],
+    ['Chaîne de collision', 'سلسلة الاصطدام', 'Quand l’océan a disparu, deux continents se heurtent : plis, failles, sédiments marins en altitude. Exemple : l’Himalaya.', 'بعد اختفاء المحيط تصطدم قارتان: طيات وصدوع ورواسب بحرية في الأعالي. مثال: الهيمالايا.'],
+    ['Un point commun', 'قاسم مشترك', 'Dans les deux cas les plaques se rapprochent : c’est une convergence.', 'في الحالتين تتقارب الصفائح.'],
+  ],
+  lab: { tab: ['Deux rencontres', 'لقاءان'], sim: 'ranges', intro: ['Choisis les deux plaques et fais-les avancer.', 'اختر الصفيحتين وحركهما.'],
+    missions: [['andes', 'Construis une chaîne de subduction.', 'ابن سلسلة طمر.'], ['hima', 'Construis une chaîne de collision.', 'ابن سلسلة اصطدام.']] },
+  words: [['chaîne de montagnes', 'سلسلة جبلية', 'Ensemble de montagnes alignées.'], ['subduction', 'الطمر', 'Plongée d’une plaque océanique.'], ['collision', 'اصطدام', 'Choc de deux continents.'], ['fosse océanique', 'حفرة محيطية', 'Creux profond au bord de la plongée.'], ['convergence', 'تقارب', 'Rapprochement de plaques.'], ['plaque océanique', 'صفيحة محيطية', 'Plaque sous un océan, plus dense.'], ['plaque continentale', 'صفيحة قارية', 'Plaque qui porte un continent.'], ['sédiments marins', 'رواسب بحرية', 'Dépôts formés au fond de la mer.']],
+  quiz: [
+    ['Les Andes sont une chaîne de :', 'الأنديز سلسلة:', [['collision', 'اصطدام'], ['distension', 'تمدد'], ['subduction', 'طمر']], 2, 'Une plaque océanique plonge sous l’Amérique du Sud.', 'صفيحة محيطية تنغرز تحت أمريكا الجنوبية.'],
+    ['La plaque qui plonge est l’océanique car elle est :', 'تنغرز المحيطية لأنها:', [['plus dense', 'أكثف'], ['plus chaude en surface', 'أسخن على السطح'], ['plus petite', 'أصغر']], 0, 'La plus dense passe dessous.', 'الأكثف تمر تحت الأخرى.'],
+    ['Des sédiments marins en haute altitude indiquent :', 'وجود رواسب بحرية في الأعالي يدل على:', [['une inondation récente', 'فيضان حديث'], ['un ancien océan refermé', 'محيط قديم انغلق'], ['un volcan', 'بركان']], 1, 'Ils ont été déposés en mer puis soulevés.', 'ترسبت في البحر ثم رُفعت.'],
+    ['Une collision met face à face :', 'الاصطدام يواجه بين:', [['deux océans', 'محيطين'], ['un océan et un volcan', 'محيط وبركان'], ['deux continents', 'قارتين']], 2, 'Trop légers pour plonger, ils se heurtent.', 'خفيفتان على الانغراز فتصطدمان.'],
+    ['Une fosse océanique se trouve :', 'توجد الحفرة المحيطية:', [['là où une plaque plonge', 'حيث تنغرز صفيحة'], ['au sommet des montagnes', 'في قمم الجبال'], ['au milieu d’un continent', 'وسط قارة']], 0, 'Elle marque le début de la subduction.', 'تحدد بداية الطمر.'],
+  ],
+  memo: { formula: 'subduction : volcans · collision : plis et failles', points: [['Subduction : océan sous continent, fosse, séismes, volcans (Andes).', 'الطمر: حفرة وزلازل وبراكين.'], ['Collision : continent contre continent, sédiments marins en altitude (Himalaya).', 'الاصطدام: رواسب بحرية في الأعالي.'], ['Les deux viennent d’une convergence.', 'كلاهما ناتج عن تقارب.']] },
+});
+})();

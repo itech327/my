@@ -19,6 +19,8 @@ const ctxOf = root => { const c = root.querySelector('canvas').getContext('2d');
 const text = (c, s, x, y, col = '#fff', al = 'left', size = 12) => { c.fillStyle = col; c.font = `600 ${size}px "IBM Plex Sans",sans-serif`; c.textAlign = al; c.fillText(s, x, y); };
 const dot = (c, x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, Math.max(0, r), 0, 7); c.fill(); };
 
+PC.ah = { card, range, btn, cv, ctxOf, text, dot };
+
 /* séisme: waves leave the focus at 6 km/s; the drawing is compressed 5 times in time */
 const intensity = d => Math.max(1, Math.round(9 - 2 * Math.log(1 + d / 15) / Math.LN2));
 const effect = i => i >= 8 ? 'destructions' : i >= 6 ? 'dégâts' : i >= 4 ? 'ressenti' : 'faible';

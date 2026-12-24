@@ -7,6 +7,8 @@ const stars = [[20, 24], [58, 50], [96, 18], [142, 38], [214, 16], [252, 44], [3
 const svg = (label, body) => `<svg class="scn" viewBox="0 0 360 220" role="img" aria-label="${label}">${body}</svg>`;
 const arrow = (d, c = '#FFD166') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
 
+PC.sc = { sky, stars, svg, arrow };
+
 /* tectonique: the High Atlas and a sea shell held high in its rock */
 const band = (d, c) => `<path d="${d}" fill="${c}"/>`;
 ART.tectonique = {
