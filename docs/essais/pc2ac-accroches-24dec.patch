@@ -1,7 +1,29 @@
+diff --git a/site/assets/app.js b/site/assets/app.js
+index 0770e484..9cf551e0 100644
+--- a/site/assets/app.js
++++ b/site/assets/app.js
+@@ -214,7 +214,7 @@ function hook(l, el, finish) {
+   const h = l.hook;
+   el.innerHTML = `${h.svg ? `<figure class="scene" id="scene">${h.svg}<figcaption id="scap"></figcaption></figure>` : ''}
+     <h2 class="htitle">${esc(h.title.fr)}${h.title.ar ? ` <span class="ar">· ${ar(h.title)}</span>` : ''}</h2>
+-    ${PC.VOIX && PC.VOIX[l.id] ? `<div class="voix"><button type="button" id="vbtn" aria-label="Écouter le défi">▶ <span class="ar">سمع التحدي</span></button><p class="ar" lang="ar">${PC.VOIX[l.id]}</p><audio id="vaud" preload="none" src="voix/${l.id}.mp3"></audio></div>` : ''}
++    ${PC.VOIX && PC.VOIX[l.id] ? `<div class="voix"><button type="button" id="vbtn" aria-label="Écouter le défi">▶ <span class="ar">سمع التحدي</span></button><p class="ar" lang="ar">${PC.VOIX[l.id]}</p><audio id="vaud" preload="none" src="voix/${l.id}.mp3?v=20261224a"></audio></div>` : ''}
+     ${h.tease ? `<p class="tease">${esc(h.tease.fr)}</p>${h.tease.ar ? `<p class="ar tease-ar">${ar(h.tease)}</p>` : ''}` : ''}
+     <div class="ctx">${both(h.text)}</div>
+     <div class="bet"><span>Ton estimation</span> <span class="ar">· تقديرك</span></div>
 diff --git a/site/index.html b/site/index.html
-index be9fa15a..ed366f65 100644
+index be9fa15a..7ab6460d 100644
 --- a/site/index.html
 +++ b/site/index.html
+@@ -34,7 +34,7 @@
+ <div class="toast" id="toast" role="status" aria-live="polite"></div>
+ 
+ <script src="assets/fikra-spec.js?v=20261220d"></script>
+-<script src="assets/app.js?v=20261223v"></script>
++<script src="assets/app.js?v=20261224a"></script>
+ <script src="sims/sims.js?v=20261220d"></script>
+ <script src="lessons/specs.js?v=20261220d"></script>
+ <script src="lessons/s1.js?v=20261220d"></script>
 @@ -42,7 +42,7 @@
  <script src="lessons/art.js?v=20261220d"></script>
  <script src="lessons/art-s1.js?v=20261220d"></script>
@@ -12,7 +34,7 @@ index be9fa15a..ed366f65 100644
  </body>
  </html>
 diff --git a/site/lessons/hooks.js b/site/lessons/hooks.js
-index 7801c93f..c417d8bd 100644
+index 7801c93f..ce8f6069 100644
 --- a/site/lessons/hooks.js
 +++ b/site/lessons/hooks.js
 @@ -4,7 +4,7 @@ const PC = window.PC2AC;
@@ -40,7 +62,7 @@ index 7801c93f..c417d8bd 100644
      q: { fr: 'Alors, un ballon qu’on regonfle devient-il plus lourd ?', ar: 'إذن، هل تصبح الكرة أثقل عندما ننفخها؟' } },
    molecules: { tease: { fr: 'Une cuillère de sucre contient environ 7 000 milliards de milliards de molécules.', ar: 'ملعقة سكر واحدة تحتوي على حوالي 7000 مليار مليار جزيء.' } },
    combustions: { tease: { fr: 'Une flamme jaune sous ta théière peut produire un gaz mortel, sans odeur et sans couleur.', ar: 'لهب أصفر تحت برّادك قد ينتج غازاً قاتلاً، بلا رائحة ولا لون.' },
-@@ -35,11 +35,40 @@ PC.HOOKS = {
+@@ -35,11 +35,41 @@ PC.HOOKS = {
      q: { fr: 'Qu’est-ce qui change, ces jours-là ?', ar: 'ما الذي يتغير في تلك الأيام؟' } },
    sources: { tease: { fr: 'La Lune éclaire toute la médina. Pourtant, elle ne produit pas la moindre lumière.', ar: 'القمر يضيء المدينة العتيقة كلها. ومع ذلك فهو لا ينتج أي ضوء.' } },
    couleurs: { tease: { fr: 'Le même caftan est vert dehors et noir dans la boutique. Le tissu, lui, n’a pas changé.', ar: 'نفس القفطان أخضر في الخارج وأسود في المتجر. والقماش لم يتغير.' },
@@ -52,7 +74,7 @@ index 7801c93f..c417d8bd 100644
 -  alternatif: { tease: { fr: 'Le courant de ta prise change de sens 100 fois par seconde. Et ta lampe ne clignote pas… à tes yeux.', ar: 'تيار مأخذك يغير منحاه 100 مرة في الثانية. ومصباحك لا يرمش… في عينيك.' } },
 +  lentilles: { tease: { fr: 'Une simple goutte d’eau peut te montrer sur ton écran ce que tes yeux ne voient pas.', ar: 'قطرة ماء بسيطة يمكن أن تريك على شاشتك ما لا تراه عيناك.' },
 +    q: { fr: 'Pourquoi les points de l’écran paraissent-ils plus gros sous la goutte ?', ar: 'لماذا تبدو نقط الشاشة أكبر تحت القطرة؟' } },
-+  alternatif: { tease: { fr: 'Le courant de ta prise s’arrête 100 fois par seconde. Et tu ne l’as jamais vu.', ar: 'تيار مأخذك يتوقف 100 مرة في الثانية. ولم تره قط.' },
++  alternatif: { tease: { fr: 'Le courant de ta prise s’annule 100 fois par seconde. Et tu ne l’as jamais vu.', ar: 'تيار مأخذك ينعدم 100 مرة في الثانية. ولم تره قط.' },
 +    q: { fr: 'La prise porte « ~ » et « 50 Hz ». La pile, non. Quelle différence ?', ar: 'على المأخذ «~» و«50 Hz»، وليسا على العمود. ما الفرق؟' } },
    installation: { tease: { fr: 'Les deux trous de ta prise se ressemblent. Pourtant, un seul des deux peut t’électrocuter.', ar: 'ثقبا مأخذك متشابهان. ومع ذلك، واحد منهما فقط يمكن أن يصعقك.' } },
  };
@@ -61,13 +83,14 @@ index 7801c93f..c417d8bd 100644
 +const O = (fr, ar, ok) => ok ? { fr, ar, ok: true } : { fr, ar };
 +const NEW = {
 +  air: [O('La couche d’air où l’on vit est plus froide en haut.', 'طبقة الهواء التي نعيش فيها أبرد في الأعلى.', 1), O('Au sommet, on est en fait plus loin du Soleil.', 'في القمة نكون في الحقيقة أبعد عن الشمس.'), O('Au sommet, il n’y a plus d’air du tout.', 'في القمة لا يوجد هواء إطلاقاً.')],
++  'proprietes-air': [O('Oui, il devient un peu plus lourd.', 'نعم، يصبح أثقل قليلاً.', 1), O('Non, sa masse ne change pas du tout.', 'لا، كتلتها لا تتغير إطلاقاً.'), O('Non, il devient un peu plus léger.', 'لا، تصبح أخف قليلاً.')],
 +  molecules: [O('Jusqu’à une toute petite particule qui est encore du sucre.', 'إلى دقيقة صغيرة جداً ما زالت سكراً.', 1), O('À l’infini : on peut toujours couper le sucre en deux.', 'إلى ما لا نهاية: يمكن دائماً قسم السكر إلى نصفين.'), O('Jusqu’à un moment où le sucre disparaît complètement.', 'إلى أن يختفي السكر تماماً.')],
-+  matieres: [O('Non, car ce plastique a été fabriqué à l’usine.', 'لا، لأن هذا البلاستيك صُنع في المصنع.', 1), O('Oui, car le pétrole qui le compose est naturel.', 'نعم، لأن البترول الذي يتكون منه طبيعي.'), O('Oui, car il vient du sous-sol, comme les roches.', 'نعم، لأنه يأتي من باطن الأرض مثل الصخور.')],
++  matieres: [O('Non, car on l’obtient par des réactions chimiques.', 'لا، لأننا نحصل عليه بتفاعلات كيميائية.', 1), O('Oui, car le pétrole qui le compose est naturel.', 'نعم، لأن البترول الذي يتكون منه طبيعي.'), O('Oui, car il vient du sous-sol, comme les roches.', 'نعم، لأنه يأتي من باطن الأرض مثل الصخور.')],
 +  pollution: [O('Les jours sans vent.', 'الأيام التي لا ريح فيها.', 1), O('Les jours de grand vent.', 'أيام الرياح القوية.'), O('Les jours de pluie.', 'أيام المطر.')],
 +  couleurs: [O('Cette lumière ne contient pas le vert que le tissu renvoie.', 'هذا الضوء لا يحتوي على الأخضر الذي ينشره الثوب.', 1), O('Le rouge se mélange au vert du tissu et fabrique du noir.', 'يختلط الأحمر بأخضر الثوب فيعطي الأسود.'), O('Cette lumière rouge est trop faible pour que l’œil voie.', 'هذا الضوء الأحمر أضعف من أن ترى به العين.')],
 +  lentilles: [O('La goutte bombée dévie la lumière.', 'القطرة المحدبة تحرف الضوء.', 1), O('La chaleur de l’écran agrandit les points.', 'حرارة الشاشة تكبّر النقط.'), O('L’eau ajoute sa propre lumière.', 'الماء يضيف ضوءه الخاص.')],
 +  alternatif: [O('La tension de la prise change de sens sans arrêt.', 'توتر المأخذ يغير منحاه باستمرار.', 1), O('La prise donne la même chose que la pile, en plus fort.', 'المأخذ يعطي ما يعطيه العمود، لكن بقوة أكبر.'), O('La tension de la pile change de sens sans arrêt.', 'توتر العمود يغير منحاه باستمرار.')],
-+  installation: [O('Un des deux fils est à haute tension, pas l’autre.', 'أحد السلكين تحت توتر مرتفع، والآخر لا.', 1), O('L’un des deux trous est simplement en panne.', 'أحد الثقبين معطل ببساطة.'), O('Le courant ne sort que si une lampe est branchée.', 'لا يخرج التيار إلا إذا وُصل مصباح.')]
++  installation: [O('L’un des deux fils est à une tension dangereuse, pas l’autre.', 'أحد السلكين تحت توتر خطير، والآخر لا.', 1), O('L’un des deux trous est simplement en panne.', 'أحد الثقبين معطل ببساطة.'), O('Le courant ne sort que si une lampe est branchée.', 'لا يخرج التيار إلا إذا وُصل مصباح.')]
 +};
 +/* put the right answer at a chosen place (it was in the middle most of the time) */
 +const move = (arr, from, to) => { const a = arr.slice(); a.splice(to, 0, a.splice(from, 1)[0]); return a; };
