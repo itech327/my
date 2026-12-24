@@ -214,7 +214,7 @@ function hook(l, el, finish) {
   const h = l.hook;
   el.innerHTML = `${h.svg ? `<figure class="scene" id="scene">${h.svg}<figcaption id="scap"></figcaption></figure>` : ''}
     <h2 class="htitle">${esc(h.title.fr)}${h.title.ar ? ` <span class="ar">· ${ar(h.title)}</span>` : ''}</h2>
-    ${PC.VOIX && PC.VOIX[l.id] ? `<div class="voix"><button type="button" id="vbtn" aria-label="Écouter le défi">▶ <span class="ar">سمع التحدي</span></button><p class="ar" lang="ar">${PC.VOIX[l.id]}</p><audio id="vaud" preload="none" src="voix/${l.id}.mp3"></audio></div>` : ''}
+    ${PC.VOIX && PC.VOIX[l.id] ? `<div class="voix"><button type="button" id="vbtn" aria-label="Écouter le défi">▶ <span class="ar">سمع التحدي</span></button><p class="ar" lang="ar">${PC.VOIX[l.id]}</p><audio id="vaud" preload="none" src="voix/${l.id}.mp3?v=20261224a"></audio></div>` : ''}
     ${h.tease ? `<p class="tease">${esc(h.tease.fr)}</p>${h.tease.ar ? `<p class="ar tease-ar">${ar(h.tease)}</p>` : ''}` : ''}
     <div class="ctx">${both(h.text)}</div>
     <div class="bet"><span>Ton estimation</span> <span class="ar">· تقديرك</span></div>
