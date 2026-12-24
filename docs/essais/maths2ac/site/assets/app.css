@@ -35,6 +35,23 @@ main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
 .back{color:var(--soft);text-decoration:none}
 .big{font:700 26px Reem,Readex,sans-serif;text-align:center;margin:8px 0}
 button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.mach{display:block;width:100%;max-width:420px;margin:10px auto;direction:ltr}
+.mach .belt{stroke:var(--line);stroke-width:8;stroke-dasharray:14 6;fill:none}
+.mach .body{fill:var(--card);stroke:var(--acc);stroke-width:3}
+.mach .screen{fill:var(--bg);stroke:var(--line)}
+.mach text{fill:var(--ink);text-anchor:middle;font:600 13px Readex,sans-serif}
+.mach .face{font-size:22px}
+.mach .gear{stroke:var(--soft);stroke-width:4;fill:none;transform-box:fill-box;transform-origin:center}
+.mach.on .gear{animation:spin .75s linear infinite}
+.mach.on .belt{animation:belt .5s linear infinite}
+.mach.ok .body,.mach.ok .screen{stroke:var(--good)}
+.mach.no .body,.mach.no .screen{stroke:var(--bad)}
+.mach.no .body{animation:shake .35s ease-in-out}
+.mach .in,.mach .out{animation:slide .3s ease-out}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes belt{to{stroke-dashoffset:-20}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes slide{from{opacity:0;transform:translateX(-14px)}}
 .opts{display:grid;gap:8px;margin-top:10px}
 .opts button{text-align:left}
 .opts button .ar{display:block}

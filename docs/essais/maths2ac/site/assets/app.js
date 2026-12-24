@@ -113,9 +113,9 @@ function tuiles(el) {
     ['g3', 'Fais un carré dont l’aire contient 6x.', 'كوّن مربعاً في مساحته [[6x]].', (a, b) => a === 3 && b === 3],
   ];
   el.innerHTML = `<h2>Un rectangle, deux écritures</h2><p class="ar">مستطيل واحد وكتابتان</p>
-    <form id="try" class="panel"><p><b>Avant les tuiles, tente ta chance.</b> Se tromper ici ne coûte rien.</p><p class="ar">قبل القطع، جرّب حظك. الخطأ هنا لا يُحسب عليك.</p>
+    <form id="try" class="panel"><p><b>Avant les tuiles, donne ton estimation.</b> Se tromper ici ne coûte rien.</p><p class="ar">قبل القطع، اكتب تقديرك. الخطأ هنا لا يُحسب عليك.</p>
       <div class="eq">(x + 3)(x + 2)</div>
-      <div class="ans"><span>= x² +</span><span class="num"><input inputmode="numeric" aria-label="Coefficient de x"></span><span>x +</span><span class="num"><input inputmode="numeric" aria-label="Nombre seul"></span><button class="primary" type="submit">Je tente</button></div></form>
+      <div class="ans"><span>= x² +</span><span class="num"><input inputmode="numeric" aria-label="Coefficient de x"></span><span>x +</span><span class="num"><input inputmode="numeric" aria-label="Nombre seul"></span><button class="primary" type="submit">Valider</button></div></form>
     <div id="lab" hidden><p id="mine" aria-live="polite"></p>
     <div id="fig"></div>
     <label class="sl">a <input type="range" id="a" min="0" max="6" value="0"><b id="va"></b></label>
@@ -129,7 +129,7 @@ function tuiles(el) {
     const v = $$('#try input', el).map(i => /^\d+$/.test(i.value.trim()) ? +i.value : NaN);
     if (v.some(Number.isNaN)) { toast('Écris un nombre dans chaque case (0 est permis)'); return; }
     guess = v; $('#try', el).hidden = true; $('#lab', el).hidden = false;
-    $('#mine', el).innerHTML = `Ta tentative : <bdi dir="ltr">x² + ${v[0]}x + ${v[1]}</bdi>. Les tuiles vont trancher.<span class="ar" style="display:block">القطع ستحكم على محاولتك.</span>`;
+    $('#mine', el).innerHTML = `Ton estimation : <bdi dir="ltr">x² + ${v[0]}x + ${v[1]}</bdi>. Les tuiles vont trancher.<span class="ar" style="display:block">القطع ستحكم على تقديرك.</span>`;
   };
   const got = new Set();
   const draw = () => {
@@ -149,8 +149,11 @@ function tuiles(el) {
     $('#e2', el).textContent = `x = ${x} : ${x + a} × ${x + b} = ${(x + a) * (x + b)}`;
     goals.forEach(g => { if (!got.has(g[0]) && g[3](a, b)) { got.add(g[0]); $(`[data-m=${g[0]}]`, el).classList.add('ok'); toast('Mission réussie'); } });
     if (guess && got.has('g1')) {
-      const y = 100 + 10 * guess[0] + guess[1];
-      $('#mine', el).innerHTML = `<b>Ta tentative avec x = 10 donne ${y}. Le rectangle 13 × 12 vaut 156.</b><span class="ar" style="display:block">${y === 156 ? 'محاولتك تعطي نفس المساحة.' : 'محاولتك لا تعطي نفس المساحة: ابحث في القطع عمّا ينقص.'}</span>`;
+      const right = guess[0] === 5 && guess[1] === 6;
+      const t = [10, 2, 1].find(n => n * n + guess[0] * n + guess[1] !== (n + 3) * (n + 2));
+      $('#mine', el).innerHTML = right
+        ? '<b>Ton estimation était juste : x² + 5x + 6. Les tuiles montrent pourquoi.</b><span class="ar" style="display:block">تقديرك صحيح، والقطع تبيّن لماذا.</span>'
+        : `<b>Avec x = ${t}, ton estimation donne ${t * t + guess[0] * t + guess[1]}, mais le rectangle (x + 3)(x + 2) a alors une aire de ${(t + 3) * (t + 2)}.</b><span class="ar" style="display:block">تقديرك لا يعطي نفس المساحة: ابحث في القطع عمّا ينقص.</span>`;
     }
     if (got.size === goals.length) { finish(1); }
   };
@@ -205,23 +208,41 @@ const RULES = [
 function machine(el) {
   const pick = [null, null, null];
   el.innerHTML = `<h2>Apprends à la machine</h2><p class="ar">أنت الأستاذ الآن</p>
+    <div class="voix"><button type="button" id="mbtn">▶ <span class="ar keep">سمع التحدي</span></button><p class="ar keep" lang="ar">هاد الآلة ما كتعرف والو. غادي تدير بالضبط اللي علمتيها، حتى إلا كان غلط. واش تقدر تخليها تنجح؟</p><audio id="maud" preload="none" src="voix/machine.mp3?v=1"></audio></div>
+    <svg class="mach" viewBox="0 0 320 130" role="img" aria-label="La machine" direction="ltr">
+      <path class="belt" d="M0 98H320"/><rect class="body" x="100" y="20" width="120" height="92" rx="10"/><rect class="screen" x="114" y="32" width="92" height="34" rx="4"/>
+      <text class="face" x="160" y="55">?</text><g class="gear"><circle cx="160" cy="89" r="12"/><path d="M160 72v8M160 98v8M143 89h8M169 89h8M148 77l6 6M166 95l6 6M172 77l-6 6M154 95l-6 6"/></g>
+      <text class="io in" x="48" y="90"></text><text class="io out" x="272" y="90"></text></svg>
     <p>La machine ne sait rien. Elle applique exactement ce que tu lui apprends, même si c’est faux.</p><p class="ar">الآلة لا تعرف شيئاً، وتطبق ما تعلّمه لها حرفياً ولو كان خطأ.</p>
     ${RULES.map((r, i) => `<div class="panel"><p><b>${r.sample}</b></p><p class="ar">${r.ar}</p><div class="row" role="group" aria-label="Règle ${i + 1}">${r.opts.map((o, j) => `<button type="button" data-r="${i}" data-o="${j}" aria-pressed="false"><bdi dir="ltr">${o}</bdi></button>`).join('')}</div></div>`).join('')}
     <div class="row"><button class="primary" type="button" id="exam" disabled>Faire passer l’examen · امتحنها</button></div><div id="res" aria-live="polite"></div>`;
+  $('#mbtn', el).onclick = () => { const s = $('#maud', el); s.currentTime = 0; s.play().catch(() => toast('Audio indisponible')); };
+  const svg = $('.mach', el), say = (c, t) => { $(c, svg).textContent = t; };
+  let run = 0;
+  const stop = () => { run++; svg.classList.remove('on', 'ok', 'no'); say('.in', ''); say('.out', ''); say('.face', '?'); };
   $$('[data-r]', el).forEach(b => b.onclick = () => {
+    stop();
     pick[+b.dataset.r] = +b.dataset.o;
     $$(`[data-r="${b.dataset.r}"]`, el).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     $('#exam', el).disabled = pick.includes(null); $('#res', el).innerHTML = '';
   });
-  $('#exam', el).onclick = () => {
+  $('#exam', el).onclick = async () => {
+    stop(); const me = run;
+    const wait = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 750;
+    const pause = () => new Promise(r => setTimeout(r, wait));
+    $('#res', el).innerHTML = ''; svg.scrollIntoView({ block: 'center', behavior: 'smooth' });
     let good = 0;
-    const rows = RULES.map((r, i) => {
+    for (const [i, r] of RULES.entries()) {
       const [txt, f] = r.exam.by[pick[i]], A = r.exam.real(2), B = f(2), ok = A === B; if (ok) good++;
-      return `<div class="why ${ok ? '' : 'no'}"><div class="eq">${r.exam.q} → ${txt}</div><p>Contrôle avec x = 2 : la question vaut <b>${A}</b>, la réponse de la machine vaut <b>${B}</b> ${ok ? '✓' : '✗'}</p></div>`;
-    }).join('');
-    $('#res', el).innerHTML = rows + `<p class="big">${good} / 3</p>` + (good === 3
+      svg.classList.remove('ok', 'no'); svg.classList.add('on'); say('.in', r.exam.q); say('.out', ''); say('.face', '…');
+      await pause(); if (me !== run || !svg.isConnected) return;
+      svg.classList.remove('on'); svg.classList.add(ok ? 'ok' : 'no'); say('.out', txt); say('.face', ok ? '✓' : '✗');
+      $('#res', el).insertAdjacentHTML('beforeend', `<div class="why ${ok ? '' : 'no'}"><div class="eq">${r.exam.q} → ${txt}</div><p>Contrôle avec x = 2 : la question vaut <b>${A}</b>, la réponse de la machine vaut <b>${B}</b> ${ok ? '✓' : '✗'}</p></div>`);
+      await pause(); if (me !== run || !svg.isConnected) return;
+    }
+    $('#res', el).insertAdjacentHTML('beforeend', `<p class="big">${good} / 3</p>` + (good === 3
       ? '<p><b>La machine a réussi : tes règles sont bonnes.</b></p><p class="ar">نجحت الآلة، إذن قواعدك صحيحة.</p>'
-      : '<p>Change la règle qui a échoué, puis repasse l’examen.</p><p class="ar">غيّر القاعدة التي فشلت ثم أعد الامتحان.</p>');
+      : '<p>Change la règle qui a échoué, puis repasse l’examen.</p><p class="ar">غيّر القاعدة التي فشلت ثم أعد الامتحان.</p>'));
     if (good === 3) finish(3);
     $('#res', el).scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   };

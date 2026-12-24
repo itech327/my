@@ -31,10 +31,10 @@ with sync_playwright() as p:
     print('first option y', g.locator('[data-o="0"]').bounding_box()['y']); g.click('[data-o="0"]')
     for i in range(3): g.click('#nx')
     shot('1b'); g.click('#nx'); g.click('#nx'); shot('1c'); over()
-    g.goto(base+'#/2'); shot('2a'); g.locator('#try input').nth(0).fill('0'); g.locator('#try input').nth(1).fill('6'); g.click('#try [type=submit]')
+    g.goto(base+'#/2'); shot('2a'); g.click('#try [type=submit]'); assert g.locator('#lab').is_hidden(); g.locator('#try input').nth(0).fill('0'); g.locator('#try input').nth(1).fill('6'); g.click('#try [type=submit]')
     def st(i,v): g.eval_on_selector(i,f'(e)=>{{e.value={v};e.dispatchEvent(new Event("input"))}}')
     st('#a',3); st('#b',2); shot('2'); over()
-    st('#a',4); st('#b',3); st('#a',3); st('#b',3); assert 'donne 106' in g.locator('#mine').inner_text(); print('missions',g.locator('.missions li.ok').count(), g.locator('#next').is_visible())
+    st('#a',4); st('#b',3); st('#a',3); st('#b',3); assert 'donne 106' in g.locator('#mine').inner_text(); g.locator('#mine').scroll_into_view_if_needed(); shot('2b'); print('missions',g.locator('.missions li.ok').count(), g.locator('#next').is_visible())
     g.goto(base+'#/3')
     for i in range(3): g.click('#more')
     for bad in (1,2,1):
@@ -44,9 +44,9 @@ with sync_playwright() as p:
     print('detective done',g.locator('#next').is_visible()); over()
     g.goto(base+'#/4')
     for i,j in enumerate((0,1,0)): g.click(f'[data-r="{i}"][data-o="{j}"]')
-    g.click('#exam'); assert '0 / 3' in g.locator('#res').inner_text() and not g.locator('#next').is_visible(); shot('4a')
+    g.click('#exam'); g.wait_for_selector('#res .big'); assert '0 / 3' in g.locator('#res').inner_text() and not g.locator('#next').is_visible(); shot('4a')
     for i,j in enumerate((1,0,2)): g.click(f'[data-r="{i}"][data-o="{j}"]')
-    g.click('#exam'); print('machine done',g.locator('#next').is_visible()); shot('4b'); over()
+    g.click('#exam'); g.wait_for_selector('#res .big'); print('machine done',g.locator('#next').is_visible()); shot('4b'); over()
     g.goto(base+'#/5'); shot('4'); over()
     import re
     n=0
