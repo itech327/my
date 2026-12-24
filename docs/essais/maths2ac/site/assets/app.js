@@ -15,7 +15,7 @@ let S = { xp: 0, done: {}, m: [], ar: true };
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 let tt;
-function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2400); }
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 1600); }
 const paint = () => { $('#pts').textContent = S.xp + ' XP'; document.body.classList.toggle('noar', !S.ar); $('#arbtn').setAttribute('aria-pressed', String(S.ar)); };
 let pre = '';   // lesson prefix for saved progress
 function finish(n) {
@@ -252,7 +252,8 @@ function machine(el) {
     }
     $('#res', el).insertAdjacentHTML('beforeend', `<p class="big">${good} / 3</p>` + (good === 3
       ? '<p><b>La machine a réussi : tes règles sont bonnes.</b></p><p class="ar">نجحت الآلة، إذن قواعدك صحيحة.</p>'
-      : '<p>Change la règle qui a échoué, puis repasse l’examen.</p><p class="ar">غيّر القاعدة التي فشلت ثم أعد الامتحان.</p>'));
+      : '<p>Change la règle qui a échoué, puis repasse l’examen.</p><p class="ar">غيّر القاعدة التي فشلت ثم أعد الامتحان.</p>')
+      + '<p>Une seule valeur de x suffit pour prouver qu’une règle est fausse. Pour être sûr qu’elle est juste, on développe.</p><p class="ar">قيمة واحدة لـ <bdi dir="ltr">x</bdi> تكفي لإثبات أن القاعدة خاطئة. للتأكد من صحتها ننشر.</p>');
     if (good === 3) finish(3);
     $('#res', el).scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   };

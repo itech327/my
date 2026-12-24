@@ -50,7 +50,7 @@ function check(ex, v) {
     return { ok: false, soft: true, msg: 'Égalité juste, mais on peut sortir un facteur plus grand.', ar: 'المساواة صحيحة، لكن يمكن إخراج عامل أكبر.' };
   const t = ex.traps.find(([w]) => w.every((a, i) => a === v[i]));
   if (t) return { ok: false, msg: t[1], ar: t[2] };
-  return { ok: false, msg: 'Teste avec x = 1 : les deux écritures doivent donner le même nombre.', ar: 'جرّب [[x = 1]]: يجب أن تعطي الكتابتان نفس العدد.' };
+  return { ok: false, msg: 'Teste avec x = 3 : les deux écritures doivent donner le même nombre. Une seule valeur suffit pour montrer une erreur, mais pas pour prouver une égalité.', ar: 'جرّب [[x = 3]]: يجب أن تعطي الكتابتان نفس العدد. قيمة واحدة تكفي لإثبات الخطأ، لا لإثبات المساواة.' };
 }
 
 const api = { G, check, ORDER: ['signes', 'reduire', 'distribuer', 'reduire', 'double', 'distribuer', 'factoriser', 'double', 'signes', 'factoriser'], n };
