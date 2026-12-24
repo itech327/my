@@ -11,6 +11,8 @@ const both = (f, a, tag = 'p') => `<${tag}>${esc(f)}</${tag}><${tag} class="ar">
 const sg = v => v < 0 ? ` ${M} ${-v}` : ` + ${v}`;
 
 const KEY = 'maths2ac.v2';
+/* retour vers la leçon gratuite du site général */
+const cours = slug => `<p><a class="btn" href="https://maths.taalim.men/${slug}/">Le cours de base · الدرس</a></p>`;
 let S = { xp: 0, done: {}, m: [], ar: true };
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -39,14 +41,14 @@ function home() {
   <p>Une lettre, et tu peux deviner le résultat de quelqu’un d’autre.</p><p class="ar">بحرف واحد يمكنك أن تعرف نتيجة غيرك قبل أن يقولها.</p>
   <div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="${SESS.length}" aria-valuenow="${n}"><i style="width:${n / SESS.length * 100}%"></i></div>
   <ol class="path">${SESS.map((s, i) => `<li><a href="#/${i + 1}" class="${S.done[i] ? 'done' : ''}"><span class="k">${S.done[i] ? '✓' : i + 1}</span><span><span class="t">${s[0]}</span> · <bdi class="ar keep">${s[1]}</bdi><small>${s[2]}</small></span></a></li>`).join('')}</ol>
-  <p><a class="btn primary" href="#/eq">Leçon suivante : les équations · المعادلات</a></p>`;
+  <p><a class="btn primary" href="#/eq">Leçon suivante : les équations · المعادلات</a></p>${cours('2ac-calcul-litteral')}`;
 }
 function lessonHome(id) {
   const L = LS[id], n = L.sess.filter((_, i) => S.done[id + i]).length, [t, ta, l, la] = L.title;
   const nextLink = id === 'eq' ? '<p><a class="btn primary" href="#/pw">Leçon suivante : les puissances · القوى</a></p>' : '';
   $('#view').innerHTML = `<a class="back" href="${id === 'pw' ? '#/eq' : '#/'}">← Leçon précédente</a>${L.art[0]}<h1>${t}</h1><p class="ar keep">${ta}</p><p>${l}</p><p class="ar">${la}</p>
   <div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="${L.sess.length}" aria-valuenow="${n}"><i style="width:${n / L.sess.length * 100}%"></i></div>
-  <ol class="path">${L.sess.map((s, i) => `<li><a href="#/${id}/${i + 1}" class="${S.done[id + i] ? 'done' : ''}"><span class="k">${S.done[id + i] ? '✓' : i + 1}</span><span><span class="t">${s[0]}</span> · <bdi class="ar keep">${s[1]}</bdi><small>${s[2]}</small></span></a></li>`).join('')}</ol>${nextLink}`;
+  <ol class="path">${L.sess.map((s, i) => `<li><a href="#/${id}/${i + 1}" class="${S.done[id + i] ? 'done' : ''}"><span class="k">${S.done[id + i] ? '✓' : i + 1}</span><span><span class="t">${s[0]}</span> · <bdi class="ar keep">${s[1]}</bdi><small>${s[2]}</small></span></a></li>`).join('')}</ol>${nextLink}${cours(id === 'eq' ? '2ac-equations' : '2ac-puissances')}`;
 }
 
 /* ---- shared: a row of tiles ---- */

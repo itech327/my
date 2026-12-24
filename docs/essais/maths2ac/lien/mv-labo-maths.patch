@@ -1,0 +1,26 @@
+diff --git a/mouvement/core/mv.js b/mouvement/core/mv.js
+index d57f9ff3..b46ee429 100644
+--- a/mouvement/core/mv.js
++++ b/mouvement/core/mv.js
+@@ -595,11 +595,19 @@
+   // leçons 2AC : le labo du site 2AC (pc2ac, svt2ac), séance 2 de la leçon correspondante
+   var LABS = {
+     svt: { site: 'svt2ac', m: { '2ac-tectonique': 'tectonique', '2ac-seismes': 'seismes', '2ac-volcans': 'volcans', '2ac-roches-magmatiques': 'roches', '2ac-deformations': 'deformations', '2ac-chaines-montagnes': 'montagnes', '2ac-reproduction-animaux': 'animaux', '2ac-reproduction-plantes': 'plantes', '2ac-reproduction-homme': 'homme', '2ac-heredite': 'heredite' } },
+-    pc: { site: 'pc2ac', m: { '2ac-air': 'air', '2ac-molecules': 'molecules', '2ac-combustions': 'combustions', '2ac-lois-reaction': 'lois', '2ac-matieres': 'matieres', '2ac-pollution-air': 'pollution', '2ac-lumiere': 'sources', '2ac-couleurs': 'couleurs', '2ac-propagation': 'propagation', '2ac-lentilles': 'lentilles', '2ac-loupe-oeil': 'lentilles', '2ac-courant-alternatif': 'alternatif', '2ac-installation-domestique': 'installation' } }
++    pc: { site: 'pc2ac', m: { '2ac-air': 'air', '2ac-molecules': 'molecules', '2ac-combustions': 'combustions', '2ac-lois-reaction': 'lois', '2ac-matieres': 'matieres', '2ac-pollution-air': 'pollution', '2ac-lumiere': 'sources', '2ac-couleurs': 'couleurs', '2ac-propagation': 'propagation', '2ac-lentilles': 'lentilles', '2ac-loupe-oeil': 'lentilles', '2ac-courant-alternatif': 'alternatif', '2ac-installation-domestique': 'installation' } },
++    maths: { site: 'maths2ac', m: { '2ac-calcul-litteral': '', '2ac-equations': 'eq', '2ac-puissances': 'pw' } }
+   };
+   function labCard(id, box) {
+     var sub = (location.hostname.split('.')[0] || ''), L = LABS[sub], k = L && L.m[id];
+-    if (!k) return;
++    if (k === undefined || k === null) return;
++    if (sub === 'maths') {
++      H('div', 'card tache-bridge', '<div class="eyebrow">Le labo 2AC</div>' +
++        '<p>Va plus loin : une énigme à estimer, des manipulations, un détective et des exercices qui changent à chaque fois.</p>' +
++        '<div class="ar">' + ar('تعمّق أكثر: لغز تقدّر جوابه، وتجارب تحرّكها بيدك، ومحقّق، وتمارين تتغيّر كل مرة.') + '</div>' +
++        '<p class="tb" style="margin-top:10px"><a class="btn pri" href="https://' + L.site + '.taalim.men/#/' + k + '">Ouvrir le labo ▶</a></p>', box);
++      return;
++    }
+     var u = 'https://' + L.site + '.taalim.men/#/l/' + k;
+     H('div', 'card tache-bridge', '<div class="eyebrow">Le labo 2AC</div>' +
+       '<p>La même leçon en cinq séances courtes : une énigme, un labo que tu manipules, le lexique, un quiz, un mémo.</p>' +
