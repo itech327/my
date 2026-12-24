@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; https://static.cloudflareinsights.com https://challenges.cloudflare.com &#x27;sha256-9XvjkKY5YQdg8FVLkoM6xPX14R6e6NqYYmAul35a94k=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://relay.taalim.men https://cloudflareinsights.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; https://static.cloudflareinsights.com https://challenges.cloudflare.com &#x27;sha256-9XvjkKY5YQdg8FVLkoM6xPX14R6e6NqYYmAul35a94k=&#x27; &#x27;sha256-z0jAvvg9yPw/AxRQU7OOx7IJX43uCGyJzuaqo3LMFQ4=&#x27; &#x27;sha256-HJ1CdSjN+GzWFsJRmC5YQoOl5bUeYH8rINceCfN1iKI=&#x27; &#x27;sha256-a8596Owd7FwE65tcLXALouhTjDR9DsePnaJo1l9/ddE=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://relay.taalim.men https://cloudflareinsights.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com; media-src &#x27;self&#x27;">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Les aires · Les quadrilatères particuliers · Maths 1AC | المساحات</title><!--seo:tache--><meta name="description" content="مهمة صريحة في الرياضيات (1AC): المساحات، من درس «الرباعيات الخاصة». Tâche explicite de maths 1AC : les aires (Les quadrilatères particuliers). Gratuit, avec aide pas à pas."><link rel="canonical" href="https://taalim.men/taches/maths-1ac-quadrilateres-t3"><!--/seo:tache-->
 <link rel="stylesheet" href="../fonts/fonts.css">
@@ -808,6 +808,192 @@ if (/[?&]test\b/.test(location.search)) window.__tache = { S, TASK, problems, pa
 
 document.getElementById('foot').textContent = TASK.meta.footer;
 </script>
+<!--accroche-->
+<style>
+#hk{margin:8px 0 18px}
+#hk figure{margin:0;background:#fff;border:1px solid #ddd8ee;border-radius:14px;overflow:hidden;color:#1d1733}
+#hk .scn{display:block;width:100%;height:auto}
+#hk .l{fill:none;stroke:#1d1733;stroke-width:3;stroke-linecap:round}#hk .thin{stroke-width:2}
+#hk .wall path{stroke:#9b92dc;stroke-width:2;fill:none}
+#hk .ladder{stroke:#8a5a33;stroke-width:8;stroke-linecap:round;fill:none}#hk .rung{stroke:#8a5a33;stroke-width:4;fill:none}
+#hk .pot{fill:#e371cb;stroke:#1d1733;stroke-width:1.5}
+#hk text{font:700 15px system-ui,sans-serif;fill:#1d1733}
+#hk .c1{fill:#f7a8dc}#hk .c2{fill:#b9b2ee}#hk .c3{fill:#ffc766}
+#hk .q{font-size:26px;fill:#b8328f;animation:hk-q 1.4s ease-in-out infinite}
+#hk .swing{transform-origin:250px 122px;animation:hk-swing 2.6s ease-in-out infinite alternate}
+@keyframes hk-q{50%{opacity:.35}}@keyframes hk-swing{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+#hk .scn-rev{opacity:0}#hk .scn.rev .scn-rev{opacity:1;transition:opacity .3s}#hk .scn.rev .q{display:none}
+#hk .scn.rev .m1{animation:hk-in .5s .1s both}#hk .scn.rev .m2{animation:hk-in .5s .7s both}#hk .scn.rev .m3{animation:hk-in .5s 1.3s both}
+@keyframes hk-in{from{opacity:0;transform:translateY(-22px)}}
+#hk figcaption:not(:empty){display:block;padding:10px 12px 12px;border-top:1px solid #ddd8ee}
+#hk figcaption .ar,#hk .tease.ar{display:block;direction:rtl;text-align:right}
+#hk .tease{font-size:1.22rem;font-weight:700;line-height:1.4;margin:10px 0 0}
+#hk .bet{margin:12px 0 6px}
+#hk .opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+#hk .opt{min-height:52px;font:700 1.15rem inherit;border:2px solid #1d1733;border-radius:12px;background:#fff;color:#1d1733;cursor:pointer}
+#hk .opt[aria-pressed=true]{background:#1d1733;color:#fff}
+#hk .go{display:block;margin-top:10px;min-height:48px;line-height:48px;text-align:center;border-radius:12px;background:#b8328f;color:#fff;font-weight:700;text-decoration:none}
+#hk .go[hidden]{display:none}
+#hk .note{font-size:.8rem;margin:10px 0 0;opacity:.85}#hk .note a{color:inherit}
+#s-mots summary{min-height:48px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:700}
+#mtr{position:fixed;inset-inline-end:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#1d1733;color:#fff;font-weight:700;font-size:.9rem;pointer-events:none}
+#mtr svg{width:36px;height:20px}#mtr path{fill:none;stroke-width:6;stroke-linecap:round}#mtr .bg{stroke:#5b5480}#mtr .fg{stroke:#ffc766;transition:stroke-dasharray .5s}
+#mtr.full{background:#14603f}#mtr.pop{animation:hk-pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes hk-pop{40%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){#hk *,#mtr,#mtr *{animation:none!important;transition:none!important}}
+#mtr[hidden],#mtr.cache{display:none}
+.pas-on [data-pas][hidden]{display:none!important}
+#pasbar{position:fixed;left:0;right:0;bottom:0;z-index:61;display:flex;align-items:center;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+#pasbar button{min-height:44px;border:2px solid var(--blue);border-radius:12px;background:var(--card);color:var(--ink);font:700 15px Figtree,sans-serif;padding:0 14px;cursor:pointer}
+#pasbar .next{background:var(--blue);color:#fff;flex:1}
+#pasbar button:disabled{visibility:hidden}
+#pasbar span{font:700 13px Figtree,sans-serif;min-width:44px;text-align:center}
+#pasbar .all{border:0;background:none;font-size:12px;text-decoration:underline;padding:0 2px}
+.pas-on body,body.pas-on{padding-bottom:76px}
+@media print{#pasbar{display:none}.pas-on [data-pas][hidden]{display:revert!important}}
+.pas-on .lab-bar2{bottom:66px!important}
+.pas-on #mtr:not([hidden]){bottom:122px!important;top:auto!important}
+body.pas-on{padding-bottom:130px}
+#voix{display:block;width:100%;min-height:48px;margin:8px 0 0;border:0;border-radius:12px;background:#1d1733;color:#fff;font-weight:700;font-size:1.1rem;cursor:pointer;animation:vx 1.6s ease-in-out infinite}#voix.on{animation:none;background:#b8328f}@keyframes vx{50%{box-shadow:0 0 0 7px rgba(184,50,143,.3)}}@media(prefers-reduced-motion:reduce){#voix{animation:none}}#rep{margin:8px 0 0;padding:8px 12px;border-radius:12px;background:#fff;color:#1d1733;border-inline-start:5px solid #ffc766;font-weight:700;line-height:1.6}#rep.s{border-color:#b8328f}
+</style>
+<script>
+/* Prototype : accroche en tête d'une tâche explicite (méthode skills/lecon-accroche). Ajouté après le moteur, sans le modifier. */
+(() => {
+const served = /^https?:$/.test(location.protocol);
+// la fenêtre de session ne coupe plus le début : elle est proposée au premier exercice, avant toute réponse notée
+let hadSkip = false;
+try { hadSkip = sessionStorage.getItem('lab_skip') === '1'; sessionStorage.setItem('lab_skip', '1'); } catch (_) {}
+const $ = s => document.querySelector(s);
+const SVG = `<svg class="scn" viewBox="0 0 360 230" role="img" aria-label="Un carreau de zellige en losange : diagonales de 12 cm et 8 cm">
+<path class="c1" d="M180 30L300 115L180 200L60 115Z" opacity=".55"/><path class="l thin" d="M60 115H300M180 30V200"/><text x="240" y="108">12 cm</text><text x="186" y="170">8 cm</text><text class="q" x="320" y="60">?</text><g class="scn-rev"><text class="m1" x="70" y="45" text-anchor="middle">12 × 8 ÷ 2</text><text class="m3" x="70" y="70" text-anchor="middle">= 48 cm²</text></g>
+</svg>`;
+const box = document.createElement('section'); box.id = 'hk';
+box.innerHTML = `<figure>${SVG}<figcaption aria-live="polite"></figcaption></figure>
+<p class="tease">Quelle surface couvre ce carreau ?</p>
+<p class="tease ar" dir="rtl" lang="ar">ما المساحة التي تغطيها هذه الزليجة؟</p>
+<p class="bet"><b>Ton estimation</b> · <span lang="ar">تقديرك</span> : <bdi dir="ltr">l’aire est…</bdi></p>
+<div class="opts"><button type="button" class="opt">96 cm²</button><button type="button" class="opt">40 cm²</button><button type="button" class="opt">48 cm²</button></div>
+<a class="go" href="#s-prep" hidden>Je commence · <span lang="ar">أبدأ</span> ↓</a>
+<p class="note">Aucun nom demandé. Une visite anonyme (page, heure, pays) est signalée à l’enseignant. <a href="../confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></p>`;
+const head = $('#head'), brand = head.querySelector('.brand');
+brand.after(box);
+// le pari est enregistré ; la réponse n'apparaît qu'après 3 réponses justes du premier coup, ou à la fin de la série « Je vérifie »
+let bet = '', open = false, ended = false;
+const reveal = () => { open = true;
+  box.querySelector('.scn').classList.add('rev');
+  box.querySelector('figcaption').innerHTML = `Ton estimation : <bdi dir="ltr">${bet}</bdi>. Aire du losange : D × d ÷ 2 = 12 × 8 ÷ 2 = 48 cm².<span class="ar" dir="rtl" lang="ar">مساحة المعين: جداء القطرين على 2.</span>`;
+};
+box.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+  box.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === b));
+  bet = b.textContent;
+  if (open) return reveal();
+  if (ended) return announce();
+  box.querySelector('figcaption').innerHTML = 'Estimation notée. Fais la tâche : la réponse reviendra ici.<span class="ar" dir="rtl" lang="ar">سُجّل تقديرك. أنجز المهمة وسيظهر الجواب هنا.</span>';
+  box.querySelector('.go').hidden = false;
+}));
+// mots-clés : repliés
+const mots = $('#s-mots'), fl = mots.querySelector('.flips'), det = document.createElement('details');
+det.innerHTML = `<summary>Voir les ${fl.children.length} mots · <span lang="ar">الكلمات المفتاحية</span></summary>`;
+fl.before(det); det.appendChild(fl);
+// progression : un angle plat qui se remplit, une part par question réussie du premier coup
+const GOAL = 12, meter = document.createElement('div'); meter.id = 'mtr';
+meter.innerHTML = '<svg viewBox="0 0 44 24" aria-hidden="true"><path class="bg" d="M4 22A18 18 0 0 1 40 22"/><path class="fg" pathLength="100" d="M4 22A18 18 0 0 1 40 22"/></svg><span role="status"></span>';
+document.body.appendChild(meter);
+let row = 0;
+const good = () => Object.values(S.first).filter(Boolean).length;
+const paint = msg => { const deg = Math.min(180, Math.round(good() * 180 / GOAL));
+  meter.querySelector('.fg').style.strokeDasharray = `${deg / 1.8} 100`;
+  meter.querySelector('span').textContent = msg || `${Math.min(GOAL, good())} / ${GOAL}`; meter.classList.toggle('full', deg === 180); meter.hidden = !Object.keys(S.first).length; };
+const announce = () => { if (!bet || open) return;
+  reveal(); meter.hidden = false; paint('Voir la réponse à ton estimation ↑');
+  // en mode « une étape à la fois », le message ramène à la scène
+  meter.style.cursor = 'pointer'; meter.style.pointerEvents = 'auto'; meter.tabIndex = 0; meter.setAttribute('role', 'button');
+  meter.onclick = () => { location.hash = ''; setTimeout(() => box.scrollIntoView(), 60); };
+  meter.onkeydown = e => { if (e.key === 'Enter') meter.onclick(); };
+};
+// fin de tâche : la série « Je vérifie » est terminée, quel que soit le score
+const series = window.labSeries;
+window.labSeries = (...a) => { if (series) series(...a); ended = true; announce(); };
+const base = window.score;
+window.score = (id, ok, code, assisted) => { const first = !(id in S.first); base(id, ok, code, assisted);
+  if (!first) return; row = ok && !assisted ? row + 1 : 0;
+  paint(row >= 3 ? `${row} d’affilée · ${Math.min(GOAL, good())} / ${GOAL}` : '');
+  if (good() >= 3) announce();
+  meter.classList.remove('pop'); void meter.offsetWidth; if (ok && !assisted) meter.classList.add('pop'); };
+paint();
+// la barre de progression s'efface quand les choix de l'estimation sont à l'écran, pour ne pas les couvrir
+new IntersectionObserver(es => meter.classList.toggle('cache', es[es.length - 1].isIntersecting)).observe(box.querySelector('.opts'));
+// session : proposée quand l'élève arrive à « Je me prépare »
+if (served) {
+  const target = $('#s-prep'); let asked = hadSkip;
+  if (target) new IntersectionObserver((es, o) => { if (asked || !es[0].isIntersecting || !(window.Lab && Lab.openStart)) return;
+    asked = true; o.disconnect(); if (!(Lab.Session && Lab.Session.cur())) Lab.openStart(); }, { rootMargin: '0px 0px -40% 0px' }).observe(target);
+  addEventListener('load', () => setTimeout(() => { try { if (!hadSkip) sessionStorage.removeItem('lab_skip'); } catch (_) {} }, 1500));
+}
+})();
+</script>
+<script>
+/* Essai : la tâche une étape à la fois. L'étape suit le # de l'adresse (bouton retour du téléphone). Rien n'est verrouillé ni reconstruit. */
+(() => {
+const $ = s => document.querySelector(s);
+const head = $('#head'), secs = [...document.querySelectorAll('#main > [id^="s-"]')], foot = $('#foot');
+if (!secs.length) return;
+// sections longues : une règle, ou une question, par étape
+const SPLIT = { 's-retiens': ':scope > .mini', 's-verifie': ':scope > .q, :scope > .ex' };
+const steps = [{ el: head }], bar = document.createElement('div'); bar.id = 'pasbar';
+secs.forEach(el => { const parts = SPLIT[el.id] ? [...el.querySelectorAll(SPLIT[el.id])] : [];
+  if (parts.length < 2) steps.push({ el, hash: '#' + el.id });
+  else parts.forEach((part, k) => steps.push({ el, parts, k, hash: '#' + el.id + (k ? '.' + (k + 1) : '') })); });
+bar.innerHTML = '<button type="button" class="prev" aria-label="Retour · رجوع">←</button><span></span><button type="button" class="next">Suivant · <bdi lang="ar">التالي</bdi> →</button><button type="button" class="all">Tout</button>';
+document.body.appendChild(bar);
+[head, ...secs, foot].forEach(e => e && (e.dataset.pas = ''));
+steps.forEach(t => t.parts && [...t.el.children].forEach(c => c.dataset.pas = ''));
+let all = false, cur = 0;
+const index = () => Math.max(0, steps.findIndex(t => t.hash === location.hash));
+const go = i => { if (i === 0) { history.pushState(null, '', location.pathname + location.search); show(); } else location.hash = steps[i].hash; };
+function show() {
+  cur = index();
+  document.body.classList.toggle('pas-on', !all);
+  const now = steps[cur];
+  [head, ...secs].forEach(e => e.hidden = !all && e !== now.el);
+  // dans une section découpée : la partie courante, le titre, l'intro au début, le bilan à la fin
+  steps.forEach(t => { if (!t.parts || t.k) return; const on = !all && t.el === now.el, first = t.el.querySelector('h2');
+    [...t.el.children].forEach(c => { const i = t.parts.indexOf(c);
+      c.hidden = on && (i >= 0 ? i !== now.k : c.tagName === 'P' ? now.k > 0 : c.id === 'qres' ? now.k < t.parts.length - 1 : false); }); });
+  if (foot) foot.hidden = !all && cur !== steps.length - 1;
+  bar.querySelector('span').textContent = all ? '' : `${cur + 1} / ${steps.length}`;
+  bar.querySelector('.prev').disabled = all || cur === 0;
+  bar.querySelector('.next').disabled = all || cur === steps.length - 1;
+  bar.querySelector('.all').textContent = all ? 'Pas à pas · خطوة خطوة' : 'Tout';
+  if (!all) scrollTo(0, 0);
+}
+bar.querySelector('.prev').onclick = () => go(cur - 1);
+bar.querySelector('.next').onclick = () => go(cur + 1);
+bar.querySelector('.all').onclick = () => { all = !all; show(); };
+addEventListener('hashchange', show); addEventListener('popstate', show);
+show();
+})();
+</script>
+<!--/accroche-->
+<!--voix-->
+<script>
+addEventListener('DOMContentLoaded', () => { const VOIX = 'audio/maths-1ac-quadrilateres-t3.mp3', LIGNES = [[0, "سلمى", "زليجة على شكل معين، القطرين اتناش وتمنية سونتيم، شحال المساحة؟"]];
+/* Deux voix discutent la question, avec la réplique écrite. Rien ne joue sans un geste de l'élève. */
+(() => {
+const fig = document.querySelector('#hk figure'); if (!fig) return;
+const a = new Audio(VOIX), b = document.createElement('button'), c = document.createElement('p');
+b.type = 'button'; b.id = 'voix'; c.id = 'rep'; c.dir = 'rtl'; c.lang = 'ar'; c.hidden = true;
+const paint = on => { b.innerHTML = on ? '❚❚ <span lang="ar">وقّف</span>' : (LIGNES.length > 1 ? '▶ <span lang="ar">سمع النقاش</span>' : '▶ <span lang="ar">سمع التحدي</span>'); b.classList.toggle('on', on); };
+paint(false);
+b.onclick = () => a.paused ? a.play().catch(() => paint(false)) : a.pause();
+a.onplay = () => paint(true); a.onpause = a.onended = () => paint(false);
+a.ontimeupdate = () => { const l = [...LIGNES].reverse().find(x => a.currentTime >= x[0]); if (!l) return; c.hidden = false; c.innerHTML = '<b></b> '; c.firstChild.textContent = l[1] + ':'; c.append(l[2]); c.className = l[1] === 'سلمى' ? 's' : 'i'; };
+fig.after(b, c);
+addEventListener('hashchange', () => a.pause());
+})();
+});
+</script>
+<!--/voix-->
 <!--cfwa--><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "db549cb3bc67427fb5d07718f9c3ca52"}'></script><!--/cfwa-->
 </body>
 </html>
