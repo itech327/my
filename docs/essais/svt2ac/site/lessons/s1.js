@@ -1,14 +1,14 @@
 /* svt2ac · lessons. Pilot: tectonique; the others are listed as soon. */
 (() => {
 const PC = window.PC2AC;
-PC.VOIX = { tectonique: 'لقيتي قوقعة ديال البحر فقمة الأطلس. شكون اللي طلعها حتى لتما؟' };
+PC.VOIX = { tectonique: 'لقيتي قوقعة ديال البحر فوق جبال الأطلس. شكون اللي طلعها حتى لتما؟' };
 const b = (fr, ar) => ({ fr, ar });
 PC.lessons.push({
   id: 'tectonique', n: 1, sym: 'Pl', fam: 'env', sem: 1,
   title: b('La tectonique des plaques', 'تكتونية الصفائح'),
   hook: {
     title: b('La coquille du Haut Atlas', 'قوقعة الأطلس الكبير'),
-    tease: b('Une coquille d’animal marin, prise dans une roche à plus de 2 000 m d’altitude.', 'قوقعة حيوان بحري محبوسة في صخرة على ارتفاع يفوق 2000 m.'),
+    tease: b('Une coquille d’animal marin, prise dans une roche, haut dans la montagne.', 'قوقعة حيوان بحري محبوسة في صخرة، عالياً في الجبل.'),
     text: b('Dans le Haut Atlas, loin de toute plage, des roches contiennent des ammonites. Ces animaux vivaient dans la mer, il y a plus de 100 millions d’années.', 'في الأطلس الكبير، بعيداً عن أي شاطئ، توجد صخور تحتوي على الأمونيتات. كانت هذه الحيوانات تعيش في البحر منذ أكثر من 100 مليون سنة.'),
     q: b('Comment cette coquille est-elle arrivée si haut ?', 'كيف وصلت هذه القوقعة إلى هذا الارتفاع؟'),
     options: [
@@ -22,6 +22,7 @@ PC.lessons.push({
     { t: b('La dérive des continents', 'زحزحة القارات'), b: b('En 1912, Alfred Wegener propose que les continents se déplacent. Ses arguments : les côtes de l’Afrique et de l’Amérique du Sud s’emboîtent, on y trouve les mêmes fossiles et des roches qui se prolongent d’un continent à l’autre.', 'في 1912 اقترح ألفريد فيجنر أن القارات تتحرك. حججه: تطابق ساحلي إفريقيا وأمريكا الجنوبية، ووجود نفس المستحاثات، وامتداد الصخور من قارة إلى أخرى.') },
     { t: b('Les plaques', 'الصفائح'), b: b('La surface de la Terre (la lithosphère, environ 100 km d’épaisseur) est découpée en plaques rigides qui se déplacent sur une couche plus déformable, l’asthénosphère.', 'سطح الأرض (الغلاف الصخري، بسمك حوالي 100 km) مقسم إلى صفائح صلبة تتحرك فوق طبقة أكثر ليونة هي الأستينوسفير.') },
     { t: b('Trois sortes de limites', 'ثلاثة أنواع من الحدود'), b: b('Divergence : les plaques s’écartent, à la dorsale, et un plancher océanique neuf se forme. Convergence : elles se rapprochent ; une plaque océanique plonge sous l’autre (subduction) ou deux continents entrent en collision. Coulissage : elles glissent l’une contre l’autre.', 'التباعد: تبتعد الصفائح عند الذروة المحيطية ويتكون قاع محيطي جديد. التقارب: تنغرز صفيحة محيطية تحت أخرى (الطمر) أو تصطدم قارتان. الانزلاق: تنزلق الواحدة بمحاذاة الأخرى.') },
+    { t: b('De la Pangée à l’Atlantique', 'من البانجيا إلى الأطلسي'), b: b('Il y a environ 250 millions d’années, les continents formaient un seul bloc, la Pangée. Au fond de l’Atlantique, les basaltes sont de plus en plus vieux quand on s’éloigne de la dorsale : le plancher océanique se forme à la dorsale puis s’écarte.', 'منذ حوالي 250 مليون سنة كانت القارات كتلة واحدة هي البانجيا. في قاع الأطلسي يزداد عمر البازلت كلما ابتعدنا عن الذروة: يتكون القاع عند الذروة ثم يبتعد عنها.') },
   ],
   labs: [
     { tab: b('Recoller les continents', 'إلصاق القارات'), sim: 'drift',
@@ -52,7 +53,7 @@ PC.lessons.push({
     { q: b('Lequel est un argument de Wegener ?', 'أي من الآتي حجة من حجج فيجنر؟'), options: [b('La Lune attire les continents.', 'القمر يجذب القارات.'), b('Les mêmes fossiles des deux côtés de l’Atlantique.', 'نفس المستحاثات على ضفتي الأطلسي.'), b('Il pleut autant en Afrique qu’au Brésil.', 'تسقط نفس الأمطار في إفريقيا والبرازيل.')], ok: 1,
       why: b('Un reptile comme Mesosaurus ne pouvait pas traverser un océan : les deux continents étaient réunis.', 'زاحف مثل الميزوزور لا يستطيع عبور محيط: كانت القارتان ملتحمتين.') },
     { q: b('À la dorsale océanique, les plaques :', 'عند الذروة المحيطية، الصفائح:'), options: [b('se rapprochent', 'تتقارب'), b('restent immobiles', 'تبقى ثابتة'), b('s’écartent', 'تتباعد')], ok: 2,
-      why: b('Elles s’écartent ; du magma monte et forme un plancher océanique neuf.', 'تتباعد، فيصعد الصهير ويكوّن قاعاً محيطياً جديداً.') },
+      why: b('Elles s’écartent ; du magma monte et forme un plancher océanique neuf.', 'تتباعد، فتصعد الصهارة ويكوّن قاعاً محيطياً جديداً.') },
     { q: b('Une plaque avance de 2 cm par an. En 1 million d’années, elle parcourt :', 'تتحرك صفيحة بسرعة 2 cm في السنة. في مليون سنة تقطع:'), options: [b('20 km', '20 km'), b('2 km', '2 km'), b('200 km', '200 km')], ok: 0,
       why: b('2 cm × 1 000 000 = 2 000 000 cm = 20 000 m = 20 km.', '2 cm × 1 000 000 = 2 000 000 cm = 20 km.') },
     { q: b('Quand une plaque océanique rencontre une plaque continentale :', 'عندما تلتقي صفيحة محيطية بصفيحة قارية:'), options: [b('la continentale plonge dessous', 'تنغرز القارية تحتها'), b('les deux s’arrêtent', 'تتوقف الصفيحتان'), b('l’océanique plonge dessous', 'تنغرز المحيطية تحتها')], ok: 2,

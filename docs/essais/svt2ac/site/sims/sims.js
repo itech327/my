@@ -47,11 +47,19 @@ sims.bounds = {
     let kind = 'conv'; const g = root.querySelector('#bd'), v = root.querySelector('#ty'), T = root.querySelector('#T');
     const arr = (x, y, d) => `<path d="M${x} ${y} h${40 * d} m${-9 * d} -7 l${9 * d} 7 l${-9 * d} 7" fill="none" stroke="var(--env-t)" stroke-width="3.5"/>`;
     const slab = (x, w) => `<rect x="${x}" y="110" width="${w}" height="28" fill="var(--env)" opacity=".85" stroke="var(--ink)"/>`;
+    const layers = f => {
+      const y = (x, k) => 110 - k * 10 - f * (52 * Math.exp(-(((x - 160) / 62) ** 2)) + 7 * Math.sin((x - 160) / 13) * Math.exp(-(((x - 160) / 90) ** 2)));
+      const line = k => Array.from({ length: 33 }, (_, i) => [i * 10, y(i * 10, k).toFixed(1)]);
+      const band = (k, c) => `<polygon points="${line(k + 1).concat(line(k).reverse()).join(' ')}" fill="${c}" stroke="var(--ink)" stroke-width=".8"/>`;
+      const sy = y(160, 1) - 5;
+      return `<rect y="${80}" width="320" height="30" fill="var(--mat)" opacity="${(.45 * (1 - f)).toFixed(2)}"/>` + band(0, 'var(--rx)') + band(1, 'var(--surface)') + band(2, 'var(--lum)')
+        + `<g transform="translate(160 ${sy.toFixed(1)})" fill="none" stroke="var(--ink)" stroke-width="1.8"><circle r="6" fill="var(--surface)"/><path d="M-3.5 0 a3.5 3.5 0 1 1 3.5 3.5 a1.8 1.8 0 1 1 -1 -2.5"/></g>`;
+    };
     const draw = () => {
       const s = +v.value, t = +T.value, d = s * t * 10, f = Math.min(1, d / 400);
       let h = `<rect y="138" width="320" height="42" fill="var(--rx)" opacity=".45"/><text x="8" y="174" font-size="10" fill="var(--ink)">asthénosphère</text>`, res = 'rien encore';
       if (kind === 'conv') {
-        h += slab(0, 160) + slab(160, 160) + `<path d="M${120 - 30 * f} 110 L145 ${110 - 62 * f} L160 ${110 - 38 * f} L178 ${110 - 78 * f} L${200 + 30 * f} 110 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>` + arr(30, 96, 1) + arr(290, 96, -1);
+        h += slab(0, 160) + slab(160, 160) + layers(f) + arr(14, 30, 1) + arr(306, 30, -1);
         if (d > 0) res = d < 100 ? 'des plis' : 'une chaîne de montagnes';
         if (d >= 100) api.done('mont');
       } else if (kind === 'div') {
@@ -70,7 +78,7 @@ sims.bounds = {
       root.querySelector('#dk').textContent = nf(d, 0) + ' km';
       root.querySelector('#rs').textContent = res;
     };
-    root.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { root.querySelectorAll('[data-v]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }); kind = b.dataset.v; draw(); });
+    root.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { root.querySelectorAll('[data-v]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }); kind = b.dataset.v; T.value = 0; draw(); });
     v.addEventListener('input', draw); T.addEventListener('input', draw); draw();
   },
 };
