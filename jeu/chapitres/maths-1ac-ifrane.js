@@ -1,5 +1,5 @@
 /* Carte de chapitre « الباب الموالي » · Maths · 1AC · L’hiver à Ifrane.
-   Portes : leçons Pro. Coffre : défi de révision sans leçon propre (course:false), qui réunit les trois portes (créée le 19 décembre).
+   Portes : leçons Pro. Coffre : la leçon Pro suivante, la multiplication des relatifs (créée le 24 décembre).
    Valeurs vérifiées par test/verif-maths-1ac-ifrane.mjs. Réponses numériques positives. */
 window.BAB_CHAPTER = {
   id: "maths-1ac-ifrane",
@@ -9,7 +9,7 @@ window.BAB_CHAPTER = {
   kickerAr: "الرياضيات · الأولى إعدادي · الشتاء في إفران",
   levelLabel: "Les 1APIC ensemble", levelLabelAr: "تلاميذ الأولى إعدادي معا",
   courseBase: 'https://pro.taalim.men/lecons/',
-  chestCourse: 'Défi de fin de semestre',
+  chestCourse: "La multiplication des relatifs",
   endpoint: 'https://relay.taalim.men/api/bab',  /* actif seulement depuis une origine autorisée (pro.taalim.men…) avec ?cls=1APIC */
   sim: {"donePct": [81, 53, 25], "stuck": [0, 3, 1]},
   bonusAt: 70, alertMin: 3,
