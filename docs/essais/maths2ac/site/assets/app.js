@@ -23,7 +23,7 @@ function finish(k) {
 }
 
 const SESS = [
-  ['Le tour de magie', 'خدعة الأرقام', 'Je devine ton résultat'],
+  ['Le tour de magie', 'خدعة الأعداد', 'Je devine ton résultat'],
   ['Les tuiles', 'القطع', 'Construire une expression avec les mains'],
   ['Le détective', 'المحقق', 'Un exemple guidé, puis trouver la faute'],
   ['L’entraînement', 'التمرين', 'Des exercices qui changent à chaque fois'],
@@ -54,7 +54,7 @@ function magie(el) {
   ];
   let i = 0;
   el.innerHTML = `<div class="voix"><button type="button" id="vbtn">▶ <span class="ar keep">سمع التحدي</span></button>
-    <p class="ar keep" lang="ar">فكّر فشي رقم وما تقولوش ليا. غادي نعرف الجواب ديالك، ومن بعد قول ليا كيفاش عرفتو!</p><audio id="aud" preload="none" src="voix/magie.mp3?v=1"></audio></div>
+    <p class="ar keep" lang="ar">فكّر فشي عدد وما تقولوش ليا. غادي نعرف الجواب ديالك، ومن بعد قول ليا كيفاش عرفتو!</p><audio id="aud" preload="none" src="voix/magie.mp3?v=2"></audio></div>
     <div id="st"></div>`;
   const au = $('#aud', el), vb = $('#vbtn', el);
   vb.onclick = () => au.paused ? au.play().catch(() => {}) : au.pause();
@@ -184,7 +184,8 @@ function train(el) {
   const next = () => {
     ex = GEN.G[GEN.ORDER[k++ % GEN.ORDER.length]](Math.random);
     count();
-    $('#q', el).innerHTML = `<h3>${ex.q}</h3><p class="ar">${ar(ex.ar)}</p><form class="ans">${ex.parts.map((p, i) => `<span>${p}</span>${i < ex.ans.length ? `<span class="num"><input inputmode="numeric" autocomplete="off" aria-label="Case ${i + 1}"><button type="button" aria-label="Changer le signe">±</button></span>` : ''}`).join('')}<button class="primary" type="submit">Vérifier</button></form><div id="fb" aria-live="polite"></div>`;
+    const [what, expr] = ex.q.split(/\s*: /);
+    $('#q', el).innerHTML = `<h3>${what}</h3><p class="eq" id="expr">${expr}</p><p class="ar">${ar(ex.ar)}</p><form class="ans">${ex.parts.map((p, i) => `<span>${p}</span>${i < ex.ans.length ? `<span class="num"><input inputmode="numeric" autocomplete="off" aria-label="Case ${i + 1}"><button type="button" aria-label="Changer le signe">±</button></span>` : ''}`).join('')}<button class="primary" type="submit">Vérifier</button></form><div id="fb" aria-live="polite"></div>`;
     $$('.num button', el).forEach(b => b.onclick = () => { const i = b.previousElementSibling; i.value = i.value.startsWith('-') ? i.value.slice(1) : '-' + i.value; i.focus(); });
     let tries = 0;
     $('form', el).onsubmit = e => {

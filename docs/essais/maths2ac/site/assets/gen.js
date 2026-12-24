@@ -18,10 +18,10 @@ const G = {
       traps: [[[-a * b - c], 'Le produit de deux nombres négatifs est positif.', 'جداء عددين سالبين موجب.']] };
   },
   reduire(r) {
-    const p = int(r, 2, 9), q = nz(r, -9, 9), s = nz(r, -9, 9); let t = nz(r, -9, 9); if (p + t === 0) t = 2;
-    return { kind: 'Réduire', q: `Réduis : ${cx(p)}${sg(q)}${sx(t)}${sg(s)}`, ar: 'اختزل', parts: ['', 'x + ', ''], ans: [p + t, q + s],
-      traps: [[[p + t + q + s, 0], 'Les termes en x et les nombres seuls ne se mélangent pas.', 'لا نجمع حدود [[x]] مع الأعداد.'],
-              [[p - t, q + s], 'Regarde le signe écrit devant chaque terme en x.', 'انتبه لإشارة كل حد فيه [[x]].']] };
+    const p = int(r, 2, 9), q = nz(r, -9, 9), s = nz(r, -9, 9); let t = nz(r, -9, 9); if (p + t === 0) t = 2; const s2 = q + s ? s : (s === 9 ? 8 : s + 1) || 1;
+    return { kind: 'Réduire', q: `Réduis : ${cx(p)}${sg(q)}${sx(t)}${sg(s2)}`, ar: 'اختزل', parts: ['', 'x + ', ''], ans: [p + t, q + s2],
+      traps: [[[p + t + q + s2, 0], 'Les termes en x et les nombres seuls ne se mélangent pas.', 'لا نجمع حدود [[x]] مع الأعداد.'],
+              [[p - t, q + s2], 'Regarde le signe écrit devant chaque terme en x.', 'انتبه لإشارة كل حد فيه [[x]].']] };
   },
   distribuer(r) {
     let k = nz(r, -6, 7); if (Math.abs(k) === 1) k = 3; const a = nz(r, -7, 7);
@@ -30,7 +30,7 @@ const G = {
               [[k, -k * a], 'Vérifie le signe du second produit.', 'تحقق من إشارة الجداء الثاني.']] };
   },
   double(r) {
-    const a = nz(r, -7, 7), b = nz(r, -7, 7);
+    const a = nz(r, -7, 7); let b = nz(r, -7, 7); if (a + b === 0) b = a;
     return { kind: 'Double distributivité', q: `Développe et réduis : (x${sg(a)})(x${sg(b)})`, ar: 'انشر واختزل', parts: ['x² + ', 'x + ', ''], ans: [a + b, a * b],
       traps: [[[0, a * b], 'Il manque les deux produits croisés : il y a quatre produits.', 'ينقص الجداءان المتقاطعان: هناك أربعة جداءات.'],
               [[a * b, a + b], 'Le coefficient de x vient de la somme, le nombre seul du produit.', 'معامل [[x]] هو المجموع، والعدد الثابت هو الجداء.'],

@@ -8,6 +8,8 @@ for (const k in g.G) for (let i = 0; i < N; i++) {
   const e = g.G[k](r);
   for (const x of [-3, 2, 11]) if (val(e.q, x) !== ans(e, e.ans, x)) { if (bad++ < 5) console.log('WRONG', k, e.q, e.ans, x); }
   if (!g.check(e, e.ans).ok) bad++;
+  if (e.ans.length > 1 && e.ans.includes(0)) { if (bad++ < 5) console.log('ZERO', k, e.q, e.ans); }
+  if (/[+−] 0(?![\d])/.test(e.q)) { if (bad++ < 5) console.log('ZEROQ', k, e.q); }
   for (const [w] of e.traps) if (!w.every((a, j) => a === e.ans[j]) && g.check(e, w).ok) bad++;
 }
 console.log(bad ? 'FAIL ' + bad : `OK ${Object.keys(g.G).length * N} exercises`);
