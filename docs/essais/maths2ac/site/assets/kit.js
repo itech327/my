@@ -72,7 +72,8 @@ window.KIT = ({ $, $$, esc, both, toast, finish }) => {
         e.preventDefault();
         const v = QG.parse(input.value);
         if (!v) { toast('Écris un nombre : −3/4 ou −0,75'); return; }
-        const res = QG.check(ex, [v]);
+        const res = QG.check(ex, [v]), raw = input.value.replace(/−/g, '-').replace(/\s/g, '').match(/^-?(\d+)\/(-?)(\d+)$/);
+        if (res.ok && ex.irr && raw && (raw[2] || QG.Q(+raw[1], +raw[3])[1] !== +raw[3])) { $('#fb', box).innerHTML = `<div class="why no">${both('C’est la bonne valeur, mais la fraction n’est pas encore irréductible.', 'القيمة صحيحة لكن الكسر غير مختزل بعد.')}</div>`; return; }
         if (res.ok) {
           if (!tries) good++; count();
           $('#fb', box).innerHTML = `<div class="why">Juste.${tries ? ' Il compte comme entraînement, pas dans la barre.' : ''}<p class="ar">صحيح.</p></div><div class="row"><button class="primary" type="button" id="nq">Suivant</button></div>`;

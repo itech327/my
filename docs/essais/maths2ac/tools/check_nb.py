@@ -10,6 +10,8 @@ def py(s):
 n = 0
 for kind, q, ans, traps in json.loads(subprocess.check_output(['node', '-e', js])):
     a = F(*ans[0]); want = eval(py(q))
+    if kind == 'Même dénominateur':
+        ds = re.findall(r'/(\d+)\}', q); assert len(ds) == 2 and ds[0] == ds[1], q
     if kind == 'L’opposé': want = -want
     assert a == want, (kind, q, a, want)
     for t in traps: assert F(*t[0]) != a, q

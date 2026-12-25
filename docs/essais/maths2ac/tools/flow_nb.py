@@ -13,7 +13,7 @@ with sync_playwright() as p:
     g.on('pageerror', lambda e: errs.append(str(e))); g.on('console', lambda m: m.type == 'error' and errs.append(m.text))
     def check(n):
         t = g.inner_text('body')
-        if any(x in t for x in ('[[', 'undefined', 'NaN', '{')): errs.append('text ' + n)
+        if any(x in t for x in ('[[', 'undefined', 'NaN', '{', '&lt;', '&amp;', '&gt;')): errs.append('text ' + n)
         if g.evaluate('document.documentElement.scrollWidth') > 390: errs.append('overflow ' + n)
     def shot(n): g.wait_for_timeout(350); check(n); g.screenshot(path=str(OUT / f'{n}.png'))
     def go(h): g.goto(base + h); g.wait_for_timeout(200)
@@ -44,7 +44,7 @@ with sync_playwright() as p:
                 shot(L + '-2b'); g.click('#nc')
         assert nxt(), L + ' lab'
         go(f'#/{L}/3')
-        for k in range(3): g.click('[data-j="1"]'); shot(f'{L}-3{k}'); g.click('#nc')
+        for k, j in enumerate({'rat': (1, 2, 1), 'add': (1, 2, 1), 'mult': (1, 2, 1), 'qop': (1, 1, 2)}[L]): g.click(f'[data-j="{j}"]'); shot(f'{L}-3{k}'); g.click('#nc')
         assert nxt() and '3 / 3' in g.inner_text('#body')
         go(f'#/{L}/4')
         truth = {'rat': '10110', 'add': '01110', 'mult': '11001', 'qop': '11001'}[L]
@@ -54,6 +54,9 @@ with sync_playwright() as p:
         for i in range(9):
             g.fill('form input', g.get_attribute('#expr', 'data-sol')); g.click('form [type=submit]'); shot(L + '-5b'); g.click('#nq')
         assert nxt(); go('#/' + L); shot(L + '-end')
+    go('#/mult/2'); setv('b', 4); setv('d', 3); setv('a', 3); setv('c', 2); shot('mult-overlay')
+    go('#/rat/5'); g.fill('form input', g.get_attribute('#expr', 'data-sol')); g.click('form [type=submit]'); g.click('#nq')
+    a, d = map(int, g.get_attribute('#expr', 'data-sol').split('/')); g.fill('form input', f'{a*2}/{d*2}'); g.click('form [type=submit]'); assert 'irréductible' in g.inner_text('#fb'); shot('irr')
     print('xp', g.inner_text('#pts'))
     go('#/'); shot('home-end'); go('#/3'); assert g.locator('#body .lines').count() == 1; go('#/eq'); assert 'Équations' in g.inner_text('h1')
     print('errors', errs); b.close()
