@@ -5,6 +5,8 @@ window.KIT = ({ $, $$, esc, both, toast, finish }) => {
   const mx = t => `<bdi class="math" dir="ltr">${math(t)}</bdi>`;
   /* texte avec [[expression]] */
   const tx = t => String(t).split(/\[\[(.*?)\]\]/).map((x, i) => i % 2 ? mx(x) : esc(x)).join('');
+  /* une phrase passe à la ligne ; un calcul reste d'un seul bloc */
+  const line = l => /[a-zà-ÿ’]{4,} [a-zà-ÿ’(]/i.test(l) ? tx(l) : mx(l);
   const bi = (f, a) => `<p>${tx(f)}</p><p class="ar">${tx(a)}</p>`;
   const why = (ok, f, a) => `<div class="why ${ok ? '' : 'no'}">${bi(f, a)}</div>`;
   const head = (el, t, a) => { el.innerHTML = `<h2>${esc(t)}</h2><p class="ar">${esc(a)}</p><div class="box"></div>`; return $('.box', el); };
@@ -28,7 +30,7 @@ window.KIT = ({ $, $$, esc, both, toast, finish }) => {
     const next = () => {
       if (k === cases.length) { box.innerHTML = `<div class="panel"><p class="big">${score} / ${cases.length}</p>${bi('Fautes trouvées du premier coup.', 'الأخطاء التي وجدتها من المحاولة الأولى.')}</div>`; finish(n); return; }
       const c = cases[k]; let first = true;
-      box.innerHTML = `<div class="panel"><h3>Enquête ${k + 1} sur ${cases.length} : touche la première ligne fausse</h3><p class="ar">المس أول سطر خاطئ</p><div class="lines">${c.l.map((l, j) => `<button type="button" data-j="${j}"${j ? '' : ' disabled'}>${mx(l)}</button>`).join('')}</div><div id="fb" aria-live="polite"></div></div>`;
+      box.innerHTML = `<div class="panel"><h3>Enquête ${k + 1} sur ${cases.length} : touche la première ligne fausse</h3><p class="ar">المس أول سطر خاطئ</p><div class="lines">${c.l.map((l, j) => `<button type="button" data-j="${j}"${j ? '' : ' disabled'}>${line(l)}</button>`).join('')}</div><div id="fb" aria-live="polite"></div></div>`;
       $$('[data-j]', box).forEach(b => b.onclick = () => {
         if (+b.dataset.j !== c.bad) { first = false; b.disabled = true; $('#fb', box).innerHTML = why(false, 'Cette ligne découle bien de la précédente. Cherche encore.', 'هذا السطر صحيح بالنسبة لما قبله. ابحث أيضاً.'); return; }
         if (first) score++;
@@ -46,7 +48,7 @@ window.KIT = ({ $, $$, esc, both, toast, finish }) => {
     const next = () => {
       if (k === items.length) { box.innerHTML = `<div class="panel"><p class="big">${score} / ${items.length}</p>${bi('Bonnes réponses.', 'الأجوبة الصحيحة.')}</div>`; finish(n); return; }
       const [q, yes, f, a] = items[k];
-      box.innerHTML = `<p>${k + 1} / ${items.length}</p><p class="eq">${mx(q)}</p><div class="row"><button type="button" data-v="1">Vrai · صحيح</button><button type="button" data-v="0">Faux · خطأ</button></div><div id="fb" aria-live="polite"></div>`;
+      box.innerHTML = `<p>${k + 1} / ${items.length}</p><p class="eq">${line(q)}</p><div class="row"><button type="button" data-v="1">Vrai · صحيح</button><button type="button" data-v="0">Faux · خطأ</button></div><div id="fb" aria-live="polite"></div>`;
       $$('[data-v]', box).forEach(b => b.onclick = () => {
         const ok = (b.dataset.v === '1') === yes; if (ok) score++;
         $$('[data-v]', box).forEach(x => x.disabled = true);
@@ -58,9 +60,9 @@ window.KIT = ({ $, $$, esc, both, toast, finish }) => {
   };
 
   /* exercices générés : gens(random) → { kind, what, whatAr, q, ans:[rationnel], traps, hint } */
-  const train = (n, gens) => el => {
+  const train = (n, gens, note) => el => {
     const box = head(el, 'L’entraînement', 'التمرين'), GOAL = 8; let k = 0, good = 0, ex;
-    box.innerHTML = `<p>Écris <b>−3/4</b> ou <b>−0,75</b>.</p><div class="bar" role="progressbar" aria-label="Réponses justes" aria-valuemin="0" aria-valuemax="${GOAL}" aria-valuenow="0" id="pb"><i style="width:0"></i></div><p id="cnt"></p><div id="q"></div>`;
+    box.innerHTML = `<p>${note || 'Écris <b>−3/4</b> ou <b>−0,75</b>.'}</p><div class="bar" role="progressbar" aria-label="Réponses justes" aria-valuemin="0" aria-valuemax="${GOAL}" aria-valuenow="0" id="pb"><i style="width:0"></i></div><p id="cnt"></p><div id="q"></div>`;
     const count = () => { $('#cnt', box).textContent = `${ex.kind} · ${Math.min(good, GOAL)} sur ${GOAL} du premier coup`; $('#pb i', box).style.width = Math.min(100, good / GOAL * 100) + '%'; $('#pb', box).setAttribute('aria-valuenow', String(Math.min(good, GOAL))); };
     const next = () => {
       ex = gens[k++ % gens.length](Math.random); count();

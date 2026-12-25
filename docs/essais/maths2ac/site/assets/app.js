@@ -39,9 +39,9 @@ const SESS = [
 const COURS = [
   ['rationnels', 'Les nombres rationnels', 'الأعداد الجذرية', 'rat'],
   ['addition-rationnels', 'Additionner et soustraire des rationnels', 'جمع وطرح الأعداد الجذرية', 'add'],
-  ['symetrie', 'La symétrie axiale', 'التماثل المحوري'],
+  ['symetrie', 'La symétrie axiale', 'التماثل المحوري', 'sym'],
   ['multiplication-rationnels', 'Multiplier et diviser des rationnels', 'ضرب وقسمة الأعداد الجذرية', 'mult'],
-  ['droite-milieux', 'La droite des milieux', 'مستقيم المنتصفين'],
+  ['droite-milieux', 'La droite des milieux', 'مستقيم المنتصفين', 'mid'],
   ['quatre-operations', 'Les quatre opérations', 'العمليات الأربع', 'qop'],
   ['droites-remarquables', 'Droites remarquables dans un triangle', 'المستقيمات الهامة في مثلث'],
   ['puissances', 'Les puissances', 'القوى', 'pw'],
@@ -364,7 +364,7 @@ const ART = [
 const VIEWS = [magie, tuiles, detective, machine, train, creer];
 const H = { $, $$, esc, ar, both, toast, finish, pic, spark };
 const K = window.KIT(H);
-const LS = { eq: window.EQ(H), pw: window.PW(H), py: window.PY(H), ...window.NB(H, K) };
+const LS = { eq: window.EQ(H), pw: window.PW(H), py: window.PY(H), ...window.NB(H, K), ...window.GEO(H, K) };
 /* septième station, commune aux trois premières leçons */
 const Qs = window.QQ(H);
 SESS.push(Qs.sess); VIEWS.push(Qs.view('calc')); ART.push(Qs.art);
@@ -385,4 +385,14 @@ function route() {
 $('#arbtn').onclick = () => { S.ar = !S.ar; save(); paint(); };
 addEventListener('hashchange', route);
 paint(); route();
+
+/* texte arabe : isoler les expressions latines (A′B′ = AB, [AC], (Δ)) pour qu'elles se lisent de gauche à droite */
+const LAT = /[\[(]*[A-Za-zΔ0-9](?:[A-Za-zΔ0-9′'()\[\]=÷×⊥+−\/ .,:;°-]*[A-Za-zΔ0-9′'\])°])?/g;
+const isoler = () => $$('.ar').forEach(el => {
+  if (!/[\u0600-\u06FF]/.test(el.textContent)) return;
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+  while (w.nextNode()) if (!w.currentNode.parentElement.closest('bdi, .math') && !w.currentNode.data.includes('\u2066')) nodes.push(w.currentNode);
+  nodes.forEach(n => { const t = n.data.replace(LAT, m => '\u2066' + (m.length < 18 ? m.replace(/ /g, '\u00a0') : m) + '\u2069'); if (t !== n.data) n.data = t; });
+});
+new MutationObserver(isoler).observe(document.body, { childList: true, subtree: true, characterData: true }); isoler();
 })();

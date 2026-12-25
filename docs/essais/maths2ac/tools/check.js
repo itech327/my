@@ -70,3 +70,22 @@ console.log(bad ? 'FAIL ' + bad : `OK ${Object.keys(g.G).length * N} exercises`)
   }
   console.log('OK', c, 'rationnels');
 }
+
+// Géométrie : réponses et pièges, puis le diagnostic de la symétrie sur toute la grille.
+{
+  const N = require('../site/assets/geo.js'), Z = require('../site/assets/q.js'); let c = 0;
+  for (const k in N.G) for (const g of N.G[k]) for (let i = 0; i < 1500; i++) {
+    const e = g(Math.random);
+    if (!(e.v > 0) || !Z.check(e, e.ans).ok || !Number.isInteger(e.v * 4)) throw new Error('réponse ' + e.q);
+    for (const [v, fr] of e.traps) if (Z.check(e, v).ok || Z.check(e, v).msg !== fr) throw new Error('piège ' + e.q);
+    c++;
+  }
+  // vérification indépendante : p est l'image de a si et seulement si tout point de l'axe est à égale distance de a et p (et p ≠ a hors axe)
+  const d2 = (p, q) => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2;
+  for (const [axis, { d }] of Object.entries(N.AXES)) for (let ax = -5; ax <= 5; ax++) for (let ay = -5; ay <= 5; ay++) for (let x = -5; x <= 5; x++) for (let y = -5; y <= 5; y++) {
+    const a = [ax, ay], p = [x, y], equi = [-3, 0, 4].every(t => d2([t * d[0], t * d[1]], a) === d2([t * d[0], t * d[1]], p));
+    const onAxis = ax * d[1] === ay * d[0], good = equi && (onAxis ? x === ax && y === ay : x !== ax || y !== ay);
+    if ((N.diagnose(axis, a, p) === '') !== good) throw new Error('symétrie ' + axis + ' ' + a + ' ' + p); c++;
+  }
+  console.log('OK', c, 'géométrie');
+}

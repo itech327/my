@@ -1,0 +1,53 @@
+# Les quatre leçons sur les rationnels à 390x844. python3 tools/flow_nb.py light|dark
+import sys, pathlib, functools, threading, http.server
+from playwright.sync_api import sync_playwright
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SCHEME = sys.argv[1] if len(sys.argv) > 1 else 'light'
+OUT = pathlib.Path('/tmp/flow_geo_' + SCHEME); OUT.mkdir(exist_ok=True)
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', 8770), functools.partial(Q, directory=str(ROOT / 'site')))
+threading.Thread(target=srv.serve_forever, daemon=True).start(); base = 'http://127.0.0.1:8770/'
+with sync_playwright() as p:
+    b = p.chromium.launch(); g = b.new_page(viewport={'width': 390, 'height': 844}, color_scheme=SCHEME); errs = []
+    g.on('pageerror', lambda e: errs.append(str(e))); g.on('console', lambda m: m.type == 'error' and errs.append(m.text))
+    def check(n):
+        t = g.inner_text('body')
+        if any(x in t for x in ('[[', 'undefined', 'NaN', '{', '&lt;', '&amp;', '&gt;')): errs.append('text ' + n)
+        if g.evaluate('document.documentElement.scrollWidth') > 390: errs.append('overflow ' + n)
+    def shot(n): g.wait_for_timeout(350); check(n); g.screenshot(path=str(OUT / f'{n}.png'))
+    def go(h): g.goto(base + h); g.wait_for_timeout(200)
+    nxt = lambda: g.locator('#next').is_visible()
+    def setv(i, v): g.fill('#' + i, str(v))
+    go('#/'); shot('home'); assert g.locator('.path.all li a').count() == 10
+    good = {'sym': 2, 'mid': 1}
+    for L, gi in good.items():
+        go('#/' + L); shot(L + '-0'); assert g.locator('.path li a').count() == 5
+        go(f'#/{L}/1'); g.click(f'[data-o="{(gi + 1) % 3}"]'); assert not nxt(); g.click(f'[data-o="{gi}"]'); shot(L + '-1'); assert nxt()
+        go(f'#/{L}/2'); shot(L + '-2a')
+        if L == 'sym':
+            def place(x, y): setv('x', x); setv('y', y); g.click('#ck')
+            for x, y, w in ((-3, 2, 'resté'), (-3, -2, 'perpendiculaire'), (5, 2, 'distance')):
+                place(x, y); assert w in g.inner_text('#fb'), w
+            shot('sym-2w'); place(3, 2); shot('sym-2v'); assert not nxt(); g.click('#nc')
+            place(2, -3); shot('sym-2h'); g.click('#nc')
+            place(1, 3); assert 'distance' in g.inner_text('#fb') or 'perpendiculaire' in g.inner_text('#fb'); place(3, -1); shot('sym-2o')
+        else:
+            for m in (1, 9):
+                for x in (1, 7):
+                    for y in (3, 6): setv('m', m); setv('n', 10 - m); setv('x', x); setv('y', y); check(f'mid ext {m} {x} {y}')
+            setv('m', 5); setv('n', 5); setv('x', 1); setv('y', 3); setv('x', 6); assert '4 cm' in g.inner_text('#e'); shot('mid-2b')
+            setv('n', 8); shot('mid-2c'); setv('m', 8); shot('mid-2d')
+        assert nxt(), L + ' lab'
+        go(f'#/{L}/3')
+        for k, j in enumerate({'sym': (2, 1, 2), 'mid': (2, 1, 2)}[L]): g.click(f'[data-j="{j}"]'); shot(f'{L}-3{k}'); g.click('#nc')
+        assert nxt() and '3 / 3' in g.inner_text('#body')
+        go(f'#/{L}/4')
+        for k, v in enumerate({'sym': '11010', 'mid': '10011'}[L]): g.click(f'[data-v="{v}"]'); shot(f'{L}-4{k}'); g.click('#nc')
+        assert nxt() and '5 / 5' in g.inner_text('#body'), L + ' vf'
+        go(f'#/{L}/5'); g.fill('form input', '999'); g.click('form [type=submit]'); shot(L + '-5a')
+        for i in range(9):
+            sol = g.get_attribute('#expr', 'data-sol'); a, d = map(int, sol.split('/'))
+            g.fill('form input', str(a / d).replace('.0', '') if d > 1 else str(a)); g.click('form [type=submit]'); shot(L + '-5b'); g.click('#nq')
+        assert nxt(); go('#/' + L); shot(L + '-end')
+    print('xp', g.inner_text('#pts')); print('errors', errs); b.close()
