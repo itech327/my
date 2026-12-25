@@ -45,3 +45,16 @@ console.log(bad ? 'FAIL ' + bad : `OK ${Object.keys(g.G).length * N} exercises`)
   }
   console.log('OK', count, 'puissances');
 }
+
+// Pythagore : chaque exercice doit vérifier a² + b² = c², et aucun piège ne doit valoir la réponse.
+{
+  const PYG = require('../site/assets/py.js'); let n = 0;
+  for (const k in PYG.G) for (let i = 0; i < 4000; i++) {
+    const e = PYG.G[k](Math.random), [a, b, c] = e.sides;
+    if (Math.abs(a * a + b * b - c * c) > 1e-9) throw new Error('triplet ' + e.q);
+    if (e.sol !== (k === 'hyp' ? c : b) || !PYG.check(e, e.sol).ok) throw new Error('réponse ' + e.q);
+    for (const [v] of e.traps) if (PYG.check(e, v).ok) throw new Error('piège ' + e.q);
+    n++;
+  }
+  console.log('OK', n, 'Pythagore');
+}

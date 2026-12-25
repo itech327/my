@@ -45,10 +45,10 @@ function home() {
 }
 function lessonHome(id) {
   const L = LS[id], n = L.sess.filter((_, i) => S.done[id + i]).length, [t, ta, l, la] = L.title;
-  const nextLink = id === 'eq' ? '<p><a class="btn primary" href="#/pw">Leçon suivante : les puissances · القوى</a></p>' : '';
-  $('#view').innerHTML = `<a class="back" href="${id === 'pw' ? '#/eq' : '#/'}">← Leçon précédente</a>${L.art[0]}<h1>${t}</h1><p class="ar keep">${ta}</p><p>${l}</p><p class="ar">${la}</p>
+  const nextLink = id === 'eq' ? '<p><a class="btn primary" href="#/pw">Leçon suivante : les puissances · القوى</a></p>' : id === 'pw' ? '<p><a class="btn primary" href="#/py">Leçon suivante : Pythagore · فيتاغورس</a></p>' : '';
+  $('#view').innerHTML = `<a class="back" href="${{ eq: '#/', pw: '#/eq', py: '#/pw' }[id]}">← Leçon précédente</a>${L.art[0]}<h1>${t}</h1><p class="ar keep">${ta}</p><p>${l}</p><p class="ar">${la}</p>
   <div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="${L.sess.length}" aria-valuenow="${n}"><i style="width:${n / L.sess.length * 100}%"></i></div>
-  <ol class="path">${L.sess.map((s, i) => `<li><a href="#/${id}/${i + 1}" class="${S.done[id + i] ? 'done' : ''}"><span class="k">${S.done[id + i] ? '✓' : i + 1}</span><span><span class="t">${s[0]}</span> · <bdi class="ar keep">${s[1]}</bdi><small>${s[2]}</small></span></a></li>`).join('')}</ol>${nextLink}${cours(id === 'eq' ? '2ac-equations' : '2ac-puissances')}`;
+  <ol class="path">${L.sess.map((s, i) => `<li><a href="#/${id}/${i + 1}" class="${S.done[id + i] ? 'done' : ''}"><span class="k">${S.done[id + i] ? '✓' : i + 1}</span><span><span class="t">${s[0]}</span> · <bdi class="ar keep">${s[1]}</bdi><small>${s[2]}</small></span></a></li>`).join('')}</ol>${nextLink}${cours({ eq: '2ac-equations', pw: '2ac-puissances', py: '2ac-pythagore' }[id])}`;
 }
 
 /* ---- shared: a row of tiles ---- */
@@ -335,13 +335,13 @@ const ART = [
 
 const VIEWS = [magie, tuiles, detective, machine, train, creer];
 const H = { $, $$, esc, ar, both, toast, finish, pic, spark };
-const LS = { eq: window.EQ(H), pw: window.PW(H) };
+const LS = { eq: window.EQ(H), pw: window.PW(H), py: window.PY(H) };
 /* septième station, commune aux trois leçons */
 const Qs = window.QQ(H);
 SESS.push(Qs.sess); VIEWS.push(Qs.view('calc')); ART.push(Qs.art);
 for (const id of ['eq', 'pw']) { LS[id].sess.push(Qs.sess); LS[id].views.push(Qs.view(id)); LS[id].art.push(Qs.art); }
 function route() {
-  const m = location.hash.match(/^#\/(eq|pw)?\/?(\d*)$/) || [];
+  const m = location.hash.match(/^#\/(eq|pw|py)?\/?(\d*)$/) || [];
   const id = m[1] || '', k = +m[2] - 1, L = id ? LS[id] : { sess: SESS, views: VIEWS, art: ART }, base = '#/' + id, step = id ? base + '/' : '#/';
   pre = id;
   if (!L.views[k]) { id ? lessonHome(id) : home(); window.scrollTo(0, 0); return; }
