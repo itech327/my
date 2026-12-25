@@ -35,20 +35,48 @@ const SESS = [
   ['Ton tour à toi', 'خدعتك أنت', 'Fabrique un tour et piège un ami'],
 ];
 
+/* les leçons de l'année, dans l'ordre du site général ; `k` = module prêt */
+const COURS = [
+  ['rationnels', 'Les nombres rationnels', 'الأعداد الجذرية', 'rat'],
+  ['addition-rationnels', 'Additionner et soustraire des rationnels', 'جمع وطرح الأعداد الجذرية', 'add'],
+  ['symetrie', 'La symétrie axiale', 'التماثل المحوري'],
+  ['multiplication-rationnels', 'Multiplier et diviser des rationnels', 'ضرب وقسمة الأعداد الجذرية', 'mult'],
+  ['droite-milieux', 'La droite des milieux', 'مستقيم المنتصفين'],
+  ['quatre-operations', 'Les quatre opérations', 'العمليات الأربع', 'qop'],
+  ['droites-remarquables', 'Droites remarquables dans un triangle', 'المستقيمات الهامة في مثلث'],
+  ['puissances', 'Les puissances', 'القوى', 'pw'],
+  ['calcul-litteral', 'Calcul littéral', 'الحساب الحرفي', 'cl'],
+  ['triangle-rectangle-cercle', 'Triangle rectangle et cercle', 'المثلث القائم الزاوية والدائرة'],
+  ['pythagore', 'Le théorème de Pythagore', 'مبرهنة فيتاغورس', 'py'],
+  ['cosinus', 'Cosinus d’un angle aigu', 'جيب تمام زاوية حادة'],
+  ['equations', 'Équations du premier degré', 'المعادلات من الدرجة الأولى', 'eq'],
+  ['translation', 'Vecteurs et translations', 'المتجهات والإزاحات'],
+  ['ordre', 'Ordre et opérations', 'الترتيب والعمليات'],
+  ['proportionnalite', 'Proportionnalité : échelles et vitesse', 'التناسبية: السلم والسرعة'],
+  ['statistique', 'Statistique', 'الإحصاء'],
+  ['pyramides-cones', 'Pyramides et cônes', 'الهرم ومخروط الدوران'],
+];
+const ready = () => COURS.filter(c => c[3] && LS[c[3]]);
+const preOf = id => id === 'cl' ? '' : id;   // la première leçon publiée garde ses anciennes clés
+const doneIn = id => LS[id].sess.filter((_, i) => S.done[preOf(id) + i]).length;
+const bar = (n, max) => `<div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${n}"><i style="width:${n / max * 100}%"></i></div>`;
+
 function home() {
-  const n = SESS.filter((_, i) => S.done[i]).length;
-  $('#view').innerHTML = `${ART[1]}<h1>Calcul littéral</h1><p class="ar keep">الحساب الحرفي</p>
-  <p>Une lettre, et tu peux deviner le résultat de quelqu’un d’autre.</p><p class="ar">بحرف واحد يمكنك أن تعرف نتيجة غيرك قبل أن يقولها.</p>
-  <div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="${SESS.length}" aria-valuenow="${n}"><i style="width:${n / SESS.length * 100}%"></i></div>
-  <ol class="path">${SESS.map((s, i) => `<li><a href="#/${i + 1}" class="${S.done[i] ? 'done' : ''}"><span class="k">${S.done[i] ? '✓' : i + 1}</span><span><span class="t">${s[0]}</span> · <bdi class="ar keep">${s[1]}</bdi><small>${s[2]}</small></span></a></li>`).join('')}</ol>
-  <p><a class="btn primary" href="#/eq">Leçon suivante : les équations · المعادلات</a></p>${cours('2ac-calcul-litteral')}`;
+  $('#view').innerHTML = `<h1>Maths 2AC</h1><p class="ar keep">رياضيات الثانية إعدادي</p>
+  <p>Choisis une leçon.</p><p class="ar">اختر درساً.</p>
+  <ol class="path all">${COURS.map((c, i) => {
+    const id = c[3], L = id && LS[id];
+    const body = n => `<span class="k">${n}</span><span><span class="t">${c[1]}</span> · <bdi class="ar keep">${c[2]}</bdi>`;
+    if (!L) return `<li><span class="soon">${body(i + 1)}<small>Bientôt · قريباً</small></span></span></li>`;
+    const n = doneIn(id), full = n === L.sess.length;
+    return `<li><a href="#/${id}" class="${full ? 'done' : ''}">${body(full ? '✓' : i + 1)}<small>${n} / ${L.sess.length} étapes</small></span></a></li>`;
+  }).join('')}</ol>`;
 }
 function lessonHome(id) {
-  const L = LS[id], n = L.sess.filter((_, i) => S.done[id + i]).length, [t, ta, l, la] = L.title;
-  const nextLink = id === 'eq' ? '<p><a class="btn primary" href="#/pw">Leçon suivante : les puissances · القوى</a></p>' : id === 'pw' ? '<p><a class="btn primary" href="#/py">Leçon suivante : Pythagore · فيتاغورس</a></p>' : '';
-  $('#view').innerHTML = `<a class="back" href="${{ eq: '#/', pw: '#/eq', py: '#/pw' }[id]}">← Leçon précédente</a>${L.art[0]}<h1>${t}</h1><p class="ar keep">${ta}</p><p>${l}</p><p class="ar">${la}</p>
-  <div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="${L.sess.length}" aria-valuenow="${n}"><i style="width:${n / L.sess.length * 100}%"></i></div>
-  <ol class="path">${L.sess.map((s, i) => `<li><a href="#/${id}/${i + 1}" class="${S.done[id + i] ? 'done' : ''}"><span class="k">${S.done[id + i] ? '✓' : i + 1}</span><span><span class="t">${s[0]}</span> · <bdi class="ar keep">${s[1]}</bdi><small>${s[2]}</small></span></a></li>`).join('')}</ol>${nextLink}${cours({ eq: '2ac-equations', pw: '2ac-puissances', py: '2ac-pythagore' }[id])}`;
+  const L = LS[id], p = preOf(id), [t, ta, l, la] = L.title, list = ready(), at = list.findIndex(c => c[3] === id), nx = list[at + 1], slug = list[at][0];
+  $('#view').innerHTML = `<a class="back" href="#/">← Toutes les leçons</a>${L.cover || L.art[0]}<h1>${t}</h1><p class="ar keep">${ta}</p><p>${l}</p><p class="ar">${la}</p>${bar(doneIn(id), L.sess.length)}
+  <ol class="path">${L.sess.map((s, i) => `<li><a href="#/${id}/${i + 1}" class="${S.done[p + i] ? 'done' : ''}"><span class="k">${S.done[p + i] ? '✓' : i + 1}</span><span><span class="t">${s[0]}</span> · <bdi class="ar keep">${s[1]}</bdi><small>${s[2]}</small></span></a></li>`).join('')}</ol>
+  ${nx ? `<p><a class="btn primary" href="#/${nx[3]}">Leçon suivante : ${nx[1]} · <bdi class="ar keep">${nx[2]}</bdi></a></p>` : ''}${cours('2ac-' + slug)}`;
 }
 
 /* ---- shared: a row of tiles ---- */
@@ -335,17 +363,21 @@ const ART = [
 
 const VIEWS = [magie, tuiles, detective, machine, train, creer];
 const H = { $, $$, esc, ar, both, toast, finish, pic, spark };
-const LS = { eq: window.EQ(H), pw: window.PW(H), py: window.PY(H) };
-/* septième station, commune aux trois leçons */
+const K = window.KIT(H);
+const LS = { eq: window.EQ(H), pw: window.PW(H), py: window.PY(H), ...window.NB(H, K) };
+/* septième station, commune aux trois premières leçons */
 const Qs = window.QQ(H);
 SESS.push(Qs.sess); VIEWS.push(Qs.view('calc')); ART.push(Qs.art);
 for (const id of ['eq', 'pw']) { LS[id].sess.push(Qs.sess); LS[id].views.push(Qs.view(id)); LS[id].art.push(Qs.art); }
+LS.cl = { title: ['Calcul littéral', 'الحساب الحرفي', 'Une lettre, et tu peux deviner le résultat de quelqu’un d’autre.', 'بحرف واحد يمكنك أن تعرف نتيجة غيرك قبل أن يقولها.'], sess: SESS, views: VIEWS, art: ART, cover: ART[1] };
 function route() {
-  const m = location.hash.match(/^#\/(eq|pw|py)?\/?(\d*)$/) || [];
-  const id = m[1] || '', k = +m[2] - 1, L = id ? LS[id] : { sess: SESS, views: VIEWS, art: ART }, base = '#/' + id, step = id ? base + '/' : '#/';
-  pre = id;
-  if (!L.views[k]) { id ? lessonHome(id) : home(); window.scrollTo(0, 0); return; }
-  $('#view').innerHTML = `<a class="back" href="${base}">← Les étapes</a>${L.art[k]}<section class="panel" id="body"></section><div class="row" id="next" hidden><a class="btn primary" href="${k < L.sess.length - 1 ? step + (k + 2) : base}">${k < L.sess.length - 1 ? 'Étape suivante' : 'Terminer'}</a></div>`;
+  const m = location.hash.match(/^#\/([a-z]*)\/?(\d*)$/) || [];
+  const id = m[1] || (m[2] ? 'cl' : ''), k = +m[2] - 1, L = LS[id];   // #/3 = ancien lien du calcul littéral
+  if (!L) { home(); window.scrollTo(0, 0); return; }
+  pre = preOf(id);
+  if (!L.views[k]) { lessonHome(id); window.scrollTo(0, 0); return; }
+  const base = '#/' + id;
+  $('#view').innerHTML = `<a class="back" href="${base}">← Les étapes</a>${L.art[k]}<section class="panel" id="body"></section><div class="row" id="next" hidden><a class="btn primary" href="${k < L.sess.length - 1 ? base + '/' + (k + 2) : base}">${k < L.sess.length - 1 ? 'Étape suivante' : 'Terminer'}</a></div>`;
   L.views[k]($('#body'));
   if (S.done[pre + k]) $('#next').hidden = false;
   window.scrollTo(0, 0);

@@ -1,0 +1,92 @@
+/* Stations communes aux leçons : estimation, détective, vrai ou faux, entraînement. */
+window.KIT = ({ $, $$, esc, both, toast, finish }) => {
+  /* {2/3} → fraction empilée ; ^n → exposant */
+  const math = t => esc(t).replace(/\{(−?\w+)\/(−?\w+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>').replace(/\^(−?\d+)/g, '<sup>$1</sup>');
+  const mx = t => `<bdi class="math" dir="ltr">${math(t)}</bdi>`;
+  /* texte avec [[expression]] */
+  const tx = t => String(t).split(/\[\[(.*?)\]\]/).map((x, i) => i % 2 ? mx(x) : esc(x)).join('');
+  const bi = (f, a) => `<p>${tx(f)}</p><p class="ar">${tx(a)}</p>`;
+  const why = (ok, f, a) => `<div class="why ${ok ? '' : 'no'}">${bi(f, a)}</div>`;
+  const head = (el, t, a) => { el.innerHTML = `<h2>${esc(t)}</h2><p class="ar">${esc(a)}</p><div class="box"></div>`; return $('.box', el); };
+
+  /* une estimation : choisir, puis lire pourquoi ; on peut corriger */
+  const estimate = (n, o) => el => {
+    const box = head(el, o.t, o.ta);
+    box.innerHTML = `${bi(o.q, o.qa)}${o.fig || ''}<div class="opts">${o.opts.map((p, i) => `<button type="button" data-o="${i}">${tx(p[0])}<span class="ar">${tx(p[1])}</span></button>`).join('')}</div><div id="fb" aria-live="polite"></div>`;
+    $$('[data-o]', box).forEach(b => b.onclick = () => {
+      const p = o.opts[+b.dataset.o], ok = +b.dataset.o === o.good;
+      $$('[data-o]', box).forEach(x => x.classList.remove('wrong'));
+      b.classList.add(ok ? 'right' : 'wrong');
+      $('#fb', box).innerHTML = why(ok, p[2], p[3]);
+      if (ok) { $$('[data-o]', box).forEach(x => x.disabled = true); finish(n); }
+    });
+  };
+
+  /* toucher la première ligne fausse ; la ligne 0 est la donnée */
+  const detective = (n, cases) => el => {
+    const box = head(el, 'Le détective', 'المحقق'); let k = 0, score = 0;
+    const next = () => {
+      if (k === cases.length) { box.innerHTML = `<div class="panel"><p class="big">${score} / ${cases.length}</p>${bi('Fautes trouvées du premier coup.', 'الأخطاء التي وجدتها من المحاولة الأولى.')}</div>`; finish(n); return; }
+      const c = cases[k]; let first = true;
+      box.innerHTML = `<div class="panel"><h3>Enquête ${k + 1} sur ${cases.length} : touche la première ligne fausse</h3><p class="ar">المس أول سطر خاطئ</p><div class="lines">${c.l.map((l, j) => `<button type="button" data-j="${j}"${j ? '' : ' disabled'}>${mx(l)}</button>`).join('')}</div><div id="fb" aria-live="polite"></div></div>`;
+      $$('[data-j]', box).forEach(b => b.onclick = () => {
+        if (+b.dataset.j !== c.bad) { first = false; b.disabled = true; $('#fb', box).innerHTML = why(false, 'Cette ligne découle bien de la précédente. Cherche encore.', 'هذا السطر صحيح بالنسبة لما قبله. ابحث أيضاً.'); return; }
+        if (first) score++;
+        $$('[data-j]', box).forEach(x => x.disabled = true); b.classList.add('wrong');
+        $('#fb', box).innerHTML = why(true, c.f, c.a) + '<div class="row"><button class="primary" type="button" id="nc">Continuer</button></div>';
+        $('#nc', box).onclick = () => { k++; next(); };
+      });
+    };
+    next();
+  };
+
+  /* vrai ou faux : [énoncé, vrai ?, explication, شرح] */
+  const vf = (n, items) => el => {
+    const box = head(el, 'Vrai ou faux ?', 'صحيح أم خطأ؟'); let k = 0, score = 0;
+    const next = () => {
+      if (k === items.length) { box.innerHTML = `<div class="panel"><p class="big">${score} / ${items.length}</p>${bi('Bonnes réponses.', 'الأجوبة الصحيحة.')}</div>`; finish(n); return; }
+      const [q, yes, f, a] = items[k];
+      box.innerHTML = `<p>${k + 1} / ${items.length}</p><p class="eq">${mx(q)}</p><div class="row"><button type="button" data-v="1">Vrai · صحيح</button><button type="button" data-v="0">Faux · خطأ</button></div><div id="fb" aria-live="polite"></div>`;
+      $$('[data-v]', box).forEach(b => b.onclick = () => {
+        const ok = (b.dataset.v === '1') === yes; if (ok) score++;
+        $$('[data-v]', box).forEach(x => x.disabled = true);
+        $('#fb', box).innerHTML = why(ok, f, a) + '<div class="row"><button class="primary" type="button" id="nc">Continuer</button></div>';
+        $('#nc', box).onclick = () => { k++; next(); };
+      });
+    };
+    next();
+  };
+
+  /* exercices générés : gens(random) → { kind, what, whatAr, q, ans:[rationnel], traps, hint } */
+  const train = (n, gens) => el => {
+    const box = head(el, 'L’entraînement', 'التمرين'), GOAL = 8; let k = 0, good = 0, ex;
+    box.innerHTML = `<p>Écris <b>−3/4</b> ou <b>−0,75</b>.</p><div class="bar" role="progressbar" aria-label="Réponses justes" aria-valuemin="0" aria-valuemax="${GOAL}" aria-valuenow="0" id="pb"><i style="width:0"></i></div><p id="cnt"></p><div id="q"></div>`;
+    const count = () => { $('#cnt', box).textContent = `${ex.kind} · ${Math.min(good, GOAL)} sur ${GOAL} du premier coup`; $('#pb i', box).style.width = Math.min(100, good / GOAL * 100) + '%'; $('#pb', box).setAttribute('aria-valuenow', String(Math.min(good, GOAL))); };
+    const next = () => {
+      ex = gens[k++ % gens.length](Math.random); count();
+      $('#q', box).innerHTML = `<h3>${esc(ex.what)}</h3><p class="eq" id="expr" data-sol="${ex.ans[0][0]}/${ex.ans[0][1]}">${mx(ex.q)}</p><p class="ar">${esc(ex.whatAr)}</p><form class="ans"><span>=</span><span class="num q"><input inputmode="decimal" autocomplete="off" aria-label="Réponse"><button type="button" data-k="s" aria-label="Changer le signe">±</button><button type="button" data-k="f" aria-label="Barre de fraction">/</button></span><button class="primary" type="submit">Vérifier</button></form><div id="fb" aria-live="polite"></div>`;
+      const input = $('input', box);
+      $$('[data-k]', box).forEach(b => b.onclick = () => { input.value = b.dataset.k === 's' ? (/^[-−]/.test(input.value) ? input.value.slice(1) : '-' + input.value) : (input.value.includes('/') ? input.value : input.value + '/'); input.focus(); });
+      let tries = 0;
+      $('form', box).onsubmit = e => {
+        e.preventDefault();
+        const v = QG.parse(input.value);
+        if (!v) { toast('Écris un nombre : −3/4 ou −0,75'); return; }
+        const res = QG.check(ex, [v]), raw = input.value.replace(/−/g, '-').replace(/\s/g, '').match(/^-?(\d+)\/(-?)(\d+)$/);
+        if (res.ok && ex.irr && raw && (raw[2] || QG.Q(+raw[1], +raw[3])[1] !== +raw[3])) { $('#fb', box).innerHTML = `<div class="why no">${both('C’est la bonne valeur, mais la fraction n’est pas encore irréductible.', 'القيمة صحيحة لكن الكسر غير مختزل بعد.')}</div>`; return; }
+        if (res.ok) {
+          if (!tries) good++; count();
+          $('#fb', box).innerHTML = `<div class="why">Juste.${tries ? ' Il compte comme entraînement, pas dans la barre.' : ''}<p class="ar">صحيح.</p></div><div class="row"><button class="primary" type="button" id="nq">Suivant</button></div>`;
+          $$('input, form button', box).forEach(x => x.disabled = true); $('#nq', box).onclick = next;
+          if (good >= GOAL) finish(n);
+        } else {
+          tries++;
+          $('#fb', box).innerHTML = `<div class="why no">${both(res.msg, res.ar)}</div>${tries > 1 ? `<p>Réponse : ${mx(QG.show(ex.ans[0]))}</p><div class="row"><button type="button" id="nq">Un autre</button></div>` : ''}`;
+          if (tries > 1) $('#nq', box).onclick = next;
+        }
+      };
+    };
+    next();
+  };
+  return { math, mx, tx, bi, why, head, estimate, detective, vf, train };
+};

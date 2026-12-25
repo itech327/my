@@ -76,7 +76,7 @@ const QG = (() => {
     const t = ex.traps.find(t => t[0].every((a, i) => eq(a, v[i])));
     return t ? { ok: false, msg: t[1], ar: t[2] } : { ok: false, msg: ex.hint[0], ar: ex.hint[1] };
   };
-  return { G, check, parse, show };
+  return { G, check, parse, show, Q, add, sub, mul, div, eq };
 })();
 if (typeof module !== 'undefined') module.exports = QG;
 
