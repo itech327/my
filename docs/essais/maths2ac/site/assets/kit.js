@@ -11,16 +11,21 @@ window.KIT = ({ $, $$, esc, both, toast, finish }) => {
   const why = (ok, f, a) => `<div class="why ${ok ? '' : 'no'}">${bi(f, a)}</div>`;
   const head = (el, t, a) => { el.innerHTML = `<h2>${esc(t)}</h2><p class="ar">${esc(a)}</p><div class="box"></div>`; return $('.box', el); };
 
+  /* accroche : scène animée et défi lu à voix haute */
+  const hookHtml = h => `<div class="hook">${h.fig}<p class="cri ar keep" lang="ar" dir="rtl">${esc(h.say)}</p><button type="button" class="hplay">▶ <span class="ar keep">سمع التحدي</span></button><audio preload="none" src="${h.voix}"></audio></div>`;
+  const hookPlay = root => { const b = $('.hplay', root); if (b) b.onclick = () => { const s = $('.hook audio', root); s.currentTime = 0; s.play().catch(() => toast('Audio indisponible')); }; };
+
   /* une estimation : choisir, puis lire pourquoi ; on peut corriger */
   const estimate = (n, o) => el => {
     const box = head(el, o.t, o.ta);
-    box.innerHTML = `${bi(o.q, o.qa)}${o.fig || ''}<div class="opts">${o.opts.map((p, i) => `<button type="button" data-o="${i}">${tx(p[0])}<span class="ar">${tx(p[1])}</span></button>`).join('')}</div><div id="fb" aria-live="polite"></div>`;
+    box.innerHTML = `${o.hook ? hookHtml(o.hook) : ''}${bi(o.q, o.qa)}${o.fig || ''}<div class="opts">${o.opts.map((p, i) => `<button type="button" data-o="${i}">${tx(p[0])}<span class="ar">${tx(p[1])}</span></button>`).join('')}</div><div id="fb" aria-live="polite"></div>`;
+    if (o.hook) hookPlay(box);
     $$('[data-o]', box).forEach(b => b.onclick = () => {
       const p = o.opts[+b.dataset.o], ok = +b.dataset.o === o.good;
       $$('[data-o]', box).forEach(x => x.classList.remove('wrong'));
       b.classList.add(ok ? 'right' : 'wrong');
       $('#fb', box).innerHTML = why(ok, p[2], p[3]);
-      if (ok) { $$('[data-o]', box).forEach(x => x.disabled = true); finish(n); }
+      if (ok) { $$('[data-o]', box).forEach(x => x.disabled = true); finish(n); const s = $('.scene', box); if (s) { s.classList.add('play'); s.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
     });
   };
 
@@ -90,5 +95,5 @@ window.KIT = ({ $, $$, esc, both, toast, finish }) => {
     };
     next();
   };
-  return { math, mx, tx, bi, why, head, estimate, detective, vf, train };
+  return { hookHtml, hookPlay, math, mx, tx, bi, why, head, estimate, detective, vf, train };
 };

@@ -132,19 +132,27 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
   const loupe = pic('Une loupe sur un raisonnement', '<rect class="c" x="50" y="14" width="190" height="82" rx="8"/><path class="l" d="M68 36h120M68 76h96"/><path d="M68 56h130" stroke="var(--bad)" stroke-width="7" stroke-linecap="round"/><circle cx="212" cy="54" r="30" fill="none" stroke="var(--acc)" stroke-width="7"/><path d="M234 76l30 26" stroke="var(--acc)" stroke-width="11" stroke-linecap="round"/><text x="212" y="65">≠</text>');
   const vrai = pic('Vrai ou faux', '<circle cx="118" cy="55" r="40" fill="var(--x1)"/><path d="M100 56l13 13 25-27" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="212" cy="55" r="40" fill="var(--bad)"/><path d="M198 41l28 28M226 41l-28 28" stroke="#fff" stroke-width="9" stroke-linecap="round"/>');
   const cible = pic('Une cible et une flèche', '<circle cx="160" cy="55" r="48" fill="var(--x2)"/><circle cx="160" cy="55" r="32" fill="var(--card)"/><circle cx="160" cy="55" r="17" fill="var(--x1)"/><circle cx="160" cy="55" r="5" fill="var(--u)"/><path d="M160 55L256 12M244 8l14 3-6 13" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>');
+  /* scènes d'accroche : elles bougent avant la réponse, la preuve ne se joue qu'après la bonne */
+  const man = (x, c) => `<g transform="translate(${x} 0)"><g class="breathe"><circle cx="0" cy="62" r="13" fill="${c}"/><path d="M0 76v34M0 84l-16 14M0 84l16 14M0 110l-12 26M0 110l12 26" stroke="${c}" stroke-width="6" stroke-linecap="round" fill="none"/></g></g>`;
+  const scene = (label, body) => `<svg class="scene" viewBox="0 0 360 180" role="img" aria-label="${label}" direction="ltr">${body}</svg>`;
+  const HOOK = {
+    sym: { voix: 'voix/miroir.mp3?v=1', say: 'رجعتي بمتر واحد… وتصويرتك؟ رد بالك، فيها فخ!', fig: scene('Un élève devant un grand miroir, avec son image', `<path d="M0 140h360" class="floor"/><rect x="176" y="14" width="8" height="126" rx="3" class="glass"/><path class="shine" d="M177 120l6-18"/><g class="me">${man(130, 'var(--u)')}</g><g class="twin">${man(230, 'var(--x2)')}</g><g class="gap0"><path d="M130 158H180M130 151v14M180 151v14" class="rule"/><text x="155" y="176">2 m</text></g><g class="gap1"><path d="M105 158H255M105 151v14M255 151v14" class="rule"/><text x="180" y="176">6 m</text></g>`) },
+    mid: { voix: 'voix/mare.mp3?v=1', say: 'تقيس الضاية بلا ما تفزگ رجليك… كيفاش؟', fig: scene('Une mare entre B et C et un point A sur la terre ferme', `<ellipse cx="180" cy="142" rx="112" ry="26" class="water"/><ellipse cx="150" cy="140" rx="22" ry="6" class="wave"/><ellipse cx="212" cy="147" rx="18" ry="5" class="wave w2"/><path d="M180 18L50 142M180 18L310 142" class="way"/><path d="M50 142H310" class="ask"/><path d="M115 80H245" class="mn"/><circle cx="180" cy="18" r="6" fill="var(--ink)"/><circle cx="115" cy="80" r="6" fill="var(--u)"/><circle cx="245" cy="80" r="6" fill="var(--u)"/><circle cx="50" cy="142" r="6" fill="var(--ink)"/><circle cx="310" cy="142" r="6" fill="var(--ink)"/><circle class="walk" r="8" fill="var(--x1)"/><text x="180" y="14" dy="-2">A</text><text x="36" y="146">B</text><text x="324" y="146">C</text><text x="98" y="78">M</text><text x="262" y="78">N</text><text x="180" y="72">35 m</text><text x="180" y="138" class="q0">? m</text><text x="180" y="138" class="q1">70 m</text>`) },
+  };
+
   const covers = {
     sym: pic('Deux triangles de part et d’autre d’un axe', '<path d="M160 6v100" stroke="var(--bad)" stroke-width="4" stroke-dasharray="10 7"/><path d="M140 20L80 92h60Z" fill="var(--u)"/><path d="M180 20l60 72h-60Z" fill="var(--x2)"/>'),
     mid: pic('Un triangle et sa droite des milieux', '<path d="M160 8L84 100h152Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><path d="M84 100h152" stroke="var(--x2)" stroke-width="7"/><path d="M122 54h76" stroke="var(--x1)" stroke-width="7"/><circle cx="122" cy="54" r="7" fill="var(--u)"/><circle cx="198" cy="54" r="7" fill="var(--u)"/>'),
   };
   const lesson = (id, title, labName, gens, views) => ({
-    title, views: [...views, K.train(4, gens, NOTE)], art: [q4, lab, loupe, vrai, cible], cover: covers[id],
+    hook: HOOK[id], title, views: [...views, K.train(4, gens, NOTE)], art: [q4, lab, loupe, vrai, cible], cover: covers[id],
     sess: [['L’énigme', 'اللغز', 'Ton estimation d’abord'], labName, ['Le détective', 'المحقق', 'Trouver la ligne fausse'], ['Vrai ou faux ?', 'صحيح أم خطأ؟', 'Décider vite, et savoir pourquoi'], ['L’entraînement', 'التمرين', 'Des exercices qui changent à chaque fois']],
   });
 
   return {
     sym: lesson('sym', ['La symétrie axiale', 'التماثل المحوري', 'Ton image dans un miroir n’est pas où tu la crois.', 'صورتك في المرآة ليست حيث تظن.'],
       ['Place l’image', 'ضع المماثل', 'Trois axes, dont un penché'], G.sym, [
-      K.estimate(0, { t: 'Le miroir', ta: 'المرآة', q: 'Tu es à 2 m d’un grand miroir. Tu recules de 1 m. La distance entre toi et ton image augmente de…', qa: 'أنت على بعد 2 m من المرآة وتتراجع 1 m. المسافة بينك وبين صورتك تزداد بـ…',
+      K.estimate(0, { hook: HOOK.sym, t: 'Le miroir', ta: 'المرآة', q: 'Tu es à 2 m d’un grand miroir. Tu recules de 1 m. La distance entre toi et ton image augmente de…', qa: 'أنت على بعد 2 m من المرآة وتتراجع 1 m. المسافة بينك وبين صورتك تزداد بـ…',
         opts: [['0 m', 'لا تتغير', 'L’image ne reste pas sur place : elle bouge aussi.', 'الصورة لا تبقى في مكانها.'], ['1 m', 'متر واحد', 'Toi, tu recules de 1 m. Mais ton image, que fait-elle ?', 'أنت تتراجع مترا، وماذا تفعل صورتك؟'], ['2 m', 'متران', 'L’image est aussi loin derrière le miroir que toi devant : tu recules de 1 m, elle aussi. [[4 → 6]] m.', 'الصورة تبعد خلف المرآة بقدر بعدك أمامها: تتحرك هي أيضا.']], good: 2 }),
       miroir,
       K.detective(2, [
@@ -162,7 +170,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
     ]),
     mid: lesson('mid', ['La droite des milieux', 'مستقيم المنتصفين', 'Mesurer une longueur que l’on ne peut pas parcourir.', 'قياس طول لا يمكن قطعه.'],
       ['Deux points qui glissent', 'نقطتان تنزلقان', 'Quand (MN) devient-elle parallèle ?'], G.mid, [
-      K.estimate(0, { t: 'La mare', ta: 'البركة', q: 'Une mare sépare B et C. D’un point A, tu vas jusqu’au milieu M de [AB] et au milieu N de [AC]. Tu mesures MN = 35 m. Et BC ?', qa: 'بركة تفصل B عن C. من A تصل إلى منتصفي [AB] و [AC] وتقيس MN = 35 m. كم BC؟',
+      K.estimate(0, { hook: HOOK.mid, t: 'La mare', ta: 'البركة', q: 'Une mare sépare B et C. D’un point A, tu vas jusqu’au milieu M de [AB] et au milieu N de [AC]. Tu mesures MN = 35 m. Et BC ?', qa: 'بركة تفصل B عن C. من A تصل إلى منتصفي [AB] و [AC] وتقيس MN = 35 m. كم BC؟',
         opts: [['35 m', '35 مترا', 'MN est plus près de A : le triangle s’élargit en descendant.', 'المثلث يتسع كلما ابتعدنا عن A.'], ['70 m', '70 مترا', 'BC est le double de MN. La suite de la leçon montre pourquoi on peut l’affirmer.', 'BC ضعف MN، وسيظهر السبب في الدرس.'], ['On ne peut pas savoir sans la forme du triangle.', 'لا يمكن دون معرفة شكل المثلث', 'Surprenant : la forme ne compte pas. Tu le vérifieras au labo.', 'الشكل لا يؤثر، ستتحقق في المختبر.']], good: 1 }),
       milieux,
       K.detective(2, [
