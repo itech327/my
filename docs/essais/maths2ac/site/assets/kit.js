@@ -83,7 +83,7 @@ window.KIT = ({ $, $$, esc, both, toast, finish }) => {
           if (good >= GOAL) finish(n);
         } else {
           tries++;
-          $('#fb', box).innerHTML = `<div class="why no">${both(res.msg, res.ar)}</div>${tries > 1 ? `<p>Réponse : ${mx(QG.show(ex.ans[0]))}</p><div class="row"><button type="button" id="nq">Un autre</button></div>` : ''}`;
+          $('#fb', box).innerHTML = `<div class="why no">${both(res.msg, res.ar)}</div>${tries > 1 ? `<p>Réponse : ${mx(ex.dec || QG.show(ex.ans[0]))}</p><div class="row"><button type="button" id="nq">Un autre</button></div>` : ''}`;
           if (tries > 1) $('#nq', box).onclick = next;
         }
       };

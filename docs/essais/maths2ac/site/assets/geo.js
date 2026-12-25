@@ -7,23 +7,23 @@ const GEOG = (Z => {
   const ex = (kind, what, whatAr, q, v, traps, hint) => {
     const seen = [v];
     traps = traps.filter(([t]) => t >= 0 && !seen.includes(t) && seen.push(t)).map(([t, f, a]) => [[val(t)], f, a]);
-    return { kind, what, whatAr, q, v, ans: [val(v)], traps, hint };
+    return { kind, what, whatAr, q, v, ans: [val(v)], traps, hint, dec: num(v) };
   };
   /* un nombre de demi-centimètres entre a et b */
   const len = (r, a, b) => int(r, a * 2, b * 2) / 2;
 
   const sym = [
     r => { const d = len(r, 2, 9);
-      return ex('Distance à l’axe', 'A est à cette distance de (Δ). Combien mesure AA′ ?', 'ما هو طول AA′؟', `d(A ; Δ) = ${num(d)} cm`, 2 * d,
+      return ex('Distance à l’axe', 'A′ est le symétrique de A par rapport à (Δ). Combien mesure AA′ ?', 'ما هو طول AA′؟', `A est à ${num(d)} cm de (Δ)`, 2 * d,
         [[d, 'AA′ traverse l’axe : il y a la même distance des deux côtés.', 'AA′ يقطع المحور: نفس المسافة من الجهتين.']], ['(Δ) est la médiatrice de [AA′].', 'المحور هو واسط [AA′].']); },
     r => { const d = len(r, 2, 9);
-      return ex('Retour à l’axe', 'À quelle distance de (Δ) se trouve A ?', 'ما المسافة بين A والمحور؟', `AA′ = ${num(2 * d)} cm`, d,
+      return ex('Retour à l’axe', 'A′ est le symétrique de A par rapport à (Δ). À quelle distance de (Δ) se trouve A ?', 'ما المسافة بين A والمحور؟', `AA′ = ${num(2 * d)} cm`, d,
         [[2 * d, 'C’est la distance de A à A′. L’axe est au milieu.', 'هذا طول AA′ والمحور في المنتصف.'], [4 * d, 'Il faut diviser par 2, pas multiplier.', 'نقسم على 2 ولا نضرب.']], ['L’axe coupe [AA′] en son milieu.', 'المحور يقطع [AA′] في منتصفه.']); },
     r => { const ab = len(r, 3, 12), d = len(r, 1, 6);
-      return ex('Longueurs', 'A′ et B′ sont les symétriques de A et B. Calcule A′B′.', 'احسب A′B′', `AB = ${num(ab)} cm ; d(A ; Δ) = ${num(d)} cm`, ab,
+      return ex('Longueurs', 'A′ et B′ sont les symétriques de A et B par rapport à (Δ). Calcule A′B′.', 'احسب A′B′', `AB = ${num(ab)} cm ; A est à ${num(d)} cm de (Δ)`, ab,
         [[2 * ab, 'La symétrie conserve les longueurs : rien ne double.', 'التماثل يحافظ على المسافات.'], [ab + 2 * d, 'La distance à l’axe ne change pas la longueur du segment.', 'المسافة إلى المحور لا تغيّر طول القطعة.']], ['Une figure et sa symétrique sont superposables.', 'الشكل ومماثله قابلان للتطابق.']); },
     r => { const a = int(r, 25, 155); if (a === 90) return sym[3](r);
-      return ex('Angles', 'Que mesure l’angle A′B′C′, en degrés ?', 'ما قياس الزاوية A′B′C′ بالدرجة؟', `ABC = ${a}°`, a,
+      return ex('Angles', 'A′B′C′ est le symétrique de l’angle ABC par rapport à (Δ). Que mesure-t-il, en degrés ?', 'ما قياس الزاوية A′B′C′ بالدرجة؟', `angle ABC = ${a}°`, a,
         [[180 - a, 'La symétrie conserve les angles : on ne prend pas le supplément.', 'التماثل يحافظ على قياس الزوايا.'], [360 - a, 'L’image se retourne, mais l’angle garde sa mesure.', 'الشكل ينقلب وقياس الزاوية لا يتغير.']], ['Longueurs et angles sont conservés.', 'المسافات والزوايا محفوظة.']); },
   ];
 
@@ -67,7 +67,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
   const dot = (p, cls, name) => `<circle class="${cls}" cx="${X(p[0])}" cy="${Y(p[1])}" r="7"/><text x="${X(p[0])}" y="${Y(p[1]) - 11}">${name}</text>`;
   const miroir = el => {
     const box = head(el, 'Place l’image', 'ضع المماثل');
-    const R = [{ axis: 'v', a: [-3, 2], f: 'L’axe est vertical.', ar: 'المحور رأسي.' }, { axis: 'h', a: [2, 3], f: 'L’axe est horizontal.', ar: 'المحور أفقي.' }, { axis: 'o', a: [-1, 3], f: 'L’axe est penché. Attention au piège.', ar: 'المحور مائل، انتبه للفخ.' }];
+    const R = [{ axis: 'v', a: [-3, 2], s: [1, -2], f: 'L’axe est vertical.', ar: 'المحور رأسي.' }, { axis: 'h', a: [2, 3], s: [-2, -1], f: 'L’axe est horizontal.', ar: 'المحور أفقي.' }, { axis: 'o', a: [-1, 3], s: [-3, -2], f: 'L’axe est penché. Attention au piège.', ar: 'المحور مائل، انتبه للفخ.' }];
     const WHY = {
       same: ['A est resté sur place : seuls les points de (Δ) sont leur propre image.', 'بقيت A في مكانها: فقط نقط المحور تبقى ثابتة.'],
       perp: ['La droite (AA′) doit être perpendiculaire à (Δ).', 'يجب أن يكون (AA′) عمودياً على المحور.'],
@@ -75,8 +75,8 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
     };
     let k = 0;
     const load = () => {
-      const { axis, a, f, ar } = R[k];
-      box.innerHTML = `${bi(`${k + 1} / 3. ${f} Déplace A′ jusqu’au symétrique de A par rapport à (Δ).`, `${ar} حرّك A′ إلى مماثل A بالنسبة للمحور.`)}<div id="fig"></div>${slider('x', '↔', -5, 5, a[0])}${slider('y', '↕', -5, 5, a[1])}<div class="row" id="vr"><button type="button" class="primary" id="ck">Vérifier</button></div><div id="fb" aria-live="polite"></div>`;
+      const { axis, a, s, f, ar } = R[k];
+      box.innerHTML = `${bi(`${k + 1} / 3. ${f} Déplace A′ jusqu’au symétrique de A par rapport à (Δ).`, `${ar} حرّك A′ إلى مماثل A بالنسبة للمحور.`)}<div id="fig"></div>${slider('x', '↔', -5, 5, s[0])}${slider('y', '↕', -5, 5, s[1])}<div class="row" id="vr"><button type="button" class="primary" id="ck">Vérifier</button></div><div id="fb" aria-live="polite"></div>`;
       const draw = ok => {
         const p = [+$('#x', box).value, +$('#y', box).value], d = AXES[axis].d, m = [(a[0] + p[0]) / 2, (a[1] + p[1]) / 2];
         $('#vx', box).textContent = String(p[0]).replace('-', '−'); $('#vy', box).textContent = String(p[1]).replace('-', '−');
@@ -108,8 +108,8 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
   /* ---- labo milieux : M sur [AB], N sur [AC] ---- */
   const milieux = el => {
     const box = head(el, 'Deux points qui glissent', 'نقطتان تنزلقان'), got = new Set();
-    const ms = [['Place M et N aux milieux, puis déplace A d’au moins 3 cases en tout.', 'ضع M و N في المنتصفين ثم حرّك A.'], ['Obtiens (MN) parallèle à (BC) avec MN plus long que la moitié de BC.', 'اجعل (MN) موازياً و MN أطول من نصف BC.'], ['Garde M au milieu et casse le parallélisme.', 'أبق M في المنتصف وأفسد التوازي.']];
-    box.innerHTML = `${bi('BC = 8 cm. Règle la position de M et de N, et déforme le triangle avec A.', 'BC = 8 cm. غيّر موضعي M و N وشكل المثلث.')}<div id="fig"></div>${slider('m', 'M', 1, 9, 3)}${slider('n', 'N', 1, 9, 7)}${slider('x', 'A ↔', 1, 7, 3)}${slider('y', 'A ↕', 3, 6, 5)}<div class="eq" id="e" aria-live="polite"></div><ul class="missions">${ms.map((m, i) => `<li data-m="${i}">${tx(m[0])}<p class="ar">${tx(m[1])}</p></li>`).join('')}</ul>`;
+    const ms = [['Mets M et N sur ½, puis fais bouger A de 3 crans : MN change-t-il ?', 'ضع M و N على ½ ثم حرّك A بثلاث درجات: هل يتغير MN؟'], ['Obtiens (MN) parallèle à (BC) avec MN plus long que la moitié de BC.', 'اجعل (MN) موازياً و MN أطول من نصف BC.'], ['Garde M au milieu et casse le parallélisme.', 'أبق M في المنتصف وأفسد التوازي.']];
+    box.innerHTML = `${bi('BC = 8 cm. Règle M et N : ½ est le milieu, 3/10 veut dire aux trois dixièmes du côté en partant de A. Déforme le triangle avec A.', 'غيّر موضعي M و N انطلاقاً من A: ½ هو المنتصف. ثم غيّر شكل المثلث. طول BC هو 8 cm.')}<div id="fig"></div>${slider('m', 'M', 1, 9, 3)}${slider('n', 'N', 1, 9, 7)}${slider('x', 'A ↔', 1, 7, 3)}${slider('y', 'A ↕', 3, 6, 5)}<div class="eq" id="e" aria-live="polite"></div><ul class="missions">${ms.map((m, i) => `<li data-m="${i}">${tx(m[0])}<p class="ar">${tx(m[1])}</p></li>`).join('')}</ul>`;
     let from = null;
     const tick = i => { if (got.has(i)) return; got.add(i); $(`[data-m="${i}"]`, box).classList.add('ok'); toast('Mission réussie'); if (got.size === 3) finish(1); };
     const draw = touched => {
@@ -173,7 +173,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
       K.vf(3, [
         ['La droite des milieux est parallèle au troisième côté.', true, 'C’est la propriété directe.', 'هذه هي الخاصية المباشرة.'],
         ['Un triangle a une seule droite des milieux.', false, 'Il en a trois, une pour chaque paire de côtés.', 'له ثلاثة مستقيمات.'],
-        ['Si MN = BC ÷ 2, alors M et N sont forcément les milieux.', false, 'Un segment de 4 cm peut joindre d’autres points des deux côtés. La longueur seule ne suffit pas.', 'الطول وحده لا يكفي.'],
+        ['Si MN = BC ÷ 2, alors M et N sont forcément les milieux.', false, 'Avec BC = 8 cm, par exemple, un segment de 4 cm peut aussi joindre d’autres points des deux côtés. La longueur seule ne suffit pas.', 'الطول وحده لا يكفي.'],
         ['Si BC = 9 cm, le segment des milieux mesure 4,5 cm.', true, 'La moitié de 9.', 'نصف 9.'],
         ['La parallèle à (BC) passant par le milieu de [AB] coupe [AC] en son milieu.', true, 'C’est la réciproque.', 'هذه هي الخاصية العكسية.'],
       ]),

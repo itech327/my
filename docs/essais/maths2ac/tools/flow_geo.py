@@ -25,6 +25,7 @@ with sync_playwright() as p:
         go('#/' + L); shot(L + '-0'); assert g.locator('.path li a').count() == 5
         go(f'#/{L}/1'); g.click(f'[data-o="{(gi + 1) % 3}"]'); assert not nxt(); g.click(f'[data-o="{gi}"]'); shot(L + '-1'); assert nxt()
         go(f'#/{L}/2'); shot(L + '-2a')
+        if L == 'sym': assert g.input_value('#x') == '1' and g.input_value('#y') == '-2'
         if L == 'sym':
             def place(x, y): setv('x', x); setv('y', y); g.click('#ck')
             for x, y, w in ((-3, 2, 'resté'), (-3, -2, 'perpendiculaire'), (5, 2, 'distance')):
@@ -46,6 +47,11 @@ with sync_playwright() as p:
         for k, v in enumerate({'sym': '11010', 'mid': '10011'}[L]): g.click(f'[data-v="{v}"]'); shot(f'{L}-4{k}'); g.click('#nc')
         assert nxt() and '5 / 5' in g.inner_text('#body'), L + ' vf'
         go(f'#/{L}/5'); g.fill('form input', '999'); g.click('form [type=submit]'); shot(L + '-5a')
+        g.click('form [type=submit]'); assert '/' not in g.inner_text('#fb p:last-of-type') if g.locator('#fb p').count() else True
+        for _ in range(12):
+            if ',' in g.inner_text('#fb') or int(g.get_attribute('#expr', 'data-sol').split('/')[1]) > 1: break
+            g.click('#nq'); g.fill('form input', '999'); g.click('form [type=submit]'); g.click('form [type=submit]')
+        t = g.locator('#fb .math').last.inner_text(); assert '/' not in t and '\n' not in t, t; shot(L + '-5r'); g.click('#nq')
         for i in range(9):
             sol = g.get_attribute('#expr', 'data-sol'); a, d = map(int, sol.split('/'))
             g.fill('form input', str(a / d).replace('.0', '') if d > 1 else str(a)); g.click('form [type=submit]'); shot(L + '-5b'); g.click('#nq')
