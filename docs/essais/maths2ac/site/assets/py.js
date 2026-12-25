@@ -1,6 +1,6 @@
 /* Théorème de Pythagore : générateurs purs (testés par node) puis les six stations. */
 const PYG = (() => {
-  const T = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20], [7, 24, 25], [20, 21, 29], [1.5, 2, 2.5], [4.5, 6, 7.5], [2.5, 6, 6.5]];
+  const T = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20], [7, 24, 25], [20, 21, 29]];
   const num = v => String(Math.round(v * 100) / 100).replace('.', ',');
   const pick = (r, l) => l[Math.floor(r() * l.length)];
   const names = [['ABC', 'A', 'B', 'C'], ['DEF', 'E', 'D', 'F'], ['RST', 'S', 'R', 'T'], ['KLM', 'L', 'K', 'M']];
@@ -11,16 +11,17 @@ const PYG = (() => {
   };
   const ROOT = ['Tu as trouvé le carré du côté : il reste à prendre la racine carrée.', 'وجدت مربع الضلع: بقي أن تأخذ الجذر المربع.'];
   const SUM = ['On n’additionne pas les longueurs : le théorème porte sur les carrés des côtés.', 'لا نجمع الأطوال: المبرهنة تخص مربعات الأضلاع.'];
+  const DIFF = ['On ne soustrait pas les longueurs : on soustrait les carrés des côtés.', 'لا نطرح الأطوال: نطرح مربعات الأضلاع.'];
   const G = {
     hyp(r) { const [a, b, c] = pick(r, T), [t, R, P, Q] = pick(r, names);
       return make({ kind: 'L’hypoténuse', q: `${t} est rectangle en ${R}. ${R}${P} = ${num(a)} cm et ${R}${Q} = ${num(b)} cm. Calcule ${P}${Q}.`, ar: 'احسب طول الوتر', sol: c, sides: [a, b, c],
         traps: [[c * c, ...ROOT], [a + b, ...SUM], [(a * a + b * b) / 2, 'Prendre la racine carrée ne veut pas dire diviser par 2.', 'الجذر المربع ليس قسمة على 2.']] }); },
     cote(r) { const [a, b, c] = pick(r, T), [t, R, P, Q] = pick(r, names);
       return make({ kind: 'Un côté de l’angle droit', q: `${t} est rectangle en ${R}. ${P}${Q} = ${num(c)} cm et ${R}${P} = ${num(a)} cm. Calcule ${R}${Q}.`, ar: 'احسب طول أحد ضلعي الزاوية القائمة', sol: b, sides: [a, b, c],
-        traps: [[b * b, ...ROOT], [c - a, ...SUM], [Math.sqrt(c * c + a * a), 'L’hypoténuse est le plus grand côté : ici on soustrait les carrés.', 'الوتر هو أكبر ضلع: هنا نطرح المربعين.']] }); },
+        traps: [[b * b, ...ROOT], [c - a, ...DIFF], [Math.sqrt(c * c + a * a), 'L’hypoténuse est le plus grand côté : ici on soustrait les carrés.', 'الوتر هو أكبر ضلع: هنا نطرح المربعين.']] }); },
     echelle(r) { const [a, b, c] = pick(r, T.filter(t => t[2] <= 13));
       return make({ kind: 'L’échelle', q: `Une échelle de ${num(c)} m est posée contre un mur. Son pied est à ${num(a)} m du mur. À quelle hauteur touche-t-elle le mur ?`, ar: 'سلّم مسنود على حائط: ما علو نقطة التماس؟', sol: b, sides: [a, b, c],
-        traps: [[c - a, ...SUM], [b * b, ...ROOT], [Math.sqrt(c * c + a * a), 'L’échelle est l’hypoténuse : c’est le plus grand côté.', 'السلم هو الوتر، أي أطول ضلع.']] }); },
+        traps: [[c - a, ...DIFF], [b * b, ...ROOT], [Math.sqrt(c * c + a * a), 'L’échelle est l’hypoténuse : c’est le plus grand côté.', 'السلم هو الوتر، أي أطول ضلع.']] }); },
   };
   const check = (ex, v) => {
     if (Math.abs(v - ex.sol) < 1e-9) return { ok: true };
@@ -43,16 +44,16 @@ if (typeof window !== 'undefined') window.PY = ({ $, $$, esc, ar, both, toast, f
     el.innerHTML = `<h2>L’échelle et la fenêtre</h2><p class="ar">السلم والنافذة</p>
       ${voix('sellom', 'الشرجم طالع فالحيط بربعة ديال الميترو، ورجل السلوم بعيدة على الحيط بتلاتة. شحال خاص يكون طول السلوم؟ عطيني تقديرك!')}
       <svg class="py" viewBox="0 0 320 250" role="img" aria-label="Un mur, une fenêtre à 4 m et une échelle" direction="ltr">
-        <path d="M30 210H310" class="g"/><rect x="70" y="16" width="34" height="194" class="wall"/><rect x="78" y="38" width="20" height="24" class="win"/>
-        <path id="ech" class="lad"/><path class="dim" d="M104 224H212M104 219v10M212 219v10M56 210V50M51 210h10M51 50h10"/>
-        <text x="158" y="242">3 m</text><text x="36" y="134">4 m</text><text id="lt" x="200" y="120"></text></svg>
-      <label class="sl">l’échelle <input type="range" id="g" min="3.5" max="7" step="0.5" value="3.5"><b id="vg">3,5 m</b></label>
+        <path d="M30 210H310" class="g"/><rect x="70" y="2" width="34" height="208" class="wall"/><rect x="78" y="38" width="20" height="24" class="win"/>
+        <path id="ech" class="lad"/><path class="dim" d="M104 224H224M104 219v10M224 219v10M56 210V50M51 210h10M51 50h10"/>
+        <text x="164" y="242">3 m</text><text x="36" y="134">4 m</text><text id="lt" x="200" y="120"></text></svg>
+      <label class="sl">l’échelle <input type="range" id="g" min="3.5" max="6" step="0.5" value="3.5"><b id="vg">3,5 m</b></label>
       <div class="row"><button class="primary" type="button" id="try">Poser mon estimation</button></div><div id="fb" aria-live="polite"></div>`;
     bindVoix(el);
     $('#g', el).oninput = e => { $('#vg', el).textContent = num(+e.target.value) + ' m'; $('#fb', el).innerHTML = ''; };
     $('#try', el).onclick = () => {
       const L = +$('#g', el).value, h = Math.sqrt(L * L - 9), u = 40, top = 210 - h * u;
-      $('#ech', el).setAttribute('d', `M${104 + 3 * 36} 210L104 ${top}`);
+      $('#ech', el).setAttribute('d', `M224 210L104 ${top}`);
       $('#lt', el).textContent = num(L) + ' m';
       const good = L === 5;
       $('#fb', el).innerHTML = good
@@ -65,22 +66,23 @@ if (typeof window !== 'undefined') window.PY = ({ $, $$, esc, ar, both, toast, f
   /* 2 · les carrés sur les côtés, avec un angle réglable */
   function carres(el) {
     const seen = new Set();
-    el.innerHTML = `<h2>Les carrés sur les côtés</h2><p class="ar">المربعات على الأضلاع</p>${bi('Change l’angle. Pour quel angle les deux petits carrés valent-ils exactement le grand ?', 'غيّر الزاوية. متى يساوي مجموع المربعين الصغيرين المربع الكبير بالضبط؟')}
+    el.innerHTML = `<h2>Les carrés sur les côtés</h2><p class="ar">المربعات على الأضلاع</p>${bi('Change l’angle. Pour quel angle les carrés de 9 et de 16 valent-ils ensemble exactement le troisième ?', 'غيّر الزاوية. متى يساوي مجموع المربعين 9 و16 المربع الثالث بالضبط؟')}
       <svg class="py" id="s" role="img" direction="ltr"></svg>
       <label class="sl">angle <input type="range" id="t" min="50" max="130" step="5" value="60"><b id="vt"></b></label><div class="eq" id="e" aria-live="polite"></div><div id="fb" aria-live="polite"></div>`;
     const a = 3, b = 4, u = 24;
-    const draw = () => {
-      const deg = +$('#t', el).value, t = deg * Math.PI / 180;
+    let box;
+    const draw = (deg = +$('#t', el).value) => {
+      const t = deg * Math.PI / 180;
       const C = [0, 0], A = [b * u, 0], B = [a * u * Math.cos(t), -a * u * Math.sin(t)];
       /* carré extérieur sur [PQ], à l'opposé du troisième sommet R */
       const sq = (p, q, r) => { let n = [-(q[1] - p[1]), q[0] - p[0]]; if (n[0] * (r[0] - p[0]) + n[1] * (r[1] - p[1]) > 0) n = [-n[0], -n[1]]; return [p, q, [q[0] + n[0], q[1] + n[1]], [p[0] + n[0], p[1] + n[1]]]; };
       const S = [[sq(C, A, B), 16, 'k1'], [sq(C, B, A), 9, 'k2']], c2 = a * a + b * b - 2 * a * b * Math.cos(t);
       S.push([sq(A, B, C), c2, 'k3']);
-      const all = S.flatMap(s => s[0]), xs = all.map(p => p[0]), ys = all.map(p => p[1]), x = Math.min(...xs) - 6, y = Math.min(...ys) - 6;
+      const all = S.flatMap(s => s[0]);
       const mid = s => [s.reduce((m, p) => m + p[0], 0) / 4, s.reduce((m, p) => m + p[1], 0) / 4];
       const right = deg === 90;
       const svg = $('#s', el);
-      svg.setAttribute('viewBox', `${x} ${y} ${Math.max(...xs) - x + 6} ${Math.max(...ys) - y + 6}`);
+      if (box) svg.setAttribute('viewBox', box);
       svg.setAttribute('aria-label', `Triangle d’angle ${deg} degrés avec un carré sur chaque côté`);
       svg.innerHTML = S.map(([s, v, k]) => `<polygon class="${k}" points="${P(s)}"/><text class="w" x="${mid(s)[0]}" y="${mid(s)[1] + 5}">${num(Math.round(v * 10) / 10)}</text>`).join('') + `<polygon class="tri" points="${P([C, A, B])}"/>` + (right ? `<path class="ra" d="M10 0V-10H0"/>` : '');
       $('#vt', el).textContent = deg + '°';
@@ -88,10 +90,13 @@ if (typeof window !== 'undefined') window.PY = ({ $, $$, esc, ar, both, toast, f
       $('#e', el).innerHTML = `<bdi dir="ltr">9 + 16 ${right ? '=' : '≠'} ${c}</bdi>`;
       seen.add(deg < 90 ? 'a' : deg > 90 ? 'o' : 'd');
       $('#fb', el).innerHTML = right ? `<div class="why">${bi('Angle droit : 9 + 16 = 25. C’est le théorème de Pythagore. Le grand côté, en face de l’angle droit, s’appelle l’hypoténuse.', 'عند الزاوية القائمة: <bdi dir="ltr">9 + 16 = 25</bdi>. هذه مبرهنة فيتاغورس. الضلع المقابل للزاوية القائمة هو الوتر.')}</div>`
-        : `<div class="why no">${bi(deg < 90 ? 'Angle aigu : le grand carré est plus petit que la somme.' : 'Angle obtus : le grand carré est plus grand que la somme.', deg < 90 ? 'زاوية حادة: المربع الثالث أصغر من المجموع.' : 'زاوية منفرجة: المربع الثالث أكبر من المجموع.')}</div>`;
-      if (seen.has('d') && seen.size > 1) finish(1);
+        : `<div class="why no">${bi(deg < 90 ? 'Angle aigu : le troisième carré est plus petit que la somme.' : 'Angle obtus : le troisième carré est plus grand que la somme.', deg < 90 ? 'زاوية حادة: المربع الثالث أصغر من المجموع.' : 'زاوية منفرجة: المربع الثالث أكبر من المجموع.')}</div>`;
+      return all;
     };
-    $('#t', el).oninput = draw; draw();
+    const all = []; for (let d = 50; d <= 130; d += 5) all.push(...draw(d));
+    const xs = all.map(p => p[0]), ys = all.map(p => p[1]), x = Math.min(...xs) - 6, y = Math.min(...ys) - 6;
+    box = `${x} ${y} ${Math.max(...xs) - x + 6} ${Math.max(...ys) - y + 6}`; seen.clear(); draw();
+    $('#t', el).oninput = () => { draw(); if (seen.has('d') && seen.size > 1) finish(1); };
   }
 
   /* 3 · la preuve : quatre triangles glissent */
