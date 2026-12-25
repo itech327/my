@@ -34,5 +34,5 @@ with sync_playwright() as p:
     for i in range(9):
         g.fill('form input', g.get_attribute('#expr', 'data-sol').replace('.', ',')); g.click('form [type=submit]'); shot('6b'); g.click('#nq')
     assert nxt(); go('#/py'); shot('end'); print('xp', g.inner_text('#pts'))
-    go('#/pw'); assert g.locator('a[href="#/py"]').count() == 1
+    go('#/'); assert g.locator('a[href="#/py"]').count() == 1
     print('errors', errs); b.close()

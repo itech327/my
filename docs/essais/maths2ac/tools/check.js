@@ -58,3 +58,15 @@ console.log(bad ? 'FAIL ' + bad : `OK ${Object.keys(g.G).length * N} exercises`)
   }
   console.log('OK', n, 'Pythagore');
 }
+
+// Rationnels : réponse réduite, dénominateur positif, aucun piège égal à la réponse.
+{
+  const N = require('../site/assets/nb.js'), Z = require('../site/assets/q.js'); let c = 0;
+  for (const k in N.G) for (const g of N.G[k]) for (let i = 0; i < 1500; i++) {
+    const e = g(Math.random), [a] = e.ans;
+    if (!(a[1] > 0) || !Number.isInteger(a[0]) || !Z.check(e, [a]).ok) throw new Error('réponse ' + e.q);
+    for (const [v] of e.traps) if (Z.check(e, v).ok || !v[0][1]) throw new Error('piège ' + e.q);
+    c++;
+  }
+  console.log('OK', c, 'rationnels');
+}
