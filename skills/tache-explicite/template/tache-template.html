@@ -690,8 +690,8 @@ function section(id, n) { const [, fr, ar] = SECTIONS.find(s => s[0] === id); co
 function render() {
   const T = TASK, m = T.meta, main = $('#main');
   document.title = `${m.title} · Tâche explicite`;
-  const yr = (location.pathname.match(/maths-([123]ac)-/) || [])[1];
-  const back = '../taches.html' + (yr ? '#maths-' + yr : '');
+  const yr = location.pathname.match(/(maths|pc|svt)-([123]ac)-/);
+  const back = '../taches.html' + (yr ? '#' + yr[1] + '-' + yr[2] : '');
   $('#head').innerHTML = `<p class="brand"><a href="../"><svg class="mark" viewBox="0 0 48 32" aria-hidden="true"><path d="M4 26Q24 -6 44 26"/><circle cx="10" cy="17.8" r="3.6" fill="#e371cb"/><circle cx="24" cy="10" r="3.6" fill="#9b92dc"/><circle cx="38" cy="17.8" r="3.6" fill="#6ccdb6"/></svg>taalim.men</a><a href="${back}">← Toutes les tâches · <span lang="ar" dir="rtl">كل المهام</span></a></p><p class="num">${esc(m.kicker)} · Tâche ${m.tache} sur ${m.total}</p><div class="big" aria-hidden="true">${String(m.tache).padStart(2, '0')}</div><h1>${esc(m.title)}</h1><p class="ar" dir="rtl">${iso(m.titleAr)}</p><p>${esc(m.objective)}</p><p class="ar" dir="rtl">${iso(m.objectiveAr)}</p>`;
   $('#nav').innerHTML = SECTIONS.map(([id, fr], i) => `<a href="#s-${id}"><i aria-hidden="true">${i + 1}</i>${esc(fr)}</a>`).join('');
   let n = 0; const add = id => { const s = section(id, ++n); main.appendChild(s); return s; };
