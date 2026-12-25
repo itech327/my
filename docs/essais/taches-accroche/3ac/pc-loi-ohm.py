@@ -1,0 +1,18 @@
+"""Accroches, 3AC physique, loi d'Ohm."""
+LECON = 'pc-3ac-loi-ohm'
+T = {}
+T[1] = dict(aria="Un conducteur ohmique de 1 kiloohm traversé par 9 milliampères",
+ svg='<path class="l" d="M30 60H130M230 60H330V180H30V60"/><rect class="l" x="130" y="44" width="100" height="32" rx="4"/><text x="180" y="36" text-anchor="middle">1 kΩ</text><circle class="l" cx="30" cy="120" r="20"/><text x="30" y="126" text-anchor="middle">A</text><text x="80" y="126">9 mA</text><text class="q" x="230" y="135" text-anchor="middle">U = ?</text><g class="scn-rev"><text class="m1" x="230" y="110" text-anchor="middle">1 000 × 0,009</text><text class="m3" x="230" y="145" text-anchor="middle">9 V</text></g>',
+ tease="1 kΩ et 9 mA : la tension vaut-elle 9 V ou 9 000 V ?", teaseAr="<bdi dir=\"ltr\">1 kΩ</bdi> و <bdi dir=\"ltr\">9 mA</bdi>: هل التوتر <bdi dir=\"ltr\">9 V</bdi> أم <bdi dir=\"ltr\">9 000 V</bdi>؟",
+ q="la tension vaut…", opts=['9 000 V', '9 V', '0,009 V'], rev="U = R × I avec R = 1 000 Ω et I = 0,009 A : U = 9 V. Sans convertir les deux unités, on se trompe d’un facteur 1 000.", revAr="<bdi dir=\"ltr\">U = 1 000 × 0,009 = 9 V</bdi>.",
+ voix=["مقاومة ديال كيلو أوم، داز فيها تيار ديال تسعة ميلي أمبير. التوتر غادي يكون تسعة فولط، ولا تسعة آلاف؟"], qui=['سلمى'])
+T[2] = dict(aria="Sous la même pile, on remplace un conducteur de 100 ohms par un conducteur de 1000 ohms",
+ svg='<rect class="l" x="40" y="60" width="90" height="34" rx="4"/><text x="85" y="82" text-anchor="middle">100 Ω</text><rect class="l" x="230" y="60" width="90" height="34" rx="4"/><text x="275" y="82" text-anchor="middle">1 000 Ω</text><path class="l thin" d="M140 77H220M210 70L222 77L210 84"/><text x="85" y="140" text-anchor="middle">I</text><text class="q" x="275" y="140" text-anchor="middle">I ?</text><text x="180" y="200" text-anchor="middle">même pile : 9 V</text><g class="scn-rev"><text class="m1" x="85" y="140" text-anchor="middle">90 mA</text><text class="m3" x="275" y="140" text-anchor="middle">9 mA</text></g>',
+ tease="Même pile, mais une résistance 10 fois plus grande. L’intensité… ?", teaseAr="نفس العمود، لكن مقاومة أكبر بعشر مرات. ماذا يحدث لشدة التيار؟",
+ q="l’intensité…", opts=['est 10 fois plus grande', 'est 10 fois plus petite', 'ne change pas'], rev="I = U ÷ R : 9 ÷ 100 = 0,09 A, puis 9 ÷ 1 000 = 0,009 A. Dix fois moins de courant.", revAr="<bdi dir=\"ltr\">I = U ÷ R</bdi>: كلما كبرت المقاومة صغرت الشدة.",
+ voix=["بدلنا مقاومة ديال مية أوم بمقاومة ديال ألف أوم، بنفس البيل. الشدة ديال التيار غادي تكبر ولا تصغر؟"], qui=['إلياس'])
+T[3] = dict(aria="Deux points de mesure sur une caractéristique et une prévision pour 50 milliampères",
+ svg='<path class="l thin" d="M40 200H340M40 200V20"/><text x="330" y="220" text-anchor="end">I (mA)</text><text x="48" y="24">U (V)</text><circle class="l" cx="90" cy="176" r="5"/><circle class="l" cx="190" cy="128" r="5"/><text x="96" y="168">(10 ; 2)</text><text x="196" y="120">(30 ; 6)</text><text class="q" x="290" y="90" text-anchor="middle">50 mA → ?</text><g class="scn-rev"><path class="c1" opacity=".6" d="M40 200L320 64" /><text class="m3" x="290" y="60" text-anchor="middle">10 V</text></g>',
+ tease="2 V pour 10 mA, 6 V pour 30 mA. Et pour 50 mA ?", teaseAr="<bdi dir=\"ltr\">2 V</bdi> من أجل <bdi dir=\"ltr\">10 mA</bdi>، و<bdi dir=\"ltr\">6 V</bdi> من أجل <bdi dir=\"ltr\">30 mA</bdi>. وماذا عن <bdi dir=\"ltr\">50 mA</bdi>؟",
+ q="la tension sera…", opts=['10 V', '14 V', '50 V'], rev="U ÷ I = 2 ÷ 0,01 = 200 Ω pour les deux points. Pour 50 mA : U = 200 × 0,05 = 10 V. La droite passe par l’origine.", revAr="الخارج <bdi dir=\"ltr\">U ÷ I</bdi> ثابت: <bdi dir=\"ltr\">R = 200 Ω</bdi>.",
+ voix=["جوج فولط مع عشرة ميلي، وستة فولط مع تلاتين ميلي. وإلا وصلنا لخمسين ميلي، شحال غادي يكون التوتر؟"], qui=['سلمى'])

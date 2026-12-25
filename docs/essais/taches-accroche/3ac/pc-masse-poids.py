@@ -1,0 +1,18 @@
+"""Accroches, 3AC physique, masse et poids."""
+LECON = 'pc-3ac-masse-poids'
+T = {}
+T[1] = dict(aria="Un sac de ciment de 50 kilogrammes porté sur le dos",
+ svg='<circle class="l" cx="120" cy="50" r="16"/><path class="l" d="M120 66L120 140M120 140L100 200M120 140L140 200M120 90L150 70"/><rect class="l" x="135" y="60" width="90" height="56" rx="10"/><text x="180" y="94" text-anchor="middle">50 kg</text><path class="l thin" d="M260 70V160M250 150L260 165L270 150"/><text class="q" x="300" y="120" text-anchor="middle">? N</text><g class="scn-rev"><text class="m1" x="300" y="90" text-anchor="middle">50 × 10</text><text class="m3" x="300" y="120" text-anchor="middle">500 N</text></g>',
+ tease="Un sac de ciment de 50 kg sur ton dos : quelle force, en newtons ?", teaseAr="كيس إسمنت من <bdi dir=\"ltr\">50 kg</bdi> على ظهرك: ما القوة بالنيوتن؟",
+ q="son poids est d’environ…", opts=['5 N', '50 N', '500 N'], rev="P = m × g = 50 × 10 = 500 N. Le kilogramme mesure la masse ; le newton mesure la force.", revAr="الكتلة بالكيلوغرام والوزن بالنيوتن: <bdi dir=\"ltr\">P = 500 N</bdi>.",
+ voix=["شكارة ديال السيما فيها خمسين كيلو. شحال من نيوتن هاد الوزن اللي كتهز على ظهرك؟"], qui=['إلياس'])
+T[2] = dict(aria="Un pèse-bagage qui indique 280 newtons pour une valise, avec une limite de 23 kilogrammes",
+ svg='<path class="l" d="M180 20V60"/><rect class="l" x="150" y="60" width="60" height="40" rx="8"/><text x="180" y="86" text-anchor="middle">280 N</text><path class="l" d="M180 100V120"/><rect class="l" x="130" y="120" width="100" height="80" rx="12"/><text x="300" y="60" text-anchor="middle">limite</text><text x="300" y="84" text-anchor="middle">23 kg</text><text class="q" x="300" y="150" text-anchor="middle">?</text><g class="scn-rev"><text class="m1" x="70" y="150" text-anchor="middle">28 kg</text><text class="m3" x="300" y="150" text-anchor="middle">trop lourd</text></g>',
+ tease="Le pèse-bagage affiche 280 N. La compagnie accepte 23 kg. La valise passe-t-elle ?", teaseAr="ميزان الحقائب يعرض <bdi dir=\"ltr\">280 N</bdi>. الشركة تقبل <bdi dir=\"ltr\">23 kg</bdi>. هل تمر الحقيبة؟",
+ q="la valise…", opts=['passe', 'ne passe pas', 'impossible à savoir'], rev="m = P ÷ g = 280 ÷ 10 = 28 kg, plus que 23 kg : il faut enlever environ 5 kg.", revAr="<bdi dir=\"ltr\">m = 280 ÷ 10 = 28 kg</bdi>: الحقيبة أثقل من المسموح.",
+ voix=["الميزان ديال الصاك كيبين ميتين وتمانين نيوتن، والشركة كتقبل غير تلاتة وعشرين كيلو. واش الصاك غادي يدوز؟"], qui=['سلمى'])
+T[3] = dict(aria="Un astronaute sur la Terre puis sur la Lune",
+ svg='<circle class="c1" opacity=".35" cx="80" cy="200" r="70"/><circle class="l" cx="280" cy="210" r="40"/><circle class="l" cx="80" cy="90" r="14"/><path class="l" d="M80 104V150M80 150L66 180M80 150L94 180M80 118L60 130M80 118L100 130"/><circle class="l" cx="280" cy="100" r="14"/><path class="l" d="M280 114V160M280 160L266 175M280 160L296 172M280 128L258 118M280 128L302 118"/><text x="80" y="40" text-anchor="middle">80 kg</text><text class="q" x="280" y="50" text-anchor="middle">? kg</text><g class="scn-rev"><text class="m1" x="280" y="50" text-anchor="middle">80 kg</text><text class="m3" x="180" y="120" text-anchor="middle">poids ÷ 6</text></g>',
+ tease="Sur la Lune, ta masse change-t-elle ?", teaseAr="على القمر، هل تتغير كتلتك؟",
+ q="sur la Lune, ta masse…", opts=['reste la même', 'est 6 fois plus petite', 'devient nulle'], rev="La masse reste 80 kg : la quantité de matière ne change pas. C’est le poids qui devient environ 6 fois plus faible (g ≈ 1,6 N/kg).", revAr="الكتلة لا تتغير؛ الوزن هو الذي يصغر.",
+ voix=["إلا طلعتي للقمر، الكتلة ديالك واش غادي تنقص، ولا غادي تبقى هي هي؟"], qui=['إلياس'])
