@@ -263,11 +263,12 @@ for f in sorted(os.listdir(_td)) if os.path.isdir(_td) else []:
     if not f.endswith('.html'): continue
     _th = rd('taches/' + f); _m = _TMETA.get(f[:-5])
     if _m:
-        _desc = f"مهمة صريحة في الرياضيات ({_m['niv']}): {_m['ar']}، من درس «{_m['char']}». Tâche explicite de maths {_m['niv']} : {_m['fr']} ({_m['chfr']}). Gratuit, avec aide pas à pas."
+        _sj = {'maths': ('الرياضيات', 'maths', 'Maths'), 'pc': ('الفيزياء والكيمياء', 'physique-chimie', 'Physique-chimie'), 'svt': ('علوم الحياة والأرض', 'SVT', 'SVT')}[f.split('-')[0]]
+        _desc = f"مهمة صريحة في {_sj[0]} ({_m['niv']}): {_m['ar']}، من درس «{_m['char']}». Tâche explicite de {_sj[1]} {_m['niv']} : {_m['fr']} ({_m['chfr']}). Gratuit, avec aide pas à pas."
         _tags = (f'<!--seo:tache--><meta name="description" content="{_html.escape(_desc)}">'
                  f'<link rel="canonical" href="{SITE}taches/{f[:-5]}"><!--/seo:tache-->')
         _th = re.sub(r'<!--seo:tache-->.*?<!--/seo:tache-->', '', _th, flags=re.S)
-        _th = re.sub(r'<title>[^<]*</title>', '<title>' + _html.escape(f"{_m['fr'][:1].upper()}{_m['fr'][1:]} · {_m['chfr']} · Maths {_m['niv']} | {_m['ar']}") + '</title>' + _tags, _th, count=1)
+        _th = re.sub(r'<title>[^<]*</title>', '<title>' + _html.escape(f"{_m['fr'][:1].upper()}{_m['fr'][1:]} · {_m['chfr']} · {_sj[2]} {_m['niv']} | {_m['ar']}") + '</title>' + _tags, _th, count=1)
         wr('taches/' + f, _th)
     _th = add_beacon(_th); wr('taches/' + f, meta_csp(_th, csp_for(_th, False) + ("; media-src 'self'" if '<!--voix-->' in _th else '')))
     urls.append(SITE + 'taches/' + f[:-5])

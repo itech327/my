@@ -11,7 +11,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'taches', 'LECONS.json')
 LIBRES = os.path.join(ROOT, 'taches', 'LECONS_LIBRES.json')   # tâche → leçon gratuite (maths.taalim.men)
 YEARS = {'1ac': ('1re année', 'السنة الأولى إعدادي'), '2ac': ('2e année', 'السنة الثانية إعدادي'), '3ac': ('3e année', 'السنة الثالثة إعدادي')}
-SUBJ = {'maths': ('Maths', 'الرياضيات')}
+SUBJ = {'maths': ('Maths', 'الرياضيات'), 'pc': ('Physique-chimie', 'الفيزياء والكيمياء'), 'svt': ('SVT', 'علوم الحياة والأرض')}
+HOST = {'maths': 'maths', 'pc': 'pc', 'svt': 'svt'}
+TAG = {'maths': '', 'pc': 'PC ', 'svt': 'SVT '}
 
 
 def from_home(path):
@@ -41,11 +43,11 @@ def page(lecons, head_css):
     n_all = sum(len(L['taches']) for L in lecons)
     libres = json.load(open(LIBRES, encoding='utf8')) if os.path.exists(LIBRES) else {}
     tiles, secs = [], []
-    for (subj, year), ls in sorted(groups.items(), key=lambda kv: (kv[0][0], kv[0][1])):
+    for (subj, year), ls in sorted(groups.items(), key=lambda kv: (list(SUBJ).index(kv[0][0]), kv[0][1])):
         fr, ar = YEARS[year]
         n = sum(len(L['taches']) for L in ls)
         sid = f'{subj}-{year}'
-        tiles.append(f'<a class="ytile" href="#{sid}"><b>{year.upper()}</b><span>{n} tâches</span><i lang="ar" dir="rtl">{n} مهمة</i></a>')
+        tiles.append(f'<a class="ytile" href="#{sid}"><b>{TAG[subj]}{year.upper()}</b><span>{n} tâches</span><i lang="ar" dir="rtl">{n} مهمة</i></a>')
         items = []
         for L in ls:
             links = ''.join(f'<a href="taches/{t["id"]}.html"><b aria-hidden="true">{i}</b><span>{E(t["fr"])}<i lang="ar" dir="rtl">{E(t["ar"])}</i></span></a>'
@@ -54,7 +56,7 @@ def page(lecons, head_css):
             th = os.path.join(ROOT, 'taches', 'thumbs', key + '.svg')
             img = (f'<img src="taches/thumbs/{key}.svg?v={hashlib.sha1(open(th, "rb").read()).hexdigest()[:8]}" alt="" width="84" height="56" loading="lazy" decoding="async">'
                    if os.path.exists(th) else '')
-            lecon = (f'<a class="lecon-libre" href="https://maths.taalim.men/{libres[key]}/"><span>Revoir la leçon animée<i lang="ar" dir="rtl">راجع الدرس المتحرك</i></span></a>'
+            lecon = (f'<a class="lecon-libre" href="https://{HOST[subj]}.taalim.men/{libres[key]}/"><span>Revoir la leçon animée<i lang="ar" dir="rtl">راجع الدرس المتحرك</i></span></a>'
                      if key in libres else '')
             items.append(f'<details class="lec"><summary>{img}<span>{E(L["fr"])}<i lang="ar" dir="rtl">{E(L["ar"])}</i></span></summary><div class="taches">{links}{lecon}</div></details>')
         secs.append(f'<section class="year" id="{sid}"><div class="yhead"><h2>{SUBJ[subj][0]} · {fr}</h2><p lang="ar" dir="rtl">{SUBJ[subj][1]} · {ar}</p></div>\n' + '\n'.join(items) + '\n</section>')
