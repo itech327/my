@@ -189,14 +189,14 @@ if (typeof window !== 'undefined') window.NB = ({ $, $$, esc, toast, finish, pic
     qop: pic('Les touches des quatre opérations', ['+', '−', '×', '÷'].map((o, i) => `<rect x="${34 + i * 66}" y="28" width="54" height="54" rx="10" fill="${['var(--x2)', 'var(--x1)', 'var(--u)', 'var(--bad)'][i]}"/><text x="${61 + i * 66}" y="68" class="w">${o}</text>`).join('')),
   };
   const lesson = (id, title, labName, gens, views) => ({
-    title, views: [...views, K.train(4, gens)], art: [q4('Un point d’interrogation'), lab, loupe, vrai, cible], cover: covers[id],
+    hook: window.HOOKS[id], title, views: [...views, K.train(4, gens)], art: [q4('Un point d’interrogation'), lab, loupe, vrai, cible], cover: covers[id],
     sess: [['L’énigme', 'اللغز', 'Ton estimation d’abord'], labName, ['Le détective', 'المحقق', 'Trouver la ligne fausse'], ['Vrai ou faux ?', 'صحيح أم خطأ؟', 'Décider vite, et savoir pourquoi'], ['L’entraînement', 'التمرين', 'Des exercices qui changent à chaque fois']],
   });
 
   return {
     rat: lesson('rat', ['Les nombres rationnels', 'الأعداد الجذرية', 'Un signe mal placé, et le nombre saute de l’autre côté de zéro.', 'إشارة في غير موضعها تنقل العدد إلى الجهة الأخرى من الصفر.'],
       ['La droite graduée', 'المستقيم المدرج', 'Fais bouger le quotient'], G.rat, [
-      K.estimate(0, { t: 'Trois écritures, une intruse', ta: 'ثلاث كتابات ودخيلة', q: 'Une de ces trois écritures ne désigne pas le même nombre que les deux autres. Laquelle ?', qa: 'إحدى هذه الكتابات لا تمثل نفس العدد. أيها؟',
+      K.estimate(0, { hook: window.HOOKS.rat, t: 'Trois écritures, une intruse', ta: 'ثلاث كتابات ودخيلة', q: 'Une de ces trois écritures ne désigne pas le même nombre que les deux autres. Laquelle ?', qa: 'إحدى هذه الكتابات لا تمثل نفس العدد. أيها؟',
         opts: [['[[(−3) ÷ 4]]', 'الأولى', 'Elle vaut [[−0,75]], comme [[3 ÷ (−4)]]. Cherche encore.', 'تساوي [[−0,75]] مثل الثانية.'], ['[[3 ÷ (−4)]]', 'الثانية', 'Elle vaut [[−0,75]], comme [[(−3) ÷ 4]]. Cherche encore.', 'تساوي [[−0,75]] مثل الأولى.'], ['[[(−3) ÷ (−4)]]', 'الثالثة', 'Deux nombres négatifs : le quotient est positif, [[{3/4}]]. Les deux autres valent [[−{3/4}]].', 'خارج عددين سالبين موجب، أما الآخران فسالبان.']], good: 2 }),
       droite,
       K.detective(2, [
@@ -214,7 +214,7 @@ if (typeof window !== 'undefined') window.NB = ({ $, $$, esc, toast, finish, pic
     ]),
     add: lesson('add', ['Additionner et soustraire', 'الجمع والطرح', 'On ne peut additionner que des parts de même taille.', 'لا نجمع إلا أجزاء من نفس القد.'],
       ['Le même découpage', 'نفس التقسيم', 'Trois barres pour voir la somme'], G.add, [
-      K.estimate(0, { t: 'Yassine a-t-il raison ?', ta: 'هل ياسين على صواب؟', q: 'Yassine affirme que [[{1/2} + {1/3} = {2/5}]]. Sans calculer : peut-il avoir raison ?', qa: 'دون حساب: هل يمكن أن يكون محقاً؟',
+      K.estimate(0, { hook: window.HOOKS.add, t: 'Yassine a-t-il raison ?', ta: 'هل ياسين على صواب؟', q: 'Yassine affirme que [[{1/2} + {1/3} = {2/5}]]. Sans calculer : peut-il avoir raison ?', qa: 'دون حساب: هل يمكن أن يكون محقاً؟',
         opts: [['Oui, c’est possible.', 'نعم، هذا ممكن.', 'Compare : [[{2/5}]] est plus petit que [[{1/2}]]. En ajoutant, le total aurait diminué ?', 'قارن: هل ينقص المجموع بعد الإضافة؟'], ['Non, c’est impossible.', 'لا، هذا مستحيل.', 'On ajoute une part positive à [[{1/2}]] : le résultat doit dépasser [[{1/2}]]. Or [[{2/5} < {1/2}]].', 'نضيف عدداً موجباً إلى [[{1/2}]] فيجب أن يكبر.'], ['Impossible à savoir sans calculer.', 'لا يمكن المعرفة دون حساب.', 'Un ordre de grandeur suffit : compare [[{2/5}]] avec [[{1/2}]].', 'يكفي التقدير: قارن العددين.']], good: 1 }),
       bandes,
       K.detective(2, [
@@ -232,7 +232,7 @@ if (typeof window !== 'undefined') window.NB = ({ $, $$, esc, toast, finish, pic
     ]),
     mult: lesson('mult', ['Multiplier et diviser', 'الضرب والقسمة', 'Multiplier n’agrandit pas toujours, diviser ne rapetisse pas toujours.', 'الضرب لا يكبّر دائماً والقسمة لا تصغّر دائماً.'],
       ['Une part d’une part', 'جزء من جزء', 'La tablette montre le produit'], G.mult, [
-      K.estimate(0, { t: 'Multiplier, ça agrandit ?', ta: 'هل الضرب يكبّر؟', q: 'Sans calculer : [[12 × {3/4}]] est…', qa: 'دون حساب: هذا الجداء…',
+      K.estimate(0, { hook: window.HOOKS.mult, t: 'Multiplier, ça agrandit ?', ta: 'هل الضرب يكبّر؟', q: 'Sans calculer : [[12 × {3/4}]] est…', qa: 'دون حساب: هذا الجداء…',
         opts: [['plus grand que 12', 'أكبر من 12', 'Tu prends seulement trois quarts de 12, pas 12 et plus.', 'أنت تأخذ ثلاثة أرباع 12 فقط.'], ['plus petit que 12', 'أصغر من 12', 'Trois quarts de 12 font 9 : multiplier par un nombre entre 0 et 1 réduit.', 'ثلاثة أرباع 12 هي 9: الضرب في عدد بين 0 و1 يصغّر.'], ['égal à 12', 'يساوي 12', 'Il faudrait multiplier par 1.', 'يساوي 12 فقط عند الضرب في 1.']], good: 1 }),
       rectangle,
       K.detective(2, [
@@ -250,7 +250,7 @@ if (typeof window !== 'undefined') window.NB = ({ $, $$, esc, toast, finish, pic
     ]),
     qop: lesson('qop', ['Les quatre opérations', 'العمليات الأربع', 'Même calcul, deux ordres, deux résultats : un seul est juste.', 'نفس الحساب بترتيبين يعطي نتيجتين، واحدة فقط صحيحة.'],
       ['Quelle opération d’abord ?', 'بأي عملية نبدأ؟', 'Toucher l’opération au bon moment'], G.qop, [
-      K.estimate(0, { t: 'Trois demis, combien ?', ta: 'ثلاثة أنصاف، كم؟', q: 'Sans écrire : [[{1/2} + {1/2} × {1/2}]] vaut…', qa: 'دون كتابة: كم يساوي؟',
+      K.estimate(0, { hook: window.HOOKS.qop, t: 'Trois demis, combien ?', ta: 'ثلاثة أنصاف، كم؟', q: 'Sans écrire : [[{1/2} + {1/2} × {1/2}]] vaut…', qa: 'دون كتابة: كم يساوي؟',
         opts: [['[[{1/2}]]', 'نصف', 'Tu as additionné d’abord. La multiplication passe avant.', 'بدأت بالجمع، والضرب أسبق.'], ['[[{3/4}]]', 'ثلاثة أرباع', 'D’abord le produit [[{1/4}]], puis [[{1/2} + {1/4}]].', 'الجداء أولاً ثم الجمع.'], ['[[{3/2}]]', 'ثلاثة أنصاف', 'Les trois nombres ne sont pas tous additionnés : il y a un signe ×.', 'هناك علامة ضرب.']], good: 1 }),
       prio,
       K.detective(2, [

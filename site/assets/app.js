@@ -74,7 +74,7 @@ function home() {
 }
 function lessonHome(id) {
   const L = LS[id], p = preOf(id), [t, ta, l, la] = L.title, list = ready(), at = list.findIndex(c => c[3] === id), nx = list[at + 1], slug = list[at][0];
-  $('#view').innerHTML = `<a class="back" href="#/">← Toutes les leçons</a>${L.hook ? '' : L.cover || L.art[0]}<h1>${t}</h1>${L.hook ? K.hookHtml(L.hook) + `<p><a class="btn primary" href="#/${id}/1">Ton estimation · <bdi class="ar keep">عطي تقديرك</bdi></a></p>` : ''}<p class="ar keep">${ta}</p><p>${l}</p><p class="ar">${la}</p>${bar(doneIn(id), L.sess.length)}
+  $('#view').innerHTML = `<a class="back" href="#/">← Toutes les leçons</a>${L.hook ? '' : L.cover || L.art[0]}<h1>${t}</h1>${L.hook ? K.hookHtml(L.hook) + `<p><a class="btn primary" href="#/${id}/1">${L.hook.go ? 'À toi · <bdi class="ar keep">' + L.hook.go + '</bdi>' : 'Ton estimation · <bdi class="ar keep">عطي تقديرك</bdi>'}</a></p>` : ''}<p class="ar keep">${ta}</p><p>${l}</p><p class="ar">${la}</p>${bar(doneIn(id), L.sess.length)}
   <ol class="path">${L.sess.map((s, i) => `<li><a href="#/${id}/${i + 1}" class="${S.done[p + i] ? 'done' : ''}"><span class="k">${S.done[p + i] ? '✓' : i + 1}</span><span><span class="t">${s[0]}</span> · <bdi class="ar keep">${s[1]}</bdi><small>${s[2]}</small></span></a></li>`).join('')}</ol>
   ${nx ? `<p><a class="btn primary" href="#/${nx[3]}">Leçon suivante : ${nx[1]} · <bdi class="ar keep">${nx[2]}</bdi></a></p>` : ''}${cours('2ac-' + slug)}`;
   K.hookPlay($('#view'));
@@ -366,11 +366,12 @@ const VIEWS = [magie, tuiles, detective, machine, train, creer];
 const H = { $, $$, esc, ar, both, toast, finish, pic, spark };
 const K = window.KIT(H);
 const LS = { eq: window.EQ(H), pw: window.PW(H), py: window.PY(H), ...window.NB(H, K), ...window.GEO(H, K) };
+for (const id of ['eq', 'pw', 'py']) LS[id].hook = window.HOOKS[id];
 /* septième station, commune aux trois premières leçons */
 const Qs = window.QQ(H);
 SESS.push(Qs.sess); VIEWS.push(Qs.view('calc')); ART.push(Qs.art);
 for (const id of ['eq', 'pw']) { LS[id].sess.push(Qs.sess); LS[id].views.push(Qs.view(id)); LS[id].art.push(Qs.art); }
-LS.cl = { title: ['Calcul littéral', 'الحساب الحرفي', 'Une lettre, et tu peux deviner le résultat de quelqu’un d’autre.', 'بحرف واحد يمكنك أن تعرف نتيجة غيرك قبل أن يقولها.'], sess: SESS, views: VIEWS, art: ART, cover: ART[1] };
+LS.cl = { title: ['Calcul littéral', 'الحساب الحرفي', 'Une lettre, et tu peux deviner le résultat de quelqu’un d’autre.', 'بحرف واحد يمكنك أن تعرف نتيجة غيرك قبل أن يقولها.'], sess: SESS, views: VIEWS, art: ART, cover: ART[1], hook: window.HOOKS.cl };
 function route() {
   const m = location.hash.match(/^#\/([a-z]*)\/?(\d*)$/) || [];
   const id = m[1] || (m[2] ? 'cl' : ''), k = +m[2] - 1, L = LS[id];   // #/3 = ancien lien du calcul littéral
@@ -378,7 +379,7 @@ function route() {
   pre = preOf(id);
   if (!L.views[k]) { lessonHome(id); window.scrollTo(0, 0); return; }
   const base = '#/' + id;
-  $('#view').innerHTML = `<a class="back" href="${base}">← Les étapes</a>${L.hook && !k ? '' : L.art[k]}<section class="panel" id="body"></section><div class="row" id="next" hidden><a class="btn primary" href="${k < L.sess.length - 1 ? base + '/' + (k + 2) : base}">${k < L.sess.length - 1 ? 'Étape suivante' : 'Terminer'}</a></div>`;
+  $('#view').innerHTML = `<a class="back" href="${base}">← Les étapes</a>${L.hook && !L.hook.own && !k ? '' : L.art[k]}<section class="panel" id="body"></section><div class="row" id="next" hidden><a class="btn primary" href="${k < L.sess.length - 1 ? base + '/' + (k + 2) : base}">${k < L.sess.length - 1 ? 'Étape suivante' : 'Terminer'}</a></div>`;
   L.views[k]($('#body'));
   if (S.done[pre + k]) $('#next').hidden = false;
   window.scrollTo(0, 0);
