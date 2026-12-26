@@ -97,5 +97,11 @@ console.log(bad ? 'FAIL ' + bad : `OK ${Object.keys(g.G).length * N} exercises`)
     if (!(near(D(O, A), D(O, B)) && near(D(O, B), D(O, C)) && near(side(I, A, B), side(I, B, C)) && near(side(I, B, C), side(I, C, A)) && perp(A, B, C) && perp(B, C, A) && perp(C, A, B) && near(H[0] - G[0], 2 * (G[0] - O[0])) && near(H[1] - G[1], 2 * (G[1] - O[1])))) throw new Error('points ' + A);
     c++;
   }
+  // équerre : angle droit exactement sur le cercle, obtus dedans, aigu dehors
+  for (let t = 10; t <= 170; t += 1) for (let r = 2; r <= 8; r += 0.5) {
+    const v = Math.round(N.angle(r, t));
+    if (!(r === 5 ? v === 90 : r < 5 ? v > 90 : v < 90)) throw new Error('angle ' + r + ' ' + t + ' ' + v);
+    c++;
+  }
   console.log('OK', c, 'géométrie');
 }

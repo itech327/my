@@ -698,3 +698,4 @@
 - **2026-12-26 12:29، 2AC (…QupsN6i1MgH3H3WSRkC)، «هيا» — حجز:** `docs/essais/maths2ac/*`: درس المثلث القائم والدائرة `#/cer`. لا نشر قبل إذن المالك.
 - **2026-12-26 12:35، الحساب A، بدء — مهام SVT 3AC «الدوران الدموي»:** الملفات المعلنة: `docs/taches-explicites/svt-3ac/svt-3ac-circulation-t1..3.*` و`docs/essais/taches-accroche/3ac/svt-circulation.py`؛ وعند الإذن فقط `lessons-site`: `taches/svt-3ac-circulation-t*` و`taches/LECONS.json` و`index.html`.
 - **2026-12-26 13:20، الحساب A، جاهز غير منشور — SVT 3AC «الدوران الدموي»:** ثلاث مهام `svt-3ac-circulation-t1..3` (القلب مضخة: الصبيب؛ النبض والجهد: 220 − العمر؛ حجم الدم ومدة الدورة) في `docs/taches-explicites/svt-3ac/`، `tache_test` OK، خطافات وحوارات بصدى الأساسي. ينتظر إذن المالك للنشر.
+- **2026-12-26 12:37، 2AC (…QupsN6i1MgH3H3WSRkC):** درس المثلث القائم والدائرة `#/cer` جاهز في maths2ac (v17، صوت kous.mp3 لم يسمعه إنسان)، **غير منشور**.

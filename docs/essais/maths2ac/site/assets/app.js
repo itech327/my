@@ -46,7 +46,7 @@ const COURS = [
   ['droites-remarquables', 'Droites remarquables dans un triangle', 'المستقيمات الهامة في مثلث', 'drt'],
   ['puissances', 'Les puissances', 'القوى', 'pw'],
   ['calcul-litteral', 'Calcul littéral', 'الحساب الحرفي', 'cl'],
-  ['triangle-rectangle-cercle', 'Triangle rectangle et cercle', 'المثلث القائم الزاوية والدائرة'],
+  ['triangle-rectangle-cercle', 'Triangle rectangle et cercle', 'المثلث القائم الزاوية والدائرة', 'cer'],
   ['pythagore', 'Le théorème de Pythagore', 'مبرهنة فيتاغورس', 'py'],
   ['cosinus', 'Cosinus d’un angle aigu', 'جيب تمام زاوية حادة'],
   ['equations', 'Équations du premier degré', 'المعادلات من الدرجة الأولى', 'eq'],
