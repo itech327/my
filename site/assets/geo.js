@@ -57,6 +57,21 @@ const GEOG = (Z => {
         [[a, '(BI) coupe l’angle en deux parties égales.', '(BI) تقسم الزاوية إلى نصفين.'], [2 * a, 'On divise par 2, on ne double pas.', 'نقسم على 2 ولا نضاعف.']], ['I est sur les bissectrices.', 'I تقع على المنصفات.']); },
   ];
 
+  const cer = [
+    r => { const h = int(r, 4, 20);
+      return ex('La médiane', 'ABC est rectangle en A et O est le milieu de [BC]. Calcule OA.', 'احسب OA', `BC = ${h} cm`, h / 2,
+        [[h, 'C’est toute l’hypoténuse. La médiane en mesure la moitié.', 'هذا طول الوتر كله، والمتوسط نصفه.'], [2 * h, 'On divise par 2, on ne double pas.', 'نقسم على 2 ولا نضاعف.']], ['OA = BC ÷ 2.', 'OA = BC ÷ 2.']); },
+    r => { const m = len(r, 2, 9);
+      return ex('L’hypoténuse', 'ABC est rectangle en A et O est le milieu de [BC]. Calcule BC.', 'احسب BC', `OA = ${num(m)} cm`, 2 * m,
+        [[m, 'C’est la moitié de l’hypoténuse (OB). On demande BC en entier.', 'هذا نصف الوتر، والمطلوب BC كله.'], [m / 2, 'On multiplie par 2, on ne divise pas.', 'نضرب في 2.']], ['BC = 2 × OA.', 'BC = 2 × OA.']); },
+    r => { const k = int(r, 1, 5);
+      return ex('Le rayon', 'ABC est rectangle en A. Calcule le rayon de son cercle circonscrit.', 'احسب شعاع الدائرة المحيطة', `AB = ${3 * k} cm ; AC = ${4 * k} cm ; BC = ${5 * k} cm`, 2.5 * k,
+        [[5 * k, 'C’est le diamètre : le rayon en est la moitié.', 'هذا هو القطر.'], [3.5 * k, 'On utilise l’hypoténuse, pas les côtés de l’angle droit.', 'نستعمل الوتر.']], ['Le diamètre est l’hypoténuse [BC].', 'القطر هو الوتر.']); },
+    r => { const a = int(r, 20, 70);
+      return ex('L’angle', 'M est sur le cercle de diamètre [AB], distinct de A et B. Combien mesure l’angle MAB, en degrés ?', 'ما قياس الزاوية MAB؟', `angle ABM = ${a}°`, 90 - a,
+        [[180 - a, 'La somme des angles est 180°, et l’angle en M en prend déjà 90°.', 'الزاوية عند M تأخذ 90°.'], [90, '90° est l’angle en M, pas l’angle en A.', '90° هي الزاوية عند M.']], ['L’angle en M est droit.', 'الزاوية عند M قائمة.']); },
+  ];
+
   /* axes du labo : un point et une direction */
   const AXES = { v: { d: [0, 1], f: p => [-p[0], p[1]] }, h: { d: [1, 0], f: p => [p[0], -p[1]] }, o: { d: [1, 1], f: p => [p[1], p[0]] } };
   /* pourquoi p n'est pas le symétrique de a ? '' si c'est juste */
@@ -89,7 +104,10 @@ const GEOG = (Z => {
     const H = V.map(([p, q, s]) => [p, [-(s[1] - q[1]), s[0] - q[0]]]), P = cross(...H[0], ...H[1]);
     return { P, r: 0, lines: H.map(l => far(...l)), info: line('orthocentre : le point commun aux trois hauteurs') };
   };
-  return { center, G: { sym, mid, drt }, AXES, diagnose, num };
+  // angle AMB (degrés) pour AB = 10, M à la distance r du milieu O, tourné de t degrés
+  const angle = (r, t) => { const x = r * Math.cos(t * Math.PI / 180), y = r * Math.sin(t * Math.PI / 180), u = [-5 - x, -y], v = [5 - x, -y];
+    return Math.acos((u[0] * v[0] + u[1] * v[1]) / (len2(u) * len2(v))) * 180 / Math.PI; };
+  return { angle, center, G: { sym, mid, drt, cer }, AXES, diagnose, num };
 })(typeof QG !== 'undefined' ? QG : require('./q.js'));
 if (typeof module !== 'undefined') module.exports = GEOG;
 
@@ -188,6 +206,28 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
     $$('input', box).forEach(i => i.oninput = () => draw(true)); draw(false);
   };
 
+  /* ---- labo : l’équerre et le cercle ---- */
+  const equerre = el => {
+    const box = head(el, 'L’équerre et les deux clous', 'الكوس والمسماران');
+    const ms = [['Rends l’angle en M plus grand que 90°.', 'اجعل الزاوية عند M أكبر من 90°.'], ['Rends l’angle en M plus petit que 90°.', 'اجعل الزاوية عند M أصغر من 90°.'], ['Trouve trois positions différentes où l’angle en M est droit.', 'جد ثلاثة مواضع مختلفة تكون فيها الزاوية قائمة.']];
+    const got = new Set(), dots = new Map(), far = [];
+    box.innerHTML = `${bi('A et B sont fixes, AB = 10 cm, O est leur milieu. Déplace le point M.', 'A و B ثابتان و O منتصف [AB]. حرك النقطة M.')}<div id="fig"></div>${slider('t', 'M ↻', 10, 170, 40)}<label class="sl">OM <input type="range" id="r" min="2" max="8" step="0.5" value="5"><b id="vr"></b></label><div class="eq" id="e" aria-live="polite"></div><ul class="missions">${ms.map((m, i) => `<li data-m="${i}">${tx(m[0])}<p class="ar">${tx(m[1])}</p></li>`).join('')}</ul>`;
+    const tick = i => { if (got.has(i)) return; got.add(i); $(`[data-m="${i}"]`, box).classList.add('ok'); toast('Mission réussie'); if (got.size === 3) finish(1); };
+    const draw = touched => {
+      const t = +$('#t', box).value, r = +$('#r', box).value, c = Math.cos(t * Math.PI / 180), s = Math.sin(t * Math.PI / 180);
+      const x = 180 + r * 20 * c, y = 190 - r * 20 * s, angle = Math.round(GEOG.angle(r, t)), droit = r === 5;
+      if (touched && droit) { dots.set(t, [x, y]); if (far.every(u => Math.abs(u - t) >= 20)) far.push(t); }
+      $('#vt', box).textContent = t + '°'; $('#vr', box).textContent = num(r) + ' cm';
+      $('#fig', box).innerHTML = `<svg class="geo" viewBox="0 0 360 215" role="img" aria-label="Triangle AMB et les positions de M où l’angle est droit">${got.has(2) ? '<path class="circ" d="M80 190A100 100 0 0 1 280 190"/>' : ''}${[...dots.values()].map(p => `<circle class="img" cx="${p[0]}" cy="${p[1]}" r="4"/>`).join('')}<path class="s" d="M80 190L${x} ${y}L280 190Z"/><path class="dash" d="M180 190L${x} ${y}"/><circle class="img" cx="${x}" cy="${y}" r="7"/><text x="${x}" y="${y - 11}">M</text><text x="68" y="208">A</text><text x="180" y="208">O</text><text x="292" y="208">B</text></svg>`;
+      $('#e', box).innerHTML = `<p>angle AMB ≈ <b>${angle}°</b> ; OM = ${num(r)} cm ; AB ÷ 2 = 5 cm</p>`;
+      if (!touched) return;
+      if (angle > 90) tick(0);
+      if (angle < 90) tick(1);
+      if (far.length >= 3 && !got.has(2)) { tick(2); draw(false); }
+    };
+    $$('input', box).forEach(i => i.oninput = () => draw(true)); draw(false);
+  };
+
   const q4 = pic('Une énigme', `<circle cx="160" cy="55" r="46" fill="var(--x2)"/><text x="160" y="72" class="w">?</text>${spark(70, 30)}${spark(252, 76)}`);
   const lab = pic('Des instruments de géométrie', '<path d="M70 92V18l96 74Z" fill="var(--x1)"/><path d="M92 76V60l22 16Z" fill="var(--card)"/><rect x="186" y="70" width="90" height="22" rx="3" fill="var(--u)"/><path d="M196 70v8M210 70v12M224 70v8M238 70v12M252 70v8M266 70v12" stroke="var(--ink)" stroke-width="2"/>');
   const loupe = pic('Une loupe sur un raisonnement', '<rect class="c" x="50" y="14" width="190" height="82" rx="8"/><path class="l" d="M68 36h120M68 76h96"/><path d="M68 56h130" stroke="var(--bad)" stroke-width="7" stroke-linecap="round"/><circle cx="212" cy="54" r="30" fill="none" stroke="var(--acc)" stroke-width="7"/><path d="M234 76l30 26" stroke="var(--acc)" stroke-width="11" stroke-linecap="round"/><text x="212" y="65">≠</text>');
@@ -200,12 +240,23 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
     sym: { voix: 'voix/miroir.mp3?v=1', say: 'رجعتي بمتر واحد… وتصويرتك؟ رد بالك، فيها فخ!', fig: scene('Un élève devant un grand miroir, avec son image', `<path d="M0 140h360" class="floor"/><rect x="176" y="14" width="8" height="126" rx="3" class="glass"/><path class="shine" d="M177 120l6-18"/><g class="me">${man(130, 'var(--u)')}</g><g class="twin">${man(230, 'var(--x2)')}</g><g class="gap0"><path d="M130 158H180M130 151v14M180 151v14" class="rule"/><text x="155" y="176">2 m</text></g><g class="gap1"><path d="M105 158H255M105 151v14M255 151v14" class="rule"/><text x="180" y="176">6 m</text></g>`) },
     mid: { voix: 'voix/mare.mp3?v=1', say: 'تقيس الضاية بلا ما تفزگ رجليك… كيفاش؟', fig: scene('Une mare entre B et C et un point A sur la terre ferme', `<ellipse cx="180" cy="142" rx="112" ry="26" class="water"/><ellipse cx="150" cy="140" rx="22" ry="6" class="wave"/><ellipse cx="212" cy="147" rx="18" ry="5" class="wave w2"/><path d="M180 18L50 142M180 18L310 142" class="way"/><path d="M50 142H310" class="ask"/><path d="M115 80H245" class="mn"/><circle cx="180" cy="18" r="6" fill="var(--ink)"/><circle cx="115" cy="80" r="6" fill="var(--u)"/><circle cx="245" cy="80" r="6" fill="var(--u)"/><circle cx="50" cy="142" r="6" fill="var(--ink)"/><circle cx="310" cy="142" r="6" fill="var(--ink)"/><circle class="walk" r="8" fill="var(--x1)"/><text x="180" y="14" dy="-2">A</text><text x="36" y="146">B</text><text x="324" y="146">C</text><text x="98" y="78">M</text><text x="262" y="78">N</text><text x="180" y="72">35 m</text><text x="180" y="138" class="q0">? m</text><text x="180" y="138" class="q1">70 m</text>`) },
     drt: { voix: 'voix/bir.mp3?v=1', say: 'تلاتة ديال الدواوير وبير واحد… فين نحفروه؟', fig: scene('Trois villages et un puits à placer à la même distance de chacun', `<circle class="rv ring0" cx="180" cy="96" r="72"/><path class="rv way" d="M180 96L167 25M180 96L108 96M180 96L251 109"/>${[[167, 25, 'A'], [108, 96, 'B'], [251, 109, 'C']].map(([x, y, n]) => `<g transform="translate(${x} ${y})"><path d="M-14 0L0 -13L14 0V14H-14Z" fill="var(--x1)"/><text y="11" class="w">${n}</text></g>`).join('')}<g class="hide0"><g class="hunt"><circle cx="158" cy="80" r="10" fill="var(--x2)"/><text x="158" y="86" class="w">?</text></g></g><circle class="rv" cx="180" cy="96" r="10" fill="var(--x2)"/>`) },
+    cer: { voix: 'voix/kous.mp3?v=1', say: 'زوج مسامر وكوس كيزلق عليهم… القنت ديالو شنو كيرسم؟', fig: (() => {
+      const R = 82, O = [180, 140], A = [O[0] - R, O[1]], B = [O[0] + R, O[1]];
+      const M = t => [O[0] + R * Math.cos(t * Math.PI / 180), O[1] - R * Math.sin(t * Math.PI / 180)];
+      const out = (m, p) => [m[0] + 1.25 * (p[0] - m[0]), m[1] + 1.25 * (p[1] - m[1])].map(v => v.toFixed(1));
+      const ts = [...Array(13)].map((_, i) => 30 + 10 * i), all = ts.concat(ts.slice(0, -1).reverse());
+      const d = t => `M${out(M(t), A)}L${M(t).map(v => v.toFixed(1))}L${out(M(t), B)}`;
+      const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const anim = (attr, vals) => still ? '' : `<animate attributeName="${attr}" dur="7s" repeatCount="indefinite" values="${vals.join(';')}"/>`;
+      return scene('Une équerre glisse contre deux clous', `<path class="rv ring0" d="M${A}A${R} ${R} 0 0 1 ${B}"/><path class="square" d="${d(60)}">${anim('d', all.map(d))}</path><circle cx="${M(60)[0]}" cy="${M(60)[1]}" r="7" fill="var(--x2)">${anim('cx', all.map(t => M(t)[0].toFixed(1)))}${anim('cy', all.map(t => M(t)[1].toFixed(1)))}</circle>${[[A, 'A'], [B, 'B']].map(([p, n]) => `<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="var(--x1)"/><text x="${p[0]}" y="${p[1] + 28}">${n}</text>`).join('')}`);
+    })() },
   };
 
   const covers = {
     sym: pic('Deux triangles de part et d’autre d’un axe', '<path d="M160 6v100" stroke="var(--bad)" stroke-width="4" stroke-dasharray="10 7"/><path d="M140 20L80 92h60Z" fill="var(--u)"/><path d="M180 20l60 72h-60Z" fill="var(--x2)"/>'),
     mid: pic('Un triangle et sa droite des milieux', '<path d="M160 8L84 100h152Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><path d="M84 100h152" stroke="var(--x2)" stroke-width="7"/><path d="M122 54h76" stroke="var(--x1)" stroke-width="7"/><circle cx="122" cy="54" r="7" fill="var(--u)"/><circle cx="198" cy="54" r="7" fill="var(--u)"/>'),
     drt: pic('Un triangle et son cercle circonscrit', '<circle cx="160" cy="58" r="48" fill="none" stroke="var(--x2)" stroke-width="5"/><path d="M160 10L118 82h84Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><circle cx="160" cy="58" r="7" fill="var(--u)"/>'),
+    cer: pic('Un triangle rectangle dans un demi-cercle', '<path d="M95 84A65 65 0 0 1 225 84" fill="none" stroke="var(--x2)" stroke-width="5"/><path d="M95 84L128 28L225 84Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><circle cx="128" cy="28" r="7" fill="var(--u)"/>'),
   };
   const lesson = (id, title, labName, gens, views) => ({
     hook: HOOK[id], title, views: [...views, K.train(4, gens, NOTE)], art: [q4, lab, loupe, vrai, cible], cover: covers[id],
@@ -229,6 +280,24 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
         ['Le centre du cercle inscrit est toujours à l’intérieur du triangle.', true, 'Les bissectrices restent entre les côtés.', 'المنصفات تبقى بين الأضلاع.'],
         ['Dans un triangle rectangle, les hauteurs se coupent au sommet de l’angle droit.', true, 'Deux des hauteurs sont les côtés de l’angle droit.', 'ضلعا الزاوية القائمة ارتفاعان.'],
         ['Une médiane est toujours perpendiculaire au côté qu’elle coupe.', false, 'Elle passe par le milieu ; la perpendicularité, c’est la médiatrice ou la hauteur.', 'المتوسط يمر من المنتصف فقط.'],
+      ]),
+    ]),
+    cer: lesson('cer', ['Triangle rectangle et cercle', 'المثلث القائم والدائرة', 'Une équerre, deux clous, et une courbe cachée.', 'كوس ومسماران ومنحنى مخبأ.'],
+      ['L’équerre glissante', 'الكوس المنزلق', 'Où va le coin droit ?'], G.cer, [
+      K.estimate(0, { hook: HOOK.cer, t: 'L’équerre', ta: 'الكوس', q: 'Les deux bords d’une équerre restent appuyés contre les clous A et B. Quelle courbe dessine son coin ?', qa: 'حافتا الكوس تبقيان مسندتين على المسمارين A و B. أي منحنى يرسمه رأسه القائم؟',
+        opts: [['Une ligne droite', 'خط مستقيم', 'Le coin monte puis redescend : ce n’est pas une droite.', 'الرأس يصعد ثم ينزل: ليس مستقيما.'], ['Un arc aplati, moins haut qu’un demi-cercle', 'قوس مسطح، أقل علوا من نصف دائرة', 'En haut, le coin est à AB ÷ 2 de la droite (AB) : exactement la hauteur d’un demi-cercle.', 'في الأعلى يبعد الرأس عن (AB) بنصف AB.'], ['Un demi-cercle', 'نصف دائرة', 'Le coin reste à la même distance du milieu de [AB] : la moitié de AB.', 'يبقى الرأس على نفس البعد من منتصف [AB].']], good: 2 }),
+      equerre,
+      K.detective(2, [
+        { l: ['ABC est rectangle en A', 'donc le centre de son cercle circonscrit est le milieu de [AB]'], bad: 1, f: 'Le centre est le milieu de l’hypoténuse [BC].', a: 'المركز هو منتصف الوتر [BC].' },
+        { l: ['M est sur le cercle de diamètre [AB]', 'donc AMB est un triangle rectangle', 'rectangle en A'], bad: 2, f: 'L’angle droit est en M, face au diamètre.', a: 'الزاوية القائمة عند M.' },
+        { l: ['O milieu de [BC] et OA = BC ÷ 2 = 4', 'donc ABC est rectangle en A', 'et BC = 4'], bad: 2, f: 'BC = 2 × OA = 8.', a: 'BC = 8.' },
+      ]),
+      K.vf(3, [
+        ['Dans un triangle rectangle, la médiane issue de l’angle droit mesure la moitié de l’hypoténuse.', true, 'Car OA = OB = OC.', 'لأن OA = OB = OC.'],
+        ['Tout triangle dont les sommets sont sur un cercle est rectangle.', false, 'Il faut qu’un côté soit un diamètre.', 'يجب أن يكون أحد أضلاعه قطرا.'],
+        ['Si M est sur le cercle de diamètre [AB], M différent de A et B, alors AMB est rectangle en M.', true, 'C’est la propriété réciproque.', 'هي الخاصية العكسية.'],
+        ['Le centre du cercle circonscrit à un triangle rectangle est à l’intérieur du triangle.', false, 'Il est sur l’hypoténuse, en son milieu.', 'يوجد على الوتر، في منتصفه.'],
+        ['O milieu de [AB] et OM = AB ÷ 2 : le triangle AMB est rectangle en M.', true, 'M est alors sur le cercle de diamètre [AB].', 'إذن M على الدائرة التي قطرها [AB].'],
       ]),
     ]),
     sym: lesson('sym', ['La symétrie axiale', 'التماثل المحوري', 'Ton image dans un miroir n’est pas où tu la crois.', 'صورتك في المرآة ليست حيث تظن.'],
