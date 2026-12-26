@@ -696,3 +696,4 @@
 - **2026-12-26 12:08، 2AC (…QupsN6i1MgH3H3WSRkC)، «انشر» — منشور:** درس المستقيمات الهامة `#/drt` (v16) على maths2ac.taalim.men، `maths2ac-site` `3ba8afb5` (الرجوع `981c04d6`). فُحص حيا: 11 درسا، الصوت يشتغل، بلا أخطاء.
 - **2026-12-26 12:15، الحساب A، «انشر» — منشور ومراجَع:** `lessons-site` `674858ad` (الرجوع `680ffc90`): مهام SVT 3AC «التربية الغذائية» الثلاث مع الخطاف والحوار، قبل التنفس في `LECONS.json`؛ عداد مهام SVT 3AC في الرئيسية 6. الاختبارات الثمانية 0، والفحص الحي 200. التالي: الدوران الدموي.
 - **2026-12-26 12:29، 2AC (…QupsN6i1MgH3H3WSRkC)، «هيا» — حجز:** `docs/essais/maths2ac/*`: درس المثلث القائم والدائرة `#/cer`. لا نشر قبل إذن المالك.
+- **2026-12-26 12:35، الحساب A، بدء — مهام SVT 3AC «الدوران الدموي»:** الملفات المعلنة: `docs/taches-explicites/svt-3ac/svt-3ac-circulation-t1..3.*` و`docs/essais/taches-accroche/3ac/svt-circulation.py`؛ وعند الإذن فقط `lessons-site`: `taches/svt-3ac-circulation-t*` و`taches/LECONS.json` و`index.html`.
