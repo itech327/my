@@ -1,0 +1,122 @@
+From e3bcc74c71f7f7b2bd2a5b35b4273f98a5b55dad Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 26 Dec 2026 10:03:07 +0000
+Subject: [PATCH] =?UTF-8?q?Biblioth=C3=A8que=20:=20=C2=AB=20Continuer=20?=
+ =?UTF-8?q?=C2=BB=20et=20le=C3=A7ons=20termin=C3=A9es,=20gard=C3=A9s=20sur?=
+ =?UTF-8?q?=20l'appareil?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0124oQuocHTmMBk8VmEAVxHQ
+---
+ index.html    | 42 ++++++++++++++++++++++++++++++++++++++++++
+ jeu/retour.js | 17 +++++++++++++++++
+ 2 files changed, 59 insertions(+)
+
+diff --git a/index.html b/index.html
+index c43697a3..fd1688d3 100644
+--- a/index.html
++++ b/index.html
+@@ -79,6 +79,15 @@ section.subject h3 span[lang=ar]{font:500 16px/1 "Cairo",sans-serif;color:var(--
+ .legend{margin:6px 0 26px;font-size:14.5px;color:var(--mute)}
+ .legend b{color:var(--ink);font-weight:600}
+ section.subject[hidden],.row[hidden]{display:none}
++.resume{display:flex;flex-direction:column;gap:4px;margin:0 0 16px;padding:16px 18px;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none}
++.resume[hidden]{display:none}
++.resume small{display:flex;justify-content:space-between;gap:12px;font-size:14px;opacity:.82}
++.resume b{font:600 18px/1.3 "Figtree",sans-serif}
++.resume span[lang=ar]{font-family:"Cairo",sans-serif}
++.resume:focus-visible{outline:3px solid var(--maths);outline-offset:3px}
++.count{margin:10px 0 0;font-size:15px;color:var(--ink);font-weight:600}
++.count[hidden]{display:none}
++.tag.ok{background:var(--svt);border-color:var(--svt);color:#fff;font-weight:600}
+ .search{display:block;margin:0 0 10px}
+ .search input{width:100%;box-sizing:border-box;min-height:48px;padding:0 16px;border:1px solid var(--grid);border-radius:999px;background:var(--panel);color:var(--ink);font:500 16px "Figtree","Cairo",sans-serif}
+ .search input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@@ -93,6 +102,7 @@ section.subject[hidden],.row[hidden]{display:none}
+ </header>
+ 
+ <main class="wrap">
++  <a class="resume" id="resume" hidden></a>
+   <div class="hero">
+     <div class="hero-text">
+       <h1>Le concept<br>en main</h1>
+@@ -110,6 +120,7 @@ section.subject[hidden],.row[hidden]{display:none}
+     <div class="lib-head">
+       <h2>Bibliothèque</h2>
+       <p>Environ 15 minutes par leçon, sur téléphone ou ordinateur. Voix en darija au début et à la règle.</p>
++      <p class="count" id="count" hidden></p>
+     </div>
+     <div>
+       <label class="search"><span class="sr">Chercher une leçon · ابحث عن درس</span><input type="search" id="q" placeholder="Chercher une leçon · ابحث عن درس" autocomplete="off" enterkeyhint="search"></label>
+@@ -321,6 +332,37 @@ document.getElementById('list').innerHTML = Object.keys(SUBJECTS).map(s => {
+   apply();
+ })();
+ 
++/* Progression, gardée sur cet appareil seulement : « pro_last » (dernière ligne ouverte) et
++   « pro_done » (leçons dont le bilan s'est affiché, noté par jeu/retour.js). */
++(() => {
++  const list = document.getElementById('list'), box = document.getElementById('resume'), count = document.getElementById('count');
++  const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
++  const url = l => l.href || 'lecons/' + l.f;
++  function show() {
++    let done = read('pro_done', []); if (!Array.isArray(done)) done = [];
++    list.querySelectorAll('.row').forEach(r => {
++      const l = LESSONS.find(x => url(x) === r.getAttribute('href')), had = r.querySelector('.tag.ok');
++      if (l && l.f && done.includes(l.f) && !had) r.querySelector('.meta').insertAdjacentHTML('afterbegin', '<span class="tag ok">✓ Terminée · أنجزته</span>');
++    });
++    const n = LESSONS.filter(l => l.f && done.includes(l.f)).length;
++    count.hidden = !n; count.textContent = `✓ ${n} leçon${n > 1 ? 's' : ''} terminée${n > 1 ? 's' : ''}`;
++    const last = LESSONS.find(l => url(l) === read('pro_last', null));
++    let next = last, fr = 'Continuer', ar = 'تابِع من حيث توقفت';
++    if (last && last.f && done.includes(last.f)) {
++      const same = SORTED.filter(l => l.s === last.s && l.lv === last.lv);
++      const i = same.indexOf(last);
++      next = same.slice(i + 1).concat(same.slice(0, i)).find(l => l.f && !done.includes(l.f));
++      fr = 'Leçon suivante'; ar = 'الدرس الموالي';
++    }
++    box.hidden = !next; if (!next) return;
++    box.setAttribute('href', url(next));
++    box.innerHTML = `<small><span>${fr} →</span><span lang="ar" dir="rtl">${ar}</span></small><b>${esc(next.t)}</b><span lang="ar" dir="rtl">${esc(next.ar)}</span>`;
++  }
++  const keep = e => { const a = e.target.closest('a.row, a.resume'); if (a) try { localStorage.setItem('pro_last', JSON.stringify(a.getAttribute('href'))); } catch (x) {} };
++  list.addEventListener('click', keep); box.addEventListener('click', keep);
++  addEventListener('pageshow', show); show();
++})();
++
+ /* L'ouverture : x + y = 6 est fixe ; la droite bleue passe par (0 ; −1) et sa pente suit le pointeur.
+    Le point commun est recalculé à chaque mouvement : x = 7 ÷ (1 + m), y = m·x − 1. */
+ (() => {
+diff --git a/jeu/retour.js b/jeu/retour.js
+index 2acdd478..638ab4e9 100644
+--- a/jeu/retour.js
++++ b/jeu/retour.js
+@@ -3,6 +3,23 @@
+    Quand la leçon a été ouverte depuis une porte du jeu (?bab=<carte>&porte=<n>), affiche un bouton
+    qui ramène à la carte. La classe vient de localStorage « bab_cls » (même origine que le jeu).
+    Aucune donnée envoyée, rien d’autre n’est lu. */
++/* Progression : quand le bilan d'une leçon s'affiche (#rep), son nom est noté sur cet appareil (« pro_done »),
++   lu par la bibliothèque. Aucune donnée envoyée. */
++(function () {
++  var m = location.pathname.match(/\/lecons\/([a-z0-9-]+)(?:\.html)?$/);
++  if (!m) return;
++  var watch = new MutationObserver(function () {
++    var rep = document.getElementById('rep');
++    if (!rep || rep.hidden) return;
++    watch.disconnect();
++    try {
++      var done = JSON.parse(localStorage.getItem('pro_done') || '[]');
++      if (done.indexOf(m[1]) < 0) done.push(m[1]);
++      localStorage.setItem('pro_done', JSON.stringify(done));
++    } catch (e) {}
++  });
++  watch.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
++})();
+ (function () {
+   try {
+     var q = new URLSearchParams(location.search), bab = q.get('bab') || '', porte = q.get('porte') || '';
+-- 
+2.43.0
+
