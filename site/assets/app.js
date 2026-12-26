@@ -53,7 +53,7 @@ const COURS = [
   ['translation', 'Vecteurs et translations', 'المتجهات والإزاحات', 'tra'],
   ['ordre', 'Ordre et opérations', 'الترتيب والعمليات', 'ord'],
   ['proportionnalite', 'Proportionnalité : échelles et vitesse', 'التناسبية: السلم والسرعة', 'prop'],
-  ['statistique', 'Statistique', 'الإحصاء'],
+  ['statistique', 'Statistique', 'الإحصاء', 'stat'],
   ['pyramides-cones', 'Pyramides et cônes', 'الهرم ومخروط الدوران'],
 ];
 const ready = () => COURS.filter(c => c[3] && LS[c[3]]);

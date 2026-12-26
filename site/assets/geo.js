@@ -132,6 +132,21 @@ const GEOG = (Z => {
         [[m * lo + c, 'C’est la borne du bas.', 'هذا الحد الأدنى.'], [hi + c, 'Il faut multiplier par le coefficient.', 'نضرب في المعامل.']], ['Le nombre est positif : le sens reste.', 'العدد موجب: الاتجاه لا يتغير.']); },
   ];
 
+  const statg = [
+    r => { const a = int(r, 6, 16), b = int(r, 6, 16), c = int(r, 6, 16), d = int(r, 6, 16), s = a + b + c + d;
+      return ex('La moyenne', 'Quelle est la moyenne des notes ' + a + ' ; ' + b + ' ; ' + c + ' ; ' + d + ' ?', 'ما المعدل؟', `${a} ; ${b} ; ${c} ; ${d}`, s / 4,
+        [[s, 'C’est le total. Divise par le nombre de notes.', 'هذا المجموع.'], [(a + d) / 2, 'Il faut utiliser toutes les notes.', 'نستعمل جميع النقط.']], ['Total ÷ nombre de notes.', 'المجموع على العدد.']); },
+    r => { const n = int(r, 1, 3), x = int(r, 6, 12), y = x + 2 * int(r, 1, 4);
+      return ex('Les effectifs', 'La note ' + x + ' est obtenue ' + n + ' fois et la note ' + y + ' ' + (4 - n) + ' fois. Moyenne ?', 'ما المعدل؟', `${x} (× ${n}) ; ${y} (× ${4 - n})`, (n * x + (4 - n) * y) / 4,
+        [[(x + y) / 2, 'Chaque note compte autant de fois que son effectif.', 'كل نقطة تحسب بعدد تكرارها.'], [n * x + (4 - n) * y, 'Divise par l’effectif total.', 'نقسم على الحصيص الكلي.']], ['Multiplie chaque note par son effectif.', 'نضرب كل نقطة في حصيصها.']); },
+    r => { const a = int(r, 2, 9), b = int(r, 2, 9), c = int(r, 2, 9);
+      return ex('Le cumul', 'Les effectifs sont ' + a + ' ; ' + b + ' ; ' + c + '. Effectif cumulé de la deuxième valeur ?', 'ما الحصيص المتراكم للقيمة الثانية؟', `${a} ; ${b} ; ${c}`, a + b,
+        [[b, 'On ajoute les effectifs précédents.', 'نضيف الحصيصات السابقة.'], [a + b + c, 'C’est l’effectif total.', 'هذا الحصيص الكلي.']], ['Additionne jusqu’à la valeur.', 'نجمع إلى غاية القيمة.']); },
+    r => { const m = int(r, 10, 14), a = m + int(r, -2, 2), b = m + int(r, -2, 2), c = m + int(r, -2, 2);
+      return ex('La note qui manque', 'Notes : ' + a + ' ; ' + b + ' ; ' + c + '. Quelle quatrième note donne une moyenne de ' + m + ' ?', 'ما النقطة الرابعة؟', `${a} ; ${b} ; ${c} ; ?`, 4 * m - a - b - c,
+        [[m, 'La moyenne voulue n’est pas forcément la note à avoir.', 'المعدل ليس هو النقطة.']], ['Total voulu moins total actuel.', 'المجموع المطلوب ناقص الحالي.']); },
+  ];
+
   /* axes du labo : un point et une direction */
   const AXES = { v: { d: [0, 1], f: p => [-p[0], p[1]] }, h: { d: [1, 0], f: p => [p[0], -p[1]] }, o: { d: [1, 1], f: p => [p[1], p[0]] } };
   /* pourquoi p n'est pas le symétrique de a ? '' si c'est juste */
@@ -167,7 +182,7 @@ const GEOG = (Z => {
   // angle AMB (degrés) pour AB = 10, M à la distance r du milieu O, tourné de t degrés
   const angle = (r, t) => { const x = r * Math.cos(t * Math.PI / 180), y = r * Math.sin(t * Math.PI / 180), u = [-5 - x, -y], v = [5 - x, -y];
     return Math.acos((u[0] * v[0] + u[1] * v[1]) / (len2(u) * len2(v))) * 180 / Math.PI; };
-  return { angle, center, G: { sym, mid, drt, cer, cos, tra, prop, ord }, AXES, diagnose, num };
+  return { angle, center, G: { sym, mid, drt, cer, cos, tra, prop, ord, stat: statg }, AXES, diagnose, num };
 })(typeof QG !== 'undefined' ? QG : require('./q.js'));
 if (typeof module !== 'undefined') module.exports = GEOG;
 
@@ -375,6 +390,27 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
     $$('input', box).forEach(i => i.oninput = () => draw(true)); draw(false);
   };
 
+  /* ---- labo : la classe en bâtons ---- */
+  const stats = el => {
+    const box = head(el, 'La classe en bâtons', 'القسم بالأعمدة');
+    const N = [6, 8, 10, 12, 14];
+    const ms = [['Au moins 8 élèves et une moyenne de 12.', '8 تلاميذ على الأقل والمعدل 12.'], ['Le mode est 8, mais la moyenne dépasse 10.', 'المنوال 8 لكن المعدل أكبر من 10.'], ['Au moins 10 élèves, et exactement la moitié a 8 ou moins.', '10 تلاميذ على الأقل، ونصفهم بالضبط 8 أو أقل.']];
+    const got = new Set();
+    box.innerHTML = `${bi('Choisis combien d’élèves ont chaque note. Sous chaque note : l’effectif cumulé.', 'اختر عدد التلاميذ في كل نقطة. تحت كل نقطة: الحصيص المتراكم.')}<div id="fig"></div>${N.map(n => slider('n' + n, 'note ' + n, 0, 6, 1)).join('')}<div class="eq" id="e" aria-live="polite"></div><ul class="missions">${ms.map((m, i) => `<li data-m="${i}">${tx(m[0])}<p class="ar">${tx(m[1])}</p></li>`).join('')}</ul>`;
+    const tick = i => { if (got.has(i)) return; got.add(i); $(`[data-m="${i}"]`, box).classList.add('ok'); toast('Mission réussie'); if (got.size === 3) finish(1); };
+    const draw = touched => {
+      const e = N.map(n => +$('#n' + n, box).value), tot = e.reduce((a, b) => a + b, 0), sum = e.reduce((a, b, i) => a + b * N[i], 0), m = tot ? sum / tot : 0;
+      let c = 0; const cum = e.map(x => c += x), top = Math.max(...e), modes = N.filter((_, i) => top && e[i] === top), X = v => 40 + (v - 6) * 35;
+      $('#fig', box).innerHTML = `<svg class="geo" viewBox="0 0 360 180" role="img" aria-label="Effectifs par note">${e.map((x, i) => `<rect x="${X(N[i]) - 18}" y="${140 - x * 20}" width="36" height="${x * 20}" fill="var(--x2)"/><text x="${X(N[i])}" y="156">${N[i]}</text><text x="${X(N[i])}" y="173">${cum[i]}</text>`).join('')}<path class="s" d="M14 140H346"/>${tot ? `<path class="dash" d="M${X(m)} 8V140"/>` : ''}</svg>`;
+      $('#e', box).innerHTML = `<p>effectif total <b>${tot}</b> · moyenne <b>${tot ? num(m) : '—'}</b></p><p>mode <b>${modes.join(' ; ') || '—'}</b></p>`;
+      if (!touched) return;
+      if (tot >= 8 && sum === 12 * tot) tick(0);
+      if (modes.length === 1 && modes[0] === 8 && sum > 10 * tot) tick(1);
+      if (tot >= 10 && 2 * cum[1] === tot) tick(2);
+    };
+    $$('input', box).forEach(i => { i.closest('label').classList.add('wide'); i.oninput = () => draw(true); }); draw(false);
+  };
+
   const q4 = pic('Une énigme', `<circle cx="160" cy="55" r="46" fill="var(--x2)"/><text x="160" y="72" class="w">?</text>${spark(70, 30)}${spark(252, 76)}`);
   const lab = pic('Des instruments de géométrie', '<path d="M70 92V18l96 74Z" fill="var(--x1)"/><path d="M92 76V60l22 16Z" fill="var(--card)"/><rect x="186" y="70" width="90" height="22" rx="3" fill="var(--u)"/><path d="M196 70v8M210 70v12M224 70v8M238 70v12M252 70v8M266 70v12" stroke="var(--ink)" stroke-width="2"/>');
   const loupe = pic('Une loupe sur un raisonnement', '<rect class="c" x="50" y="14" width="190" height="82" rx="8"/><path class="l" d="M68 36h120M68 76h96"/><path d="M68 56h130" stroke="var(--bad)" stroke-width="7" stroke-linecap="round"/><circle cx="212" cy="54" r="30" fill="none" stroke="var(--acc)" stroke-width="7"/><path d="M234 76l30 26" stroke="var(--acc)" stroke-width="11" stroke-linecap="round"/><text x="212" y="65">≠</text>');
@@ -420,6 +456,11 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
       const dot = (c, v, ly, fill) => `<g class="${c}" transform="translate(${180 + v * 16} 0)"><circle cy="46" r="9" fill="${fill}"/><text x="${v === 1 ? -7 : 7}" y="${ly}" fill="${fill}">${v === 1 ? 'a' : 'b'}</text></g>`;
       return scene('Défi : applique une opération pour que le point orange a devienne plus grand que le point bleu b', `<path d="M8 46H352M180 36V56" stroke="var(--line)" stroke-width="3"/><text x="180" y="74">0</text><text x="340" y="74">10</text><text x="20" y="74">−10</text>${dot('fl-b', 3, 24, 'var(--x2)')}${dot('fl-a', 1, 24, 'var(--u)')}${btn('fl-add', 8, 84, 62, '+', 'ajouter')}${btn('fl-mul', 76, 84, 62, '×', 'multiplier')}${btn('fl-down', 152, 84, 48, '▼', 'diminuer le nombre')}<text class="fl-val" x="236" y="113">× 2</text>${btn('fl-up', 272, 84, 48, '▲', 'augmenter le nombre')}${btn('fl-go', 110, 134, 140, 'طبق ▶', 'appliquer')}<text class="fl-say" x="180" y="202">…</text>`).replace('class="scene"', 'class="scene flipme"').replace('role="img"', 'role="group"').replace('0 0 360 180', '0 0 360 212');
     })() },
+    stat: { voix: 'voix/fawq.mp3?v=1', say: '4 من 5 فوق المعدل… واش ممكن؟ جرب!', fig: (() => {
+      const btn = (c, x, y, label, name) => `<g class="st-btn ${c}" tabindex="0" role="button" aria-label="${name}"><rect x="${x - 30}" y="${y}" width="60" height="44" rx="8"/><text x="${x}" y="${y + 29}">${label}</text></g>`;
+      const cols = [40, 110, 180, 250, 320].map((x, i) => `<rect class="st-bar${i}" x="${x - 20}" y="78" width="40" height="40" fill="var(--x2)"/>${btn('st-up' + i, x, 130, '▲', 'augmenter la note ' + (i + 1))}${btn('st-dn' + i, x, 180, '▼', 'baisser la note ' + (i + 1))}`).join('');
+      return scene('Défi : change les cinq notes pour que quatre soient au-dessus de la moyenne', `<path d="M6 118H354" stroke="var(--line)" stroke-width="3"/>${cols}<g class="st-mean" transform="translate(0 68)"><path d="M6 0H354" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 5" fill="none"/></g>${[40, 110, 180, 250, 320].map((x, i) => `<text class="st-num${i}" x="${x}" y="72">8</text>`).join('')}<text class="st-mtxt" x="180" y="14">المعدل 10</text><text class="st-say" x="180" y="248">…</text>`).replace('class="scene"', 'class="scene meangame"').replace('role="img"', 'role="group"').replace('0 0 360 180', '0 0 360 258');
+    })() },
   };
 
   const covers = {
@@ -431,6 +472,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
     tra: pic('Une figure glisse sans tourner', '<path d="M70 50h30v18h30v18H70Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><path d="M180 14h30v18h30v18h-60Z" fill="var(--x2)"/><path d="M100 50L210 14M130 86L240 50" stroke="var(--u)" stroke-width="5" fill="none"/>'),
     prop: pic('Un compteur de vitesse', '<path d="M90 90a70 70 0 0 1 140 0" fill="none" stroke="var(--x2)" stroke-width="10"/><path d="M160 90L120 42" stroke="var(--u)" stroke-width="8"/><circle cx="160" cy="90" r="9" fill="var(--ink)"/>'),
     ord: pic('Deux points qui échangent leurs places', '<path d="M40 60H280M160 50V70" stroke="var(--line)" stroke-width="4"/><path d="M110 50Q160 0 210 50M210 72Q160 122 110 72" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 5"/><circle cx="110" cy="60" r="12" fill="var(--u)"/><circle cx="210" cy="60" r="12" fill="var(--x2)"/>'),
+    stat: pic('Des bâtons et leur moyenne', '<path d="M60 100H260" stroke="var(--line)" stroke-width="4"/><path d="M80 100V60M120 100V45M160 100V30M200 100V40" stroke="var(--x2)" stroke-width="24"/><path d="M240 100V90" stroke="var(--u)" stroke-width="24"/><path d="M60 52H260" stroke="var(--ink)" stroke-width="3" stroke-dasharray="7 5"/>'),
   };
   const lesson = (id, title, labName, gens, views) => ({
     hook: HOOK[id], title, views: [...views, K.train(4, gens, NOTE)], art: [q4, lab, loupe, vrai, cible], cover: covers[id],
@@ -544,6 +586,24 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
         ['Si a < b, alors −a < −b.', false, '2 < 5 mais −2 > −5.', 'ينقلب الترتيب.'],
         ['−0,5 est plus petit que −0,4.', true, 'Il est plus à gauche.', 'أبعد إلى اليسار.'],
         ['Si a < b, alors 0 × a < 0 × b.', false, 'Les deux valent 0.', 'كلاهما يساوي 0.'],
+      ]),
+    ]),
+    stat: lesson('stat', ['Statistique', 'الإحصاء', 'La moyenne ne dit pas tout.', 'المعدل لا يقول كل شيء.'],
+      ['La classe en bâtons', 'القسم بالأعمدة', 'Moyenne, mode, effectifs cumulés'], G.stat, [
+      K.estimate(0, { hook: HOOK.stat, t: 'Après le défi', ta: 'بعد التحدي', q: 'Deux élèves ont 10 et un élève a 16. Quelle est la moyenne ?', qa: 'تلميذان حصلا على 10 وتلميذ على 16. ما المعدل؟',
+        opts: [['13', 'ثلاثة عشر', '13 est le milieu entre 10 et 16, mais la note 10 compte deux fois.', 'النقطة 10 تحسب مرتين.'], ['12', 'اثنا عشر', '(10 + 10 + 16) ÷ 3 = 12.', 'المجموع 36 على 3.'], ['10', 'عشرة', '10 est le mode, pas la moyenne.', 'هذا المنوال.']], good: 1 }),
+      stats,
+      K.detective(2, [
+        { l: ['Notes : 10 ; 10 ; 16', 'moyenne = (10 + 16) ÷ 2', 'donc moyenne = 13'], bad: 1, f: 'Il faut compter le 10 deux fois : (10 + 10 + 16) ÷ 3 = 12.', a: 'نحسب 10 مرتين.' },
+        { l: ['Notes : 5 ; 7 ; 7 ; 9', 'le 7 apparaît 2 fois', 'donc le mode est 2'], bad: 2, f: 'Le mode est la note, ici 7, pas son effectif.', a: 'المنوال هو 7.' },
+        { l: ['Effectifs : 3 ; 5 ; 2', 'effectifs cumulés : 3 ; 5 ; 10'], bad: 1, f: 'On ajoute à chaque fois : 3 ; 8 ; 10.', a: '3 ثم 8 ثم 10.' },
+      ]),
+      K.vf(3, [
+        ['La moyenne peut n’être aucune des notes de la série.', true, 'Exemple : 10 et 13 donnent 11,5.', 'مثلا 11,5.'],
+        ['La moitié des notes est toujours au-dessus de la moyenne.', false, 'Le défi l’a montré : 4 sur 5 peuvent être au-dessus.', 'رأيت ذلك في التحدي.'],
+        ['Le mode est la valeur qui a le plus grand effectif.', true, 'C’est sa définition.', 'هذا هو التعريف.'],
+        ['Le dernier effectif cumulé est l’effectif total.', true, 'On a tout additionné.', 'جمعنا الكل.'],
+        ['Ajouter un 0 ne change pas la moyenne.', false, 'Le total reste, mais on divise par plus.', 'نقسم على عدد أكبر.'],
       ]),
     ]),
     sym: lesson('sym', ['La symétrie axiale', 'التماثل المحوري', 'Ton image dans un miroir n’est pas où tu la crois.', 'صورتك في المرآة ليست حيث تظن.'],
