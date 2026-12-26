@@ -3,6 +3,23 @@
    Quand la leçon a été ouverte depuis une porte du jeu (?bab=<carte>&porte=<n>), affiche un bouton
    qui ramène à la carte. La classe vient de localStorage « bab_cls » (même origine que le jeu).
    Aucune donnée envoyée, rien d’autre n’est lu. */
+/* Progression : quand le bilan d'une leçon s'affiche (#rep), son nom est noté sur cet appareil (« pro_done »),
+   lu par la bibliothèque. Aucune donnée envoyée. */
+(function () {
+  var m = location.pathname.match(/\/lecons\/([a-z0-9-]+)(?:\.html)?$/);
+  if (!m) return;
+  var watch = new MutationObserver(function () {
+    var rep = document.getElementById('rep');
+    if (!rep || rep.hidden) return;
+    watch.disconnect();
+    try {
+      var done = JSON.parse(localStorage.getItem('pro_done') || '[]');
+      if (done.indexOf(m[1]) < 0) done.push(m[1]);
+      localStorage.setItem('pro_done', JSON.stringify(done));
+    } catch (e) {}
+  });
+  watch.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+})();
 (function () {
   try {
     var q = new URLSearchParams(location.search), bab = q.get('bab') || '', porte = q.get('porte') || '';
