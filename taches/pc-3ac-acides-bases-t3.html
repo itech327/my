@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; https://static.cloudflareinsights.com https://challenges.cloudflare.com &#x27;sha256-g66RLjJ9ORQrvjyH93dmlh8AcEifk7EbnCyrovrRESc=&#x27; &#x27;sha256-maxLD61Ae41+ECQjA/PLMcgmqoTMat04S4nPa4cNMrM=&#x27; &#x27;sha256-HJ1CdSjN+GzWFsJRmC5YQoOl5bUeYH8rINceCfN1iKI=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://relay.taalim.men https://cloudflareinsights.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; https://static.cloudflareinsights.com https://challenges.cloudflare.com &#x27;sha256-g66RLjJ9ORQrvjyH93dmlh8AcEifk7EbnCyrovrRESc=&#x27; &#x27;sha256-maxLD61Ae41+ECQjA/PLMcgmqoTMat04S4nPa4cNMrM=&#x27; &#x27;sha256-HJ1CdSjN+GzWFsJRmC5YQoOl5bUeYH8rINceCfN1iKI=&#x27; &#x27;sha256-V9n4YZ8I9Ue1qCywHL1DHkL2X1uJ2HDqCfo9z2Ax9sQ=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://relay.taalim.men https://cloudflareinsights.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com; media-src &#x27;self&#x27;">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ions et sécurité · Solutions acides et basiques · Physique-chimie 3AC | الأيونات والسلامة</title><!--seo:tache--><meta name="description" content="مهمة صريحة في الفيزياء والكيمياء (3AC): الأيونات والسلامة، من درس «المحاليل الحمضية والقاعدية». Tâche explicite de physique-chimie 3AC : ions et sécurité (Solutions acides et basiques). Gratuit, avec aide pas à pas."><link rel="canonical" href="https://taalim.men/taches/pc-3ac-acides-bases-t3"><!--/seo:tache-->
 <link rel="stylesheet" href="../fonts/fonts.css">
@@ -966,6 +966,25 @@ show();
 })();
 </script>
 <!--/accroche-->
+<!--voix-->
+<script>
+addEventListener('DOMContentLoaded', () => { const VOIX = 'audio/pc-3ac-acides-bases-t3.mp3', LIGNES = [[0, "سلمى", "باش ننقيو مزيان، نخلطو جافيل مع منتوج حامض ديال الجير. واش فكرة مزيانة؟"]];
+/* Deux voix discutent la question, avec la réplique écrite. Rien ne joue sans un geste de l'élève. */
+(() => {
+const fig = document.querySelector('#hk figure'); if (!fig) return;
+const a = new Audio(VOIX), b = document.createElement('button'), c = document.createElement('p');
+b.type = 'button'; b.id = 'voix'; c.id = 'rep'; c.dir = 'rtl'; c.lang = 'ar'; c.hidden = true;
+const paint = on => { b.innerHTML = on ? '❚❚ <span lang="ar">وقّف</span>' : (LIGNES.length > 1 ? '▶ <span lang="ar">سمع النقاش</span>' : '▶ <span lang="ar">سمع التحدي</span>'); b.classList.toggle('on', on); };
+paint(false);
+b.onclick = () => a.paused ? a.play().catch(() => paint(false)) : a.pause();
+a.onplay = () => paint(true); a.onpause = a.onended = () => paint(false);
+a.ontimeupdate = () => { const l = [...LIGNES].reverse().find(x => a.currentTime >= x[0]); if (!l) return; c.hidden = false; c.innerHTML = '<b></b> '; c.firstChild.textContent = l[1] + ':'; c.append(l[2]); c.className = l[1] === 'سلمى' ? 's' : 'i'; };
+fig.after(b, c);
+addEventListener('hashchange', () => a.pause());
+})();
+});
+</script>
+<!--/voix-->
 <!--cfwa--><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "db549cb3bc67427fb5d07718f9c3ca52"}'></script><!--/cfwa-->
 </body>
 </html>
