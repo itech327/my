@@ -87,6 +87,21 @@ const GEOG = (Z => {
         [[a / 2, 'L’hypoténuse est le plus long côté : on divise AB par 0,5.', 'الوتر هو الأطول: نقسم على 0,5.'], [a, 'BC ne peut pas être égal à AB.', 'BC لا يساوي AB.']], ['BC = AB ÷ cos B.', 'BC = AB ÷ cos B.']); },
   ];
 
+  const tra = [
+    r => { const d = int(r, 3, 15);
+      return ex('La distance', 'La translation qui transforme A en B transforme M en M′. AB = ' + d + ' cm. Calcule MM′.', 'احسب MM′', `AB = ${d} cm`, d,
+        [[2 * d, 'M parcourt exactement le même déplacement que A, pas le double.', 'M تقطع نفس المسافة.'], [d / 2, 'La translation ne partage rien en deux.', 'لا نقسم على 2.']], ['MM′ = AB.', 'MM′ = AB.']); },
+    r => { const a = len(r, 2, 9), b = int(r, 3, 12);
+      return ex('Le segment image', 'Par la translation qui transforme A en B, [MN] a pour image [M′N′]. Calcule M′N′.', 'احسب M′N′', `MN = ${num(a)} cm ; AB = ${b} cm`, a,
+        [[a + b, 'La figure se déplace, elle ne s’allonge pas.', 'الشكل ينتقل ولا يطول.'], [b, 'AB est la longueur du déplacement, pas celle du segment.', 'AB هو طول الانتقال.']], ['Une translation conserve les longueurs.', 'الإزاحة تحافظ على المسافات.']); },
+    r => { const a = int(r, 25, 150);
+      return ex('L’angle', 'L’angle MNP a pour image l’angle M′N′P′ par une translation. Combien mesure M′N′P′, en degrés ?', 'ما قياس الزاوية M′N′P′؟', `angle MNP = ${a}°`, a,
+        [[180 - a, 'La figure ne se retourne pas : l’angle reste le même.', 'الشكل لا ينقلب.'], [90, 'Rien ne rend cet angle droit.', 'لا شيء يجعلها قائمة.']], ['Une translation conserve les angles.', 'الإزاحة تحافظ على قياس الزوايا.']); },
+    r => { const k = int(r, 2, 7);
+      return ex('Le périmètre', 'A′B′C′ est l’image du triangle ABC par une translation. Calcule le périmètre de A′B′C′.', 'احسب محيط A′B′C′', `AB = ${3 * k} cm ; AC = ${4 * k} cm ; BC = ${5 * k} cm`, 12 * k,
+        [[24 * k, 'Il n’y a qu’un triangle image, pas deux.', 'مثلث واحد فقط.'], [6 * k * k, 'C’est l’aire. On demande le périmètre.', 'هذه المساحة.']], ['Mêmes côtés, même périmètre.', 'نفس الأضلاع ونفس المحيط.']); },
+  ];
+
   /* axes du labo : un point et une direction */
   const AXES = { v: { d: [0, 1], f: p => [-p[0], p[1]] }, h: { d: [1, 0], f: p => [p[0], -p[1]] }, o: { d: [1, 1], f: p => [p[1], p[0]] } };
   /* pourquoi p n'est pas le symétrique de a ? '' si c'est juste */
@@ -122,7 +137,7 @@ const GEOG = (Z => {
   // angle AMB (degrés) pour AB = 10, M à la distance r du milieu O, tourné de t degrés
   const angle = (r, t) => { const x = r * Math.cos(t * Math.PI / 180), y = r * Math.sin(t * Math.PI / 180), u = [-5 - x, -y], v = [5 - x, -y];
     return Math.acos((u[0] * v[0] + u[1] * v[1]) / (len2(u) * len2(v))) * 180 / Math.PI; };
-  return { angle, center, G: { sym, mid, drt, cer, cos }, AXES, diagnose, num };
+  return { angle, center, G: { sym, mid, drt, cer, cos, tra }, AXES, diagnose, num };
 })(typeof QG !== 'undefined' ? QG : require('./q.js'));
 if (typeof module !== 'undefined') module.exports = GEOG;
 
@@ -266,6 +281,28 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
     $$('input', box).forEach(i => i.oninput = () => draw(true)); draw(false);
   };
 
+  /* ---- labo : la machine à translation ---- */
+  const glisse = el => {
+    const box = head(el, 'La machine à translation', 'آلة الإزاحة');
+    const ms = [['Pose le triangle exactement sur le triangle en pointillés.', 'ضع المثلث فوق المثلث المتقطع بالضبط.'], ['Fais parcourir exactement 5 carreaux à chaque sommet, en biais.', 'اجعل كل رأس يقطع 5 مربعات بالضبط، بشكل مائل.'], ['Trouve le déplacement qui ne change rien.', 'جد الانتقال الذي لا يغير شيئا.']];
+    const got = new Set(), T = [[1, 1], [4, 1], [1, 3]], S = (x, y) => `${20 + x * 28} ${216 - y * 28}`;
+    const tri = (dx, dy) => `M${T.map(p => S(p[0] + dx, p[1] + dy)).join('L')}Z`;
+    box.innerHTML = `${bi('Choisis le déplacement : il agit sur les trois sommets à la fois.', 'اختر الانتقال: يؤثر على الرؤوس الثلاثة معا.')}<div id="fig"></div>${slider('x', '→', -1, 8, 2)}${slider('y', '↑', -1, 5, 0)}<div class="eq" id="e" aria-live="polite"></div><ul class="missions">${ms.map((m, i) => `<li data-m="${i}">${tx(m[0])}<p class="ar">${tx(m[1])}</p></li>`).join('')}</ul>`;
+    const tick = i => { if (got.has(i)) return; got.add(i); $(`[data-m="${i}"]`, box).classList.add('ok'); toast('Mission réussie'); if (got.size === 3) finish(1); };
+    const draw = touched => {
+      const dx = +$('#x', box).value, dy = +$('#y', box).value, d = Math.hypot(dx, dy);
+      $('#vx', box).textContent = dx; $('#vy', box).textContent = dy;
+      const grid = [...Array(13)].map((_, i) => `M${S(i, 0)}L${S(i, 8 - 1)}`).join('') + [...Array(8)].map((_, j) => `M${S(0, j)}L${S(12, j)}`).join('');
+      $('#fig', box).innerHTML = `<svg class="geo" viewBox="0 -8 370 260" role="img" aria-label="Triangle et son image par la translation"><path class="g" d="${grid}"/><path class="dash" d="${tri(6, 3)}"/><path class="s" d="${tri(0, 0)}"/><path class="base" d="${tri(dx, dy)}"/>${d ? T.map(p => `<path class="seg" d="M${S(...p)}L${S(p[0] + dx, p[1] + dy)}"/><circle class="img" cx="${20 + (p[0] + dx) * 28}" cy="${216 - (p[1] + dy) * 28}" r="5"/>`).join('') : ''}</svg>`;
+      $('#e', box).innerHTML = `<p>chaque sommet parcourt ≈ <b>${num(d)}</b> carreaux</p>`;
+      if (!touched) return;
+      if (dx === 6 && dy === 3) tick(0);
+      if (Math.abs(d - 5) < 1e-9 && dx && dy) tick(1);
+      if (!dx && !dy) tick(2);
+    };
+    $$('input', box).forEach(i => i.oninput = () => draw(true)); draw(false);
+  };
+
   const q4 = pic('Une énigme', `<circle cx="160" cy="55" r="46" fill="var(--x2)"/><text x="160" y="72" class="w">?</text>${spark(70, 30)}${spark(252, 76)}`);
   const lab = pic('Des instruments de géométrie', '<path d="M70 92V18l96 74Z" fill="var(--x1)"/><path d="M92 76V60l22 16Z" fill="var(--card)"/><rect x="186" y="70" width="90" height="22" rx="3" fill="var(--u)"/><path d="M196 70v8M210 70v12M224 70v8M238 70v12M252 70v8M266 70v12" stroke="var(--ink)" stroke-width="2"/>');
   const loupe = pic('Une loupe sur un raisonnement', '<rect class="c" x="50" y="14" width="190" height="82" rx="8"/><path class="l" d="M68 36h120M68 76h96"/><path d="M68 56h130" stroke="var(--bad)" stroke-width="7" stroke-linecap="round"/><circle cx="212" cy="54" r="30" fill="none" stroke="var(--acc)" stroke-width="7"/><path d="M234 76l30 26" stroke="var(--acc)" stroke-width="11" stroke-linecap="round"/><text x="212" y="65">≠</text>');
@@ -295,6 +332,12 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
       const flame = (x, s, t) => `<path d="M${x} 46q-${s} -12 0 -26q${s / 2} 8 ${s} 4q${s} 14 -${s / 3} 22z" fill="var(--bad)">${still ? '' : `<animate attributeName="opacity" dur="${t}s" repeatCount="indefinite" values="1;.45;1"/>`}</path>`;
       return scene('Une échelle de 10 mètres monte vers une fenêtre en feu', `<rect x="${W}" y="12" width="92" height="153" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><rect x="${W + 14}" y="20" width="40" height="30" fill="none" stroke="var(--ink)" stroke-width="2"/>${flame(W + 22, 8, 0.5)}${flame(W + 37, 10, 0.7)}<path d="M20 ${G}H350" stroke="var(--ink)" stroke-width="3"/><g class="hide0"><line x1="${W - 75}" y1="${G}" x2="${W}" y2="${ys[11]}" stroke="var(--u)" stroke-width="8">${anim('x1', ds.map(d => W - d))}${anim('y2', ys)}</line></g><line class="rv" x1="${W - 75}" y1="${G}" x2="${W}" y2="${ys[11]}" stroke="var(--u)" stroke-width="8"/><text x="150" y="70">10 m</text><text x="${W - 46}" y="${G - 9}">60°</text><g class="hide0"><text x="${W - 38}" y="${G + 14}">? m</text></g><g class="rv"><text x="${W - 38}" y="${G + 14}">5 m</text></g>`);
     })() },
+    tra: { voix: 'voix/kanaba.mp3?v=1', say: 'دفع الكنبة لبلاصتها بلا ما تدورها… تقدر من المرة الأولى؟', fig: (() => {
+      const P = [[30, 90], [62, 90], [62, 120], [122, 120], [122, 155], [30, 155]], D = [200, -68];
+      const path = (dx, dy) => `M${P.map(p => `${p[0] + dx} ${p[1] + dy}`).join('L')}Z`;
+      const arrows = [0, 1, 4, 5].map(i => { const [x, y] = P[i]; return `<path d="M${x} ${y}L${x + D[0]} ${y + D[1]}"/><circle cx="${x + D[0]}" cy="${y + D[1]}" r="4"/>`; }).join('');
+      return scene('Fais glisser le canapé jusqu’à son dessin, sans le tourner', `<path class="way" d="${path(...D)}"/><g class="rv arrows">${arrows}</g><g class="drag" tabindex="0" role="button" aria-label="Canapé à déplacer (flèches du clavier)"><path d="${path(0, 0)}" fill="var(--x2)" stroke="var(--ink)" stroke-width="3"/></g><text class="say" x="180" y="174">اسحب الكنبة بصبعك</text>`).replace('class="scene"', `class="scene dragme" data-goal="${D.join(' ')}"`).replace('role="img"', 'role="group"');
+    })() },
   };
 
   const covers = {
@@ -303,6 +346,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
     drt: pic('Un triangle et son cercle circonscrit', '<circle cx="160" cy="58" r="48" fill="none" stroke="var(--x2)" stroke-width="5"/><path d="M160 10L118 82h84Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><circle cx="160" cy="58" r="7" fill="var(--u)"/>'),
     cer: pic('Un triangle rectangle dans un demi-cercle', '<path d="M95 84A65 65 0 0 1 225 84" fill="none" stroke="var(--x2)" stroke-width="5"/><path d="M95 84L128 28L225 84Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><circle cx="128" cy="28" r="7" fill="var(--u)"/>'),
     cos: pic('Une échelle contre un mur', '<path d="M60 92H260M225 92V6" stroke="var(--ink)" stroke-width="5" fill="none"/><path d="M180 92L225 14" stroke="var(--u)" stroke-width="9"/><path d="M180 92H225" stroke="var(--x2)" stroke-width="7"/>'),
+    tra: pic('Une figure glisse sans tourner', '<path d="M70 50h30v18h30v18H70Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><path d="M180 14h30v18h30v18h-60Z" fill="var(--x2)"/><path d="M100 50L210 14M130 86L240 50" stroke="var(--u)" stroke-width="5" fill="none"/>'),
   };
   const lesson = (id, title, labName, gens, views) => ({
     hook: HOOK[id], title, views: [...views, K.train(4, gens, NOTE)], art: [q4, lab, loupe, vrai, cible], cover: covers[id],
@@ -362,6 +406,24 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
         ['Quand l’angle aigu grandit, son cosinus grandit.', false, 'Le pied se rapproche du mur : le cosinus diminue.', 'جيب التمام يتناقص.'],
         ['L’hypoténuse est le côté opposé à l’angle droit.', true, 'C’est aussi le plus long côté.', 'وهو أطول ضلع.'],
         ['cos 60° = 0,5.', true, 'La distance vaut la moitié de l’échelle.', 'البعد نصف السلم.'],
+      ]),
+    ]),
+    tra: lesson('tra', ['Vecteurs et translations', 'المتجهات والإزاحات', 'Glisser sans tourner : un seul geste pour toute la figure.', 'ننقل دون تدوير: حركة واحدة للشكل كله.'],
+      ['La machine à glisser', 'آلة الإزاحة', 'Une flèche pour tous les points'], G.tra, [
+      K.estimate(0, { hook: HOOK.tra, t: 'Le canapé', ta: 'الكنبة', q: 'Le canapé glisse jusqu’à sa place sans tourner. Que peut-on dire des chemins parcourus par ses coins ?', qa: 'تنزلق الكنبة إلى مكانها دون دوران. ماذا نقول عن المسارات التي تقطعها أركانها؟',
+        opts: [['Les coins devant vont plus loin', 'الأركان الأمامية تقطع أكثر', 'Ce serait le cas si le canapé s’étirait ou tournait.', 'هذا يحدث لو دارت أو تمددت.'], ['Tous les coins font le même chemin', 'كل الأركان تقطع نفس المسار', 'Même longueur, même direction, même sens : une seule flèche décrit tout le déplacement. C’est le vecteur.', 'نفس الطول والاتجاه والمنحى: سهم واحد هو المتجهة.'], ['Le coin le plus proche va moins loin', 'الركن الأقرب يقطع أقل', 'Chaque coin vise son propre dessin, à la même distance.', 'كل ركن له هدفه على نفس البعد.']], good: 1 }),
+      glisse,
+      K.detective(2, [
+        { l: ['M′ est l’image de M par la translation qui transforme A en B', 'donc ABMM′ est un parallélogramme'], bad: 1, f: 'L’ordre compte : c’est ABM′M qui est un parallélogramme.', a: 'المتوازي هو ABM′M.' },
+        { l: ['La translation transforme [MN] en [M′N′]', 'MN = 5 cm', 'donc M′N′ = 5 + AB'], bad: 2, f: 'Une translation conserve les longueurs : M′N′ = 5 cm.', a: 'M′N′ = 5 cm.' },
+        { l: ['A′B′C′ est l’image de ABC par une translation', 'le vecteur est très long', 'donc A′B′C′ est plus grand que ABC'], bad: 2, f: 'La figure va plus loin, elle ne grandit pas.', a: 'الشكل يبتعد ولا يكبر.' },
+      ]),
+      K.vf(3, [
+        ['L’image d’une droite par une translation est une droite parallèle.', true, 'Elle glisse sans tourner.', 'تنتقل دون دوران.'],
+        ['Une translation retourne la figure comme un miroir.', false, 'Le miroir, c’est la symétrie. La translation glisse.', 'المرآة هي التماثل.'],
+        ['Une translation conserve les angles.', true, 'La forme ne change pas.', 'الشكل لا يتغير.'],
+        ['La translation qui transforme A en B transforme aussi B en A.', false, 'Elle va toujours dans le même sens : B va plus loin.', 'تسير دائما في نفس المنحى.'],
+        ['L’image d’un segment est un segment de même longueur.', true, 'Les longueurs sont conservées.', 'المسافات محفوظة.'],
       ]),
     ]),
     sym: lesson('sym', ['La symétrie axiale', 'التماثل المحوري', 'Ton image dans un miroir n’est pas où tu la crois.', 'صورتك في المرآة ليست حيث تظن.'],

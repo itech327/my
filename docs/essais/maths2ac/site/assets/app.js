@@ -50,7 +50,7 @@ const COURS = [
   ['pythagore', 'Le théorème de Pythagore', 'مبرهنة فيتاغورس', 'py'],
   ['cosinus', 'Cosinus d’un angle aigu', 'جيب تمام زاوية حادة', 'cos'],
   ['equations', 'Équations du premier degré', 'المعادلات من الدرجة الأولى', 'eq'],
-  ['translation', 'Vecteurs et translations', 'المتجهات والإزاحات'],
+  ['translation', 'Vecteurs et translations', 'المتجهات والإزاحات', 'tra'],
   ['ordre', 'Ordre et opérations', 'الترتيب والعمليات'],
   ['proportionnalite', 'Proportionnalité : échelles et vitesse', 'التناسبية: السلم والسرعة'],
   ['statistique', 'Statistique', 'الإحصاء'],

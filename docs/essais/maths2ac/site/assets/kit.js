@@ -13,7 +13,29 @@ window.KIT = ({ $, $$, esc, both, toast, finish }) => {
 
   /* accroche : scène animée et défi lu à voix haute */
   const hookHtml = h => `<div class="hook">${h.fig}<p class="cri ar keep" lang="ar" dir="rtl">${esc(h.say)}</p><button type="button" class="hplay">▶ <span class="ar keep">سمع التحدي</span></button><audio preload="none" src="${h.voix}"></audio></div>`;
-  const hookPlay = root => { const b = $('.hplay', root); if (b) b.onclick = () => { const s = $('.hook audio', root); s.currentTime = 0; s.play().catch(() => toast('Audio indisponible')); }; };
+  /* accroche jouable : on glisse la pièce (sans la tourner) jusqu’à son dessin */
+  const dragHook = root => {
+    const svg = $('svg.dragme', root); if (!svg) return;
+    const piece = $('.drag', svg), [gx, gy] = svg.dataset.goal.split(' ').map(Number), msg = $('.say', svg);
+    let x = 0, y = 0, start = null, tries = 0;
+    const at = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [p.x, p.y]; };
+    const move = () => piece.setAttribute('transform', `translate(${x} ${y})`);
+    const drop = () => {
+      if (Math.hypot(x - gx, y - gy) <= 9) { x = gx; y = gy; svg.classList.add('placed'); msg.textContent = tries ? `✓ من المحاولة ${tries + 1}` : '✓ من المرة الأولى!'; }
+      else { tries++; msg.textContent = `ماشي بالضبط… المحاولة ${tries + 1}`; }
+      move();
+    };
+    piece.onpointerdown = e => { if (svg.classList.contains('placed')) return; const [a, b] = at(e); start = [a - x, b - y]; piece.setPointerCapture(e.pointerId); };
+    piece.onpointermove = e => { if (!start) return; const [a, b] = at(e); x = a - start[0]; y = b - start[1]; move(); };
+    piece.onpointerup = piece.onpointercancel = () => { if (start) { start = null; drop(); } };
+    piece.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+    piece.onkeydown = e => {
+      const d = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] }[e.key];
+      if (!d || svg.classList.contains('placed')) return; e.preventDefault(); x += d[0]; y += d[1]; move();
+      if (Math.hypot(x - gx, y - gy) <= 9) drop();
+    };
+  };
+  const hookPlay = root => { dragHook(root); const b = $('.hplay', root); if (b) b.onclick = () => { const s = $('.hook audio', root); s.currentTime = 0; s.play().catch(() => toast('Audio indisponible')); }; };
 
   /* une estimation : choisir, puis lire pourquoi ; on peut corriger */
   const estimate = (n, o) => el => {
