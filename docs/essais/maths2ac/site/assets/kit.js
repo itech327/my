@@ -53,7 +53,36 @@ window.KIT = ({ $, $$, esc, both, toast, finish }) => {
     };
     [['.rc-minus', () => set(-5)], ['.rc-plus', () => set(5)], ['.rc-go', go]].forEach(([c, f]) => { const b = q(c); b.onclick = f; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; });
   };
-  const hookPlay = root => { raceHook(root); dragHook(root); const b = $('.hplay', root); if (b) b.onclick = () => { const s = $('.hook audio', root); s.currentTime = 0; s.play().catch(() => toast('Audio indisponible')); }; };
+  /* accroche jouable : rendre le point orange plus grand que le bleu */
+  const flipHook = root => {
+    const svg = $('svg.flipme', root); if (!svg) return;
+    const q = c => $(c, svg), msg = q('.fl-say'); let op = 'x', k = 2, tries = 0, raf = 0;
+    const x = v => 180 + v * 16, txt = v => v < 0 ? `−${-v}` : `${v}`;
+    const place = t => [['.fl-a', 1], ['.fl-b', 3]].forEach(([c, v]) => q(c).setAttribute('transform', `translate(${x(op === 'x' ? v * (1 + (k - 1) * t) : v + k * t)} 0)`));
+    const show = () => {
+      cancelAnimationFrame(raf); place(0);
+      q('.fl-val').textContent = `${op === 'x' ? '×' : '+'} ${k < 0 ? `(${txt(k)})` : k}`;
+      q('.fl-mul').classList.toggle('on', op === 'x'); q('.fl-add').classList.toggle('on', op === '+');
+      q('.fl-mul').setAttribute('aria-pressed', op === 'x'); q('.fl-add').setAttribute('aria-pressed', op === '+');
+      msg.textContent = 'اختار العملية والعدد واضغط طبق';
+    };
+    const end = () => {
+      const win = op === 'x' && k < 0;
+      msg.textContent = win ? (tries === 1 ? '✓ من المرة الأولى! تقلبو' : `✓ تقلبو! من المحاولة ${tries}`) : op === 'x' && k === 0 ? `بجوج فـ 0… حتى واحد ما كبر` : `البرتقالي باقي الصغير. المحاولة ${tries}`;
+      svg.classList.toggle('won', win);
+    };
+    const go = () => {
+      cancelAnimationFrame(raf); tries++; msg.textContent = '…'; svg.classList.remove('won');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { place(1); return end(); }
+      let t0;
+      const step = now => { if (!svg.isConnected) return; t0 = t0 || now; const t = Math.min(1, (now - t0) / 1600); place(t); if (t < 1) raf = requestAnimationFrame(step); else end(); };
+      raf = requestAnimationFrame(step);
+    };
+    const set = f => { f(); svg.classList.remove('won'); show(); };
+    [['.fl-add', () => set(() => { op = '+'; })], ['.fl-mul', () => set(() => { op = 'x'; })], ['.fl-down', () => set(() => { k = Math.max(-3, k - 1); })], ['.fl-up', () => set(() => { k = Math.min(3, k + 1); })], ['.fl-go', go]].forEach(([c, f]) => { const b = q(c); b.onclick = f; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; });
+    show();
+  };
+  const hookPlay = root => { flipHook(root); raceHook(root); dragHook(root); const b = $('.hplay', root); if (b) b.onclick = () => { const s = $('.hook audio', root); s.currentTime = 0; s.play().catch(() => toast('Audio indisponible')); }; };
 
   /* une estimation : choisir, puis lire pourquoi ; on peut corriger */
   const estimate = (n, o) => el => {

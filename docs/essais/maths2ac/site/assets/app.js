@@ -51,7 +51,7 @@ const COURS = [
   ['cosinus', 'Cosinus d’un angle aigu', 'جيب تمام زاوية حادة', 'cos'],
   ['equations', 'Équations du premier degré', 'المعادلات من الدرجة الأولى', 'eq'],
   ['translation', 'Vecteurs et translations', 'المتجهات والإزاحات', 'tra'],
-  ['ordre', 'Ordre et opérations', 'الترتيب والعمليات'],
+  ['ordre', 'Ordre et opérations', 'الترتيب والعمليات', 'ord'],
   ['proportionnalite', 'Proportionnalité : échelles et vitesse', 'التناسبية: السلم والسرعة', 'prop'],
   ['statistique', 'Statistique', 'الإحصاء'],
   ['pyramides-cones', 'Pyramides et cônes', 'الهرم ومخروط الدوران'],

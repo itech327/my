@@ -117,6 +117,21 @@ const GEOG = (Z => {
         [[k / 6, 'C’est en heures : convertis en minutes.', 'هذا بالساعة.'], [15 * k, 'Ce serait vrai à 60 km par heure.', 'هذا عند 60 كم في الساعة.']], ['t = d ÷ v, puis × 60.', 't = d ÷ v ثم نضرب في 60.']); },
   ];
 
+  const ord = [
+    r => { const m = int(r, 2, 6), a = int(r, 2, 9), c = int(r, 1, 9);
+      return ex('Même sens', 'On sait que x ≥ ' + a + '. Alors ' + m + 'x + ' + c + ' ≥ ?', 'أكمل', `x ≥ ${a}`, m * a + c,
+        [[a + c, 'Il faut aussi multiplier la borne.', 'نضرب الحد أيضا.'], [m * a, 'Il manque l’addition.', 'بقي الجمع.']], ['Multiplie puis ajoute.', 'نضرب ثم نضيف.']); },
+    r => { const m = int(r, 2, 7), a = int(r, 2, 9);
+      return ex('Le signe moins', 'On sait que x ≤ −' + a + '. Alors −' + m + 'x ≥ ?', 'أكمل', `x ≤ −${a}`, m * a,
+        [[a, 'La borne doit être multipliée aussi.', 'نضرب الحد أيضا.'], [m + a, 'On multiplie, on n’ajoute pas.', 'نضرب ولا نجمع.']], ['Multiplie les deux membres par le même nombre négatif : le sens change.', 'الضرب في عدد سالب يغير الاتجاه.']); },
+    r => { const lo = int(r, 1, 4), hi = lo + int(r, 1, 4), m = int(r, 2, 4), c = m * hi + int(r, 1, 6);
+      return ex('Le piège', 'On sait que ' + lo + ' < x < ' + hi + '. Alors −' + m + 'x + ' + c + ' est plus grand que ?', 'أصغر حد', `${lo} < x < ${hi}`, c - m * hi,
+        [[c - m * lo, 'Avec un nombre négatif, l’ordre se retourne : prends l’autre borne.', 'الترتيب ينقلب: خذ الحد الآخر.'], [c + m * lo, 'Le terme en x est négatif.', 'الحد سالب.']], ['La plus petite valeur vient de la plus grande valeur de x.', 'أصغر قيمة تأتي من أكبر x.']); },
+    r => { const lo = int(r, 1, 4), hi = lo + int(r, 1, 4), m = int(r, 2, 5), c = int(r, 1, 9);
+      return ex('L’encadrement', 'On sait que ' + lo + ' < x < ' + hi + '. Alors ' + m + 'x + ' + c + ' est plus petit que ?', 'أكبر حد', `${lo} < x < ${hi}`, m * hi + c,
+        [[m * lo + c, 'C’est la borne du bas.', 'هذا الحد الأدنى.'], [hi + c, 'Il faut multiplier par le coefficient.', 'نضرب في المعامل.']], ['Le nombre est positif : le sens reste.', 'العدد موجب: الاتجاه لا يتغير.']); },
+  ];
+
   /* axes du labo : un point et une direction */
   const AXES = { v: { d: [0, 1], f: p => [-p[0], p[1]] }, h: { d: [1, 0], f: p => [p[0], -p[1]] }, o: { d: [1, 1], f: p => [p[1], p[0]] } };
   /* pourquoi p n'est pas le symétrique de a ? '' si c'est juste */
@@ -152,7 +167,7 @@ const GEOG = (Z => {
   // angle AMB (degrés) pour AB = 10, M à la distance r du milieu O, tourné de t degrés
   const angle = (r, t) => { const x = r * Math.cos(t * Math.PI / 180), y = r * Math.sin(t * Math.PI / 180), u = [-5 - x, -y], v = [5 - x, -y];
     return Math.acos((u[0] * v[0] + u[1] * v[1]) / (len2(u) * len2(v))) * 180 / Math.PI; };
-  return { angle, center, G: { sym, mid, drt, cer, cos, tra, prop }, AXES, diagnose, num };
+  return { angle, center, G: { sym, mid, drt, cer, cos, tra, prop, ord }, AXES, diagnose, num };
 })(typeof QG !== 'undefined' ? QG : require('./q.js'));
 if (typeof module !== 'undefined') module.exports = GEOG;
 
@@ -339,6 +354,27 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
     $$('input', box).forEach(i => i.oninput = () => draw(true)); draw(false);
   };
 
+  /* ---- labo : le miroir des inégalités ---- */
+  const ineq = el => {
+    const box = head(el, 'Le miroir des inégalités', 'مرآة المتفاوتات');
+    const ms = [['Inverse l’ordre avec des images écartées d’au moins 6.', 'اقلب الترتيب بصورتين بينهما 6 على الأقل.'], ['Avec a différent de b, obtiens deux images égales.', 'a و b مختلفان: اجعل الصورتين متساويتين.'], ['a, b et k positifs, mais les deux images négatives.', 'a و b و k موجبة، والصورتان سالبتان.']];
+    const got = new Set(), n = v => v < 0 ? `−${-v}` : `${v}`;
+    box.innerHTML = `${bi('Choisis a et b, puis transforme-les : on multiplie par k et on ajoute c.', 'اختر a و b ثم حولهما: نضرب في k ونضيف c.')}<div id="fig"></div>${slider('a', 'a', -5, 5, 1)}${slider('b', 'b', -5, 5, 3)}${slider('k', 'k', -3, 3, 1)}${slider('c', 'c', -9, 9, 0)}<div class="eq" id="e" aria-live="polite"></div><ul class="missions">${ms.map((m, i) => `<li data-m="${i}">${tx(m[0])}<p class="ar">${tx(m[1])}</p></li>`).join('')}</ul>`;
+    const tick = i => { if (got.has(i)) return; got.add(i); $(`[data-m="${i}"]`, box).classList.add('ok'); toast('Mission réussie'); if (got.size === 3) finish(1); };
+    const draw = touched => {
+      const [a, b, k, c] = ['a', 'b', 'k', 'c'].map(i => +$('#' + i, box).value), p = k * a + c, q = k * b + c;
+      const X = v => 180 + v * 6.6, sg = (u, v) => u < v ? '<' : u > v ? '>' : '=';
+      const line = y => `<path class="s" d="M14 ${y}H346M${X(0)} ${y - 7}v14"/><text x="${X(0)}" y="${y + 22}">0</text>`;
+      $('#fig', box).innerHTML = `<svg class="geo" viewBox="0 0 360 150" role="img" aria-label="a et b puis leurs images">${line(35)}${line(115)}<path class="dash" d="M${X(a)} 35L${X(p)} 115M${X(b)} 35L${X(q)} 115"/><circle class="orig" cx="${X(a)}" cy="35" r="7"/><circle class="img" cx="${X(b)}" cy="35" r="5"/><circle class="orig" cx="${X(p)}" cy="115" r="7"/><circle class="img" cx="${X(q)}" cy="115" r="5"/></svg>`;
+      $('#e', box).innerHTML = `<p dir="ltr"><b>${n(a)} ${sg(a, b)} ${n(b)}</b></p><p dir="ltr">ka + c = ${n(p)} <b>${sg(p, q)}</b> ${n(q)} = kb + c</p>`;
+      if (!touched) return;
+      if (a !== b && k < 0 && Math.abs(q - p) >= 6) tick(0);
+      if (a !== b && p === q) tick(1);
+      if (a > 0 && b > 0 && a !== b && k > 0 && p < 0 && q < 0) tick(2);
+    };
+    $$('input', box).forEach(i => i.oninput = () => draw(true)); draw(false);
+  };
+
   const q4 = pic('Une énigme', `<circle cx="160" cy="55" r="46" fill="var(--x2)"/><text x="160" y="72" class="w">?</text>${spark(70, 30)}${spark(252, 76)}`);
   const lab = pic('Des instruments de géométrie', '<path d="M70 92V18l96 74Z" fill="var(--x1)"/><path d="M92 76V60l22 16Z" fill="var(--card)"/><rect x="186" y="70" width="90" height="22" rx="3" fill="var(--u)"/><path d="M196 70v8M210 70v12M224 70v8M238 70v12M252 70v8M266 70v12" stroke="var(--ink)" stroke-width="2"/>');
   const loupe = pic('Une loupe sur un raisonnement', '<rect class="c" x="50" y="14" width="190" height="82" rx="8"/><path class="l" d="M68 36h120M68 76h96"/><path d="M68 56h130" stroke="var(--bad)" stroke-width="7" stroke-linecap="round"/><circle cx="212" cy="54" r="30" fill="none" stroke="var(--acc)" stroke-width="7"/><path d="M234 76l30 26" stroke="var(--acc)" stroke-width="11" stroke-linecap="round"/><text x="212" y="65">≠</text>');
@@ -379,6 +415,11 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
       const btn = (c, x, w, label, name) => `<g class="rc-btn ${c}" tabindex="0" role="button" aria-label="${name}"><rect x="${x}" y="108" width="${w}" height="36" rx="8"/><text x="${x + w / 2}" y="132">${label}</text></g>`;
       return scene('Course : ta vitesse constante contre aller à 60 puis retour à 30 km/h', `<path d="M30 42H330M30 88H330" stroke="var(--line)" stroke-width="3"/><path class="way" d="M180 14V92"/><text x="105" y="16">60 km/h</text><text x="255" y="16">30 km/h</text>${car('rc-me', 40, 'var(--u)')}${car('rc-ghost', 86, 'var(--x2)')}${btn('rc-minus', 30, 44, '−', 'ralentir')}<text class="rc-val" x="126" y="132">45 km/h</text>${btn('rc-plus', 178, 44, '+', 'accélérer')}${btn('rc-go', 236, 94, 'انطلق ▶', 'lancer la course')}<text class="rc-say" x="180" y="170">اختار السرعة واضغط انطلق</text><g class="rv"><text x="180" y="68">120 km ÷ 3 h</text></g>`).replace('class="scene"', 'class="scene raceme"').replace('role="img"', 'role="group"');
     })() },
+    ord: { voix: 'voix/qleb.mp3?v=1', say: 'خلي البرتقالي هو الكبير… واش تقدر؟ جرب!', fig: (() => {
+      const btn = (c, x, y, w, label, name) => `<g class="fl-btn ${c}" tabindex="0" role="button" aria-label="${name}"><rect x="${x}" y="${y}" width="${w}" height="44" rx="8"/><text x="${x + w / 2}" y="${y + 28}">${label}</text></g>`;
+      const dot = (c, v, ly, fill) => `<g class="${c}" transform="translate(${180 + v * 16} 0)"><circle cy="46" r="9" fill="${fill}"/><text x="${v === 1 ? -7 : 7}" y="${ly}" fill="${fill}">${v === 1 ? 'a' : 'b'}</text></g>`;
+      return scene('Défi : applique une opération pour que le point orange a devienne plus grand que le point bleu b', `<path d="M8 46H352M180 36V56" stroke="var(--line)" stroke-width="3"/><text x="180" y="74">0</text><text x="340" y="74">10</text><text x="20" y="74">−10</text>${dot('fl-b', 3, 24, 'var(--x2)')}${dot('fl-a', 1, 24, 'var(--u)')}${btn('fl-add', 8, 84, 62, '+', 'ajouter')}${btn('fl-mul', 76, 84, 62, '×', 'multiplier')}${btn('fl-down', 152, 84, 48, '▼', 'diminuer le nombre')}<text class="fl-val" x="236" y="113">× 2</text>${btn('fl-up', 272, 84, 48, '▲', 'augmenter le nombre')}${btn('fl-go', 110, 134, 140, 'طبق ▶', 'appliquer')}<text class="fl-say" x="180" y="202">…</text>`).replace('class="scene"', 'class="scene flipme"').replace('role="img"', 'role="group"').replace('0 0 360 180', '0 0 360 212');
+    })() },
   };
 
   const covers = {
@@ -389,6 +430,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
     cos: pic('Une échelle contre un mur', '<path d="M60 92H260M225 92V6" stroke="var(--ink)" stroke-width="5" fill="none"/><path d="M180 92L225 14" stroke="var(--u)" stroke-width="9"/><path d="M180 92H225" stroke="var(--x2)" stroke-width="7"/>'),
     tra: pic('Une figure glisse sans tourner', '<path d="M70 50h30v18h30v18H70Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><path d="M180 14h30v18h30v18h-60Z" fill="var(--x2)"/><path d="M100 50L210 14M130 86L240 50" stroke="var(--u)" stroke-width="5" fill="none"/>'),
     prop: pic('Un compteur de vitesse', '<path d="M90 90a70 70 0 0 1 140 0" fill="none" stroke="var(--x2)" stroke-width="10"/><path d="M160 90L120 42" stroke="var(--u)" stroke-width="8"/><circle cx="160" cy="90" r="9" fill="var(--ink)"/>'),
+    ord: pic('Deux points qui échangent leurs places', '<path d="M40 60H280M160 50V70" stroke="var(--line)" stroke-width="4"/><path d="M110 50Q160 0 210 50M210 72Q160 122 110 72" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 5"/><circle cx="110" cy="60" r="12" fill="var(--u)"/><circle cx="210" cy="60" r="12" fill="var(--x2)"/>'),
   };
   const lesson = (id, title, labName, gens, views) => ({
     hook: HOOK[id], title, views: [...views, K.train(4, gens, NOTE)], art: [q4, lab, loupe, vrai, cible], cover: covers[id],
@@ -484,6 +526,24 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
         ['À l’échelle 1/100, 1 cm représente 1 m.', true, '100 cm = 1 m.', '100 سم = 1 م.'],
         ['À vitesse constante, doubler la durée double la distance.', true, 'C’est la proportionnalité.', 'هذه هي التناسبية.'],
         ['L’échelle 1/50 agrandit l’objet sur le plan.', false, 'Le plan est 50 fois plus petit que le réel.', 'التصميم أصغر 50 مرة.'],
+      ]),
+    ]),
+    ord: lesson('ord', ['Ordre et opérations', 'الترتيب والعمليات', 'Qui est le plus grand, après l’opération ?', 'من الأكبر بعد العملية؟'],
+      ['Le miroir des inégalités', 'مرآة المتفاوتات', 'Multiplier, ajouter, comparer'], G.ord, [
+      K.estimate(0, { hook: HOOK.ord, t: 'Après le défi', ta: 'بعد التحدي', q: 'On sait que a < b. Que peut-on dire de −3a + 2 et de −3b + 2 ?', qa: 'نعلم أن a أصغر من b. ماذا نقول عن العددين؟',
+        opts: [['−3a + 2 < −3b + 2', 'الأول أصغر', 'Multiplier par −3 retourne l’ordre. Ajouter 2 ne le change plus.', 'الضرب في عدد سالب يقلب الترتيب.'], ['−3a + 2 > −3b + 2', 'الأول أكبر', 'Multiplier par −3 retourne l’ordre, puis ajouter 2 le conserve.', 'الضرب يقلب، والجمع يحافظ.'], ['Cela dépend du signe de a', 'حسب إشارة a', 'C’est le signe du multiplicateur qui compte, pas celui de a.', 'المهم إشارة العدد الذي نضرب فيه.']], good: 1 }),
+      ineq,
+      K.detective(2, [
+        { l: ['On compare −7 et −3', 'On sait que 7 > 3', 'donc −7 > −3'], bad: 2, f: 'Sur la droite graduée, −7 est à gauche de −3 : −7 < −3.', a: '−7 أصغر من −3.' },
+        { l: ['x > 2', 'donc −3x > −6'], bad: 1, f: 'Multiplier par un négatif retourne le sens : −3x < −6.', a: 'ينقلب الاتجاه.' },
+        { l: ['a < b', 'donc a − 5 > b − 5'], bad: 1, f: 'Soustraire le même nombre conserve l’ordre.', a: 'الطرح يحافظ على الترتيب.' },
+      ]),
+      K.vf(3, [
+        ['Si a < b, alors a + c < b + c, même si c est négatif.', true, 'L’addition conserve toujours l’ordre.', 'الجمع يحافظ دائما.'],
+        ['Si a < b, alors 4a < 4b.', true, 'On multiplie par un positif.', 'نضرب في موجب.'],
+        ['Si a < b, alors −a < −b.', false, '2 < 5 mais −2 > −5.', 'ينقلب الترتيب.'],
+        ['−0,5 est plus petit que −0,4.', true, 'Il est plus à gauche.', 'أبعد إلى اليسار.'],
+        ['Si a < b, alors 0 × a < 0 × b.', false, 'Les deux valent 0.', 'كلاهما يساوي 0.'],
       ]),
     ]),
     sym: lesson('sym', ['La symétrie axiale', 'التماثل المحوري', 'Ton image dans un miroir n’est pas où tu la crois.', 'صورتك في المرآة ليست حيث تظن.'],
