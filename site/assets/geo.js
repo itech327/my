@@ -72,6 +72,21 @@ const GEOG = (Z => {
         [[180 - a, 'La somme des angles est 180°, et l’angle en M en prend déjà 90°.', 'الزاوية عند M تأخذ 90°.'], [90, '90° est l’angle en M, pas l’angle en A.', '90° هي الزاوية عند M.']], ['L’angle en M est droit.', 'الزاوية عند M قائمة.']); },
   ];
 
+  const cos = [
+    r => { const h = int(r, 4, 20);
+      return ex('Le côté adjacent', 'ABC est rectangle en A, l’angle B mesure 60° et cos 60° = 0,5. Calcule AB.', 'احسب AB', `BC = ${h} cm`, h / 2,
+        [[2 * h, 'AB est un côté de l’angle droit : il est plus court que l’hypoténuse.', 'AB أقصر من الوتر.'], [h, 'C’est l’hypoténuse elle-même.', 'هذا هو الوتر نفسه.']], ['AB = BC × cos B.', 'AB = BC × cos B.']); },
+    r => { const k = int(r, 2, 8);
+      return ex('La formule', 'ABC est rectangle en A et cos B = 0,8. Calcule AB.', 'احسب AB', `BC = ${5 * k} cm`, 4 * k,
+        [[6.25 * k, 'On a divisé : ici on multiplie l’hypoténuse par le cosinus.', 'هنا نضرب ولا نقسم.'], [k, 'C’est BC − AB, pas AB.', 'هذا الفرق وليس AB.']], ['cos B = AB ÷ BC.', 'cos B = AB ÷ BC.']); },
+    r => { const k = int(r, 2, 6), q = int(r, 1, 3);
+      return ex('Le cosinus', 'ABC est rectangle en A. Calcule cos B (écris un nombre décimal).', 'احسب cos B', `AB = ${q * k} cm ; BC = ${4 * k} cm`, q / 4,
+        [[4 / q, 'Un cosinus ne dépasse jamais 1 : c’est adjacent ÷ hypoténuse.', 'جيب التمام لا يتجاوز 1.'], [q * k, 'C’est la longueur AB. Le cosinus est un quotient.', 'هذا طول وليس خارجا.']], ['cos B = côté adjacent ÷ hypoténuse.', 'المحادي على الوتر.']); },
+    r => { const a = int(r, 3, 12);
+      return ex('L’hypoténuse', 'ABC est rectangle en A, l’angle B mesure 60° et cos 60° = 0,5. Calcule BC.', 'احسب BC', `AB = ${a} cm`, 2 * a,
+        [[a / 2, 'L’hypoténuse est le plus long côté : on divise AB par 0,5.', 'الوتر هو الأطول: نقسم على 0,5.'], [a, 'BC ne peut pas être égal à AB.', 'BC لا يساوي AB.']], ['BC = AB ÷ cos B.', 'BC = AB ÷ cos B.']); },
+  ];
+
   /* axes du labo : un point et une direction */
   const AXES = { v: { d: [0, 1], f: p => [-p[0], p[1]] }, h: { d: [1, 0], f: p => [p[0], -p[1]] }, o: { d: [1, 1], f: p => [p[1], p[0]] } };
   /* pourquoi p n'est pas le symétrique de a ? '' si c'est juste */
@@ -107,7 +122,7 @@ const GEOG = (Z => {
   // angle AMB (degrés) pour AB = 10, M à la distance r du milieu O, tourné de t degrés
   const angle = (r, t) => { const x = r * Math.cos(t * Math.PI / 180), y = r * Math.sin(t * Math.PI / 180), u = [-5 - x, -y], v = [5 - x, -y];
     return Math.acos((u[0] * v[0] + u[1] * v[1]) / (len2(u) * len2(v))) * 180 / Math.PI; };
-  return { angle, center, G: { sym, mid, drt, cer }, AXES, diagnose, num };
+  return { angle, center, G: { sym, mid, drt, cer, cos }, AXES, diagnose, num };
 })(typeof QG !== 'undefined' ? QG : require('./q.js'));
 if (typeof module !== 'undefined') module.exports = GEOG;
 
@@ -228,6 +243,29 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
     $$('input', box).forEach(i => i.oninput = () => draw(true)); draw(false);
   };
 
+  /* ---- labo : l’échelle des pompiers ---- */
+  const echelle = el => {
+    const box = head(el, 'L’échelle des pompiers', 'سلم رجال المطافئ');
+    const ms = [['Garde le même angle et essaie trois longueurs d’échelle.', 'احتفظ بنفس الزاوية وجرب ثلاثة أطوال.'], ['Pose le pied à une distance égale à la moitié de l’échelle.', 'ضع رجل السلم على بعد يساوي نصف طوله.'], ['Rends le quotient plus grand que 0,9.', 'اجعل الخارج أكبر من 0,9.']];
+    const got = new Set(), seen = new Map();
+    box.innerHTML = `${bi('Change l’angle et la longueur. Regarde le quotient distance ÷ échelle.', 'غير الزاوية والطول وراقب الخارج: البعد على طول السلم.')}<div id="fig"></div>${slider('g', 'angle', 10, 80, 40)}${slider('l', 'échelle', 4, 12, 10)}<div class="eq" id="e" aria-live="polite"></div><ul class="missions">${ms.map((m, i) => `<li data-m="${i}">${tx(m[0])}<p class="ar">${tx(m[1])}</p></li>`).join('')}</ul>`;
+    const tick = i => { if (got.has(i)) return; got.add(i); $(`[data-m="${i}"]`, box).classList.add('ok'); toast('Mission réussie'); if (got.size === 3) finish(1); };
+    const draw = touched => {
+      const t = +$('#g', box).value, l = +$('#l', box).value, k = Math.cos(t * Math.PI / 180), d = l * k, h = l * Math.sin(t * Math.PI / 180);
+      const W = 300, G = 280, x = W - d * 22, y = G - h * 22;
+      $('#vg', box).textContent = t + '°'; $('#vl', box).textContent = l + ' m';
+      $('#fig', box).innerHTML = `<svg class="geo" viewBox="0 0 360 305" role="img" aria-label="Une échelle appuyée contre un mur"><path d="M20 ${G}H340M${W} ${G}V10" fill="none" stroke="var(--ink)" stroke-width="4"/><path d="M${x} ${G}L${W} ${y}" stroke="var(--u)" stroke-width="7"/><path class="seg" d="M${x} ${G}H${W}"/><circle class="img" cx="${x}" cy="${G}" r="6"/><text x="${x + 30}" y="${G - 8}">${t}°</text><text x="${(x + W) / 2}" y="${G + 20}">${num(d)} m</text></svg>`;
+      $('#e', box).innerHTML = `<p>distance ÷ échelle = ${num(d)} ÷ ${l} ≈ <b>${num(k)}</b></p>`;
+      if (!touched) return;
+      if (!seen.has(t)) seen.set(t, new Set());
+      seen.get(t).add(l);
+      if (seen.get(t).size >= 3) tick(0);
+      if (t === 60) tick(1);
+      if (k > 0.9) tick(2);
+    };
+    $$('input', box).forEach(i => i.oninput = () => draw(true)); draw(false);
+  };
+
   const q4 = pic('Une énigme', `<circle cx="160" cy="55" r="46" fill="var(--x2)"/><text x="160" y="72" class="w">?</text>${spark(70, 30)}${spark(252, 76)}`);
   const lab = pic('Des instruments de géométrie', '<path d="M70 92V18l96 74Z" fill="var(--x1)"/><path d="M92 76V60l22 16Z" fill="var(--card)"/><rect x="186" y="70" width="90" height="22" rx="3" fill="var(--u)"/><path d="M196 70v8M210 70v12M224 70v8M238 70v12M252 70v8M266 70v12" stroke="var(--ink)" stroke-width="2"/>');
   const loupe = pic('Une loupe sur un raisonnement', '<rect class="c" x="50" y="14" width="190" height="82" rx="8"/><path class="l" d="M68 36h120M68 76h96"/><path d="M68 56h130" stroke="var(--bad)" stroke-width="7" stroke-linecap="round"/><circle cx="212" cy="54" r="30" fill="none" stroke="var(--acc)" stroke-width="7"/><path d="M234 76l30 26" stroke="var(--acc)" stroke-width="11" stroke-linecap="round"/><text x="212" y="65">≠</text>');
@@ -250,6 +288,13 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
       const anim = (attr, vals) => still ? '' : `<animate attributeName="${attr}" dur="7s" repeatCount="indefinite" values="${vals.join(';')}"/>`;
       return scene('Une équerre glisse contre deux clous', `<path class="rv ring0" d="M${A}A${R} ${R} 0 0 1 ${B}"/><path class="square" d="${d(60)}">${anim('d', all.map(d))}</path><circle cx="${M(60)[0]}" cy="${M(60)[1]}" r="7" fill="var(--x2)">${anim('cx', all.map(t => M(t)[0].toFixed(1)))}${anim('cy', all.map(t => M(t)[1].toFixed(1)))}</circle>${[[A, 'A'], [B, 'B']].map(([p, n]) => `<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="var(--x1)"/><text x="${p[0]}" y="${p[1] + 28}">${n}</text>`).join('')}`);
     })() },
+    cos: { voix: 'voix/matafi.mp3?v=1', say: 'الحريق فالطابق! السلم عشرة أمتار… فين تحطو رجلو؟', fig: (() => {
+      const L = 150, W = 250, G = 165, still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const ds = [130, 112, 95, 83, 75, 75, 75, 75, 75, 75, 75, 75], ys = ds.map(d => (G - Math.sqrt(L * L - d * d)).toFixed(1));
+      const anim = (attr, vals) => still ? '' : `<animate attributeName="${attr}" dur="5s" repeatCount="indefinite" values="${vals.join(';')}"/>`;
+      const flame = (x, s, t) => `<path d="M${x} 46q-${s} -12 0 -26q${s / 2} 8 ${s} 4q${s} 14 -${s / 3} 22z" fill="var(--bad)">${still ? '' : `<animate attributeName="opacity" dur="${t}s" repeatCount="indefinite" values="1;.45;1"/>`}</path>`;
+      return scene('Une échelle de 10 mètres monte vers une fenêtre en feu', `<rect x="${W}" y="12" width="92" height="153" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><rect x="${W + 14}" y="20" width="40" height="30" fill="none" stroke="var(--ink)" stroke-width="2"/>${flame(W + 22, 8, 0.5)}${flame(W + 37, 10, 0.7)}<path d="M20 ${G}H350" stroke="var(--ink)" stroke-width="3"/><g class="hide0"><line x1="${W - 75}" y1="${G}" x2="${W}" y2="${ys[11]}" stroke="var(--u)" stroke-width="8">${anim('x1', ds.map(d => W - d))}${anim('y2', ys)}</line></g><line class="rv" x1="${W - 75}" y1="${G}" x2="${W}" y2="${ys[11]}" stroke="var(--u)" stroke-width="8"/><text x="150" y="70">10 m</text><text x="${W - 46}" y="${G - 9}">60°</text><g class="hide0"><text x="${W - 38}" y="${G + 14}">? m</text></g><g class="rv"><text x="${W - 38}" y="${G + 14}">5 m</text></g>`);
+    })() },
   };
 
   const covers = {
@@ -257,6 +302,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
     mid: pic('Un triangle et sa droite des milieux', '<path d="M160 8L84 100h152Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><path d="M84 100h152" stroke="var(--x2)" stroke-width="7"/><path d="M122 54h76" stroke="var(--x1)" stroke-width="7"/><circle cx="122" cy="54" r="7" fill="var(--u)"/><circle cx="198" cy="54" r="7" fill="var(--u)"/>'),
     drt: pic('Un triangle et son cercle circonscrit', '<circle cx="160" cy="58" r="48" fill="none" stroke="var(--x2)" stroke-width="5"/><path d="M160 10L118 82h84Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><circle cx="160" cy="58" r="7" fill="var(--u)"/>'),
     cer: pic('Un triangle rectangle dans un demi-cercle', '<path d="M95 84A65 65 0 0 1 225 84" fill="none" stroke="var(--x2)" stroke-width="5"/><path d="M95 84L128 28L225 84Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><circle cx="128" cy="28" r="7" fill="var(--u)"/>'),
+    cos: pic('Une échelle contre un mur', '<path d="M60 92H260M225 92V6" stroke="var(--ink)" stroke-width="5" fill="none"/><path d="M180 92L225 14" stroke="var(--u)" stroke-width="9"/><path d="M180 92H225" stroke="var(--x2)" stroke-width="7"/>'),
   };
   const lesson = (id, title, labName, gens, views) => ({
     hook: HOOK[id], title, views: [...views, K.train(4, gens, NOTE)], art: [q4, lab, loupe, vrai, cible], cover: covers[id],
@@ -298,6 +344,24 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
         ['Si M est sur le cercle de diamètre [AB], M différent de A et B, alors AMB est rectangle en M.', true, 'C’est la propriété réciproque.', 'هي الخاصية العكسية.'],
         ['Le centre du cercle circonscrit à un triangle rectangle est à l’intérieur du triangle.', false, 'Il est sur l’hypoténuse, en son milieu.', 'يوجد على الوتر، في منتصفه.'],
         ['O milieu de [AB] et OM = AB ÷ 2 : le triangle AMB est rectangle en M.', true, 'M est alors sur le cercle de diamètre [AB].', 'إذن M على الدائرة التي قطرها [AB].'],
+      ]),
+    ]),
+    cos: lesson('cos', ['Cosinus d’un angle aigu', 'جيب تمام زاوية حادة', 'Une échelle, un incendie, et un seul bon endroit.', 'سلم وحريق ومكان واحد صحيح.'],
+      ['L’échelle', 'السلم', 'Le quotient qui ne bouge pas'], G.cos, [
+      K.estimate(0, { hook: HOOK.cos, t: 'L’intervention', ta: 'التدخل', q: 'L’échelle mesure 10 m et fait 60° avec le sol. À quelle distance du mur faut-il poser son pied ?', qa: 'طول السلم 10 أمتار ويصنع 60° مع الأرض. على أي بعد من الحائط نضع رجله؟',
+        opts: [['8,7 m', '8,7 m', 'C’est la hauteur atteinte, pas la distance au sol.', 'هذا هو الارتفاع وليس البعد.'], ['5 m', '5 m', 'À 60°, la distance au mur vaut exactement la moitié de l’échelle : cos 60° = 0,5.', 'عند 60° البعد هو نصف طول السلم.'], ['6 m', '6 m', 'L’angle 60° n’est pas une longueur.', '60° ليست طولا.']], good: 1 }),
+      echelle,
+      K.detective(2, [
+        { l: ['ABC est rectangle en A', 'donc cos B = AB ÷ AC'], bad: 1, f: 'Le cosinus divise le côté adjacent par l’hypoténuse : cos B = AB ÷ BC.', a: 'cos B = AB ÷ BC.' },
+        { l: ['cos B = 0,5', 'et l’hypoténuse mesure 8', 'donc le côté adjacent mesure 16'], bad: 2, f: 'Adjacent = 8 × 0,5 = 4.', a: 'المحادي = 4.' },
+        { l: ['côté adjacent = 6', 'hypoténuse = 10', 'donc cos B = 10 ÷ 6'], bad: 2, f: 'cos B = 6 ÷ 10 = 0,6. Un cosinus ne dépasse pas 1.', a: 'cos B = 0,6.' },
+      ]),
+      K.vf(3, [
+        ['Le cosinus d’un angle aigu est compris entre 0 et 1.', true, 'Le côté adjacent est plus court que l’hypoténuse.', 'المحادي أقصر من الوتر.'],
+        ['Si on agrandit deux fois le triangle, le cosinus de l’angle double.', false, 'Les deux longueurs doublent : le quotient ne change pas.', 'الخارج لا يتغير.'],
+        ['Quand l’angle aigu grandit, son cosinus grandit.', false, 'Le pied se rapproche du mur : le cosinus diminue.', 'جيب التمام يتناقص.'],
+        ['L’hypoténuse est le côté opposé à l’angle droit.', true, 'C’est aussi le plus long côté.', 'وهو أطول ضلع.'],
+        ['cos 60° = 0,5.', true, 'La distance vaut la moitié de l’échelle.', 'البعد نصف السلم.'],
       ]),
     ]),
     sym: lesson('sym', ['La symétrie axiale', 'التماثل المحوري', 'Ton image dans un miroir n’est pas où tu la crois.', 'صورتك في المرآة ليست حيث تظن.'],

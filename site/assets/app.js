@@ -48,7 +48,7 @@ const COURS = [
   ['calcul-litteral', 'Calcul littéral', 'الحساب الحرفي', 'cl'],
   ['triangle-rectangle-cercle', 'Triangle rectangle et cercle', 'المثلث القائم الزاوية والدائرة', 'cer'],
   ['pythagore', 'Le théorème de Pythagore', 'مبرهنة فيتاغورس', 'py'],
-  ['cosinus', 'Cosinus d’un angle aigu', 'جيب تمام زاوية حادة'],
+  ['cosinus', 'Cosinus d’un angle aigu', 'جيب تمام زاوية حادة', 'cos'],
   ['equations', 'Équations du premier degré', 'المعادلات من الدرجة الأولى', 'eq'],
   ['translation', 'Vecteurs et translations', 'المتجهات والإزاحات'],
   ['ordre', 'Ordre et opérations', 'الترتيب والعمليات'],
