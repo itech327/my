@@ -706,3 +706,4 @@
 - **2026-12-26 13:18، 2AC (…QupsN6i1MgH3H3WSRkC)، «المهم هو الخطاف والجاذبية وانشر» — منشور:** درس جيب التمام `#/cos` (v18)، `maths2ac-site` `2ecbd560` (الرجوع `774ea53d`). صوت matafi.mp3 لم يسمعه إنسان.
 - **2026-12-26 13:57، 2AC (…QupsN6i1MgH3H3WSRkC)، «نعم» — حجز:** `docs/essais/maths2ac/*`: درس الإزاحة `#/tra` بخطاف يلعبه التلميذ. لا نشر قبل الإذن.
 - **2026-12-26 14:00، الحساب A، بدء — مهام SVT 3AC «الإطراح البولي»:** الملفات المعلنة: `docs/taches-explicites/svt-3ac/svt-3ac-excretion-t1..3.*` و`docs/essais/taches-accroche/3ac/svt-excretion.py`؛ وعند الإذن فقط `lessons-site`: `taches/svt-3ac-excretion-t*` و`taches/LECONS.json` و`index.html`.
+- **2026-12-26 14:45، الحساب A، جاهز غير منشور — SVT 3AC «الإطراح البولي»:** ثلاث مهام `svt-3ac-excretion-t1..3` (حصيلة الماء؛ الترشيح وإعادة الامتصاص؛ البولة والتركيز والغلوكوز) في `docs/taches-explicites/svt-3ac/`، `tache_test` OK، خطافات وحوارات بصدى الأساسي. ينتظر إذن المالك للنشر.
