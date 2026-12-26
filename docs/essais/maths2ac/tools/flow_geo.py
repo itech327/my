@@ -19,8 +19,8 @@ with sync_playwright() as p:
     def go(h): g.goto(base + h); g.wait_for_timeout(200)
     nxt = lambda: g.locator('#next').is_visible()
     def setv(i, v): g.fill('#' + i, str(v))
-    go('#/'); shot('home'); assert g.locator('.path.all li a').count() == 12
-    good = {'sym': 2, 'mid': 1, 'drt': 1, 'cer': 2}
+    go('#/'); shot('home'); assert g.locator('.path.all li a').count() == 13
+    good = {'sym': 2, 'mid': 1, 'drt': 1, 'cer': 2, 'cos': 1}
     for L, gi in good.items():
         go('#/' + L); shot(L + '-0'); assert g.locator('.path li a').count() == 5
         go(f'#/{L}/1'); g.click(f'[data-o="{(gi + 1) % 3}"]'); assert not nxt(); g.click(f'[data-o="{gi}"]'); shot(L + '-1'); assert nxt()
@@ -51,6 +51,13 @@ with sync_playwright() as p:
             for t in (90, 140): setv('t', t)
             assert g.locator('.missions li.ok').count() == 3
             shot('cer-2c')
+        elif L == 'cos':
+            for t in (10, 80):
+                for l in (4, 12): setv('g', t); setv('l', l); check(f'cos {t} {l}')
+            shot('cos-2a')
+            for l in (6, 8, 12): setv('g', 45); setv('l', l)
+            setv('g', 60); shot('cos-2b'); setv('g', 20)
+            assert g.locator('.missions li.ok').count() == 3
         else:
             for m in (1, 9):
                 for x in (1, 7):
@@ -59,10 +66,10 @@ with sync_playwright() as p:
             setv('n', 8); shot('mid-2c'); setv('m', 8); shot('mid-2d')
         assert nxt(), L + ' lab'
         go(f'#/{L}/3')
-        for k, j in enumerate({'sym': (2, 1, 2), 'mid': (2, 1, 2), 'drt': (1, 2, 2), 'cer': (1, 2, 2)}[L]): g.click(f'[data-j="{j}"]'); shot(f'{L}-3{k}'); g.click('#nc')
+        for k, j in enumerate({'sym': (2, 1, 2), 'mid': (2, 1, 2), 'drt': (1, 2, 2), 'cer': (1, 2, 2), 'cos': (1, 2, 2)}[L]): g.click(f'[data-j="{j}"]'); shot(f'{L}-3{k}'); g.click('#nc')
         assert nxt() and '3 / 3' in g.inner_text('#body')
         go(f'#/{L}/4')
-        for k, v in enumerate({'sym': '11010', 'mid': '10011', 'drt': '10110', 'cer': '10101'}[L]): g.click(f'[data-v="{v}"]'); shot(f'{L}-4{k}'); g.click('#nc')
+        for k, v in enumerate({'sym': '11010', 'mid': '10011', 'drt': '10110', 'cer': '10101', 'cos': '10011'}[L]): g.click(f'[data-v="{v}"]'); shot(f'{L}-4{k}'); g.click('#nc')
         assert nxt() and '5 / 5' in g.inner_text('#body'), L + ' vf'
         go(f'#/{L}/5'); g.fill('form input', '999'); g.click('form [type=submit]'); shot(L + '-5a')
         g.click('form [type=submit]'); assert '/' not in g.inner_text('#fb p:last-of-type') if g.locator('#fb p').count() else True
