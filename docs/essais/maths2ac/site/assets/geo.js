@@ -210,20 +210,20 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
   const equerre = el => {
     const box = head(el, 'L’équerre et les deux clous', 'الكوس والمسماران');
     const ms = [['Rends l’angle en M plus grand que 90°.', 'اجعل الزاوية عند M أكبر من 90°.'], ['Rends l’angle en M plus petit que 90°.', 'اجعل الزاوية عند M أصغر من 90°.'], ['Trouve trois positions différentes où l’angle en M est droit.', 'جد ثلاثة مواضع مختلفة تكون فيها الزاوية قائمة.']];
-    const got = new Set(), found = new Map();
-    box.innerHTML = `${bi('A et B sont fixes, AB = 10 cm, O est leur milieu. Déplace le point M.', 'A و B ثابتان و O منتصف [AB]. حرك النقطة M.')}<div id="fig"></div>${slider('t', 'tourner M', 10, 170, 40)}<label class="sl">OM <input type="range" id="r" min="2" max="8" step="0.5" value="7"><b id="vr"></b></label><div class="eq" id="e" aria-live="polite"></div><ul class="missions">${ms.map((m, i) => `<li data-m="${i}">${tx(m[0])}<p class="ar">${tx(m[1])}</p></li>`).join('')}</ul>`;
+    const got = new Set(), dots = new Map(), far = [];
+    box.innerHTML = `${bi('A et B sont fixes, AB = 10 cm, O est leur milieu. Déplace le point M.', 'A و B ثابتان و O منتصف [AB]. حرك النقطة M.')}<div id="fig"></div>${slider('t', 'M ↻', 10, 170, 40)}<label class="sl">OM <input type="range" id="r" min="2" max="8" step="0.5" value="5"><b id="vr"></b></label><div class="eq" id="e" aria-live="polite"></div><ul class="missions">${ms.map((m, i) => `<li data-m="${i}">${tx(m[0])}<p class="ar">${tx(m[1])}</p></li>`).join('')}</ul>`;
     const tick = i => { if (got.has(i)) return; got.add(i); $(`[data-m="${i}"]`, box).classList.add('ok'); toast('Mission réussie'); if (got.size === 3) finish(1); };
     const draw = touched => {
       const t = +$('#t', box).value, r = +$('#r', box).value, c = Math.cos(t * Math.PI / 180), s = Math.sin(t * Math.PI / 180);
       const x = 180 + r * 20 * c, y = 190 - r * 20 * s, angle = Math.round(GEOG.angle(r, t)), droit = r === 5;
-      if (touched && droit) found.set(t, [x, y]);
+      if (touched && droit) { dots.set(t, [x, y]); if (far.every(u => Math.abs(u - t) >= 20)) far.push(t); }
       $('#vt', box).textContent = t + '°'; $('#vr', box).textContent = num(r) + ' cm';
-      $('#fig', box).innerHTML = `<svg class="geo" viewBox="0 0 360 215" role="img" aria-label="Triangle AMB et les positions de M où l’angle est droit">${got.has(2) ? '<path class="circ" d="M80 190A100 100 0 0 1 280 190"/>' : ''}${[...found.values()].map(p => `<circle class="img" cx="${p[0]}" cy="${p[1]}" r="4"/>`).join('')}<path class="s" d="M80 190L${x} ${y}L280 190Z"/><path class="dash" d="M180 190L${x} ${y}"/><circle class="img" cx="${x}" cy="${y}" r="7"/><text x="${x}" y="${y - 11}">M</text><text x="68" y="208">A</text><text x="180" y="208">O</text><text x="292" y="208">B</text></svg>`;
+      $('#fig', box).innerHTML = `<svg class="geo" viewBox="0 0 360 215" role="img" aria-label="Triangle AMB et les positions de M où l’angle est droit">${got.has(2) ? '<path class="circ" d="M80 190A100 100 0 0 1 280 190"/>' : ''}${[...dots.values()].map(p => `<circle class="img" cx="${p[0]}" cy="${p[1]}" r="4"/>`).join('')}<path class="s" d="M80 190L${x} ${y}L280 190Z"/><path class="dash" d="M180 190L${x} ${y}"/><circle class="img" cx="${x}" cy="${y}" r="7"/><text x="${x}" y="${y - 11}">M</text><text x="68" y="208">A</text><text x="180" y="208">O</text><text x="292" y="208">B</text></svg>`;
       $('#e', box).innerHTML = `<p>angle AMB ≈ <b>${angle}°</b> ; OM = ${num(r)} cm ; AB ÷ 2 = 5 cm</p>`;
       if (!touched) return;
       if (angle > 90) tick(0);
       if (angle < 90) tick(1);
-      if (found.size >= 3 && !got.has(2)) { tick(2); draw(false); }
+      if (far.length >= 3 && !got.has(2)) { tick(2); draw(false); }
     };
     $$('input', box).forEach(i => i.oninput = () => draw(true)); draw(false);
   };
@@ -285,7 +285,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
     cer: lesson('cer', ['Triangle rectangle et cercle', 'المثلث القائم والدائرة', 'Une équerre, deux clous, et une courbe cachée.', 'كوس ومسماران ومنحنى مخبأ.'],
       ['L’équerre glissante', 'الكوس المنزلق', 'Où va le coin droit ?'], G.cer, [
       K.estimate(0, { hook: HOOK.cer, t: 'L’équerre', ta: 'الكوس', q: 'Les deux bords d’une équerre restent appuyés contre les clous A et B. Quelle courbe dessine son coin ?', qa: 'حافتا الكوس تبقيان مسندتين على المسمارين A و B. أي منحنى يرسمه رأسه القائم؟',
-        opts: [['Une ligne droite', 'خط مستقيم', 'Le coin monte puis redescend : ce n’est pas une droite.', 'الرأس يصعد ثم ينزل: ليس مستقيما.'], ['Une pointe en forme de V', 'خط منكسر على شكل V', 'Le coin tourne sans à-coup, il n’y a pas de pointe.', 'الرأس يدور دون زاوية حادة.'], ['Un demi-cercle', 'نصف دائرة', 'Le coin reste à la même distance du milieu de [AB] : la moitié de AB.', 'يبقى الرأس على نفس البعد من منتصف [AB].']], good: 2 }),
+        opts: [['Une ligne droite', 'خط مستقيم', 'Le coin monte puis redescend : ce n’est pas une droite.', 'الرأس يصعد ثم ينزل: ليس مستقيما.'], ['Un arc aplati, moins haut qu’un demi-cercle', 'قوس مسطح، أقل علوا من نصف دائرة', 'En haut, le coin est à AB ÷ 2 de la droite (AB) : exactement la hauteur d’un demi-cercle.', 'في الأعلى يبعد الرأس عن (AB) بنصف AB.'], ['Un demi-cercle', 'نصف دائرة', 'Le coin reste à la même distance du milieu de [AB] : la moitié de AB.', 'يبقى الرأس على نفس البعد من منتصف [AB].']], good: 2 }),
       equerre,
       K.detective(2, [
         { l: ['ABC est rectangle en A', 'donc le centre de son cercle circonscrit est le milieu de [AB]'], bad: 1, f: 'Le centre est le milieu de l’hypoténuse [BC].', a: 'المركز هو منتصف الوتر [BC].' },

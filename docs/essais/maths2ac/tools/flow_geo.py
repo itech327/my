@@ -46,7 +46,9 @@ with sync_playwright() as p:
             for t in (10, 90, 170):
                 for r in (2, 8): setv('t', t); setv('r', r); check(f'cer {t} {r}')
             shot('cer-2a')
-            for t in (40, 90, 140): setv('t', t); setv('r', 5)
+            for t in (40, 41, 42): setv('t', t); setv('r', 5)
+            assert g.locator('.missions li.ok').count() == 2, 'trois positions trop proches'
+            for t in (90, 140): setv('t', t)
             assert g.locator('.missions li.ok').count() == 3
             shot('cer-2c')
         else:
