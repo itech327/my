@@ -22,137 +22,81 @@
 <title>مهام صريحة في الرياضيات | Tâches explicites · maths</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{--bg:#0d0b14;--surface:#161320;--surface-2:#1e1a2b;--line:#2f2942;--fg:#f2eff9;--muted:#aaa3bf;--pink:#e371cb;--lav:#9b92dc;--teal:#6ccdb6;--coral:#f27b60;--grad:linear-gradient(90deg,var(--pink),var(--lav) 50%,var(--teal));--f-display:"Lobster Two",Georgia,serif;--f-body:"Figtree",system-ui,sans-serif;--f-ar:"Cairo","Segoe UI",Tahoma,sans-serif;color-scheme:dark}
+:root{--bg:#0d0b14;--surface:#161320;--surface-2:#1e1a2b;--line:#2f2942;--fg:#f2eff9;--muted:#aaa3bf;--pink:#e371cb;--lav:#9b92dc;--teal:#6ccdb6;--coral:#f27b60;--grad:linear-gradient(90deg,var(--pink),var(--lav) 50%,var(--teal));--f-display:"Lobster Two",Georgia,serif;--f-body:"Figtree",system-ui,sans-serif;--f-ar:"Cairo","Figtree",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body);padding:0 max(16px,env(safe-area-inset-left,0px))}
-.wrap{max-width:760px;margin:0 auto;padding:20px 0 56px}
-.kicker{font-size:14px;color:var(--muted);margin:0}
-h1{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:clamp(40px,11vw,64px);line-height:1.1;margin:6px 0 2px;padding-right:.12em;color:var(--fg)}
-.lead{color:var(--muted);max-width:56ch;margin:0 0 14px}
-.ar{font-family:var(--f-ar);direction:rtl;text-align:right;color:var(--teal);line-height:1.9}
-.grid{display:grid;gap:12px;margin:12px 0 22px}
-.mark{width:1.45em;height:.97em;margin-right:.22em;vertical-align:-.06em;overflow:visible}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body);padding:0 max(18px,env(safe-area-inset-left,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:16px 0 72px}
+.ar{font-family:var(--f-ar);direction:rtl}
+.top{display:flex;justify-content:flex-end;gap:8px}
+.btn{font:inherit;font-weight:600;color:var(--fg);cursor:pointer;min-height:36px;padding:5px 14px;font-size:14px;border-radius:999px;border:1.5px solid transparent;background:linear-gradient(var(--surface-2),var(--surface-2)) padding-box,var(--grad) border-box}
+.btn.ghost{background:none;border:1.5px solid var(--line)}
+/* hero */
+.hero{display:grid;gap:22px;align-items:center;margin:4px 0 26px}
+h1{font-family:var(--f-display);font-style:italic;font-weight:700;font-size:clamp(44px,12vw,84px);line-height:1;margin:0;letter-spacing:-.01em}
+.mark{width:1.3em;height:.87em;margin-right:.18em;vertical-align:-.04em;overflow:visible}
 .mark .arc{fill:none;stroke:#5b5180;stroke-width:2.4;stroke-linecap:round}
 .mark circle{transform-box:fill-box;transform-origin:center}
-.tag{font-size:22px;max-width:60ch;margin:0 0 14px;color:var(--teal)}
-@media (prefers-reduced-motion:no-preference){
-.mark .arc{stroke-dasharray:1;stroke-dashoffset:1;animation:trace .9s ease-out .1s forwards}
-.mark circle{opacity:0;animation:land .4s cubic-bezier(.3,1.6,.5,1) forwards}
-.mark .d1{animation-delay:.35s}.mark .d2{animation-delay:.6s}.mark .d3{animation-delay:.85s}}
-@keyframes trace{to{stroke-dashoffset:0}}
-@keyframes land{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
-.welcome{font-size:18px;max-width:60ch;margin:0 0 10px}
-.welcome.ar{color:var(--teal);font-size:19px}
-.step{font-weight:700;margin:26px 0 4px;color:var(--fg)}
-.step .ar{font-weight:400;font-size:15px;margin-right:0;color:var(--lav)}
-a.card[style]{border-top:4px solid var(--c)}
-a.card[style]:hover,a.card[style]:focus-visible{border-color:var(--c)}
-a.card .glyph{display:inline-block;font-style:normal;font-weight:700;font-size:15px;padding:2px 10px;margin-bottom:8px;border-radius:999px;border:1.5px solid var(--c);color:var(--c)}
-@media (min-width:800px){.wrap{max-width:940px}.grid{grid-template-columns:repeat(2,1fr)}}
-a.card{display:block;padding:16px 18px;border-radius:16px;background:var(--surface);border:1.5px solid var(--line);color:var(--fg);text-decoration:none}
-a.card:hover,a.card:focus-visible{border-color:var(--pink);outline:none}
-a.card strong{font-size:20px;display:block}
-a.card span{display:block;color:var(--muted);font-size:14px}
-a.card .ar{font-size:15px;color:var(--lav)}
-.btn{font:inherit;font-weight:600;color:var(--fg);cursor:pointer;min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid transparent;background:linear-gradient(var(--surface-2),var(--surface-2)) padding-box,var(--grad) border-box}
-.btn.ghost{background:none;border:1.5px solid var(--line)}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-.box{padding:14px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin:18px 0;font-size:15px}
-.box p{margin:0 0 8px}.box p:last-child{margin:0}
-:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.acts{display:flex;gap:8px}
-.btn.sm{min-height:36px;padding:5px 14px;font-size:14px}
-.live{margin:6px 0 16px;padding:10px 14px 8px;border-radius:20px;background:radial-gradient(120% 90% at 50% 0%,#1d1832,var(--surface) 70%);border:1px solid var(--line)}
-#fig{display:block;width:100%;max-width:min(300px,38vh);height:auto;margin:0 auto;touch-action:none;user-select:none}
+@media (prefers-reduced-motion:no-preference){.mark .arc{stroke-dasharray:1;stroke-dashoffset:1;animation:trace .9s ease-out .1s forwards}.mark circle{opacity:0;animation:land .4s cubic-bezier(.3,1.6,.5,1) forwards}.mark .d1{animation-delay:.35s}.mark .d2{animation-delay:.6s}.mark .d3{animation-delay:.85s}}
+@keyframes trace{to{stroke-dashoffset:0}}@keyframes land{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.promise{font-size:clamp(19px,4.6vw,24px);line-height:1.35;margin:14px 0 4px;max-width:30ch}
+.promise.ar{color:var(--teal);font-size:clamp(18px,4.4vw,22px);margin:0 0 8px;max-width:none}
+.trust{font-size:13px;color:var(--muted);margin:6px 0 0}
+.live{margin:0}
+#fig{display:block;width:100%;max-width:min(320px,40vh);height:auto;margin:0 auto;touch-action:none;user-select:none}
 #sqA{fill:rgba(227,113,203,.22);stroke:#e371cb}#sqB{fill:rgba(155,146,220,.22);stroke:#9b92dc}#sqC{fill:rgba(108,205,182,.2);stroke:#6ccdb6}
 #fig polygon{stroke-width:1.6;stroke-linejoin:round}
-#tri{fill:rgba(242,239,249,.07);stroke:var(--fg);stroke-width:2.2}
-#ang{fill:none;stroke:var(--fg);stroke-width:1.6}
+#tri{fill:rgba(242,239,249,.07);stroke:var(--fg);stroke-width:2.2}#ang{fill:none;stroke:var(--fg);stroke-width:1.6}
 #fig g[role=slider]{cursor:grab;outline:none}
-#fig .halo{fill:rgba(242,239,249,.0);transition:fill .15s}
-#fig g:hover .halo,#fig g:focus-visible .halo,#fig g.on .halo{fill:rgba(242,239,249,.16)}
+#fig .halo{fill:rgba(242,239,249,0);transition:fill .15s}#fig g:hover .halo,#fig g:focus-visible .halo,#fig g.on .halo{fill:rgba(242,239,249,.16)}
 #fig .dot{fill:var(--fg)}
-.eq{font:600 clamp(20px,6vw,28px) ui-monospace,Menlo,monospace;text-align:center;margin:6px 0 2px;color:var(--fg);direction:ltr}
+.eq{font:600 clamp(22px,6vw,30px) ui-monospace,Menlo,monospace;text-align:center;margin:4px 0 0;direction:ltr}
 .eq .ea{color:#e371cb}.eq .eb{color:#9b92dc}.eq .ec{color:#6ccdb6}
-.hint{text-align:center;color:var(--muted);font-size:14px;margin:0}
-.hint.ar{text-align:center;font-size:14px;color:var(--teal)}
-.sub{display:flex;flex-direction:column;gap:6px}
-.sub a.card{flex:1;padding:20px 20px 18px;transition:transform .15s,border-color .15s}
-.sub a.card strong{font-size:22px}
-.sub a.card .glyph{font-size:17px;padding:3px 12px}
-.atelier{margin:22px 0 0;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
-.atelier h2{font-size:18px;margin:0 0 6px}
-.atelier p{margin:0 0 6px;color:var(--muted);font-size:14px}
-.atelier .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.wrap{padding-bottom:84px}
-.live{margin-top:18px}
-@media (prefers-reduced-motion:no-preference){.sub a.card:hover{transform:translateY(-3px)}}
-@media (min-width:800px){.grid{grid-template-columns:repeat(3,1fr)}}
-.links{text-align:center;color:var(--muted);font-size:14px;margin:26px 0 0}
-.links a{color:var(--muted)}
-.links.classique{margin-top:18px;font-size:14px}
-.atelier h2+.h2ar{margin:-4px 0 8px;font-size:15px;color:var(--lav)}
-.atelier .alt{margin:12px 0 0;font-size:14px}
-.taches{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
-.taches h3{margin:0 0 2px;font-size:14px;font-weight:700;color:var(--fg)}
-.taches a{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border-radius:14px;border:1.5px solid transparent;background:linear-gradient(var(--surface-2),var(--surface-2)) padding-box,var(--grad) border-box;color:var(--fg);text-decoration:none}
-.taches a:hover,.taches a:focus-visible{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.taches b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lav);color:#0d0b14;font-size:15px}
-.taches span{flex:1;display:flex;flex-direction:column;font-size:15px;font-weight:600;line-height:1.35}
-.taches span i{font-style:normal;font-weight:500;font-size:14px;color:var(--muted);text-align:right}
-.taches a::after{content:"›";flex:none;font-size:24px;color:var(--lav)}
-.taches .lecon{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.02em}
-.taches .lecon.ar{margin:0;text-align:right;font-weight:600}
-.atelier .alt+.alt{margin-top:2px}
-.atelier .alt a,.foot a{white-space:nowrap;color:var(--fg);text-decoration-color:var(--line);text-underline-offset:3px}
-.atelier .alt a:hover,.foot a:hover{text-decoration-color:currentColor}
-.pro-essai{margin:22px 0 0;padding:16px 18px 14px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#1b1630,var(--surface) 60%)}
-.pro-essai h2{font-family:var(--f-display);font-style:italic;font-weight:700;font-size:28px;margin:0;line-height:1.15}
-.pro-essai .h2ar{margin:2px 0 8px;font-family:var(--f-ar);font-size:17px;color:var(--lav)}
-.pe-lead{margin:0 0 4px;color:var(--muted);font-size:15px;max-width:60ch}
-.pe-lead.ar{color:var(--teal);font-size:15px}
-.pt-list{display:grid;gap:10px;margin:12px 0 10px}
-@media(min-width:700px){.pt-list{grid-template-columns:repeat(3,1fr)}}
-a.pt{display:grid;grid-template-columns:42% 1fr;gap:12px;align-items:center;padding:8px;border-radius:14px;border:1.5px solid var(--line);border-inline-start:4px solid var(--c);background:var(--surface-2);color:var(--fg);text-decoration:none}
-@media(min-width:700px){a.pt{grid-template-columns:1fr;align-items:start}}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin:2px 0 0}
+@media (min-width:860px){.hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px 32px;margin:0 0 34px}.hero .pick{grid-column:1/-1}.hero .live{grid-column:2;grid-row:1}}
+/* year chooser */
+.pick{margin:0 0 8px}
+.pick h2{font-size:22px;margin:0;font-weight:700;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.pick h2 .ar{font-size:17px;color:var(--lav);font-weight:400}
+.years{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 0}
+.years button{font:inherit;cursor:pointer;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:0}
+.years button b{font-size:clamp(26px,7vw,34px);line-height:1.1;letter-spacing:.01em}
+.years button span{font-family:var(--f-ar);font-size:14px;color:var(--muted)}
+.years button[aria-pressed=true]{border-color:transparent;background:linear-gradient(var(--surface-2),var(--surface-2)) padding-box,var(--grad) border-box}
+.years button[aria-pressed=true] span{color:var(--fg)}
+/* subjects for the chosen year */
+.level{margin:16px 0 0;display:grid;gap:10px}
+.level[hidden]{display:none}
+.subj{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--surface);border-inline-start:4px solid var(--c)}
+.subj .g{grid-row:span 2;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--c);border:1.5px solid var(--c)}
+.subj h3{margin:0;font-size:19px;line-height:1.2}
+.subj h3 .ar{display:block;font-size:14px;color:var(--muted);font-weight:400;text-align:left}
+.subj .go{display:flex;flex-wrap:wrap;gap:8px;grid-column:2}
+.subj .go a{text-decoration:none;font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);white-space:nowrap}
+.subj .go a.main{background:var(--c);border-color:var(--c);color:#130f1c}
+.subj .go a:hover,.subj .go a:focus-visible{border-color:var(--c)}
+.subj .go small{font-weight:400;opacity:.8}
+@media (min-width:860px){.level{grid-template-columns:repeat(3,1fr)}.subj{grid-template-columns:1fr;align-content:start}.subj .g{grid-row:auto}.subj .go{grid-column:1}}
+/* pro strip */
+.pro{margin:40px 0 0}
+.pro h2{font-size:18px;margin:0 0 2px}
+.pro p{margin:0;color:var(--muted);font-size:14px;max-width:62ch}
+.pt-list{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 0 6px}
+a.pt{scroll-snap-align:start;text-decoration:none;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
 a.pt:hover,a.pt:focus-visible{border-color:var(--c)}
-a.pt img{width:100%;height:auto;border-radius:9px;display:block;background:var(--bg)}
-.pt-txt{display:flex;flex-direction:column;gap:2px}
-.pt-txt b{font-size:16px;line-height:1.3}
-.pt-ar{font-family:var(--f-ar);color:var(--c);font-size:15px}
-.pt-txt small{color:var(--muted);font-size:14px}
-.pe-foot{margin:4px 0 0;font-size:14px;color:var(--muted)}
-.pe-foot a{color:var(--fg);text-underline-offset:3px}
-.pe-foot.ar{font-family:var(--f-ar);color:var(--muted)}
-.defis .at-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 6px}
-.defis .at-head h2{margin:0}
-.defis .at-head p{margin:0;font-family:var(--f-ar);font-size:16px;font-weight:700;color:var(--fg)}
-.defis .at-sub{margin:0;font-size:14.5px;line-height:1.5}
-.defis .at-sub.ar{font-family:var(--f-ar);text-align:right}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 2px}
-.tile{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:88px;padding:12px 10px 10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);border-top:3px solid var(--c);color:var(--fg);text-decoration:none}
-.tile b{font-size:14.5px;line-height:1.2}
-.tile span{font-family:var(--f-ar);font-size:15px;color:var(--muted);text-align:right;line-height:1.3}
-.tile:hover{border-color:var(--c)}
-.tile:focus-visible{outline:2px solid var(--c);outline-offset:2px}
-.tk{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
-.tk .at-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 4px}
-.tk .at-head h3{margin:0;font-size:15px;color:var(--fg)}
-.tk .at-head p{margin:0;font-family:var(--f-ar);font-size:15px;font-weight:700;color:var(--fg)}
-.tk .at-sub{margin:0;font-size:14.5px;line-height:1.5}
-.tk .at-sub.ar{font-family:var(--f-ar);text-align:right}
-.tk .tile{min-height:70px}
-.trust{margin:10px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
-.trust.ar{margin:2px 0 0;font-family:var(--f-ar);text-align:right}
-.trust a{color:var(--fg);text-decoration-color:var(--line);text-underline-offset:3px;white-space:nowrap}
-.trust a:hover{text-decoration-color:currentColor}
-.foot{margin:28px 0 0;text-align:center;font-size:14px;color:var(--muted)}
-.foot p{margin:0;line-height:1.9}
-.foot p[dir=rtl]{font-family:var(--f-ar);text-align:center}
-/* Écran large : les trois matières à gauche, la démonstration à droite, visibles ensemble sans défiler */
-@media (min-width:900px){.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:stretch;margin:12px 0 22px}.stage .grid{grid-template-columns:1fr;grid-auto-rows:1fr;margin:0}.stage .live{margin:0;display:flex;flex-direction:column;justify-content:center}}
+a.pt img{display:block;width:100%;height:auto;aspect-ratio:480/251;object-fit:cover}
+a.pt span{display:block;padding:8px 12px 10px;font-size:14px}
+a.pt b{display:block;font-size:15px}
+a.pt small{color:var(--muted)}
+/* footer */
+.foot{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--line);display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.foot a{color:var(--fg)}
+.lab-balance.foot{font-size:13px!important;color:var(--muted);margin:24px 0 0!important}
+.box{padding:12px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin:24px 0 0;font-size:14px}
+.box p{margin:0 0 8px}.box p:last-child{margin:0}
+@media print{.top,.years,.pro,#pwa{display:none}}
 
 .back{display:inline-block;margin:0 0 14px;color:var(--muted);text-decoration:none;font-size:14px}
 .back:hover{color:var(--fg)}
@@ -191,10 +135,10 @@ a.pt img{width:100%;height:auto;border-radius:9px;display:block;background:var(-
   <a class="back" href="./">‹ Cours en mouvement · الرئيسية</a>
   <h1 class="tt">Tâches explicites</h1>
   <p class="lead-ar" lang="ar" dir="rtl">مهام صريحة</p>
-  <p class="kicker">Une leçon, trois tâches guidées : je me prépare, on essaie ensemble, je m’entraîne, je vérifie. 132 tâches.</p>
-  <p class="lead-ar" lang="ar" dir="rtl">درس واحد وثلاث مهام موجّهة: أستعد، نجرب معاً، أتمرن، أتحقق. 132 مهمة.</p>
+  <p class="kicker">Une leçon, trois tâches guidées : je me prépare, on essaie ensemble, je m’entraîne, je vérifie. 135 tâches.</p>
+  <p class="lead-ar" lang="ar" dir="rtl">درس واحد وثلاث مهام موجّهة: أستعد، نجرب معاً، أتمرن، أتحقق. 135 مهمة.</p>
   <div id="suite" hidden></div>
-  <nav class="ytiles" aria-label="Années"><a class="ytile" href="#maths-1ac"><b>1AC</b><span>36 tâches</span><i lang="ar" dir="rtl">36 مهمة</i></a><a class="ytile" href="#maths-2ac"><b>2AC</b><span>33 tâches</span><i lang="ar" dir="rtl">33 مهمة</i></a><a class="ytile" href="#maths-3ac"><b>3AC</b><span>36 tâches</span><i lang="ar" dir="rtl">36 مهمة</i></a><a class="ytile" href="#pc-3ac"><b>PC 3AC</b><span>24 tâches</span><i lang="ar" dir="rtl">24 مهمة</i></a><a class="ytile" href="#svt-3ac"><b>SVT 3AC</b><span>3 tâches</span><i lang="ar" dir="rtl">3 مهمة</i></a></nav>
+  <nav class="ytiles" aria-label="Années"><a class="ytile" href="#maths-1ac"><b>1AC</b><span>36 tâches</span><i lang="ar" dir="rtl">36 مهمة</i></a><a class="ytile" href="#maths-2ac"><b>2AC</b><span>33 tâches</span><i lang="ar" dir="rtl">33 مهمة</i></a><a class="ytile" href="#maths-3ac"><b>3AC</b><span>36 tâches</span><i lang="ar" dir="rtl">36 مهمة</i></a><a class="ytile" href="#pc-3ac"><b>PC 3AC</b><span>24 tâches</span><i lang="ar" dir="rtl">24 مهمة</i></a><a class="ytile" href="#svt-3ac"><b>SVT 3AC</b><span>6 tâches</span><i lang="ar" dir="rtl">6 مهمة</i></a></nav>
 <section class="year" id="maths-1ac"><div class="yhead"><h2>Maths · 1re année</h2><p lang="ar" dir="rtl">الرياضيات · السنة الأولى إعدادي</p></div>
 <details class="lec"><summary><img src="taches/thumbs/maths-1ac-priorites.svg?v=b8a25c0a" alt="" width="84" height="56" loading="lazy" decoding="async"><span>Calcul avec entiers et décimaux<i lang="ar" dir="rtl">الحساب بالأعداد الصحيحة والعشرية</i></span></summary><div class="taches"><a href="taches/maths-1ac-priorites-t1.html"><b aria-hidden="true">1</b><span>les priorités des opérations<i lang="ar" dir="rtl">أسبقية العمليات</i></span></a><a href="taches/maths-1ac-priorites-t2.html"><b aria-hidden="true">2</b><span>multiplier et diviser par 10, 100, 1 000<i lang="ar" dir="rtl">الضرب والقسمة على 10 و 100 و 1000</i></span></a><a href="taches/maths-1ac-priorites-t3.html"><b aria-hidden="true">3</b><span>comparer des décimaux<i lang="ar" dir="rtl">مقارنة الأعداد العشرية</i></span></a><a class="lecon-libre" href="https://maths.taalim.men/1ac-priorites/"><span>Revoir la leçon animée<i lang="ar" dir="rtl">راجع الدرس المتحرك</i></span></a></div></details>
 <details class="lec"><summary><img src="taches/thumbs/maths-1ac-fractions.svg?v=e570a3a6" alt="" width="84" height="56" loading="lazy" decoding="async"><span>Les fractions<i lang="ar" dir="rtl">الكسور</i></span></summary><div class="taches"><a href="taches/maths-1ac-fractions-t1.html"><b aria-hidden="true">1</b><span>fractions égales, simplifier, comparer<i lang="ar" dir="rtl">كسور متساوية، الاختزال، المقارنة</i></span></a><a href="taches/maths-1ac-fractions-t2.html"><b aria-hidden="true">2</b><span>additionner et soustraire des fractions<i lang="ar" dir="rtl">جمع وطرح الكسور</i></span></a><a href="taches/maths-1ac-fractions-t3.html"><b aria-hidden="true">3</b><span>multiplier, prendre une fraction d’une quantité<i lang="ar" dir="rtl">الضرب، وأخذ كسر من كمية</i></span></a><a class="lecon-libre" href="https://maths.taalim.men/1ac-fractions/"><span>Revoir la leçon animée<i lang="ar" dir="rtl">راجع الدرس المتحرك</i></span></a></div></details>
@@ -247,6 +191,7 @@ a.pt img{width:100%;height:auto;border-radius:9px;display:block;background:var(-
 <details class="lec"><summary><img src="taches/thumbs/pc-3ac-energie-electrique.svg?v=57f10528" alt="" width="84" height="56" loading="lazy" decoding="async"><span>L’énergie électrique<i lang="ar" dir="rtl">الطاقة الكهربائية</i></span></summary><div class="taches"><a href="taches/pc-3ac-energie-electrique-t1.html"><b aria-hidden="true">1</b><span>l’énergie consommée et la facture<i lang="ar" dir="rtl">الطاقة المستهلكة والفاتورة</i></span></a><a href="taches/pc-3ac-energie-electrique-t2.html"><b aria-hidden="true">2</b><span>puissance, tension et intensité<i lang="ar" dir="rtl">القدرة والتوتر والشدة</i></span></a><a href="taches/pc-3ac-energie-electrique-t3.html"><b aria-hidden="true">3</b><span>le joule et le compteur<i lang="ar" dir="rtl">الجول والعداد</i></span></a><a class="lecon-libre" href="https://pc.taalim.men/3ac-energie-electrique/"><span>Revoir la leçon animée<i lang="ar" dir="rtl">راجع الدرس المتحرك</i></span></a></div></details>
 </section>
 <section class="year" id="svt-3ac"><div class="yhead"><h2>SVT · 3e année</h2><p lang="ar" dir="rtl">علوم الحياة والأرض · السنة الثالثة إعدادي</p></div>
+<details class="lec"><summary><img src="taches/thumbs/svt-3ac-alimentation.svg?v=0fa04305" alt="" width="84" height="56" loading="lazy" decoding="async"><span>L’éducation nutritionnelle<i lang="ar" dir="rtl">التربية الغذائية</i></span></summary><div class="taches"><a href="taches/svt-3ac-alimentation-t1.html"><b aria-hidden="true">1</b><span>l’énergie apportée par un aliment<i lang="ar" dir="rtl">الطاقة التي يمنحها غذاء</i></span></a><a href="taches/svt-3ac-alimentation-t2.html"><b aria-hidden="true">2</b><span>ce que dépense le corps en une journée<i lang="ar" dir="rtl">ما ينفقه الجسم في يوم واحد</i></span></a><a href="taches/svt-3ac-alimentation-t3.html"><b aria-hidden="true">3</b><span>une ration alimentaire équilibrée<i lang="ar" dir="rtl">حصة غذائية متوازنة</i></span></a></div></details>
 <details class="lec"><summary><img src="taches/thumbs/svt-3ac-respiration-homme.svg?v=cb4cbfbf" alt="" width="84" height="56" loading="lazy" decoding="async"><span>La respiration chez l’homme<i lang="ar" dir="rtl">التنفس عند الإنسان</i></span></summary><div class="taches"><a href="taches/svt-3ac-respiration-homme-t1.html"><b aria-hidden="true">1</b><span>l’air que je respire<i lang="ar" dir="rtl">الهواء الذي أتنفسه</i></span></a><a href="taches/svt-3ac-respiration-homme-t2.html"><b aria-hidden="true">2</b><span>les échanges gazeux dans les poumons<i lang="ar" dir="rtl">التبادلات الغازية في الرئتين</i></span></a><a href="taches/svt-3ac-respiration-homme-t3.html"><b aria-hidden="true">3</b><span>le sang livre le dioxygène aux organes<i lang="ar" dir="rtl">الدم يوصل ثنائي الأكسجين إلى الأعضاء</i></span></a><a class="lecon-libre" href="https://svt.taalim.men/3ac-respiration-homme/"><span>Revoir la leçon animée<i lang="ar" dir="rtl">راجع الدرس المتحرك</i></span></a></div></details>
 </section>
   <footer class="foot"><p><a href="confidentialite.html">Confidentialité</a> · <a href="a-propos.html">À propos</a></p><p lang="ar" dir="rtl"><a href="confidentialite.html">الخصوصية</a> · <a href="a-propos.html">من نحن</a></p></footer>
