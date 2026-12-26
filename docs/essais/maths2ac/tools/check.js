@@ -87,5 +87,15 @@ console.log(bad ? 'FAIL ' + bad : `OK ${Object.keys(g.G).length * N} exercises`)
     const onAxis = ax * d[1] === ay * d[0], good = equi && (onAxis ? x === ax && y === ay : x !== ax || y !== ay);
     if ((N.diagnose(axis, a, p) === '') !== good) throw new Error('symétrie ' + axis + ' ' + a + ' ' + p); c++;
   }
+  // points remarquables : équidistances et perpendicularités vérifiées sur toutes les positions du labo
+  const D = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]), near = (u, v) => Math.abs(u - v) < 1e-9;
+  for (let x = 0; x <= 8; x++) for (let y = 2; y <= 6; y++) {
+    const A = [x, y], B = [0, 0], C = [8, 0], P = f => N.center(f, A, B, C).P;
+    const O = P('med'), I = P('bis'), G = P('mdn'), H = P('hau');
+    const side = (p, q, s) => Math.abs((s[0] - q[0]) * (p[1] - q[1]) - (s[1] - q[1]) * (p[0] - q[0])) / D(q, s);
+    const perp = (p, q, s) => near((H[0] - p[0]) * (s[0] - q[0]) + (H[1] - p[1]) * (s[1] - q[1]), 0);
+    if (!(near(D(O, A), D(O, B)) && near(D(O, B), D(O, C)) && near(side(I, A, B), side(I, B, C)) && near(side(I, B, C), side(I, C, A)) && perp(A, B, C) && perp(B, C, A) && perp(C, A, B) && near(H[0] - G[0], 2 * (G[0] - O[0])) && near(H[1] - G[1], 2 * (G[1] - O[1])))) throw new Error('points ' + A);
+    c++;
+  }
   console.log('OK', c, 'géométrie');
 }
