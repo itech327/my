@@ -82,7 +82,29 @@ window.KIT = ({ $, $$, esc, both, toast, finish }) => {
     [['.fl-add', () => set(() => { op = '+'; })], ['.fl-mul', () => set(() => { op = 'x'; })], ['.fl-down', () => set(() => { k = Math.max(-3, k - 1); })], ['.fl-up', () => set(() => { k = Math.min(3, k + 1); })], ['.fl-go', go]].forEach(([c, f]) => { const b = q(c); b.onclick = f; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; });
     show();
   };
-  const hookPlay = root => { flipHook(root); raceHook(root); dragHook(root); const b = $('.hplay', root); if (b) b.onclick = () => { const s = $('.hook audio', root); s.currentTime = 0; s.play().catch(() => toast('Audio indisponible')); }; };
+  /* accroche jouable : quatre élèves sur cinq au-dessus de la moyenne */
+  const meanHook = root => {
+    const svg = $('svg.meangame', root); if (!svg) return;
+    const q = c => $(c, svg), v = [8, 9, 10, 11, 12]; let taps = 0, won = false;
+    const show = () => {
+      const sum = v.reduce((a, b) => a + b, 0), m = sum / 5, up = v.filter(x => 5 * x > sum).length;
+      v.forEach((x, i) => {
+        const r = q(`.st-bar${i}`), t = q(`.st-num${i}`);
+        r.setAttribute('y', 118 - x * 5); r.setAttribute('height', Math.max(1, x * 5)); r.setAttribute('fill', 5 * x > sum ? 'var(--u)' : 'var(--x2)'); t.setAttribute('y', 112 - x * 5); t.textContent = x;
+      });
+      q('.st-mean').setAttribute('transform', `translate(0 ${118 - m * 5})`);
+      q('.st-mtxt').textContent = `المعدل ${String(Math.round(m * 10) / 10).replace('.', ',')}`;
+      if (up >= 4 && !won) won = taps;
+      q('.st-say').textContent = up >= 4 ? `✓ ${up} من 5 فوق المعدل! ب${won} ديال الضغطات` : taps ? `فوق المعدل: ${up} من 5` : 'بدل النقط حتى يولي 4 فوق المعدل';
+      if (up < 4) won = false;
+    };
+    v.forEach((_, i) => [['.st-up', 1], ['.st-dn', -1]].forEach(([c, d]) => {
+      const b = q(c + i), f = () => { v[i] = Math.max(0, Math.min(20, v[i] + d)); taps++; show(); };
+      b.onclick = f; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } };
+    }));
+    show();
+  };
+  const hookPlay = root => { meanHook(root); flipHook(root); raceHook(root); dragHook(root); const b = $('.hplay', root); if (b) b.onclick = () => { const s = $('.hook audio', root); s.currentTime = 0; s.play().catch(() => toast('Audio indisponible')); }; };
 
   /* une estimation : choisir, puis lire pourquoi ; on peut corriger */
   const estimate = (n, o) => el => {
