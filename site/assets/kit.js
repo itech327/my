@@ -104,7 +104,28 @@ window.KIT = ({ $, $$, esc, both, toast, finish }) => {
     }));
     show();
   };
-  const hookPlay = root => { meanHook(root); flipHook(root); raceHook(root); dragHook(root); const b = $('.hplay', root); if (b) b.onclick = () => { const s = $('.hook audio', root); s.currentTime = 0; s.play().catch(() => toast('Audio indisponible')); }; };
+  /* accroche jouable : combien de cônes pour remplir le cylindre */
+  const pourHook = root => {
+    const svg = $('svg.pourgame', root); if (!svg) return;
+    const q = c => $(c, svg), msg = q('.cn-say'); let n = 2, tries = 0, raf = 0;
+    const fill = x => { const h = Math.min(3, x) * 40; q('.cn-water').setAttribute('y', 150 - h); q('.cn-water').setAttribute('height', h); };
+    const set = d => { cancelAnimationFrame(raf); n = Math.max(1, Math.min(5, n + d)); q('.cn-val').textContent = `× ${n}`; q('.cn-count').textContent = ''; svg.classList.remove('spill', 'won'); fill(0); msg.textContent = 'اختار العدد واضغط صب'; };
+    const end = () => {
+      msg.textContent = n === 3 ? (tries === 1 ? '✓ بالضبط 3، من المرة الأولى!' : `✓ بالضبط 3! من المحاولة ${tries}`) : n < 3 ? `باقي خاوية شوية. المحاولة ${tries}` : `فاضت! المحاولة ${tries}`;
+      svg.classList.toggle('spill', n > 3); svg.classList.toggle('won', n === 3);
+    };
+    const go = () => {
+      cancelAnimationFrame(raf); tries++; msg.textContent = '…'; svg.classList.remove('spill', 'won');
+      const show = x => { fill(x); q('.cn-count').textContent = `صبة ${Math.max(1, Math.ceil(x))} من ${n}`; };
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { show(n); return end(); }
+      let t0;
+      const step = now => { if (!svg.isConnected) return; t0 = t0 || now; const x = Math.min(n, (now - t0) / 700); show(x); if (x < n) raf = requestAnimationFrame(step); else end(); };
+      raf = requestAnimationFrame(step);
+    };
+    [['.cn-down', () => set(-1)], ['.cn-up', () => set(1)], ['.cn-go', go]].forEach(([c, f]) => { const b = q(c); b.onclick = f; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; });
+    set(0);
+  };
+  const hookPlay = root => { pourHook(root); meanHook(root); flipHook(root); raceHook(root); dragHook(root); const b = $('.hplay', root); if (b) b.onclick = () => { const s = $('.hook audio', root); s.currentTime = 0; s.play().catch(() => toast('Audio indisponible')); }; };
 
   /* une estimation : choisir, puis lire pourquoi ; on peut corriger */
   const estimate = (n, o) => el => {
