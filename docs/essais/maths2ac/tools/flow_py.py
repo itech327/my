@@ -20,7 +20,7 @@ with sync_playwright() as p:
         if g.evaluate('document.documentElement.scrollWidth') > 390: errs.append('overflow ' + n)
     def go(h): g.goto(base + h); g.wait_for_timeout(300)
     nxt = lambda: g.locator('#next').is_visible()
-    go('#/py'); shot('0'); assert g.locator('a[href^="#/py/"]').count() == 6
+    go('#/py'); shot('0'); assert g.locator('ol.path a').count() == 6
     go('#/py/1'); g.click('#try'); assert 'trop bas' in g.inner_text('#fb') and not nxt(); shot('1a'); g.fill('#g', '6'); g.click('#try'); shot('1c'); g.fill('#g', '5'); g.click('#try'); assert nxt(); shot('1b')
     go('#/py/2'); shot('2a'); g.fill('#t', '120'); shot('2b'); g.fill('#t', '90'); assert nxt() and '9 + 16 = 25' in g.inner_text('#e'); shot('2c')
     go('#/py/3'); shot('3a'); g.click('#mv'); shot('3b'); assert nxt()
