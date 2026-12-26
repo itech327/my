@@ -711,3 +711,4 @@
 - **2026-12-26 14:13، 2AC (…QupsN6i1MgH3H3WSRkC)، «نعم» — منشور:** درس الإزاحة `#/tra` (v19)، `maths2ac-site` `803c8db9` (الرجوع `2ecbd560`). فُحص حيا بالسحب باللمس.
 - **2026-12-26 14:15، الحساب A، «نعم» — منشور ومراجَع:** `lessons-site` `734d5e9b` (الرجوع `3bcdbe4c`): مهام SVT 3AC «الإطراح البولي» الثلاث مع الخطاف والحوار، بعد الدوران في `LECONS.json`؛ عداد SVT 3AC في الرئيسية 12. الاختبارات الثمانية 0، والفحص الحي 200.
 - **2026-12-26 14:19، 2AC (…QupsN6i1MgH3H3WSRkC)، «ابدأ» — حجز:** `docs/essais/maths2ac/*`: درس التناسبية `#/pro` (سباق يلعبه التلميذ). لا نشر قبل الإذن.
+- **2026-12-26 14:20، الحساب A، بدء — مهام SVT 3AC «الهضم والامتصاص»:** الملفات المعلنة: `docs/taches-explicites/svt-3ac/svt-3ac-digestion-t1..3.*` و`docs/essais/taches-accroche/3ac/svt-digestion.py`؛ وعند الإذن فقط `lessons-site`: `taches/svt-3ac-digestion-t*` و`taches/LECONS.json` و`index.html`.
