@@ -125,10 +125,10 @@ const GEOG = (Z => {
       return ex('Le signe moins', 'On sait que x ≤ −' + a + '. Alors −' + m + 'x ≥ ?', 'أكمل', `x ≤ −${a}`, m * a,
         [[a, 'La borne doit être multipliée aussi.', 'نضرب الحد أيضا.'], [m + a, 'On multiplie, on n’ajoute pas.', 'نضرب ولا نجمع.']], ['Multiplie les deux membres par le même nombre négatif : le sens change.', 'الضرب في عدد سالب يغير الاتجاه.']); },
     r => { const lo = int(r, 1, 4), hi = lo + int(r, 1, 4), m = int(r, 2, 4), c = m * hi + int(r, 1, 6);
-      return ex('Le piège', 'On sait que ' + lo + ' < x < ' + hi + '. Alors −' + m + 'x + ' + c + ' est plus grand que ?', 'أصغر حد', `${lo} < x < ${hi}`, c - m * hi,
+      return ex('Le piège', 'On sait que ' + lo + ' < x < ' + hi + '. Complète l’encadrement : ? < −' + m + 'x + ' + c + '.', 'أتمم التأطير بالحد الأصغر', `${lo} < x < ${hi}`, c - m * hi,
         [[c - m * lo, 'Avec un nombre négatif, l’ordre se retourne : prends l’autre borne.', 'الترتيب ينقلب: خذ الحد الآخر.'], [c + m * lo, 'Le terme en x est négatif.', 'الحد سالب.']], ['La plus petite valeur vient de la plus grande valeur de x.', 'أصغر قيمة تأتي من أكبر x.']); },
     r => { const lo = int(r, 1, 4), hi = lo + int(r, 1, 4), m = int(r, 2, 5), c = int(r, 1, 9);
-      return ex('L’encadrement', 'On sait que ' + lo + ' < x < ' + hi + '. Alors ' + m + 'x + ' + c + ' est plus petit que ?', 'أكبر حد', `${lo} < x < ${hi}`, m * hi + c,
+      return ex('L’encadrement', 'On sait que ' + lo + ' < x < ' + hi + '. Complète l’encadrement : ' + m + 'x + ' + c + ' < ?', 'أتمم التأطير بالحد الأكبر', `${lo} < x < ${hi}`, m * hi + c,
         [[m * lo + c, 'C’est la borne du bas.', 'هذا الحد الأدنى.'], [hi + c, 'Il faut multiplier par le coefficient.', 'نضرب في المعامل.']], ['Le nombre est positif : le sens reste.', 'العدد موجب: الاتجاه لا يتغير.']); },
   ];
 
