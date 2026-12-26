@@ -43,7 +43,7 @@ const COURS = [
   ['multiplication-rationnels', 'Multiplier et diviser des rationnels', 'ضرب وقسمة الأعداد الجذرية', 'mult'],
   ['droite-milieux', 'La droite des milieux', 'مستقيم المنتصفين', 'mid'],
   ['quatre-operations', 'Les quatre opérations', 'العمليات الأربع', 'qop'],
-  ['droites-remarquables', 'Droites remarquables dans un triangle', 'المستقيمات الهامة في مثلث'],
+  ['droites-remarquables', 'Droites remarquables dans un triangle', 'المستقيمات الهامة في مثلث', 'drt'],
   ['puissances', 'Les puissances', 'القوى', 'pw'],
   ['calcul-litteral', 'Calcul littéral', 'الحساب الحرفي', 'cl'],
   ['triangle-rectangle-cercle', 'Triangle rectangle et cercle', 'المثلث القائم الزاوية والدائرة'],
