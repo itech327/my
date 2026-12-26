@@ -35,7 +35,25 @@ window.KIT = ({ $, $$, esc, both, toast, finish }) => {
       if (Math.hypot(x - gx, y - gy) <= 9) drop();
     };
   };
-  const hookPlay = root => { dragHook(root); const b = $('.hplay', root); if (b) b.onclick = () => { const s = $('.hook audio', root); s.currentTime = 0; s.play().catch(() => toast('Audio indisponible')); }; };
+  /* accroche jouable : on choisit une vitesse moyenne et on fait la course */
+  const raceHook = root => {
+    const svg = $('svg.raceme', root); if (!svg) return;
+    const q = c => $(c, svg), msg = q('.rc-say'); let v = 45, raf = 0;
+    const x = km => 30 + km * 2.5;
+    const place = h => { q('.rc-me').setAttribute('transform', `translate(${x(h <= 1 ? 60 * h : Math.min(120, 60 + 30 * (h - 1)))} 0)`); q('.rc-ghost').setAttribute('transform', `translate(${x(Math.min(120, v * h))} 0)`); };
+    const set = d => { cancelAnimationFrame(raf); v = Math.max(20, Math.min(90, v + d)); q('.rc-val').textContent = `${v} km/h`; msg.textContent = 'اختار السرعة واضغط انطلق'; place(0); };
+    const end = () => { msg.textContent = v === 40 ? '✓ وصلتو فنفس الوقت!' : v > 40 ? `${v}: سبقتي… ماشي هي المتوسطة` : `${v}: تعطلتي… ماشي هي المتوسطة`; };
+    const go = () => {
+      cancelAnimationFrame(raf); msg.textContent = '…';
+      const H = Math.max(3, 120 / v);
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { place(H); return end(); }
+      let t0;
+      const step = now => { if (!svg.isConnected) return; t0 = t0 || now; const h = Math.min(H, (now - t0) / 1000); place(h); if (h < H) raf = requestAnimationFrame(step); else end(); };
+      raf = requestAnimationFrame(step);
+    };
+    [['.rc-minus', () => set(-5)], ['.rc-plus', () => set(5)], ['.rc-go', go]].forEach(([c, f]) => { const b = q(c); b.onclick = f; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; });
+  };
+  const hookPlay = root => { raceHook(root); dragHook(root); const b = $('.hplay', root); if (b) b.onclick = () => { const s = $('.hook audio', root); s.currentTime = 0; s.play().catch(() => toast('Audio indisponible')); }; };
 
   /* une estimation : choisir, puis lire pourquoi ; on peut corriger */
   const estimate = (n, o) => el => {

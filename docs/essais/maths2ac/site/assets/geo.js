@@ -102,6 +102,21 @@ const GEOG = (Z => {
         [[24 * k, 'Il n’y a qu’un triangle image, pas deux.', 'مثلث واحد فقط.'], [6 * k * k, 'C’est l’aire. On demande le périmètre.', 'هذه المساحة.']], ['Mêmes côtés, même périmètre.', 'نفس الأضلاع ونفس المحيط.']); },
   ];
 
+  const prop = [
+    r => { const x = int(r, 2, 15);
+      return ex('L’échelle', 'Carte à l’échelle 1/200 000. Deux villes y sont séparées de ' + x + ' cm. Distance réelle en km ?', 'ما المسافة الحقيقية بالكيلومتر؟', `${x} cm sur la carte`, 2 * x,
+        [[20 * x, '200 000 cm font 2 km, pas 20 km.', '200000 سنتيمتر = 2 كيلومتر.'], [x / 2, 'La distance réelle est plus grande : on multiplie.', 'نضرب ولا نقسم.']], ['1 cm ↔ 2 km.', '1 سم يمثل 2 كم.']); },
+    r => { const x = int(r, 3, 16);
+      return ex('Le plan', 'Sur un plan au 1/50, un mur mesure ' + x + ' cm. Longueur réelle en mètres ?', 'ما الطول الحقيقي بالمتر؟', `${x} cm sur le plan`, x / 2,
+        [[50 * x, 'C’est la longueur en centimètres. Il faut des mètres.', 'هذا بالسنتيمتر.'], [5 * x, '50 cm font 0,5 m.', '50 سم = 0,5 م.']], ['1 cm ↔ 50 cm.', '1 سم يمثل 50 سم.']); },
+    r => { const v = 5 * int(r, 8, 22), t = int(r, 2, 4);
+      return ex('La vitesse', 'Un car parcourt ' + v * t + ' km en ' + t + ' h. Vitesse moyenne en km/h ?', 'ما السرعة المتوسطة؟', `d = ${v * t} km ; t = ${t} h`, v,
+        [[v * t * t, 'On divise la distance par la durée.', 'نقسم المسافة على المدة.'], [v * t, 'C’est la distance, pas la vitesse.', 'هذه المسافة.']], ['v = d ÷ t.', 'v = d ÷ t.']); },
+    r => { const k = 3 * int(r, 1, 4);
+      return ex('La durée', 'À 90 km/h de moyenne, combien de minutes pour ' + 15 * k + ' km ?', 'كم دقيقة؟', `v = 90 km/h ; d = ${15 * k} km`, 10 * k,
+        [[k / 6, 'C’est en heures : convertis en minutes.', 'هذا بالساعة.'], [15 * k, 'Ce serait vrai à 60 km par heure.', 'هذا عند 60 كم في الساعة.']], ['t = d ÷ v, puis × 60.', 't = d ÷ v ثم نضرب في 60.']); },
+  ];
+
   /* axes du labo : un point et une direction */
   const AXES = { v: { d: [0, 1], f: p => [-p[0], p[1]] }, h: { d: [1, 0], f: p => [p[0], -p[1]] }, o: { d: [1, 1], f: p => [p[1], p[0]] } };
   /* pourquoi p n'est pas le symétrique de a ? '' si c'est juste */
@@ -137,7 +152,7 @@ const GEOG = (Z => {
   // angle AMB (degrés) pour AB = 10, M à la distance r du milieu O, tourné de t degrés
   const angle = (r, t) => { const x = r * Math.cos(t * Math.PI / 180), y = r * Math.sin(t * Math.PI / 180), u = [-5 - x, -y], v = [5 - x, -y];
     return Math.acos((u[0] * v[0] + u[1] * v[1]) / (len2(u) * len2(v))) * 180 / Math.PI; };
-  return { angle, center, G: { sym, mid, drt, cer, cos, tra }, AXES, diagnose, num };
+  return { angle, center, G: { sym, mid, drt, cer, cos, tra, prop }, AXES, diagnose, num };
 })(typeof QG !== 'undefined' ? QG : require('./q.js'));
 if (typeof module !== 'undefined') module.exports = GEOG;
 
@@ -303,6 +318,27 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
     $$('input', box).forEach(i => i.oninput = () => draw(true)); draw(false);
   };
 
+  /* ---- labo : distance, durée, vitesse ---- */
+  const route = el => {
+    const box = head(el, 'La route en points', 'الطريق بالنقط');
+    const ms = [['Obtiens une vitesse de 80 km/h.', 'احصل على سرعة 80 كيلومتر في الساعة.'], ['Obtiens 80 km/h avec trois durées différentes.', 'احصل على 80 بثلاث مدد مختلفة.'], ['Obtiens une vitesse plus petite que 40 km/h.', 'احصل على سرعة أقل من 40.']];
+    const got = new Set(), pts = new Map();
+    box.innerHTML = `${bi('Choisis la durée et la distance. Chaque vitesse de 80 km/h laisse un point.', 'اختر المدة والمسافة. كل سرعة تساوي 80 تترك نقطة.')}<div id="fig"></div><label class="sl wide">durée <input type="range" id="t" min="0.5" max="4" step="0.5" value="2"><b id="vt"></b></label><label class="sl wide">distance <input type="range" id="d" min="20" max="320" step="20" value="100"><b id="vd"></b></label><div class="eq" id="e" aria-live="polite"></div><ul class="missions">${ms.map((m, i) => `<li data-m="${i}">${tx(m[0])}<p class="ar">${tx(m[1])}</p></li>`).join('')}</ul>`;
+    const tick = i => { if (got.has(i)) return; got.add(i); $(`[data-m="${i}"]`, box).classList.add('ok'); toast('Mission réussie'); if (got.size === 3) finish(1); };
+    const draw = touched => {
+      const t = +$('#t', box).value, d = +$('#d', box).value, v = d / t, X = a => 45 + a * 72, Y = a => 200 - a * 0.55;
+      if (touched && v === 80) pts.set(t, d);
+      $('#vt', box).textContent = num(t) + ' h'; $('#vd', box).textContent = d + ' km';
+      $('#fig', box).innerHTML = `<svg class="geo" viewBox="0 0 360 225" role="img" aria-label="Distance en fonction de la durée"><path class="g" d="${[1, 2, 3, 4].map(a => `M${X(a)} 200V20`).join('')}${[80, 160, 240, 320].map(a => `M45 ${Y(a)}H335`).join('')}"/><path class="s" d="M45 15V200H340"/>${got.has(1) ? `<path class="base" d="M45 200L${X(4)} ${Y(320)}"/>` : ''}<path class="dash" d="M45 200L${X(t)} ${Y(d)}"/>${[...pts].map(p => `<circle class="img" cx="${X(p[0])}" cy="${Y(p[1])}" r="5"/>`).join('')}<circle class="orig" cx="${X(t)}" cy="${Y(d)}" r="7"/>${[1, 2, 3, 4].map(a => `<text x="${X(a)}" y="217">${a} h</text>`).join('')}${[160, 320].map(a => `<text x="24" y="${Y(a) + 4}">${a}</text>`).join('')}</svg>`;
+      $('#e', box).innerHTML = `<p>v = ${d} ÷ ${num(t)} ≈ <b>${num(v)}</b> km/h</p>`;
+      if (!touched) return;
+      if (v === 80) tick(0);
+      if (pts.size >= 3 && !got.has(1)) { tick(1); draw(false); }
+      if (v < 40) tick(2);
+    };
+    $$('input', box).forEach(i => i.oninput = () => draw(true)); draw(false);
+  };
+
   const q4 = pic('Une énigme', `<circle cx="160" cy="55" r="46" fill="var(--x2)"/><text x="160" y="72" class="w">?</text>${spark(70, 30)}${spark(252, 76)}`);
   const lab = pic('Des instruments de géométrie', '<path d="M70 92V18l96 74Z" fill="var(--x1)"/><path d="M92 76V60l22 16Z" fill="var(--card)"/><rect x="186" y="70" width="90" height="22" rx="3" fill="var(--u)"/><path d="M196 70v8M210 70v12M224 70v8M238 70v12M252 70v8M266 70v12" stroke="var(--ink)" stroke-width="2"/>');
   const loupe = pic('Une loupe sur un raisonnement', '<rect class="c" x="50" y="14" width="190" height="82" rx="8"/><path class="l" d="M68 36h120M68 76h96"/><path d="M68 56h130" stroke="var(--bad)" stroke-width="7" stroke-linecap="round"/><circle cx="212" cy="54" r="30" fill="none" stroke="var(--acc)" stroke-width="7"/><path d="M234 76l30 26" stroke="var(--acc)" stroke-width="11" stroke-linecap="round"/><text x="212" y="65">≠</text>');
@@ -338,6 +374,11 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
       const arrows = [0, 1, 4, 5].map(i => { const [x, y] = P[i]; return `<path d="M${x} ${y}L${x + D[0]} ${y + D[1]}"/><circle cx="${x + D[0]}" cy="${y + D[1]}" r="4"/>`; }).join('');
       return scene('Fais glisser le canapé jusqu’à son dessin, sans le tourner', `<path class="way" d="${path(...D)}"/><g class="rv arrows">${arrows}</g><g class="drag" tabindex="0" role="button" aria-label="Canapé à déplacer (flèches du clavier)"><path d="${path(0, 0)}" fill="var(--x2)" stroke="var(--ink)" stroke-width="3"/></g><text class="say" x="180" y="174">اسحب الكنبة بصبعك</text>`).replace('class="scene"', `class="scene dragme" data-goal="${D.join(' ')}"`).replace('role="img"', 'role="group"');
     })() },
+    prop: { voix: 'voix/sorea.mp3?v=1', say: 'مشيتي ب60 ورجعتي ب30… المتوسطة واش 45؟ جرب!', fig: (() => {
+      const car = (c, y, fill) => `<g class="${c}" transform="translate(30 0)"><path d="M-16 ${y}h32v-9h-7l-5-8h-12l-4 8h-4z" fill="${fill}"/><circle cx="-9" cy="${y + 1}" r="4" fill="var(--ink)"/><circle cx="9" cy="${y + 1}" r="4" fill="var(--ink)"/></g>`;
+      const btn = (c, x, w, label, name) => `<g class="rc-btn ${c}" tabindex="0" role="button" aria-label="${name}"><rect x="${x}" y="108" width="${w}" height="36" rx="8"/><text x="${x + w / 2}" y="132">${label}</text></g>`;
+      return scene('Course : ta vitesse constante contre aller à 60 puis retour à 30 km/h', `<path d="M30 42H330M30 88H330" stroke="var(--line)" stroke-width="3"/><path class="way" d="M180 14V92"/><text x="105" y="16">60 km/h</text><text x="255" y="16">30 km/h</text>${car('rc-me', 40, 'var(--u)')}${car('rc-ghost', 86, 'var(--x2)')}${btn('rc-minus', 30, 44, '−', 'ralentir')}<text class="rc-val" x="126" y="132">45 km/h</text>${btn('rc-plus', 178, 44, '+', 'accélérer')}${btn('rc-go', 236, 94, 'انطلق ▶', 'lancer la course')}<text class="rc-say" x="180" y="170">اختار السرعة واضغط انطلق</text><g class="rv"><text x="180" y="68">120 km ÷ 3 h</text></g>`).replace('class="scene"', 'class="scene raceme"').replace('role="img"', 'role="group"');
+    })() },
   };
 
   const covers = {
@@ -347,6 +388,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
     cer: pic('Un triangle rectangle dans un demi-cercle', '<path d="M95 84A65 65 0 0 1 225 84" fill="none" stroke="var(--x2)" stroke-width="5"/><path d="M95 84L128 28L225 84Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><circle cx="128" cy="28" r="7" fill="var(--u)"/>'),
     cos: pic('Une échelle contre un mur', '<path d="M60 92H260M225 92V6" stroke="var(--ink)" stroke-width="5" fill="none"/><path d="M180 92L225 14" stroke="var(--u)" stroke-width="9"/><path d="M180 92H225" stroke="var(--x2)" stroke-width="7"/>'),
     tra: pic('Une figure glisse sans tourner', '<path d="M70 50h30v18h30v18H70Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><path d="M180 14h30v18h30v18h-60Z" fill="var(--x2)"/><path d="M100 50L210 14M130 86L240 50" stroke="var(--u)" stroke-width="5" fill="none"/>'),
+    prop: pic('Un compteur de vitesse', '<path d="M90 90a70 70 0 0 1 140 0" fill="none" stroke="var(--x2)" stroke-width="10"/><path d="M160 90L120 42" stroke="var(--u)" stroke-width="8"/><circle cx="160" cy="90" r="9" fill="var(--ink)"/>'),
   };
   const lesson = (id, title, labName, gens, views) => ({
     hook: HOOK[id], title, views: [...views, K.train(4, gens, NOTE)], art: [q4, lab, loupe, vrai, cible], cover: covers[id],
@@ -424,6 +466,24 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
         ['Une translation conserve les angles.', true, 'La forme ne change pas.', 'الشكل لا يتغير.'],
         ['La translation qui transforme A en B transforme aussi B en A.', false, 'Elle va toujours dans le même sens : B va plus loin.', 'تسير دائما في نفس المنحى.'],
         ['L’image d’un segment est un segment de même longueur.', true, 'Les longueurs sont conservées.', 'المسافات محفوظة.'],
+      ]),
+    ]),
+    prop: lesson('prop', ['Proportionnalité : échelles et vitesse', 'التناسبية: السلم والسرعة', 'Une course, un piège, et la vraie moyenne.', 'سباق وفخ والمتوسطة الحقيقية.'],
+      ['La route en points', 'الطريق بالنقط', 'Distance, durée, vitesse'], G.prop, [
+      K.estimate(0, { hook: HOOK.prop, t: 'La course', ta: 'السباق', q: 'Aller : 60 km à 60 km/h. Retour : les mêmes 60 km à 30 km/h. À quelle vitesse roule-t-on le plus longtemps ?', qa: 'الذهاب 60 كيلومترا بسرعة 60، والإياب نفس المسافة بسرعة 30. بأي سرعة نسير مدة أطول؟',
+        opts: [['À 60 km/h', 'بسرعة 60', 'À 60 km/h, les 60 km ne prennent qu’une heure.', 'الذهاب ساعة واحدة فقط.'], ['À 30 km/h', 'بسرعة 30', 'Le retour dure 2 h contre 1 h à l’aller : la moyenne est tirée vers 30. 120 km ÷ 3 h = 40 km/h.', 'الإياب ساعتان والذهاب ساعة، إذن المتوسطة 40.'], ['Autant à l’une qu’à l’autre', 'المدة نفسها', 'Les distances sont égales, pas les durées.', 'المسافتان متساويتان لا المدتان.']], good: 1 }),
+      route,
+      K.detective(2, [
+        { l: ['Échelle 1/1 000', '5 cm sur le plan', 'donc 5 000 m en réalité'], bad: 2, f: '5 × 1 000 = 5 000 cm, soit 50 m.', a: '5000 سم = 50 م.' },
+        { l: ['d = 90 km et t = 1 h 30 min', 'donc t = 1,3 h', 'v = 90 ÷ 1,3'], bad: 1, f: '30 min, c’est la moitié d’une heure : t = 1,5 h.', a: 't = 1,5 h.' },
+        { l: ['Aller à 60 km/h, retour à 30 km/h', 'donc la vitesse moyenne est (60 + 30) ÷ 2'], bad: 1, f: 'La vitesse moyenne est la distance totale ÷ la durée totale.', a: 'المسافة الكلية على المدة الكلية.' },
+      ]),
+      K.vf(3, [
+        ['À vitesse constante, la distance est proportionnelle à la durée.', true, 'Le coefficient est la vitesse.', 'المعامل هو السرعة.'],
+        ['1 h 15 min = 1,15 h.', false, '15 min = 0,25 h, donc 1,25 h.', '1,25 ساعة.'],
+        ['À l’échelle 1/100, 1 cm représente 1 m.', true, '100 cm = 1 m.', '100 سم = 1 م.'],
+        ['À vitesse constante, doubler la durée double la distance.', true, 'C’est la proportionnalité.', 'هذه هي التناسبية.'],
+        ['L’échelle 1/50 agrandit l’objet sur le plan.', false, 'Le plan est 50 fois plus petit que le réel.', 'التصميم أصغر 50 مرة.'],
       ]),
     ]),
     sym: lesson('sym', ['La symétrie axiale', 'التماثل المحوري', 'Ton image dans un miroir n’est pas où tu la crois.', 'صورتك في المرآة ليست حيث تظن.'],

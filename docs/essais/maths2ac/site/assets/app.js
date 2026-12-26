@@ -52,7 +52,7 @@ const COURS = [
   ['equations', 'Équations du premier degré', 'المعادلات من الدرجة الأولى', 'eq'],
   ['translation', 'Vecteurs et translations', 'المتجهات والإزاحات', 'tra'],
   ['ordre', 'Ordre et opérations', 'الترتيب والعمليات'],
-  ['proportionnalite', 'Proportionnalité : échelles et vitesse', 'التناسبية: السلم والسرعة'],
+  ['proportionnalite', 'Proportionnalité : échelles et vitesse', 'التناسبية: السلم والسرعة', 'prop'],
   ['statistique', 'Statistique', 'الإحصاء'],
   ['pyramides-cones', 'Pyramides et cônes', 'الهرم ومخروط الدوران'],
 ];
