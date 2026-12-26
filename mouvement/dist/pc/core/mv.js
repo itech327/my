@@ -595,7 +595,7 @@
   // leçons 2AC : le labo du site 2AC (pc2ac, svt2ac), séance 2 de la leçon correspondante
   var LABS = {
     svt: { site: 'svt2ac', m: { '2ac-tectonique': 'tectonique', '2ac-seismes': 'seismes', '2ac-volcans': 'volcans', '2ac-roches-magmatiques': 'roches', '2ac-deformations': 'deformations', '2ac-chaines-montagnes': 'montagnes', '2ac-reproduction-animaux': 'animaux', '2ac-reproduction-plantes': 'plantes', '2ac-reproduction-homme': 'homme', '2ac-heredite': 'heredite' } },
-    maths: { site: 'maths2ac', m: { '2ac-calcul-litteral': '#/cl', '2ac-equations': '#/eq', '2ac-puissances': '#/pw', '2ac-pythagore': '#/py' } },
+    maths: { site: 'maths2ac', m: { '2ac-rationnels': '#/rat', '2ac-addition-rationnels': '#/add', '2ac-symetrie': '#/sym', '2ac-multiplication-rationnels': '#/mult', '2ac-droite-milieux': '#/mid', '2ac-quatre-operations': '#/qop', '2ac-droites-remarquables': '#/drt', '2ac-puissances': '#/pw', '2ac-calcul-litteral': '#/cl', '2ac-triangle-rectangle-cercle': '#/cer', '2ac-pythagore': '#/py', '2ac-cosinus': '#/cos', '2ac-equations': '#/eq', '2ac-translation': '#/tra', '2ac-ordre': '#/ord', '2ac-proportionnalite': '#/prop', '2ac-statistique': '#/stat', '2ac-pyramides-cones': '#/cone' } },
     pc: { site: 'pc2ac', m: { '2ac-air': 'air', '2ac-molecules': 'molecules', '2ac-combustions': 'combustions', '2ac-lois-reaction': 'lois', '2ac-matieres': 'matieres', '2ac-pollution-air': 'pollution', '2ac-lumiere': 'sources', '2ac-couleurs': 'couleurs', '2ac-propagation': 'propagation', '2ac-lentilles': 'lentilles', '2ac-loupe-oeil': 'lentilles', '2ac-courant-alternatif': 'alternatif', '2ac-installation-domestique': 'installation' } }
   };
   function labCard(id, box) {
