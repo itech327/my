@@ -188,11 +188,11 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
     <rect class="case" x="36" y="34" width="276" height="54" rx="6"/>
     ${[0, 1, 2, 3].map(i => `<rect class="${i < 3 ? 'left' : 'empty'}" x="${44 + i * 66}" y="42" width="63" height="38" rx="4"/>`).join('')}
     <g class="h1"><text x="44" y="112" class="lbl">Amine mange 2/5 de ce reste</text>
-    ${[0, 1, 2, 3, 4].map(i => `<rect class="${i < 2 ? 'used' : 'empty'}" x="${44 + i * 53}" y="120" width="50" height="24" rx="4"/>`).join('')}</g>
+    ${[0, 1, 2, 3, 4].map(i => `<rect class="${i < 2 ? 'used' : 'empty'}" x="${44 + i * 39}" y="120" width="37" height="24" rx="4"/>`).join('')}</g>
     <text x="180" y="167" class="q c h2">de la tablette entière : ?</text></svg>`;
   const mult = {
     scene: choco, voix: 'voix/choco.mp3?v=1',
-    story: ['Il reste les [[{3/4}]] d’une tablette de chocolat. Amine mange les [[{2/5}]] de ce reste. Quelle fraction de la tablette entière a-t-il mangée ?',
+    story: ['Il reste les [[{3/4}]] d’une tablette de chocolat. Amine mange les [[{2/5}]] de ce reste. Quelle fraction de la tablette entière a-t-il mangée\u00a0?',
       'بقيت [[{3/4}]] من لوحة شوكولاتة. أكل أمين [[{2/5}]] من هذا الباقي. ما الكسر الذي أكله من اللوحة كاملة؟'],
     goals: [['multiplier deux nombres rationnels', 'ضرب عددين جذريين'], ['diviser en multipliant par l’inverse', 'القسمة بالضرب في المقلوب'], ['prévoir si le résultat grandit ou rapetisse', 'توقع هل تكبر النتيجة أم تصغر']],
     order: ['A', 0, 1, 'R', 'G', 2, 3, 4, 'B'],
@@ -210,6 +210,7 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       cards: [
         ['Multiplier', 'الضرب', 'On multiplie les numérateurs entre eux et les dénominateurs entre eux. Pas besoin du même dénominateur.', 'نضرب البسط في البسط والمقام في المقام، دون توحيد المقام.', '{2/3} × {5/7} = {10/21}'],
         ['Le signe', 'الإشارة', 'Mêmes signes : résultat positif. Signes contraires : résultat négatif.', 'نفس الإشارة: النتيجة موجبة. إشارتان مختلفتان: سالبة.', '(−{1/2}) × {3/5} = −{3/10}'],
+        ['L’inverse', 'المقلوب', 'L’inverse de [[{c/d}]] est [[{d/c}]] : leur produit vaut 1. Il garde le même signe. Zéro n’a pas d’inverse.', 'مقلوب [[{c/d}]] هو [[{d/c}]] وجداؤهما [[1]]. للمقلوب نفس الإشارة، والصفر ليس له مقلوب.', '(−{2/7}) × (−{7/2}) = 1'],
         ['Diviser', 'القسمة', 'Diviser par [[{c/d}]], c’est multiplier par son inverse [[{d/c}]]. On ne divise jamais par zéro.', 'القسمة على [[{c/d}]] هي الضرب في مقلوبه [[{d/c}]]. ولا نقسم أبداً على الصفر.', '{3/4} ÷ {1/8} = {3/4} × 8 = 6'],
         ['Plus grand ou plus petit ?', 'أكبر أم أصغر؟', 'Pour un nombre positif : le multiplier par un nombre entre 0 et 1 le réduit, le diviser par ce nombre l’agrandit.', 'بالنسبة لعدد موجب: ضربه في عدد بين [[0]] و[[1]] يصغّره، وقسمته عليه تكبّره.', ''],
       ],

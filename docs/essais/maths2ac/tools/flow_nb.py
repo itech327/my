@@ -25,6 +25,7 @@ with sync_playwright() as p:
         go('#/' + L); shot(L + '-0'); assert g.locator('.path li a, .road li a').count() == (9 if L in ('rat', 'add', 'mult') else 5)
         go(f'#/{L}/1'); g.click(f'[data-o="{(gi + 1) % 3}"]'); shot(L + '-1a'); assert not nxt(); g.click(f'[data-o="{gi}"]'); shot(L + '-1b'); assert nxt()
         go(f'#/{L}/2'); shot(L + '-2a')
+        for w in g.eval_on_selector_all('input[type=range]', 'a => a.map(x => x.getBoundingClientRect().width)'): assert w >= 100, f'{L} curseur {w}px'
         if L == 'rat':
             for a in (-8, 8):
                 for k in (0, 3, 4, 7): setv('a', a); setv('b', k); check(f'rat ext {a} {k}')
