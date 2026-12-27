@@ -740,3 +740,4 @@
 - **2026-12-27 13:45، 2AC (…QupsN6i1MgH3H3WSRkC)، «انشر» — منشور:** الدرس النموذجي (rat) على maths2ac.taalim.men: `maths2ac-site` `fc84b2ef` (الرجوع `02d7fee9`). CSP بلا أخطاء، والتحقق الحي ناجح. الباقي: تجربة التلميذ قبل أي تعميم.
 - **2026-12-27 14:49، 2AC (…QupsN6i1MgH3H3WSRkC) — حجز:** `docs/essais/maths2ac/site/{index.html,assets/*.js,assets/app.css}` وأدوات flow: إعادة تصميم «المحقق» في الدروس الـ18. لا نشر بلا «انشر».
 - **2026-12-27 14:57، 2AC (…QupsN6i1MgH3H3WSRkC) — المحقق الجديد، غير منشور:** `af66e14e` (محرك `assets/det.js` للدروس الـ18: التمرين، «للتحقق»، حكم سطراً سطراً). الاختبارات وCSP ناجحة. ينتظر «انشر».
+- **2026-12-27 15:05، دروس Pro (`…VAxHQ`) — حجز:** `pro-site`: `jeu/chapitres/maths-1ac-souk.js` و`lecons/maths-1ac-relatifs.html` (ومصدره في docs). محلي، لا نشر قبل إذن المالك.
