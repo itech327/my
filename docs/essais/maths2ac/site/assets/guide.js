@@ -14,7 +14,7 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       }
       const [f, a, opts, ok, rf, ra, back] = items[k];
       el.innerHTML = `<h2>${title}</h2><p class="ar">${titleAr}</p>${k ? '' : bi(...intro)}<p class="count">Question ${k + 1} sur ${items.length}</p>
-        <div class="q">${bi(f, a)}</div><div class="opts row3">${opts.map((o, i) => `<button type="button" data-o="${i}">${tx(o)}</button>`).join('')}</div><div id="fb" aria-live="polite"></div>`;
+        <div class="q">${bi(f, a)}</div><div class="opts row3">${opts.map((o, i) => `<button type="button" data-o="${i}">${Array.isArray(o) ? `${tx(o[0])}<span class="ar">${tx(o[1])}</span>` : tx(o)}</button>`).join('')}</div><div id="fb" aria-live="polite"></div>`;
       $$('[data-o]', el).forEach(b => b.onclick = () => {
         const right = +b.dataset.o === ok;
         if (right) good++; else if (back) missed.push(back);
@@ -83,16 +83,16 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
     story: ['À Ifrane, à 20 h, il fait [[3 °C]]. À 22 h, il fait [[−4 °C]]. De combien la température change-t-elle chaque heure ?',
       'في إفران، على الساعة [[20]] الحرارة [[3 °C]]، وعلى الساعة [[22]] صارت [[−4 °C]]. بكم تتغير في كل ساعة؟'],
     goals: [['reconnaître un nombre rationnel', 'التعرف على عدد جذري'], ['trouver son signe sans te tromper', 'تحديد إشارته دون خطأ'], ['le placer sur une droite graduée', 'تمثيله على مستقيم مدرج']],
-    order: ['A', 0, 1, 'R', 2, 3, 4, 'B'],
-    path: { A: 'rappel', 0: 1, 1: 2, R: 'retenir', 2: 3, 3: 4, 4: 5, B: 'bilan' },
-    names: { A: ['Je me rappelle', 'أتذكر'], 0: ['L’énigme des trois écritures', 'لغز الكتابات الثلاث'], 1: ['Je fais bouger le quotient', 'أحرك الخارج'], R: ['Je retiens', 'الخلاصة'],
+    order: ['A', 0, 1, 'R', 'G', 2, 3, 4, 'B'],
+    path: { A: 'rappel', 0: 1, 1: 2, R: 'retenir', G: 'ensemble', 2: 3, 3: 4, 4: 5, B: 'bilan' },
+    names: { A: ['Je me rappelle', 'أتذكر'], 0: ['L’énigme des trois écritures', 'لغز الكتابات الثلاث'], 1: ['Je fais bouger le quotient', 'أحرك الخارج'], R: ['Je retiens', 'الخلاصة'], G: ['On le fait ensemble', 'نحله معاً'],
       2: ['Je cherche l’erreur', 'أبحث عن الخطأ'], 3: ['Vrai ou faux ?', 'صحيح أم خطأ؟'], 4: ['Je m’entraîne', 'أتمرن'], B: ['Je vérifie que je sais', 'أتحقق من تعلمي'] },
-    phases: [['Je découvre', 'أكتشف', ['A', 0, 1]], ['Je retiens', 'أحفظ', ['R']], ['Je deviens fort', 'أتقوى', [2, 3, 4, 'B']]],
+    phases: [['Je découvre', 'أكتشف', ['A', 0, 1]], ['Je retiens', 'أحفظ', ['R', 'G']], ['Je deviens fort', 'أتقوى', [2, 3, 4, 'B']]],
   };
   rat.views = {
     A: quiz('A', 'Je me rappelle', 'أتذكر', ['Trois choses que tu connais déjà. Une erreur ici n’est pas grave : on te la rappelle.', 'ثلاثة أشياء تعرفها من قبل. الخطأ هنا عادي، وسنذكرك بها.'], [
       ['Que vaut [[3 ÷ 4]] ?', 'كم يساوي [[3 ÷ 4]]؟', ['1,33', '0,75', '34'], 1, 'On partage 3 en 4 parts égales : chaque part vaut [[{3/4} = 0,75]].', 'نقسم [[3]] إلى [[4]] حصص متساوية، وكل حصة هي [[0,75]].'],
-      ['Sur la droite graduée, où est [[−2]] ?', 'أين يوجد [[−2]] على المستقيم المدرج؟', ['à gauche de −1', 'à droite de −1', 'à droite de 0'], 0, 'Plus un nombre est petit, plus il est à gauche : [[−2 < −1 < 0]].', 'كلما كان العدد أصغر كان موضعه أكثر إلى اليسار.'],
+      ['Sur la droite graduée, où est [[−2]] ?', 'أين يوجد [[−2]] على المستقيم المدرج؟', [['à gauche de −1', 'على يسار [[−1]]'], ['à droite de −1', 'على يمين [[−1]]'], ['à droite de 0', 'على يمين [[0]]']], 0, 'Plus un nombre est petit, plus il est à gauche : [[−2 < −1 < 0]].', 'كلما كان العدد أصغر كان موضعه أكثر إلى اليسار.'],
       ['Que vaut [[(−2) × (−5)]] ?', 'كم يساوي [[(−2) × (−5)]]؟', ['−10', '−7', '10'], 2, 'Deux facteurs de même signe : le produit est positif.', 'جداء عددين لهما نفس الإشارة موجب.'],
     ], (g, n) => `<p class="big">${g} / ${n}</p>${bi('Tu es prêt. Une énigme t’attend.', 'أنت جاهز. في انتظارك لغز.')}`),
     R: fiche('R', {
@@ -112,10 +112,15 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       },
       close: ['Retour à Ifrane : la température change de [[−7 ÷ 2 = −3,5 °C]] chaque heure. Elle baisse de 3,5 degrés.', 'نعود إلى إفران: تتغير الحرارة بمقدار [[−3,5 °C]] كل ساعة، أي تنخفض ب [[3,5]] درجات.'],
     }),
+    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['On écrit [[(−20) ÷ (−8)]] le plus simplement possible, une étape à la fois.', 'نكتب [[(−20) ÷ (−8)]] في أبسط شكل، خطوة بخطوة.'], [
+      ['Étape 1 : quel est le signe de [[(−20) ÷ (−8)]] ?', 'الخطوة [[1]]: ما إشارة الخارج؟', [['négatif', 'سالب'], ['positif', 'موجب']], 1, 'Les deux nombres ont le même signe : positif.', 'للعددين نفس الإشارة: الخارج موجب.'],
+      ['Étape 2 : quelle fraction écrit-on avec les distances à zéro ?', 'الخطوة [[2]]: أي كسر نكتب بالمسافتين إلى الصفر؟', ['[[{8/20}]]', '[[{20/8}]]'], 1, 'Le premier nombre va en haut : [[{20/8}]].', 'العدد الأول يكتب في البسط.'],
+      ['Étape 3 : on divise le haut et le bas de [[{20/8}]] par 4. On obtient :', 'الخطوة [[3]]: نقسم البسط والمقام على [[4]]، فنحصل على:', ['[[{5/2}]]', '[[{4/2}]]', '[[{16/4}]]'], 0, '[[20 ÷ 4 = 5]] et [[8 ÷ 4 = 2]] : le résultat est [[{5/2} = 2,5]].', 'النتيجة هي [[{5/2} = 2,5]].'],
+    ], () => bi('Tu as fait les trois gestes : le signe, la fraction, la simplification. Maintenant, à toi de jouer.', 'أنجزت الخطوات الثلاث: الإشارة ثم الكسر ثم الاختزال. الآن دورك.')),
     B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Trois questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'ثلاثة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
-      ['Quel est le signe de [[{−5/−8}]] ?', 'ما إشارة [[{−5/−8}]]؟', ['négatif', 'positif'], 1, 'Mêmes signes en haut et en bas : positif.', 'نفس الإشارة في البسط والمقام: موجب.', 'R'],
-      ['Lequel est égal à [[−{2/5}]] ?', 'أيها يساوي [[−{2/5}]]؟', ['{−2/−5}', '{5/−2}', '{2/−5}'], 2, 'Un seul signe moins, en bas : [[{2/−5} = −{2/5}]].', 'علامة ناقص واحدة في المقام.', 'R'],
-      ['Où se place [[−{3/2}]] ?', 'أين يقع [[−{3/2}]]؟', ['entre −2 et −1', 'entre 1 et 2', 'entre −3 et −2'], 0, 'On compte 3 moitiés vers la gauche : on arrive à [[−1,5]].', 'نعد ثلاثة أنصاف نحو اليسار فنصل إلى [[−1,5]].', 1],
+      ['Quel est le signe de [[{−5/−8}]] ?', 'ما إشارة [[{−5/−8}]]؟', [['négatif', 'سالب'], ['positif', 'موجب']], 1, 'Mêmes signes en haut et en bas : positif.', 'نفس الإشارة في البسط والمقام: موجب.', 'R'],
+      ['Lequel est égal à [[−{2/5}]] ?', 'أيها يساوي [[−{2/5}]]؟', ['[[{−2/−5}]]', '[[{5/−2}]]', '[[{2/−5}]]'], 2, 'Un seul signe moins, en bas : [[{2/−5} = −{2/5}]].', 'علامة ناقص واحدة في المقام.', 'R'],
+      ['Où se place [[−{3/2}]] ?', 'أين يقع [[−{3/2}]]؟', [['entre −2 et −1', 'بين [[−2]] و [[−1]]'], ['entre 1 et 2', 'بين [[1]] و [[2]]'], ['entre −3 et −2', 'بين [[−3]] و [[−2]]']], 0, 'On compte 3 moitiés vers la gauche : on arrive à [[−1,5]].', 'نعد ثلاثة أنصاف نحو اليسار فنصل إلى [[−1,5]].', 1],
     ], (g, n, missed) => `<p class="big">${g} / ${n}</p>` + (g === n ? bi('Leçon réussie : les trois objectifs sont atteints.', 'نجحت في الدرس: تحققت الأهداف الثلاثة.')
       : bi('Encore un petit effort. Revois ceci, puis recommence.', 'بقي قليل. راجع هذا ثم أعد المحاولة.') + [...new Set(missed)].map(s => `<p><a class="btn" href="#/rat/${rat.path[s]}">${rat.names[s][0]} · <bdi class="ar keep">${rat.names[s][1]}</bdi></a></p>`).join(''))),
   };

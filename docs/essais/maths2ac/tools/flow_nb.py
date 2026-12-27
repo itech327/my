@@ -22,7 +22,7 @@ with sync_playwright() as p:
     go('#/'); shot('home'); assert g.locator('.path.all li').count() == 18
     good = {'rat': 2, 'add': 1, 'mult': 1, 'qop': 1}
     for L, gi in good.items():
-        go('#/' + L); shot(L + '-0'); assert g.locator('.path li a, .road li a').count() == (8 if L == 'rat' else 5)
+        go('#/' + L); shot(L + '-0'); assert g.locator('.path li a, .road li a').count() == (9 if L == 'rat' else 5)
         go(f'#/{L}/1'); g.click(f'[data-o="{(gi + 1) % 3}"]'); shot(L + '-1a'); assert not nxt(); g.click(f'[data-o="{gi}"]'); shot(L + '-1b'); assert nxt()
         go(f'#/{L}/2'); shot(L + '-2a')
         if L == 'rat':

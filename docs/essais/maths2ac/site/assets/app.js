@@ -380,7 +380,7 @@ SESS.push(Qs.sess); VIEWS.push(Qs.view('calc')); ART.push(Qs.art);
 for (const id of ['eq', 'pw']) { LS[id].sess.push(Qs.sess); LS[id].views.push(Qs.view(id)); LS[id].art.push(Qs.art); }
 LS.cl = { title: ['Calcul littéral', 'الحساب الحرفي', 'Une lettre, et tu peux deviner le résultat de quelqu’un d’autre.', 'بحرف واحد يمكنك أن تعرف نتيجة غيرك قبل أن يقولها.'], sess: SESS, views: VIEWS, art: ART, cover: ART[1], hook: window.HOOKS.cl };
 function route() {
-  const m = location.hash.match(/^#\/([a-z]*)\/?(\d*|rappel|retenir|bilan)$/) || [];
+  const m = location.hash.match(/^#\/([a-z]*)\/?(\d*|rappel|retenir|ensemble|bilan)$/) || [];
   const id = m[1] || (m[2] ? 'cl' : ''), k = +m[2] - 1, L = LS[id];   // #/3 = ancien lien du calcul littéral
   if (!L) { home(); window.scrollTo(0, 0); return; }
   pre = preOf(id);
