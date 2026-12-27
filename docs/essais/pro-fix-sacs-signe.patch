@@ -1,0 +1,60 @@
+From 84b33c053eb60ee5c02992297e908ab53bcc9b03 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 15:04:03 +0000
+Subject: [PATCH] =?UTF-8?q?Relatifs=20:=20<=20ou=20=3D=20selon=20le=20cas?=
+ =?UTF-8?q?=20;=20Souk=20:=20deux=20sacs=20dessin=C3=A9s=20pareils?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0124oQuocHTmMBk8VmEAVxHQ
+---
+ jeu/chapitres/maths-1ac-souk.js |  6 +++---
+ lecons/maths-1ac-relatifs.html  | 13 +++++++++++--
+ 2 files changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/jeu/chapitres/maths-1ac-souk.js b/jeu/chapitres/maths-1ac-souk.js
+index d8fce0f1..6e43c75a 100644
+--- a/jeu/chapitres/maths-1ac-souk.js
++++ b/jeu/chapitres/maths-1ac-souk.js
+@@ -18,9 +18,9 @@ window.BAB_CHAPTER = {
+     T=function(x,y,t,c,s,w){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+(c||'#aaa3bf')+'" font-size="'+(s||11)+'"'+(w?' font-weight="700"':'')+' font-family="Figtree">'+t+'</text>'},
+     bag=function(x,w,h,c){return '<path d="M'+x+' '+(130-h)+' h'+w+' l8 '+h+' h-'+(w+16)+' z" fill="'+c+'" fill-opacity=".55" stroke="'+c+'"/>'};
+     return {
+- oranges:'<svg class="illu" '+W+'>'+bag(70,60,70,'#ffcf5c')+bag(190,60,60,'#f27b60')+
+-  [[86,72],[104,66],[120,76],[94,88]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="#ffcf5c"/>'}).join('')+
+-  [[206,82],[224,78],[240,86]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="#f27b60"/>'}).join('')+
++ oranges:'<svg class="illu" '+W+'>'+bag(70,60,65,'#ffcf5c')+bag(190,60,65,'#f27b60')+
++  [[86,77],[104,73],[120,81]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="#ffcf5c"/>'}).join('')+
++  [[206,77],[224,73],[240,81]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="#f27b60"/>'}).join('')+
+   T(100,150,'2,5 kg','#ffcf5c',13,1)+T(220,150,'2,15 kg','#f27b60',13,1)+'<g class="scn-pre a-pulse">'+T(160,30,'le plus lourd ?','#aaa3bf',12,1)+'</g>'+'<g class="scn-rev">'+T(160,30,'2,50 > 2,15 : de 0,35 kg','#ffcf5c',12,1)+'</g>'+'</svg>',
+  pasteque:'<svg class="illu" '+W+'>'+(function(){var o='',cx=100,cy=80,r=56;for(var i=0;i<12;i++){var a0=i*Math.PI/6-Math.PI/2,a1=a0+Math.PI/6;
+    o+='<path d="M'+cx+' '+cy+' L'+(cx+r*Math.cos(a0)).toFixed(1)+' '+(cy+r*Math.sin(a0)).toFixed(1)+' A'+r+' '+r+' 0 0 1 '+(cx+r*Math.cos(a1)).toFixed(1)+' '+(cy+r*Math.sin(a1)).toFixed(1)+' Z" fill="'+(i<9?'#f27b60':'#2f2942')+'" stroke="#6ccdb6" stroke-width="2"/>'}return o})()+
+diff --git a/lecons/maths-1ac-relatifs.html b/lecons/maths-1ac-relatifs.html
+index abc6fe8b..7966c5ca 100644
+--- a/lecons/maths-1ac-relatifs.html
++++ b/lecons/maths-1ac-relatifs.html
+@@ -1105,8 +1105,17 @@ const SPEC = {
+       "type": "text",
+       "x": 165,
+       "y": 138,
+-      "text": "{pp:0}  ≤ {gg:0}",
+-      "size": 12
++      "text": "{pp:0}  < {gg:0}",
++      "size": 12,
++      "show": "pp < gg"
++     },
++     {
++      "type": "text",
++      "x": 165,
++      "y": 138,
++      "text": "{pp:0}  = {gg:0}",
++      "size": 12,
++      "show": "pp == gg"
+      }
+     ]
+    }
+-- 
+2.43.0
+

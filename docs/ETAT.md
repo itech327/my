@@ -741,3 +741,4 @@
 - **2026-12-27 14:49، 2AC (…QupsN6i1MgH3H3WSRkC) — حجز:** `docs/essais/maths2ac/site/{index.html,assets/*.js,assets/app.css}` وأدوات flow: إعادة تصميم «المحقق» في الدروس الـ18. لا نشر بلا «انشر».
 - **2026-12-27 14:57، 2AC (…QupsN6i1MgH3H3WSRkC) — المحقق الجديد، غير منشور:** `af66e14e` (محرك `assets/det.js` للدروس الـ18: التمرين، «للتحقق»، حكم سطراً سطراً). الاختبارات وCSP ناجحة. ينتظر «انشر».
 - **2026-12-27 15:05، دروس Pro (`…VAxHQ`) — حجز:** `pro-site`: `jeu/chapitres/maths-1ac-souk.js` و`lecons/maths-1ac-relatifs.html` (ومصدره في docs). محلي، لا نشر قبل إذن المالك.
+- **2026-12-27 15:10، دروس Pro (`…VAxHQ`): جاهز غير منشور، ينتظر إذن المالك:** كيسا السوق متماثلان، و`<`/`=` بدل `≤` في درس الأعداد النسبية. `docs/essais/pro-fix-sacs-signe.patch` على `pro-site`. فحص متصفح: بلا أخطاء.
