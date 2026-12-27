@@ -1,0 +1,1679 @@
+From de965345ad8e15d052230e89df3abf668673b609 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 16:46:21 +0000
+Subject: [PATCH] =?UTF-8?q?fix(pro):=20m=C3=A9langer=20l'ordre=20des=20r?=
+ =?UTF-8?q?=C3=A9ponses;=20corriger=20la=20mesure=20du=20dioxyg=C3=A8ne=20?=
+ =?UTF-8?q?et=20la=20preuve=20de=20la=20r=C3=A9ciproque?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0124oQuocHTmMBk8VmEAVxHQ
+---
+ jeu/bab.js                                    |   8 +-
+ lecons/maths-1ac-addition-relatifs.html       |   4 +-
+ lecons/maths-1ac-angles.html                  |   4 +-
+ lecons/maths-1ac-cercle.html                  |   4 +-
+ lecons/maths-1ac-developpement.html           |   4 +-
+ lecons/maths-1ac-fractions-egales.html        |   4 +-
+ lecons/maths-1ac-frequence.html               |   4 +-
+ lecons/maths-1ac-mediatrice.html              |   4 +-
+ lecons/maths-1ac-mode.html                    |   4 +-
+ lecons/maths-1ac-multiplication-relatifs.html |   4 +-
+ lecons/maths-1ac-nombres-decimaux.html        |   4 +-
+ lecons/maths-1ac-parallelogramme.html         |   4 +-
+ lecons/maths-1ac-perimetre-aire.html          |   4 +-
+ lecons/maths-1ac-priorites.html               |   4 +-
+ lecons/maths-1ac-proportionnalite.html        |   4 +-
+ lecons/maths-1ac-relatifs.html                |   4 +-
+ lecons/maths-1ac-repere.html                  |   4 +-
+ lecons/maths-1ac-somme-angles.html            |   4 +-
+ lecons/maths-1ac-soustraction-relatifs.html   |   4 +-
+ lecons/maths-2ac-calcul-litteral.html         |   4 +-
+ lecons/maths-2ac-cosinus.html                 |   4 +-
+ lecons/maths-2ac-droites-remarquables.html    |   4 +-
+ lecons/maths-2ac-equations.html               |   4 +-
+ lecons/maths-2ac-proportionnalite.html        |   4 +-
+ lecons/maths-2ac-puissances.html              |   4 +-
+ lecons/maths-2ac-pyramides-cones.html         |   4 +-
+ .../maths-2ac-triangle-rectangle-cercle.html  |   4 +-
+ lecons/maths-3ac-fonction-affine.html         |   4 +-
+ lecons/maths-3ac-fonction-lineaire.html       |   4 +-
+ lecons/maths-3ac-identites-remarquables.html  |   4 +-
+ lecons/maths-3ac-inequations.html             |   4 +-
+ lecons/maths-3ac-moyenne.html                 |   4 +-
+ lecons/maths-3ac-ordre.html                   |   4 +-
+ lecons/maths-3ac-pythagore-reciproque.html    |  14 +-
+ lecons/maths-3ac-pythagore.html               |   4 +-
+ lecons/maths-3ac-racine-carree.html           |   4 +-
+ lecons/maths-3ac-repere.html                  |   4 +-
+ lecons/maths-3ac-systemes.html                |   4 +-
+ lecons/maths-3ac-thales.html                  |   4 +-
+ lecons/pc-1ac-changements-etat.html           |   4 +-
+ lecons/pc-1ac-circuit-simple.html             |   4 +-
+ lecons/pc-1ac-intensite.html                  |   4 +-
+ lecons/pc-1ac-masse-tare.html                 |   4 +-
+ lecons/pc-1ac-masse-volumique.html            |   4 +-
+ lecons/pc-1ac-melanges.html                   |   4 +-
+ lecons/pc-1ac-protection-fusible.html         |   4 +-
+ lecons/pc-1ac-serie-derivation.html           |   4 +-
+ lecons/pc-1ac-volume-immersion.html           |   4 +-
+ lecons/pc-2ac-air-composition.html            | 128 +++++++++++-------
+ lecons/pc-2ac-combustions.html                |   4 +-
+ lecons/pc-2ac-conservation-masse.html         |   4 +-
+ lecons/pc-2ac-couleurs-lumiere.html           |   4 +-
+ lecons/pc-2ac-courant-alternatif.html         |   4 +-
+ lecons/pc-2ac-lentilles.html                  |   4 +-
+ lecons/pc-2ac-loupe-oeil.html                 |   4 +-
+ lecons/pc-2ac-molecules-atomes.html           |   4 +-
+ lecons/pc-2ac-pollution-air.html              |   4 +-
+ lecons/pc-2ac-propagation-lumiere.html        |   4 +-
+ lecons/pc-2ac-refraction.html                 |   4 +-
+ lecons/pc-2ac-tension-efficace.html           |   4 +-
+ lecons/pc-3ac-energie-cinetique.html          |   4 +-
+ lecons/pc-3ac-energie-electrique.html         |   4 +-
+ lecons/pc-3ac-equilibre-deux-forces.html      |   4 +-
+ lecons/pc-3ac-loi-ohm.html                    |   4 +-
+ lecons/pc-3ac-metaux-acides.html              |   4 +-
+ lecons/pc-3ac-metaux-oxydation.html           |   4 +-
+ lecons/pc-3ac-ph.html                         |   4 +-
+ lecons/pc-3ac-poids-masse.html                |   4 +-
+ lecons/pc-3ac-puissance-electrique.html       |   4 +-
+ lecons/pc-3ac-tests-ions.html                 |   4 +-
+ lecons/pc-3ac-vitesse-moyenne.html            |   4 +-
+ lecons/svt-1ac-classification.html            |   4 +-
+ lecons/svt-1ac-relations-alimentaires.html    |   4 +-
+ lecons/svt-1ac-respiration-milieu.html        |   4 +-
+ lecons/svt-2ac-chaines-montagnes.html         |   4 +-
+ lecons/svt-2ac-deformations.html              |   4 +-
+ lecons/svt-2ac-heredite-sexe.html             |   4 +-
+ lecons/svt-2ac-reproduction-animaux.html      |   4 +-
+ lecons/svt-2ac-reproduction-plantes.html      |   4 +-
+ lecons/svt-2ac-seismes.html                   |   4 +-
+ lecons/svt-2ac-tectonique.html                |   4 +-
+ lecons/svt-3ac-alveoles.html                  |   4 +-
+ lecons/svt-3ac-amylase.html                   |   4 +-
+ lecons/svt-3ac-circulation.html               |   4 +-
+ lecons/svt-3ac-digestion.html                 |   4 +-
+ lecons/svt-3ac-echanges-gazeux.html           |   4 +-
+ lecons/svt-3ac-excretion.html                 |   4 +-
+ lecons/svt-3ac-immunite.html                  |   4 +-
+ 88 files changed, 344 insertions(+), 146 deletions(-)
+
+diff --git a/jeu/bab.js b/jeu/bab.js
+index 9a4fab26..1b9146a4 100644
+--- a/jeu/bab.js
++++ b/jeu/bab.js
+@@ -294,11 +294,13 @@ function renderTeacher(){
+ function modal(html){$('#mBody').innerHTML='';if(typeof html==='string')$('#mBody').innerHTML=html;else $('#mBody').appendChild(html);$('#modal').classList.add('show')}
+ function closeModal(){$('#modal').classList.remove('show')}
+ $('#modal').addEventListener('click',function(e){if(e.target.id==='modal')closeModal()});
++/* Ordre d'affichage mélangé : la bonne réponse ne doit pas toujours être la première. */
++function mix(n){var a=[],j,r,t;for(j=0;j<n;j++)a.push(j);for(j=n-1;j>0;j--){r=Math.floor(Math.random()*(j+1));t=a[j];a[j]=a[r];a[r]=t}return a}
+ function askKey(i){
+   var d=DOORS[i],k=d.key,box=h('div');
+   box.innerHTML='<div class="eyebrow">Mot de passe · كلمة السر</div><p style="margin:4px 0 8px;font-weight:700">'+k.q+'</p>';
+   var hint=h('div',{'class':'hint'},'Indice : '+k.h);
+-  k.o.forEach(function(o,j){box.appendChild(h('button',{'class':'opt',on:{click:function(){
++  mix(k.o.length).forEach(function(j){var o=k.o[j];box.appendChild(h('button',{'class':'opt',on:{click:function(){
+     if(j===k.a){this.classList.add('ok');st.pass[i]=1;track('key',i);save();setTimeout(function(){closeModal();openDoor(i)},500)}
+     else{this.classList.remove('no');void this.offsetWidth;this.classList.add('no');hint.classList.add('show');track('miss',i)}
+   }}},o))});
+@@ -354,7 +356,7 @@ function renderStep(n){
+     });
+   }else if(f.t==='qcm'){
+     c.appendChild(h('p',{style:'margin:6px 0;font-weight:700'},f.q));
+-    f.o.forEach(function(o,j){c.appendChild(h('button',{'class':'opt',on:{click:function(){
++    mix(f.o.length).forEach(function(j){var o=f.o[j];c.appendChild(h('button',{'class':'opt',on:{click:function(){
+       if(gain.classList.contains('show'))return;
+       if(j===f.a){this.classList.add('ok');win()}else{this.classList.remove('no');void this.offsetWidth;this.classList.add('no');miss(f.h)}
+     }}},o))});
+@@ -396,7 +398,7 @@ function betLabel(o){return '<span style="display:block">'+o[0]+'</span><span di
+ function betBox(c,i,d){if(!d.bet)return;st.bet=st.bet||{};
+   var w=h('div',{'class':'bet'});w.innerHTML='<div class="eyebrow">Ton pari · رهانك</div><p>'+d.bet.q+'</p><div class="ar">'+d.bet.qAr+'</div>';
+   var o=h('div',{'class':'opts'}),note=h('small');
+-  d.bet.o.forEach(function(op,k){var bt=h('button',{type:'button','class':st.bet[i]===k?'on':'',on:{click:function(){st.bet[i]=k;save();[].forEach.call(o.children,function(x,j){x.className=j===k?'on':''});note.textContent='Pari noté. La réponse arrive à la fin de la porte. · سُجّل رهانك، والجواب في آخر الباب.'}}},betLabel(op));o.appendChild(bt)});
++  mix(d.bet.o.length).forEach(function(k){var op=d.bet.o[k],bt=h('button',{type:'button','data-k':k,'class':st.bet[i]===k?'on':'',on:{click:function(){st.bet[i]=k;save();[].forEach.call(o.children,function(x){x.className=+x.getAttribute('data-k')===k?'on':''});note.textContent='Pari noté. La réponse arrive à la fin de la porte. · سُجّل رهانك، والجواب في آخر الباب.'}}},betLabel(op));o.appendChild(bt)});
+   if(st.bet[i]!=null)note.textContent='Pari noté. La réponse arrive à la fin de la porte. · سُجّل رهانك، والجواب في آخر الباب.';
+   w.appendChild(o);w.appendChild(note);c.appendChild(w)}
+ function revealScene(i,d){if(!d.bet)return '';var p=st.bet&&st.bet[i]!=null?'<p class="scn-cap" style="color:var(--muted)">Ton pari : '+betLabel(d.bet.o[st.bet[i]])+'</p>':'';
+diff --git a/lecons/maths-1ac-addition-relatifs.html b/lecons/maths-1ac-addition-relatifs.html
+index def0eb3a..5d430294 100644
+--- a/lecons/maths-1ac-addition-relatifs.html
++++ b/lecons/maths-1ac-addition-relatifs.html
+@@ -1423,7 +1423,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-1ac-angles.html b/lecons/maths-1ac-angles.html
+index 33d777f8..c5507860 100644
+--- a/lecons/maths-1ac-angles.html
++++ b/lecons/maths-1ac-angles.html
+@@ -1684,7 +1684,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-1ac-cercle.html b/lecons/maths-1ac-cercle.html
+index 983abe1c..b761f145 100644
+--- a/lecons/maths-1ac-cercle.html
++++ b/lecons/maths-1ac-cercle.html
+@@ -1375,7 +1375,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-1ac-developpement.html b/lecons/maths-1ac-developpement.html
+index dd4d7e92..b17471e1 100644
+--- a/lecons/maths-1ac-developpement.html
++++ b/lecons/maths-1ac-developpement.html
+@@ -1376,7 +1376,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-1ac-fractions-egales.html b/lecons/maths-1ac-fractions-egales.html
+index c470e4fc..31aee9cb 100644
+--- a/lecons/maths-1ac-fractions-egales.html
++++ b/lecons/maths-1ac-fractions-egales.html
+@@ -1751,7 +1751,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-1ac-frequence.html b/lecons/maths-1ac-frequence.html
+index 81e19060..436baf6a 100644
+--- a/lecons/maths-1ac-frequence.html
++++ b/lecons/maths-1ac-frequence.html
+@@ -1374,7 +1374,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-1ac-mediatrice.html b/lecons/maths-1ac-mediatrice.html
+index a7d0f659..7b72d672 100644
+--- a/lecons/maths-1ac-mediatrice.html
++++ b/lecons/maths-1ac-mediatrice.html
+@@ -1455,7 +1455,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-1ac-mode.html b/lecons/maths-1ac-mode.html
+index 863d6c24..042cea78 100644
+--- a/lecons/maths-1ac-mode.html
++++ b/lecons/maths-1ac-mode.html
+@@ -1516,7 +1516,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-1ac-multiplication-relatifs.html b/lecons/maths-1ac-multiplication-relatifs.html
+index 1b5206e4..72bbadc6 100644
+--- a/lecons/maths-1ac-multiplication-relatifs.html
++++ b/lecons/maths-1ac-multiplication-relatifs.html
+@@ -1402,7 +1402,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-1ac-nombres-decimaux.html b/lecons/maths-1ac-nombres-decimaux.html
+index c25e698e..7a65987a 100644
+--- a/lecons/maths-1ac-nombres-decimaux.html
++++ b/lecons/maths-1ac-nombres-decimaux.html
+@@ -1676,7 +1676,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-1ac-parallelogramme.html b/lecons/maths-1ac-parallelogramme.html
+index da3edbb0..d0026354 100644
+--- a/lecons/maths-1ac-parallelogramme.html
++++ b/lecons/maths-1ac-parallelogramme.html
+@@ -1451,7 +1451,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-1ac-perimetre-aire.html b/lecons/maths-1ac-perimetre-aire.html
+index a2600f76..1c15cdd7 100644
+--- a/lecons/maths-1ac-perimetre-aire.html
++++ b/lecons/maths-1ac-perimetre-aire.html
+@@ -1363,7 +1363,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-1ac-priorites.html b/lecons/maths-1ac-priorites.html
+index de3e7cea..8e3a0b89 100644
+--- a/lecons/maths-1ac-priorites.html
++++ b/lecons/maths-1ac-priorites.html
+@@ -1404,7 +1404,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-1ac-proportionnalite.html b/lecons/maths-1ac-proportionnalite.html
+index 13a028fc..f8974d05 100644
+--- a/lecons/maths-1ac-proportionnalite.html
++++ b/lecons/maths-1ac-proportionnalite.html
+@@ -1424,7 +1424,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-1ac-relatifs.html b/lecons/maths-1ac-relatifs.html
+index 7966c5ca..1138a290 100644
+--- a/lecons/maths-1ac-relatifs.html
++++ b/lecons/maths-1ac-relatifs.html
+@@ -1466,7 +1466,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-1ac-repere.html b/lecons/maths-1ac-repere.html
+index 85692a3e..35586bab 100644
+--- a/lecons/maths-1ac-repere.html
++++ b/lecons/maths-1ac-repere.html
+@@ -1416,7 +1416,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-1ac-somme-angles.html b/lecons/maths-1ac-somme-angles.html
+index a482ae1e..edb6e5df 100644
+--- a/lecons/maths-1ac-somme-angles.html
++++ b/lecons/maths-1ac-somme-angles.html
+@@ -1482,7 +1482,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-1ac-soustraction-relatifs.html b/lecons/maths-1ac-soustraction-relatifs.html
+index c2ac1da8..476549d0 100644
+--- a/lecons/maths-1ac-soustraction-relatifs.html
++++ b/lecons/maths-1ac-soustraction-relatifs.html
+@@ -1402,7 +1402,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-2ac-calcul-litteral.html b/lecons/maths-2ac-calcul-litteral.html
+index cba54281..ba39721d 100644
+--- a/lecons/maths-2ac-calcul-litteral.html
++++ b/lecons/maths-2ac-calcul-litteral.html
+@@ -1599,7 +1599,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-2ac-cosinus.html b/lecons/maths-2ac-cosinus.html
+index 408651cf..fcbe102f 100644
+--- a/lecons/maths-2ac-cosinus.html
++++ b/lecons/maths-2ac-cosinus.html
+@@ -1746,7 +1746,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-2ac-droites-remarquables.html b/lecons/maths-2ac-droites-remarquables.html
+index 67ecf3e1..fd13a501 100644
+--- a/lecons/maths-2ac-droites-remarquables.html
++++ b/lecons/maths-2ac-droites-remarquables.html
+@@ -1766,7 +1766,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-2ac-equations.html b/lecons/maths-2ac-equations.html
+index 5e7d3712..fec2f882 100644
+--- a/lecons/maths-2ac-equations.html
++++ b/lecons/maths-2ac-equations.html
+@@ -1922,7 +1922,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-2ac-proportionnalite.html b/lecons/maths-2ac-proportionnalite.html
+index d502ccb3..3675b42e 100644
+--- a/lecons/maths-2ac-proportionnalite.html
++++ b/lecons/maths-2ac-proportionnalite.html
+@@ -1738,7 +1738,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-2ac-puissances.html b/lecons/maths-2ac-puissances.html
+index b25c6597..7bb1d927 100644
+--- a/lecons/maths-2ac-puissances.html
++++ b/lecons/maths-2ac-puissances.html
+@@ -1710,7 +1710,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-2ac-pyramides-cones.html b/lecons/maths-2ac-pyramides-cones.html
+index c6f4ca60..c8775b9d 100644
+--- a/lecons/maths-2ac-pyramides-cones.html
++++ b/lecons/maths-2ac-pyramides-cones.html
+@@ -1750,7 +1750,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-2ac-triangle-rectangle-cercle.html b/lecons/maths-2ac-triangle-rectangle-cercle.html
+index beb790d4..de09b3d6 100644
+--- a/lecons/maths-2ac-triangle-rectangle-cercle.html
++++ b/lecons/maths-2ac-triangle-rectangle-cercle.html
+@@ -1608,7 +1608,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-3ac-fonction-affine.html b/lecons/maths-3ac-fonction-affine.html
+index ba87ff53..5111b0ca 100644
+--- a/lecons/maths-3ac-fonction-affine.html
++++ b/lecons/maths-3ac-fonction-affine.html
+@@ -1484,7 +1484,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-3ac-fonction-lineaire.html b/lecons/maths-3ac-fonction-lineaire.html
+index aba32143..12d47203 100644
+--- a/lecons/maths-3ac-fonction-lineaire.html
++++ b/lecons/maths-3ac-fonction-lineaire.html
+@@ -1519,7 +1519,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-3ac-identites-remarquables.html b/lecons/maths-3ac-identites-remarquables.html
+index e1fb00a9..702e0aa0 100644
+--- a/lecons/maths-3ac-identites-remarquables.html
++++ b/lecons/maths-3ac-identites-remarquables.html
+@@ -2594,7 +2594,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-3ac-inequations.html b/lecons/maths-3ac-inequations.html
+index 88375ac3..2c2f957a 100644
+--- a/lecons/maths-3ac-inequations.html
++++ b/lecons/maths-3ac-inequations.html
+@@ -1863,7 +1863,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-3ac-moyenne.html b/lecons/maths-3ac-moyenne.html
+index 0a68c7e1..577fceda 100644
+--- a/lecons/maths-3ac-moyenne.html
++++ b/lecons/maths-3ac-moyenne.html
+@@ -1822,7 +1822,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-3ac-ordre.html b/lecons/maths-3ac-ordre.html
+index 680fecbc..145c7fed 100644
+--- a/lecons/maths-3ac-ordre.html
++++ b/lecons/maths-3ac-ordre.html
+@@ -1725,7 +1725,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-3ac-pythagore-reciproque.html b/lecons/maths-3ac-pythagore-reciproque.html
+index 3d7344ba..a46b94fb 100644
+--- a/lecons/maths-3ac-pythagore-reciproque.html
++++ b/lecons/maths-3ac-pythagore-reciproque.html
+@@ -1280,7 +1280,7 @@ const SPEC = {
+    "egalite",
+    "presque"
+   ],
+-  "note": "Tout est recalculé : c² = a² + b² − 2ab × cos C. L'égalité de Pythagore n'arrive que pour C = 90°.",
++  "note": "Tout est recalculé à chaque réglage : c² n'est égal à a² + b² que lorsque l'angle C mesure 90°.",
+   "titleAr": "المثلث ومربعاته",
+   "introAr": "غيّر a و b والزاوية في C. قارن a² + b² و c². تظهر العلامة الخضراء حين تكون الزاوية في C قائمة."
+  },
+@@ -1308,12 +1308,12 @@ const SPEC = {
+  },
+  "proof": {
+   "title": "Pourquoi seulement à 90° ?",
+-  "firstIsFormula": true,
++  "firstIsFormula": false,
+   "paras": [
+-   "c² = a² + b² − 2ab × cos C",
+-   "Cette formule relie le troisième côté à l'angle en C. Elle redonne c² = a² + b² seulement si 2ab × cos C = 0, c'est-à-dire cos C = 0, donc C = 90°."
++   "On construit un triangle rectangle avec les mêmes côtés a et b autour de l'angle droit.",
++   "D'après le théorème de Pythagore, le carré de son hypoténuse vaut a² + b², c'est-à-dire c². Son hypoténuse mesure donc c. Les deux triangles ont les mêmes trois côtés : ils sont superposables, et l'angle C est droit."
+   ],
+-  "ar": "هذه الصيغة تربط الضلع الثالث بالزاوية C، وتعطي c² = a² + b² فقط إذا كان 2ab × cos C = 0، أي cos C = 0 وبالتالي C = 90°."
++  "ar": "نرسم مثلثاً قائم الزاوية ضلعا زاويته القائمة a و b. حسب مبرهنة فيثاغورس، مربع وتره a² + b² = c²، فوتره هو c. للمثلثين نفس الأضلاع الثلاثة، فهما قابلان للتطابق، إذن الزاوية C قائمة."
+  },
+  "exercises": {
+   "levels": [
+@@ -1635,7 +1635,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-3ac-pythagore.html b/lecons/maths-3ac-pythagore.html
+index 266794f4..d31971b4 100644
+--- a/lecons/maths-3ac-pythagore.html
++++ b/lecons/maths-3ac-pythagore.html
+@@ -461,7 +461,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-3ac-racine-carree.html b/lecons/maths-3ac-racine-carree.html
+index fcd3fb07..d88d246f 100644
+--- a/lecons/maths-3ac-racine-carree.html
++++ b/lecons/maths-3ac-racine-carree.html
+@@ -403,7 +403,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-3ac-repere.html b/lecons/maths-3ac-repere.html
+index 93f08496..5d48fa59 100644
+--- a/lecons/maths-3ac-repere.html
++++ b/lecons/maths-3ac-repere.html
+@@ -2146,7 +2146,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-3ac-systemes.html b/lecons/maths-3ac-systemes.html
+index 52a84f30..906fb4a2 100644
+--- a/lecons/maths-3ac-systemes.html
++++ b/lecons/maths-3ac-systemes.html
+@@ -418,7 +418,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/maths-3ac-thales.html b/lecons/maths-3ac-thales.html
+index af3f511d..8043f15e 100644
+--- a/lecons/maths-3ac-thales.html
++++ b/lecons/maths-3ac-thales.html
+@@ -1465,7 +1465,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-1ac-changements-etat.html b/lecons/pc-1ac-changements-etat.html
+index c34f08b2..19042451 100644
+--- a/lecons/pc-1ac-changements-etat.html
++++ b/lecons/pc-1ac-changements-etat.html
+@@ -1811,7 +1811,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-1ac-circuit-simple.html b/lecons/pc-1ac-circuit-simple.html
+index fcdc1571..885cd49c 100644
+--- a/lecons/pc-1ac-circuit-simple.html
++++ b/lecons/pc-1ac-circuit-simple.html
+@@ -421,7 +421,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-1ac-intensite.html b/lecons/pc-1ac-intensite.html
+index 0173df4a..a4257c3d 100644
+--- a/lecons/pc-1ac-intensite.html
++++ b/lecons/pc-1ac-intensite.html
+@@ -403,7 +403,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-1ac-masse-tare.html b/lecons/pc-1ac-masse-tare.html
+index 70243895..bccb08a8 100644
+--- a/lecons/pc-1ac-masse-tare.html
++++ b/lecons/pc-1ac-masse-tare.html
+@@ -1388,7 +1388,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-1ac-masse-volumique.html b/lecons/pc-1ac-masse-volumique.html
+index dfd7f616..b229f8db 100644
+--- a/lecons/pc-1ac-masse-volumique.html
++++ b/lecons/pc-1ac-masse-volumique.html
+@@ -1656,7 +1656,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-1ac-melanges.html b/lecons/pc-1ac-melanges.html
+index 60d20450..fcfbde49 100644
+--- a/lecons/pc-1ac-melanges.html
++++ b/lecons/pc-1ac-melanges.html
+@@ -1748,7 +1748,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-1ac-protection-fusible.html b/lecons/pc-1ac-protection-fusible.html
+index 2b18cf22..3fe7b563 100644
+--- a/lecons/pc-1ac-protection-fusible.html
++++ b/lecons/pc-1ac-protection-fusible.html
+@@ -412,7 +412,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-1ac-serie-derivation.html b/lecons/pc-1ac-serie-derivation.html
+index 167dbf30..3e9581ce 100644
+--- a/lecons/pc-1ac-serie-derivation.html
++++ b/lecons/pc-1ac-serie-derivation.html
+@@ -1746,7 +1746,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-1ac-volume-immersion.html b/lecons/pc-1ac-volume-immersion.html
+index 62e58b61..4b5e453d 100644
+--- a/lecons/pc-1ac-volume-immersion.html
++++ b/lecons/pc-1ac-volume-immersion.html
+@@ -1502,7 +1502,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-2ac-air-composition.html b/lecons/pc-2ac-air-composition.html
+index 78c30734..14dd5d04 100644
+--- a/lecons/pc-2ac-air-composition.html
++++ b/lecons/pc-2ac-air-composition.html
+@@ -786,7 +786,7 @@ const SPEC = {
+   "classes": [
+    "2APIC"
+   ],
+-  "footer": "Air : environ 78 % de diazote, 21 % de dioxygène, 1 % d'autres gaz. Pourcentages arrondis, modèle simplifié de la bougie sous la cloche. Non relu par un professeur."
++  "footer": "Air : environ 78 % de diazote, 21 % de dioxygène, 1 % d'autres gaz. Pourcentages arrondis. Mesure du dioxygène : paille de fer qui rouille. Non relu par un professeur."
+  },
+  "misconceptions": {
+   "oxygene_majoritaire": {
+@@ -798,8 +798,8 @@ const SPEC = {
+    "ar": "ثنائي أوكسيد الكربون نادر جدا في الهواء."
+   },
+   "tout_air_brule": {
+-   "fr": "La bougie ne consomme que le dioxygène : le diazote reste, l'eau ne remplit pas toute la cloche.",
+-   "ar": "الشمعة تستهلك ثنائي الأوكسجين فقط."
++   "fr": "Seul le dioxygène est consommé : le diazote reste, l'eau ne remplit pas toute la cloche.",
++   "ar": "يُستهلك ثنائي الأكسجين فقط، ويبقى ثنائي الآزوت."
+   },
+   "moitie": {
+    "fr": "Le dioxygène représente environ un cinquième de l'air, pas la moitié.",
+@@ -1112,8 +1112,8 @@ const SPEC = {
+    ]
+   },
+   {
+-   "q": "Une bougie brûle sous une cloche posée sur l'eau, puis s'éteint.\nL'eau monte de :",
+-   "ar": "شمعة تحترق تحت ناقوس على الماء ثم تنطفئ.\nيرتفع الماء بمقدار:",
++   "q": "Une paille de fer humide rouille pendant plusieurs jours dans une éprouvette retournée sur l'eau.\nL'eau monte de :",
++   "ar": "صوف الحديد المبلل يصدأ خلال عدة أيام داخل مخبار مقلوب على الماء.\nيرتفع الماء بمقدار:",
+    "options": [
+     [
+      "environ un cinquième du volume d'air",
+@@ -1131,8 +1131,8 @@ const SPEC = {
+   }
+  ],
+  "experiment": {
+-  "title": "La cloche et la bougie",
+-  "intro": "Choisis le volume d'air sous la cloche et le volume de dioxygène que la bougie consomme. Le pourcentage de dioxygène qui reste est recalculé à chaque réglage.",
++  "title": "La cloche et la paille de fer",
++  "intro": "La paille de fer humide rouille sous la cloche. Choisis le volume d'air et le volume de dioxygène que la rouille consomme. La part de dioxygène qui reste est recalculée à chaque réglage.",
+   "widget": "curseurs",
+   "params": {
+    "inputs": [
+@@ -1240,48 +1240,71 @@ const SPEC = {
+       "sw": 2.5
+      },
+      {
+-      "type": "rect",
+-      "x": 155,
+-      "y": 105,
+-      "w": 20,
+-      "h": 45,
+-      "fill": "white",
+-      "rx": 3
++      "type": "ellipse",
++      "cx": 152,
++      "cy": 48,
++      "rx": 16,
++      "ry": 10,
++      "fill": "none",
++      "stroke": "soft",
++      "sw": 2
+      },
+      {
+       "type": "ellipse",
+-      "cx": 165,
+-      "cy": "95-6*reste/max(o2,1)",
+-      "rx": "3+5*reste/max(o2,1)",
+-      "ry": "2+12*reste/max(o2,1)",
+-      "fill": "orange",
+-      "stroke": "glow-text",
+-      "sw": 1.2,
+-      "show": "reste>0.5"
++      "cx": 170,
++      "cy": 42,
++      "rx": 16,
++      "ry": 10,
++      "fill": "none",
++      "stroke": "soft",
++      "sw": 2
+      },
+      {
+-      "type": "line",
+-      "x1": 165,
+-      "y1": 100,
+-      "x2": 170,
+-      "y2": 80,
++      "type": "ellipse",
++      "cx": 180,
++      "cy": 52,
++      "rx": 16,
++      "ry": 10,
++      "fill": "none",
+       "stroke": "soft",
+-      "dash": true,
+-      "show": "reste<=0.5"
++      "sw": 2
+      },
+      {
+-      "type": "line",
+-      "x1": 170,
+-      "y1": 80,
+-      "x2": 162,
+-      "y2": 62,
+-      "stroke": "soft",
+-      "dash": true,
+-      "show": "reste<=0.5"
++      "type": "ellipse",
++      "cx": 156,
++      "cy": 49,
++      "rx": 11,
++      "ry": 7,
++      "fill": "none",
++      "stroke": "glow-text",
++      "sw": 2,
++      "show": "c>0"
++     },
++     {
++      "type": "ellipse",
++      "cx": 174,
++      "cy": 46,
++      "rx": 11,
++      "ry": 7,
++      "fill": "none",
++      "stroke": "glow-text",
++      "sw": 2,
++      "show": "c>20"
++     },
++     {
++      "type": "ellipse",
++      "cx": 168,
++      "cy": 53,
++      "rx": 11,
++      "ry": 7,
++      "fill": "none",
++      "stroke": "glow-text",
++      "sw": 2,
++      "show": "c>40"
+      },
+      {
+       "type": "text",
+-      "x": 285,
++      "x": 325,
+       "y": 40,
+       "text": "O₂ : {reste:0} mL",
+       "size": 12,
+@@ -1334,8 +1357,8 @@ const SPEC = {
+    "tout"
+   ],
+   "note": "Air : dioxygène 21 % et diazote 78 %. Dioxygène au départ = 0,21 × volume. Il reste (0,21 × V − consommé) dans (V − consommé) d'air. Modèle simplifié.",
+-  "titleAr": "الناقوس والشمعة",
+-  "introAr": "اختر حجم الهواء تحت الناقوس وحجم ثنائي الأكسجين الذي تستهلكه الشمعة. تُحسب نسبة ثنائي الأكسجين المتبقية مع كل ضبط."
++  "titleAr": "الناقوس وصوف الحديد",
++  "introAr": "صوف الحديد المبلل يصدأ تحت الناقوس. اختر حجم الهواء وحجم ثنائي الأكسجين الذي يستهلكه الصدأ. تُحسب نسبة ثنائي الأكسجين المتبقية مع كل ضبط."
+  },
+  "rule": {
+   "blocks": [
+@@ -1350,22 +1373,21 @@ const SPEC = {
+     "ar": "حجم الغاز = النسبة × حجم الهواء."
+    },
+    {
+-    "formula": "bougie : l'eau monte d'environ un cinquième",
+-    "text": "Une combustion consomme le dioxygène. Quand il n'y en a presque plus, la flamme s'éteint ; le diazote reste dans la cloche.",
+-    "ar": "الاحتراق يستهلك ثنائي الأوكسجين، وعندما ينفد تنطفئ الشعلة."
++    "formula": "paille de fer qui rouille : l'eau monte d'environ un cinquième",
++    "text": "En rouillant, le fer consomme le dioxygène ; le diazote reste. Une bougie, elle, s'éteint avant d'avoir consommé tout le dioxygène : elle ne permet pas de le mesurer.",
++    "ar": "عندما يصدأ الحديد يستهلك ثنائي الأكسجين ويبقى الآزوت. أما الشمعة فتنطفئ قبل استهلاك كل ثنائي الأكسجين، فلا تصلح لقياسه."
+    }
+   ],
+-  "seen": "Avec 200 mL d'air : le dioxygène représente 42 mL, le diazote 156 mL.",
+-  "audioText": "القاعدة هي هادي. الهوا خليط د الغازات: تقريبا ثمانية وسبعين فالمية د ثنائي الآزوت، وواحد وعشرين فالمية د ثنائي الأوكسجين. باش نعرفو حجم غاز، كنضربو حجم الهوا فالنسبة مقسومة على ميا. الاحتراق كيستهلك ثنائي الأوكسجين، وملي كيسالي الشعلة كتطفا، وثنائي الآزوت كيبقى.",
+-  "audio": "audio/pc-2ac-air-composition-regle.mp3"
++  "seen": "Avec 200 mL d'air : le dioxygène représente 42 mL, le diazote 156 mL."
+  },
+  "proof": {
+-  "title": "Pourquoi la bougie s'éteint-elle ?",
++  "title": "Pourquoi la bougie ne suffit pas à mesurer ?",
+   "firstIsFormula": false,
+   "paras": [
+-   "La combustion a besoin de dioxygène. La flamme consomme celui de la cloche ; l'eau prend la place du gaz disparu, donc elle monte d'environ un cinquième. Quand il n'y a plus assez de dioxygène, la flamme s'éteint, même s'il reste beaucoup de diazote, qui n'entretient pas la combustion."
++   "La flamme s'éteint alors qu'il reste encore la plus grande partie du dioxygène : elle en a besoin d'une proportion suffisante. L'eau monte sous la cloche surtout parce que les gaz chauds se refroidissent et se contractent.",
++   "La paille de fer rouille lentement, sans chauffer l'air : en quelques jours elle consomme presque tout le dioxygène, et l'eau monte d'environ un cinquième."
+   ],
+-  "ar": "الاحتراق يحتاج إلى ثنائي الأوكسجين، وعندما ينفد تنطفئ الشعلة رغم بقاء ثنائي الآزوت."
++  "ar": "تنطفئ الشمعة وما زال معظم ثنائي الأكسجين موجوداً، ويصعد الماء أساساً لأن الغازات الساخنة تبرد وتتقلص. أما صوف الحديد فيصدأ ببطء ويستهلك تقريباً كل ثنائي الأكسجين، فيرتفع الماء بنحو الخمس."
+  },
+  "exercises": {
+   "levels": [
+@@ -1429,7 +1451,7 @@ const SPEC = {
+       "pick 200 300 400 500"
+      ]
+     ],
+-    "q": "Sous une cloche, il y a {V:0} mL d'air. Une bougie consomme tout le dioxygène.\nDe combien monte l'eau ?",
++    "q": "Sous une cloche, il y a {V:0} mL d'air. Une paille de fer consomme tout le dioxygène.\nDe combien de mL l'eau monte-t-elle ?",
+     "unit": "mL",
+     "answer": "0.21*V",
+     "digits": 0,
+@@ -1443,7 +1465,7 @@ const SPEC = {
+       "tout_air_brule"
+      ]
+     ],
+-    "ar": "تحت ناقوس يوجد {V:0} mL من الهواء. شمعة تستهلك كل ثنائي الأكسجين.\nبكم يرتفع الماء؟"
++    "ar": "تحت ناقوس يوجد {V:0} mL من الهواء. صوف الحديد يستهلك كل ثنائي الأكسجين.\nبكم يرتفع الماء؟"
+    }
+   ]
+  },
+@@ -1645,7 +1667,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-2ac-combustions.html b/lecons/pc-2ac-combustions.html
+index 5dee7517..a9d9879b 100644
+--- a/lecons/pc-2ac-combustions.html
++++ b/lecons/pc-2ac-combustions.html
+@@ -1901,7 +1901,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-2ac-conservation-masse.html b/lecons/pc-2ac-conservation-masse.html
+index 22589e56..1d533125 100644
+--- a/lecons/pc-2ac-conservation-masse.html
++++ b/lecons/pc-2ac-conservation-masse.html
+@@ -1797,7 +1797,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-2ac-couleurs-lumiere.html b/lecons/pc-2ac-couleurs-lumiere.html
+index 64c5906a..1dad4b7b 100644
+--- a/lecons/pc-2ac-couleurs-lumiere.html
++++ b/lecons/pc-2ac-couleurs-lumiere.html
+@@ -1823,7 +1823,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-2ac-courant-alternatif.html b/lecons/pc-2ac-courant-alternatif.html
+index 23fdb78d..3cda0630 100644
+--- a/lecons/pc-2ac-courant-alternatif.html
++++ b/lecons/pc-2ac-courant-alternatif.html
+@@ -2004,7 +2004,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-2ac-lentilles.html b/lecons/pc-2ac-lentilles.html
+index 2fa10f06..1a82c3db 100644
+--- a/lecons/pc-2ac-lentilles.html
++++ b/lecons/pc-2ac-lentilles.html
+@@ -1685,7 +1685,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-2ac-loupe-oeil.html b/lecons/pc-2ac-loupe-oeil.html
+index 79b70fb4..fb9d0480 100644
+--- a/lecons/pc-2ac-loupe-oeil.html
++++ b/lecons/pc-2ac-loupe-oeil.html
+@@ -1663,7 +1663,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-2ac-molecules-atomes.html b/lecons/pc-2ac-molecules-atomes.html
+index a73d6d4c..ddf12cfc 100644
+--- a/lecons/pc-2ac-molecules-atomes.html
++++ b/lecons/pc-2ac-molecules-atomes.html
+@@ -1645,7 +1645,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-2ac-pollution-air.html b/lecons/pc-2ac-pollution-air.html
+index 7bb789a4..c3b49f20 100644
+--- a/lecons/pc-2ac-pollution-air.html
++++ b/lecons/pc-2ac-pollution-air.html
+@@ -1687,7 +1687,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-2ac-propagation-lumiere.html b/lecons/pc-2ac-propagation-lumiere.html
+index f49480aa..0a999191 100644
+--- a/lecons/pc-2ac-propagation-lumiere.html
++++ b/lecons/pc-2ac-propagation-lumiere.html
+@@ -1599,7 +1599,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-2ac-refraction.html b/lecons/pc-2ac-refraction.html
+index 10c18e97..5b633593 100644
+--- a/lecons/pc-2ac-refraction.html
++++ b/lecons/pc-2ac-refraction.html
+@@ -1720,7 +1720,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-2ac-tension-efficace.html b/lecons/pc-2ac-tension-efficace.html
+index 49c4bef9..ea669dbb 100644
+--- a/lecons/pc-2ac-tension-efficace.html
++++ b/lecons/pc-2ac-tension-efficace.html
+@@ -2445,7 +2445,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-3ac-energie-cinetique.html b/lecons/pc-3ac-energie-cinetique.html
+index 4a38f660..bba18c97 100644
+--- a/lecons/pc-3ac-energie-cinetique.html
++++ b/lecons/pc-3ac-energie-cinetique.html
+@@ -421,7 +421,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-3ac-energie-electrique.html b/lecons/pc-3ac-energie-electrique.html
+index ba5f198a..327c167a 100644
+--- a/lecons/pc-3ac-energie-electrique.html
++++ b/lecons/pc-3ac-energie-electrique.html
+@@ -1541,7 +1541,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-3ac-equilibre-deux-forces.html b/lecons/pc-3ac-equilibre-deux-forces.html
+index 338ad9c4..fee2587b 100644
+--- a/lecons/pc-3ac-equilibre-deux-forces.html
++++ b/lecons/pc-3ac-equilibre-deux-forces.html
+@@ -405,7 +405,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-3ac-loi-ohm.html b/lecons/pc-3ac-loi-ohm.html
+index 432e5715..1361e48e 100644
+--- a/lecons/pc-3ac-loi-ohm.html
++++ b/lecons/pc-3ac-loi-ohm.html
+@@ -1593,7 +1593,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-3ac-metaux-acides.html b/lecons/pc-3ac-metaux-acides.html
+index 4a8d069b..401aae33 100644
+--- a/lecons/pc-3ac-metaux-acides.html
++++ b/lecons/pc-3ac-metaux-acides.html
+@@ -1734,7 +1734,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-3ac-metaux-oxydation.html b/lecons/pc-3ac-metaux-oxydation.html
+index ea628716..6ca64ca5 100644
+--- a/lecons/pc-3ac-metaux-oxydation.html
++++ b/lecons/pc-3ac-metaux-oxydation.html
+@@ -402,7 +402,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-3ac-ph.html b/lecons/pc-3ac-ph.html
+index d807a65a..d7c45bfb 100644
+--- a/lecons/pc-3ac-ph.html
++++ b/lecons/pc-3ac-ph.html
+@@ -1980,7 +1980,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-3ac-poids-masse.html b/lecons/pc-3ac-poids-masse.html
+index 541e0aa0..ac4da074 100644
+--- a/lecons/pc-3ac-poids-masse.html
++++ b/lecons/pc-3ac-poids-masse.html
+@@ -1629,7 +1629,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-3ac-puissance-electrique.html b/lecons/pc-3ac-puissance-electrique.html
+index 4aef9991..0bb107bf 100644
+--- a/lecons/pc-3ac-puissance-electrique.html
++++ b/lecons/pc-3ac-puissance-electrique.html
+@@ -1644,7 +1644,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-3ac-tests-ions.html b/lecons/pc-3ac-tests-ions.html
+index b0892064..daaee128 100644
+--- a/lecons/pc-3ac-tests-ions.html
++++ b/lecons/pc-3ac-tests-ions.html
+@@ -1892,7 +1892,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/pc-3ac-vitesse-moyenne.html b/lecons/pc-3ac-vitesse-moyenne.html
+index f269a872..42c7bd1a 100644
+--- a/lecons/pc-3ac-vitesse-moyenne.html
++++ b/lecons/pc-3ac-vitesse-moyenne.html
+@@ -1695,7 +1695,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/svt-1ac-classification.html b/lecons/svt-1ac-classification.html
+index 7f3c45f9..4dab0fe3 100644
+--- a/lecons/svt-1ac-classification.html
++++ b/lecons/svt-1ac-classification.html
+@@ -439,7 +439,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/svt-1ac-relations-alimentaires.html b/lecons/svt-1ac-relations-alimentaires.html
+index af122ef1..60109448 100644
+--- a/lecons/svt-1ac-relations-alimentaires.html
++++ b/lecons/svt-1ac-relations-alimentaires.html
+@@ -312,7 +312,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/svt-1ac-respiration-milieu.html b/lecons/svt-1ac-respiration-milieu.html
+index ccad9c83..bd7ff058 100644
+--- a/lecons/svt-1ac-respiration-milieu.html
++++ b/lecons/svt-1ac-respiration-milieu.html
+@@ -307,7 +307,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/svt-2ac-chaines-montagnes.html b/lecons/svt-2ac-chaines-montagnes.html
+index 033a1019..cf63c5cb 100644
+--- a/lecons/svt-2ac-chaines-montagnes.html
++++ b/lecons/svt-2ac-chaines-montagnes.html
+@@ -1599,7 +1599,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/svt-2ac-deformations.html b/lecons/svt-2ac-deformations.html
+index be5eb2f6..88ec7d0d 100644
+--- a/lecons/svt-2ac-deformations.html
++++ b/lecons/svt-2ac-deformations.html
+@@ -3406,7 +3406,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/svt-2ac-heredite-sexe.html b/lecons/svt-2ac-heredite-sexe.html
+index 65954dd9..3924053c 100644
+--- a/lecons/svt-2ac-heredite-sexe.html
++++ b/lecons/svt-2ac-heredite-sexe.html
+@@ -393,7 +393,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/svt-2ac-reproduction-animaux.html b/lecons/svt-2ac-reproduction-animaux.html
+index 90277c41..f82fbbd6 100644
+--- a/lecons/svt-2ac-reproduction-animaux.html
++++ b/lecons/svt-2ac-reproduction-animaux.html
+@@ -412,7 +412,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/svt-2ac-reproduction-plantes.html b/lecons/svt-2ac-reproduction-plantes.html
+index 3df33cc4..bf44d784 100644
+--- a/lecons/svt-2ac-reproduction-plantes.html
++++ b/lecons/svt-2ac-reproduction-plantes.html
+@@ -404,7 +404,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/svt-2ac-seismes.html b/lecons/svt-2ac-seismes.html
+index c68e08ea..3d737502 100644
+--- a/lecons/svt-2ac-seismes.html
++++ b/lecons/svt-2ac-seismes.html
+@@ -2287,7 +2287,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/svt-2ac-tectonique.html b/lecons/svt-2ac-tectonique.html
+index 5d1ee98d..a4deb7e5 100644
+--- a/lecons/svt-2ac-tectonique.html
++++ b/lecons/svt-2ac-tectonique.html
+@@ -1535,7 +1535,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/svt-3ac-alveoles.html b/lecons/svt-3ac-alveoles.html
+index 247375ff..ec007e46 100644
+--- a/lecons/svt-3ac-alveoles.html
++++ b/lecons/svt-3ac-alveoles.html
+@@ -413,7 +413,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/svt-3ac-amylase.html b/lecons/svt-3ac-amylase.html
+index b85a7995..9985f839 100644
+--- a/lecons/svt-3ac-amylase.html
++++ b/lecons/svt-3ac-amylase.html
+@@ -427,7 +427,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/svt-3ac-circulation.html b/lecons/svt-3ac-circulation.html
+index c0da2511..90bdb59e 100644
+--- a/lecons/svt-3ac-circulation.html
++++ b/lecons/svt-3ac-circulation.html
+@@ -1670,7 +1670,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/svt-3ac-digestion.html b/lecons/svt-3ac-digestion.html
+index bbf5f189..d88a361e 100644
+--- a/lecons/svt-3ac-digestion.html
++++ b/lecons/svt-3ac-digestion.html
+@@ -1572,7 +1572,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/svt-3ac-echanges-gazeux.html b/lecons/svt-3ac-echanges-gazeux.html
+index a10264c2..165db8c1 100644
+--- a/lecons/svt-3ac-echanges-gazeux.html
++++ b/lecons/svt-3ac-echanges-gazeux.html
+@@ -1618,7 +1618,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/svt-3ac-excretion.html b/lecons/svt-3ac-excretion.html
+index 5a9758cc..8f8527fd 100644
+--- a/lecons/svt-3ac-excretion.html
++++ b/lecons/svt-3ac-excretion.html
+@@ -1528,7 +1528,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+diff --git a/lecons/svt-3ac-immunite.html b/lecons/svt-3ac-immunite.html
+index 37716ecc..66e6bb86 100644
+--- a/lecons/svt-3ac-immunite.html
++++ b/lecons/svt-3ac-immunite.html
+@@ -1799,7 +1799,9 @@ function openStep(n) {
+ 
+ /* questions */
+ function question(q, el, store, key, onDone) {
+-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
++  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
++  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
++  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
+   el.querySelectorAll('button').forEach(b => b.onclick = () => {
+     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
+     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
+-- 
+2.43.0
+
