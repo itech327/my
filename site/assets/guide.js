@@ -51,6 +51,10 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
     paint();
   };
 
+  /* bilan : réussi, ou quoi revoir */
+  const bilan = (id, get) => (g, n, missed) => { const G = get(); return `<p class="big">${g} / ${n}</p>` + (g === n ? bi('Leçon réussie : les trois objectifs sont atteints.', 'نجحت في الدرس: تحققت الأهداف الثلاثة.')
+    : bi('Encore un petit effort. Revois ceci, puis recommence.', 'بقي قليل. راجع هذا ثم أعد المحاولة.') + [...new Set(missed)].map(s => `<p><a class="btn" href="#/${id}/${G.path[s]}">${G.names[s][0]} · <bdi class="ar keep">${G.names[s][1]}</bdi></a></p>`).join('')); };
+
   /* page d'accueil de la leçon : la situation, l'objectif, la route */
   const home = (id, L, done, next) => {
     const G = L.guide, order = G.order, todo = order.findIndex(s => !done(s)), at = todo < 0 ? order.length - 1 : todo, count = order.filter(done).length;
@@ -63,7 +67,7 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       ${G.phases.map(([t, a, steps]) => `<h3 class="phase">${t} <bdi class="ar keep">${a}</bdi></h3><ol class="road">${steps.map(stop).join('')}</ol>`).join('')}
       ${next || ''}`;
     const au = $('audio'), pl = $('#play');
-    pl.onclick = () => { if (au.paused) { au.currentTime = 0; au.play().catch(() => toast('Audio indisponible')); const s = $('.thermo'); s.classList.remove('run'); void s.getBoundingClientRect(); s.classList.add('run'); } else au.pause(); };
+    pl.onclick = () => { if (au.paused) { au.currentTime = 0; au.play().catch(() => toast('Audio indisponible')); const s = $('.scenario svg'); s.classList.remove('run'); void s.getBoundingClientRect(); s.classList.add('run'); } else au.pause(); };
   };
 
   /* ---- les nombres rationnels ---- */
@@ -121,8 +125,60 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       ['Quel est le signe de [[{−5/−8}]] ?', 'ما إشارة [[{−5/−8}]]؟', [['négatif', 'سالب'], ['positif', 'موجب']], 1, 'Mêmes signes en haut et en bas : positif.', 'نفس الإشارة في البسط والمقام: موجب.', 'R'],
       ['Lequel est égal à [[−{2/5}]] ?', 'أيها يساوي [[−{2/5}]]؟', ['[[{−2/−5}]]', '[[{5/−2}]]', '[[{2/−5}]]'], 2, 'Un seul signe moins, en bas : [[{2/−5} = −{2/5}]].', 'علامة ناقص واحدة في المقام.', 'R'],
       ['Où se place [[−{3/2}]] ?', 'أين يقع [[−{3/2}]]؟', [['entre −2 et −1', 'بين [[−2]] و [[−1]]'], ['entre 1 et 2', 'بين [[1]] و [[2]]'], ['entre −3 et −2', 'بين [[−3]] و [[−2]]']], 0, 'On compte 3 moitiés vers la gauche : on arrive à [[−1,5]].', 'نعد ثلاثة أنصاف نحو اليسار فنصل إلى [[−1,5]].', 1],
-    ], (g, n, missed) => `<p class="big">${g} / ${n}</p>` + (g === n ? bi('Leçon réussie : les trois objectifs sont atteints.', 'نجحت في الدرس: تحققت الأهداف الثلاثة.')
-      : bi('Encore un petit effort. Revois ceci, puis recommence.', 'بقي قليل. راجع هذا ثم أعد المحاولة.') + [...new Set(missed)].map(s => `<p><a class="btn" href="#/rat/${rat.path[s]}">${rat.names[s][0]} · <bdi class="ar keep">${rat.names[s][1]}</bdi></a></p>`).join(''))),
+    ], bilan('rat', () => rat)),
   };
-  return { home, data: { rat } };
+  /* ---- additionner et soustraire ---- */
+  /* la batterie en quarts, la consommation en tiers : les parts n'ont pas la même taille, et rien ne donne le reste */
+  const battery = `<svg class="anim run" viewBox="0 0 360 176" role="img" aria-label="Une batterie remplie aux trois quarts ; les vidéos consomment un tiers de la batterie entière" direction="ltr">
+    <rect class="sky" width="360" height="176" rx="10"/>
+    <text x="44" y="24" class="lbl">le matin : 3/4</text>
+    <rect class="case" x="36" y="34" width="276" height="54" rx="10"/><rect class="case" x="314" y="49" width="10" height="24" rx="3"/>
+    ${[0, 1, 2, 3].map(i => `<rect class="${i < 3 ? 'left' : 'empty'}" x="${44 + i * 66}" y="42" width="63" height="38" rx="4"/>`).join('')}
+    <g class="h1"><text x="44" y="112" class="lbl">les vidéos : 1/3 de la batterie</text>
+    ${[0, 1, 2].map(i => `<rect class="${i ? 'empty' : 'used'}" x="${44 + i * 88}" y="120" width="85" height="24" rx="4"/>`).join('')}</g>
+    <text x="174" y="167" class="q c h2">il reste : ?</text></svg>`;
+  const add = {
+    scene: battery, voix: 'voix/batterie.mp3?v=1',
+    story: ['Le matin, la batterie du téléphone de Salma est remplie aux [[{3/4}]]. En route, les vidéos consomment [[{1/3}]] de la batterie entière. Quelle fraction lui reste-t-il ?',
+      'في الصباح كانت بطارية هاتف سلمى مملوءة بنسبة [[{3/4}]]، واستهلكت الفيديوهات [[{1/3}]] من البطارية كلها. ما الكسر الذي بقي؟'],
+    goals: [['additionner et soustraire avec le même dénominateur', 'جمع وطرح أعداد جذرية لها نفس المقام'], ['trouver un dénominateur commun', 'توحيد المقامين'], ['soustraire en ajoutant l’opposé', 'الطرح بإضافة المقابل']],
+    order: ['A', 0, 1, 'R', 'G', 2, 3, 4, 'B'],
+    path: rat.path,
+    names: { ...rat.names, 0: ['Yassine a-t-il raison ?', 'هل ياسين على صواب؟'], 1: ['Je découpe les barres', 'أقسّم الأشرطة'] },
+    phases: rat.phases,
+  };
+  add.views = {
+    A: quiz('A', 'Je me rappelle', 'أتذكر', ['Trois choses que tu connais déjà. Une erreur ici n’est pas grave : on te la rappelle.', 'ثلاثة أشياء تعرفها من قبل. الخطأ هنا عادي، وسنذكرك بها.'], [
+      ['[[{1/2}]] est égal à :', '[[{1/2}]] يساوي:', ['[[{3/6}]]', '[[{1/6}]]', '[[{4/5}]]'], 0, 'On multiplie le haut et le bas par le même nombre : [[{1/2} = {3/6}]].', 'نضرب البسط والمقام في نفس العدد.'],
+      ['Quel est le plus petit multiple commun à 3 et 4 ?', 'ما أصغر مضاعف مشترك للعددين [[3]] و [[4]]؟', ['7', '12', '1'], 1, '[[12 = 3 × 4]] est dans les deux tables, celle de 3 et celle de 4.', '[[12]] يوجد في جدولي [[3]] و [[4]].'],
+      ['Quel est l’opposé de [[−5]] ?', 'ما مقابل [[−5]]؟', ['−5', '[[{1/5}]]', '5'], 2, 'Deux opposés ont la même distance à zéro et des signes contraires.', 'للمتقابلين نفس المسافة إلى الصفر وإشارتان مختلفتان.'],
+    ], (g, n) => `<p class="big">${g} / ${n}</p>${bi('Tu es prêt. Yassine t’attend avec son calcul.', 'أنت جاهز. ياسين ينتظرك بحسابه.')}`),
+    R: fiche('R', {
+      cards: [
+        ['Même dénominateur', 'نفس المقام', 'On additionne (ou on soustrait) les numérateurs et on garde le dénominateur.', 'نجمع أو نطرح البسطين ونحتفظ بالمقام.', '{2/7} + {3/7} = {5/7}'],
+        ['Dénominateurs différents', 'مقامان مختلفان', 'On écrit d’abord les deux fractions avec le même dénominateur : on multiplie le haut et le bas par le même nombre.', 'نوحّد المقامين أولاً بضرب البسط والمقام في نفس العدد.', '{1/2} + {1/3} = {3/6} + {2/6} = {5/6}'],
+        ['Soustraire', 'الطرح', 'Soustraire un nombre, c’est ajouter son opposé.', 'طرح عدد هو إضافة مقابله.', '{1/5} − (−{2/5}) = {1/5} + {2/5} = {3/5}'],
+      ],
+      example: {
+        q: ['Calcule [[−{5/6} + {3/4}]].', 'احسب [[−{5/6} + {3/4}]].'],
+        lines: [
+          ['{−5/6} + {3/4}', 'Le signe moins va avec le numérateur.', 'علامة الناقص ترافق البسط.'],
+          ['{−10/12} + {9/12}', 'Dénominateur commun : 12.', 'المقام الموحد هو [[12]].'],
+          ['{−1/12} = −{1/12}', 'On calcule [[−10 + 9 = −1]].', 'نحسب [[−10 + 9 = −1]].'],
+        ],
+      },
+      close: ['Retour au téléphone de Salma : [[{3/4} − {1/3} = {9/12} − {4/12} = {5/12}]]. Il lui reste 5 douzièmes de batterie, un peu moins de la moitié.', 'نعود إلى هاتف سلمى: بقي [[{5/12}]] من البطارية، أي أقل بقليل من النصف.'],
+    }),
+    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['On calcule [[{2/5} − (−{1/3})]], une étape à la fois.', 'نحسب [[{2/5} − (−{1/3})]] خطوة بخطوة.'], [
+      ['Étape 1 : on remplace la soustraction par une addition. Laquelle est juste ?', 'الخطوة [[1]]: نعوّض الطرح بالجمع. أيّهما صحيح؟', ['[[{2/5} + (−{1/3})]]', '[[{2/5} + {1/3}]]'], 1, 'On ajoute l’opposé de [[−{1/3}]], c’est [[{1/3}]].', 'نضيف مقابل [[−{1/3}]] وهو [[{1/3}]].'],
+      ['Étape 2 : quel dénominateur commun choisir pour 5 et 3 ?', 'الخطوة [[2]]: ما المقام الموحد؟', ['8', '15'], 1, '15 est dans la table de 5 et dans celle de 3.', '[[15]] يوجد في جدولي [[5]] و [[3]].'],
+      ['Étape 3 : [[{6/15} + {5/15}]] donne :', 'الخطوة [[3]]: [[{6/15} + {5/15}]] يساوي:', ['[[{11/15}]]', '[[{11/30}]]', '[[{30/15}]]'], 0, 'On additionne les numérateurs et on garde 15.', 'نجمع البسطين ونحتفظ بالمقام [[15]].'],
+    ], () => bi('Tu as fait les trois gestes : l’opposé, le même dénominateur, l’addition des numérateurs. À toi de jouer.', 'أنجزت الخطوات الثلاث: المقابل ثم توحيد المقام ثم جمع البسطين. الآن دورك.')),
+    B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Trois questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'ثلاثة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
+      ['[[{−3/7} + {5/7}]] = ?', 'احسب.', ['[[{2/14}]]', '[[{2/7}]]', '[[−{8/7}]]'], 1, 'On garde 7 et on calcule [[−3 + 5 = 2]].', 'نحتفظ بالمقام ونحسب [[−3 + 5 = 2]].', 'R'],
+      ['[[{1/4} + {2/3}]] = ?', 'احسب.', ['[[{3/7}]]', '[[{3/12}]]', '[[{11/12}]]'], 2, '[[{3/12} + {8/12} = {11/12}]].', 'بعد توحيد المقام: [[{11/12}]].', 'R'],
+      ['[[{1/2} − (−{3/2})]] = ?', 'احسب.', ['2', '−1', '1'], 0, 'On ajoute l’opposé : [[{1/2} + {3/2} = {4/2} = 2]].', 'نضيف المقابل فنجد [[2]].', 'G'],
+    ], bilan('add', () => add)),
+  };
+  return { home, data: { rat, add } };
 };

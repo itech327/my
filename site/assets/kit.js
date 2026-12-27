@@ -167,7 +167,7 @@ window.KIT = ({ $, $$, esc, both, toast, finish }) => {
   /* exercices générés : gens(random) → { kind, what, whatAr, q, ans:[rationnel], traps, hint } */
   const train = (n, gens, note) => el => {
     const box = head(el, 'L’entraînement', 'التمرين'), GOAL = 8; let k = 0, good = 0, ex;
-    box.innerHTML = `<p>${note || 'Écris <b>−3/4</b> ou <b>−0,75</b>.'}</p><div class="bar" role="progressbar" aria-label="Réponses justes" aria-valuemin="0" aria-valuemax="${GOAL}" aria-valuenow="0" id="pb"><i style="width:0"></i></div><p id="cnt"></p><div id="q"></div>`;
+    box.innerHTML = `<p>${note || 'Pour répondre, tape par exemple <b>−3/4</b> ou <b>−0,75</b>.</p><p class="ar">اكتب جوابك على شكل كسر أو عدد عشري.'}</p><div class="bar" role="progressbar" aria-label="Réponses justes" aria-valuemin="0" aria-valuemax="${GOAL}" aria-valuenow="0" id="pb"><i style="width:0"></i></div><p id="cnt"></p><div id="q"></div>`;
     const count = () => { $('#cnt', box).textContent = `${ex.kind} · ${Math.min(good, GOAL)} sur ${GOAL} du premier coup`; $('#pb i', box).style.width = Math.min(100, good / GOAL * 100) + '%'; $('#pb', box).setAttribute('aria-valuenow', String(Math.min(good, GOAL))); };
     const next = () => {
       ex = gens[k++ % gens.length](Math.random); count();

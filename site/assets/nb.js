@@ -105,7 +105,7 @@ if (typeof window !== 'undefined') window.NB = ({ $, $$, esc, toast, finish, pic
   const barre = (n, d, cls, y, units = 2) => Array.from({ length: units * d }, (_, i) => `<rect class="${i < n ? cls : 'c0'}" x="${4 + i * 176 / d}" y="${y}" width="${176 / d}" height="26"/>`).join('') + Array.from({ length: units + 1 }, (_, i) => `<path class="ax" d="M${4 + i * 176} ${y - 4}v34"/>`).join('');
   const lcm = (a, b) => { let x = a, y = b; while (y) [x, y] = [y, x % y]; return a * b / x; };
   /* quatre curseurs a/b et c/d avec a ≤ b, c ≤ d */
-  const deux = (box, start) => {
+  const deux = (box, start, n = ['a', 'b', 'c', 'd']) => {
     const get = () => {
       const b = +$('#b', box).value, d = +$('#d', box).value;
       $('#a', box).value = Math.min(+$('#a', box).value, b); $('#c', box).value = Math.min(+$('#c', box).value, d);
@@ -113,18 +113,18 @@ if (typeof window !== 'undefined') window.NB = ({ $, $$, esc, toast, finish, pic
       for (const [k, v] of Object.entries({ a, b, c, d })) $('#v' + k, box).textContent = v;
       return { a, b, c, d };
     };
-    return { html: slider('a', 'a', 0, 6, start[0]) + slider('b', 'b', 2, 6, start[1]) + slider('c', 'c', 0, 6, start[2]) + slider('d', 'd', 2, 6, start[3]), get };
+    return { html: slider('a', n[0], 0, 6, start[0]) + slider('b', n[1], 2, 6, start[1]) + slider('c', n[2], 0, 6, start[2]) + slider('d', n[3], 2, 6, start[3]), get };
   };
 
   /* ---- labo 2 : additionner avec le même découpage ---- */
   const bandes = el => {
-    const box = head(el, 'Le même découpage', 'نفس التقسيم'), got = new Set(), s = deux(box, [1, 2, 1, 4]);
+    const box = head(el, 'Le même découpage', 'نفس التقسيم'), got = new Set(), s = deux(box, [1, 2, 1, 4], ['haut bleu', 'bas bleu', 'haut vert', 'bas vert'].map((t, i) => `${t}<br><small class="ar">${i % 2 ? 'المقام' : 'البسط'}</small>`));
     const ms = [['Obtiens [[{5/6}]].', 'احصل على [[{5/6}]].'], ['Obtiens exactement 1 avec deux dénominateurs différents (aucune barre vide ni pleine).', 'احصل على 1 بالضبط بمقامين مختلفين.'], ['Dépasse 1.', 'تجاوز 1.']];
-    box.innerHTML = `${bi('Deux fractions, une somme. Le découpage commun apparaît sur la troisième barre.', 'كسران ومجموع: التقسيم المشترك يظهر في الشريط الثالث.')}<div id="fig"></div>${s.html}<div class="eq" id="e" aria-live="polite"></div>${missions(ms)}`;
+    box.classList.add('bn'); box.innerHTML = `${bi('Deux fractions, une somme. Fais glisser les curseurs : la troisième barre montre le découpage commun.', 'كسران ومجموعهما. حرك المؤشرات: الشريط الثالث يبين التقسيم المشترك.')}${bi('Chaque barre va de 0 à 2 : le trait du milieu marque 1.', 'كل شريط يمتد من 0 إلى 2، والخط الأوسط هو 1.')}<div id="fig"></div>${s.html}<div class="eq" id="e" aria-live="polite"></div>${missions(ms)}`;
     const draw = touched => {
       const { a, b, c, d } = s.get(), L = lcm(b, d), p = a * L / b, q = c * L / d, sum = Z.Q(p + q, L);
       const third = Array.from({ length: 2 * L }, (_, i) => `<rect class="${i < p ? 'c1' : i < p + q ? 'c2' : 'c0'}" x="${4 + i * 176 / L}" y="96" width="${176 / L}" height="26"/>`).join('') + [0, 1, 2].map(i => `<path class="ax" d="M${4 + i * 176} 92v34"/>`).join('');
-      $('#fig', box).innerHTML = `<svg class="line" viewBox="0 0 360 130" role="img" aria-label="Trois barres : les deux fractions et leur somme">${barre(a, b, 'c1', 6)}${barre(c, d, 'c2', 46)}${third}</svg>`;
+      $('#fig', box).innerHTML = `<svg class="line" viewBox="0 0 360 148" role="img" aria-label="Trois barres de 0 à 2 : les deux fractions et leur somme">${barre(a, b, 'c1', 6)}${barre(c, d, 'c2', 46)}${third}<text x="8" y="142">0</text><text x="180" y="142">1</text><text x="352" y="142">2</text></svg>`;
       $('#e', box).innerHTML = mx(`{${a}/${b}} + {${c}/${d}} = {${p}/${L}} + {${q}/${L}} = ${fr([p + q, L])}${sum[1] === L ? '' : ' = ' + fr(sum)}`);
       if (!touched) return;
       if (sum[0] === 5 && sum[1] === 6) tick(box, got, 0, 3, 1);
