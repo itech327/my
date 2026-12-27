@@ -38,7 +38,7 @@ with sync_playwright() as p:
     g.goto(base+'#/3')
     for i in range(3): g.click('#more')
     for bad in (1,2,1):
-        g.click(f'[data-j="{bad}"]'); 
+        [g.click('[data-d="%d"]' % (n < bad)) for n in range(1, bad + 1)]; 
         if bad==1: shot('3')
         g.click('#nc')
     print('detective done',g.locator('#next').is_visible()); over()

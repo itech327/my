@@ -92,7 +92,7 @@ with sync_playwright() as p:
             setv('n', 8); shot('mid-2c'); setv('m', 8); shot('mid-2d')
         assert nxt(), L + ' lab'
         go(f'#/{L}/3')
-        for k, j in enumerate({'sym': (2, 1, 2), 'mid': (2, 1, 2), 'drt': (1, 2, 2), 'cer': (1, 2, 2), 'cos': (1, 2, 2), 'tra': (1, 2, 2), 'prop': (2, 1, 1), 'ord': (2, 1, 1), 'stat': (1, 2, 1), 'cone': (1, 1, 2)}[L]): g.click(f'[data-j="{j}"]'); shot(f'{L}-3{k}'); g.click('#nc')
+        for k, j in enumerate({'sym': (2, 1, 2), 'mid': (2, 1, 2), 'drt': (1, 2, 2), 'cer': (1, 2, 2), 'cos': (1, 2, 2), 'tra': (1, 2, 2), 'prop': (2, 1, 1), 'ord': (2, 1, 1), 'stat': (1, 2, 1), 'cone': (1, 1, 2)}[L]): [g.click('[data-d="%d"]' % (n < j)) for n in range(1, j + 1)]; shot(f'{L}-3{k}'); g.click('#nc')
         assert nxt() and '3 / 3' in g.inner_text('#body')
         go(f'#/{L}/4')
         for k, v in enumerate({'sym': '11010', 'mid': '10011', 'drt': '10110', 'cer': '10101', 'cos': '10011', 'tra': '10101', 'prop': '10110', 'ord': '11010', 'stat': '10110', 'cone': '11001'}[L]): g.click(f'[data-v="{v}"]'); shot(f'{L}-4{k}'); g.click('#nc')

@@ -44,7 +44,7 @@ with sync_playwright() as p:
                 shot(L + '-2b'); g.click('#nc')
         assert nxt(), L + ' lab'
         go(f'#/{L}/3')
-        for k, j in enumerate({'rat': (1, 2, 1), 'add': (1, 2, 1), 'mult': (1, 2, 1), 'qop': (1, 1, 2)}[L]): g.click(f'[data-j="{j}"]'); shot(f'{L}-3{k}'); g.click('#nc')
+        for k, j in enumerate({'rat': (1, 2, 1), 'add': (1, 2, 1), 'mult': (1, 2, 1), 'qop': (1, 1, 2)}[L]): [g.click('[data-d="%d"]' % (n < j)) for n in range(1, j + 1)]; shot(f'{L}-3{k}'); g.click('#nc')
         assert nxt() and '3 / 3' in g.inner_text('#body')
         go(f'#/{L}/4')
         truth = {'rat': '10110', 'add': '01110', 'mult': '11001', 'qop': '11001'}[L]

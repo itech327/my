@@ -143,20 +143,8 @@ window.KIT = ({ $, $$, esc, both, toast, finish }) => {
 
   /* toucher la première ligne fausse ; la ligne 0 est la donnée */
   const detective = (n, cases) => el => {
-    const box = head(el, 'Le détective', 'المحقق'); let k = 0, score = 0;
-    const next = () => {
-      if (k === cases.length) { box.innerHTML = `<div class="panel"><p class="big">${score} / ${cases.length}</p>${bi('Fautes trouvées du premier coup.', 'الأخطاء التي وجدتها من المحاولة الأولى.')}</div>`; finish(n); return; }
-      const c = cases[k]; let first = true;
-      box.innerHTML = `<div class="panel"><h3>Enquête ${k + 1} sur ${cases.length} : touche la première ligne fausse</h3><p class="ar">المس أول سطر خاطئ</p><div class="lines">${c.l.map((l, j) => `<button type="button" data-j="${j}"${j ? '' : ' disabled'}>${line(l)}</button>`).join('')}</div><div id="fb" aria-live="polite"></div></div>`;
-      $$('[data-j]', box).forEach(b => b.onclick = () => {
-        if (+b.dataset.j !== c.bad) { first = false; b.disabled = true; $('#fb', box).innerHTML = why(false, 'Cette ligne découle bien de la précédente. Cherche encore.', 'هذا السطر صحيح بالنسبة لما قبله. ابحث أيضاً.'); return; }
-        if (first) score++;
-        $$('[data-j]', box).forEach(x => x.disabled = true); b.classList.add('wrong');
-        $('#fb', box).innerHTML = why(true, c.f, c.a) + '<div class="row"><button class="primary" type="button" id="nc">Continuer</button></div>';
-        $('#nc', box).onclick = () => { k++; next(); };
-      });
-    };
-    next();
+    const box = head(el, 'Le détective', 'المحقق');
+    ENQUETE(box, cases, { line, expl: c => bi(c.f, c.a), done: () => finish(n) });
   };
 
   /* vrai ou faux : [énoncé, vrai ?, explication, شرح] */

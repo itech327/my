@@ -130,22 +130,8 @@ if (typeof window !== 'undefined') window.PY = ({ $, $$, esc, ar, both, toast, f
       { l: ['RST rectangle en S, RS = 9, ST = 12', 'RT = RS + ST', 'RT = 21'], bad: 1, f: 'On additionne les carrés : RT² = 81 + 144 = 225, RT = 15.', a: 'نجمع المربعين لا الطولين.' },
       { l: ['KLM rectangle en L, KM = 13, KL = 5', 'KL² = KM² + LM²', '25 = 169 + LM²'], bad: 1, f: 'L’hypoténuse est [KM], en face de L : KM² = KL² + LM².', a: 'الوتر هو <bdi dir="ltr">[KM]</bdi> المقابل للزاوية القائمة.' },
     ];
-    let k = 0, score = 0;
     el.innerHTML = `<h2>Le détective</h2><p class="ar">المحقق</p><div id="cases"></div>`;
-    const next = () => {
-      const box = $('#cases', el);
-      if (k === cases.length) { box.innerHTML = `<div class="panel"><p class="big">${score} / ${cases.length}</p>${bi('Fautes trouvées du premier coup.', 'الأخطاء التي وجدتها من المحاولة الأولى.')}</div>`; finish(3); return; }
-      const c = cases[k]; let first = true;
-      box.innerHTML = `<div class="panel"><h3>Enquête ${k + 1} sur ${cases.length} : touche la première ligne fausse</h3><p class="ar">المس أول سطر خاطئ</p><div class="lines">${c.l.map((l, j) => `<button type="button" data-j="${j}"${j ? '' : ' disabled'}><bdi dir="ltr">${l}</bdi></button>`).join('')}</div><div id="fb" aria-live="polite"></div></div>`;
-      $$('[data-j]', box).forEach(b => b.onclick = () => {
-        if (+b.dataset.j !== c.bad) { first = false; b.disabled = true; $('#fb', box).innerHTML = `<div class="why no">${bi('Cette ligne découle bien de la précédente. Cherche encore.', 'هذا السطر صحيح بالنسبة لما قبله. ابحث أيضاً.')}</div>`; return; }
-        if (first) score++;
-        $$('[data-j]', box).forEach(x => x.disabled = true);
-        $('#fb', box).innerHTML = `<div class="why">${bi(c.f, c.a)}</div><div class="row"><button class="primary" type="button" id="nc">Continuer</button></div>`;
-        $('#nc', box).onclick = () => { k++; next(); };
-      });
-    };
-    next();
+    ENQUETE($('#cases', el), cases, { line: l => `<bdi dir="ltr">${l}</bdi>`, expl: c => bi(c.f, c.a), done: () => finish(3) });
   }
 
   /* 5 · la réciproque : l'œil ne suffit pas */

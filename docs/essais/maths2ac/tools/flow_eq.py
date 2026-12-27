@@ -40,7 +40,7 @@ with sync_playwright() as p:
     assert nxt(); shot('3end')
     go('#/eq/4')
     for i in range(3): g.click('#more')
-    for i, bad in enumerate((1, 2, 1)): g.click(f'[data-j="{bad}"]'); shot(f'4{i}'); g.click('#nc')
+    for i, bad in enumerate((1, 2, 1)): [g.click('[data-d="%d"]' % (n < bad)) for n in range(1, bad + 1)]; shot(f'4{i}'); g.click('#nc')
     assert nxt()
     go('#/eq/5'); shot('5a')
     for i, (o, s) in enumerate(((1, 8), (0, 5), (2, 6))):

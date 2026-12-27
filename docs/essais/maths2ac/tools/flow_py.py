@@ -25,7 +25,7 @@ with sync_playwright() as p:
     go('#/py/2'); shot('2a'); g.fill('#t', '120'); shot('2b'); g.fill('#t', '90'); assert nxt() and '9 + 16 = 25' in g.inner_text('#e'); shot('2c')
     go('#/py/3'); shot('3a'); g.click('#mv'); shot('3b'); assert nxt()
     go('#/py/4')
-    for i, bad in enumerate((3, 1, 1)): g.click(f'[data-j="{bad}"]'); shot(f'4{i}'); g.click('#nc')
+    for i, bad in enumerate((3, 1, 1)): [g.click('[data-d="%d"]' % (n < bad)) for n in range(1, bad + 1)]; shot(f'4{i}'); g.click('#nc')
     assert nxt()
     go('#/py/5')
     for i, o in enumerate('10101'): g.click(f'[data-o="{o}"]'); shot(f'5{i}'); g.click('#nc')

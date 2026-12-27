@@ -164,22 +164,10 @@ if (typeof window !== 'undefined') window.EQ = ({ $, $$, esc, ar, both, toast, f
       { l: [`7x = 2x + 20`, '5x = 20', `x = 15`], bad: 2, f: 'x est multiplié par 5 : on divise, x = 4.', a: 'x مضروب في 5: نقسم ولا نطرح.' },
       { l: [`2(x + 5) = 16`, '2x + 5 = 16', '2x = 11'], bad: 1, f: 'Le 2 multiplie aussi le 5 : 2x + 10 = 16.', a: '2 تُضرب في 5 أيضاً.' },
     ];
-    let shown = 0, k = 0, score = 0;
+    let shown = 0;
     el.innerHTML = `<h2>Le détective</h2><p class="ar">المحقق</p><div class="lines" id="ex"></div><div id="note" aria-live="polite"></div><div class="row"><button class="primary" type="button" id="more">Ligne suivante</button></div><div id="cases"></div>`;
     const line = () => { $('#ex', el).insertAdjacentHTML('beforeend', `<div><bdi dir="ltr">${ex[shown][0]}</bdi></div>`); $('#note', el).innerHTML = both(ex[shown][1], ex[shown][2]); shown++; if (shown === ex.length) { $('#more', el).hidden = true; inquiry(); } };
-    const inquiry = () => {
-      const box = $('#cases', el);
-      if (k === cases.length) { box.innerHTML = `<div class="panel"><p class="big">${score} / ${cases.length}</p>${bi('Fautes trouvées du premier coup.', 'الأخطاء التي وجدتها من المحاولة الأولى.')}</div>`; finish(3); return; }
-      const c = cases[k]; let first = true;
-      box.innerHTML = `<div class="panel"><h3>Enquête ${k + 1} sur ${cases.length} : touche la première ligne fausse</h3><p class="ar">المس أول سطر خاطئ</p><div class="lines">${c.l.map((l, j) => `<button type="button" data-j="${j}"${j ? '' : ' disabled'}><bdi dir="ltr">${l}</bdi></button>`).join('')}</div><div id="fb" aria-live="polite"></div></div>`;
-      $$('[data-j]', box).forEach(b => b.onclick = () => {
-        if (+b.dataset.j !== c.bad) { first = false; b.disabled = true; $('#fb', box).innerHTML = `<div class="why no">${bi('Cette ligne découle bien de la précédente. Cherche encore.', 'هذا السطر صحيح بالنسبة لما قبله. ابحث أيضاً.')}</div>`; return; }
-        if (first) score++;
-        $$('[data-j]', box).forEach(x => x.disabled = true);
-        $('#fb', box).innerHTML = `<div class="why">${both(c.f, c.a)}</div><div class="row"><button class="primary" type="button" id="nc">Continuer</button></div>`;
-        $('#nc', box).onclick = () => { k++; inquiry(); };
-      });
-    };
+    const inquiry = () => ENQUETE($('#cases', el), cases, { line: l => `<bdi dir="ltr">${l}</bdi>`, expl: c => both(c.f, c.a), done: () => finish(3) });
     $('#more', el).onclick = line; line();
   }
 
