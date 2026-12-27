@@ -85,7 +85,7 @@ if (typeof window !== 'undefined') window.QQ = ({ $, $$, esc, both, toast, finis
   const math = t => esc(t).replace(/\{(\w+)\/(\w+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>').replace(/\^(−?\d+)/g, '<sup>$1</sup>');
   const train = (el, key) => {
     const GOAL = 6, list = QG.G[key]; let k = 0, good = 0, ex;
-    el.innerHTML = `<h2>Fractions et décimaux</h2><p class="ar">الكسور والأعداد العشرية</p><p>Les mêmes règles, avec des nombres rationnels. Écris <b>3/4</b> ou <b>0,75</b>.</p><p class="ar">نفس القواعد مع الأعداد الجذرية.</p><div class="bar" role="progressbar" aria-label="Réponses justes" aria-valuemin="0" aria-valuemax="${GOAL}" aria-valuenow="0" id="pb"><i style="width:0"></i></div><p id="cnt"></p><div id="q"></div>`;
+    el.innerHTML = `<h2>Fractions et décimaux</h2><p class="ar">الكسور والأعداد العشرية</p><p>Les mêmes règles, avec des nombres rationnels. Pour répondre, tape par exemple <b>3/4</b> ou <b>0,75</b>.</p><p class="ar">نفس القواعد مع الأعداد الجذرية.</p><div class="bar" role="progressbar" aria-label="Réponses justes" aria-valuemin="0" aria-valuemax="${GOAL}" aria-valuenow="0" id="pb"><i style="width:0"></i></div><p id="cnt"></p><div id="q"></div>`;
     const count = () => { $('#cnt', el).textContent = `${ex.kind} · ${Math.min(good, GOAL)} sur ${GOAL} du premier coup`; $('#pb i', el).style.width = Math.min(100, good / GOAL * 100) + '%'; $('#pb', el).setAttribute('aria-valuenow', String(Math.min(good, GOAL))); };
     const next = () => {
       ex = list[k++ % list.length](Math.random); count();
