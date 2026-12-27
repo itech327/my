@@ -170,7 +170,7 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       close: ['Retour au téléphone de Salma : [[{3/4} − {1/3} = {9/12} − {4/12} = {5/12}]]. Il lui reste 5 douzièmes de batterie, un peu moins de la moitié.', 'نعود إلى هاتف سلمى: بقي [[{5/12}]] من البطارية، أي أقل بقليل من النصف.'],
     }),
     G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['On calcule [[{2/5} − (−{1/3})]], une étape à la fois.', 'نحسب [[{2/5} − (−{1/3})]] خطوة بخطوة.'], [
-      ['Étape 1 : on remplace la soustraction par une addition.', 'الخطوة [[1]]: نعوّض الطرح بالجمع.', ['[[{2/5} + (−{1/3})]]', '[[{2/5} + {1/3}]]'], 1, 'On ajoute l’opposé de [[−{1/3}]], c’est [[{1/3}]].', 'نضيف مقابل [[−{1/3}]] وهو [[{1/3}]].'],
+      ['Étape 1 : on remplace la soustraction par une addition. Laquelle est juste ?', 'الخطوة [[1]]: نعوّض الطرح بالجمع. أيّهما صحيح؟', ['[[{2/5} + (−{1/3})]]', '[[{2/5} + {1/3}]]'], 1, 'On ajoute l’opposé de [[−{1/3}]], c’est [[{1/3}]].', 'نضيف مقابل [[−{1/3}]] وهو [[{1/3}]].'],
       ['Étape 2 : quel dénominateur commun choisir pour 5 et 3 ?', 'الخطوة [[2]]: ما المقام الموحد؟', ['8', '15'], 1, '15 est dans la table de 5 et dans celle de 3.', '[[15]] يوجد في جدولي [[5]] و [[3]].'],
       ['Étape 3 : [[{6/15} + {5/15}]] donne :', 'الخطوة [[3]]: [[{6/15} + {5/15}]] يساوي:', ['[[{11/15}]]', '[[{11/30}]]', '[[{30/15}]]'], 0, 'On additionne les numérateurs et on garde 15.', 'نجمع البسطين ونحتفظ بالمقام [[15]].'],
     ], () => bi('Tu as fait les trois gestes : l’opposé, le même dénominateur, l’addition des numérateurs. À toi de jouer.', 'أنجزت الخطوات الثلاث: المقابل ثم توحيد المقام ثم جمع البسطين. الآن دورك.')),

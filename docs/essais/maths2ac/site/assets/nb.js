@@ -118,7 +118,7 @@ if (typeof window !== 'undefined') window.NB = ({ $, $$, esc, toast, finish, pic
 
   /* ---- labo 2 : additionner avec le même découpage ---- */
   const bandes = el => {
-    const box = head(el, 'Le même découpage', 'نفس التقسيم'), got = new Set(), s = deux(box, [1, 2, 1, 4], ['haut bleu', 'bas bleu', 'haut vert', 'bas vert']);
+    const box = head(el, 'Le même découpage', 'نفس التقسيم'), got = new Set(), s = deux(box, [1, 2, 1, 4], ['haut bleu', 'bas bleu', 'haut vert', 'bas vert'].map((t, i) => `${t}<br><small class="ar">${i % 2 ? 'المقام' : 'البسط'}</small>`));
     const ms = [['Obtiens [[{5/6}]].', 'احصل على [[{5/6}]].'], ['Obtiens exactement 1 avec deux dénominateurs différents (aucune barre vide ni pleine).', 'احصل على 1 بالضبط بمقامين مختلفين.'], ['Dépasse 1.', 'تجاوز 1.']];
     box.classList.add('bn'); box.innerHTML = `${bi('Deux fractions, une somme. Fais glisser les curseurs : la troisième barre montre le découpage commun.', 'كسران ومجموعهما. حرك المؤشرات: الشريط الثالث يبين التقسيم المشترك.')}${bi('Chaque barre va de 0 à 2 : le trait du milieu marque 1.', 'كل شريط يمتد من 0 إلى 2، والخط الأوسط هو 1.')}<div id="fig"></div>${s.html}<div class="eq" id="e" aria-live="polite"></div>${missions(ms)}`;
     const draw = touched => {
