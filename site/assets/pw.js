@@ -125,22 +125,8 @@ if (typeof window !== 'undefined') window.PW = ({ $, $$, both, toast, finish, pi
       { l: ['3<sup>2</sup> + 3<sup>3</sup>', '3<sup>5</sup>', '243'], bad: 1, f: 'La règle vaut pour un produit, pas pour une somme : 9 + 27 = 36.', a: 'القاعدة للجداء لا للمجموع.' },
       { l: ['10<sup>6</sup> ÷ 10<sup>2</sup>', '10<sup>6−2</sup> = 10<sup>4</sup>', '40'], bad: 2, f: '10<sup>4</sup> = 10 000, pas 10 × 4.', a: 'القوة ليست جداء الأساس في الأس.' },
     ];
-    let k = 0, score = 0;
     el.innerHTML = `<h2>Le détective</h2><p class="ar">المحقق</p><div id="c"></div>`;
-    const next = () => {
-      const box = $('#c', el);
-      if (k === C.length) { box.innerHTML = `<div class="panel"><p class="big">${score} / ${C.length}</p>${bi('Fautes trouvées du premier coup.', 'الأخطاء التي وجدتها من المحاولة الأولى.')}</div>`; finish(3); return; }
-      const c = C[k]; let first = true;
-      box.innerHTML = `<h3>Enquête ${k + 1} sur ${C.length} : touche la première ligne fausse</h3><p class="ar">المس أول سطر خاطئ</p><div class="lines">${c.l.map((l, j) => `<button type="button" data-j="${j}"${j ? '' : ' disabled'}>${ltr(l)}</button>`).join('')}</div><div id="fb" aria-live="polite"></div>`;
-      $$('[data-j]', box).forEach(b => b.onclick = () => {
-        if (+b.dataset.j !== c.bad) { first = false; b.disabled = true; $('#fb', box).innerHTML = `<div class="why no">${bi('Cette ligne découle bien de la précédente. Cherche encore.', 'هذا السطر صحيح بالنسبة لما قبله.')}</div>`; return; }
-        if (first) score++;
-        $$('[data-j]', box).forEach(x => x.disabled = true);
-        $('#fb', box).innerHTML = `<div class="why">${bi(c.f, c.a)}</div><div class="row"><button class="primary" type="button" id="nc">Continuer</button></div>`;
-        $('#nc', box).onclick = () => { k++; next(); };
-      });
-    };
-    next();
+    ENQUETE($('#c', el), C, { line: l => ltr(l), expl: c => bi(c.f, c.a), done: () => finish(3) });
   }
 
   function voyage(el) {

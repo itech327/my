@@ -527,7 +527,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
         opts: [['Les médianes', 'المتوسطات', 'Elles donnent le point d’équilibre du triangle, pas la même distance aux sommets.', 'تعطي مركز التوازن وليس نفس البعد عن الرؤوس.'], ['Les médiatrices', 'الواسطات', 'Un point de la médiatrice de [AB] est à la même distance de A et de B. Là où elles se coupent, les trois distances sont égales.', 'كل نقطة من واسط [AB] لها نفس البعد عن A و B.'], ['Les bissectrices', 'المنصفات', 'Elles donnent la même distance aux trois côtés, pas aux trois villages.', 'تعطي نفس البعد عن الأضلاع وليس عن الرؤوس.']], good: 1 }),
       droites,
       K.detective(2, [
-        { l: ['(d) est la médiatrice de [BC]', 'donc (d) passe par A'], bad: 1, f: 'La médiatrice de [BC] passe par le milieu de [BC], pas forcément par A.', a: 'واسط [BC] لا يمر بالضرورة من A.' },
+        { l: ['(d) est la médiatrice de [BC]', 'donc (d) ⊥ (BC)', 'donc (d) passe par A'], bad: 2, f: 'La médiatrice de [BC] passe par le milieu de [BC], pas forcément par A.', a: 'واسط [BC] لا يمر بالضرورة من A.' },
         { l: ['G centre de gravité, [AM] médiane', 'donc G est sur [AM]', 'et AG = GM'], bad: 2, f: 'AG = 2 × GM : G est aux deux tiers depuis le sommet.', a: 'AG = 2 × GM.' },
         { l: ['(AH) est la hauteur issue de A', 'donc (AH) ⊥ (BC)', 'et H est toujours le milieu de [BC]'], bad: 2, f: 'La hauteur est perpendiculaire à (BC) ; elle ne passe par le milieu que si AB = AC.', a: 'لا تمر من المنتصف إلا إذا كان AB = AC.' },
       ]),
@@ -545,7 +545,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
         opts: [['Une ligne droite', 'خط مستقيم', 'Le coin monte puis redescend : ce n’est pas une droite.', 'الرأس يصعد ثم ينزل: ليس مستقيما.'], ['Un arc aplati, moins haut qu’un demi-cercle', 'قوس مسطح، أقل علوا من نصف دائرة', 'En haut, le coin est à AB ÷ 2 de la droite (AB) : exactement la hauteur d’un demi-cercle.', 'في الأعلى يبعد الرأس عن (AB) بنصف AB.'], ['Un demi-cercle', 'نصف دائرة', 'Le coin reste à la même distance du milieu de [AB] : la moitié de AB.', 'يبقى الرأس على نفس البعد من منتصف [AB].']], good: 2 }),
       equerre,
       K.detective(2, [
-        { l: ['ABC est rectangle en A', 'donc le centre de son cercle circonscrit est le milieu de [AB]'], bad: 1, f: 'Le centre est le milieu de l’hypoténuse [BC].', a: 'المركز هو منتصف الوتر [BC].' },
+        { l: ['ABC est rectangle en A', 'donc son hypoténuse est [BC]', 'donc le centre de son cercle circonscrit est le milieu de [AB]'], bad: 2, f: 'Le centre est le milieu de l’hypoténuse [BC].', a: 'المركز هو منتصف الوتر [BC].' },
         { l: ['M est sur le cercle de diamètre [AB]', 'donc AMB est un triangle rectangle', 'rectangle en A'], bad: 2, f: 'L’angle droit est en M, face au diamètre.', a: 'الزاوية القائمة عند M.' },
         { l: ['O milieu de [BC] et OA = BC ÷ 2 = 4', 'donc ABC est rectangle en A', 'et BC = 4'], bad: 2, f: 'BC = 2 × OA = 8.', a: 'BC = 8.' },
       ]),
@@ -563,7 +563,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
         opts: [['8,7 m', '8,7 m', 'C’est la hauteur atteinte, pas la distance au sol.', 'هذا هو الارتفاع وليس البعد.'], ['5 m', '5 m', 'À 60°, la distance au mur vaut exactement la moitié de l’échelle : cos 60° = 0,5.', 'عند 60° البعد هو نصف طول السلم.'], ['6 m', '6 m', 'L’angle 60° n’est pas une longueur.', '60° ليست طولا.']], good: 1 }),
       echelle,
       K.detective(2, [
-        { l: ['ABC est rectangle en A', 'donc cos B = AB ÷ AC'], bad: 1, f: 'Le cosinus divise le côté adjacent par l’hypoténuse : cos B = AB ÷ BC.', a: 'cos B = AB ÷ BC.' },
+        { l: ['ABC est rectangle en A', 'donc l’hypoténuse est [BC]', 'donc cos B = AB ÷ AC'], bad: 2, f: 'Le cosinus divise le côté adjacent par l’hypoténuse : cos B = AB ÷ BC.', a: 'cos B = AB ÷ BC.' },
         { l: ['cos B = 0,5', 'et l’hypoténuse mesure 8', 'donc le côté adjacent mesure 16'], bad: 2, f: 'Adjacent = 8 × 0,5 = 4.', a: 'المحادي = 4.' },
         { l: ['côté adjacent = 6', 'hypoténuse = 10', 'donc cos B = 10 ÷ 6'], bad: 2, f: 'cos B = 6 ÷ 10 = 0,6. Un cosinus ne dépasse pas 1.', a: 'cos B = 0,6.' },
       ]),
@@ -581,7 +581,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
         opts: [['Les coins devant vont plus loin', 'الأركان الأمامية تقطع أكثر', 'Ce serait le cas si le canapé s’étirait ou tournait.', 'هذا يحدث لو دارت أو تمددت.'], ['Tous les coins font le même chemin', 'كل الأركان تقطع نفس المسار', 'Même longueur, même direction, même sens : une seule flèche décrit tout le déplacement. C’est le vecteur.', 'نفس الطول والاتجاه والمنحى: سهم واحد هو المتجهة.'], ['Le coin le plus proche va moins loin', 'الركن الأقرب يقطع أقل', 'Chaque coin vise son propre dessin, à la même distance.', 'كل ركن له هدفه على نفس البعد.']], good: 1 }),
       glisse,
       K.detective(2, [
-        { l: ['M′ est l’image de M par la translation qui transforme A en B', 'donc ABMM′ est un parallélogramme'], bad: 1, f: 'L’ordre compte : c’est ABM′M qui est un parallélogramme.', a: 'المتوازي هو ABM′M.' },
+        { l: ['M′ est l’image de M par la translation qui transforme A en B', 'donc (MM′) // (AB) et MM′ = AB', 'donc ABMM′ est un parallélogramme'], bad: 2, f: 'L’ordre compte : c’est ABM′M qui est un parallélogramme.', a: 'المتوازي هو ABM′M.' },
         { l: ['La translation transforme [MN] en [M′N′]', 'MN = 5 cm', 'donc M′N′ = 5 + AB'], bad: 2, f: 'Une translation conserve les longueurs : M′N′ = 5 cm.', a: 'M′N′ = 5 cm.' },
         { l: ['A′B′C′ est l’image de ABC par une translation', 'le vecteur est très long', 'donc A′B′C′ est plus grand que ABC'], bad: 2, f: 'La figure va plus loin, elle ne grandit pas.', a: 'الشكل يبتعد ولا يكبر.' },
       ]),
@@ -601,7 +601,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
       K.detective(2, [
         { l: ['Échelle 1/1 000', '5 cm sur le plan', 'donc 5 000 m en réalité'], bad: 2, f: '5 × 1 000 = 5 000 cm, soit 50 m.', a: '5000 سم = 50 م.' },
         { l: ['d = 90 km et t = 1 h 30 min', 'donc t = 1,3 h', 'v = 90 ÷ 1,3'], bad: 1, f: '30 min, c’est la moitié d’une heure : t = 1,5 h.', a: 't = 1,5 h.' },
-        { l: ['Aller à 60 km/h, retour à 30 km/h', 'donc la vitesse moyenne est (60 + 30) ÷ 2'], bad: 1, f: 'La vitesse moyenne est la distance totale ÷ la durée totale.', a: 'المسافة الكلية على المدة الكلية.' },
+        { l: ['Aller à 60 km/h, retour à 30 km/h', 'vitesse moyenne = distance totale ÷ durée totale', 'donc la vitesse moyenne est (60 + 30) ÷ 2'], bad: 2, f: 'La vitesse moyenne est la distance totale ÷ la durée totale.', a: 'المسافة الكلية على المدة الكلية.' },
       ]),
       K.vf(3, [
         ['À vitesse constante, la distance est proportionnelle à la durée.', true, 'Le coefficient est la vitesse.', 'المعامل هو السرعة.'],
@@ -618,8 +618,8 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
       ineq,
       K.detective(2, [
         { l: ['On compare −7 et −3', 'On sait que 7 > 3', 'donc −7 > −3'], bad: 2, f: 'Sur la droite graduée, −7 est à gauche de −3 : −7 < −3.', a: '−7 أصغر من −3.' },
-        { l: ['x > 2', 'donc −3x > −6'], bad: 1, f: 'Multiplier par un négatif retourne le sens : −3x < −6.', a: 'ينقلب الاتجاه.' },
-        { l: ['a < b', 'donc a − 5 > b − 5'], bad: 1, f: 'Soustraire le même nombre conserve l’ordre.', a: 'الطرح يحافظ على الترتيب.' },
+        { l: ['x > 2', 'on multiplie les deux membres par −3', 'donc −3x > −6'], bad: 2, f: 'Multiplier par un négatif retourne le sens : −3x < −6.', a: 'ينقلب الاتجاه.' },
+        { l: ['a < b', 'on soustrait 5 aux deux membres', 'donc a − 5 > b − 5'], bad: 2, f: 'Soustraire le même nombre conserve l’ordre.', a: 'الطرح يحافظ على الترتيب.' },
       ]),
       K.vf(3, [
         ['Si a < b, alors a + c < b + c, même si c est négatif.', true, 'L’addition conserve toujours l’ordre.', 'الجمع يحافظ دائما.'],
@@ -637,7 +637,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
       K.detective(2, [
         { l: ['Notes : 10 ; 10 ; 16', 'moyenne = (10 + 16) ÷ 2', 'donc moyenne = 13'], bad: 1, f: 'Il faut compter le 10 deux fois : (10 + 10 + 16) ÷ 3 = 12.', a: 'نحسب 10 مرتين.' },
         { l: ['Notes : 5 ; 7 ; 7 ; 9', 'le 7 apparaît 2 fois', 'donc le mode est 2'], bad: 2, f: 'Le mode est la note, ici 7, pas son effectif.', a: 'المنوال هو 7.' },
-        { l: ['Effectifs : 3 ; 5 ; 2', 'effectifs cumulés : 3 ; 5 ; 10'], bad: 1, f: 'On ajoute à chaque fois : 3 ; 8 ; 10.', a: '3 ثم 8 ثم 10.' },
+        { l: ['Effectifs : 3 ; 5 ; 2', 'le premier effectif cumulé est 3', 'effectifs cumulés : 3 ; 5 ; 10'], bad: 2, f: 'On ajoute à chaque fois : 3 ; 8 ; 10.', a: '3 ثم 8 ثم 10.' },
       ]),
       K.vf(3, [
         ['La moyenne peut n’être aucune des notes de la série.', true, 'Exemple : 10 et 13 donnent 11,5.', 'مثلا 11,5.'],
@@ -672,7 +672,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
       miroir,
       K.detective(2, [
         { l: ['(Δ) est la médiatrice de [AA′]', 'donc (AA′) ⊥ (Δ)', 'et le milieu de [AA′] est A'], bad: 2, f: 'Le milieu de [AA′] est un point de (Δ), pas le point A.', a: 'منتصف [AA′] نقطة من المحور وليس A.' },
-        { l: ['A′ et B′ sont les symétriques de A et B', 'donc A′B′ = 2 × AB'], bad: 1, f: 'La symétrie conserve les longueurs : A′B′ = AB.', a: 'التماثل يحافظ على المسافات: A′B′ = AB.' },
+        { l: ['A′ et B′ sont les symétriques de A et B', 'donc [A′B′] est le symétrique de [AB]', 'donc A′B′ = 2 × AB'], bad: 2, f: 'La symétrie conserve les longueurs : A′B′ = AB.', a: 'التماثل يحافظ على المسافات: A′B′ = AB.' },
         { l: ['M appartient à (Δ)', 'donc son symétrique est M lui-même', 'et MM′ = 2 cm'], bad: 2, f: 'M′ = M, donc MM′ = 0.', a: 'M′ = M إذن MM′ = 0.' },
       ]),
       K.vf(3, [
@@ -690,7 +690,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
       milieux,
       K.detective(2, [
         { l: ['M milieu de [AB], N milieu de [AC]', 'donc (MN) // (BC)', 'et MN = 2 × BC'], bad: 2, f: 'C’est l’inverse : BC = 2 × MN.', a: 'العكس: BC = 2 × MN.' },
-        { l: ['M milieu de [AB], N un point de [AC]', 'donc (MN) // (BC)'], bad: 1, f: 'N doit être le milieu de [AC] : avec un seul milieu, rien n’est sûr.', a: 'يجب أن يكون N منتصف [AC].' },
+        { l: ['M milieu de [AB], N un point de [AC]', 'donc N est entre A et C', 'donc (MN) // (BC)'], bad: 2, f: 'N doit être le milieu de [AC] : avec un seul milieu, rien n’est sûr.', a: 'يجب أن يكون N منتصف [AC].' },
         { l: ['M milieu de [AB] et (MN) // (BC)', 'N est sur [AC]', 'donc AN = AC'], bad: 2, f: 'La réciproque dit : N est le milieu de [AC], donc AN = AC ÷ 2.', a: 'N منتصف [AC] إذن AN = AC ÷ 2.' },
       ]),
       K.vf(3, [

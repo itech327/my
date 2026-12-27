@@ -225,21 +225,10 @@ function detective(el) {
   const add = () => {
     $('#ex', el).insertAdjacentHTML('beforeend', `<div>${ex[i][0]}</div>`);
     $('#note', el).innerHTML = both(ex[i][1], ex[i][2]);
-    if (++i === ex.length) { $('#more', el).hidden = true; game(0, 0); }
+    if (++i === ex.length) { $('#more', el).hidden = true; game(); }
   };
   $('#more', el).onclick = add; add();
-  function game(k, score) {
-    const box = $('#cases', el);
-    if (k === cases.length) { box.innerHTML = `<div class="panel"><p class="big">${score} / ${cases.length}</p><p>Fautes trouvées du premier coup.</p><p class="ar">الأخطاء التي وجدتها من المحاولة الأولى.</p></div>`; finish(2); return; }
-    const c = cases[k]; let first = true;
-    box.innerHTML = `<div class="panel"><h3>Enquête ${k + 1} sur ${cases.length} : touche la première ligne fausse</h3><p class="ar">المس أول سطر خاطئ</p><div class="lines">${c.lines.map((l, j) => `<button type="button" data-j="${j}"${j ? '' : ' disabled'}>${l}</button>`).join('')}</div><div id="fb" aria-live="polite"></div></div>`;
-    $$('[data-j]', box).forEach(b => b.onclick = () => {
-      if (+b.dataset.j !== c.bad) { first = false; b.disabled = true; $('#fb', box).innerHTML = `<div class="why no">Cette ligne découle bien de la précédente. Cherche encore.<p class="ar">هذا السطر صحيح بالنسبة لما قبله. ابحث أيضاً.</p></div>`; return; }
-      $$('[data-j]', box).forEach(x => x.disabled = true); b.classList.add('wrong');
-      $('#fb', box).innerHTML = `<div class="why">${both(c.fr, c.ar)}</div><div class="row"><button class="primary" type="button" id="nc">Continuer</button></div>`;
-      $('#nc', box).onclick = () => game(k + 1, score + (first ? 1 : 0));
-    });
-  }
+  function game() { ENQUETE($('#cases', el), cases, { line: l => l, expl: c => both(c.fr, c.ar), done: () => finish(2) }); }
 }
 
 /* ---- 4 · teach the machine ---- */
