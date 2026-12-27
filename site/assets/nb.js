@@ -168,7 +168,7 @@ if (typeof window !== 'undefined') window.NB = ({ $, $$, esc, toast, finish, pic
         const r = run[o[i]](v[i], v[i + 1]);
         v.splice(i, 2, r); o.splice(i, 1); if (i === p) p = undefined; else if (p > i) p--;
         if (o.length) { show(why(true, 'Bien : une opération de moins.', 'أحسنت: عملية أقل.')); return; }
-        box.innerHTML = `<p class="eq">${mx('= ' + fr(v[0]))}</p>${why(true, 'Résultat obtenu dans le bon ordre.', 'وصلت إلى النتيجة بالترتيب الصحيح.')}<div class="row"><button class="primary" type="button" id="nc">${k < E.length - 1 ? 'Expression suivante' : 'Terminé'}</button></div>`;
+        box.innerHTML = `<p class="eq">${mx('= ' + fr(v[0]))}</p>${why(true, 'Résultat obtenu dans le bon ordre.', 'وصلت إلى النتيجة بالترتيب الصحيح.')}<div class="row"><button${k < E.length - 1 ? ' class="primary"' : ''} type="button" id="nc">${k < E.length - 1 ? 'Expression suivante' : 'Recommencer les trois'}</button></div>`;
         if (k === E.length - 1) finish(1);
         $('#nc', box).onclick = () => { if (k < E.length - 1) k++; else k = 0; load(); };
       });
@@ -250,7 +250,7 @@ if (typeof window !== 'undefined') window.NB = ({ $, $$, esc, toast, finish, pic
     ]),
     qop: lesson('qop', ['Les quatre opérations', 'العمليات الأربع', 'Même calcul, deux ordres, deux résultats : un seul est juste.', 'نفس الحساب بترتيبين يعطي نتيجتين، واحدة فقط صحيحة.'],
       ['Quelle opération d’abord ?', 'بأي عملية نبدأ؟', 'Toucher l’opération au bon moment'], G.qop, [
-      K.estimate(0, { hook: window.HOOKS.qop, t: 'Trois demis, combien ?', ta: 'ثلاثة أنصاف، كم؟', q: 'Sans écrire : [[{1/2} + {1/2} × {1/2}]] vaut…', qa: 'دون كتابة: كم يساوي؟',
+      K.estimate(0, { hook: window.HOOKS.qop, t: 'Combien ça fait ?', ta: 'كم يساوي هذا؟', q: 'Sans écrire : [[{1/2} + {1/2} × {1/2}]] vaut…', qa: 'دون كتابة: كم يساوي؟',
         opts: [['[[{1/2}]]', 'نصف', 'Tu as additionné d’abord. La multiplication passe avant.', 'بدأت بالجمع، والضرب أسبق.'], ['[[{3/4}]]', 'ثلاثة أرباع', 'D’abord le produit [[{1/4}]], puis [[{1/2} + {1/4}]].', 'الجداء أولاً ثم الجمع.'], ['[[{3/2}]]', 'ثلاثة أنصاف', 'Les trois nombres ne sont pas tous additionnés : il y a un signe ×.', 'هناك علامة ضرب.']], good: 1 }),
       prio,
       K.detective(2, [

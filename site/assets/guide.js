@@ -235,5 +235,56 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       ['Sans calculer : [[20 × {7/8}]] est…', 'دون حساب: هذا الجداء…', [['plus grand que 20', 'أكبر من [[20]]'], ['plus petit que 20', 'أصغر من [[20]]']], 1, '[[{7/8}]] est entre 0 et 1 : le produit est plus petit que 20.', 'الضرب في عدد بين [[0]] و[[1]] يصغّر.', 0],
     ], bilan('mult', () => mult)),
   };
-  return { home, data: { rat, add, mult } };
+  /* ---- les quatre opérations ---- */
+  /* les bouteilles ne sont pas découpées : le reste ne se lit pas sur le dessin */
+  const juice = `<svg class="anim run" viewBox="0 -8 360 184" role="img" aria-label="Deux bouteilles d’un litre et trois verres d’un quart de litre" direction="ltr">
+    <rect class="sky" y="-8" width="360" height="184" rx="10"/>
+    <text x="91" y="9" class="lbl" text-anchor="middle">au départ</text><text x="257" y="54" class="lbl h1" text-anchor="middle">à servir</text>
+    ${[40, 98].map(x => `<rect class="case" x="${x + 13}" y="18" width="18" height="18" rx="3"/><rect class="case" x="${x}" y="34" width="44" height="96" rx="10"/><rect class="left" x="${x + 5}" y="44" width="34" height="81" rx="6"/><text x="${x + 22}" y="148" class="lbl" text-anchor="middle">1 L</text>`).join('')}
+    <g class="h1">${[182, 238, 294].map(x => `<path class="case" d="M${x} 70h38l-5 60h-28z"/><path class="left" d="M${x + 4} 92h30l-3 33h-24z"/><text x="${x + 19}" y="148" class="lbl" text-anchor="middle">1/4 L</text>`).join('')}</g>
+    <text x="180" y="172" class="q c h2">il reste : ?</text></svg>`;
+  const qop = {
+    scene: juice, voix: 'voix/asir.mp3?v=1',
+    story: ['Salma a [[2]] litres de jus. Elle remplit [[3]] verres de [[{1/4}]] de litre chacun. Quelle quantité de jus lui reste-t-il\u00a0?',
+      'عند سلمى لتران من العصير. ملأت [[3]] كؤوس، في كل كأس [[{1/4}]] لتر. ما كمية العصير الباقية؟'],
+    goals: [['calculer les parenthèses d’abord', 'حساب ما بين القوسين أولاً'], ['faire × et ÷ avant + et −', 'إنجاز × و ÷ قبل + و −'], ['aller de gauche à droite entre deux opérations de même rang', 'الحساب من اليسار إلى اليمين في العمليات المتساوية الأسبقية']],
+    order: ['A', 0, 1, 'R', 'G', 2, 3, 4, 'B'],
+    path: rat.path,
+    names: { ...rat.names, 0: ['Combien ça fait ?', 'كم يساوي هذا؟'], 1: ['Quelle opération d’abord ?', 'بأي عملية نبدأ؟'] },
+    phases: rat.phases,
+  };
+  qop.views = {
+    A: quiz('A', 'Je me rappelle', 'أتذكر', ['Trois choses que tu connais déjà. Une erreur ici n’est pas grave : on te la rappelle.', 'ثلاثة أشياء تعرفها من قبل. الخطأ هنا عادي، وسنذكرك بها.'], [
+      ['[[{2/3} × {3/4}]] = ?', 'احسب.', ['[[{5/7}]]', '[[{1/2}]]', '[[{8/9}]]'], 1, 'On multiplie puis on simplifie : [[{6/12} = {1/2}]].', 'نضرب ثم نختزل.'],
+      ['[[{1/2} + {1/4}]] = ?', 'احسب.', ['[[{2/6}]]', '[[{1/8}]]', '[[{3/4}]]'], 2, '[[{2/4} + {1/4} = {3/4}]].', 'نوحّد المقام أولاً.'],
+      ['[[3 ÷ {1/4}]] = ?', 'احسب.', ['12', '[[{3/4}]]', '[[{1/12}]]'], 0, 'On multiplie par l’inverse : [[3 × 4 = 12]].', 'نضرب في المقلوب.'],
+    ], (g, n) => `<p class="big">${g} / ${n}</p>${bi('Tu es prêt. Maintenant, plusieurs opérations dans un même calcul.', 'أنت جاهز. الآن عدة عمليات في حساب واحد.')}`),
+    R: fiche('R', {
+      cards: [
+        ['D’abord les parenthèses', 'القوسان أولاً', 'Ce qui est entre parenthèses se calcule avant tout le reste.', 'نحسب ما بين القوسين قبل كل شيء.', '({1/2} + {1/4}) × 4 = {3/4} × 4 = 3'],
+        ['Puis × et ÷', 'ثم الضرب والقسمة', 'La multiplication et la division passent avant l’addition et la soustraction.', 'الضرب والقسمة قبل الجمع والطرح.', '{1/2} + {1/2} × {1/2} = {1/2} + {1/4} = {3/4}'],
+        ['De gauche à droite', 'من اليسار إلى اليمين', '× et ÷ ont le même rang, + et − aussi : on les fait dans l’ordre de lecture.', 'للضرب والقسمة نفس الأسبقية، وكذلك للجمع والطرح: ننجزها من اليسار إلى اليمين.', '6 ÷ 2 × 3 = 3 × 3 = 9'],
+      ],
+      example: {
+        q: ['Calcule [[{1/2} − ({3/4} − {1/4}) ÷ {3/2}]].', 'احسب [[{1/2} − ({3/4} − {1/4}) ÷ {3/2}]].'],
+        lines: [
+          ['{1/2} − {1/2} ÷ {3/2}', 'D’abord la parenthèse : [[{3/4} − {1/4} = {1/2}]].', 'القوسان أولاً.'],
+          ['{1/2} − {1/2} × {2/3} = {1/2} − {1/3}', 'Ensuite la division, avant la soustraction.', 'ثم القسمة قبل الطرح.'],
+          ['{3/6} − {2/6} = {1/6}', 'Enfin la soustraction, au même dénominateur.', 'وأخيراً الطرح بعد توحيد المقام.'],
+        ],
+      },
+      close: ['Retour au jus de Salma : [[2 − 3 × {1/4} = 2 − {3/4} = {5/4}]]. Il reste 5 quarts de litre, soit un litre et un quart.', 'نعود إلى عصير سلمى: بقي [[{5/4}]] لتر، أي لتر وربع.'],
+    }),
+    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['On calcule [[({1/2} + {1/4}) × {2/3} − 1]], une étape à la fois.', 'نحسب [[({1/2} + {1/4}) × {2/3} − 1]] خطوة بخطوة.'], [
+      ['Étape 1 : par quoi commence-t-on ?', 'الخطوة [[1]]: بماذا نبدأ؟', [['la parenthèse', 'القوسان'], ['la multiplication', 'الضرب'], ['la soustraction', 'الطرح']], 0, 'La parenthèse d’abord : [[{1/2} + {1/4} = {3/4}]].', 'القوسان أولاً.'],
+      ['Étape 2 : il reste [[{3/4} × {2/3} − 1]]. Que donne le produit ?', 'الخطوة [[2]]: ما الجداء؟', ['[[{5/7}]]', '[[{1/2}]]', '[[{8/9}]]'], 1, '[[{6/12} = {1/2}]].', 'نضرب ثم نختزل.'],
+      ['Étape 3 : [[{1/2} − 1]] = ?', 'الخطوة [[3]]: احسب.', ['[[{1/2}]]', '[[−{1/2}]]'], 1, '[[{1/2} − {2/2} = −{1/2}]].', 'النتيجة سالبة.'],
+    ], () => bi('Tu as suivi les trois rangs : la parenthèse, le produit, la soustraction. À toi de jouer.', 'اتبعت الأسبقيات الثلاث: القوسان ثم الجداء ثم الطرح. الآن دورك.')),
+    B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Trois questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'ثلاثة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
+      ['[[{1/3} + {2/3} × {1/4}]] = ?', 'احسب.', ['[[{1/4}]]', '[[{1/2}]]', '[[{3/4}]]'], 1, 'Le produit d’abord : [[{1/6}]], puis [[{1/3} + {1/6} = {1/2}]].', 'الجداء أولاً.', 'R'],
+      ['[[(1 − {2/5}) × {5/3}]] = ?', 'احسب.', ['[[{1/3}]]', '[[−{5/3}]]', '1'], 2, 'La parenthèse d’abord : [[{3/5} × {5/3} = 1]].', 'القوسان أولاً.', 'G'],
+      ['[[{1/2} ÷ {1/4} × 2]] = ?', 'احسب.', ['4', '1', '[[{1/4}]]'], 0, 'De gauche à droite : [[{1/2} ÷ {1/4} = 2]], puis [[2 × 2 = 4]].', 'من اليسار إلى اليمين.', 'R'],
+    ], bilan('qop', () => qop)),
+  };
+  return { home, data: { rat, add, mult, qop } };
 };
