@@ -786,7 +786,7 @@ const SPEC = {
   "classes": [
    "2APIC"
   ],
-  "footer": "Air : environ 78 % de diazote, 21 % de dioxygène, 1 % d'autres gaz. Pourcentages arrondis, modèle simplifié de la bougie sous la cloche. Non relu par un professeur."
+  "footer": "Air : environ 78 % de diazote, 21 % de dioxygène, 1 % d'autres gaz. Pourcentages arrondis. Mesure du dioxygène : paille de fer qui rouille. Non relu par un professeur."
  },
  "misconceptions": {
   "oxygene_majoritaire": {
@@ -798,8 +798,8 @@ const SPEC = {
    "ar": "ثنائي أوكسيد الكربون نادر جدا في الهواء."
   },
   "tout_air_brule": {
-   "fr": "La bougie ne consomme que le dioxygène : le diazote reste, l'eau ne remplit pas toute la cloche.",
-   "ar": "الشمعة تستهلك ثنائي الأوكسجين فقط."
+   "fr": "Seul le dioxygène est consommé : le diazote reste, l'eau ne remplit pas toute la cloche.",
+   "ar": "يُستهلك ثنائي الأكسجين فقط، ويبقى ثنائي الآزوت."
   },
   "moitie": {
    "fr": "Le dioxygène représente environ un cinquième de l'air, pas la moitié.",
@@ -1112,8 +1112,8 @@ const SPEC = {
    ]
   },
   {
-   "q": "Une bougie brûle sous une cloche posée sur l'eau, puis s'éteint.\nL'eau monte de :",
-   "ar": "شمعة تحترق تحت ناقوس على الماء ثم تنطفئ.\nيرتفع الماء بمقدار:",
+   "q": "Une paille de fer humide rouille pendant plusieurs jours dans une éprouvette retournée sur l'eau.\nL'eau monte de :",
+   "ar": "صوف الحديد المبلل يصدأ خلال عدة أيام داخل مخبار مقلوب على الماء.\nيرتفع الماء بمقدار:",
    "options": [
     [
      "environ un cinquième du volume d'air",
@@ -1131,8 +1131,8 @@ const SPEC = {
   }
  ],
  "experiment": {
-  "title": "La cloche et la bougie",
-  "intro": "Choisis le volume d'air sous la cloche et le volume de dioxygène que la bougie consomme. Le pourcentage de dioxygène qui reste est recalculé à chaque réglage.",
+  "title": "La cloche et la paille de fer",
+  "intro": "La paille de fer humide rouille sous la cloche. Choisis le volume d'air et le volume de dioxygène que la rouille consomme. La part de dioxygène qui reste est recalculée à chaque réglage.",
   "widget": "curseurs",
   "params": {
    "inputs": [
@@ -1240,48 +1240,71 @@ const SPEC = {
       "sw": 2.5
      },
      {
-      "type": "rect",
-      "x": 155,
-      "y": 105,
-      "w": 20,
-      "h": 45,
-      "fill": "white",
-      "rx": 3
+      "type": "ellipse",
+      "cx": 152,
+      "cy": 48,
+      "rx": 16,
+      "ry": 10,
+      "fill": "none",
+      "stroke": "soft",
+      "sw": 2
      },
      {
       "type": "ellipse",
-      "cx": 165,
-      "cy": "95-6*reste/max(o2,1)",
-      "rx": "3+5*reste/max(o2,1)",
-      "ry": "2+12*reste/max(o2,1)",
-      "fill": "orange",
+      "cx": 170,
+      "cy": 42,
+      "rx": 16,
+      "ry": 10,
+      "fill": "none",
+      "stroke": "soft",
+      "sw": 2
+     },
+     {
+      "type": "ellipse",
+      "cx": 180,
+      "cy": 52,
+      "rx": 16,
+      "ry": 10,
+      "fill": "none",
+      "stroke": "soft",
+      "sw": 2
+     },
+     {
+      "type": "ellipse",
+      "cx": 156,
+      "cy": 49,
+      "rx": 11,
+      "ry": 7,
+      "fill": "none",
       "stroke": "glow-text",
-      "sw": 1.2,
-      "show": "reste>0.5"
+      "sw": 2,
+      "show": "c>0"
      },
      {
-      "type": "line",
-      "x1": 165,
-      "y1": 100,
-      "x2": 170,
-      "y2": 80,
-      "stroke": "soft",
-      "dash": true,
-      "show": "reste<=0.5"
+      "type": "ellipse",
+      "cx": 174,
+      "cy": 46,
+      "rx": 11,
+      "ry": 7,
+      "fill": "none",
+      "stroke": "glow-text",
+      "sw": 2,
+      "show": "c>20"
      },
      {
-      "type": "line",
-      "x1": 170,
-      "y1": 80,
-      "x2": 162,
-      "y2": 62,
-      "stroke": "soft",
-      "dash": true,
-      "show": "reste<=0.5"
+      "type": "ellipse",
+      "cx": 168,
+      "cy": 53,
+      "rx": 11,
+      "ry": 7,
+      "fill": "none",
+      "stroke": "glow-text",
+      "sw": 2,
+      "show": "c>40"
      },
      {
       "type": "text",
-      "x": 285,
+      "x": 325,
       "y": 40,
       "text": "O₂ : {reste:0} mL",
       "size": 12,
@@ -1334,8 +1357,8 @@ const SPEC = {
    "tout"
   ],
   "note": "Air : dioxygène 21 % et diazote 78 %. Dioxygène au départ = 0,21 × volume. Il reste (0,21 × V − consommé) dans (V − consommé) d'air. Modèle simplifié.",
-  "titleAr": "الناقوس والشمعة",
-  "introAr": "اختر حجم الهواء تحت الناقوس وحجم ثنائي الأكسجين الذي تستهلكه الشمعة. تُحسب نسبة ثنائي الأكسجين المتبقية مع كل ضبط."
+  "titleAr": "الناقوس وصوف الحديد",
+  "introAr": "صوف الحديد المبلل يصدأ تحت الناقوس. اختر حجم الهواء وحجم ثنائي الأكسجين الذي يستهلكه الصدأ. تُحسب نسبة ثنائي الأكسجين المتبقية مع كل ضبط."
  },
  "rule": {
   "blocks": [
@@ -1350,22 +1373,21 @@ const SPEC = {
     "ar": "حجم الغاز = النسبة × حجم الهواء."
    },
    {
-    "formula": "bougie : l'eau monte d'environ un cinquième",
-    "text": "Une combustion consomme le dioxygène. Quand il n'y en a presque plus, la flamme s'éteint ; le diazote reste dans la cloche.",
-    "ar": "الاحتراق يستهلك ثنائي الأوكسجين، وعندما ينفد تنطفئ الشعلة."
+    "formula": "paille de fer qui rouille : l'eau monte d'environ un cinquième",
+    "text": "En rouillant, le fer consomme le dioxygène ; le diazote reste. Une bougie, elle, s'éteint avant d'avoir consommé tout le dioxygène : elle ne permet pas de le mesurer.",
+    "ar": "عندما يصدأ الحديد يستهلك ثنائي الأكسجين ويبقى الآزوت. أما الشمعة فتنطفئ قبل استهلاك كل ثنائي الأكسجين، فلا تصلح لقياسه."
    }
   ],
-  "seen": "Avec 200 mL d'air : le dioxygène représente 42 mL, le diazote 156 mL.",
-  "audioText": "القاعدة هي هادي. الهوا خليط د الغازات: تقريبا ثمانية وسبعين فالمية د ثنائي الآزوت، وواحد وعشرين فالمية د ثنائي الأوكسجين. باش نعرفو حجم غاز، كنضربو حجم الهوا فالنسبة مقسومة على ميا. الاحتراق كيستهلك ثنائي الأوكسجين، وملي كيسالي الشعلة كتطفا، وثنائي الآزوت كيبقى.",
-  "audio": "audio/pc-2ac-air-composition-regle.mp3"
+  "seen": "Avec 200 mL d'air : le dioxygène représente 42 mL, le diazote 156 mL."
  },
  "proof": {
-  "title": "Pourquoi la bougie s'éteint-elle ?",
+  "title": "Pourquoi la bougie ne suffit pas à mesurer ?",
   "firstIsFormula": false,
   "paras": [
-   "La combustion a besoin de dioxygène. La flamme consomme celui de la cloche ; l'eau prend la place du gaz disparu, donc elle monte d'environ un cinquième. Quand il n'y a plus assez de dioxygène, la flamme s'éteint, même s'il reste beaucoup de diazote, qui n'entretient pas la combustion."
+   "La flamme s'éteint alors qu'il reste encore la plus grande partie du dioxygène : elle en a besoin d'une proportion suffisante. L'eau monte sous la cloche surtout parce que les gaz chauds se refroidissent et se contractent.",
+   "La paille de fer rouille lentement, sans chauffer l'air : en quelques jours elle consomme presque tout le dioxygène, et l'eau monte d'environ un cinquième."
   ],
-  "ar": "الاحتراق يحتاج إلى ثنائي الأوكسجين، وعندما ينفد تنطفئ الشعلة رغم بقاء ثنائي الآزوت."
+  "ar": "تنطفئ الشمعة وما زال معظم ثنائي الأكسجين موجوداً، ويصعد الماء أساساً لأن الغازات الساخنة تبرد وتتقلص. أما صوف الحديد فيصدأ ببطء ويستهلك تقريباً كل ثنائي الأكسجين، فيرتفع الماء بنحو الخمس."
  },
  "exercises": {
   "levels": [
@@ -1429,7 +1451,7 @@ const SPEC = {
       "pick 200 300 400 500"
      ]
     ],
-    "q": "Sous une cloche, il y a {V:0} mL d'air. Une bougie consomme tout le dioxygène.\nDe combien monte l'eau ?",
+    "q": "Sous une cloche, il y a {V:0} mL d'air. Une paille de fer consomme tout le dioxygène.\nDe combien de mL l'eau monte-t-elle ?",
     "unit": "mL",
     "answer": "0.21*V",
     "digits": 0,
@@ -1443,7 +1465,7 @@ const SPEC = {
       "tout_air_brule"
      ]
     ],
-    "ar": "تحت ناقوس يوجد {V:0} mL من الهواء. شمعة تستهلك كل ثنائي الأكسجين.\nبكم يرتفع الماء؟"
+    "ar": "تحت ناقوس يوجد {V:0} mL من الهواء. صوف الحديد يستهلك كل ثنائي الأكسجين.\nبكم يرتفع الماء؟"
    }
   ]
  },
@@ -1645,7 +1667,9 @@ function openStep(n) {
 
 /* questions */
 function question(q, el, store, key, onDone) {
-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
+  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
+  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
+  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
   el.querySelectorAll('button').forEach(b => b.onclick = () => {
     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();

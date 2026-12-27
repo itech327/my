@@ -294,11 +294,13 @@ function renderTeacher(){
 function modal(html){$('#mBody').innerHTML='';if(typeof html==='string')$('#mBody').innerHTML=html;else $('#mBody').appendChild(html);$('#modal').classList.add('show')}
 function closeModal(){$('#modal').classList.remove('show')}
 $('#modal').addEventListener('click',function(e){if(e.target.id==='modal')closeModal()});
+/* Ordre d'affichage mélangé : la bonne réponse ne doit pas toujours être la première. */
+function mix(n){var a=[],j,r,t;for(j=0;j<n;j++)a.push(j);for(j=n-1;j>0;j--){r=Math.floor(Math.random()*(j+1));t=a[j];a[j]=a[r];a[r]=t}return a}
 function askKey(i){
   var d=DOORS[i],k=d.key,box=h('div');
   box.innerHTML='<div class="eyebrow">Mot de passe · كلمة السر</div><p style="margin:4px 0 8px;font-weight:700">'+k.q+'</p>';
   var hint=h('div',{'class':'hint'},'Indice : '+k.h);
-  k.o.forEach(function(o,j){box.appendChild(h('button',{'class':'opt',on:{click:function(){
+  mix(k.o.length).forEach(function(j){var o=k.o[j];box.appendChild(h('button',{'class':'opt',on:{click:function(){
     if(j===k.a){this.classList.add('ok');st.pass[i]=1;track('key',i);save();setTimeout(function(){closeModal();openDoor(i)},500)}
     else{this.classList.remove('no');void this.offsetWidth;this.classList.add('no');hint.classList.add('show');track('miss',i)}
   }}},o))});
@@ -354,7 +356,7 @@ function renderStep(n){
     });
   }else if(f.t==='qcm'){
     c.appendChild(h('p',{style:'margin:6px 0;font-weight:700'},f.q));
-    f.o.forEach(function(o,j){c.appendChild(h('button',{'class':'opt',on:{click:function(){
+    mix(f.o.length).forEach(function(j){var o=f.o[j];c.appendChild(h('button',{'class':'opt',on:{click:function(){
       if(gain.classList.contains('show'))return;
       if(j===f.a){this.classList.add('ok');win()}else{this.classList.remove('no');void this.offsetWidth;this.classList.add('no');miss(f.h)}
     }}},o))});
@@ -396,7 +398,7 @@ function betLabel(o){return '<span style="display:block">'+o[0]+'</span><span di
 function betBox(c,i,d){if(!d.bet)return;st.bet=st.bet||{};
   var w=h('div',{'class':'bet'});w.innerHTML='<div class="eyebrow">Ton pari · رهانك</div><p>'+d.bet.q+'</p><div class="ar">'+d.bet.qAr+'</div>';
   var o=h('div',{'class':'opts'}),note=h('small');
-  d.bet.o.forEach(function(op,k){var bt=h('button',{type:'button','class':st.bet[i]===k?'on':'',on:{click:function(){st.bet[i]=k;save();[].forEach.call(o.children,function(x,j){x.className=j===k?'on':''});note.textContent='Pari noté. La réponse arrive à la fin de la porte. · سُجّل رهانك، والجواب في آخر الباب.'}}},betLabel(op));o.appendChild(bt)});
+  mix(d.bet.o.length).forEach(function(k){var op=d.bet.o[k],bt=h('button',{type:'button','data-k':k,'class':st.bet[i]===k?'on':'',on:{click:function(){st.bet[i]=k;save();[].forEach.call(o.children,function(x){x.className=+x.getAttribute('data-k')===k?'on':''});note.textContent='Pari noté. La réponse arrive à la fin de la porte. · سُجّل رهانك، والجواب في آخر الباب.'}}},betLabel(op));o.appendChild(bt)});
   if(st.bet[i]!=null)note.textContent='Pari noté. La réponse arrive à la fin de la porte. · سُجّل رهانك، والجواب في آخر الباب.';
   w.appendChild(o);w.appendChild(note);c.appendChild(w)}
 function revealScene(i,d){if(!d.bet)return '';var p=st.bet&&st.bet[i]!=null?'<p class="scn-cap" style="color:var(--muted)">Ton pari : '+betLabel(d.bet.o[st.bet[i]])+'</p>':'';

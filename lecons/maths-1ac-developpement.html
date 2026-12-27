@@ -1376,7 +1376,9 @@ function openStep(n) {
 
 /* questions */
 function question(q, el, store, key, onDone) {
-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
+  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
+  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
+  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
   el.querySelectorAll('button').forEach(b => b.onclick = () => {
     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();

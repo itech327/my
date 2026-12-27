@@ -1280,7 +1280,7 @@ const SPEC = {
    "egalite",
    "presque"
   ],
-  "note": "Tout est recalculé : c² = a² + b² − 2ab × cos C. L'égalité de Pythagore n'arrive que pour C = 90°.",
+  "note": "Tout est recalculé à chaque réglage : c² n'est égal à a² + b² que lorsque l'angle C mesure 90°.",
   "titleAr": "المثلث ومربعاته",
   "introAr": "غيّر a و b والزاوية في C. قارن a² + b² و c². تظهر العلامة الخضراء حين تكون الزاوية في C قائمة."
  },
@@ -1308,12 +1308,12 @@ const SPEC = {
  },
  "proof": {
   "title": "Pourquoi seulement à 90° ?",
-  "firstIsFormula": true,
+  "firstIsFormula": false,
   "paras": [
-   "c² = a² + b² − 2ab × cos C",
-   "Cette formule relie le troisième côté à l'angle en C. Elle redonne c² = a² + b² seulement si 2ab × cos C = 0, c'est-à-dire cos C = 0, donc C = 90°."
+   "On construit un triangle rectangle avec les mêmes côtés a et b autour de l'angle droit.",
+   "D'après le théorème de Pythagore, le carré de son hypoténuse vaut a² + b², c'est-à-dire c². Son hypoténuse mesure donc c. Les deux triangles ont les mêmes trois côtés : ils sont superposables, et l'angle C est droit."
   ],
-  "ar": "هذه الصيغة تربط الضلع الثالث بالزاوية C، وتعطي c² = a² + b² فقط إذا كان 2ab × cos C = 0، أي cos C = 0 وبالتالي C = 90°."
+  "ar": "نرسم مثلثاً قائم الزاوية ضلعا زاويته القائمة a و b. حسب مبرهنة فيثاغورس، مربع وتره a² + b² = c²، فوتره هو c. للمثلثين نفس الأضلاع الثلاثة، فهما قابلان للتطابق، إذن الزاوية C قائمة."
  },
  "exercises": {
   "levels": [
@@ -1635,7 +1635,9 @@ function openStep(n) {
 
 /* questions */
 function question(q, el, store, key, onDone) {
-  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${q.options.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
+  const order = q.options.map((_, i) => i); // ordre mélangé : la bonne réponse ne doit pas toujours être la première
+  for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; }
+  el.innerHTML = `<p><b>${q.q}</b></p><p class="ar">${iso(esc(q.ar))}</p><div class="opts">${order.map(i => `<button data-i="${i}">${q.options[i][0]}</button>`).join('')}</div>`;
   el.querySelectorAll('button').forEach(b => b.onclick = () => {
     if (store[key]) return; const i = +b.dataset.i, code = q.options[i][1];
     store[key] = { i, ok: code === '', code }; b.classList.add('pick'); el.querySelectorAll('button').forEach(x => x.disabled = x !== b); onDone();
