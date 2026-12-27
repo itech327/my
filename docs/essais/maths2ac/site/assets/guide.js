@@ -237,8 +237,9 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
   };
   /* ---- les quatre opérations ---- */
   /* les bouteilles ne sont pas découpées : le reste ne se lit pas sur le dessin */
-  const juice = `<svg class="anim run" viewBox="0 0 360 176" role="img" aria-label="Deux bouteilles d’un litre et trois verres d’un quart de litre" direction="ltr">
-    <rect class="sky" width="360" height="176" rx="10"/>
+  const juice = `<svg class="anim run" viewBox="0 -8 360 184" role="img" aria-label="Deux bouteilles d’un litre et trois verres d’un quart de litre" direction="ltr">
+    <rect class="sky" y="-8" width="360" height="184" rx="10"/>
+    <text x="91" y="9" class="lbl" text-anchor="middle">au départ</text><text x="257" y="54" class="lbl h1" text-anchor="middle">à servir</text>
     ${[40, 98].map(x => `<rect class="case" x="${x + 13}" y="18" width="18" height="18" rx="3"/><rect class="case" x="${x}" y="34" width="44" height="96" rx="10"/><rect class="left" x="${x + 5}" y="44" width="34" height="81" rx="6"/><text x="${x + 22}" y="148" class="lbl" text-anchor="middle">1 L</text>`).join('')}
     <g class="h1">${[182, 238, 294].map(x => `<path class="case" d="M${x} 70h38l-5 60h-28z"/><path class="left" d="M${x + 4} 92h30l-3 33h-24z"/><text x="${x + 19}" y="148" class="lbl" text-anchor="middle">1/4 L</text>`).join('')}</g>
     <text x="180" y="172" class="q c h2">il reste : ?</text></svg>`;
@@ -249,7 +250,7 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
     goals: [['calculer les parenthèses d’abord', 'حساب ما بين القوسين أولاً'], ['faire × et ÷ avant + et −', 'إنجاز × و ÷ قبل + و −'], ['aller de gauche à droite entre deux opérations de même rang', 'الحساب من اليسار إلى اليمين في العمليات المتساوية الأسبقية']],
     order: ['A', 0, 1, 'R', 'G', 2, 3, 4, 'B'],
     path: rat.path,
-    names: { ...rat.names, 0: ['Trois demis, combien ?', 'ثلاثة أنصاف، كم؟'], 1: ['Quelle opération d’abord ?', 'بأي عملية نبدأ؟'] },
+    names: { ...rat.names, 0: ['Combien ça fait ?', 'كم يساوي هذا؟'], 1: ['Quelle opération d’abord ?', 'بأي عملية نبدأ؟'] },
     phases: rat.phases,
   };
   qop.views = {
