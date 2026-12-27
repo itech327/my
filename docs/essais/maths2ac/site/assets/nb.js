@@ -202,7 +202,7 @@ if (typeof window !== 'undefined') window.NB = ({ $, $$, esc, toast, finish, pic
       K.detective(2, [
         { l: ['x = (−8) ÷ (−2)', 'x = −(8 ÷ 2)', 'x = −4'], bad: 1, f: 'Deux signes identiques donnent un quotient positif : [[x = 4]].', a: 'خارج عددين لهما نفس الإشارة موجب: [[x = 4]].' },
         { l: ['{7/4} = 1 + {3/4}', '−{7/4} = −(1 + {3/4})', '−{7/4} = −1 + {3/4}'], bad: 2, f: 'L’opposé change les deux signes : [[−{7/4} = −1 − {3/4}]].', a: 'المقابل يغيّر إشارة الحدين معاً.' },
-        { l: ['y = −{5/2}', 'y = −5,2'], bad: 1, f: 'La barre de fraction est une division, pas une virgule : [[−{5/2} = −2,5]].', a: 'خط الكسر قسمة وليس فاصلة: [[−2,5]].' },
+        { l: ['y = −{5/2}', 'y = −(5 ÷ 2)', 'y = −5,2'], bad: 2, f: 'La barre de fraction est une division, pas une virgule : [[−{5/2} = −2,5]].', a: 'خط الكسر قسمة وليس فاصلة: [[−2,5]].' },
       ]),
       K.vf(3, [
         ['{−3/5} = {3/−5}', true, 'Les deux valent [[−{3/5}]] : le signe moins peut être en haut ou en bas.', 'كلاهما يساوي [[−{3/5}]].'],

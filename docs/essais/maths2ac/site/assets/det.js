@@ -75,7 +75,7 @@ const D = {
   ],
   ord: [
     ['Compare −7 et −3.', 'قارن العددين.', 'Sur la droite graduée, le plus petit est à gauche.', 'الأصغر يقع على اليسار.'],
-    ['On sait que x > 2. Encadre −3x.', 'ماذا نقول عن [[−3x]]؟', 'Essaie avec x = 3. Multiplier par un négatif retourne le sens.', 'جرب [[x = 3]].'],
+    ['On sait que x > 2. Que peut-on dire de −3x ?', 'ماذا نقول عن [[−3x]]؟', 'Essaie avec x = 3. Multiplier par un négatif retourne le sens.', 'جرب [[x = 3]].'],
     ['On sait que a < b. Compare a − 5 et b − 5.', 'قارن.', 'Essaie avec a = 1 et b = 9.', 'جرب بعددين.'],
   ],
   prop: [
@@ -107,13 +107,13 @@ window.ENQUETE = (box, cases, o) => {
     const c = cases[k], lines = c.l || c.lines, [q, qa, h, ha] = data[k];
     let j = 1, first = true;
     box.innerHTML = `<p class="count">Copie ${k + 1} sur ${cases.length}</p>
-      <div class="ex-q"><b>L’exercice</b><p>${F(q)}</p><p class="ar">${F(qa)}</p></div>
-      <div class="ex-tool"><b>Pour vérifier</b><p>${F(h)}</p><p class="ar">${F(ha)}</p></div>
+      <div class="ex-q"><b>L’exercice <span class="ar">· التمرين</span></b><p>${F(q)}</p><p class="ar">${F(qa)}</p></div>
+      <div class="ex-tool"><b>Pour vérifier <span class="ar">· للتحقق</span></b><p>${F(h)}</p><p class="ar">${F(ha)}</p></div>
       <p>Voici la réponse d’un élève. Une ligne est fausse : contrôle-les une par une.</p><p class="ar">هذا جواب تلميذ، وفيه سطر خاطئ. راقب سطراً سطراً.</p>
-      <ol class="copy"><li class="start"><span class="tag">départ</span>${o.line(lines[0])}</li></ol>
+      <ol class="copy"><li class="start"><span class="tag">départ<span class="ar">البداية</span></span>${o.line(lines[0])}</li></ol>
       <div class="row judge"><button type="button" data-d="1">✓ Juste · صحيح</button><button type="button" data-d="0">✗ Fausse · خطأ</button></div><div id="fb" aria-live="polite"></div>`;
     const list = box.querySelector('.copy'), judge = box.querySelector('.judge'), fb = box.querySelector('#fb');
-    const show = () => list.insertAdjacentHTML('beforeend', `<li class="now"><span class="tag">ligne ${j}</span>${o.line(lines[j])}</li>`);
+    const show = () => list.insertAdjacentHTML('beforeend', `<li class="now"><span class="tag">ligne ${j}<span class="ar">سطر</span></span>${o.line(lines[j])}</li>`);
     const say = (ok, f, a) => fb.innerHTML = `<div class="why ${ok ? '' : 'no'}"><p>${f}</p><p class="ar">${a}</p></div>`;
     show();
     judge.querySelectorAll('button').forEach(b => b.onclick = () => {
@@ -122,7 +122,7 @@ window.ENQUETE = (box, cases, o) => {
       if (right) { first = false; say(false, 'Regarde encore : applique « Pour vérifier » à cette ligne.', 'انظر جيداً: طبّق قاعدة التحقق على هذا السطر.'); return; }
       if (!bad) { first = false; say(false, 'Cette ligne est juste : elle suit bien la précédente.', 'هذا السطر صحيح.'); return; }
       li.className = 'bad'; judge.hidden = true; if (first) score++;
-      fb.innerHTML = `<div class="why"><p><b>Tu as trouvé l’erreur.</b></p>${o.expl(c)}</div><div class="row"><button class="primary" type="button" id="nc">Continuer</button></div>`;
+      fb.innerHTML = `<div class="why"><p><b>Tu as trouvé l’erreur.</b></p><p class="ar">وجدت الخطأ.</p>${o.expl(c)}</div><div class="row"><button class="primary" type="button" id="nc">Continuer</button></div>`;
       fb.querySelector('#nc').onclick = () => { k++; next(); };
     });
   };
