@@ -251,3 +251,43 @@ label.sl.wide{grid-template-columns:64px minmax(0,1fr) 64px}label.sl.wide input{
 .scene .st-btn{cursor:pointer}.scene .st-btn rect{fill:var(--card);stroke:var(--x2);stroke-width:2.5}.scene .st-btn text{fill:var(--ink);font-size:18px}.scene.meangame{touch-action:manipulation}.scene .st-say,.scene .st-mtxt{fill:var(--ink);font-size:16px;direction:rtl}.scene [class^=st-num]{fill:var(--ink);font-size:16px}
 .scene [class^=st-num]{stroke:var(--card);stroke-width:5px;paint-order:stroke}
 .scene .cn-btn{cursor:pointer}.scene .cn-btn rect{fill:var(--card);stroke:var(--x2);stroke-width:2.5}.scene .cn-btn text,.scene .cn-val{fill:var(--ink);font-size:19px}.scene.pourgame{touch-action:manipulation}.scene .cn-say,.scene .cn-count{fill:var(--ink);font-size:16px;direction:rtl}.scene .cn-drops{fill:var(--u);opacity:0}.scene.spill .cn-drops{opacity:1}.scene.won .cn-water{stroke:var(--ink);stroke-width:3}
+
+/* parcours guidé */
+.scenario{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:8px}
+.scenario .say{padding:12px 14px}
+.thermo{display:block;width:100%;height:auto}
+.thermo .sky{fill:#14285a}.thermo .hill{fill:#2a56b0}.thermo .snow{fill:#eef1f8}.thermo .moon{fill:#f6d98a}
+.thermo .tube{fill:#eef1f8;stroke:#0e1528;stroke-width:2}.thermo .merc{fill:#e0533a}
+.thermo .tick{stroke:#fff;stroke-width:2}
+.thermo text{fill:#fff;font:600 14px Readex,sans-serif}.thermo text.c{text-anchor:middle}
+.thermo .chip{fill:#fff}.thermo .chip+text{fill:#15213b}
+.thermo .q{fill:#ffc94d;font-size:22px}
+.thermo .col{transform-box:fill-box;transform-origin:bottom;transform:scaleY(.08)}
+.thermo.run .col{animation:drop 3.2s cubic-bezier(.45,0,.3,1) .4s both}
+.thermo.run .h1{animation:pop .5s .3s both}.thermo.run .h2{animation:pop .5s 3.2s both}.thermo.run .q{animation:pop .6s 4s both}
+@keyframes drop{from{transform:scaleY(1)}to{transform:scaleY(.08)}}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.goal{border-inline-start:6px solid var(--u)}
+.goal h2{font-size:19px}.goal ul{list-style:none;padding:0;margin:0}
+.goal li{position:relative;padding-inline-start:24px;margin-top:8px}.goal li::before{content:'';position:absolute;inset-inline-start:2px;top:6px;width:11px;height:11px;background:var(--x1);transform:rotate(45deg)}
+.goal li p{margin:0}
+.go .btn{display:block;text-align:center;font-size:19px;padding:13px}
+.route-t{margin-top:18px}.phase{margin:14px 0 6px;color:var(--soft);font-size:16px}
+.road{list-style:none;margin:0;padding:0}
+.road li{position:relative}
+.road li:not(:last-child)::before{content:'';position:absolute;inset-inline-start:17px;top:44px;bottom:-4px;width:3px;background:var(--line)}
+.road a{display:flex;gap:12px;align-items:center;padding:7px 0;color:var(--ink);text-decoration:none;min-height:52px}
+.road .t{display:block;font-weight:600}.road bdi{display:block;color:var(--soft);text-align:left}
+.road .dot{width:37px;height:37px;flex:none;border-radius:50%;display:grid;place-items:center;border:3px solid var(--line);background:var(--card);font-weight:600}
+.road li.done .dot{background:var(--x1);border-color:var(--x1);color:#fff}
+.road li.here .dot{background:var(--u);border-color:var(--u);color:#15213b;animation:here 1.6s ease-in-out infinite}
+.road em{margin-inline-start:auto;font-style:normal;font-size:13px;font-weight:600;border:1.5px solid var(--u);border-radius:20px;padding:2px 10px;white-space:nowrap}
+@keyframes here{50%{box-shadow:0 0 0 7px rgba(232,163,23,.25)}}
+.where{margin:8px 0 6px;color:var(--soft)}.where b{color:var(--ink)}
+.count{color:var(--soft);margin-bottom:0}.q p{font-size:19px;margin:4px 0}
+.opts.row3 button{text-align:center;font-weight:600;font-size:18px}
+.fiche{border:1px solid var(--line);border-inline-start:6px solid var(--x2);border-radius:8px;padding:10px 12px;margin-top:10px;animation:pop .45s both}
+.fiche.f1{border-inline-start-color:var(--x1)}.fiche.f2{border-inline-start-color:var(--u)}
+.fiche h3{margin:0 0 4px}.fiche p{margin:4px 0}
+.steps{padding-inline-start:20px}.steps li{margin-top:8px;animation:pop .4s both}.steps p{margin:2px 0}
+.phase bdi,.fiche h3 bdi,.steps~bdi,.panel h3 bdi{font-family:Readex,sans-serif;font-weight:600}
