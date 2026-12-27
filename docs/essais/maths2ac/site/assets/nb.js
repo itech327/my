@@ -168,7 +168,7 @@ if (typeof window !== 'undefined') window.NB = ({ $, $$, esc, toast, finish, pic
         const r = run[o[i]](v[i], v[i + 1]);
         v.splice(i, 2, r); o.splice(i, 1); if (i === p) p = undefined; else if (p > i) p--;
         if (o.length) { show(why(true, 'Bien : une opération de moins.', 'أحسنت: عملية أقل.')); return; }
-        box.innerHTML = `<p class="eq">${mx('= ' + fr(v[0]))}</p>${why(true, 'Résultat obtenu dans le bon ordre.', 'وصلت إلى النتيجة بالترتيب الصحيح.')}<div class="row"><button class="primary" type="button" id="nc">${k < E.length - 1 ? 'Expression suivante' : 'Terminé'}</button></div>`;
+        box.innerHTML = `<p class="eq">${mx('= ' + fr(v[0]))}</p>${why(true, 'Résultat obtenu dans le bon ordre.', 'وصلت إلى النتيجة بالترتيب الصحيح.')}<div class="row"><button class="primary" type="button" id="nc">${k < E.length - 1 ? 'Expression suivante' : 'Recommencer les trois'}</button></div>`;
         if (k === E.length - 1) finish(1);
         $('#nc', box).onclick = () => { if (k < E.length - 1) k++; else k = 0; load(); };
       });
