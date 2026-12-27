@@ -17,7 +17,7 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
         <div class="q">${bi(f, a)}</div><div class="opts row3">${opts.map((o, i) => `<button type="button" data-o="${i}">${Array.isArray(o) ? `${tx(o[0])}<span class="ar">${tx(o[1])}</span>` : tx(o)}</button>`).join('')}</div><div id="fb" aria-live="polite"></div>`;
       $$('[data-o]', el).forEach(b => b.onclick = () => {
         const right = +b.dataset.o === ok;
-        if (right) good++; else if (back) missed.push(back);
+        if (right) good++; else if (back !== undefined) missed.push(back);
         $$('[data-o]', el).forEach(x => { x.disabled = true; if (+x.dataset.o === ok) x.classList.add('right'); });
         if (!right) b.classList.add('wrong');
         $('#fb', el).innerHTML = why(right, rf, ra) + '<div class="row"><button class="primary" type="button" id="nc">Continuer</button></div>';
@@ -180,5 +180,59 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       ['[[{1/2} − (−{3/2})]] = ?', 'احسب.', ['2', '−1', '1'], 0, 'On ajoute l’opposé : [[{1/2} + {3/2} = {4/2} = 2]].', 'نضيف المقابل فنجد [[2]].', 'G'],
     ], bilan('add', () => add)),
   };
-  return { home, data: { rat, add } };
+  /* ---- multiplier et diviser ---- */
+  /* la part mangée est montrée sur une barre à part : on ne peut pas compter la réponse sur la tablette */
+  const choco = `<svg class="anim run" viewBox="0 0 360 176" role="img" aria-label="Il reste les trois quarts d’une tablette ; Amine mange les deux cinquièmes de ce reste" direction="ltr">
+    <rect class="sky" width="360" height="176" rx="10"/>
+    <text x="44" y="24" class="lbl">il reste : 3/4 de la tablette</text>
+    <rect class="case" x="36" y="34" width="276" height="54" rx="6"/>
+    ${[0, 1, 2, 3].map(i => `<rect class="${i < 3 ? 'left' : 'empty'}" x="${44 + i * 66}" y="42" width="63" height="38" rx="4"/>`).join('')}
+    <g class="h1"><text x="44" y="112" class="lbl">Amine mange 2/5 de ce reste</text>
+    ${[0, 1, 2, 3, 4].map(i => `<rect class="${i < 2 ? 'used' : 'empty'}" x="${44 + i * 53}" y="120" width="50" height="24" rx="4"/>`).join('')}</g>
+    <text x="180" y="167" class="q c h2">de la tablette entière : ?</text></svg>`;
+  const mult = {
+    scene: choco, voix: 'voix/choco.mp3?v=1',
+    story: ['Il reste les [[{3/4}]] d’une tablette de chocolat. Amine mange les [[{2/5}]] de ce reste. Quelle fraction de la tablette entière a-t-il mangée ?',
+      'بقيت [[{3/4}]] من لوحة شوكولاتة. أكل أمين [[{2/5}]] من هذا الباقي. ما الكسر الذي أكله من اللوحة كاملة؟'],
+    goals: [['multiplier deux nombres rationnels', 'ضرب عددين جذريين'], ['diviser en multipliant par l’inverse', 'القسمة بالضرب في المقلوب'], ['prévoir si le résultat grandit ou rapetisse', 'توقع هل تكبر النتيجة أم تصغر']],
+    order: ['A', 0, 1, 'R', 'G', 2, 3, 4, 'B'],
+    path: rat.path,
+    names: { ...rat.names, 0: ['Multiplier, ça agrandit ?', 'هل الضرب يكبّر؟'], 1: ['Une part d’une part', 'جزء من جزء'] },
+    phases: rat.phases,
+  };
+  mult.views = {
+    A: quiz('A', 'Je me rappelle', 'أتذكر', ['Trois choses que tu connais déjà. Une erreur ici n’est pas grave : on te la rappelle.', 'ثلاثة أشياء تعرفها من قبل. الخطأ هنا عادي، وسنذكرك بها.'], [
+      ['Que vaut [[(−3) × 4]] ?', 'كم يساوي [[(−3) × 4]]؟', ['12', '−12', '1'], 1, 'Deux facteurs de signes contraires : le produit est négatif.', 'جداء عددين مختلفي الإشارة سالب.'],
+      ['Simplifie [[{8/12}]].', 'اختزل [[{8/12}]].', ['[[{2/3}]]', '[[{4/8}]]', '[[{3/2}]]'], 0, 'On divise le haut et le bas par 4 : [[{8/12} = {2/3}]].', 'نقسم البسط والمقام على [[4]].'],
+      ['Par quoi faut-il multiplier [[4]] pour obtenir [[1]] ?', 'في كم نضرب [[4]] لنحصل على [[1]]؟', ['−4', '0', '[[{1/4}]]'], 2, '[[4 × {1/4} = 1]] : on dit que [[{1/4}]] est l’inverse de 4.', '[[{1/4}]] هو مقلوب [[4]].'],
+    ], (g, n) => `<p class="big">${g} / ${n}</p>${bi('Tu es prêt. La tablette t’attend.', 'أنت جاهز. لوحة الشوكولاتة في انتظارك.')}`),
+    R: fiche('R', {
+      cards: [
+        ['Multiplier', 'الضرب', 'On multiplie les numérateurs entre eux et les dénominateurs entre eux. Pas besoin du même dénominateur.', 'نضرب البسط في البسط والمقام في المقام، دون توحيد المقام.', '{2/3} × {5/7} = {10/21}'],
+        ['Le signe', 'الإشارة', 'Mêmes signes : résultat positif. Signes contraires : résultat négatif.', 'نفس الإشارة: النتيجة موجبة. إشارتان مختلفتان: سالبة.', '(−{1/2}) × {3/5} = −{3/10}'],
+        ['Diviser', 'القسمة', 'Diviser par [[{c/d}]], c’est multiplier par son inverse [[{d/c}]]. On ne divise jamais par zéro.', 'القسمة على [[{c/d}]] هي الضرب في مقلوبه [[{d/c}]]. ولا نقسم أبداً على الصفر.', '{3/4} ÷ {1/8} = {3/4} × 8 = 6'],
+        ['Plus grand ou plus petit ?', 'أكبر أم أصغر؟', 'Pour un nombre positif : le multiplier par un nombre entre 0 et 1 le réduit, le diviser par ce nombre l’agrandit.', 'بالنسبة لعدد موجب: ضربه في عدد بين [[0]] و[[1]] يصغّره، وقسمته عليه تكبّره.', ''],
+      ],
+      example: {
+        q: ['Calcule [[(−{5/6}) ÷ (−{10/9})]].', 'احسب [[(−{5/6}) ÷ (−{10/9})]].'],
+        lines: [
+          ['{5/6} ÷ {10/9}', 'Le signe d’abord : mêmes signes, résultat positif.', 'أولاً الإشارة: متماثلتان فالنتيجة موجبة.'],
+          ['{5/6} × {9/10}', 'On multiplie par l’inverse de la deuxième fraction.', 'نضرب في مقلوب الكسر الثاني.'],
+          ['{45/60} = {3/4}', 'On multiplie puis on simplifie par 15.', 'نضرب ثم نختزل على [[15]].'],
+        ],
+      },
+      close: ['Retour à la tablette : [[{2/5} × {3/4} = {6/20} = {3/10}]]. Amine a mangé trois dixièmes de la tablette entière.', 'نعود إلى اللوحة: أكل أمين [[{3/10}]] من اللوحة كاملة.'],
+    }),
+    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['On calcule [[(−{3/7}) ÷ {2/5}]], une étape à la fois.', 'نحسب [[(−{3/7}) ÷ {2/5}]] خطوة بخطوة.'], [
+      ['Étape 1 : quel est le signe du résultat ?', 'الخطوة [[1]]: ما إشارة النتيجة؟', [['positif', 'موجب'], ['négatif', 'سالب']], 1, 'Les deux nombres ont des signes contraires : négatif.', 'للعددين إشارتان مختلفتان: سالبة.'],
+      ['Étape 2 : quel produit remplace la division [[{3/7} ÷ {2/5}]] ?', 'الخطوة [[2]]: أي جداء يعوض القسمة؟', ['[[{3/7} × {5/2}]]', '[[{7/3} × {2/5}]]'], 0, 'On garde la première fraction et on retourne la deuxième.', 'نحتفظ بالكسر الأول ونقلب الثاني.'],
+      ['Étape 3 : avec le signe, le résultat est :', 'الخطوة [[3]]: النتيجة مع إشارتها:', ['[[−{6/35}]]', '[[{15/14}]]', '[[−{15/14}]]'], 2, '[[3 × 5 = 15]] et [[7 × 2 = 14]], puis le signe moins : [[−{15/14}]].', 'النتيجة [[−{15/14}]].'],
+    ], () => bi('Tu as fait les trois gestes : le signe, l’inverse, le produit. À toi de jouer.', 'أنجزت الخطوات الثلاث: الإشارة ثم المقلوب ثم الجداء. الآن دورك.')),
+    B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Trois questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'ثلاثة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
+      ['[[(−{3/4}) × {2/5}]] = ?', 'احسب.', ['[[−{5/9}]]', '[[−{3/10}]]', '[[{3/10}]]'], 1, '[[−{6/20} = −{3/10}]].', 'الإشارة سالبة ثم نختزل.', 'R'],
+      ['[[{2/3} ÷ {5/7}]] = ?', 'احسب.', ['[[{10/21}]]', '[[{15/14}]]', '[[{14/15}]]'], 2, '[[{2/3} × {7/5} = {14/15}]].', 'نضرب في المقلوب.', 'G'],
+      ['Sans calculer : [[20 × {7/8}]] est…', 'دون حساب: هذا الجداء…', [['plus grand que 20', 'أكبر من [[20]]'], ['plus petit que 20', 'أصغر من [[20]]']], 1, '[[{7/8}]] est entre 0 et 1 : le produit est plus petit que 20.', 'الضرب في عدد بين [[0]] و[[1]] يصغّر.', 0],
+    ], bilan('mult', () => mult)),
+  };
+  return { home, data: { rat, add, mult } };
 };

@@ -16,7 +16,7 @@ window.HOOKS = (() => {
       `<rect x="30" y="34" width="300" height="30" class="card2"/><rect x="30" y="34" width="150" height="30" fill="var(--x2)"/><rect class="slide" x="180" y="34" width="100" height="30" fill="var(--x1)"/>${frac(105, 92, 1, 2)}${frac(230, 92, 1, 3)}` +
       `<rect x="30" y="126" width="300" height="30" class="card2"/><g class="hide0">${t(180, 148, '?', 'q', 26)}</g><g class="rv"><path d="M180 28V166" class="mark"/><rect x="30" y="126" width="250" height="30" fill="var(--x1)"/>${t(155, 147, '5 / 6', 'w')}</g>`) },
 
-    mult: { voix: 'voix/douze.mp3?v=1', say: '12 × ¾… غادي يكبر ولا يصغر؟', fig: scene('Une tablette de douze carrés',
+    mult: { voix: 'voix/douze.mp3?v=1', say: '\u206612 × ¾\u2069… غادي يكبر ولا يصغر؟', fig: scene('Une tablette de douze carrés',
       Array.from({ length: 12 }, (_, i) => `<rect class="choc${i % 4 === 3 ? ' out' : ''}" style="animation-delay:${i * .12}s" x="${80 + i % 4 * 52}" y="${14 + Math.floor(i / 4) * 40}" width="44" height="32" rx="5"/>`).join('') +
       `<g class="hide0">${t(180, 164, '12 × 3/4  = ?', '', 22)}</g><g class="rv">${t(180, 164, '12 × 3/4 = 9  &lt;  12', '', 22)}</g>`) },
 

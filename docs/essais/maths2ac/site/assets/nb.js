@@ -118,7 +118,7 @@ if (typeof window !== 'undefined') window.NB = ({ $, $$, esc, toast, finish, pic
 
   /* ---- labo 2 : additionner avec le même découpage ---- */
   const bandes = el => {
-    const box = head(el, 'Le même découpage', 'نفس التقسيم'), got = new Set(), s = deux(box, [1, 2, 1, 4], ['haut bleu', 'bas bleu', 'haut vert', 'bas vert'].map((t, i) => `${t}<br><small class="ar">${i % 2 ? 'المقام' : 'البسط'}</small>`));
+    const box = head(el, 'Le même découpage', 'نفس التقسيم'), got = new Set(), s = deux(box, [1, 2, 1, 4], ['haut bleu', 'bas bleu', 'haut vert', 'bas vert'].map((t, i) => `<span>${t}<br><small class="ar">${i % 2 ? 'المقام' : 'البسط'}</small></span>`));
     const ms = [['Obtiens [[{5/6}]].', 'احصل على [[{5/6}]].'], ['Obtiens exactement 1 avec deux dénominateurs différents (aucune barre vide ni pleine).', 'احصل على 1 بالضبط بمقامين مختلفين.'], ['Dépasse 1.', 'تجاوز 1.']];
     box.classList.add('bn'); box.innerHTML = `${bi('Deux fractions, une somme. Fais glisser les curseurs : la troisième barre montre le découpage commun.', 'كسران ومجموعهما. حرك المؤشرات: الشريط الثالث يبين التقسيم المشترك.')}${bi('Chaque barre va de 0 à 2 : le trait du milieu marque 1.', 'كل شريط يمتد من 0 إلى 2، والخط الأوسط هو 1.')}<div id="fig"></div>${s.html}<div class="eq" id="e" aria-live="polite"></div>${missions(ms)}`;
     const draw = touched => {
@@ -136,9 +136,9 @@ if (typeof window !== 'undefined') window.NB = ({ $, $$, esc, toast, finish, pic
 
   /* ---- labo 3 : la fraction d'une fraction ---- */
   const rectangle = el => {
-    const box = head(el, 'Une part d’une part', 'جزء من جزء'), got = new Set(), s = deux(box, [2, 3, 1, 2]);
+    const box = head(el, 'Une part d’une part', 'جزء من جزء'), got = new Set(), s = deux(box, [2, 3, 1, 2], [['colonnes prises', 'أعمدة مأخوذة'], ['colonnes en tout', 'كل الأعمدة'], ['lignes prises', 'صفوف مأخوذة'], ['lignes en tout', 'كل الصفوف']].map(([t, a]) => `<span>${t}<br><small class="ar">${a}</small></span>`));
     const ms = [['Obtiens [[{1/2}]] sans prendre aucune unité entière.', 'احصل على [[{1/2}]] دون أخذ الوحدة كاملة.'], ['Obtiens [[{1/4}]].', 'احصل على [[{1/4}]].'], ['Obtiens zéro.', 'احصل على الصفر.']];
-    box.innerHTML = `${bi('Une tablette de chocolat : on prend a/b en colonnes, puis c/d de cette part en lignes.', 'لوح شوكولاتة: نأخذ a/b من الأعمدة ثم c/d من هذا الجزء.')}<div id="fig"></div>${s.html}<div class="eq" id="e" aria-live="polite"></div>${missions(ms)}`;
+    box.classList.add('bn'); box.innerHTML = `${bi('Une tablette de chocolat : on prend une part des colonnes, puis une part de cette part en lignes. Fais glisser les curseurs.', 'لوح شوكولاتة: نأخذ جزءاً من الأعمدة ثم جزءاً من هذا الجزء في الصفوف. حرك المؤشرات.')}${bi('Les cases orange montrent le produit.', 'المربعات البرتقالية تمثل الجداء.')}<div id="fig"></div>${s.html}<div class="eq" id="e" aria-live="polite"></div>${missions(ms)}`;
     const draw = touched => {
       const { a, b, c, d } = s.get(), q = Z.mul(Z.Q(a, b), Z.Q(c, d)), w = 280 / b, h = 180 / d;
       $('#fig', box).innerHTML = `<svg class="line" viewBox="0 0 288 188" role="img" aria-label="Tablette de ${b} colonnes et ${d} lignes">${Array.from({ length: b * d }, (_, i) => { const x = i % b, y = Math.floor(i / b); return `<rect class="${x < a ? (y < c ? 'c3' : 'c1') : 'c0'}" x="${4 + x * w}" y="${4 + y * h}" width="${w}" height="${h}"/>`; }).join('')}</svg>`;
