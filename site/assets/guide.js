@@ -345,5 +345,87 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       ['Dans DEF, P et Q sont les milieux de [DE] et [DF]. Qu’est-ce qui est sûr ?', 'في DEF، P و Q منتصفا [DE] و [DF]. ما المؤكد؟', ['(PQ) // (DF)', 'PQ = 2 × EF', '(PQ) // (EF)'], 2, '(PQ) est parallèle au troisième côté, [EF].', 'توازي الضلع الثالث [EF].', 'G', tri('Triangle DEF, P et Q milieux de [DE] et [DF]', { names: 'DEFPQ' })],
     ], bilan('mid', () => mid)),
   };
-  return { home, data: { rat, add, mult, qop, mid } };
+  /* ---- la symétrie axiale ---- */
+  /* figure codée : les symétriques sont calculés, jamais placés à la main.
+     pts : {A:[x,y]} ; un nom suivi de ′ est calculé à partir de l'axe. */
+  const mir = (label, { axis, pts = {}, images = [], segs = [], code = [], below = [], circle, w = 260, h = 160 }) => {
+    const [a, b] = axis, L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
+    const foot = p => { const t = (p[0] - a[0]) * u[0] + (p[1] - a[1]) * u[1]; return [a[0] + t * u[0], a[1] + t * u[1]]; };
+    const flip = p => { const f = foot(p); return [2 * f[0] - p[0], 2 * f[1] - p[1]]; };
+    const all = { ...pts }; images.forEach(n => all[n + '′'] = flip(pts[n]));
+    const F = v => v.map(x => +x.toFixed(1)).join(' ');
+    const at = (p, q, k) => [p[0] + q[0] * k, p[1] + q[1] * k];
+    const marks = code.map(n => {
+      const p = pts[n], f = foot(p), d = Math.hypot(p[0] - f[0], p[1] - f[1]), v = [(p[0] - f[0]) / d, (p[1] - f[1]) / d];
+      const tick = m => `M${F(at(m, u, -6))}L${F(at(m, u, 6))}`, half = k => [f[0] + v[0] * d * k, f[1] + v[1] * d * k];
+      return `<path class="dash" d="M${F(p)}L${F(flip(p))}"/><path class="tick" d="M${F(at(f, u, 9))}L${F(at(at(f, u, 9), v, 9))}L${F(at(f, v, 9))}${tick(half(.55))}${tick(half(-.55))}"/>`;
+    }).join('');
+    const names = Object.entries(all).map(([n, p]) => {
+      const f = foot(p), d = Math.hypot(p[0] - f[0], p[1] - f[1]), v = d > 1 ? [(p[0] - f[0]) / d, (p[1] - f[1]) / d] : [u[1], -u[0]];
+      const t = below.includes(n.replace('′', '')) ? [p[0], p[1] + 16] : at(p, v, 15);
+      return `<circle class="${n.endsWith('′') ? 'img' : 'orig'}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5"/><text x="${t[0].toFixed(1)}" y="${(t[1] + 5).toFixed(1)}">${n}</text>`;
+    }).join('');
+    const lines = segs.map(([m, n, cls = 's']) => `<path class="${cls}" d="M${F(all[m])}L${F(all[n])}"/>`).join('');
+    return `<svg class="geo mini" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}" direction="ltr">${circle ? `<circle class="s" cx="${circle[0]}" cy="${circle[1]}" r="${circle[2]}"/>` : ''}<path class="axis" d="M${F(a)}L${F(b)}"/><text x="${(b[0] + 17).toFixed(1)}" y="${(b[1] + (b[1] > h / 2 ? 0 : 12)).toFixed(1)}">(Δ)</text>${lines}${marks}${names}</svg>`;
+  };
+  const V = { axis: [[130, 154], [130, 6]] };
+  const tris = { below: ['B', 'C'], pts: { A: [54.3, 68.6], B: [22, 116], C: [108, 116] }, images: ['A', 'B', 'C'], segs: [['A', 'B'], ['B', 'C'], ['C', 'A'], ['A′', 'B′'], ['B′', 'C′'], ['C′', 'A′']] };
+  /* la moitié d'un motif de zellige : la pointe A est à 4 cm de l'axe */
+  const zellij = (() => {
+    const star = Array.from({ length: 9 }, (_, i) => { const t = (90 + 22.5 * i) * Math.PI / 180, r = i % 2 ? 44 : 74; return `${(180 + r * Math.cos(t)).toFixed(1)} ${(90 - r * Math.sin(t)).toFixed(1)}`; });
+    return `<svg class="anim run" viewBox="0 0 360 180" role="img" aria-label="La moitié gauche d’un motif de zellige, un axe, et la moitié droite à compléter. Le point A est à 4 centimètres de l’axe." direction="ltr">
+    <path class="used" d="M${star.join('L')}Z" style="fill:var(--x2);opacity:.85"/>
+    <path d="M180 6V174" style="stroke:var(--bad);stroke-width:3;stroke-dasharray:9 6;fill:none"/>
+    <path class="empty" d="M188 16H312V164H188Z"/>
+    <g class="h1"><circle cx="106" cy="90" r="6" style="fill:var(--u);stroke:var(--ink)"/><text x="88" y="95" class="c">A</text></g>
+    <path d="M106 160H180M106 153v14M180 153v14" style="stroke:var(--ink);stroke-width:1.5;fill:none"/><text x="143" y="176" class="c">4 cm</text>
+    <text x="198" y="14" class="c">(Δ)</text>
+    <text x="250" y="98" class="q c h2">A′ ?</text></svg>`;
+  })();
+  const sym = {
+    scene: zellij, voix: 'voix/zellij.mp3?v=1',
+    story: ['Un artisan dessine un motif de zellige. La moitié gauche est prête ; le point A est à 4 cm de l’axe (Δ). Pour que les deux moitiés se superposent quand on plie, où doit-il placer le point A′, et à quelle distance de A\u00a0?',
+      'يرسم صانع زليج نقشة. النصف الأيسر جاهز، والنقطة A تبعد عن المحور (Δ) بـ 4 cm. أين يضع النقطة A′ كي يتطابق النصفان عند الطي، وكم تبعد عن A؟'],
+    goals: [['placer le symétrique d’un point, même quand l’axe est penché', 'إنشاء مماثلة نقطة ولو كان المحور مائلاً'], ['trouver une longueur ou un angle grâce à ce que la symétrie conserve', 'إيجاد طول أو زاوية بفضل ما يحافظ عليه التماثل'], ['reconnaître un axe de symétrie d’une figure', 'التعرف على محور تماثل شكل']],
+    order: ['A', 0, 1, 'R', 'G', 2, 3, 4, 'B'],
+    path: rat.path,
+    names: { ...rat.names, 0: ['Le miroir', 'المرآة'], 1: ['Place l’image', 'ضع المماثل'] },
+    phases: rat.phases,
+  };
+  sym.views = {
+    A: quiz('A', 'Je me rappelle', 'أتذكر', ['Trois choses que tu connais déjà. Une erreur ici n’est pas grave : on te la rappelle.', 'ثلاثة أشياء تعرفها من قبل. الخطأ هنا عادي، وسنذكرك بها.'], [
+      ['(AB) ⊥ (Δ) veut dire que les deux droites…', '(AB) ⊥ (Δ) تعني أن المستقيمين…', [['se coupent à angle droit', 'يتقاطعان بزاوية قائمة'], ['ne se croisent jamais', 'لا يتقاطعان أبداً'], ['ont la même longueur', 'لهما نفس الطول']], 0, '⊥ se lit « perpendiculaire à » : un angle droit.', 'متعامدان: زاوية قائمة.'],
+      ['M est le milieu de [AB] et AB = 8 cm. AM = ?', 'M منتصف [AB] و AB = 8 cm. كم AM؟', ['16 cm', '4 cm', '2 cm'], 1, 'Le milieu partage le segment en deux parties égales : 8 ÷ 2 = 4 cm.', 'المنتصف يقسم القطعة إلى جزأين متساويين.'],
+      ['La médiatrice de [AB] est la droite qui…', 'واسط [AB] هو المستقيم الذي…', [['passe par A et B', 'يمر من A و B'], ['est parallèle à [AB]', 'يوازي [AB]'], ['est perpendiculaire à [AB] en son milieu', 'يعامد [AB] في منتصفه']], 2, 'Deux conditions à la fois : l’angle droit et le milieu.', 'شرطان معاً: التعامد والمنتصف.'],
+    ], (g, n) => `<p class="big">${g} / ${n}</p>${bi('Tu es prêt. Maintenant, que se passe-t-il quand on plie une figure le long d’une droite ?', 'أنت جاهز. ماذا يحدث حين نطوي شكلاً حول مستقيم؟')}`),
+    R: fiche('R', {
+      cards: [
+        ['Le symétrique d’un point', 'مماثلة نقطة', 'A′ est le symétrique de A par rapport à (Δ) quand (Δ) est la médiatrice de [AA′] : (AA′) est perpendiculaire à (Δ), et (Δ) passe par le milieu de [AA′].', 'A′ مماثلة A بالنسبة لـ (Δ) حين يكون (Δ) واسط [AA′].', '', mir('(Δ) est la médiatrice du segment [AA′]', { ...V, pts: { A: [60, 80] }, images: ['A'], code: ['A'] })],
+        ['Un point sur l’axe', 'نقطة على المحور', 'Un point de (Δ) ne bouge pas : il est son propre symétrique.', 'كل نقطة من المحور مماثلتها هي نفسها.', '', mir('M est sur (Δ) : son symétrique est M', { ...V, pts: { M: [130, 80] } })],
+        ['Ce qui se conserve', 'ما يحافظ عليه التماثل', 'La figure symétrique garde les mêmes longueurs, les mêmes angles et le même alignement : un segment donne un segment de même longueur, un cercle donne un cercle de même rayon. Mais l’image d’un segment n’est pas toujours parallèle au segment.', 'يحافظ التماثل على المسافات والزوايا والاستقامية: مماثلة قطعة قطعة لها نفس الطول، ومماثلة دائرة دائرة لها نفس الشعاع. لكن مماثلة قطعة ليست دائماً موازية لها.', '', mir('Deux triangles symétriques', { ...V, ...tris })],
+        ['Axe de symétrie d’une figure', 'محور تماثل شكل', 'Une droite est un axe de symétrie d’une figure si, en pliant, les deux moitiés se superposent. Le carré en a 4. La diagonale d’un rectangle non carré n’en est pas un.', 'المستقيم محور تماثل لشكل إذا تطابق نصفاه عند الطي. للمربع 4 محاور، وقطر المستطيل غير المربع ليس محوراً.', '', `<svg class="geo mini" viewBox="0 0 220 150" role="img" aria-label="Un carré et ses quatre axes de symétrie" direction="ltr"><path class="s" d="M55 20H165V130H55Z"/><path class="axis" d="M110 6V144M40 75H180M45 10L175 140M175 10L45 140"/></svg>`],
+      ],
+      example: {
+        q: ['A′, B′ et M′ sont les symétriques de A, B et M par rapport à (Δ). M est le milieu de [AB] et AB = 6 cm. Calcule A′M′.', 'A′ و B′ و M′ مماثلات A و B و M بالنسبة لـ (Δ). M منتصف [AB] و AB = 6 cm. احسب A′M′.'],
+        fig: mir('Le segment [AB] avec son milieu M, et son symétrique', { ...V, pts: { A: [40, 30], M: [62, 76], B: [84, 122] }, images: ['A', 'M', 'B'], segs: [['A', 'B'], ['A′', 'B′']] }),
+        lines: [
+          ['A′B′ = AB = 6 cm', 'La symétrie conserve les longueurs.', 'التماثل يحافظ على المسافات.'],
+          ['M′ milieu de [A′B′]', 'Elle conserve aussi l’alignement et les longueurs : le milieu reste le milieu.', 'ويحافظ على المنتصف.'],
+          ['A′M′ = 6 ÷ 2 = 3 cm', 'La moitié de [A′B′].', 'نصف [A′B′].'],
+        ],
+      },
+      close: ['Retour au zellige : A′ est de l’autre côté de (Δ), sur la perpendiculaire à (Δ) passant par A, à 4 cm de l’axe. Donc AA′ = 4 + 4 = 8 cm.', 'نعود إلى الزليج: A′ في الجهة الأخرى، على العمودي على (Δ) المار من A، وعلى بعد 4 cm. إذن AA′ = 8 cm.'],
+    }),
+    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['A′B′C′ est le symétrique du triangle ABC par rapport à (Δ). AB = 4 cm, AC = 5 cm, BC = 6 cm et l’angle ABC mesure 56°. On trouve tout sur A′B′C′ sans règle ni rapporteur.', 'A′B′C′ مماثل المثلث ABC. و AB = 4 cm و AC = 5 cm و BC = 6 cm والزاوية ABC قياسها 56°. نجد كل شيء في A′B′C′ دون قياس.'], [
+      ['Étape 1 : A′B′ = ?', 'الخطوة 1: كم A′B′؟', ['8 cm', '4 cm', '2 cm'], 1, 'La symétrie conserve les longueurs : A′B′ = AB = 4 cm.', 'التماثل يحافظ على المسافات.'],
+      ['Étape 2 : l’angle A′B′C′ = ?', 'الخطوة 2: كم الزاوية A′B′C′؟', ['56°', '124°', '304°'], 0, 'La symétrie conserve les angles : le triangle se retourne, l’angle garde sa mesure.', 'الشكل ينقلب والزاوية لا تتغير.'],
+      ['Étape 3 : le périmètre de A′B′C′ = ?', 'الخطوة 3: ما محيط A′B′C′؟', ['30 cm', '7,5 cm', '15 cm'], 2, '4 + 5 + 6 = 15 cm, le même que celui de ABC.', 'نفس محيط ABC.'],
+    ], () => bi('Longueurs, angle, périmètre : tu les as trouvés sans rien mesurer. À toi de jouer.', 'وجدت الأطوال والزاوية والمحيط دون قياس. الآن دورك.'), mir('Le triangle ABC et son symétrique A′B′C′', { ...V, ...tris })),
+    B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Trois questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'ثلاثة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
+      ['L’axe est penché. Quel point est le symétrique de A par rapport à (Δ) ?', 'المحور مائل. ما هي مماثلة A؟', ['le point M', 'le point N', 'le point P'], 1, '(AN) est perpendiculaire à (Δ) et (Δ) passe par le milieu de [AN].', 'المحور واسط [AN].', 1, mir('Un axe penché, le point A et trois points M, N, P', { axis: [[45, 140], [175, 10]], pts: { A: [60, 55], M: [160, 55], N: [130, 125], P: [160, 95] }, w: 220 })],
+      ['Le cercle de centre O a un rayon de 3 cm. Quel est le rayon de son symétrique par rapport à (Δ) ?', 'دائرة شعاعها 3 cm. ما شعاع مماثلتها؟', ['3 cm', '6 cm', '1,5 cm'], 0, 'La symétrie conserve les longueurs : même rayon.', 'نفس الشعاع.', 'R', mir('Un cercle de centre O, de rayon 3 centimètres, à côté d’un axe', { ...V, pts: { O: [62, 80] }, circle: [62, 80, 40] })],
+      ['La droite rouge est une diagonale d’un rectangle qui n’est pas un carré. Est-ce un axe de symétrie ?', 'المستقيم الأحمر قطر مستطيل ليس مربعاً. هل هو محور تماثل؟', [['oui : il coupe le rectangle en deux triangles égaux', 'نعم: يقسمه إلى مثلثين متقايسين'], ['oui : toute diagonale est un axe', 'نعم: كل قطر محور'], ['non : en pliant, les moitiés ne se superposent pas', 'لا: عند الطي لا يتطابق النصفان']], 2, 'Deux triangles égaux ne suffisent pas : ils doivent se superposer par pliage.', 'لا يكفي التقايس، يجب أن يتطابقا بالطي.', 'R', `<svg class="geo mini" viewBox="0 0 220 150" role="img" aria-label="Un rectangle et une de ses diagonales" direction="ltr"><path class="s" d="M35 35H185V115H35Z"/><path class="axis" d="M14 126.2L206 23.8"/></svg>`],
+    ], bilan('sym', () => sym)),
+  };
+  return { home, data: { rat, add, mult, qop, mid, sym } };
 };
