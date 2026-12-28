@@ -616,5 +616,67 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       ['Factorise [[4x + 12]]', 'عمّل', ['[[4(x + 12)]]', '[[4(x + 3)]]', '[[x(4 + 12)]]'], 1, '[[12 = 4 × 3]], le facteur commun est [[4]].', 'العامل المشترك هو [[4]].', 'R'],
     ], bilan('cl', () => cl)),
   };
-  return { home, data: { rat, add, mult, qop, mid, sym, drt, pw, cl } };
+  /* ---- triangle rectangle et cercle ---- */
+  const eq2 = (mx, my, o = 1) => {
+    const u = [90, 270].map(x => { const d = Math.hypot(x - mx, 132 - my); return [(x - mx) / d, (132 - my) / d]; });
+    const p = (i, j) => `${(mx + i * u[0][0] + j * u[1][0]).toFixed(1)} ${(my + i * u[0][1] + j * u[1][1]).toFixed(1)}`;
+    const e = x => `${(mx + 1.25 * (x - mx)).toFixed(1)} ${(my + 1.25 * (132 - my)).toFixed(1)}`;
+    return `<g opacity="${o}"><path class="case" d="M${e(90)}L${mx} ${my}L${e(270)}"/><path class="case" d="M${p(13, 0)}L${p(13, 13)}L${p(0, 13)}"/><circle class="used" cx="${mx}" cy="${my}" r="6"/></g>`;
+  };
+  const clous = `<svg class="anim run" viewBox="0 0 360 176" role="img" aria-label="Une équerre posée contre deux clous A et B ; on la fait glisser : quelle courbe trace son coin ?" direction="ltr">
+    <rect class="sky" width="360" height="176" rx="10"/>
+    ${eq2(135, 54)}<g class="h1">${eq2(231.6, 58.3, .6)}</g>
+    <circle class="left" cx="90" cy="132" r="7"/><circle class="left" cx="270" cy="132" r="7"/>
+    <text x="90" y="156" class="c">A</text><text x="270" y="156" class="c">B</text><text x="180" y="156" class="c">10 cm</text>
+    <text x="182" y="40" class="q c h2">?</text></svg>`;
+  /* A sur le demi-cercle, [BC] = diamètre */
+  const demi = (b, c, a, med) => `<svg class="anim" viewBox="0 0 360 150" role="img" aria-label="Triangle ${a}${b}${c} rectangle en ${a}, de sommets sur le cercle de centre O, milieu de [${b}${c}]" direction="ltr">
+    <path class="empty" d="M80 122A100 100 0 0 1 280 122"/><path class="case" d="M80 122H280L130 35.4Z"/>${med ? '<path class="case" d="M180 122L130 35.4"/>' : ''}
+    <path class="case" d="M125 44.1L133.7 49.1L138.7 40.4"/><circle class="used" cx="180" cy="122" r="5"/>
+    <text x="68" y="140" class="c">${b}</text><text x="292" y="140" class="c">${c}</text><text x="122" y="28" class="c">${a}</text><text x="180" y="142" class="c">O</text></svg>`;
+  const cer = {
+    scene: clous, voix: 'voix/kous.mp3?v=1',
+    story: ['Deux clous [[A]] et [[B]] sont plantés à [[10]] cm l’un de l’autre. On fait glisser une équerre en gardant ses deux bords contre les clous, un crayon dans son coin. Quelle courbe le crayon va-t-il tracer ?',
+      'مسماران [[A]] و [[B]] بينهما [[10]] سنتيمترات. نزلق كوساً بحيث تبقى حافتاه ملتصقتين بالمسمارين، وفي رأسه قلم. أي منحنى سيرسمه القلم؟'],
+    goals: [['placer le centre du cercle circonscrit et calculer la médiane issue de l’angle droit', 'تحديد مركز الدائرة المحيطة وحساب المتوسط المنطلق من الزاوية القائمة'], ['trouver l’angle droit quand un point est sur un cercle de diamètre [AB]', 'إيجاد الزاوية القائمة عندما تكون نقطة على دائرة قطرها [AB]'], ['prouver qu’un triangle est rectangle', 'إثبات أن مثلثاً قائم الزاوية']],
+    order: ['A', 0, 1, 'R', 'G', 2, 3, 4, 'B'],
+    path: rat.path,
+    names: { ...rat.names, 0: ['L’énigme de l’équerre', 'لغز الكوس'], 1: ['L’équerre glissante', 'الكوس المنزلق'] },
+    phases: rat.phases,
+  };
+  cer.views = {
+    A: quiz('A', 'Je me rappelle', 'أتذكر', ['Trois choses que tu connais déjà. Une erreur ici n’est pas grave : on te la rappelle.', 'ثلاثة أشياء تعرفها من قبل. الخطأ هنا عادي، وسنذكرك بها.'], [
+      ['Dans un triangle rectangle, le côté en face de l’angle droit s’appelle :', 'في المثلث القائم الزاوية، الضلع المقابل للزاوية القائمة يسمى:', [['la hauteur', 'الارتفاع'], ['l’hypoténuse', 'الوتر'], ['la base', 'القاعدة']], 1, 'C’est l’hypoténuse, le plus long côté.', 'إنه الوتر، وهو أطول ضلع.'],
+      ['Un cercle a pour diamètre [[10]] cm. Son rayon mesure :', 'دائرة قطرها [[10]] سنتيمترات. شعاعها:', ['[[5]] cm', '[[20]] cm', '[[10]] cm'], 0, 'Le rayon est la moitié du diamètre.', 'الشعاع نصف القطر.'],
+      ['Dans le triangle ABC, la médiane issue de [[A]] passe par :', 'في المثلث ABC، المتوسط المنطلق من [[A]] يمر من:', [['le milieu de [AB]', 'منتصف [AB]'], ['le milieu de [AC]', 'منتصف [AC]'], ['le milieu de [BC]', 'منتصف [BC]']], 2, 'Elle rejoint le milieu du côté opposé.', 'يصل الرأس بمنتصف الضلع المقابل.'],
+    ], (g, n) => `<p class="big">${g} / ${n}</p>${bi('Tu es prêt. Maintenant, une équerre et deux clous.', 'أنت جاهز. والآن كوس ومسماران.')}`),
+    R: fiche('R', {
+      cards: [
+        ['Le centre', 'المركز', 'Dans un triangle rectangle, le centre du cercle circonscrit est le milieu de l’hypoténuse.', 'في مثلث قائم الزاوية، مركز الدائرة المحيطة هو منتصف الوتر.', 'OA = OB = OC', demi('B', 'C', 'A', true)],
+        ['La médiane', 'المتوسط', 'La médiane issue de l’angle droit mesure la moitié de l’hypoténuse.', 'المتوسط المنطلق من الزاوية القائمة يساوي نصف الوتر.', 'OA = BC ÷ 2'],
+        ['Sur le cercle', 'على الدائرة', 'Si [[M]] est sur le cercle de diamètre [AB], différent de [[A]] et [[B]], alors le triangle AMB est rectangle en [[M]].', 'إذا كانت [[M]] على الدائرة التي قطرها [AB] وتخالف [[A]] و [[B]]، فإن المثلث AMB قائم الزاوية في [[M]].', ''],
+        ['Pour prouver', 'للبرهان', 'Si [[O]] est le milieu de [BC] et si OA = BC ÷ 2, alors le triangle ABC est rectangle en [[A]].', 'إذا كانت [[O]] منتصف [BC] وكان OA = BC ÷ 2، فإن المثلث ABC قائم الزاوية في [[A]].', ''],
+      ],
+      example: {
+        q: ['[[O]] est le milieu de [BC], BC = [[12]] cm et OA = [[6]] cm. Que dire du triangle ABC ?', '[[O]] منتصف [BC] و BC = [[12]] سنتيمتراً و OA = [[6]] سنتيمترات. ماذا نقول عن المثلث ABC؟'],
+        lines: [
+          ['BC ÷ 2 = 6', 'On calcule la moitié du côté [BC].', 'نحسب نصف الضلع [BC].'],
+          ['OA = BC ÷ 2', 'La médiane issue de [[A]] mesure la moitié de [BC].', 'المتوسط المنطلق من [[A]] يساوي نصف [BC].'],
+          ['angle BAC = 90°', 'Donc ABC est rectangle en [[A]].', 'إذن المثلث ABC قائم الزاوية في [[A]].'],
+        ],
+      },
+      close: ['Retour aux clous : le coin de l’équerre reste toujours à [[5]] cm du milieu de [AB]. Il trace un demi-cercle de diamètre [AB].', 'نعود إلى المسمارين: رأس الكوس يبقى دائماً على بعد [[5]] سنتيمترات من منتصف [AB]، فيرسم نصف دائرة قطرها [AB].'],
+    }),
+    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['ABC est rectangle en [[A]], BC = [[10]] cm et [[O]] est le milieu de [BC]. On cherche OA.', 'ABC قائم الزاوية في [[A]] و BC = [[10]] سنتيمترات و [[O]] منتصف [BC]. نبحث عن OA.'], [
+      ['Étape 1 : le centre du cercle circonscrit est le milieu de :', 'الخطوة [[1]]: مركز الدائرة المحيطة هو منتصف:', ['[AB]', '[AC]', '[BC]'], 2, '[BC] est en face de l’angle droit : c’est l’hypoténuse.', '[BC] يقابل الزاوية القائمة: هو الوتر.'],
+      ['Étape 2 : OB = ?', 'الخطوة [[2]]', ['[[5]] cm', '[[10]] cm', '[[20]] cm'], 0, '[[O]] est le milieu de [BC] : [[10 ÷ 2 = 5]].', 'المنتصف يقسم [BC] إلى نصفين.'],
+      ['Étape 3 : OA = ?', 'الخطوة [[3]]', ['[[10]] cm', '[[5]] cm', '[[2,5]] cm'], 1, '[[A]] et [[B]] sont sur le même cercle de centre [[O]] : OA = OB.', 'النقطتان [[A]] و [[B]] على نفس الدائرة التي مركزها [[O]].'],
+    ], () => bi('Trois gestes : repérer l’hypoténuse, placer son milieu, prendre la moitié. À toi.', 'ثلاث خطوات: نحدد الوتر، ثم منتصفه، ثم نأخذ النصف. دورك.'), demi('B', 'C', 'A', true)),
+    B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Trois questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'ثلاثة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
+      ['EFG est rectangle en [[E]] et FG = [[16]] cm. La médiane issue de [[E]] mesure :', 'EFG قائم الزاوية في [[E]] و FG = [[16]] سنتيمتراً. طول المتوسط المنطلق من [[E]]:', ['[[16]] cm', '[[8]] cm', '[[32]] cm'], 1, 'La moitié de l’hypoténuse [FG].', 'نصف الوتر [FG].', 'R'],
+      ['[[M]] est sur le cercle de diamètre [AB] et l’angle MAB vaut [[35°]]. L’angle MBA vaut :', '[[M]] على الدائرة التي قطرها [AB] وقياس الزاوية MAB هو [[35°]]. قياس الزاوية MBA:', ['[[55°]]', '[[145°]]', '[[35°]]'], 0, 'L’angle en [[M]] est droit : [[90 − 35 = 55]].', 'الزاوية عند [[M]] قائمة.', 1],
+      ['[[O]] est le milieu de [RS], OT = [[4]] cm et RS = [[8]] cm. Le triangle RST est :', '[[O]] منتصف [RS] و OT = [[4]] سنتيمترات و RS = [[8]] سنتيمترات. المثلث RST:', [['rectangle en R', 'قائم في R'], ['rectangle en S', 'قائم في S'], ['rectangle en T', 'قائم في T']], 2, 'OT = RS ÷ 2 : l’angle droit est en [[T]].', 'المتوسط المنطلق من [[T]] يساوي نصف [RS].', 'R'],
+    ], bilan('cer', () => cer)),
+  };
+  return { home, data: { rat, add, mult, qop, mid, sym, drt, pw, cl, cer } };
 };
