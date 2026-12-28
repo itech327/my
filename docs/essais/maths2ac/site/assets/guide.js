@@ -566,9 +566,9 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
   const tour = `<svg class="anim run" viewBox="0 0 360 176" role="img" aria-label="Un nombre secret passe par cinq opérations ; quel sera le résultat ?" direction="ltr">
     <rect class="sky" width="360" height="176" rx="10"/>
     ${box(14, 24, '?', 'q')}${box(104, 24, '+ 5')}${box(194, 24, '× 2')}${box(284, 24, '− 4')}
-    <g class="h1">${box(284, 112, '÷ 2')}${box(194, 112, '− ?', 'q')}</g>
-    <path class="case" d="M80 44h20M170 44h20M260 44h20M316 68v40M282 132h-20M192 132h-22"/>
-    <g class="h2">${box(104, 112, '…', 'q')}<text x="46" y="138" class="c">moi, je sais</text></g></svg>`;
+    <g class="h1"><path class="case" d="M316 68v40M282 132h-20"/>${box(284, 112, '÷ 2')}${box(194, 112, '− ?', 'q')}</g>
+    <path class="case" d="M80 44h20M170 44h20M260 44h20"/>
+    <g class="h2"><path class="case" d="M192 132h-22"/>${box(104, 112, '…', 'q')}<text x="46" y="138" class="c">moi, je sais</text></g></svg>`;
   const cl = {
     scene: tour, voix: 'voix/magie.mp3?v=2',
     story: ['Un ami te dit : « Pense à un nombre et ne me le dis pas. Fais mes calculs, et je saurai ton résultat. » Comment peut-il connaître le résultat d’un nombre qu’il ne connaît pas ?',
@@ -604,11 +604,12 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       },
       close: ['Vérifie avec [[x = 2]] : au début [[2 × 5 + 8 = 18]], à la fin [[6 × 3 = 18]].', 'للتحقق نعوض [[x]] بالعدد [[2]] فنجد [[18]] في البداية وفي النهاية.'],
     }),
-    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['On développe et on réduit [[3(x + 2) + 4x]], une étape à la fois.', 'ننشر ونختزل [[3(x + 2) + 4x]] خطوة بخطوة.'], [
-      ['Étape 1 : [[3(x + 2)]] = ?', 'الخطوة [[1]]: انشر', ['[[3x + 2]]', '[[x + 6]]', '[[3x + 6]]'], 2, '[[3]] multiplie les deux termes.', '[[3]] تضرب في الحدين.'],
-      ['Étape 2 : dans [[3x + 6 + 4x]], quels termes se regroupent ?', 'الخطوة [[2]]: ما الحدود المتشابهة؟', ['[[3x]] et [[4x]]', '[[6]] et [[4x]]', '[[3x]] et [[6]]'], 0, 'Les deux termes en [[x]].', 'الحدان اللذان فيهما [[x]].'],
-      ['Étape 3 : le résultat ?', 'الخطوة [[3]]: النتيجة', ['[[13x]]', '[[7x + 6]]', '[[12x + 6]]'], 1, '[[3x + 4x = 7x]], et le [[6]] reste seul.', 'العدد [[6]] يبقى وحده.'],
-    ], () => bi('Trois gestes : développer, repérer les semblables, réduire. À toi.', 'ثلاث خطوات: ننشر ثم نحدد المتشابهة ثم نختزل. دورك.')),
+    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['On développe, on réduit, puis on factorise [[2(x + 4) + 4x]], une étape à la fois.', 'ننشر ثم نختزل ثم نعمّل [[2(x + 4) + 4x]] خطوة بخطوة.'], [
+      ['Étape 1 : [[2(x + 4)]] = ?', 'الخطوة [[1]]: انشر', ['[[2x + 4]]', '[[x + 8]]', '[[2x + 8]]'], 2, '[[2]] multiplie les deux termes.', '[[2]] تضرب في الحدين.'],
+      ['Étape 2 : dans [[2x + 8 + 4x]], quels termes se regroupent ?', 'الخطوة [[2]]: ما الحدود المتشابهة؟', ['[[2x]] et [[4x]]', '[[8]] et [[4x]]', '[[2x]] et [[8]]'], 0, 'Les deux termes en [[x]].', 'الحدان اللذان فيهما [[x]].'],
+      ['Étape 3 : on réduit, on obtient ?', 'الخطوة [[3]]: اختزل', ['[[14x]]', '[[6x + 8]]', '[[12x + 8]]'], 1, '[[2x + 4x = 6x]], et le [[8]] reste seul.', 'العدد [[8]] يبقى وحده.'],
+      ['Étape 4 : factorise [[6x + 8]]', 'الخطوة [[4]]: عمّل', ['[[6(x + 8)]]', '[[2(3x + 4)]]', '[[2(6x + 8)]]'], 1, '[[6x = 2 × 3x]] et [[8 = 2 × 4]] : le facteur commun est [[2]].', 'العامل المشترك هو [[2]].'],
+    ], () => bi('Quatre gestes : développer, repérer les semblables, réduire, factoriser. À toi.', 'أربع خطوات: ننشر، ونحدد المتشابهة، ونختزل، ثم نعمّل. دورك.')),
     B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Trois questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'ثلاثة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
       ['Développe [[5(x − 3)]]', 'انشر', ['[[5x − 3]]', '[[2x]]', '[[5x − 15]]'], 2, '[[5]] multiplie aussi [[3]].', '[[5]] تضرب في [[3]] أيضاً.', 'R'],
       ['Réduis [[7x − 2 + x]]', 'اختزل', ['[[8x − 2]]', '[[6x]]', '[[7x − 1]]'], 0, '[[7x + x = 8x]], et [[−2]] reste seul.', 'العدد [[−2]] يبقى وحده.', 'G'],
