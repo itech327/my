@@ -988,12 +988,17 @@
     var opts = h('div', { 'class': 'rd-opts' }), fb = h('p', { 'class': 'rd-fb', 'aria-live': 'polite' });
     function reveal(i) {
       var bs = opts.querySelectorAll('button');
-      for (var k = 0; k < bs.length; k++) { bs[k].disabled = true; if (k === r.a) bs[k].classList.add('ok'); }
-      if (i !== r.a && bs[i]) bs[i].classList.add('ko');
+      for (var k = 0; k < bs.length; k++) { bs[k].disabled = true; var n = +bs[k].getAttribute('data-k'); if (n === r.a) bs[k].classList.add('ok'); else if (n === i) bs[k].classList.add('ko'); }
+
       fb.innerHTML = (i === r.a ? '<b>Exact.</b> ' : '<b>Pas tout à fait.</b> ') + esc(r.e) + '<span class="lab-ar" dir="rtl" lang="ar" style="display:block;margin-top:4px">' + esc(r.ea) + '</span>';
     }
-    r.o.forEach(function (t, i) {
+    // ordre d'affichage aléatoire (Vrai/Faux et Oui/Non restent en place)
+    var order = r.o.map(function (_, i) { return i; });
+    if (!r.o.every(function (t) { return /^\s*(vrai|faux|oui|non)\b/i.test(t); })) order = shuffle(order);
+    order.forEach(function (i) {
+      var t = r.o[i];
       var b = h('button', { type: 'button' }, esc(t));
+      b.setAttribute('data-k', i);
       b.addEventListener('click', function () { store.set('lab_rid', { day: day, app: CFG.app, pick: i }); reveal(i); });
       opts.appendChild(b);
     });

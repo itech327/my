@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--gen:head-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com 'sha256-7irtXW74HeOY6U3Guv4wQnEB7JmR7UQkqtnqtKtOlOg=' 'sha256-pnQ6vq7SKIcA3nwu7Qrb/7khXY48UImxP0pBBMl/akM=' 'sha256-+pEo70kZyvj5MF0kvdfmfVlDe+FW9Ru7O4jWMGFycNM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://relay.taalim.men https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com 'sha256-7irtXW74HeOY6U3Guv4wQnEB7JmR7UQkqtnqtKtOlOg=' 'sha256-uRwcFFQwjLHqJaPQ8jDfp23v77XXR478guQWY/+PwmU=' 'sha256-+pEo70kZyvj5MF0kvdfmfVlDe+FW9Ru7O4jWMGFycNM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://relay.taalim.men https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="دروس علوم الحياة والأرض للسنة الثالثة إعدادي: التغذية والصحة، برسوم متحركة وملخصات بالعربية. Sciences de la vie et de la Terre, 3e année du collège : nutrition et santé, figures animées et résumés en arabe.">
 <link rel="canonical" href="https://taalim.men/svt">
@@ -1974,12 +1974,17 @@ document.addEventListener('click',function(e){
     var opts = h('div', { 'class': 'rd-opts' }), fb = h('p', { 'class': 'rd-fb', 'aria-live': 'polite' });
     function reveal(i) {
       var bs = opts.querySelectorAll('button');
-      for (var k = 0; k < bs.length; k++) { bs[k].disabled = true; if (k === r.a) bs[k].classList.add('ok'); }
-      if (i !== r.a && bs[i]) bs[i].classList.add('ko');
+      for (var k = 0; k < bs.length; k++) { bs[k].disabled = true; var n = +bs[k].getAttribute('data-k'); if (n === r.a) bs[k].classList.add('ok'); else if (n === i) bs[k].classList.add('ko'); }
+
       fb.innerHTML = (i === r.a ? '<b>Exact.</b> ' : '<b>Pas tout à fait.</b> ') + esc(r.e) + '<span class="lab-ar" dir="rtl" lang="ar" style="display:block;margin-top:4px">' + esc(r.ea) + '</span>';
     }
-    r.o.forEach(function (t, i) {
+    // ordre d'affichage aléatoire (Vrai/Faux et Oui/Non restent en place)
+    var order = r.o.map(function (_, i) { return i; });
+    if (!r.o.every(function (t) { return /^\s*(vrai|faux|oui|non)\b/i.test(t); })) order = shuffle(order);
+    order.forEach(function (i) {
+      var t = r.o[i];
       var b = h('button', { type: 'button' }, esc(t));
+      b.setAttribute('data-k', i);
       b.addEventListener('click', function () { store.set('lab_rid', { day: day, app: CFG.app, pick: i }); reveal(i); });
       opts.appendChild(b);
     });

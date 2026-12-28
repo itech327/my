@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--gen:head-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com 'sha256-7irtXW74HeOY6U3Guv4wQnEB7JmR7UQkqtnqtKtOlOg=' 'sha256-8mDtJEAfX+AnUBXgUAimZMe4xHvVihKcdmhSS616Mxo=' 'sha256-Bm+mMG94nDR/FHD9HOanoFaEZNp7zoT1c6oL+i2zvgY=' 'sha256-oVYzUI28r/sEE3ulI6qD5yOfIR4WFXim+hsHLiiryOU=' 'sha256-3vutfbTVvGWiOxKIXFpCfgiBPyjkRiVYlxKzHOn7Xvk=' 'sha256-CUonl62hCiBMsCZ7PNuO19BhVmB64BdFAyUNcPWU3L8=' 'sha256-uvFn6mVqn11ziNOM9DuQ1L3gz/Q9dHJBfRLOhY8mt8w=' 'sha256-8ZnQbroxM3tv9pMoXeT2AS5A4QyQoG3AdxEarW7V/M0=' 'sha256-oKmqBdfYOB0oHYi5DFTnczBBYKeoHOrCIomdGxgl5xo=' 'sha256-JGUV4oX1DRqTFlX0toZwSIqk9umkz/OOtpxPOGUvyTY=' 'sha256-Qx2l2bm2lsCDUDf85ADxymlLTxr39YAm2ZGN9XrIVTQ=' 'sha256-iW8h82t55A1VFLGHYsxUA2Rn22n1GtUZelL/iU/upRw=' 'sha256-rXLGcELEUjNvlJelgidrsLCVX0aeYN6Wzhi5izAxFEI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://relay.taalim.men https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com 'sha256-7irtXW74HeOY6U3Guv4wQnEB7JmR7UQkqtnqtKtOlOg=' 'sha256-AKbBAgF9nxaxBuIKyuDeL71xCQwr/hhvxUXbjYKtP0Q=' 'sha256-Bm+mMG94nDR/FHD9HOanoFaEZNp7zoT1c6oL+i2zvgY=' 'sha256-oVYzUI28r/sEE3ulI6qD5yOfIR4WFXim+hsHLiiryOU=' 'sha256-3vutfbTVvGWiOxKIXFpCfgiBPyjkRiVYlxKzHOn7Xvk=' 'sha256-CUonl62hCiBMsCZ7PNuO19BhVmB64BdFAyUNcPWU3L8=' 'sha256-uvFn6mVqn11ziNOM9DuQ1L3gz/Q9dHJBfRLOhY8mt8w=' 'sha256-8ZnQbroxM3tv9pMoXeT2AS5A4QyQoG3AdxEarW7V/M0=' 'sha256-oKmqBdfYOB0oHYi5DFTnczBBYKeoHOrCIomdGxgl5xo=' 'sha256-JGUV4oX1DRqTFlX0toZwSIqk9umkz/OOtpxPOGUvyTY=' 'sha256-Qx2l2bm2lsCDUDf85ADxymlLTxr39YAm2ZGN9XrIVTQ=' 'sha256-iW8h82t55A1VFLGHYsxUA2Rn22n1GtUZelL/iU/upRw=' 'sha256-rXLGcELEUjNvlJelgidrsLCVX0aeYN6Wzhi5izAxFEI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://relay.taalim.men https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="دروس الفيزياء والكيمياء للسنوات الأولى والثانية والثالثة إعدادي بمحاكاة متحركة وملخصات بالعربية وتمارين حسب المستوى. Physique-chimie du collège (1re, 2e et 3e année) avec simulations animées, résumés en arabe et exercices par niveaux.">
 <link rel="canonical" href="https://taalim.men/physique-chimie">
@@ -1708,12 +1708,17 @@ document.addEventListener('click',function(e){
     var opts = h('div', { 'class': 'rd-opts' }), fb = h('p', { 'class': 'rd-fb', 'aria-live': 'polite' });
     function reveal(i) {
       var bs = opts.querySelectorAll('button');
-      for (var k = 0; k < bs.length; k++) { bs[k].disabled = true; if (k === r.a) bs[k].classList.add('ok'); }
-      if (i !== r.a && bs[i]) bs[i].classList.add('ko');
+      for (var k = 0; k < bs.length; k++) { bs[k].disabled = true; var n = +bs[k].getAttribute('data-k'); if (n === r.a) bs[k].classList.add('ok'); else if (n === i) bs[k].classList.add('ko'); }
+
       fb.innerHTML = (i === r.a ? '<b>Exact.</b> ' : '<b>Pas tout à fait.</b> ') + esc(r.e) + '<span class="lab-ar" dir="rtl" lang="ar" style="display:block;margin-top:4px">' + esc(r.ea) + '</span>';
     }
-    r.o.forEach(function (t, i) {
+    // ordre d'affichage aléatoire (Vrai/Faux et Oui/Non restent en place)
+    var order = r.o.map(function (_, i) { return i; });
+    if (!r.o.every(function (t) { return /^\s*(vrai|faux|oui|non)\b/i.test(t); })) order = shuffle(order);
+    order.forEach(function (i) {
+      var t = r.o[i];
       var b = h('button', { type: 'button' }, esc(t));
+      b.setAttribute('data-k', i);
       b.addEventListener('click', function () { store.set('lab_rid', { day: day, app: CFG.app, pick: i }); reveal(i); });
       opts.appendChild(b);
     });

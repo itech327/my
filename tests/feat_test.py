@@ -121,7 +121,7 @@ with sync_playwright() as p:
         q0 = pz.locator('.lab-riddle .rq').first.inner_text()
         right = pz.evaluate("(function(){var d=Lab.dayKey(),R=window.LAB_CONFIG.riddles;return R[Lab.riddleIndex(window.LAB_CONFIG.app,d,R.length)].a})()")
         wrong = 0 if right != 0 else 1
-        pz.locator('.lab-riddle .rd-opts button').nth(wrong).click()
+        pz.locator(f'.lab-riddle .rd-opts button[data-k="{wrong}"]').click()
         check(pz.locator('.lab-riddle .rd-opts button.ok').count() == 1 and pz.locator('.lab-riddle .rd-opts button.ko').count() == 1 and 'Pas tout' in pz.locator('.lab-riddle .rd-fb').inner_text(), f + ': mauvaise réponse corrigée avec explication')
         pz.reload()
         try: pz.wait_for_selector('.lab-riddle .rd-opts button[disabled]', timeout=20000, state='attached')
