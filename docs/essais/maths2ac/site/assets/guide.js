@@ -739,11 +739,12 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
     ], bilan('py', () => py)),
   };
   /* ---- cosinus d’un angle aigu ---- */
+  const calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const feu = `<svg class="anim run" viewBox="0 0 360 200" role="img" aria-label="Une échelle de 10 m contre un immeuble, à 60° avec le sol : à quelle distance du mur est son pied ?" direction="ltr">
     <rect class="sky" width="360" height="200" rx="10"/>
     <path class="case" d="M30 172H320M240 172V14"/><rect class="empty" x="240" y="22" width="34" height="30"/>
     <path class="case" d="M175 172L240 59.4"/><path class="case" d="M240 160h-12v12"/><path class="case" d="M199 172A24 24 0 0 0 187 151.2"/>
-    <path d="M248 50q-7 -11 0 -24q3.5 8 7 4q7 13 -3 20z" fill="var(--bad)"><animate attributeName="opacity" dur="0.5s" repeatCount="indefinite" values="1;.5;1"/></path><path d="M261 50q-8 -11 0 -24q4 8 8 4q8 13 -3 20z" fill="var(--bad)"><animate attributeName="opacity" dur="0.7s" repeatCount="indefinite" values="1;.5;1"/></path><circle class="left" cx="175" cy="172" r="6"/>
+    <path d="M248 50q-7 -11 0 -24q3.5 8 7 4q7 13 -3 20z" fill="var(--bad)">${calme ? '' : `<animate attributeName="opacity" dur="0.5s" repeatCount="indefinite" values="1;.5;1"/>`}</path><path d="M261 50q-8 -11 0 -24q4 8 8 4q8 13 -3 20z" fill="var(--bad)">${calme ? '' : `<animate attributeName="opacity" dur="0.7s" repeatCount="indefinite" values="1;.5;1"/>`}</path><circle class="left" cx="175" cy="172" r="6"/>
     <text x="180" y="100" class="c">10 m</text><text x="212" y="160" class="c">60°</text>
     <text x="208" y="192" class="q c">? m</text></svg>`;
   const cos = {
@@ -765,8 +766,8 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
     R: fiche('R', {
       cards: [
         ['Le côté adjacent', 'الضلع المحادي', 'Dans ABC rectangle en [[A]], le côté adjacent à l’angle [[B]] est [AB] : il touche [[B]] et ce n’est pas l’hypoténuse.', 'في المثلث ABC القائم الزاوية في [[A]]، الضلع المحادي للزاوية [[B]] هو [AB]: يمر من [[B]] وليس هو الوتر.', '', rect('A', 'C', 'B', { h: 'adjacent', d: 'hypoténuse', arc: true })],
-        ['Le cosinus', 'جيب التمام', 'C’est le côté adjacent divisé par l’hypoténuse. Il est compris entre [[0]] et [[1]].', 'هو خارج الضلع المحادي على الوتر، وهو محصور بين [[0]] و [[1]].', 'cos B = AB ÷ BC'],
-        ['Chercher le côté adjacent', 'حساب الضلع المحادي', 'On multiplie l’hypoténuse par le cosinus. Exemple : BC = [[20]] et cos B = [[0,8]].', 'نضرب الوتر في جيب التمام. مثال: BC = [[20]] و cos B = [[0,8]].', 'AB = BC × cos B ; AB = 20 × 0,8 = 16'],
+        ['Le cosinus', 'جيب التمام', 'C’est le côté adjacent divisé par l’hypoténuse. Il dépend seulement de l’angle, pas de la taille du triangle. Il est compris entre [[0]] et [[1]].', 'هو خارج الضلع المحادي على الوتر. يتعلق بقياس الزاوية فقط، لا بكبر المثلث، وهو محصور بين [[0]] و [[1]].', 'cos B = AB ÷ BC'],
+        ['Chercher le côté adjacent', 'حساب الضلع المحادي', 'On multiplie l’hypoténuse par le cosinus. Exemple : BC = [[50]] et cos B = [[0,8]].', 'نضرب الوتر في جيب التمام. مثال: BC = [[50]] و cos B = [[0,8]].', 'AB = BC × cos B ; AB = 50 × 0,8 = 40'],
         ['Chercher l’hypoténuse', 'حساب الوتر', 'On divise le côté adjacent par le cosinus. Exemple : AB = [[9]] et cos B = [[0,6]].', 'نقسم الضلع المحادي على جيب التمام. مثال: AB = [[9]] و cos B = [[0,6]].', 'BC = AB ÷ cos B ; BC = 9 ÷ 0,6 = 15'],
       ],
       example: {
@@ -779,16 +780,16 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       },
       close: ['Retour à l’incendie : [[cos 60° = 0,5]], donc le pied est à [[10 × 0,5 = 5]] m du mur.', 'نعود إلى الحريق: [[cos 60° = 0,5]]، إذن رجل السلم على بعد [[5]] أمتار من الحائط.'],
     }),
-    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['MNP est rectangle en [[M]], NP = [[25]] cm et cos N = [[0,6]]. On cherche MN.', 'MNP قائم الزاوية في [[M]] و NP = [[25]] سنتيمتراً و cos N = [[0,6]]. نبحث عن MN.'], [
+    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['MNP est rectangle en [[M]], NP = [[40]] cm et cos N = [[0,9]]. On cherche MN.', 'MNP قائم الزاوية في [[M]] و NP = [[40]] سنتيمتراً و cos N = [[0,9]]. نبحث عن MN.'], [
       ['Étape 1 : le côté adjacent à l’angle [[N]] est :', 'الخطوة [[1]]: الضلع المحادي للزاوية [[N]] هو:', ['[NP]', '[MP]', '[MN]'], 2, '[MN] touche [[N]] et n’est pas l’hypoténuse.', '[MN] يمر من [[N]] وليس هو الوتر.'],
-      ['Étape 2 : cos N = ?', 'الخطوة [[2]]', ['MN ÷ NP', 'MP ÷ NP', 'NP ÷ MN'], 0, 'Adjacent divisé par hypoténuse.', 'المحادي على الوتر.'],
-      ['Étape 3 : MN = ?', 'الخطوة [[3]]', ['[[25 ÷ 0,6]]', '[[25 × 0,6]]', '[[25 − 0,6]]'], 1, 'On cherche le côté adjacent : on multiplie.', 'نبحث عن المحادي فنضرب.'],
-      ['Étape 4 : MN = ?', 'الخطوة [[4]]', ['[[24,4]] cm', '[[15]] cm', '[[150]] cm'], 1, '[[25 × 0,6 = 15]].', 'و [[15]] أصغر من [[25]]، وهذا منطقي.'],
-    ], () => bi('Quatre gestes : adjacent, formule, opération, résultat plus petit que l’hypoténuse. À toi.', 'أربع خطوات: المحادي، ثم القانون، ثم العملية، ثم نتيجة أصغر من الوتر. دورك.'), rect('M', 'P', 'N', { h: '?', d: '25', arc: true })),
+      ['Étape 2 : cos N = ?', 'الخطوة [[2]]: cos N = ؟', ['MN ÷ NP', 'MP ÷ NP', 'NP ÷ MN'], 0, 'Adjacent divisé par hypoténuse.', 'المحادي على الوتر.'],
+      ['Étape 3 : MN = ?', 'الخطوة [[3]]: MN = ؟', ['[[40 ÷ 0,9]]', '[[40 × 0,9]]', '[[40 − 0,9]]'], 1, 'On cherche le côté adjacent : on multiplie.', 'نبحث عن المحادي فنضرب.'],
+      ['Étape 4 : MN = ?', 'الخطوة [[4]]: احسب MN', ['[[39,1]] cm', '[[36]] cm', '[[360]] cm'], 1, '[[40 × 0,9 = 36]].', 'و [[36]] أصغر من [[40]]، وهذا منطقي.'],
+    ], () => bi('Quatre gestes : adjacent, formule, opération, résultat plus petit que l’hypoténuse. À toi.', 'أربع خطوات: المحادي، ثم القانون، ثم العملية، ثم نتيجة أصغر من الوتر. دورك.'), rect('M', 'P', 'N', { h: '?', d: '40', arc: true })),
     B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Trois questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'ثلاثة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
       ['RST est rectangle en [[S]]. cos R = ?', 'RST قائم الزاوية في [[S]]. cos R = ؟', ['ST ÷ RT', 'RS ÷ RT', 'RT ÷ RS'], 1, 'Adjacent à [[R]] : [RS]. Hypoténuse : [RT].', 'المحادي لـ [[R]] هو [RS] والوتر [RT].', 'R'],
-      ['ABC est rectangle en [[A]], BC = [[18]] cm et cos B = [[0,5]]. AB mesure :', 'ABC قائم الزاوية في [[A]] و BC = [[18]] سنتيمتراً و cos B = [[0,5]]. طول AB:', ['[[9]] cm', '[[36]] cm', '[[17,5]] cm'], 0, '[[18 × 0,5 = 9]].', 'نضرب الوتر في جيب التمام.', 'R'],
-      ['ABC est rectangle en [[A]], AB = [[12]] cm et cos B = [[0,4]]. BC mesure :', 'ABC قائم الزاوية في [[A]] و AB = [[12]] سنتيمتراً و cos B = [[0,4]]. طول BC:', ['[[4,8]] cm', '[[12,4]] cm', '[[30]] cm'], 2, '[[12 ÷ 0,4 = 30]] : l’hypoténuse est plus longue que [AB].', 'نقسم المحادي على جيب التمام.', 'G'],
+      ['ABC est rectangle en [[A]], BC = [[30]] cm et cos B = [[0,3]]. AB mesure :', 'ABC قائم الزاوية في [[A]] و BC = [[30]] سنتيمتراً و cos B = [[0,3]]. طول AB:', ['[[9]] cm', '[[100]] cm', '[[29,7]] cm'], 0, '[[30 × 0,3 = 9]].', 'نضرب الوتر في جيب التمام.', 'G'],
+      ['ABC est rectangle en [[A]], AB = [[12]] cm et cos B = [[0,4]]. BC mesure :', 'ABC قائم الزاوية في [[A]] و AB = [[12]] سنتيمتراً و cos B = [[0,4]]. طول BC:', ['[[4,8]] cm', '[[12,4]] cm', '[[30]] cm'], 2, '[[12 ÷ 0,4 = 30]] : l’hypoténuse est plus longue que [AB].', 'نقسم المحادي على جيب التمام.', 'R'],
     ], bilan('cos', () => cos)),
   };
   return { home, data: { rat, add, mult, qop, mid, sym, drt, pw, cl, cer, py, cos } };
