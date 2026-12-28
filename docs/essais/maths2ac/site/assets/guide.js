@@ -842,5 +842,55 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       ['Amine multiplie un nombre x par [[4]], ajoute [[9]] et trouve [[45]]. Quelle équation convient ?', 'ضرب أمين عدداً x في [[4]] ثم أضاف [[9]] فوجد [[45]]. ما المعادلة المناسبة؟', ['[[4(x + 9) = 45]]', '[[x + 4 + 9 = 45]]', '[[4x + 9 = 45]]'], 2, 'D’abord multiplier par [[4]], ensuite ajouter [[9]].', 'نضرب أولاً ثم نضيف.', 4],
     ], bilan('eq', () => eq)),
   };
-  return { home, data: { rat, add, mult, qop, mid, sym, drt, pw, cl, cer, py, cos, eq } };
+  /* ---- vecteurs et translations ---- */
+  const canape = `<svg class="anim" viewBox="0 0 360 184" role="img" aria-label="Un canapé dans un salon et, plus loin, sa nouvelle place dessinée en pointillés" direction="ltr"><rect class="sky" width="360" height="184" rx="10"/><path d="M10 166H350" stroke="var(--ink)" stroke-width="3"/><path d="M240 30L272 30L272 56L328 56L328 86L240 86Z" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="7 6"/><path d="M24 96L56 96L56 122L112 122L112 152L24 152Z" fill="var(--x2)" stroke="var(--ink)" stroke-width="3"/><text x="68" y="80" class="c">le canapé</text><text x="284" y="112" class="c">sa place</text><text x="180" y="56" class="q c">?</text></svg>`;
+  const grille = `<svg class="anim" viewBox="0 0 360 190" role="img" aria-label="Quadrillage : de A vers B, quatre carreaux à droite et un vers le haut ; un troisième point M" direction="ltr"><path d="M30 170V20M60 170V20M90 170V20M120 170V20M150 170V20M180 170V20M210 170V20M240 170V20M270 170V20M300 170V20M330 170V20M30 170H330M30 140H330M30 110H330M30 80H330M30 50H330M30 20H330" stroke="var(--line)" stroke-width="1" fill="none"/><path d="M60 140L180 110" stroke="var(--u)" stroke-width="4" fill="none"/><path d="M180 110l-13 -3M180 110l-10 8" stroke="var(--u)" stroke-width="4" fill="none"/><circle class="used" cx="60" cy="140" r="5"/><text x="46" y="154" class="c">A</text><circle class="used" cx="180" cy="110" r="5"/><text x="194" y="126" class="c">B</text><circle class="used" cx="120" cy="80" r="5"/><text x="106" y="72" class="c">M</text></svg>`;
+  const tra = {
+    scene: canape, voix: 'voix/kanaba.mp3?v=1',
+    story: ['Le canapé doit glisser jusqu’à sa nouvelle place sans tourner. Quel chemin fait chacun de ses coins ?',
+      'يجب أن تنزلق الكنبة إلى مكانها الجديد دون أن تدور. أي مسار يقطعه كل ركن من أركانها؟'],
+    goals: [['reconnaître l’image d’un point par une translation', 'التعرف على صورة نقطة بإزاحة'], ['trouver le parallélogramme formé', 'تحديد متوازي الأضلاع الناتج'], ['utiliser ce que la translation conserve', 'استعمال ما تحافظ عليه الإزاحة']],
+    order: ['A', 0, 1, 'R', 'G', 2, 3, 4, 'B'],
+    path: rat.path,
+    names: { A: rat.names.A, 0: ['Le canapé', 'الكنبة'], 1: ['La machine à glisser', 'آلة الإزاحة'], R: rat.names.R, G: rat.names.G, 2: rat.names[2], 3: rat.names[3], 4: rat.names[4], B: rat.names.B },
+    phases: rat.phases,
+  };
+  tra.views = {
+    A: quiz('A', 'Je me rappelle', 'أتذكر', ['Trois choses que tu connais déjà. Une erreur ici n’est pas grave : on te la rappelle.', 'ثلاثة أشياء تعرفها من قبل. الخطأ هنا عادي، وسنذكرك بها.'], [
+      ['Dans un parallélogramme, les côtés opposés sont :', 'في متوازي الأضلاع، الضلعان المتقابلان:', [['perpendiculaires', 'متعامدان'], ['parallèles et de même longueur', 'متوازيان ومتقايسان'], ['de longueurs différentes', 'مختلفا الطول']], 1, 'Ils sont parallèles et de même longueur.', 'هما متوازيان ولهما نفس الطول.'],
+      ['Un quadrilatère est un parallélogramme quand ses diagonales :', 'يكون الرباعي متوازي أضلاع عندما يكون قطراه:', [['se coupent en leur milieu', 'يتقاطعان في منتصفهما'], ['ont la même longueur', 'متقايسين'], ['sont perpendiculaires', 'متعامدين']], 0, 'Les diagonales doivent avoir le même milieu.', 'يجب أن يكون للقطرين نفس المنتصف.'],
+      ['[MN] mesure [[8]] cm. Son image par une symétrie axiale mesure :', 'طول [MN] هو [[8]] سنتيمترات. ما طول صورته بتماثل محوري؟', ['[[16]] cm', '[[4]] cm', '[[8]] cm'], 2, 'La symétrie conserve les longueurs.', 'التماثل يحافظ على المسافات.'],
+    ], (g, n) => `<p class="big">${g} / ${n}</p>${bi('Tu es prêt. Le canapé t’attend.', 'أنت جاهز. الكنبة في انتظارك.')}`),
+    R: fiche('R', {
+      cards: [
+        ['Glisser sans tourner', 'ننقل دون تدوير', 'La translation qui transforme A en B envoie chaque point M sur un point M′. De M vers M′ : la même direction, le même sens et la même longueur que de A vers B.', 'الإزاحة التي تحول A إلى B تحول كل نقطة M إلى نقطة M′. من M إلى M′: نفس الاتجاه ونفس المنحى ونفس الطول كما من A إلى B.', 'MM′ = AB'],
+        ['Le vecteur', 'المتجهة', 'Ce déplacement s’appelle le vecteur AB. Il a une direction, un sens et une longueur. Dire que M′ est l’image de M, c’est dire que les vecteurs MM′ et AB sont égaux.', 'هذا الانتقال يسمى المتجهة AB، ولها اتجاه ومنحى وطول. القول إن M′ صورة M يعني أن المتجهتين MM′ و AB متساويتان.', ''],
+        ['Le parallélogramme', 'متوازي الأضلاع', 'Si M n’est pas sur la droite (AB), alors ABM′M est un parallélogramme : on lit les sommets en faisant le tour.', 'إذا كانت M لا تنتمي إلى المستقيم (AB) فإن ABM′M متوازي أضلاع: نقرأ الرؤوس بالترتيب.', ''],
+        ['Ce qui ne change pas', 'ما لا يتغير', 'La translation conserve les longueurs, les angles, l’alignement et les milieux.', 'الإزاحة تحافظ على المسافات وقياس الزوايا واستقامية النقط والمنتصفات.', 'M′N′ = MN'],
+        ['Droites et cercles', 'المستقيمات والدوائر', 'L’image d’une droite est une droite parallèle. L’image d’un cercle de centre O est un cercle de même rayon, dont le centre est l’image de O.', 'صورة مستقيم هي مستقيم يوازيه. وصورة دائرة مركزها O هي دائرة لها نفس الشعاع ومركزها صورة O.', ''],
+        ['Translation ou symétrie ?', 'إزاحة أم تماثل؟', 'Une symétrie axiale retourne la figure comme un miroir. Une translation la fait glisser sans la retourner.', 'التماثل المحوري يقلب الشكل مثل المرآة، أما الإزاحة فتنقله دون أن تقلبه.', ''],
+      ],
+      example: {
+        q: ['On donne A, B et un point M hors de (AB), avec AB = [[3]] cm. Construis M′, image de M par la translation qui transforme A en B.', 'نعتبر A و B ونقطة M خارج (AB) بحيث AB = [[3]] سنتيمترات. أنشئ M′ صورة M بالإزاحة التي تحول A إلى B.'],
+        lines: [
+          ['MM′ // AB', 'On trace par M la droite parallèle à (AB).', 'نرسم من M المستقيم الموازي لـ (AB).'],
+          ['MM′ = 3 cm', 'On reporte [[3]] cm sur cette droite, à partir de M, dans le sens de A vers B.', 'ننقل [[3]] سنتيمترات على هذا المستقيم ابتداء من M في منحى A نحو B.'],
+          ['AM = BM′', 'Contrôle : ABM′M est un parallélogramme, donc ses côtés [AM] et [BM′] ont la même longueur.', 'للتحقق: ABM′M متوازي أضلاع، إذن الضلعان [AM] و [BM′] متقايسان.'],
+        ],
+      },
+      close: ['Retour au canapé : tous les coins font le même chemin. Une seule flèche décrit tout le déplacement : c’est le vecteur.', 'نعود إلى الكنبة: كل الأركان تقطع نفس المسار. سهم واحد يصف الانتقال كله: إنه المتجهة.'],
+    }),
+    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['On place M′, image de M par la translation qui transforme A en B, une étape à la fois. Un carreau mesure [[1]] cm.', 'نحدد M′ صورة M بالإزاحة التي تحول A إلى B خطوة بخطوة. طول ضلع المربع [[1]] سنتيمتر.'], [
+      ['Étape 1 : quel déplacement mène de A vers B ?', 'الخطوة [[1]]: ما الانتقال من A إلى B؟', [['1 à droite, 4 en haut', '[[1]] نحو اليمين و[[4]] نحو الأعلى'], ['4 à droite, 1 en haut', '[[4]] نحو اليمين و[[1]] نحو الأعلى'], ['4 à gauche, 1 en bas', '[[4]] نحو اليسار و[[1]] نحو الأسفل']], 1, 'On compte en partant de A.', 'نعد المربعات انطلاقاً من A.'],
+      ['Étape 2 : pour placer M′, que fait-on ?', 'الخطوة [[2]]: كيف نحدد M′؟', [['On part de M et on refait ce déplacement', 'ننطلق من M ونعيد نفس الانتقال'], ['On part de B et on refait ce déplacement', 'ننطلق من B ونعيد نفس الانتقال'], ['On place M′ au milieu de [AB]', 'نضع M′ في منتصف [AB]']], 0, 'C’est M qui glisse.', 'النقطة M هي التي تنتقل.'],
+      ['Étape 3 : quel quadrilatère est un parallélogramme ?', 'الخطوة [[3]]: أي رباعي هو متوازي أضلاع؟', ['ABMM′', 'AMBM′', 'ABM′M'], 2, 'On fait le tour : A, B, puis M′, puis M.', 'ندور بالترتيب: A ثم B ثم M′ ثم M.'],
+      ['Étape 4 : AB ≈ [[4,1]] cm. Combien mesure [MM′] ?', 'الخطوة [[4]]: AB ≈ [[4,1]] سنتيمتر. ما طول [MM′]؟', ['[[8,2]] cm', '[[4,1]] cm', '[[2,05]] cm'], 1, 'MM′ = AB : le même déplacement.', 'MM′ = AB لأنه نفس الانتقال.'],
+    ], () => bi('Quatre gestes : lire le déplacement, partir de M, le refaire, vérifier le parallélogramme. À toi.', 'أربع خطوات: نقرأ الانتقال، ننطلق من M، نعيده، ثم نتحقق من متوازي الأضلاع. دورك.'), grille),
+    B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Trois questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'ثلاثة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
+      ['La translation qui transforme A en B transforme C en D. Que sait-on ?', 'الإزاحة التي تحول A إلى B تحول C إلى D. ماذا نعلم؟', [['D est le milieu de [AB]', 'D منتصف [AB]'], ['De C vers D : même direction, même sens et même longueur que de A vers B', 'من C إلى D: نفس الاتجاه والمنحى والطول كما من A إلى B'], ['De D vers C : même direction, même sens et même longueur que de A vers B', 'من D إلى C: نفس الاتجاه والمنحى والطول كما من A إلى B']], 1, 'C’est C qui va vers D, comme A va vers B.', 'C تنتقل إلى D كما تنتقل A إلى B.', 'R'],
+      ['La translation qui transforme E en F transforme G en H, et G n’est pas sur (EF). Quel quadrilatère est un parallélogramme ?', 'الإزاحة التي تحول E إلى F تحول G إلى H، و G لا تنتمي إلى (EF). أي رباعي متوازي أضلاع؟', ['EFHG', 'EFGH', 'EGFH'], 0, 'On fait le tour : E, F, H, G.', 'ندور بالترتيب: E ثم F ثم H ثم G.', 'G'],
+      ['Un cercle de centre O a pour rayon [[4,5]] cm. O′ est l’image de O par une translation. L’image du cercle est :', 'دائرة مركزها O وشعاعها [[4,5]] سنتيمتر، و O′ صورة O بإزاحة. صورة الدائرة هي:', [['un cercle de centre O, de rayon 9 cm', 'دائرة مركزها O وشعاعها [[9]] سنتيمترات'], ['un cercle de centre O′, plus grand', 'دائرة مركزها O′ وأكبر منها'], ['un cercle de centre O′, de rayon 4,5 cm', 'دائرة مركزها O′ وشعاعها [[4,5]] سنتيمتر']], 2, 'Le centre glisse, le rayon ne change pas.', 'المركز ينتقل والشعاع لا يتغير.', 'R'],
+    ], bilan('tra', () => tra)),
+  };
+  return { home, data: { rat, add, mult, qop, mid, sym, drt, pw, cl, cer, py, cos, eq, tra } };
 };
