@@ -511,14 +511,14 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
     <rect class="sky" width="360" height="176" rx="10"/>
     <path class="case" d="M34 24h70l22 22v106H34z"/>
     ${[0, 1, 2, 3, 4].map(i => `<rect class="used" x="${44 + i * 14}" y="30" width="8" height="24" rx="2"/>`).join('')}
-    <text x="80" y="108" class="lbl" text-anchor="middle">64 Go</text><text x="80" y="128" class="lbl" text-anchor="middle">= 2³⁶ octets</text>
+    <text x="80" y="108" class="lbl" text-anchor="middle">64 Go</text><text x="80" y="128" class="lbl" text-anchor="middle">≈ 2³⁶ octets</text>
     <g class="h1"><rect class="case" x="160" y="44" width="76" height="60" rx="6"/><circle class="left" cx="179" cy="62" r="8"/><path class="left" d="M166 98l22-24 14 14 12-10 16 20z"/>
-    <text x="198" y="126" class="lbl" text-anchor="middle">4 Mo = 2²²</text></g>
+    <text x="198" y="126" class="lbl" text-anchor="middle">4 Mo ≈ 2²²</text></g>
     <text x="300" y="86" class="q c h2" text-anchor="middle">× ?</text></svg>`;
   const pw = {
     scene: memoire, voix: 'voix/karta.mp3?v=1',
-    story: ['Une carte mémoire vide contient [[64]] Go, soit [[2^36]] octets. Une photo pèse environ [[4]] Mo, soit [[2^22]] octets. Combien de photos peut-on y mettre ?',
-      'بطاقة ذاكرة فارغة سعتها [[64]] جيغا، أي [[2^36]] بايت. والصورة الواحدة حوالي [[4]] ميغا، أي [[2^22]] بايت. كم صورة يمكن أن تسع؟'],
+    story: ['Une carte mémoire vide a une capacité de [[64]] Go, environ [[2^36]] octets. Une photo pèse environ [[4]] Mo, soit [[2^22]] octets. Combien de photos peut-on y mettre ?',
+      'بطاقة ذاكرة فارغة سعتها [[64]] جيغا، أي حوالي [[2^36]] بايت. والصورة الواحدة حوالي [[4]] ميغا، أي [[2^22]] بايت. كم صورة يمكن أن تسع؟'],
     goals: [['calculer avec les règles des puissances', 'الحساب بقواعد القوى'], ['comprendre les exposants zéro et négatifs', 'فهم الأس المنعدم والأس السالب'], ['écrire un nombre en écriture scientifique', 'كتابة عدد كتابة علمية']],
     order: ['A', 0, 1, 2, 4, 'R', 'G', 3, 5, 6, 'B'],
     path: { A: 'rappel', 0: 1, 1: 2, 2: 3, 4: 5, R: 'retenir', G: 'ensemble', 3: 4, 5: 6, 6: 7, B: 'bilan' },
@@ -534,9 +534,9 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
     ], (g, n) => `<p class="big">${g} / ${n}</p>${bi('Tu es prêt. Et si on multipliait toujours par le même nombre ?', 'أنت جاهز. ماذا لو ضربنا دائماً في نفس العدد؟')}`),
     R: fiche('R', {
       cards: [
-        ['La puissance', 'القوة', '[[a^n]] est le produit de [[n]] facteurs égaux à [[a]]. Avec une base négative : exposant pair, résultat positif ; exposant impair, résultat négatif.', '[[a^n]] هو جداء [[n]] عوامل تساوي [[a]]. إذا كان الأساس سالباً: أس زوجي يعطي موجباً، وأس فردي يعطي سالباً.', '(−2)^4 = 16 ; (−2)^3 = −8'],
+        ['La puissance', 'القوة', '[[a^n]] est le produit de [[n]] facteurs égaux à [[a]]. Avec une base négative : exposant pair, résultat positif ; exposant impair, résultat négatif.', '[[a^n]] هو جداء [[n]] عوامل تساوي [[a]]. إذا كان الأساس سالباً: أس زوجي يعطي موجباً، وأس فردي يعطي سالباً.', '(−2)^4 = 16 ; (−2)^3 = −8'],
         ['Même base', 'نفس الأساس', 'Produit : on additionne les exposants. Quotient : on les soustrait. Puissance d’une puissance : on les multiplie. Ici [[a ≠ 0]].', 'الجداء: نجمع الأسس. الخارج: نطرحها. قوة القوة: نضربها. هنا [[a ≠ 0]].', 'a^m × a^n = a^{m+n} ; a^m ÷ a^n = a^{m−n} ; (a^m)^n = a^{m×n}'],
-        ['Même exposant', 'نفس الأس', 'On multiplie les bases, l’exposant ne change pas.', 'نضرب الأساسين والأس لا يتغير.', 'a^n × b^n = (a × b)^n'],
+        ['Même exposant', 'نفس الأس', 'Produit : on multiplie les bases, l’exposant ne change pas. Fraction : l’exposant va en haut et en bas, avec [[b ≠ 0]].', 'الجداء: نضرب الأساسين والأس لا يتغير. الكسر: الأس يطبق على البسط والمقام، مع [[b ≠ 0]].', 'a^n × b^n = (a × b)^n ; ({a/b})^n = a^n / b^n'],
         ['Zéro et négatif', 'الأس المنعدم والسالب', 'Pour [[a ≠ 0]]. L’exposant négatif donne l’inverse, pas un nombre négatif.', 'مع [[a ≠ 0]]. الأس السالب يعطي المقلوب، لا عدداً سالباً.', 'a^0 = 1 ; a^{−n} = 1 / a^n'],
         ['Écriture scientifique', 'الكتابة العلمية', 'Un nombre entre [[1]] et [[10]] ([[10]] exclu), fois une puissance de [[10]].', 'عدد بين [[1]] و [[10]] ([[10]] غير داخل)، مضروب في قوة للعدد [[10]].', '45 000 = 4,5 × 10^4 ; 0,0032 = 3,2 × 10^{−3}'],
       ],
