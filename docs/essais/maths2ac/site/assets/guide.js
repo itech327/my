@@ -625,20 +625,20 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
   };
   const clous = `<svg class="anim run" viewBox="0 0 360 176" role="img" aria-label="Une équerre posée contre deux clous A et B ; on la fait glisser : quelle courbe trace son coin ?" direction="ltr">
     <rect class="sky" width="360" height="176" rx="10"/>
-    ${eq2(135, 54)}<g class="h1">${eq2(231.6, 58.3, .4)}</g>
+    ${eq2(135, 54)}<g class="h1">${eq2(231.6, 58.3, .6)}</g>
     <circle class="left" cx="90" cy="132" r="7"/><circle class="left" cx="270" cy="132" r="7"/>
     <text x="90" y="156" class="c">A</text><text x="270" y="156" class="c">B</text><text x="180" y="156" class="c">10 cm</text>
     <text x="182" y="40" class="q c h2">?</text></svg>`;
   /* A sur le demi-cercle, [BC] = diamètre */
   const demi = (b, c, a, med) => `<svg class="anim" viewBox="0 0 360 150" role="img" aria-label="Triangle ${a}${b}${c} rectangle en ${a}, de sommets sur le cercle de centre O, milieu de [${b}${c}]" direction="ltr">
     <path class="empty" d="M80 122A100 100 0 0 1 280 122"/><path class="case" d="M80 122H280L130 35.4Z"/>${med ? '<path class="case" d="M180 122L130 35.4"/>' : ''}
-    <path class="case" d="M135 44L144 39L139 30"/><circle class="used" cx="180" cy="122" r="5"/>
+    <path class="case" d="M125 44.1L133.7 49.1L138.7 40.4"/><circle class="used" cx="180" cy="122" r="5"/>
     <text x="68" y="140" class="c">${b}</text><text x="292" y="140" class="c">${c}</text><text x="122" y="28" class="c">${a}</text><text x="180" y="142" class="c">O</text></svg>`;
   const cer = {
     scene: clous, voix: 'voix/kous.mp3?v=1',
     story: ['Deux clous [[A]] et [[B]] sont plantés à [[10]] cm l’un de l’autre. On fait glisser une équerre en gardant ses deux bords contre les clous, un crayon dans son coin. Quelle courbe le crayon va-t-il tracer ?',
       'مسماران [[A]] و [[B]] بينهما [[10]] سنتيمترات. نزلق كوساً بحيث تبقى حافتاه ملتصقتين بالمسمارين، وفي رأسه قلم. أي منحنى سيرسمه القلم؟'],
-    goals: [['trouver le centre du cercle circonscrit à un triangle rectangle', 'إيجاد مركز الدائرة المحيطة بمثلث قائم الزاوية'], ['calculer la médiane issue de l’angle droit', 'حساب المتوسط المنطلق من الزاوية القائمة'], ['prouver qu’un triangle est rectangle', 'إثبات أن مثلثاً قائم الزاوية']],
+    goals: [['placer le centre du cercle circonscrit et calculer la médiane issue de l’angle droit', 'تحديد مركز الدائرة المحيطة وحساب المتوسط المنطلق من الزاوية القائمة'], ['trouver l’angle droit quand un point est sur un cercle de diamètre [AB]', 'إيجاد الزاوية القائمة عندما تكون نقطة على دائرة قطرها [AB]'], ['prouver qu’un triangle est rectangle', 'إثبات أن مثلثاً قائم الزاوية']],
     order: ['A', 0, 1, 'R', 'G', 2, 3, 4, 'B'],
     path: rat.path,
     names: { ...rat.names, 0: ['L’énigme de l’équerre', 'لغز الكوس'], 1: ['L’équerre glissante', 'الكوس المنزلق'] },
@@ -662,7 +662,7 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
         lines: [
           ['BC ÷ 2 = 6', 'On calcule la moitié du côté [BC].', 'نحسب نصف الضلع [BC].'],
           ['OA = BC ÷ 2', 'La médiane issue de [[A]] mesure la moitié de [BC].', 'المتوسط المنطلق من [[A]] يساوي نصف [BC].'],
-          ['BAC = 90°', 'Donc ABC est rectangle en [[A]].', 'إذن المثلث ABC قائم الزاوية في [[A]].'],
+          ['angle BAC = 90°', 'Donc ABC est rectangle en [[A]].', 'إذن المثلث ABC قائم الزاوية في [[A]].'],
         ],
       },
       close: ['Retour aux clous : le coin de l’équerre reste toujours à [[5]] cm du milieu de [AB]. Il trace un demi-cercle de diamètre [AB].', 'نعود إلى المسمارين: رأس الكوس يبقى دائماً على بعد [[5]] سنتيمترات من منتصف [AB]، فيرسم نصف دائرة قطرها [AB].'],
@@ -675,7 +675,7 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
     B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Trois questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'ثلاثة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
       ['EFG est rectangle en [[E]] et FG = [[16]] cm. La médiane issue de [[E]] mesure :', 'EFG قائم الزاوية في [[E]] و FG = [[16]] سنتيمتراً. طول المتوسط المنطلق من [[E]]:', ['[[16]] cm', '[[8]] cm', '[[32]] cm'], 1, 'La moitié de l’hypoténuse [FG].', 'نصف الوتر [FG].', 'R'],
       ['[[M]] est sur le cercle de diamètre [AB] et l’angle MAB vaut [[35°]]. L’angle MBA vaut :', '[[M]] على الدائرة التي قطرها [AB] وقياس الزاوية MAB هو [[35°]]. قياس الزاوية MBA:', ['[[55°]]', '[[145°]]', '[[35°]]'], 0, 'L’angle en [[M]] est droit : [[90 − 35 = 55]].', 'الزاوية عند [[M]] قائمة.', 1],
-      ['[[O]] est le milieu de [RS], OT = [[4]] cm et RS = [[8]] cm. Le triangle RST est :', '[[O]] منتصف [RS] و OT = [[4]] و RS = [[8]]. المثلث RST:', [['rectangle en R', 'قائم في R'], ['rectangle en S', 'قائم في S'], ['rectangle en T', 'قائم في T']], 2, 'OT = RS ÷ 2 : l’angle droit est en [[T]].', 'المتوسط المنطلق من [[T]] يساوي نصف [RS].', 'R'],
+      ['[[O]] est le milieu de [RS], OT = [[4]] cm et RS = [[8]] cm. Le triangle RST est :', '[[O]] منتصف [RS] و OT = [[4]] سنتيمترات و RS = [[8]] سنتيمترات. المثلث RST:', [['rectangle en R', 'قائم في R'], ['rectangle en S', 'قائم في S'], ['rectangle en T', 'قائم في T']], 2, 'OT = RS ÷ 2 : l’angle droit est en [[T]].', 'المتوسط المنطلق من [[T]] يساوي نصف [RS].', 'R'],
     ], bilan('cer', () => cer)),
   };
   return { home, data: { rat, add, mult, qop, mid, sym, drt, pw, cl, cer } };
