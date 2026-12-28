@@ -1,6 +1,13 @@
 /* pc2ac · Physique-chimie 2AC · application (one page, hash routes, progress kept in this browser only) */
 (() => {
 'use strict';
+// ordre d'affichage aléatoire des choix (Vrai/Faux et Oui/Non restent en place) ; les indices ne changent pas
+function mixIdx(options) {
+  const a = options.map((_, i) => i);
+  if (options.every(o => /^\s*(vrai|faux|oui|non)\b/i.test(o.fr || ''))) return a;
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
 const PC = window.PC2AC = window.PC2AC || {};
 PC.lessons = PC.lessons || [];
 PC.sims = PC.sims || {};
@@ -219,7 +226,7 @@ function hook(l, el, finish) {
     <div class="ctx">${both(h.text)}</div>
     <div class="bet"><span>Ton estimation</span> <span class="ar">· تقديرك</span></div>
     <div class="hookq">${fr(h.q)}${h.q.ar ? `<div class="ar">${ar(h.q)}</div>` : ''}</div>
-    <div class="opts">${h.options.map((o, i) => `<button class="opt" type="button" data-i="${i}">${fr(o)}${o.ar ? `<span class="ar">${ar(o)}</span>` : ''}</button>`).join('')}</div>
+    <div class="opts">${mixIdx(h.options).map(i => { const o = h.options[i]; return `<button class="opt" type="button" data-i="${i}">${fr(o)}${o.ar ? `<span class="ar">${ar(o)}</span>` : ''}</button>`; }).join('')}</div>
     <div id="hr"></div>`;
   const au = el.querySelector('#vaud'), vb = el.querySelector('#vbtn');
   if (au) {
@@ -313,7 +320,7 @@ function quiz(l, el, finish) {
     const q = Q[i];
     el.innerHTML = `<p class="qcount">Question ${i + 1} sur ${Q.length}</p>
       <div class="hookq">${fr(q.q)}${q.q.ar ? `<div class="ar">${ar(q.q)}</div>` : ''}</div>
-      <div class="opts">${q.options.map((o, j) => `<button class="opt" type="button" data-j="${j}">${fr(o)}${o.ar ? `<span class="ar">${ar(o)}</span>` : ''}</button>`).join('')}</div>
+      <div class="opts">${mixIdx(q.options).map(j => { const o = q.options[j]; return `<button class="opt" type="button" data-j="${j}">${fr(o)}${o.ar ? `<span class="ar">${ar(o)}</span>` : ''}</button>`; }).join('')}</div>
       <div id="qr"></div>`;
     el.querySelectorAll('.opt').forEach(b => b.onclick = () => {
       const j = +b.dataset.j, ok = j === q.ok; if (ok) score++;
