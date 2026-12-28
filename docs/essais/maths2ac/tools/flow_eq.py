@@ -23,7 +23,7 @@ with sync_playwright() as p:
         if w > 390: errs.append(f'overflow {n} {w}')
     def go(h): g.goto(base + h); g.wait_for_timeout(200)
     nxt = lambda: g.locator('#next').is_visible()
-    go('#/eq'); shot('0')
+    go('#/eq'); shot('0'); assert g.locator('.road li').count() == 11
     go('#/eq/1'); shot('1a')
     g.click('#try'); assert 'trop léger' in g.inner_text('#fb') and not nxt(); shot('1b')
     g.fill('#g', '3'); g.click('#try'); assert 'Équilibre' in g.inner_text('#fb') and nxt(); shot('1c')

@@ -813,18 +813,19 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
     ], (g, n) => `<p class="big">${g} / ${n}</p>${bi('Tu es prêt. Trois boîtes t’attendent.', 'أنت جاهز. في انتظارك ثلاثة صناديق.')}`),
     R: fiche('R', {
       cards: [
-        ['L’équation et sa solution', 'المعادلة وحلها', 'Une équation est une égalité qui contient un nombre inconnu x. La solution est la valeur de x qui rend l’égalité vraie.', 'المعادلة متساوية تحتوي على عدد مجهول x. وحلها هو قيمة x التي تجعل المتساوية صحيحة.', '4x − 5 = 19 ; 4 × 6 − 5 = 19'],
-        ['Ajouter ou retrancher', 'الجمع والطرح', 'On ajoute ou on retranche le même nombre aux deux membres : l’égalité reste vraie.', 'نضيف أو نطرح نفس العدد من الطرفين فتبقى المتساوية صحيحة.', 'x − 8 = 5 ; x = 5 + 8 ; x = 13'],
-        ['Multiplier ou diviser', 'الضرب والقسمة', 'On multiplie ou on divise les deux membres par le même nombre non nul.', 'نضرب أو نقسم الطرفين على نفس العدد غير المنعدم.', '−6x = 42 ; x = 42 ÷ (−6) ; x = −7'],
+        ['L’équation et sa solution', 'المعادلة وحلها', 'Une équation est une égalité qui contient un nombre inconnu x. La solution est la valeur de x qui rend l’égalité vraie.', 'المعادلة متساوية تحتوي على عدد مجهول x. وحلها هو قيمة x التي تجعل المتساوية صحيحة.', '4x − 5 = 19 ; 4 × 6 − 5 = 19 ; x = 6'],
+        ['Ajouter ou retrancher', 'الجمع والطرح', 'On ajoute ou on retranche le même nombre aux deux membres : l’égalité reste vraie.', 'نضيف نفس العدد إلى الطرفين أو نطرحه منهما فتبقى المتساوية صحيحة.', 'x − 8 = 5 ; x = 5 + 8 ; x = 13'],
+        ['Multiplier ou diviser', 'الضرب والقسمة', 'On multiplie ou on divise les deux membres par le même nombre non nul.', 'نضرب الطرفين في نفس العدد غير المنعدم أو نقسمهما عليه.', '−6x = 42 ; x = 42 ÷ (−6) ; x = −7'],
         ['x dans les deux membres', 'المجهول في الطرفين', 'On rassemble les x d’un côté et les nombres de l’autre, puis on divise.', 'نجمع حدود x في طرف والأعداد في الطرف الآخر ثم نقسم.', '8x − 1 = 3x + 14 ; 5x = 15 ; x = 3'],
-        ['Résoudre un problème', 'حل مسألة', 'Choisir l’inconnue, écrire l’équation, la résoudre, puis vérifier et répondre par une phrase.', 'نختار المجهول، ثم نكتب المعادلة ونحلها، ثم نتحقق ونجيب بجملة.', ''],
+        ['Résoudre un problème', 'حل مسألة', 'Choisir l’inconnue, écrire l’équation, la résoudre, puis vérifier et répondre par une phrase. Ainsi, « le double d’un nombre augmenté de 11 donne 37 » s’écrit comme ci-dessous.', 'نختار المجهول، ثم نكتب المعادلة ونحلها، ثم نتحقق ونجيب بجملة. مثلاً: «ضعف عدد مضاف إليه 11 يساوي 37» تكتب كما يلي.', '2x + 11 = 37 ; 2x = 26 ; x = 13'],
+        ['Avec des fractions', 'مع الكسور', 'On multiplie les deux membres par un multiple commun des dénominateurs. Ici [[15]].', 'نضرب الطرفين في مضاعف مشترك للمقامين، وهو هنا [[15]].', '{x/3} + {x/5} = 16 ; 5x + 3x = 240 ; 8x = 240 ; x = 30'],
       ],
       example: {
         q: ['Résous [[5(x − 2) = 30]].', 'حل المعادلة [[5(x − 2) = 30]].'],
         lines: [
           ['5x − 10 = 30', 'On développe : [[5]] multiplie les deux termes.', 'ننشر: العدد [[5]] يضرب في الحدين.'],
           ['5x = 40', 'On ajoute [[10]] aux deux membres.', 'نضيف [[10]] إلى الطرفين.'],
-          ['x = 8', 'On divise par [[5]]. Vérification : [[5 × 6 = 30]].', 'نقسم على [[5]]. التحقق: [[5 × 6 = 30]].'],
+          ['x = 8', 'On divise par [[5]]. Vérification : [[5 × (8 − 2) = 30]].', 'نقسم على [[5]]. التحقق: [[5 × (8 − 2) = 30]].'],
         ],
       },
       close: ['Retour aux boîtes : [[3x + 2 = 11]], donc [[3x = 9]] et [[x = 3]]. Chaque boîte pèse [[3]] kg.', 'نعود إلى الصناديق: [[3x + 2 = 11]]، إذن [[3x = 9]] و [[x = 3]]. كل صندوق يزن [[3]] كيلوغرامات.'],
@@ -838,7 +839,7 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
     B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Trois questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'ثلاثة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
       ['La solution de [[5x + 7 = 42]] est :', 'حل المعادلة [[5x + 7 = 42]] هو:', ['[[7]]', '[[9,8]]', '[[30]]'], 0, '[[5x = 35]], donc [[x = 7]].', 'نطرح [[7]] ثم نقسم على [[5]].', 'R'],
       ['La solution de [[9x − 4 = 4x + 26]] est :', 'حل المعادلة [[9x − 4 = 4x + 26]] هو:', ['[[4,4]]', '[[6]]', '[[30]]'], 1, '[[5x = 30]], donc [[x = 6]].', 'نجمع حدود x في طرف والأعداد في الآخر.', 'G'],
-      ['Amine multiplie un nombre x par [[4]], ajoute [[9]] et trouve [[45]]. Quelle équation convient ?', 'ضرب أمين عدداً x في [[4]] ثم أضاف [[9]] فوجد [[45]]. ما المعادلة المناسبة؟', ['[[4(x + 9) = 45]]', '[[x + 4 + 9 = 45]]', '[[4x + 9 = 45]]'], 2, 'D’abord multiplier par [[4]], ensuite ajouter [[9]].', 'نضرب أولاً ثم نضيف.', 'R'],
+      ['Amine multiplie un nombre x par [[4]], ajoute [[9]] et trouve [[45]]. Quelle équation convient ?', 'ضرب أمين عدداً x في [[4]] ثم أضاف [[9]] فوجد [[45]]. ما المعادلة المناسبة؟', ['[[4(x + 9) = 45]]', '[[x + 4 + 9 = 45]]', '[[4x + 9 = 45]]'], 2, 'D’abord multiplier par [[4]], ensuite ajouter [[9]].', 'نضرب أولاً ثم نضيف.', 4],
     ], bilan('eq', () => eq)),
   };
   return { home, data: { rat, add, mult, qop, mid, sym, drt, pw, cl, cer, py, cos, eq } };

@@ -127,14 +127,14 @@ if (typeof window !== 'undefined') window.EQ = ({ $, $$, esc, ar, both, toast, f
   function sansBalance(el) {
     const Q = [
       [`x ${M} 3 = 5`, ['ajouter 3 aux deux membres', 'retirer 3 aux deux membres', 'ajouter 3 à gauche seulement'], 0, `x = 8`, 'On ne pose pas « −3 kg » sur un plateau, mais la règle reste : la même opération des deux côtés.', 'لا نضع «ناقص 3 كيلو» في كفة، لكن القاعدة تبقى: نفس العملية في الطرفين.'],
-      [`x + 7 = 2`, ['retirer 2 aux deux membres', 'retirer 7 aux deux membres', 'ajouter 7 aux deux membres'], 1, `x = ${M}5`, 'La solution peut être négative : aucune boîte ne pèse −5 kg, pourtant −5 + 7 = 2.', 'قد يكون الحل سالباً: لا صندوق يزن ناقص 5، ومع ذلك فالمساواة صحيحة.'],
+      [`x + 7 = 2`, ['retirer 2 aux deux membres', 'retirer 7 aux deux membres', 'ajouter 7 aux deux membres'], 1, `x = ${M}5`, 'La solution peut être négative : aucune boîte ne pèse −5 kg, pourtant −5 + 7 = 2.', 'قد يكون الحل سالباً: لا صندوق يزن ناقص 5، ومع ذلك فالمتساوية صحيحة.'],
       [`${M}2x = 6`, ['ajouter 2 aux deux membres', 'diviser les deux membres par 2', `diviser les deux membres par ${M}2`], 2, `x = ${M}3`, 'On divise par tout le coefficient, avec son signe.', 'نقسم على المعامل كله بإشارته.'],
       [`3(x + 2) = 12`, ['développer, retirer 6, diviser par 3', 'diviser par 3, puis retirer 2', 'retirer 2, puis diviser par 3'], 1, `x = 2`, 'Les deux premiers chemins sont justes. Diviser d’abord est plus court : 2 étapes au lieu de 3. Le troisième est faux : le 2 est dans la parenthèse.', 'الطريقان الأولان صحيحان، والقسمة أولاً أقصر. الثالث خاطئ لأن 2 داخل القوس.'],
     ];
     let k = 0;
     el.innerHTML = `<h2>Sans la balance</h2><p class="ar">بدون ميزان</p><div id="q"></div>`;
     const next = () => {
-      if (k === Q.length) { $('#q', el).innerHTML = `<div class="panel"><p class="big">La règle</p>${bi('On garde l’égalité en ajoutant, retranchant, multipliant ou divisant (par un nombre non nul) les deux membres.', 'تبقى المساواة صحيحة إذا أضفنا أو طرحنا أو ضربنا أو قسمنا (على عدد غير منعدم) الطرفين معاً.')}</div>`; finish(2); return; }
+      if (k === Q.length) { $('#q', el).innerHTML = `<div class="panel"><p class="big">La règle</p>${bi('On garde l’égalité en ajoutant, retranchant, multipliant ou divisant (par un nombre non nul) les deux membres.', 'تبقى المتساوية صحيحة إذا أضفنا أو طرحنا أو ضربنا أو قسمنا (على عدد غير منعدم) الطرفين معاً.')}</div>`; finish(2); return; }
       const [e, opts, good, sol, f, a] = Q[k];
       $('#q', el).innerHTML = `<p>${k + 1} / ${Q.length} · ${k === 3 ? 'Quel est le chemin le plus court ?' : 'Quel geste isole x ?'}</p><p class="ar">${k === 3 ? 'ما أقصر طريق؟' : 'أي عملية تعزل x؟'}</p><div class="eq"><bdi dir="ltr">${e}</bdi></div><div class="opts">${opts.map((o, i) => `<button type="button" data-o="${i}">${o}</button>`).join('')}</div><div id="fb" aria-live="polite"></div>`;
       $$('[data-o]', el).forEach(b => b.onclick = () => {
@@ -234,7 +234,7 @@ if (typeof window !== 'undefined') window.EQ = ({ $, $$, esc, ar, both, toast, f
 
   const scaleArt = (l, r) => `<path d="M160 30L140 100h40z" fill="var(--x2)"/><path d="M70 30h180" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M70 30l-30 46M70 30l30 46M250 30l-30 46M250 30l30 46" stroke="var(--soft)" stroke-width="2" fill="none"/><path d="M34 76h72l-8 10H42zM214 76h72l-8 10h-56z" fill="var(--x1)"/>${l}${r}`;
   return {
-    title: ['Équations', 'المعادلات', 'Une égalité, un nombre caché : garde l’équilibre et il se montre.', 'مساواة وعدد مخفي: حافظ على التوازن فيظهر.'],
+    title: ['Équations', 'المعادلات', 'Une égalité, un nombre caché : garde l’équilibre et il se montre.', 'متساوية وعدد مخفي: حافظ على التوازن فيظهر.'],
     sess: [
       ['Les boîtes mystère', 'الصناديق الغامضة', 'Ton estimation, la balance répond'],
       ['Isoler la boîte', 'اعزل الصندوق', 'Agir sur les deux plateaux'],
