@@ -792,5 +792,54 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       ['ABC est rectangle en [[A]], AB = [[12]] cm et cos B = [[0,4]]. BC mesure :', 'ABC قائم الزاوية في [[A]] و AB = [[12]] سنتيمتراً و cos B = [[0,4]]. طول BC:', ['[[4,8]] cm', '[[12,4]] cm', '[[30]] cm'], 2, '[[12 ÷ 0,4 = 30]] : l’hypoténuse est plus longue que [AB].', 'نقسم المحادي على جيب التمام.', 'R'],
     ], bilan('cos', () => cos)),
   };
-  return { home, data: { rat, add, mult, qop, mid, sym, drt, pw, cl, cer, py, cos } };
+  /* ---- équations du premier degré ---- */
+  const coffres = `<svg class="anim run" viewBox="0 0 360 184" role="img" aria-label="Une balance en équilibre : trois boîtes identiques et deux poids de 1 kg à gauche, un poids de 11 kg à droite" direction="ltr"><rect class="sky" width="360" height="184" rx="10"/><path class="case" d="M180 118L162 170h36Z"/><path class="case" d="M70 118H290"/><path class="case" d="M24 114h120M222 114h114"/><rect class="case" x="30" y="86" width="28" height="26" rx="3"/><text x="44" y="105" class="q c">?</text><rect class="case" x="62" y="86" width="28" height="26" rx="3"/><text x="76" y="105" class="q c">?</text><rect class="case" x="94" y="86" width="28" height="26" rx="3"/><text x="108" y="105" class="q c">?</text><circle class="left" cx="128" cy="103" r="8"/><circle class="left" cx="146" cy="103" r="8"/><circle class="used" cx="280" cy="94" r="19"/><text x="280" y="66" class="c">11 kg</text><text x="140" y="80" class="c">2 × 1 kg</text><text x="76" y="56" class="q c">? kg</text></svg>`;
+  const eq = {
+    scene: coffres, voix: 'voix/boites.mp3?v=1',
+    story: ['Trois boîtes identiques et deux poids de [[1]] kg font équilibre avec [[11]] kg. Combien pèse une boîte, sans l’ouvrir ?',
+      'ثلاثة صناديق متماثلة ووزنان من [[1]] كيلوغرام تتوازن مع [[11]] كيلوغراماً. كم يزن الصندوق الواحد دون أن نفتحه؟'],
+    goals: [['résoudre une équation comme ax + b = c', 'حل معادلة من الشكل [[ax + b = c]]'], ['résoudre quand x est dans les deux membres', 'حل معادلة المجهول فيها في الطرفين'], ['traduire une situation par une équation', 'ترجمة وضعية إلى معادلة']],
+    order: ['A', 0, 1, 2, 'R', 'G', 3, 4, 5, 6, 'B'],
+    path: { A: 'rappel', 0: 1, 1: 2, 2: 3, R: 'retenir', G: 'ensemble', 3: 4, 4: 5, 5: 6, 6: 7, B: 'bilan' },
+    names: { A: rat.names.A, 0: ['Les boîtes mystère', 'الصناديق الغامضة'], 1: ['Isoler la boîte', 'أعزل الصندوق'], 2: ['Sans la balance', 'بدون ميزان'], R: rat.names.R, G: rat.names.G,
+      3: rat.names[2], 4: ['De l’histoire à l’équation', 'من الوضعية إلى المعادلة'], 5: rat.names[4], 6: ['Fractions et décimaux', 'الكسور والأعداد العشرية'], B: rat.names.B },
+    phases: [['Je découvre', 'أكتشف', ['A', 0, 1, 2]], ['Je retiens', 'أحفظ', ['R', 'G']], ['Je deviens fort', 'أتقوى', [3, 4, 5, 6, 'B']]],
+  };
+  eq.views = {
+    A: quiz('A', 'Je me rappelle', 'أتذكر', ['Trois choses que tu connais déjà. Une erreur ici n’est pas grave : on te la rappelle.', 'ثلاثة أشياء تعرفها من قبل. الخطأ هنا عادي، وسنذكرك بها.'], [
+      ['Que vaut [[4 × (−3)]] ?', 'كم يساوي [[4 × (−3)]]؟', ['[[−12]]', '[[12]]', '[[1]]'], 0, 'Signes contraires : le produit est négatif.', 'إشارتان مختلفتان: الجداء سالب.'],
+      ['Réduis [[5x − 2x]].', 'اختزل [[5x − 2x]].', ['[[3]]', '[[3x]]', '[[7x]]'], 1, '[[5]] fois x moins [[2]] fois x : il reste [[3x]].', 'خمس مرات x ناقص مرتين x تساوي [[3x]].'],
+      ['Développe [[4(x + 1)]].', 'انشر [[4(x + 1)]].', ['[[4x + 1]]', '[[x + 4]]', '[[4x + 4]]'], 2, 'Le [[4]] multiplie les deux termes.', 'العدد [[4]] يضرب في الحدين معاً.'],
+    ], (g, n) => `<p class="big">${g} / ${n}</p>${bi('Tu es prêt. Trois boîtes t’attendent.', 'أنت جاهز. في انتظارك ثلاثة صناديق.')}`),
+    R: fiche('R', {
+      cards: [
+        ['L’équation et sa solution', 'المعادلة وحلها', 'Une équation est une égalité qui contient un nombre inconnu x. La solution est la valeur de x qui rend l’égalité vraie.', 'المعادلة متساوية تحتوي على عدد مجهول x. وحلها هو قيمة x التي تجعل المتساوية صحيحة.', '4x − 5 = 19 ; 4 × 6 − 5 = 19'],
+        ['Ajouter ou retrancher', 'الجمع والطرح', 'On ajoute ou on retranche le même nombre aux deux membres : l’égalité reste vraie.', 'نضيف أو نطرح نفس العدد من الطرفين فتبقى المتساوية صحيحة.', 'x − 8 = 5 ; x = 5 + 8 ; x = 13'],
+        ['Multiplier ou diviser', 'الضرب والقسمة', 'On multiplie ou on divise les deux membres par le même nombre non nul.', 'نضرب أو نقسم الطرفين على نفس العدد غير المنعدم.', '−6x = 42 ; x = 42 ÷ (−6) ; x = −7'],
+        ['x dans les deux membres', 'المجهول في الطرفين', 'On rassemble les x d’un côté et les nombres de l’autre, puis on divise.', 'نجمع حدود x في طرف والأعداد في الطرف الآخر ثم نقسم.', '8x − 1 = 3x + 14 ; 5x = 15 ; x = 3'],
+        ['Résoudre un problème', 'حل مسألة', 'Choisir l’inconnue, écrire l’équation, la résoudre, puis vérifier et répondre par une phrase.', 'نختار المجهول، ثم نكتب المعادلة ونحلها، ثم نتحقق ونجيب بجملة.', ''],
+      ],
+      example: {
+        q: ['Résous [[5(x − 2) = 30]].', 'حل المعادلة [[5(x − 2) = 30]].'],
+        lines: [
+          ['5x − 10 = 30', 'On développe : [[5]] multiplie les deux termes.', 'ننشر: العدد [[5]] يضرب في الحدين.'],
+          ['5x = 40', 'On ajoute [[10]] aux deux membres.', 'نضيف [[10]] إلى الطرفين.'],
+          ['x = 8', 'On divise par [[5]]. Vérification : [[5 × 6 = 30]].', 'نقسم على [[5]]. التحقق: [[5 × 6 = 30]].'],
+        ],
+      },
+      close: ['Retour aux boîtes : [[3x + 2 = 11]], donc [[3x = 9]] et [[x = 3]]. Chaque boîte pèse [[3]] kg.', 'نعود إلى الصناديق: [[3x + 2 = 11]]، إذن [[3x = 9]] و [[x = 3]]. كل صندوق يزن [[3]] كيلوغرامات.'],
+    }),
+    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['On résout [[6x + 4 = 2x + 24]], une étape à la fois.', 'نحل المعادلة [[6x + 4 = 2x + 24]] خطوة بخطوة.'], [
+      ['Étape 1 : on retranche [[2x]] aux deux membres de [[6x + 4 = 2x + 24]].', 'الخطوة [[1]]: نطرح [[2x]] من الطرفين.', ['[[8x + 4 = 24]]', '[[4x + 4 = 24]]', '[[4x = 28]]'], 1, '[[6x − 2x = 4x]], et il ne reste que [[24]] à droite.', 'يبقى في الطرف الأيمن [[24]] فقط.'],
+      ['Étape 2 : on retranche [[4]] aux deux membres de [[4x + 4 = 24]].', 'الخطوة [[2]]: نطرح [[4]] من الطرفين.', ['[[4x = 28]]', '[[x = 20]]', '[[4x = 20]]'], 2, '[[24 − 4 = 20]].', 'نطرح من الطرفين معاً.'],
+      ['Étape 3 : on divise les deux membres de [[4x = 20]] par [[4]].', 'الخطوة [[3]]: نقسم الطرفين على [[4]].', ['[[x = 5]]', '[[x = 16]]', '[[x = 80]]'], 0, '[[20 ÷ 4 = 5]].', 'نقسم ولا نطرح.'],
+      ['Étape 4 : on vérifie avec [[x = 5]]. Que valent les deux membres ?', 'الخطوة [[4]]: نتحقق. كم يساوي كل طرف؟', [['34 et 34', '[[34]] و [[34]]'], ['34 et 31', '[[34]] و [[31]]'], ['15 et 31', '[[15]] و [[31]]']], 0, '[[6 × 5 + 4 = 34]] et [[2 × 5 + 24 = 34]].', 'الطرفان متساويان: الحل صحيح.'],
+    ], () => bi('Quatre gestes : rassembler les x, isoler, diviser, vérifier. À toi.', 'أربع خطوات: نجمع حدود x، ثم نعزل، ثم نقسم، ثم نتحقق. دورك.')),
+    B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Trois questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'ثلاثة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
+      ['La solution de [[5x + 7 = 42]] est :', 'حل المعادلة [[5x + 7 = 42]] هو:', ['[[7]]', '[[9,8]]', '[[30]]'], 0, '[[5x = 35]], donc [[x = 7]].', 'نطرح [[7]] ثم نقسم على [[5]].', 'R'],
+      ['La solution de [[9x − 4 = 4x + 26]] est :', 'حل المعادلة [[9x − 4 = 4x + 26]] هو:', ['[[4,4]]', '[[6]]', '[[30]]'], 1, '[[5x = 30]], donc [[x = 6]].', 'نجمع حدود x في طرف والأعداد في الآخر.', 'G'],
+      ['Amine multiplie un nombre x par [[4]], ajoute [[9]] et trouve [[45]]. Quelle équation convient ?', 'ضرب أمين عدداً x في [[4]] ثم أضاف [[9]] فوجد [[45]]. ما المعادلة المناسبة؟', ['[[4(x + 9) = 45]]', '[[x + 4 + 9 = 45]]', '[[4x + 9 = 45]]'], 2, 'D’abord multiplier par [[4]], ensuite ajouter [[9]].', 'نضرب أولاً ثم نضيف.', 'R'],
+    ], bilan('eq', () => eq)),
+  };
+  return { home, data: { rat, add, mult, qop, mid, sym, drt, pw, cl, cer, py, cos, eq } };
 };
