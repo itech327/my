@@ -377,9 +377,10 @@ function validate() {
 }
 
 /* ---------- building blocks ---------- */
+function mixOrder(n) { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function mcqBlock(q, id, onDone) {
   const d = document.createElement('div'); d.className = 'q';
-  d.innerHTML = `<p>${esc(q.q)}</p>${q.ar ? `<p class="ar" dir="rtl">${iso(q.ar)}</p>` : ''}<div class="opts">${q.options.map((o, i) => `<button type="button" data-i="${i}">${esc(o[0])}</button>`).join('')}</div><div class="verdict" hidden></div>`;
+  d.innerHTML = `<p>${esc(q.q)}</p>${q.ar ? `<p class="ar" dir="rtl">${iso(q.ar)}</p>` : ''}<div class="opts">${mixOrder(q.options.length).map(i => `<button type="button" data-i="${i}">${esc(q.options[i][0])}</button>`).join('')}</div><div class="verdict" hidden></div>`;
   d.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
     const o = q.options[+b.dataset.i], ok = o[1] === ''; b.classList.add('pick'); score(id, ok, o[1]);
     verdict(d.querySelector('.verdict'), ok, ok ? '' : mis(o[1]));
