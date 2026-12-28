@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; https://static.cloudflareinsights.com https://challenges.cloudflare.com &#x27;sha256-Gi6ETJQC20XL8Yz2LoqtqKADQ8RUJOiqyK5HgzJTCYc=&#x27; &#x27;sha256-A3HzAc06C5aaexsgc4eQMYIuj9tBT0fE/5jRP526/No=&#x27; &#x27;sha256-HJ1CdSjN+GzWFsJRmC5YQoOl5bUeYH8rINceCfN1iKI=&#x27; &#x27;sha256-NxzdjaEQ5z9r3GN9fP5MiNP+Y5oc9wSKupqeGlLolgc=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://relay.taalim.men https://cloudflareinsights.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com; media-src &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; https://static.cloudflareinsights.com https://challenges.cloudflare.com &#x27;sha256-b2uDN6ZeTF3BSsr0/URXF8zlJz3RSn6nlfG1dqt5tMo=&#x27; &#x27;sha256-A3HzAc06C5aaexsgc4eQMYIuj9tBT0fE/5jRP526/No=&#x27; &#x27;sha256-HJ1CdSjN+GzWFsJRmC5YQoOl5bUeYH8rINceCfN1iKI=&#x27; &#x27;sha256-NxzdjaEQ5z9r3GN9fP5MiNP+Y5oc9wSKupqeGlLolgc=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://relay.taalim.men https://cloudflareinsights.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com; media-src &#x27;self&#x27;">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Multiplier et diviser par 10, 100, 1 000 · Calcul avec entiers et décimaux · Maths 1AC | الضرب والقسمة على 10 و 100 و 1000</title><!--seo:tache--><meta name="description" content="مهمة صريحة في الرياضيات (1AC): الضرب والقسمة على 10 و 100 و 1000، من درس «الحساب بالأعداد الصحيحة والعشرية». Tâche explicite de maths 1AC : multiplier et diviser par 10, 100, 1 000 (Calcul avec entiers et décimaux). Gratuit, avec aide pas à pas."><link rel="canonical" href="https://taalim.men/taches/maths-1ac-priorites-t2"><!--/seo:tache-->
 <link rel="stylesheet" href="../fonts/fonts.css">
@@ -640,9 +640,10 @@ function validate() {
 }
 
 /* ---------- building blocks ---------- */
+function mixOrder(n) { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function mcqBlock(q, id, onDone) {
   const d = document.createElement('div'); d.className = 'q';
-  d.innerHTML = `${figBox(q.fig)}<p>${esc(q.q)}</p>${q.ar ? `<p class="ar" dir="rtl">${iso(q.ar)}</p>` : ''}<div class="opts">${q.options.map((o, i) => `<button type="button" data-i="${i}">${esc(o[0])}</button>`).join('')}</div><div class="verdict" hidden></div>`;
+  d.innerHTML = `${figBox(q.fig)}<p>${esc(q.q)}</p>${q.ar ? `<p class="ar" dir="rtl">${iso(q.ar)}</p>` : ''}<div class="opts">${mixOrder(q.options.length).map(i => `<button type="button" data-i="${i}">${esc(q.options[i][0])}</button>`).join('')}</div><div class="verdict" hidden></div>`;
   d.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
     const o = q.options[+b.dataset.i], ok = o[1] === ''; b.classList.add('pick'); score(id, ok, o[1]);
     verdict(d.querySelector('.verdict'), ok, ok ? '' : mis(o[1]));

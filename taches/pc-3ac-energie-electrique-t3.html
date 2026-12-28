@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; https://static.cloudflareinsights.com https://challenges.cloudflare.com &#x27;sha256-Mf9FYrSL36GoYpb1CytOc5mffw4tStTmxRZ0uxNpeT4=&#x27; &#x27;sha256-HsBaMTbg8m+wqoOxIHxPM2P8xniiH0/5ePSEZ/+ObzY=&#x27; &#x27;sha256-HJ1CdSjN+GzWFsJRmC5YQoOl5bUeYH8rINceCfN1iKI=&#x27; &#x27;sha256-XYrppNX+SHimahpZMkoYOAPSHq9s5sM9+IFIF0wFXso=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://relay.taalim.men https://cloudflareinsights.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com; media-src &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; https://static.cloudflareinsights.com https://challenges.cloudflare.com &#x27;sha256-xJSby2ItW0if7uaWaOhnsK4nlQnY03mTeJK2Agtq3QI=&#x27; &#x27;sha256-HsBaMTbg8m+wqoOxIHxPM2P8xniiH0/5ePSEZ/+ObzY=&#x27; &#x27;sha256-HJ1CdSjN+GzWFsJRmC5YQoOl5bUeYH8rINceCfN1iKI=&#x27; &#x27;sha256-XYrppNX+SHimahpZMkoYOAPSHq9s5sM9+IFIF0wFXso=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://relay.taalim.men https://cloudflareinsights.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com; media-src &#x27;self&#x27;">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Le joule et le compteur · L’énergie électrique · Physique-chimie 3AC | الجول والعداد</title><!--seo:tache--><meta name="description" content="مهمة صريحة في الفيزياء والكيمياء (3AC): الجول والعداد، من درس «الطاقة الكهربائية». Tâche explicite de physique-chimie 3AC : le joule et le compteur (L’énergie électrique). Gratuit, avec aide pas à pas."><link rel="canonical" href="https://taalim.men/taches/pc-3ac-energie-electrique-t3"><!--/seo:tache-->
 <link rel="stylesheet" href="../fonts/fonts.css">
@@ -646,9 +646,10 @@ function validate() {
 }
 
 /* ---------- building blocks ---------- */
+function mixOrder(n) { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function mcqBlock(q, id, onDone) {
   const d = document.createElement('div'); d.className = 'q';
-  d.innerHTML = `${figBox(q.fig)}<p>${esc(q.q)}</p>${q.ar ? `<p class="ar" dir="rtl">${iso(q.ar)}</p>` : ''}<div class="opts">${q.options.map((o, i) => `<button type="button" data-i="${i}">${esc(o[0])}</button>`).join('')}</div><div class="verdict" hidden></div>`;
+  d.innerHTML = `${figBox(q.fig)}<p>${esc(q.q)}</p>${q.ar ? `<p class="ar" dir="rtl">${iso(q.ar)}</p>` : ''}<div class="opts">${mixOrder(q.options.length).map(i => `<button type="button" data-i="${i}">${esc(q.options[i][0])}</button>`).join('')}</div><div class="verdict" hidden></div>`;
   d.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
     const o = q.options[+b.dataset.i], ok = o[1] === ''; b.classList.add('pick'); score(id, ok, o[1]);
     verdict(d.querySelector('.verdict'), ok, ok ? '' : mis(o[1]));
