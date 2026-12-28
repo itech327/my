@@ -348,7 +348,7 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
   /* ---- la symétrie axiale ---- */
   /* figure codée : les symétriques sont calculés, jamais placés à la main.
      pts : {A:[x,y]} ; un nom suivi de ′ est calculé à partir de l'axe. */
-  const mir = (label, { axis, pts = {}, images = [], segs = [], code = [], circle, w = 260, h = 160 }) => {
+  const mir = (label, { axis, pts = {}, images = [], segs = [], code = [], below = [], circle, w = 260, h = 160 }) => {
     const [a, b] = axis, L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
     const foot = p => { const t = (p[0] - a[0]) * u[0] + (p[1] - a[1]) * u[1]; return [a[0] + t * u[0], a[1] + t * u[1]]; };
     const flip = p => { const f = foot(p); return [2 * f[0] - p[0], 2 * f[1] - p[1]]; };
@@ -362,14 +362,14 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
     }).join('');
     const names = Object.entries(all).map(([n, p]) => {
       const f = foot(p), d = Math.hypot(p[0] - f[0], p[1] - f[1]), v = d > 1 ? [(p[0] - f[0]) / d, (p[1] - f[1]) / d] : [u[1], -u[0]];
-      const t = at(p, v, 15);
+      const t = below.includes(n.replace('′', '')) ? [p[0], p[1] + 16] : at(p, v, 15);
       return `<circle class="${n.endsWith('′') ? 'img' : 'orig'}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5"/><text x="${t[0].toFixed(1)}" y="${(t[1] + 5).toFixed(1)}">${n}</text>`;
     }).join('');
     const lines = segs.map(([m, n, cls = 's']) => `<path class="${cls}" d="M${F(all[m])}L${F(all[n])}"/>`).join('');
     return `<svg class="geo mini" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}" direction="ltr">${circle ? `<circle class="s" cx="${circle[0]}" cy="${circle[1]}" r="${circle[2]}"/>` : ''}<path class="axis" d="M${F(a)}L${F(b)}"/><text x="${(b[0] + 17).toFixed(1)}" y="${(b[1] + (b[1] > h / 2 ? 0 : 12)).toFixed(1)}">(Δ)</text>${lines}${marks}${names}</svg>`;
   };
   const V = { axis: [[130, 154], [130, 6]] };
-  const tris = { pts: { A: [55, 38], B: [22, 116], C: [108, 116] }, images: ['A', 'B', 'C'], segs: [['A', 'B'], ['B', 'C'], ['C', 'A'], ['A′', 'B′'], ['B′', 'C′'], ['C′', 'A′']] };
+  const tris = { below: ['B', 'C'], pts: { A: [54.3, 68.6], B: [22, 116], C: [108, 116] }, images: ['A', 'B', 'C'], segs: [['A', 'B'], ['B', 'C'], ['C', 'A'], ['A′', 'B′'], ['B′', 'C′'], ['C′', 'A′']] };
   /* la moitié d'un motif de zellige : la pointe A est à 4 cm de l'axe */
   const zellij = (() => {
     const star = Array.from({ length: 9 }, (_, i) => { const t = (90 + 22.5 * i) * Math.PI / 180, r = i % 2 ? 44 : 74; return `${(180 + r * Math.cos(t)).toFixed(1)} ${(90 - r * Math.sin(t)).toFixed(1)}`; });
