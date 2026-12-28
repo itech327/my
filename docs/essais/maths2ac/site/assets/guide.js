@@ -12,9 +12,9 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       if (k === items.length) {
         el.innerHTML = `<h2>${title}</h2>${end(good, items.length, missed)}`; finish(key); return;
       }
-      const [f, a, opts, ok, rf, ra, back] = items[k];
+      const [f, a, opts, ok, rf, ra, back, own] = items[k];
       el.innerHTML = `<h2>${title}</h2><p class="ar">${titleAr}</p>${k ? '' : bi(...intro)}<p class="count">Question ${k + 1} sur ${items.length}</p>
-        ${fig}<div class="q">${bi(f, a)}</div><div class="opts row3">${opts.map((o, i) => `<button type="button" data-o="${i}">${Array.isArray(o) ? `${tx(o[0])}<span class="ar">${tx(o[1])}</span>` : tx(o)}</button>`).join('')}</div><div id="fb" aria-live="polite"></div>`;
+        ${own || fig}<div class="q">${bi(f, a)}</div><div class="opts row3">${opts.map((o, i) => `<button type="button" data-o="${i}">${Array.isArray(o) ? `${tx(o[0])}<span class="ar">${tx(o[1])}</span>` : tx(o)}</button>`).join('')}</div><div id="fb" aria-live="polite"></div>`;
       $$('[data-o]', el).forEach(b => b.onclick = () => {
         const right = +b.dataset.o === ok;
         if (right) good++; else if (back !== undefined) missed.push(back);
@@ -296,11 +296,11 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
     <text x="180" y="158" class="lbl" text-anchor="middle">BC = 6 m</text>
     <text x="180" y="70" class="q c h2">MN = ?</text></svg>`;
   /* petite figure codée : traits égaux sur les moitiés, chevrons sur les parallèles */
-  const tri = (label, { m = true, n = true, par = false, top = '', base = '' } = {}) => `<svg class="geo mini" viewBox="0 0 220 150" role="img" aria-label="${label}" direction="ltr">
+  const tri = (label, { m = true, n = true, par = false, top = '', base = '', names: [a, b, c, i, j] = 'ABCMN' } = {}) => `<svg class="geo mini" viewBox="0 0 220 150" role="img" aria-label="${label}" direction="ltr">
     <path class="s" d="M30 118L110 18L190 118"/><path class="base" d="M30 118H190"/><path class="seg" d="M70 68H150"/>
     ${m ? '<path class="tick" d="M85 39l10 8M45 89l10 8"/>' : ''}${n ? '<path class="tick" d="M123 45l10-8M127 50l10-8M163 95l10-8M167 100l10-8"/>' : ''}
     ${par ? '<path class="tick" d="M104 62l9 6-9 6M104 112l9 6-9 6"/>' : ''}
-    <text x="110" y="13">A</text><text x="20" y="134">B</text><text x="200" y="134">C</text><text x="56" y="72">M</text><text x="165" y="72">N</text>
+    <text x="110" y="13">${a}</text><text x="20" y="134">${b}</text><text x="200" y="134">${c}</text><text x="56" y="72">${i}</text><text x="165" y="72">${j}</text>
     ${top ? `<text x="110" y="87">${top}</text>` : ''}${base ? `<text x="110" y="140">${base}</text>` : ''}</svg>`;
   const mid = {
     scene: roof, voix: 'voix/saqf.mp3?v=1',
@@ -337,12 +337,12 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
     G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['M et N sont les milieux de [AB] et [AC]. AB = 7 cm, AC = 9 cm, BC = 12 cm. On cherche le périmètre du triangle AMN, une étape à la fois.', 'M و N منتصفا [AB] و [AC]. و AB = 7 cm و AC = 9 cm و BC = 12 cm. نبحث عن محيط AMN خطوة بخطوة.'], [
       ['Étape 1 : M et N sont des milieux. Que peut-on dire de (MN) ?', 'الخطوة 1: ماذا نقول عن (MN)؟', ['(MN) ⊥ (BC)', '(MN) // (BC)', 'MN = BC'], 1, 'La droite des milieux est parallèle au troisième côté.', 'مستقيم المنتصفين يوازي الضلع الثالث.'],
       ['Étape 2 : MN = ?', 'الخطوة 2: كم MN؟', ['6 cm', '24 cm', '4,5 cm'], 0, 'MN = BC ÷ 2 = 12 ÷ 2 = 6 cm.', 'نصف الضلع الثالث BC.'],
-      ['Étape 3 : AM = 3,5 cm et AN = 4,5 cm. Périmètre de AMN ?', 'الخطوة 3: ما محيط AMN؟', ['28 cm', '14 cm', '17 cm'], 1, '3,5 + 4,5 + 6 = 14 cm.', 'نجمع الأضلاع الثلاثة.'],
+      ['Étape 3 : AM est la moitié de AB (3,5 cm) et AN la moitié de AC (4,5 cm). Périmètre de AMN ?', 'الخطوة 3: AM نصف AB (3,5 cm) و AN نصف AC (4,5 cm). ما محيط AMN؟', ['28 cm', '14 cm', '17 cm'], 1, '3,5 + 4,5 + 6 = 14 cm.', 'نجمع الأضلاع الثلاثة.'],
     ], () => bi('Tu as suivi le chemin : deux milieux, la parallèle, la moitié, puis le périmètre. À toi de jouer.', 'اتبعت الطريق: منتصفان ثم التوازي ثم النصف ثم المحيط. الآن دورك.'), tri('Triangle ABC, M et N milieux de [AB] et [AC], BC vaut 12 cm', { base: '12 cm' })),
     B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Trois questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'ثلاثة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
-      ['Dans EFG, I et J sont les milieux de [EF] et [EG], et FG = 14 cm. IJ = ?', 'في EFG، I و J منتصفا [EF] و [EG]، و FG = 14 cm. كم IJ؟', ['7 cm', '28 cm', '14 cm'], 0, 'IJ = FG ÷ 2 = 7 cm.', 'نصف الضلع الثالث.', 'R'],
-      ['Dans RST, K est le milieu de [RS]. La parallèle à (ST) passant par K coupe [RT] en L, et RT = 9 cm. RL = ?', 'في RST، K منتصف [RS]. الموازي لـ (ST) المار من K يقطع [RT] في L، و RT = 9 cm. كم RL؟', ['9 cm', '4,5 cm', '18 cm'], 1, 'L est le milieu de [RT] : RL = 9 ÷ 2 = 4,5 cm.', 'L منتصف [RT].', 'R'],
-      ['Dans DEF, P et Q sont les milieux de [DE] et [DF]. Qu’est-ce qui est sûr ?', 'في DEF، P و Q منتصفا [DE] و [DF]. ما المؤكد؟', ['(PQ) // (DF)', 'PQ = 2 × EF', '(PQ) // (EF)'], 2, '(PQ) est parallèle au troisième côté, [EF].', 'توازي الضلع الثالث [EF].', 'G'],
+      ['Dans EFG, I et J sont les milieux de [EF] et [EG], et IJ = 7 cm. FG = ?', 'في EFG، I و J منتصفا [EF] و [EG]، و IJ = 7 cm. كم FG؟', ['14 cm', '3,5 cm', '7 cm'], 0, 'FG = 2 × IJ = 14 cm : le troisième côté est le double.', 'الضلع الثالث هو الضعف.', 'R', tri('Triangle EFG, I et J milieux, IJ vaut 7 cm', { top: '7 cm', base: '?', names: 'EFGIJ' })],
+      ['Dans RST, K est le milieu de [RS]. La parallèle à (ST) passant par K coupe [RT] en L, et RT = 9 cm. RL = ?', 'في RST، K منتصف [RS]. الموازي لـ (ST) المار من K يقطع [RT] في L، و RT = 9 cm. كم RL؟', ['9 cm', '4,5 cm', '18 cm'], 1, 'L est le milieu de [RT] : RL = 9 ÷ 2 = 4,5 cm.', 'L منتصف [RT].', 'R', tri('Triangle RST, K milieu de [RS], (KL) parallèle à (ST)', { n: false, par: true, names: 'RSTKL' })],
+      ['Dans DEF, P et Q sont les milieux de [DE] et [DF]. Qu’est-ce qui est sûr ?', 'في DEF، P و Q منتصفا [DE] و [DF]. ما المؤكد؟', ['(PQ) // (DF)', 'PQ = 2 × EF', '(PQ) // (EF)'], 2, '(PQ) est parallèle au troisième côté, [EF].', 'توازي الضلع الثالث [EF].', 'G', tri('Triangle DEF, P et Q milieux de [DE] et [DF]', { names: 'DEFPQ' })],
     ], bilan('mid', () => mid)),
   };
   return { home, data: { rat, add, mult, qop, mid } };
