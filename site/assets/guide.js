@@ -6,15 +6,15 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
   const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   /* trois ou quatre questions, une à la fois : [fr, ar, choix, bon, rappel fr, rappel ar, étape à revoir] */
-  const quiz = (key, title, titleAr, intro, items, end) => el => {
+  const quiz = (key, title, titleAr, intro, items, end, fig = '') => el => {
     let k = 0, good = 0; const missed = [];
     const next = () => {
       if (k === items.length) {
         el.innerHTML = `<h2>${title}</h2>${end(good, items.length, missed)}`; finish(key); return;
       }
-      const [f, a, opts, ok, rf, ra, back] = items[k];
+      const [f, a, opts, ok, rf, ra, back, own] = items[k];
       el.innerHTML = `<h2>${title}</h2><p class="ar">${titleAr}</p>${k ? '' : bi(...intro)}<p class="count">Question ${k + 1} sur ${items.length}</p>
-        <div class="q">${bi(f, a)}</div><div class="opts row3">${opts.map((o, i) => `<button type="button" data-o="${i}">${Array.isArray(o) ? `${tx(o[0])}<span class="ar">${tx(o[1])}</span>` : tx(o)}</button>`).join('')}</div><div id="fb" aria-live="polite"></div>`;
+        ${own || fig}<div class="q">${bi(f, a)}</div><div class="opts row3">${opts.map((o, i) => `<button type="button" data-o="${i}">${Array.isArray(o) ? `${tx(o[0])}<span class="ar">${tx(o[1])}</span>` : tx(o)}</button>`).join('')}</div><div id="fb" aria-live="polite"></div>`;
       $$('[data-o]', el).forEach(b => b.onclick = () => {
         const right = +b.dataset.o === ok;
         if (right) good++; else if (back !== undefined) missed.push(back);
@@ -33,7 +33,7 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
     let n = 1, m = 0; const total = o.cards.length;
     el.innerHTML = `<h2>Je retiens</h2><p class="ar">الخلاصة</p><div id="cards"></div><div id="ex" hidden></div>
       <div class="row"><button class="primary" type="button" id="more"></button></div>`;
-    const card = ([t, ta, f, a, math], i) => `<div class="fiche f${i % 3}"><h3>${t} <bdi class="ar keep">${ta}</bdi></h3>${bi(f, a)}${math ? `<p class="eq">${mx(math)}</p>` : ''}</div>`;
+    const card = ([t, ta, f, a, math, fig = ''], i) => `<div class="fiche f${i % 3}"><h3>${t} <bdi class="ar keep">${ta}</bdi></h3>${fig}${bi(f, a)}${math ? `<p class="eq">${mx(math)}</p>` : ''}</div>`;
     const paint = () => {
       $('#more', el).textContent = n < total ? 'La suite' : m === 0 ? 'Voir un exemple résolu' : m < o.example.lines.length ? 'Ligne suivante' : 'J’ai compris';
     };
@@ -42,7 +42,7 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       if (n < total) { $('#cards', el).insertAdjacentHTML('beforeend', card(o.cards[n], n)); n++; }
       else if (m < o.example.lines.length) {
         const ex = $('#ex', el);
-        if (!m) { ex.hidden = false; ex.innerHTML = `<div class="panel"><h3>Exemple résolu <bdi class="ar keep">مثال محلول</bdi></h3>${bi(...o.example.q)}<ol class="steps"></ol></div>`; }
+        if (!m) { ex.hidden = false; ex.innerHTML = `<div class="panel"><h3>Exemple résolu <bdi class="ar keep">مثال محلول</bdi></h3>${bi(...o.example.q)}${o.example.fig || ''}<ol class="steps"></ol></div>`; }
         const [math, f, a] = o.example.lines[m++];
         $('.steps', ex).insertAdjacentHTML('beforeend', `<li><p class="eq">${mx(math)}</p>${bi(f, a)}</li>`);
       } else { $('#more', el).hidden = true; $('#ex', el).insertAdjacentHTML('beforeend', `<div class="why">${bi(...o.close)}</div>`); finish(key); }
@@ -286,5 +286,64 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       ['[[{1/2} ÷ {1/4} × 2]] = ?', 'احسب.', ['4', '1', '[[{1/4}]]'], 0, 'De gauche à droite : [[{1/2} ÷ {1/4} = 2]], puis [[2 × 2 = 4]].', 'من اليسار إلى اليمين.', 'R'],
     ], bilan('qop', () => qop)),
   };
-  return { home, data: { rat, add, mult, qop } };
+  /* ---- la droite des milieux ---- */
+  /* la charpente : la base est cotée, la traverse reste à trouver */
+  const roof = `<svg class="anim run" viewBox="0 0 360 176" role="img" aria-label="Une charpente triangulaire de base 6 mètres et une traverse entre les milieux des deux côtés" direction="ltr">
+    <rect class="sky" width="360" height="176" rx="10"/>
+    <path class="case" d="M180 26L50 138H310Z"/>
+    <g class="h1"><rect class="used" x="115" y="78" width="130" height="8" rx="4"/></g>
+    <text x="180" y="19" class="lbl" text-anchor="middle">A</text><text x="36" y="146" class="lbl" text-anchor="middle">B</text><text x="324" y="146" class="lbl" text-anchor="middle">C</text><text x="99" y="82" class="lbl" text-anchor="middle">M</text><text x="261" y="82" class="lbl" text-anchor="middle">N</text>
+    <text x="180" y="158" class="lbl" text-anchor="middle">BC = 6 m</text>
+    <text x="180" y="70" class="q c h2">MN = ?</text></svg>`;
+  /* petite figure codée : traits égaux sur les moitiés, chevrons sur les parallèles */
+  const tri = (label, { m = true, n = true, par = false, top = '', base = '', names: [a, b, c, i, j] = 'ABCMN' } = {}) => `<svg class="geo mini" viewBox="0 0 220 150" role="img" aria-label="${label}" direction="ltr">
+    <path class="s" d="M30 118L110 18L190 118"/><path class="base" d="M30 118H190"/><path class="seg" d="M70 68H150"/>
+    ${m ? '<path class="tick" d="M85 39l10 8M45 89l10 8"/>' : ''}${n ? '<path class="tick" d="M123 45l10-8M127 50l10-8M163 95l10-8M167 100l10-8"/>' : ''}
+    ${par ? '<path class="tick" d="M104 62l9 6-9 6M104 112l9 6-9 6"/>' : ''}
+    <text x="110" y="13">${a}</text><text x="20" y="134">${b}</text><text x="200" y="134">${c}</text><text x="56" y="72">${i}</text><text x="165" y="72">${j}</text>
+    ${top ? `<text x="110" y="87">${top}</text>` : ''}${base ? `<text x="110" y="140">${base}</text>` : ''}</svg>`;
+  const mid = {
+    scene: roof, voix: 'voix/saqf.mp3?v=1',
+    story: ['Un menuisier construit une charpente triangulaire : la base [BC] mesure 6 m. Il fixe une traverse [MN] entre les milieux des deux côtés. Quelle longueur de bois doit-il couper\u00a0?',
+      'يبني نجار سقفاً على شكل مثلث طول قاعدته [BC] هو 6 أمتار. يثبّت عارضة [MN] بين منتصفي الضلعين. ما طول الخشبة التي عليه قطعها؟'],
+    goals: [['reconnaître que la droite des milieux est parallèle au troisième côté', 'معرفة أن مستقيم المنتصفين يوازي الضلع الثالث'], ['calculer une longueur : la moitié ou le double', 'حساب طول: النصف أو الضعف'], ['trouver un milieu grâce à une parallèle', 'إيجاد منتصف بفضل مستقيم مواز']],
+    order: ['A', 0, 1, 'R', 'G', 2, 3, 4, 'B'],
+    path: rat.path,
+    names: { ...rat.names, 0: ['La mare', 'البركة'], 1: ['Deux points qui glissent', 'نقطتان تنزلقان'] },
+    phases: rat.phases,
+  };
+  mid.views = {
+    A: quiz('A', 'Je me rappelle', 'أتذكر', ['Trois choses que tu connais déjà. Une erreur ici n’est pas grave : on te la rappelle.', 'ثلاثة أشياء تعرفها من قبل. الخطأ هنا عادي، وسنذكرك بها.'], [
+      ['M est le milieu de [AB] et AB = 10 cm. AM = ?', 'M منتصف [AB] و AB = 10 cm. كم AM؟', ['2 cm', '5 cm', '20 cm'], 1, 'Le milieu partage le segment en deux parties égales : 10 ÷ 2 = 5 cm.', 'المنتصف يقسم القطعة إلى جزأين متساويين.'],
+      ['(MN) // (BC) veut dire que les deux droites…', '(MN) // (BC) تعني أن المستقيمين…', [['se coupent à angle droit', 'يتقاطعان بزاوية قائمة'], ['ont la même direction et ne se croisent pas', 'لهما نفس الاتجاه ولا يتقاطعان'], ['ont la même longueur', 'لهما نفس الطول']], 1, 'Deux droites parallèles gardent le même écart.', 'المستقيمان المتوازيان يحافظان على نفس البعد.'],
+      ['La moitié de 7 cm, c’est…', 'نصف 7 cm هو…', ['3,5 cm', '14 cm', '3 cm'], 0, '7 ÷ 2 = 3,5 cm.', '7 ÷ 2 = 3,5.'],
+    ], (g, n) => `<p class="big">${g} / ${n}</p>${bi('Tu es prêt. Que se passe-t-il quand on relie deux milieux dans un triangle ?', 'أنت جاهز. ماذا يحدث حين نصل منتصفي ضلعين في مثلث؟')}`),
+    R: fiche('R', {
+      cards: [
+        ['Parallèle', 'التوازي', 'Dans un triangle, la droite qui passe par les milieux de deux côtés est parallèle au troisième côté.', 'في مثلث، المستقيم المار من منتصفي ضلعين يوازي الضلع الثالث.', '', tri('M et N milieux, (MN) parallèle à (BC)', { par: true })],
+        ['La moitié', 'النصف', 'Le segment qui joint les deux milieux mesure la moitié du troisième côté : MN = BC ÷ 2, donc BC = 2 × MN.', 'القطعة الواصلة بين المنتصفين طولها نصف الضلع الثالث.', '', tri('BC vaut 8 cm et MN vaut 4 cm', { top: '4 cm', base: '8 cm' })],
+        ['Dans l’autre sens', 'في الاتجاه العكسي', 'La droite qui passe par le milieu d’un côté et qui est parallèle à un deuxième côté coupe le troisième en son milieu.', 'المستقيم المار من منتصف ضلع والموازي لضلع ثان يقطع الضلع الثالث في منتصفه.', '', tri('M milieu et (MN) parallèle à (BC) : N est alors le milieu', { n: false, par: true })],
+      ],
+      example: {
+        q: ['ABC est un triangle avec BC = 10 cm et AC = 6 cm. M est le milieu de [AB]. La parallèle à (BC) passant par M coupe [AC] en N. Calcule AN et MN.', 'في المثلث ABC لدينا BC = 10 cm و AC = 6 cm و M منتصف [AB]. الموازي لـ (BC) المار من M يقطع [AC] في N. احسب AN و MN.'],
+        fig: tri('M milieu de [AB], (MN) parallèle à (BC), BC vaut 10 cm', { n: false, par: true, base: '10 cm' }),
+        lines: [
+          ['AN = 6 ÷ 2 = 3 cm', 'M est un milieu et (MN) // (BC) : N est donc le milieu de [AC].', 'M منتصف و (MN) // (BC) إذن N منتصف [AC].'],
+          ['MN = 10 ÷ 2 = 5 cm', 'Maintenant M et N sont deux milieux : MN est la moitié de BC.', 'الآن M و N منتصفان: MN نصف BC.'],
+        ],
+      },
+      close: ['Retour à la charpente : M et N sont les milieux, donc MN = 6 ÷ 2 = 3 m. Le menuisier coupe 3 m de bois.', 'نعود إلى النجار: MN = 6 ÷ 2 = 3 m، إذن يقطع 3 أمتار من الخشب.'],
+    }),
+    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['M et N sont les milieux de [AB] et [AC]. AB = 7 cm, AC = 9 cm, BC = 12 cm. On cherche le périmètre du triangle AMN, une étape à la fois.', 'M و N منتصفا [AB] و [AC]. و AB = 7 cm و AC = 9 cm و BC = 12 cm. نبحث عن محيط AMN خطوة بخطوة.'], [
+      ['Étape 1 : M et N sont des milieux. Que peut-on dire de (MN) ?', 'الخطوة 1: ماذا نقول عن (MN)؟', ['(MN) ⊥ (BC)', '(MN) // (BC)', 'MN = BC'], 1, 'La droite des milieux est parallèle au troisième côté.', 'مستقيم المنتصفين يوازي الضلع الثالث.'],
+      ['Étape 2 : MN = ?', 'الخطوة 2: كم MN؟', ['6 cm', '24 cm', '4,5 cm'], 0, 'MN = BC ÷ 2 = 12 ÷ 2 = 6 cm.', 'نصف الضلع الثالث BC.'],
+      ['Étape 3 : AM est la moitié de AB (3,5 cm) et AN la moitié de AC (4,5 cm). Périmètre de AMN ?', 'الخطوة 3: AM نصف AB (3,5 cm) و AN نصف AC (4,5 cm). ما محيط AMN؟', ['28 cm', '14 cm', '17 cm'], 1, '3,5 + 4,5 + 6 = 14 cm.', 'نجمع الأضلاع الثلاثة.'],
+    ], () => bi('Tu as suivi le chemin : deux milieux, la parallèle, la moitié, puis le périmètre. À toi de jouer.', 'اتبعت الطريق: منتصفان ثم التوازي ثم النصف ثم المحيط. الآن دورك.'), tri('Triangle ABC, M et N milieux de [AB] et [AC], BC vaut 12 cm', { base: '12 cm' })),
+    B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Trois questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'ثلاثة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
+      ['Dans EFG, I et J sont les milieux de [EF] et [EG], et IJ = 7 cm. FG = ?', 'في EFG، I و J منتصفا [EF] و [EG]، و IJ = 7 cm. كم FG؟', ['14 cm', '3,5 cm', '7 cm'], 0, 'FG = 2 × IJ = 14 cm : le troisième côté est le double.', 'الضلع الثالث هو الضعف.', 'R', tri('Triangle EFG, I et J milieux, IJ vaut 7 cm', { top: '7 cm', base: '?', names: 'EFGIJ' })],
+      ['Dans RST, K est le milieu de [RS]. La parallèle à (ST) passant par K coupe [RT] en L, et RT = 9 cm. RL = ?', 'في RST، K منتصف [RS]. الموازي لـ (ST) المار من K يقطع [RT] في L، و RT = 9 cm. كم RL؟', ['9 cm', '4,5 cm', '18 cm'], 1, 'L est le milieu de [RT] : RL = 9 ÷ 2 = 4,5 cm.', 'L منتصف [RT].', 'R', tri('Triangle RST, K milieu de [RS], (KL) parallèle à (ST)', { n: false, par: true, names: 'RSTKL' })],
+      ['Dans DEF, P et Q sont les milieux de [DE] et [DF]. Qu’est-ce qui est sûr ?', 'في DEF، P و Q منتصفا [DE] و [DF]. ما المؤكد؟', ['(PQ) // (DF)', 'PQ = 2 × EF', '(PQ) // (EF)'], 2, '(PQ) est parallèle au troisième côté, [EF].', 'توازي الضلع الثالث [EF].', 'G', tri('Triangle DEF, P et Q milieux de [DE] et [DF]', { names: 'DEFPQ' })],
+    ], bilan('mid', () => mid)),
+  };
+  return { home, data: { rat, add, mult, qop, mid } };
 };
