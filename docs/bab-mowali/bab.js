@@ -178,7 +178,7 @@ new MutationObserver(function(){[].forEach.call(document.querySelectorAll('.ar:n
 function courseUrl(d){if(d.url)return d.url;var i=C.doors.indexOf(d);return C.courseBase+d.id+'?bab='+encodeURIComponent(C.id)+'&porte='+(i+1)}
 /* un coffre sans leçon propre (course:false) n’a pas de lien « cours » */
 function hasCourse(d){return d.course!==false}
-var ILL=C.ill,DOORS=C.doors,AUD=C.audio,BONUS_AT=C.bonusAt||70,ALERT_MIN=C.alertMin||3,SIM=C.sim||{donePct:[0,0,0],stuck:[0,0,0]};
+var ILL=C.ill,DOORS=C.doors,AUD=C.audio,BONUS_AT=C.bonusAt||70,ALERT_MIN=C.alertMin||3,DEMO=/[?&]demo=1(&|$)/.test(location.search),SIM=(DEMO&&C.sim)?C.sim:{donePct:[0,0,0],stuck:[0,0,0]};
 var LANTERN='<svg viewBox="0 0 46 56"><path d="M15 9 h16 l-3 -6 h-10 z" fill="#9b92dc"/><circle cx="23" cy="3" r="2.5" fill="none" stroke="#9b92dc" stroke-width="1.6"/>'+
  '<path d="M11 13 h24 l3 30 h-30 z" fill="#ffcf5c" fill-opacity=".9"/><path d="M11 13 h24 l3 30 h-30 z" fill="none" stroke="#9b92dc" stroke-width="2"/>'+
  '<line x1="23" y1="13" x2="23" y2="43" stroke="#9b92dc" stroke-width="1.2" opacity=".6"/><circle cx="18" cy="26" r="2.2" fill="#241a00"/><circle cx="28" cy="26" r="2.2" fill="#241a00"/><path d="M19 32 q4 3 8 0" fill="none" stroke="#241a00" stroke-width="1.6" stroke-linecap="round"/>'+
@@ -430,7 +430,7 @@ function renderChest(){
 /* ---------- boutons ---------- */
 window.__track=track;
 $('#bBack').onclick=function(){show('map');renderMap()};
-$('#bTeacher').onclick=function(){var t=$('#teacher');t.hidden=!t.hidden;this.textContent=t.hidden?'Vue professeur':'Vue élève';renderTeacher()};
+/* Vue professeur, simulation et mention « prototype » : seulement en démonstration (?demo=1). */ if(!DEMO){$('#bTeacher').hidden=true;$('.proto').hidden=true} $('#bTeacher').onclick=function(){var t=$('#teacher');t.hidden=!t.hidden;this.textContent=t.hidden?'Vue professeur':'Vue élève';renderTeacher()};
 $('#bReset').onclick=function(){st=blank();save();renderMap()};
 renderMap();loadProgress();
 })();

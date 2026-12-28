@@ -11,6 +11,9 @@ with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 420, 'height': 900}); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.route('**/fonts.*/**', lambda r: r.abort())
         pg.goto(page_file.as_uri()); pg.evaluate('localStorage.clear()'); pg.reload()
+        need(not pg.locator('#bTeacher').is_visible() and not pg.locator('.proto').is_visible(), 'outils de démonstration visibles pour l’élève')
+        need('81 %' not in pg.inner_text('#collective') and all(t.strip()=='0 %' for t in pg.locator('#collective span:has-text("%")').all_inner_texts()), 'progression simulée montrée à l’élève')
+        pg.goto(page_file.as_uri() + '?demo=1')
         C = pg.evaluate('JSON.parse(JSON.stringify(window.BAB_CHAPTER, (k,v)=>k==="ill"?Object.keys(v):v))')
         for a in C['audio']: need((page_file.parent / a).exists(), 'audio manquant ' + a)
         shot = lambda n: shots and pg.screenshot(path=f'{shots}/{n}.png', full_page=True)
