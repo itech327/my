@@ -57,7 +57,7 @@ a.course{color:var(--teal);font-size:.95rem;text-decoration:none;border-bottom:1
 .steps span.on{background:var(--lamp)}
 .illu{width:100%;height:auto;display:block;border-radius:14px;background:var(--surface-2)}
 /* Scène vivante (lecon-accroche) : classes d’animation pour les dessins des cartes, état révélé .rev */
-.illu .scn-rev{opacity:0;transition:opacity .7s}.illu.rev .scn-rev{opacity:1}.illu.rev .scn-pre{opacity:0;transition:opacity .7s}
+.illu .scn-rev{opacity:0;transition:opacity .7s}.illu.rev .scn-rev{opacity:1}.illu.rev .scn-pre{opacity:0!important;animation:none!important;transition:opacity .7s}
 .illu .a-float,.illu .a-pulse,.illu .a-sway{transform-box:fill-box;transform-origin:center}
 .illu .a-float{animation:aFloat 3.2s ease-in-out infinite}.illu .a-sway{animation:aSway 2.6s ease-in-out infinite}
 .illu .a-pulse{animation:aPulse 1.8s ease-in-out infinite}.illu .a-blink{animation:aBlink 1.6s steps(2,start) infinite}
