@@ -614,7 +614,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
     ]),
     ord: lesson('ord', ['Ordre et opérations', 'الترتيب والعمليات', 'Qui est le plus grand, après l’opération ?', 'من الأكبر بعد العملية؟'],
       ['Le miroir des inégalités', 'مرآة المتفاوتات', 'Multiplier, ajouter, comparer'], G.ord, [
-      K.estimate(0, { hook: HOOK.ord, t: 'Après le défi', ta: 'بعد التحدي', q: 'On sait que a < b. Que peut-on dire de −3a + 2 et de −3b + 2 ?', qa: 'نعلم أن a أصغر من b. ماذا نقول عن العددين؟',
+      K.estimate(0, { t: 'Après le défi', ta: 'بعد التحدي', q: 'On sait que a < b. Que peut-on dire de −3a + 2 et de −3b + 2 ?', qa: 'نعلم أن a أصغر من b. ماذا نقول عن العددين؟',
         opts: [['−3a + 2 < −3b + 2', 'الأول أصغر', 'Multiplier par −3 retourne l’ordre. Ajouter 2 ne le change plus.', 'الضرب في عدد سالب يقلب الترتيب.'], ['−3a + 2 > −3b + 2', 'الأول أكبر', 'Multiplier par −3 retourne l’ordre, puis ajouter 2 le conserve.', 'الضرب يقلب، والجمع يحافظ.'], ['Cela dépend du signe de a', 'حسب إشارة a', 'C’est le signe du multiplicateur qui compte, pas celui de a.', 'المهم إشارة العدد الذي نضرب فيه.']], good: 1 }),
       ineq,
       K.detective(2, [

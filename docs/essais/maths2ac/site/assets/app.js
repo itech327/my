@@ -359,6 +359,7 @@ const K = window.KIT(H);
 const LS = { eq: window.EQ(H), pw: window.PW(H), py: window.PY(H), ...window.NB(H, K), ...window.GEO(H, K) };
 for (const id of ['eq', 'pw', 'py']) LS[id].hook = window.HOOKS[id];
 const GD = window.GUIDE(H, K);
+GD.data.ord.scene = LS.ord.hook.fig;
 for (const [id, g] of Object.entries(GD.data)) if (LS[id]) LS[id].guide = g;
 /* septième station, commune aux trois premières leçons */
 const Qs = window.QQ(H);

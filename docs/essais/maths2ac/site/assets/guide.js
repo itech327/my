@@ -900,5 +900,59 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       ['Que vaut [[⟨EF⟩ + ⟨FG⟩]] ?', 'كم يساوي [[⟨EF⟩ + ⟨FG⟩]]؟', ['[[⟨GE⟩]]', '[[⟨EG⟩]]', '[[⟨FE⟩]]'], 1, 'On part de E, on passe par F, on arrive en G.', 'ننطلق من E ونمر من F ونصل إلى G.', 'R'],
     ], bilan('tra', () => tra)),
   };
-  return { home, data: { rat, add, mult, qop, mid, sym, drt, pw, cl, cer, py, cos, eq, tra } };
+  /* ---- ordre et opérations ---- */
+  const miroir = `<svg class="anim" viewBox="0 0 360 150" role="img" aria-label="Deux droites graduées : 1 et 4, puis leurs images −2 et −8 après multiplication par −2 ; les places sont échangées" direction="ltr"><path d="M8 38H352M180 31v14" stroke="var(--line)" stroke-width="3" fill="none"/><text x="180" y="62" class="c">0</text><path d="M8 112H352M180 105v14" stroke="var(--line)" stroke-width="3" fill="none"/><text x="180" y="136" class="c">0</text><path d="M196 38L148 112M244 38L52 112" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5" fill="none"/><circle cx="196" cy="38" r="7" fill="var(--u)"/><text x="196" y="26" class="c">1</text><circle cx="244" cy="38" r="7" fill="var(--x2)"/><text x="244" y="26" class="c">4</text><circle cx="148" cy="112" r="7" fill="var(--u)"/><text x="148" y="142" class="c">−2</text><circle cx="52" cy="112" r="7" fill="var(--x2)"/><text x="52" y="142" class="c">−8</text></svg>`;
+  const decale = `<svg class="anim" viewBox="0 0 360 140" role="img" aria-label="Le segment de 4 à 6, puis le même segment décalé de 3, de 7 à 9" direction="ltr"><path d="M8 36H352M20 29v14" stroke="var(--line)" stroke-width="3" fill="none"/><text x="20" y="60" class="c">0</text><path d="M8 104H352M20 97v14" stroke="var(--line)" stroke-width="3" fill="none"/><text x="20" y="128" class="c">0</text><path d="M124 36H176" stroke="var(--x2)" stroke-width="7" fill="none"/><path d="M202 104H254" stroke="var(--u)" stroke-width="7" fill="none"/><path d="M124 36L202 104M176 36L254 104" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5" fill="none"/><text x="124" y="20" class="c">4</text><text x="176" y="20" class="c">6</text><text x="202" y="130" class="c">7</text><text x="254" y="130" class="c">9</text></svg>`;
+  const droite = `<svg class="anim" viewBox="0 0 360 80" role="img" aria-label="Droite graduée : x est entre 2 et 4" direction="ltr"><path d="M8 40H352M60 33v14" stroke="var(--line)" stroke-width="3" fill="none"/><text x="60" y="64" class="c">0</text><path d="M112 40H164" stroke="var(--x2)" stroke-width="7" fill="none"/><circle cx="112" cy="40" r="7" fill="var(--x2)"/><text x="112" y="28" class="c">2</text><circle cx="164" cy="40" r="7" fill="var(--x2)"/><text x="164" y="28" class="c">4</text><text x="138" y="66" class="c">x</text></svg>`;
+  const ord = {
+    scene: '', voix: 'voix/qleb.mp3?v=1',
+    story: ['L’orange vaut [[1]], le bleu vaut [[3]]. Applique la même opération aux deux : peux-tu rendre l’orange plus grand que le bleu ?',
+      'البرتقالي يساوي [[1]] والأزرق [[3]]. طبق على كليهما نفس العملية: هل يمكنك أن تجعل البرتقالي أكبر من الأزرق؟'],
+    goals: [['comparer deux nombres avec leur différence', 'مقارنة عددين باستعمال فرقهما'], ['ajouter ou soustraire un même nombre sans se tromper de sens', 'الجمع أو الطرح دون خطأ في اتجاه المتفاوتة'], ['multiplier par un nombre positif ou négatif', 'الضرب في عدد موجب أو سالب'], ['encadrer une expression', 'تأطير تعبير']],
+    order: ['A', 0, 1, 'R', 'G', 2, 3, 4, 'B'],
+    path: rat.path,
+    names: { A: rat.names.A, 0: ['Ton estimation', 'تقديرك'], 1: ['Le miroir', 'المرآة'], R: rat.names.R, G: rat.names.G, 2: rat.names[2], 3: rat.names[3], 4: rat.names[4], B: rat.names.B },
+    phases: rat.phases,
+  };
+  ord.views = {
+    A: quiz('A', 'Je me rappelle', 'أتذكر', ['Trois choses que tu connais déjà. Une erreur ici n’est pas grave : on te la rappelle.', 'ثلاثة أشياء تعرفها من قبل. الخطأ هنا عادي، وسنذكرك بها.'], [
+      ['Quel est le plus petit de ces trois nombres ?', 'ما أصغر هذه الأعداد الثلاثة؟', ['[[4]]', '[[−12]]', '[[−8]]'], 1, 'Sur la droite graduée, [[−12]] est le plus à gauche.', 'على المستقيم المدرج، [[−12]] هو الأبعد نحو اليسار.'],
+      ['Calcule [[6 − 10]].', 'احسب [[6 − 10]].', ['[[−4]]', '[[4]]', '[[−16]]'], 0, 'On retire [[10]] à [[6]] : on passe sous zéro.', 'نطرح [[10]] من [[6]] فننزل تحت الصفر.'],
+      ['Calcule [[(−4) × 5]].', 'احسب [[(−4) × 5]].', ['[[20]]', '[[1]]', '[[−20]]'], 2, 'Deux signes différents : le produit est négatif.', 'إشارتان مختلفتان: الجداء سالب.'],
+    ], (g, n) => `<p class="big">${g} / ${n}</p>${bi('Tu es prêt. Le miroir t’attend.', 'أنت جاهز. المرآة في انتظارك.')}`),
+    R: fiche('R', {
+      cards: [
+        ['Les quatre signes', 'الرموز الأربعة', 'On lit : plus petit que, plus grand que, plus petit ou égal, plus grand ou égal. Écrire x ≥ 6 veut dire que x vaut 6 ou plus.', 'نقرأ: أصغر من، أكبر من، أصغر من أو يساوي، أكبر من أو يساوي. كتابة [[x ≥ 6]] تعني أن [[x]] يساوي [[6]] أو أكثر.', ''],
+        ['Comparer avec la différence', 'المقارنة بالفرق', 'On calcule a − b. S’il est négatif, a est plus petit que b. S’il est positif, a est plus grand. S’il est nul, ils sont égaux.', 'نحسب [[a − b]]. إذا كان سالباً فإن [[a]] أصغر من [[b]]. وإذا كان موجباً فإن [[a]] أكبر. وإذا كان منعدماً فهما متساويان.', '{5/8} − {7/12} = {1/24} ; {5/8} > {7/12}'],
+        ['Ajouter ou soustraire', 'الجمع والطرح', 'On ajoute ou on soustrait le même nombre aux deux membres : le sens ne change jamais, même si ce nombre est négatif.', 'نضيف أو نطرح نفس العدد من الطرفين: الاتجاه لا يتغير أبداً، حتى لو كان العدد سالباً.', 'a < b ⇒ a + c < b + c ; a < b ⇒ a − c < b − c'],
+        ['Additionner deux inégalités', 'جمع متفاوتتين', 'Deux inégalités de même sens s’additionnent membre à membre. On ne les soustrait pas membre à membre.', 'نجمع متفاوتتين لهما نفس الاتجاه طرفاً بطرف. ولا نطرحهما طرفاً بطرف.', 'a ≤ b , c ≤ d ⇒ a + c ≤ b + d'],
+        ['Multiplier par un positif', 'الضرب في عدد موجب', 'On multiplie les deux membres par un nombre positif : le sens reste le même.', 'نضرب الطرفين في عدد موجب: يبقى الاتجاه كما هو.', 'a < b , k > 0 ⇒ ka < kb'],
+        ['Multiplier par un négatif', 'الضرب في عدد سالب', 'On multiplie les deux membres par un nombre négatif : le sens se retourne. Regarde les deux points échanger leurs places.', 'نضرب الطرفين في عدد سالب: ينقلب الاتجاه. لاحظ كيف تتبادل النقطتان موضعيهما.', '1 < 4 ; −2 > −8', miroir],
+        ['Encadrer une somme', 'تأطير مجموع', 'Encadrer x, c’est le placer entre deux nombres. Pour encadrer x + 3, on ajoute 3 partout.', 'تأطير [[x]] هو حصره بين عددين. ولتأطير [[x + 3]] نضيف [[3]] في كل الأطراف.', '4 < x < 6 ; 7 < x + 3 < 9', decale],
+        ['Encadrer un produit', 'تأطير جداء', 'Avec un nombre positif, les bornes gardent leur place. Avec un nombre négatif, elles échangent leurs places.', 'مع عدد موجب يبقى الحدان في موضعيهما. ومع عدد سالب يتبادلان الموضعين.', '4 < x < 6 ; 20 < 5x < 30 ; −12 < −2x < −8'],
+      ],
+      example: {
+        q: ['On sait que [[6 < x < 8]]. Encadre [[−4x + 5]].', 'نعلم أن [[6 < x < 8]]. أطّر [[−4x + 5]].'],
+        lines: [
+          ['6 < x < 8', 'On part de ce qu’on connaît.', 'ننطلق مما نعرفه.'],
+          ['−32 < −4x < −24', 'On multiplie par [[−4]] : les bornes échangent leurs places.', 'نضرب في [[−4]]: يتبادل الحدان موضعيهما.'],
+          ['−27 < −4x + 5 < −19', 'On ajoute [[5]] partout : le sens ne change pas.', 'نضيف [[5]] في كل الأطراف: الاتجاه لا يتغير.'],
+        ],
+      },
+      close: ['Retour au défi : seule la multiplication par un négatif fait passer l’orange devant le bleu.', 'نعود إلى التحدي: الضرب في عدد سالب وحده يجعل البرتقالي يتقدم على الأزرق.'],
+    }),
+    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['On encadre [[−5x + 30]] quand [[2 ≤ x ≤ 4]], une étape à la fois.', 'نؤطر [[−5x + 30]] علماً أن [[2 ≤ x ≤ 4]] خطوة بخطوة.'], [
+      ['Étape 1 : on multiplie par [[−5]]. Que devient le sens ?', 'الخطوة [[1]]: نضرب في [[−5]]. ماذا يحدث للاتجاه؟', [['Il reste le même', 'يبقى كما هو'], ['Il se retourne', 'ينقلب'], ['Les inégalités deviennent des égalités', 'تصبح المتفاوتات متساويات']], 1, 'Le nombre [[−5]] est négatif.', 'العدد [[−5]] سالب.'],
+      ['Étape 2 : quel est l’encadrement de [[−5x]] ?', 'الخطوة [[2]]: ما تأطير [[−5x]]؟', ['[[−20 ≤ −5x ≤ −10]]', '[[−10 ≤ −5x ≤ −20]]', '[[10 ≤ −5x ≤ 20]]'], 0, 'La plus petite borne vient de [[x = 4]].', 'الحد الأصغر يأتي من [[x = 4]].'],
+      ['Étape 3 : on ajoute [[30]] partout. Qu’obtient-on ?', 'الخطوة [[3]]: نضيف [[30]] في كل الأطراف. ماذا نحصل؟', ['[[40 ≤ −5x + 30 ≤ 50]]', '[[20 ≤ −5x + 30 ≤ 10]]', '[[10 ≤ −5x + 30 ≤ 20]]'], 2, '[[−20 + 30 = 10]] et [[−10 + 30 = 20]].', '[[−20 + 30 = 10]] و [[−10 + 30 = 20]].'],
+      ['Étape 4 : contrôle avec [[x = 2,5]]. Combien vaut [[−5x + 30]] ?', 'الخطوة [[4]]: نتحقق بأخذ [[x = 2,5]]. كم يساوي [[−5x + 30]]؟', ['[[42,5]]', '[[17,5]]', '[[12,5]]'], 1, '[[−12,5 + 30 = 17,5]], bien entre [[10]] et [[20]].', '[[−12,5 + 30 = 17,5]] وهو فعلاً بين [[10]] و [[20]].'],
+    ], () => bi('Trois gestes : multiplier en surveillant le signe, ajouter, vérifier avec une valeur. À toi.', 'ثلاث خطوات: نضرب مع الانتباه للإشارة، نضيف، ثم نتحقق بقيمة. دورك.'), droite),
+    B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Quatre questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'أربعة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
+      ['On sait que [[a − b = −0,75]]. Que peut-on dire ?', 'نعلم أن [[a − b = −0,75]]. ماذا نستنتج؟', ['[[a > b]]', '[[a < b]]', '[[a = b]]'], 1, 'La différence est négative : a est le plus petit.', 'الفرق سالب: [[a]] هو الأصغر.', 'R'],
+      ['On sait que [[x ≤ 14]]. Que peut-on dire de [[x − 9]] ?', 'نعلم أن [[x ≤ 14]]. ماذا نقول عن [[x − 9]]؟', ['[[x − 9 ≤ 5]]', '[[x − 9 ≥ 5]]', '[[x − 9 ≤ 23]]'], 0, 'On soustrait [[9]] : le sens reste.', 'نطرح [[9]]: يبقى الاتجاه.', 'R'],
+      ['On sait que [[m > 8]]. Que peut-on dire de [[−6m]] ?', 'نعلم أن [[m > 8]]. ماذا نقول عن [[−6m]]؟', ['[[−6m > −48]]', '[[−6m < 48]]', '[[−6m < −48]]'], 2, 'On multiplie par un négatif : le sens se retourne.', 'نضرب في عدد سالب: ينقلب الاتجاه.', 'R'],
+      ['On sait que [[3 < y < 9]]. Quel est l’encadrement de [[−2y]] ?', 'نعلم أن [[3 < y < 9]]. ما تأطير [[−2y]]؟', ['[[−6 < −2y < −18]]', '[[−18 < −2y < −6]]', '[[6 < −2y < 18]]'], 1, 'Les bornes échangent leurs places.', 'يتبادل الحدان موضعيهما.', 'G'],
+    ], bilan('ord', () => ord)),
+  };
+  return { home, data: { rat, add, mult, qop, mid, sym, drt, pw, cl, cer, py, cos, eq, tra, ord } };
 };
