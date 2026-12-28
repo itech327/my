@@ -427,5 +427,83 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       ['La droite rouge est une diagonale d’un rectangle qui n’est pas un carré. Est-ce un axe de symétrie ?', 'المستقيم الأحمر قطر مستطيل ليس مربعاً. هل هو محور تماثل؟', [['oui : il coupe le rectangle en deux triangles égaux', 'نعم: يقسمه إلى مثلثين متقايسين'], ['oui : toute diagonale est un axe', 'نعم: كل قطر محور'], ['non : en pliant, les moitiés ne se superposent pas', 'لا: عند الطي لا يتطابق النصفان']], 2, 'Deux triangles égaux ne suffisent pas : ils doivent se superposer par pliage.', 'لا يكفي التقايس، يجب أن يتطابقا بالطي.', 'R', `<svg class="geo mini" viewBox="0 0 220 150" role="img" aria-label="Un rectangle et une de ses diagonales" direction="ltr"><path class="s" d="M35 35H185V115H35Z"/><path class="axis" d="M14 126.2L206 23.8"/></svg>`],
     ], bilan('sym', () => sym)),
   };
-  return { home, data: { rat, add, mult, qop, mid, sym } };
+  /* ---- les droites remarquables ---- */
+  /* figure calculée : le pied de la hauteur, celui de la bissectrice et le milieu ne sont jamais placés à la main */
+  const tl = (label, { A = [35, 14], B = [12, 92], C = [134, 92], line, g, names = 'ABC', seg = '', small = false } = {}) => {
+    const F = v => v.map(x => +x.toFixed(1)).join(' '), add = (p, v, k) => [p[0] + v[0] * k, p[1] + v[1] * k];
+    const dir = (p, q) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(q[0] - p[0]) / d, (q[1] - p[1]) / d]; };
+    const len = (p, q) => Math.hypot(q[0] - p[0], q[1] - p[1]), mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    const u = dir(B, C), n = [u[1], -u[0]], M = mid(B, C), c = len(A, B), b = len(A, C);
+    const H = add(B, u, (A[0] - B[0]) * u[0] + (A[1] - B[1]) * u[1]), D = add(B, u, len(B, C) * c / (b + c));
+    const tick = (m, v) => `M${F(add(m, v, -5))}L${F(add(m, v, 5))}`, square = p => `M${F(add(p, u, 9))}L${F(add(add(p, u, 9), n, 9))}L${F(add(p, n, 9))}`;
+    const halves = tick(mid(B, M), n) + tick(mid(M, C), n);
+    let extra = '';
+    if (line === 'med') extra = `<path class="axis" d="M${F(add(M, n, -10))}L${F(add(M, n, 86))}"/><path class="tick" d="${square(M)}${halves}"/>`;
+    if (line === 'mdn') extra = `<path class="base" d="M${F(A)}L${F(M)}"/><path class="tick" d="${halves}"/>`;
+    if (line === 'hau') extra = `<path class="base" d="M${F(A)}L${F(H)}"/><path class="tick" d="${square(H)}"/>`;
+    if (line === 'bis') {
+      const d = dir(A, D), arc = (p, q) => `M${F(add(A, p, 20))}A20 20 0 0 ${p[0] * q[1] - p[1] * q[0] > 0 ? 1 : 0} ${F(add(A, q, 20))}`, dash = q => { const m = dir([0, 0], [d[0] + q[0], d[1] + q[1]]); return `M${F(add(A, m, 16))}L${F(add(A, m, 25))}`; };
+      extra = `<path class="base" d="M${F(A)}L${F(D)}"/><path class="tick" d="${arc(dir(A, B), d)}${arc(d, dir(A, C))}${dash(dir(A, B))}${dash(dir(A, C))}"/>`;
+    }
+    if (g) {
+      const G = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3], from = { A, B, C }[g.from], to = g.from === 'A' ? M : g.from === 'B' ? mid(A, C) : mid(A, B), sides = g.from === 'A' ? [B, C] : g.from === 'B' ? [A, C] : [A, B];
+      const v = dir(...sides), w = [v[1], -v[0]];
+      extra = `<path class="base" d="M${F(from)}L${F(to)}"/><path class="tick" d="${tick(mid(sides[0], to), w)}${tick(mid(to, sides[1]), w)}"/><circle class="img" cx="${G[0].toFixed(1)}" cy="${G[1].toFixed(1)}" r="5"/><text x="${(G[0] + (g.from === 'B' ? 4 : 10)).toFixed(1)}" y="${(G[1] + (g.from === 'B' ? 15 : -3)).toFixed(1)}">G</text>${g.end ? `<text x="${(to[0] + g.at[0]).toFixed(1)}" y="${(to[1] + g.at[1]).toFixed(1)}">${g.end}</text>` : ''}`;
+    }
+    return `<svg class="geo ${small ? 'four' : 'mini tl'}" viewBox="0 0 150 116" role="img" aria-label="${label}" direction="ltr"><path class="s" d="M${F(A)}L${F(B)}L${F(C)}Z"/>${extra}<text x="${A[0]}" y="${A[1] - 4}">${names[0]}</text><text x="${B[0] - 7}" y="${B[1] + 14}">${names[1]}</text><text x="${C[0] + 7}" y="${C[1] + 14}">${names[2]}</text>${seg}</svg>`;
+  };
+  const four = `<div class="fours">${[['med', 'Médiatrice', 'الواسط', 'perpendiculaire au côté, en son milieu', 'عمودي على الضلع في منتصفه'], ['bis', 'Bissectrice', 'المنصف', 'partage l’angle en deux angles égaux', 'يقسم الزاوية إلى متقايستين'], ['mdn', 'Médiane', 'المتوسط', 'joint un sommet au milieu d’en face', 'يصل رأساً بمنتصف الضلع المقابل'], ['hau', 'Hauteur', 'الارتفاع', 'part d’un sommet, perpendiculaire au côté d’en face', 'من رأس عمودياً على الضلع المقابل']].map(([k, f, a, d, da]) => `<figure>${tl(f + ' dans le triangle ABC', { line: k, small: true })}<figcaption><b>${f}</b> <bdi class="ar keep">${a}</bdi><span>${d}</span><span class="ar">${da}</span></figcaption></figure>`).join('')}</div>`;
+  const points = `<ul class="points">${[['Médiatrices', 'الواسطات', 'centre du cercle circonscrit : même distance des sommets', 'مركز الدائرة المحيطة: نفس البعد عن الرؤوس'], ['Bissectrices', 'المنصفات', 'centre du cercle inscrit : même distance des côtés', 'مركز الدائرة المحاطة: نفس البعد عن الأضلاع'], ['Médianes', 'المتوسطات', 'centre de gravité : le point d’équilibre', 'مركز الثقل: نقطة التوازن'], ['Hauteurs', 'الارتفاعات', 'orthocentre', 'مركز التعامد']].map(([f, a, d, da]) => `<li><b>${f}</b> <bdi class="ar keep">${a}</bdi><span>${d}</span><span class="ar">${da}</span></li>`).join('')}</ul>`;
+  const table = `<svg class="anim run" viewBox="0 0 360 180" role="img" aria-label="Un plateau de table triangulaire ABC ; M est le milieu de [BC] et le segment [AM] mesure 90 centimètres ; la place du pied est inconnue" direction="ltr">
+    <path class="used" d="M110 22L50 142H310Z" style="fill:var(--x1);opacity:.28"/><path class="case" d="M110 22L50 142H310Z"/>
+    <g class="h1"><path d="M110 22L180 142" style="stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;fill:none"/><text x="166" y="78" class="c">90 cm</text></g>
+    <path d="M115 136v12M245 136v12" style="stroke:var(--ink);stroke-width:2"/>
+    <text x="104" y="17" class="c">A</text><text x="36" y="150" class="c">B</text><text x="324" y="150" class="c">C</text><text x="180" y="164" class="c">M</text>
+    <text x="290" y="56" class="q c h2">pied ?</text></svg>`;
+  const drt = {
+    scene: table, voix: 'voix/tabla.mp3?v=1',
+    story: ['Un menuisier veut poser un plateau triangulaire sur un seul pied, bien en équilibre. Le segment [AM], qui va de A au milieu M de [BC], mesure 90 cm. À quelle distance de A doit-il fixer le pied\u00a0?',
+      'يريد نجار وضع سطح مائدة على شكل مثلث فوق رجل واحدة متوازناً. القطعة [AM]، من A إلى منتصف [BC]، طولها 90 cm. على أي بعد من A يثبّت الرجل؟'],
+    goals: [['reconnaître médiatrice, bissectrice, médiane et hauteur sur une figure', 'التعرف على الواسط والمنصف والمتوسط والارتفاع في شكل'], ['savoir à quoi sert le point où trois droites se coupent', 'معرفة دور نقطة تلاقي كل ثلاثة مستقيمات'], ['calculer une longueur avec le centre de gravité', 'حساب طول باستعمال مركز الثقل']],
+    order: ['A', 0, 1, 'R', 'G', 2, 3, 4, 'B'],
+    path: rat.path,
+    names: { ...rat.names, 0: ['Le puits', 'البئر'], 1: ['La machine aux droites', 'آلة المستقيمات'] },
+    phases: rat.phases,
+  };
+  drt.views = {
+    A: quiz('A', 'Je me rappelle', 'أتذكر', ['Trois choses que tu connais déjà. Une erreur ici n’est pas grave : on te la rappelle.', 'ثلاثة أشياء تعرفها من قبل. الخطأ هنا عادي، وسنذكرك بها.'], [
+      ['M est le milieu de [BC] et BC = 10 cm. BM = ?', 'M منتصف [BC] و BC = 10 cm. كم BM؟', ['20 cm', '2 cm', '5 cm'], 2, 'Le milieu partage le segment en deux : 10 ÷ 2 = 5 cm.', 'المنتصف يقسم القطعة إلى جزأين متساويين.'],
+      ['La bissectrice d’un angle de 60° le partage en deux angles de…', 'منصف زاوية قياسها 60° يقسمها إلى زاويتين قياس كل منهما…', ['30°', '60°', '120°'], 0, 'Deux angles égaux : 60 ÷ 2 = 30°.', 'زاويتان متقايستان.'],
+      ['M est sur la médiatrice de [AB]. Alors…', 'M على واسط [AB]. إذن…', ['MA = AB', 'MA = MB', 'MA = 2 × MB'], 1, 'Tout point de la médiatrice est à la même distance de A et de B.', 'كل نقطة من الواسط متساوية البعد عن A و B.'],
+    ], (g, n) => `<p class="big">${g} / ${n}</p>${bi('Tu es prêt. Dans un triangle, on peut tracer quatre sortes de droites. Où se rencontrent-elles ?', 'أنت جاهز. في المثلث يمكن رسم أربعة أنواع من المستقيمات. أين تتلاقى؟')}`),
+    R: fiche('R', {
+      cards: [
+        ['Quatre droites', 'أربعة مستقيمات', 'Chaque droite a sa règle : regarde le codage.', 'لكل مستقيم قاعدته: لاحظ الترميز.', '', four],
+        ['Quatre points', 'أربع نقط', 'Les trois droites d’une même famille se coupent en un seul point.', 'المستقيمات الثلاثة من نفس النوع تتلاقى في نقطة واحدة.', '', points],
+        ['Le centre de gravité', 'مركز الثقل', 'G est sur chaque médiane, aux deux tiers en partant du sommet : AG = [[{2/3}]] × AM et GM = [[{1/3}]] × AM. Donc AG = 2 × GM.', 'G على بعد ثلثي المتوسط انطلاقاً من الرأس، و AG = 2 × GM.', '', tl('Le centre de gravité G sur la médiane [AM]', { g: { from: 'A', end: 'M', at: [0, 16] } })],
+        ['Dedans ou dehors ?', 'داخل المثلث أم خارجه؟', 'Le centre de gravité et le centre du cercle inscrit sont toujours dans le triangle. Avec un angle obtus, le centre du cercle circonscrit et l’orthocentre sortent du triangle. Dans un triangle rectangle, l’orthocentre est le sommet de l’angle droit.', 'مركز الثقل ومركز الدائرة المحاطة داخل المثلث دائماً. مع زاوية منفرجة يخرج مركز الدائرة المحيطة ومركز التعامد. في المثلث القائم، مركز التعامد هو رأس الزاوية القائمة.', ''],
+      ],
+      example: {
+        q: ['[AM] est une médiane du triangle ABC, AM = 12 cm et G est le centre de gravité. Calcule AG et GM.', '[AM] متوسط في المثلث ABC و AM = 12 cm و G مركز الثقل. احسب AG و GM.'],
+        fig: tl('La médiane [AM] et le centre de gravité G', { g: { from: 'A', end: 'M', at: [0, 16] } }),
+        lines: [
+          ['AG = {2/3} × 12 = 8 cm', 'G est aux deux tiers depuis le sommet A.', 'على بعد الثلثين من الرأس A.'],
+          ['GM = 12 − 8 = 4 cm', 'Le reste de la médiane : un tiers.', 'الباقي هو الثلث.'],
+          ['8 = 2 × 4', 'Vérification : AG est le double de GM.', 'تحقق: AG ضعف GM.'],
+        ],
+      },
+      close: ['Retour à la table : le pied va au centre de gravité, là où les médianes se coupent. Sur [AM], AG = [[{2/3}]] × 90 = 60 cm : à 60 cm de A, pas au milieu.', 'نعود إلى النجار: يثبّت الرجل في مركز الثقل، على بعد 60 cm من A وليس في المنتصف.'],
+    }),
+    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['[AM] est une médiane de ABC, G le centre de gravité, AM = 9 cm et BC = 8 cm. On avance une étape à la fois.', '[AM] متوسط و G مركز الثقل و AM = 9 cm و BC = 8 cm. نتقدم خطوة بخطوة.'], [
+      ['Étape 1 : [AM] est une médiane. BM = ?', 'الخطوة 1: كم BM؟', ['8 cm', '4 cm', '2 cm'], 1, 'Une médiane arrive au milieu du côté : BM = 8 ÷ 2 = 4 cm.', 'المتوسط يصل إلى منتصف الضلع.'],
+      ['Étape 2 : AG = ?', 'الخطوة 2: كم AG؟', ['3 cm', '4,5 cm', '6 cm'], 2, 'AG = [[{2/3}]] × 9 = 6 cm.', 'ثلثا المتوسط.'],
+      ['Étape 3 : GM = ?', 'الخطوة 3: كم GM؟', ['3 cm', '6 cm', '4,5 cm'], 0, '9 − 6 = 3 cm : un tiers de la médiane.', 'ثلث المتوسط.'],
+    ], () => bi('Tu as suivi le chemin : le milieu d’abord, puis les deux tiers et le tiers. À toi de jouer.', 'اتبعت الطريق: المنتصف أولاً ثم الثلثان والثلث. الآن دورك.'), tl('La médiane [AM] et le centre de gravité G', { g: { from: 'A', end: 'M', at: [0, 16] } })),
+    B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Trois questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'ثلاثة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
+      ['D’après le codage, la droite rouge est…', 'حسب الترميز، المستقيم الأحمر هو…', [['une hauteur', 'ارتفاع'], ['une médiatrice', 'واسط'], ['une médiane', 'متوسط']], 1, 'Perpendiculaire au côté et en son milieu : médiatrice. Elle ne passe pas par le sommet.', 'عمودي على الضلع في منتصفه: واسط.', 'R', tl('Un triangle avec une droite perpendiculaire à un côté en son milieu', { line: 'med' })],
+      ['On veut le cercle qui touche les trois côtés, à l’intérieur du triangle. Son centre est le point de concours des…', 'نريد الدائرة التي تمس الأضلاع الثلاثة من الداخل. مركزها نقطة تلاقي…', [['médiatrices', 'الواسطات'], ['médianes', 'المتوسطات'], ['bissectrices', 'المنصفات']], 2, 'Les bissectrices donnent le point à la même distance des trois côtés.', 'المنصفات تعطي نقطة متساوية البعد عن الأضلاع.', 'R'],
+      ['[BN] est une médiane, G le centre de gravité et BG = 10 cm. BN = ?', '[BN] متوسط و G مركز الثقل و BG = 10 cm. كم BN؟', ['15 cm', '30 cm', '12 cm'], 0, 'BG fait les deux tiers : un tiers vaut 5 cm, BN vaut 15 cm.', 'الثلثان 10 إذن الكل 15.', 'G', tl('La médiane [BN] et le centre de gravité G', { g: { from: 'B', end: 'N', at: [13, -2] } })],
+    ], bilan('drt', () => drt)),
+  };
+  return { home, data: { rat, add, mult, qop, mid, sym, drt } };
 };

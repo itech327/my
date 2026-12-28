@@ -277,6 +277,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
     const FAM = [['med', 'Médiatrices', 'الواسطات'], ['bis', 'Bissectrices', 'المنصفات'], ['mdn', 'Médianes', 'المتوسطات'], ['hau', 'Hauteurs', 'الارتفاعات']];
     const ms = [['Avec les médiatrices, fais sortir leur point du triangle.', 'بالواسطات، أخرج نقطة تلاقيها من المثلث.'], ['Avec les médiatrices, pose ce point exactement sur un côté.', 'بالواسطات، ضع النقطة على أحد الأضلاع بالضبط.'], ['Rends AB = AC, puis regarde les quatre familles : que font les points ?', 'اجعل AB = AC ثم شاهد الأربعة: ماذا تلاحظ؟']];
     let f = 'med'; const got = new Set(), seen = new Set();
+    const DEF = { med: ['Médiatrice : perpendiculaire à un côté, en son milieu.', 'الواسط: عمودي على ضلع في منتصفه.'], bis: ['Bissectrice : partage un angle en deux angles égaux.', 'المنصف: يقسم الزاوية إلى متقايستين.'], mdn: ['Médiane : joint un sommet au milieu du côté opposé.', 'المتوسط: يصل رأساً بمنتصف الضلع المقابل.'], hau: ['Hauteur : passe par un sommet, perpendiculaire au côté opposé.', 'الارتفاع: يمر من رأس عمودياً على الضلع المقابل.'] };
     box.innerHTML = `${bi('Choisis une famille de droites, puis déplace le sommet A. BC = 8 cm.', 'اختر نوع المستقيمات ثم حرك الرأس A.')}<div class="row fam">${FAM.map(([k, fr, ar]) => `<button type="button" data-f="${k}">${fr} <span class="ar keep">${ar}</span></button>`).join('')}</div><div id="fig"></div>${slider('x', 'A ↔', 0, 8, 2)}${slider('y', 'A ↕', 3, 6, 5)}<div class="eq" id="e" aria-live="polite"></div><ul class="missions">${ms.map((m, i) => `<li data-m="${i}">${tx(m[0])}<p class="ar">${tx(m[1])}</p></li>`).join('')}</ul>`;
     const tick = i => { if (got.has(i)) return; got.add(i); $(`[data-m="${i}"]`, box).classList.add('ok'); toast('Mission réussie'); if (got.size === 3) finish(1); };
     const draw = touched => {
@@ -286,7 +287,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
       $('#vx', box).textContent = x; $('#vy', box).textContent = y;
       $$('[data-f]', box).forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
       $('#fig', box).innerHTML = `<svg class="geo" viewBox="0 -14 360 414" role="img" aria-label="Triangle ABC, trois droites et leur point commun">${r ? `<circle class="circ" cx="${60 + P[0] * 30}" cy="${230 - P[1] * 30}" r="${r * 30}"/>` : ''}${lines.map(([p, q]) => `<path class="dash" d="M${S(p)}L${S(q)}"/>`).join('')}<path class="s" d="M${S(A)}L${S(B)}L${S(C)}Z"/><circle class="img" cx="${60 + P[0] * 30}" cy="${230 - P[1] * 30}" r="7"/>${T(A, 'A', 0, -10)}${T(B, 'B', -14, 6)}${T(C, 'C', 14, 6)}</svg>`;
-      $('#e', box).innerHTML = info;
+      $('#e', box).innerHTML = bi(...DEF[f]) + info;
       if (!touched) return;
       if (f === 'med' && P[1] < -1e-9) tick(0);
       if (f === 'med' && (x === 0 || x === 8 || (x - 4) ** 2 + y * y === 16)) tick(1);
