@@ -691,7 +691,7 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
   const rect = (a, b, c, lab = {}) => `<svg class="anim" viewBox="0 0 360 160" role="img" aria-label="Triangle ${a}${b}${c} rectangle en ${a}" direction="ltr">
     <path class="case" d="M120 128V32L248 128Z"/><path class="case" d="M120 116h12v12"/>
     <text x="108" y="28" class="c">${b}</text><text x="108" y="148" class="c">${a}</text><text x="262" y="148" class="c">${c}</text>
-    ${lab.v ? `<text x="100" y="86" class="c">${lab.v}</text>` : ''}${lab.h ? `<text x="184" y="148" class="c">${lab.h}</text>` : ''}${lab.d ? `<text x="200" y="70" class="c">${lab.d}</text>` : ''}</svg>`;
+    ${lab.v ? `<text x="100" y="86" class="c">${lab.v}</text>` : ''}${lab.h ? `<text x="184" y="148" class="c">${lab.h}</text>` : ''}${lab.d ? `<text x="${lab.d.length > 3 ? 236 : 200}" y="${lab.d.length > 3 ? 66 : 70}" class="c">${lab.d}</text>` : ''}</svg>`;
   const py = {
     scene: echelle, voix: 'voix/sellom.mp3?v=1',
     story: ['Une fenêtre est à [[4]] m du sol. Le pied de l’échelle doit rester à [[3]] m du mur. Quelle longueur d’échelle faut-il pour arriver juste à la fenêtre ?',
@@ -711,10 +711,10 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
     ], (g, n) => `<p class="big">${g} / ${n}</p>${bi('Tu es prêt. Maintenant, une échelle et une fenêtre.', 'أنت جاهز. والآن سلم ونافذة.')}`),
     R: fiche('R', {
       cards: [
-        ['L’hypoténuse', 'الوتر', 'C’est le côté en face de l’angle droit, le plus long du triangle.', 'هو الضلع المقابل للزاوية القائمة، وهو أطول أضلاع المثلث.', '', rect('A', 'B', 'C')],
+        ['L’hypoténuse', 'الوتر', 'C’est le côté en face de l’angle droit, le plus long du triangle.', 'هو الضلع المقابل للزاوية القائمة، وهو أطول أضلاع المثلث.', '', rect('A', 'B', 'C', { d: 'hypoténuse' })],
         ['Le théorème', 'المبرهنة', 'Si le triangle ABC est rectangle en [[A]], alors le carré de l’hypoténuse est égal à la somme des carrés des deux autres côtés.', 'إذا كان المثلث ABC قائم الزاوية في [[A]]، فإن مربع الوتر يساوي مجموع مربعي الضلعين الآخرين.', 'BC² = AB² + AC²'],
-        ['Chercher l’hypoténuse', 'حساب الوتر', 'On additionne les deux carrés. Exemple : AB = [[6]] et AC = [[8]].', 'نجمع المربعين. مثال: AB = [[6]] و AC = [[8]].', 'BC² = 36 + 64 = 100 ; BC = 10'],
-        ['Chercher un autre côté', 'حساب ضلع آخر', 'On soustrait. Exemple : BC = [[13]] et AC = [[12]].', 'نطرح. مثال: BC = [[13]] و AC = [[12]].', 'AB² = 169 − 144 = 25 ; AB = 5'],
+        ['Chercher l’hypoténuse', 'حساب الوتر', 'On additionne les deux carrés. Exemple : AB = [[15]] et AC = [[20]].', 'نجمع المربعين. مثال: AB = [[15]] و AC = [[20]].', 'BC² = 225 + 400 = 625 ; BC = 25'],
+        ['Chercher un autre côté', 'حساب ضلع آخر', 'Du carré de l’hypoténuse, on retranche le carré du côté connu. Exemple : BC = [[30]] et AC = [[24]].', 'نطرح مربع الضلع المعروف من مربع الوتر. مثال: BC = [[30]] و AC = [[24]].', 'AB² = 900 − 576 = 324 ; AB = 18'],
       ],
       example: {
         q: ['XYZ est rectangle en [[Y]], XY = [[5]] cm et YZ = [[12]] cm. Calculer XZ.', 'XYZ قائم الزاوية في [[Y]] و XY = [[5]] سنتيمترات و YZ = [[12]] سنتيمتراً. احسب XZ.'],
@@ -726,12 +726,12 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       },
       close: ['Retour à l’échelle : [[3² + 4² = 9 + 16 = 25 = 5²]]. Il faut une échelle de [[5]] m.', 'نعود إلى السلم: [[3² + 4² = 5²]]. نحتاج سلماً طوله [[5]] أمتار.'],
     }),
-    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['ABC est rectangle en [[A]], AB = [[6]] cm et BC = [[10]] cm. On cherche AC.', 'ABC قائم الزاوية في [[A]] و AB = [[6]] سنتيمترات و BC = [[10]] سنتيمترات. نبحث عن AC.'], [
+    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['ABC est rectangle en [[A]], AB = [[8]] cm et BC = [[17]] cm. On cherche AC.', 'ABC قائم الزاوية في [[A]] و AB = [[8]] سنتيمترات و BC = [[17]] سنتيمتراً. نبحث عن AC.'], [
       ['Étape 1 : l’hypoténuse est :', 'الخطوة [[1]]: الوتر هو:', ['[AB]', '[AC]', '[BC]'], 2, '[BC] est en face de l’angle droit [[A]].', '[BC] يقابل الزاوية القائمة.'],
       ['Étape 2 : l’égalité de Pythagore est :', 'الخطوة [[2]]: متساوية فيتاغورس هي:', ['BC² = AB² + AC²', 'AB² = BC² + AC²', 'AC² = AB² + BC²'], 0, 'Le carré de l’hypoténuse est seul d’un côté.', 'مربع الوتر وحده في طرف.'],
-      ['Étape 3 : AC² = ?', 'الخطوة [[3]]', ['[[100 + 36 = 136]]', '[[100 − 36 = 64]]', '[[10 − 6 = 4]]'], 1, 'De [[100 = 36 + AC²]] on tire [[AC² = 100 − 36]].', 'من [[100 = 36 + AC²]] نستنتج [[AC² = 100 − 36]].'],
-      ['Étape 4 : AC = ?', 'الخطوة [[4]]', ['[[32]] cm', '[[8]] cm', '[[64]] cm'], 1, '[[8 × 8 = 64]].', 'العدد الذي مربعه [[64]] هو [[8]].'],
-    ], () => bi('Quatre gestes : hypoténuse, égalité, calcul du carré, puis le nombre. À toi.', 'أربع خطوات: الوتر، ثم المتساوية، ثم المربع، ثم العدد. دورك.'), rect('A', 'B', 'C', { v: '6', d: '10', h: '?' })),
+      ['Étape 3 : AC² = ?', 'الخطوة [[3]]', ['[[289 + 64 = 353]]', '[[289 − 64 = 225]]', '[[17 − 8 = 9]]'], 1, 'De [[289 = 64 + AC²]] on tire [[AC² = 289 − 64]].', 'من [[289 = 64 + AC²]] نستنتج [[AC² = 289 − 64]].'],
+      ['Étape 4 : AC = ?', 'الخطوة [[4]]', ['[[112,5]] cm', '[[15]] cm', '[[225]] cm'], 1, '[[15 × 15 = 225]].', 'العدد الذي مربعه [[225]] هو [[15]].'],
+    ], () => bi('Quatre gestes : hypoténuse, égalité, calcul du carré, puis le nombre. À toi.', 'أربع خطوات: الوتر، ثم المتساوية، ثم المربع، ثم العدد. دورك.'), rect('A', 'B', 'C', { v: '8', d: '17', h: '?' })),
     B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Trois questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'ثلاثة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
       ['EFG est rectangle en [[F]]. L’égalité vraie est :', 'EFG قائم الزاوية في [[F]]. المتساوية الصحيحة:', ['EF² = EG² + FG²', 'EG² = EF² + FG²', 'FG² = EF² + EG²'], 1, 'L’hypoténuse est [EG], en face de [[F]].', 'الوتر هو [EG] المقابل لـ [[F]].', 'R'],
       ['Les côtés de l’angle droit mesurent [[12]] cm et [[16]] cm. L’hypoténuse mesure :', 'ضلعا الزاوية القائمة [[12]] و [[16]] سنتيمتراً. طول الوتر:', ['[[20]] cm', '[[28]] cm', '[[400]] cm'], 0, '[[144 + 256 = 400]] et [[20 × 20 = 400]].', 'نجمع المربعين ثم نبحث عن العدد الذي مربعه [[400]].', 'R'],
