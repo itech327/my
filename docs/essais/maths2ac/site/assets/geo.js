@@ -240,7 +240,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
         const code = diagnose(axis, a, draw(false));
         if (code) { $('#fb', box).innerHTML = why(false, ...WHY[code]); return; }
         draw(true); $$('input, #ck', box).forEach(x => x.disabled = true);
-        $('#fb', box).innerHTML = `${why(true, '(Δ) est la médiatrice de [AA′] : elle est perpendiculaire à (AA′) et passe par son milieu.', 'المحور هو واسط [AA′]: عمودي عليه ويمر من منتصفه.')}<div class="row"><button type="button" class="primary" id="nc">${k < 2 ? 'Axe suivant' : 'Recommencer'}</button></div>`;
+        $('#fb', box).innerHTML = `${why(true, '(Δ) est la médiatrice de [AA′] : elle est perpendiculaire à (AA′) et passe par son milieu.', 'المحور هو واسط [AA′]: عمودي عليه ويمر من منتصفه.')}<div class="row"><button type="button" class="${k < 2 ? 'primary' : ''}" id="nc">${k < 2 ? 'Axe suivant' : 'Recommencer les trois axes'}</button></div>`;
         if (k === 2) finish(1);
         $('#nc', box).onclick = () => { k = (k + 1) % 3; load(); };
       };
