@@ -249,7 +249,7 @@ function machine(el) {
       <text class="face" x="160" y="55">?</text><g class="gear"><circle cx="160" cy="89" r="12"/><path d="M160 72v8M160 98v8M143 89h8M169 89h8M148 77l6 6M166 95l6 6M172 77l-6 6M154 95l-6 6"/></g>
       <text class="io in" x="48" y="90"></text><text class="io out" x="272" y="90"></text></svg>
     <p>La machine ne sait rien. Elle applique exactement ce que tu lui apprends, même si c’est faux.</p><p class="ar">الآلة لا تعرف شيئاً، وتطبق ما تعلّمه لها حرفياً ولو كان خطأ.</p>
-    ${RULES.map((r, i) => `<div class="panel"><p><b>${r.sample}</b></p><p class="ar">${r.ar}</p><div class="row" role="group" aria-label="Règle ${i + 1}">${r.opts.map((o, j) => `<button type="button" data-r="${i}" data-o="${j}" aria-pressed="false"><bdi dir="ltr">${o}</bdi></button>`).join('')}</div></div>`).join('')}
+    ${RULES.map((r, i) => `<div class="panel"><p><b>${r.sample}</b></p><p class="ar">${r.ar}</p><div class="row mix" role="group" aria-label="Règle ${i + 1}">${r.opts.map((o, j) => `<button type="button" data-r="${i}" data-o="${j}" aria-pressed="false"><bdi dir="ltr">${o}</bdi></button>`).join('')}</div></div>`).join('')}
     <div class="row"><button class="primary" type="button" id="exam" disabled>Faire passer l’examen · امتحنها</button></div><div id="res" aria-live="polite"></div>`;
   $('#mbtn', el).onclick = () => { const s = $('#maud', el); s.currentTime = 0; s.play().catch(() => toast('Audio indisponible')); };
   const svg = $('.mach', el), say = (c, t) => { $(c, svg).textContent = t; };
@@ -325,10 +325,7 @@ function creer(el) {
     <label class="sl">ajoute <input type="range" id="p" min="1" max="10" value="4"><b id="vp"></b></label>
     <label class="sl">fois <input type="range" id="m" min="2" max="5" value="3"><b id="vm"></b></label>
     <label class="sl">retire <input type="range" id="r" min="0" max="20" value="0"><b id="vr"></b></label>
-    <div class="panel" id="rec" aria-live="polite"></div>
-    <h3 style="margin-top:14px">À retenir</h3>
-    <div class="panel lines"><div>k(a + b) = ka + kb</div><div>(a + b)(c + d) = ac + ad + bc + bd</div><div>ka + kb = k(a + b)</div></div>
-    <p class="ar">النشر يحوّل الجداء إلى مجموع، والتعميل يحوّل المجموع إلى جداء. لا نجمع إلا الحدود المتشابهة.</p>`;
+    <div class="panel" id="rec" aria-live="polite"></div>`;
   const draw = () => {
     const p = +$('#p', el).value, m = +$('#m', el).value, r = +$('#r', el).value;
     $('#vp', el).textContent = p; $('#vm', el).textContent = m; $('#vr', el).textContent = r;
@@ -362,12 +359,21 @@ const K = window.KIT(H);
 const LS = { eq: window.EQ(H), pw: window.PW(H), py: window.PY(H), ...window.NB(H, K), ...window.GEO(H, K) };
 for (const id of ['eq', 'pw', 'py']) LS[id].hook = window.HOOKS[id];
 const GD = window.GUIDE(H, K);
-for (const [id, g] of Object.entries(GD.data)) LS[id].guide = g;
+for (const [id, g] of Object.entries(GD.data)) if (LS[id]) LS[id].guide = g;
 /* septième station, commune aux trois premières leçons */
 const Qs = window.QQ(H);
 SESS.push(Qs.sess); VIEWS.push(Qs.view('calc')); ART.push(Qs.art);
 for (const id of ['eq', 'pw']) { LS[id].sess.push(Qs.sess); LS[id].views.push(Qs.view(id)); LS[id].art.push(Qs.art); }
 LS.cl = { title: ['Calcul littéral', 'الحساب الحرفي', 'Une lettre, et tu peux deviner le résultat de quelqu’un d’autre.', 'بحرف واحد يمكنك أن تعرف نتيجة غيرك قبل أن يقولها.'], sess: SESS, views: VIEWS, art: ART, cover: ART[1], hook: window.HOOKS.cl };
+LS.cl.guide = GD.data.cl;
+/* l’ordre des réponses change à chaque affichage ; data-o garde l’indice d’origine */
+const melange = () => $$('.opts, .mix').forEach(b => {
+  if (b.dataset.mix || b.children.length < 3) return;
+  b.dataset.mix = 1; const k = [...b.children];
+  for (let i = k.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [k[i], k[j]] = [k[j], k[i]]; }
+  b.append(...k);
+});
+new MutationObserver(melange).observe($('#view'), { childList: true, subtree: true });
 function route() {
   const m = location.hash.match(/^#\/([a-z]*)\/?(\d*|rappel|retenir|ensemble|bilan)$/) || [];
   const id = m[1] || (m[2] ? 'cl' : ''), k = +m[2] - 1, L = LS[id];   // #/3 = ancien lien du calcul littéral
