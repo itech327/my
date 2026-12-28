@@ -561,5 +561,59 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       ['Écriture scientifique de [[0,00045]]', 'الكتابة العلمية للعدد [[0,00045]]', ['[[4,5 × 10^{−4}]]', '[[4,5 × 10^4]]', '[[45 × 10^{−5}]]'], 0, 'Un seul chiffre non nul avant la virgule ; le nombre est petit, l’exposant est négatif.', 'العدد صغير فالأس سالب.', 4],
     ], bilan('pw', () => pw)),
   };
-  return { home, data: { rat, add, mult, qop, mid, sym, drt, pw } };
+  /* ---- le calcul littéral ---- */
+  const box = (x, y, s, c = '') => `<rect class="case" x="${x}" y="${y}" width="64" height="40" rx="8"/><text x="${x + 32}" y="${y + 26}" class="c ${c}">${s}</text>`;
+  const tour = `<svg class="anim run" viewBox="0 0 360 176" role="img" aria-label="Un nombre secret passe par cinq opérations ; quel sera le résultat ?" direction="ltr">
+    <rect class="sky" width="360" height="176" rx="10"/>
+    ${box(14, 24, '?', 'q')}${box(104, 24, '+ 5')}${box(194, 24, '× 2')}${box(284, 24, '− 4')}
+    <g class="h1">${box(284, 112, '÷ 2')}${box(194, 112, '− ?', 'q')}</g>
+    <path class="case" d="M80 44h20M170 44h20M260 44h20M316 68v40M282 132h-20M192 132h-22"/>
+    <g class="h2">${box(104, 112, '…', 'q')}<text x="46" y="138" class="c">moi, je sais</text></g></svg>`;
+  const cl = {
+    scene: tour, voix: 'voix/magie.mp3?v=2',
+    story: ['Un ami te dit : « Pense à un nombre et ne me le dis pas. Fais mes calculs, et je saurai ton résultat. » Comment peut-il connaître le résultat d’un nombre qu’il ne connaît pas ?',
+      'يقول لك صديقك: «فكّر في عدد ولا تقله لي، أنجز حساباتي وسأعرف نتيجتك». كيف يعرف نتيجة عدد لا يعرفه؟'],
+    goals: [['développer un produit', 'نشر جداء'], ['réduire une expression', 'اختزال تعبير'], ['factoriser avec un facteur commun', 'التعميل بعامل مشترك']],
+    order: ['A', 0, 1, 3, 'R', 'G', 2, 4, 5, 6, 'B'],
+    path: { A: 'rappel', 0: 1, 1: 2, 3: 4, R: 'retenir', G: 'ensemble', 2: 3, 4: 5, 5: 6, 6: 7, B: 'bilan' },
+    names: { A: rat.names.A, 0: ['Le tour de magie', 'خدعة الأعداد'], 1: ['Les tuiles', 'القطع'], 3: ['J’apprends à la machine', 'أعلّم الآلة'], R: rat.names.R, G: rat.names.G,
+      2: ['Je corrige une copie', 'أصحح ورقة'], 4: ['Je m’entraîne', 'أتمرن'], 5: ['J’invente mon tour', 'أصنع خدعتي'], 6: ['Avec des fractions', 'مع الكسور'], B: rat.names.B },
+    phases: [['Je découvre', 'أكتشف', ['A', 0, 1, 3]], ['Je retiens', 'أحفظ', ['R', 'G']], ['Je deviens fort', 'أتقوى', [2, 4, 5, 6, 'B']]],
+  };
+  cl.views = {
+    A: quiz('A', 'Je me rappelle', 'أتذكر', ['Trois choses que tu connais déjà. Une erreur ici n’est pas grave : on te la rappelle.', 'ثلاثة أشياء تعرفها من قبل. الخطأ هنا عادي، وسنذكرك بها.'], [
+      ['Que vaut [[(−3) × 4]] ?', 'كم يساوي [[(−3) × 4]]؟', ['[[1]]', '[[−12]]', '[[12]]'], 1, 'Signes différents : le produit est négatif.', 'إشارتان مختلفتان: الجداء سالب.'],
+      ['Que vaut [[2 × (3 + 4)]] ?', 'كم يساوي [[2 × (3 + 4)]]؟', ['[[14]]', '[[10]]', '[[24]]'], 0, 'La parenthèse d’abord : [[3 + 4 = 7]], puis [[2 × 7 = 14]].', 'القوس أولاً.'],
+      ['L’aire d’un rectangle de côtés [[5]] cm et [[3]] cm ?', 'مساحة مستطيل بعداه [[5]] و [[3]] سنتيمترات؟', ['[[8]] cm²', '[[16]] cm²', '[[15]] cm²'], 2, 'Aire = longueur × largeur.', 'المساحة = الطول في العرض.'],
+    ], (g, n) => `<p class="big">${g} / ${n}</p>${bi('Tu es prêt. Et maintenant, un nombre que personne ne connaît.', 'أنت جاهز. والآن عدد لا يعرفه أحد.')}`),
+    R: fiche('R', {
+      cards: [
+        ['La lettre', 'الحرف', '[[x]] remplace un nombre qu’on ne connaît pas encore. [[3x]] veut dire [[3 × x]].', '[[x]] يعوض عدداً لا نعرفه بعد. و [[3x]] تعني [[3 × x]].', '3x = x + x + x'],
+        ['Développer', 'النشر', 'Le nombre devant la parenthèse multiplie chacun des deux termes.', 'العدد الذي أمام القوس يُضرب في الحدين معاً.', 'k(a + b) = ka + kb ; k(a − b) = ka − kb'],
+        ['Deux parenthèses', 'جداء قوسين', 'Chaque terme de la première multiplie chaque terme de la seconde : quatre produits.', 'كل حد من القوس الأول يُضرب في كل حد من الثاني: أربعة جداءات.', '(a + b)(c + d) ; = ac + ad + bc + bd'],
+        ['Réduire', 'الاختزال', 'On ne regroupe que les termes semblables : les [[x]] avec les [[x]], les nombres avec les nombres.', 'نجمع الحدود المتشابهة فقط.', '4x + 3 + 2x = 6x + 3'],
+        ['Factoriser', 'التعميل', 'Le chemin inverse : on met le facteur commun devant une parenthèse.', 'الطريق المعاكس: نخرج العامل المشترك أمام قوس.', 'ka + kb = k(a + b) ; 6x + 9 = 3(2x + 3)'],
+      ],
+      example: {
+        q: ['Développe et réduis [[2(x + 3) + 4x]].', 'انشر واختزل [[2(x + 3) + 4x]].'],
+        lines: [
+          ['2(x + 3) + 4x = 2x + 6 + 4x', 'On développe : [[2]] multiplie [[x]] et [[3]].', 'ننشر.'],
+          ['2x + 6 + 4x = 6x + 6', 'On réduit : [[2x + 4x = 6x]].', 'نختزل.'],
+          ['6x + 6 = 6(x + 1)', 'On peut factoriser : [[6]] est commun.', 'ويمكن أن نعمّل.'],
+        ],
+      },
+      close: ['Vérifie avec [[x = 2]] : au début [[2 × 5 + 8 = 18]], à la fin [[6 × 3 = 18]].', 'للتحقق نعوض [[x]] بالعدد [[2]] فنجد [[18]] في البداية وفي النهاية.'],
+    }),
+    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['On développe et on réduit [[3(x + 2) + 4x]], une étape à la fois.', 'ننشر ونختزل [[3(x + 2) + 4x]] خطوة بخطوة.'], [
+      ['Étape 1 : [[3(x + 2)]] = ?', 'الخطوة [[1]]: انشر', ['[[3x + 2]]', '[[x + 6]]', '[[3x + 6]]'], 2, '[[3]] multiplie les deux termes.', '[[3]] تضرب في الحدين.'],
+      ['Étape 2 : dans [[3x + 6 + 4x]], quels termes se regroupent ?', 'الخطوة [[2]]: ما الحدود المتشابهة؟', ['[[3x]] et [[4x]]', '[[6]] et [[4x]]', '[[3x]] et [[6]]'], 0, 'Les deux termes en [[x]].', 'الحدان اللذان فيهما [[x]].'],
+      ['Étape 3 : le résultat ?', 'الخطوة [[3]]: النتيجة', ['[[13x]]', '[[7x + 6]]', '[[12x + 6]]'], 1, '[[3x + 4x = 7x]], et le [[6]] reste seul.', 'العدد [[6]] يبقى وحده.'],
+    ], () => bi('Trois gestes : développer, repérer les semblables, réduire. À toi.', 'ثلاث خطوات: ننشر ثم نحدد المتشابهة ثم نختزل. دورك.')),
+    B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Trois questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'ثلاثة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
+      ['Développe [[5(x − 3)]]', 'انشر', ['[[5x − 3]]', '[[2x]]', '[[5x − 15]]'], 2, '[[5]] multiplie aussi [[3]].', '[[5]] تضرب في [[3]] أيضاً.', 'R'],
+      ['Réduis [[7x − 2 + x]]', 'اختزل', ['[[8x − 2]]', '[[6x]]', '[[7x − 1]]'], 0, '[[7x + x = 8x]], et [[−2]] reste seul.', 'العدد [[−2]] يبقى وحده.', 'G'],
+      ['Factorise [[4x + 12]]', 'عمّل', ['[[4(x + 12)]]', '[[4(x + 3)]]', '[[x(4 + 12)]]'], 1, '[[12 = 4 × 3]], le facteur commun est [[4]].', 'العامل المشترك هو [[4]].', 'R'],
+    ], bilan('cl', () => cl)),
+  };
+  return { home, data: { rat, add, mult, qop, mid, sym, drt, pw, cl } };
 };
