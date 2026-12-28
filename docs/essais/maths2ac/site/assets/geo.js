@@ -251,7 +251,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
 
   /* ---- labo milieux : M sur [AB], N sur [AC] ---- */
   const milieux = el => {
-    const box = head(el, 'Deux points qui glissent', 'نقطتان تنزلقان'), got = new Set();
+    const box = head(el, 'Deux points qui glissent', 'نقطتان تنزلقان'), got = new Set(); box.classList.add('ml');
     const ms = [['Mets M et N sur ½, puis fais bouger A de 3 crans : MN change-t-il ?', 'ضع M و N على ½ ثم حرّك A بثلاث درجات: هل يتغير MN؟'], ['Obtiens (MN) parallèle à (BC) avec MN plus long que la moitié de BC.', 'اجعل (MN) موازياً و MN أطول من نصف BC.'], ['Garde M au milieu et casse le parallélisme.', 'أبق M في المنتصف وأفسد التوازي.']];
     box.innerHTML = `${bi('BC = 8 cm. Règle M et N : ½ est le milieu, 3/10 veut dire aux trois dixièmes du côté en partant de A. Déforme le triangle avec A.', 'غيّر موضعي M و N انطلاقاً من A: ½ هو المنتصف. ثم غيّر شكل المثلث. طول BC هو 8 cm.')}<div id="fig"></div>${slider('m', 'M', 1, 9, 3)}${slider('n', 'N', 1, 9, 7)}${slider('x', 'A ↔', 1, 7, 3)}${slider('y', 'A ↕', 3, 6, 5)}<div class="eq" id="e" aria-live="polite"></div><ul class="missions">${ms.map((m, i) => `<li data-m="${i}">${tx(m[0])}<p class="ar">${tx(m[1])}</p></li>`).join('')}</ul>`;
     let from = null;
