@@ -678,5 +678,65 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       ['[[O]] est le milieu de [RS], OT = [[4]] cm et RS = [[8]] cm. Le triangle RST est :', '[[O]] منتصف [RS] و OT = [[4]] سنتيمترات و RS = [[8]] سنتيمترات. المثلث RST:', [['rectangle en R', 'قائم في R'], ['rectangle en S', 'قائم في S'], ['rectangle en T', 'قائم في T']], 2, 'OT = RS ÷ 2 : l’angle droit est en [[T]].', 'المتوسط المنطلق من [[T]] يساوي نصف [RS].', 'R'],
     ], bilan('cer', () => cer)),
   };
-  return { home, data: { rat, add, mult, qop, mid, sym, drt, pw, cl, cer } };
+  /* ---- théorème de Pythagore ---- */
+  const echelle = `<svg class="anim run" viewBox="0 0 360 190" role="img" aria-label="Une échelle contre un mur : la fenêtre est à 4 m du sol, le pied de l’échelle à 3 m du mur. Quelle longueur d’échelle ?" direction="ltr">
+    <rect class="sky" width="360" height="190" rx="10"/>
+    <path class="case" d="M40 160H320M140 160V14"/><rect class="empty" x="118" y="26" width="22" height="30"/>
+    <path class="case" d="M140 148h12v12"/><path class="case" d="M140 40L230 160"/>
+    <circle class="used" cx="140" cy="40" r="6"/><circle class="left" cx="230" cy="160" r="6"/>
+    <g class="h1"><path class="empty" d="M96 160V40M90 160h12M90 40h12"/><text x="66" y="105" class="c">4 m</text></g>
+    <g class="h1"><text x="185" y="182" class="c">3 m</text></g>
+    <text x="216" y="92" class="q c h2">? m</text></svg>`;
+  /* triangle rectangle en a : [a b] vertical, [a c] horizontal */
+  const rect = (a, b, c, lab = {}) => `<svg class="anim" viewBox="0 0 360 160" role="img" aria-label="Triangle ${a}${b}${c} rectangle en ${a}" direction="ltr">
+    <path class="case" d="M120 128V32L248 128Z"/><path class="case" d="M120 116h12v12"/>
+    <text x="108" y="28" class="c">${b}</text><text x="108" y="148" class="c">${a}</text><text x="262" y="148" class="c">${c}</text>
+    ${lab.v ? `<text x="100" y="86" class="c">${lab.v}</text>` : ''}${lab.h ? `<text x="184" y="148" class="c">${lab.h}</text>` : ''}${lab.d ? `<text x="${lab.d.length > 3 ? 236 : 200}" y="${lab.d.length > 3 ? 66 : 70}" class="c">${lab.d}</text>` : ''}</svg>`;
+  const py = {
+    scene: echelle, voix: 'voix/sellom.mp3?v=1',
+    story: ['Une fenêtre est à [[4]] m du sol. Le pied de l’échelle doit rester à [[3]] m du mur. Quelle longueur d’échelle faut-il pour arriver juste à la fenêtre ?',
+      'نافذة على علو [[4]] أمتار من الأرض، ورجل السلم يجب أن تبقى على بعد [[3]] أمتار من الحائط. كم يجب أن يكون طول السلم ليصل بالضبط إلى النافذة؟'],
+    goals: [['reconnaître l’hypoténuse et écrire l’égalité de Pythagore', 'التعرف على الوتر وكتابة متساوية فيتاغورس'], ['calculer l’hypoténuse', 'حساب طول الوتر'], ['calculer un côté de l’angle droit', 'حساب طول أحد ضلعي الزاوية القائمة']],
+    order: ['A', 0, 1, 2, 'R', 'G', 3, 4, 5, 'B'],
+    path: { A: 'rappel', 0: 1, 1: 2, 2: 3, R: 'retenir', G: 'ensemble', 3: 4, 4: 5, 5: 6, B: 'bilan' },
+    names: { A: rat.names.A, 0: ['L’échelle et la fenêtre', 'السلم والنافذة'], 1: ['Les carrés sur les côtés', 'المربعات على الأضلاع'], 2: ['La preuve qui glisse', 'البرهان بالانزلاق'], R: rat.names.R, G: rat.names.G,
+      3: ['Je cherche l’erreur', 'أبحث عن الخطأ'], 4: ['Le coin du maçon (approfondissement)', 'زاوية البنّاء (تعمّق)'], 5: ['Je m’entraîne', 'أتمرن'], B: rat.names.B },
+    phases: [['Je découvre', 'أكتشف', ['A', 0, 1, 2]], ['Je retiens', 'أحفظ', ['R', 'G']], ['Je deviens fort', 'أتقوى', [3, 4, 5, 'B']]],
+  };
+  py.views = {
+    A: quiz('A', 'Je me rappelle', 'أتذكر', ['Trois choses que tu connais déjà. Une erreur ici n’est pas grave : on te la rappelle.', 'ثلاثة أشياء تعرفها من قبل. الخطأ هنا عادي، وسنذكرك بها.'], [
+      ['Un carré a pour côté [[3]] cm. Son aire est :', 'مربع طول ضلعه [[3]] سنتيمترات. مساحته:', ['[[12]] cm²', '[[9]] cm²', '[[6]] cm²'], 1, 'L’aire d’un carré est côté × côté : [[3 × 3 = 9]].', 'مساحة المربع هي الضلع في نفسه.'],
+      ['Que vaut [[5²]] ?', 'كم يساوي [[5²]]؟', ['[[25]]', '[[10]]', '[[7]]'], 0, '[[5² = 5 × 5 = 25]].', 'المربع هو ضرب العدد في نفسه، لا في [[2]].'],
+      ['Quel nombre positif a pour carré [[49]] ?', 'ما هو العدد الموجب الذي مربعه [[49]]؟', ['[[24,5]]', '[[14]]', '[[7]]'], 2, '[[7 × 7 = 49]].', 'لا نقسم على [[2]] : نبحث عن العدد الذي إذا ضرب في نفسه أعطى [[49]].'],
+    ], (g, n) => `<p class="big">${g} / ${n}</p>${bi('Tu es prêt. Maintenant, une échelle et une fenêtre.', 'أنت جاهز. والآن سلم ونافذة.')}`),
+    R: fiche('R', {
+      cards: [
+        ['L’hypoténuse', 'الوتر', 'C’est le côté en face de l’angle droit, le plus long du triangle.', 'هو الضلع المقابل للزاوية القائمة، وهو أطول أضلاع المثلث.', '', rect('A', 'B', 'C', { d: 'hypoténuse' })],
+        ['Le théorème', 'المبرهنة', 'Si le triangle ABC est rectangle en [[A]], alors le carré de l’hypoténuse est égal à la somme des carrés des deux autres côtés.', 'إذا كان المثلث ABC قائم الزاوية في [[A]]، فإن مربع الوتر يساوي مجموع مربعي الضلعين الآخرين.', 'BC² = AB² + AC²'],
+        ['Chercher l’hypoténuse', 'حساب الوتر', 'On additionne les deux carrés. Exemple : AB = [[15]] et AC = [[20]].', 'نجمع المربعين. مثال: AB = [[15]] و AC = [[20]].', 'BC² = 225 + 400 = 625 ; BC = 25'],
+        ['Chercher un autre côté', 'حساب ضلع آخر', 'Du carré de l’hypoténuse, on retranche le carré du côté connu. Exemple : BC = [[30]] et AC = [[24]].', 'نطرح مربع الضلع المعروف من مربع الوتر. مثال: BC = [[30]] و AC = [[24]].', 'AB² = 900 − 576 = 324 ; AB = 18'],
+      ],
+      example: {
+        q: ['XYZ est rectangle en [[Y]], XY = [[5]] cm et YZ = [[12]] cm. Calculer XZ.', 'XYZ قائم الزاوية في [[Y]] و XY = [[5]] سنتيمترات و YZ = [[12]] سنتيمتراً. احسب XZ.'],
+        lines: [
+          ['XZ² = XY² + YZ²', 'L’hypoténuse est [XZ], en face de [[Y]].', 'الوتر هو [XZ] المقابل لـ [[Y]].'],
+          ['XZ² = 25 + 144 = 169', 'On calcule les carrés, puis leur somme.', 'نحسب المربعين ثم نجمعهما.'],
+          ['XZ = 13 cm', 'Car [[13 × 13 = 169]].', 'لأن [[13 × 13 = 169]].'],
+        ],
+      },
+      close: ['Retour à l’échelle : [[3² + 4² = 9 + 16 = 25 = 5²]]. Il faut une échelle de [[5]] m.', 'نعود إلى السلم: [[3² + 4² = 5²]]. نحتاج سلماً طوله [[5]] أمتار.'],
+    }),
+    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['ABC est rectangle en [[A]], AB = [[8]] cm et BC = [[17]] cm. On cherche AC.', 'ABC قائم الزاوية في [[A]] و AB = [[8]] سنتيمترات و BC = [[17]] سنتيمتراً. نبحث عن AC.'], [
+      ['Étape 1 : l’hypoténuse est :', 'الخطوة [[1]]: الوتر هو:', ['[AB]', '[AC]', '[BC]'], 2, '[BC] est en face de l’angle droit [[A]].', '[BC] يقابل الزاوية القائمة.'],
+      ['Étape 2 : l’égalité de Pythagore est :', 'الخطوة [[2]]: متساوية فيتاغورس هي:', ['BC² = AB² + AC²', 'AB² = BC² + AC²', 'AC² = AB² + BC²'], 0, 'Le carré de l’hypoténuse est seul d’un côté.', 'مربع الوتر وحده في طرف.'],
+      ['Étape 3 : AC² = ?', 'الخطوة [[3]]', ['[[289 + 64 = 353]]', '[[289 − 64 = 225]]', '[[17 − 8 = 9]]'], 1, 'De [[289 = 64 + AC²]] on tire [[AC² = 289 − 64]].', 'من [[289 = 64 + AC²]] نستنتج [[AC² = 289 − 64]].'],
+      ['Étape 4 : AC = ?', 'الخطوة [[4]]', ['[[112,5]] cm', '[[15]] cm', '[[225]] cm'], 1, '[[15 × 15 = 225]].', 'العدد الذي مربعه [[225]] هو [[15]].'],
+    ], () => bi('Quatre gestes : hypoténuse, égalité, calcul du carré, puis le nombre. À toi.', 'أربع خطوات: الوتر، ثم المتساوية، ثم المربع، ثم العدد. دورك.'), rect('A', 'B', 'C', { v: '8', d: '17', h: '?' })),
+    B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Trois questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'ثلاثة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
+      ['EFG est rectangle en [[F]]. L’égalité vraie est :', 'EFG قائم الزاوية في [[F]]. المتساوية الصحيحة:', ['EF² = EG² + FG²', 'EG² = EF² + FG²', 'FG² = EF² + EG²'], 1, 'L’hypoténuse est [EG], en face de [[F]].', 'الوتر هو [EG] المقابل لـ [[F]].', 'R'],
+      ['Les côtés de l’angle droit mesurent [[12]] cm et [[16]] cm. L’hypoténuse mesure :', 'ضلعا الزاوية القائمة [[12]] و [[16]] سنتيمتراً. طول الوتر:', ['[[20]] cm', '[[28]] cm', '[[400]] cm'], 0, '[[144 + 256 = 400]] et [[20 × 20 = 400]].', 'نجمع المربعين ثم نبحث عن العدد الذي مربعه [[400]].', 'R'],
+      ['L’hypoténuse mesure [[25]] cm et un côté de l’angle droit [[7]] cm. L’autre côté mesure :', 'طول الوتر [[25]] سنتيمتراً وأحد ضلعي الزاوية القائمة [[7]] سنتيمترات. طول الضلع الآخر:', ['[[18]] cm', '[[32]] cm', '[[24]] cm'], 2, '[[625 − 49 = 576]] et [[24 × 24 = 576]].', 'نطرح المربعين: [[625 − 49 = 576]].', 'G'],
+    ], bilan('py', () => py)),
+  };
+  return { home, data: { rat, add, mult, qop, mid, sym, drt, pw, cl, cer, py } };
 };
