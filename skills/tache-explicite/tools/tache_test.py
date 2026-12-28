@@ -64,8 +64,8 @@ def main():
             blk = f'#s-prep .q >> nth={i}'
             wrong = next((k for k, o in enumerate(q['options']) if o[1]), None)
             if wrong is not None:
-                pg.click(f'{blk} >> .opts button >> nth={wrong}'); check(M[q['options'][wrong][1]]['fr'][:25] in pg.inner_text(blk), f'prepare {i + 1}: misconception not shown')
-            right = next(k for k, o in enumerate(q['options']) if o[1] == ''); pg.click(f'{blk} >> .opts button >> nth={right}'); check('Juste' in pg.inner_text(blk), f'prepare {i + 1}: right answer refused')
+                pg.click(f'{blk} >> .opts button[data-i="{wrong}"]'); check(M[q['options'][wrong][1]]['fr'][:25] in pg.inner_text(blk), f'prepare {i + 1}: misconception not shown')
+            right = next(k for k, o in enumerate(q['options']) if o[1] == ''); pg.click(f'{blk} >> .opts button[data-i="{right}"]'); check('Juste' in pg.inner_text(blk), f'prepare {i + 1}: right answer refused')
         # 3 · example: steps hidden until revealed, predictions block the next step
         ex = pg.evaluate(f'{T}.TASK.example')
         for mi, m in enumerate(ex['methods']):
@@ -77,8 +77,8 @@ def main():
                     check(pg.is_disabled(f'{box} .next'), f'{m["name"]} step {k + 1}: next step not blocked by the prediction')
                     pr = f'{box} .pred[data-k="{k}"]'; opts = st['predict']['options']
                     w = next((j for j, o in enumerate(opts) if o[1]), None)
-                    if w is not None: pg.click(f'{pr} .opts button >> nth={w}'); check(M[opts[w][1]]['fr'][:25] in pg.inner_text(pr), f'{m["name"]} step {k + 1}: misconception not shown')
-                    pg.click(f'{pr} .opts button >> nth={next(j for j, o in enumerate(opts) if o[1] == "")}'); pg.click(f'{box} .next')
+                    if w is not None: pg.click(f'{pr} .opts button[data-i="{w}"]'); check(M[opts[w][1]]['fr'][:25] in pg.inner_text(pr), f'{m["name"]} step {k + 1}: misconception not shown')
+                    pg.click(f'{pr} .opts button[data-i="{next(j for j, o in enumerate(opts) if o[1] == "")}"]'); pg.click(f'{box} .next')
                 check(' '.join(st['lines'][0].split()) in ' '.join(pg.inner_text(box).split()), f'{m["name"]} step {k + 1} not revealed')
             shot('exemple-' + str(mi))
         # 4 · attention
@@ -87,7 +87,7 @@ def main():
         # 5 · ensemble
         for i, st in enumerate(pg.evaluate(f'{T}.TASK.ensemble.steps')):
             blk = f':nth-match(#s-ensemble .q, {i + 1})'
-            if st['type'] == 'mcq': pg.click(f'{blk} .opts button >> nth={next(j for j, o in enumerate(st["options"]) if o[1] == "")}')
+            if st['type'] == 'mcq': pg.click(f'{blk} .opts button[data-i="{next(j for j, o in enumerate(st["options"]) if o[1] == "")}"]')
             else:
                 for v, c in st.get('traps', []): pg.fill(f'{blk} input', str(v)); pg.click(f'{blk} .primary'); check(M[c]['fr'][:25] in pg.inner_text(blk), f'ensemble {i + 1}: trap {c} not diagnosed')
                 pg.fill(f'{blk} input', str(st['ans'])); pg.click(f'{blk} .primary')
@@ -133,7 +133,7 @@ def main():
                 good = n < right_count
                 if q['type'] == 'mcq':
                     opts = q['options']; j = next((j for j, o in enumerate(opts) if (o[1] == '') == good), 0)
-                    pg.click(f':nth-match(#s-verifie > .q, {sum(1 for x in chk[:i] if x["type"] == "mcq") + 1}) .opts button >> nth={j}')
+                    pg.click(f':nth-match(#s-verifie > .q, {sum(1 for x in chk[:i] if x["type"] == "mcq") + 1}) .opts button[data-i="{j}"]')
                 else:
                     g = quiz[i]; blk = f':nth-match(#s-verifie .ex, {sum(1 for x in chk[:i] if x["type"] != "mcq") + 1})'
                     A = g['ans']; put(pg, blk, A if good else ([A[0] + 1, A[1]] if isinstance(A, list) else A + 1), g.get('ansText') if (good and g.get('irr')) else None)

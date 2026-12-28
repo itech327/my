@@ -51,7 +51,7 @@ with sync_playwright() as p:
     for i, q in enumerate(chk):
         if q['type'] == 'mcq':
             j = next(j for j, o in enumerate(q['options']) if o[1] == '')
-            pg.click(f':nth-match(#s-verifie > .q, {sum(1 for x in chk[:i] if x["type"] == "mcq") + 1}) .opts button >> nth={j}')
+            pg.click(f':nth-match(#s-verifie > .q, {sum(1 for x in chk[:i] if x["type"] == "mcq") + 1}) .opts button[data-i="{j}"]')
         else:
             g = quiz[i]; blk = f':nth-match(#s-verifie .ex, {sum(1 for x in chk[:i] if x["type"] != "mcq") + 1})'
             A = g['ans']; vals = A if isinstance(A, list) else [A]
