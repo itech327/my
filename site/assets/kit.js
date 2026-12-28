@@ -1,7 +1,7 @@
 /* Stations communes aux leçons : estimation, détective, vrai ou faux, entraînement. */
 window.KIT = ({ $, $$, esc, both, toast, finish }) => {
   /* {2/3} → fraction empilée ; ^n → exposant */
-  const math = t => esc(t).replace(/\{(−?\w+)\/(−?\w+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>').replace(/\^(−?\d+)/g, '<sup>$1</sup>');
+  const math = t => esc(t).replace(/\{(−?\w+)\/(−?\w+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>').replace(/\^(\{[^}\/]*\}|−?\w+)/g, (m, e) => `<sup>${e.replace(/[{}]/g, '')}</sup>`);
   const mx = t => `<bdi class="math" dir="ltr">${math(t)}</bdi>`;
   /* texte avec [[expression]] */
   const tx = t => String(t).split(/\[\[(.*?)\]\]/).map((x, i) => i % 2 ? mx(x) : esc(x)).join('');
