@@ -156,12 +156,12 @@ with sync_playwright() as p:
         pg.reload(); pg.wait_for_timeout(500)   # état neuf : le test d'interactions a déjà cliqué les boutons
         es = lesson(cid, "Jeu d’évasion · " + mod)
         if cid == 't3-1':
-            es.locator('.esc-opts button').nth(1).click()
+            es.locator('.esc-opts button[data-k="1"]').click()
             check('+10 s' in es.locator('.info').inner_text(), 'évasion : une mauvaise réponse coûte 10 s')
             es.locator('button:has-text("Indice")').click()
             check('Indice' in es.locator('.info').inner_text(), 'évasion : l’indice s’affiche')
         for kind, v in sol:
-            if kind == 'o': es.locator('.esc-opts button').nth(v).click()
+            if kind == 'o': es.locator(f'.esc-opts button[data-k="{v}"]').click()
             else: es.locator('.esc-in').fill(str(v)); es.locator('.esc-opts button:has-text("Valider")').click()
         check('Porte ouverte' in es.locator('.info').inner_text(), 'évasion %s : la porte s’ouvre avec la solution' % mod)
     # jeux 2AC : code couleurs, tri (bien/service, capteurs), chrono-défis

@@ -27,7 +27,7 @@ function escGame(el, cfg) {
     if (P.ar) qbox.appendChild(h('div', { 'class': 'esc-ar', dir: 'rtl', lang: 'ar' }, P.ar));
     var row = h('div', { 'class': 'esc-opts' }); qbox.appendChild(row);
     if (P.o) {
-      P.o.forEach(function (t, i) { var b = h('button', { 'class': 'btn', type: 'button' }, t); b.addEventListener('click', function () { start(); if (i === P.a) good(P); else bad(P); }); row.appendChild(b); });
+      P.o.forEach(function (t, i) { var b = h('button', { 'class': 'btn', type: 'button' }, t); b.setAttribute('data-k', i); b.addEventListener('click', function () { start(); if (i === P.a) good(P); else bad(P); }); row.appendChild(b); }); mixKids(row);
     } else {
       var inp = h('input', { type: 'text', inputmode: 'numeric', 'aria-label': 'Ta réponse', 'class': 'esc-in', maxlength: 6 }); row.appendChild(inp);
       var ok = h('button', { 'class': 'btn', type: 'button' }, 'Valider'); row.appendChild(ok);

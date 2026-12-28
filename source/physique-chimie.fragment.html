@@ -264,6 +264,8 @@ svg .small{font-family:var(--f-body);font-size:12px;text-anchor:middle;dominant-
   <footer>Physique-Chimie en mouvement · collège, option française · chapitres classés selon le programme de physique-chimie du collège</footer>
 </div>
 <script>
+// ordre d'affichage aléatoire des choix (Vrai/Faux et Oui/Non restent en place) ; les indices ne changent pas
+window.mixKids=window.mixKids||function(ob){var k=[].slice.call(ob.children);if(k.every(function(b){return /^\s*(vrai|faux|oui|non)\b/i.test(b.textContent)}))return;for(var i=k.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=k[i];k[i]=k[j];k[j]=t}k.forEach(function(b){ob.appendChild(b)})};
 (function(){
 'use strict';
 var PC=window.PC={};
@@ -422,7 +424,7 @@ ui.quiz=function(el,Q){
           if(done===Q.length){score.textContent='Score : '+good+' / '+Q.length;rs.hidden=false;if(window.Lab&&Lab.seriesDone)Lab.seriesDone(box,{d:1,good:good,asked:Q.length})}
         });
         ob.appendChild(b);return b;
-      });
+      });mixKids(ob);
       box.appendChild(d);
     });
   }

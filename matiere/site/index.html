@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--gen:head-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/o2CJsPq5b1f5l9mUixals3tgov4eAqIVHrWzn1EsdI=' 'sha256-wOuAOsHCMkV9RO2nMfZxeOFC++WQGuvWTO4qCYAFOTA=' 'sha256-VeLdiA56Zvgkh+owoWYXiLaQMzUiKerNO7tzsY2QmOc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://ipwho.is https://ipapi.co https://api.ipify.org https://taalim-relay.abderrahim-habz.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-XguIrk6DL4gty+WuQEz44BtTvYGwRKsFbgT3Qmx59fM=' 'sha256-MK7zM8CfazRFKZ9Ixg2pbcxLXwlcuHKeWlFp+SqHvQI=' 'sha256-ap1RG1BeV9LTvkpwYq+G7/aBaYNa9MaazLjFe1m85X8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://ipwho.is https://ipapi.co https://api.ipify.org https://taalim-relay.abderrahim-habz.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Technologie, 2e et 3e années du collège : modélisation, fonctions techniques, circuits, énergies. Figures animées et résumés en arabe.">
 <link rel="canonical" href="https://technologie.taalim.men/">
@@ -434,6 +434,8 @@ h3.unit{scroll-margin-top:58px}
   <footer>Technologie en mouvement · collège, option française · Abdou Tech.</footer>
 </div>
 <script>
+// ordre d'affichage aléatoire des choix (Vrai/Faux et Oui/Non restent en place) ; les indices ne changent pas
+window.mixKids=window.mixKids||function(ob){var k=[].slice.call(ob.children);if(k.every(function(b){return /^\s*(vrai|faux|oui|non)\b/i.test(b.textContent)}))return;for(var i=k.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=k[i];k[i]=k[j];k[j]=t}k.forEach(function(b){ob.appendChild(b)})};
 (function(){
 'use strict';
 var PC=window.PC={};
@@ -592,7 +594,7 @@ ui.quiz=function(el,Q){
           if(done===Q.length){score.textContent='Score : '+good+' / '+Q.length;rs.hidden=false;if(window.Lab&&Lab.seriesDone)Lab.seriesDone(box,{d:1,good:good,asked:Q.length})}
         });
         ob.appendChild(b);return b;
-      });
+      });mixKids(ob);
       box.appendChild(d);
     });
   }
@@ -2332,15 +2334,17 @@ B.eff = [
     var opts = h('div', { 'class': 'rd-opts' }), fb = h('p', { 'class': 'rd-fb', 'aria-live': 'polite' });
     function reveal(i) {
       var bs = opts.querySelectorAll('button');
-      for (var k = 0; k < bs.length; k++) { bs[k].disabled = true; if (k === r.a) bs[k].classList.add('ok'); }
-      if (i !== r.a && bs[i]) bs[i].classList.add('ko');
+      for (var k = 0; k < bs.length; k++) { bs[k].disabled = true; var n = +bs[k].getAttribute('data-k'); if (n === r.a) bs[k].classList.add('ok'); else if (n === i) bs[k].classList.add('ko'); }
+      
       fb.innerHTML = (i === r.a ? '<b>Exact.</b> ' : '<b>Pas tout à fait.</b> ') + esc(r.e) + '<span class="lab-ar" dir="rtl" lang="ar" style="display:block;margin-top:4px">' + esc(r.ea) + '</span>';
     }
     r.o.forEach(function (t, i) {
       var b = h('button', { type: 'button' }, esc(t));
+      b.setAttribute('data-k', i);
       b.addEventListener('click', function () { store.set('lab_rid', { day: day, app: CFG.app, pick: i }); reveal(i); });
       opts.appendChild(b);
     });
+    if (window.mixKids) mixKids(opts);
     body.appendChild(opts); body.appendChild(fb);
     card.innerHTML = MASCOT; card.appendChild(body);
     head.parentNode.insertBefore(card, head.nextSibling);
@@ -5914,7 +5918,7 @@ function escGame(el, cfg) {
     if (P.ar) qbox.appendChild(h('div', { 'class': 'esc-ar', dir: 'rtl', lang: 'ar' }, P.ar));
     var row = h('div', { 'class': 'esc-opts' }); qbox.appendChild(row);
     if (P.o) {
-      P.o.forEach(function (t, i) { var b = h('button', { 'class': 'btn', type: 'button' }, t); b.addEventListener('click', function () { start(); if (i === P.a) good(P); else bad(P); }); row.appendChild(b); });
+      P.o.forEach(function (t, i) { var b = h('button', { 'class': 'btn', type: 'button' }, t); b.setAttribute('data-k', i); b.addEventListener('click', function () { start(); if (i === P.a) good(P); else bad(P); }); row.appendChild(b); }); mixKids(row);
     } else {
       var inp = h('input', { type: 'text', inputmode: 'numeric', 'aria-label': 'Ta réponse', 'class': 'esc-in', maxlength: 6 }); row.appendChild(inp);
       var ok = h('button', { 'class': 'btn', type: 'button' }, 'Valider'); row.appendChild(ok);
