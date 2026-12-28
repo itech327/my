@@ -32,6 +32,8 @@ with sync_playwright() as p:
             pg.click('.door[data-i="0"]'); pg.wait_for_timeout(1200)
             op = pg.evaluate("[...document.querySelectorAll('#dBody .reveal .illu.rev .scn-rev')].map(g=>getComputedStyle(g).opacity)")
             need(op and all(o == '1' for o in op), f'{tag} : état révélé absent après la fin {op}')
+            pre = pg.evaluate("[...document.querySelectorAll('#dBody .reveal .illu.rev .scn-pre')].map(g=>getComputedStyle(g).opacity)")
+            need(all(o == '0' for o in pre), f'{tag} : état « avant » encore visible dans la révélation {pre}')
             need('Ton pari' in pg.inner_text('.reveal'), f'{tag} : rappel du pari absent')
             if shots and not reduce: pg.screenshot(path=f'{shots}/reveal-{scheme}.png', full_page=True)
             need(not errs, f'{tag} : erreurs {errs}'); ctx.close()
