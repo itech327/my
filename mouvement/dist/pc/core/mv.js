@@ -213,6 +213,13 @@
     if (bh) bh.onclick = function () { miss = true; fb.className = 'fb'; fb.textContent = o.hint; };
     return d;
   }
+  // ordre d'affichage aléatoire des choix (Vrai/Faux et Oui/Non restent en place) ; les indices ne changent pas
+  function mixBox(box) {
+    var k = [].slice.call(box.children);
+    if (k.every(function (b) { return /^\s*(vrai|faux|oui|non)\b/i.test(b.textContent); })) return;
+    for (var i = k.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = k[i]; k[i] = k[j]; k[j] = t; }
+    k.forEach(function (b) { box.appendChild(b); });
+  }
   // choix multiple : {q, o:[...], a, e, ko}
   function optQ(parent, o, done) {
     var d = H('div', '', '<div class="q">' + o.q + '</div><div class="opts"></div><div class="fb" aria-live="polite"></div>', parent);
@@ -224,6 +231,7 @@
         else { miss = true; b.classList.add('ko'); b.disabled = true; feedback(fb, false, o.ko || 'Relis la question et essaie encore.'); }
       };
     });
+    mixBox(box);
     return d;
   }
   // toucher une zone d'une figure : {q, targets:{nom:element}, good, ok, ko}
@@ -412,6 +420,7 @@
         var nb = H('button', 'btn pri', 'Je me prépare ▶', c); nb.style.marginTop = '12px'; nb.onclick = onNext;
       };
     });
+    mixBox(box);
     return c;
   }
 

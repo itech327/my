@@ -336,6 +336,13 @@ def fail(msg):
     print('FAIL', msg)
 
 
+async def opt(root, val, nth):
+    """Le choix dont le texte est exactement val (les choix sont mélangés), sinon le choix qui le contient."""
+    exact = root.locator('.opt').filter(has_text=re.compile(r'^\s*' + re.escape(val) + r'\s*$'))
+    loc = exact if await exact.count() else root.locator('.opt', has_text=val)
+    return loc.last if nth else loc.first
+
+
 async def nexts(pg, n):
     for _ in range(n):
         await pg.click('section.on [data-next]')
@@ -406,7 +413,7 @@ async def lesson(pg, base, key, plan):
         if kind == 'tap':
             await sec.locator(f'[aria-label="{val}"]').dispatch_event('click')
         elif kind == 'opt':
-            await sec.locator('.opt', has_text=val).last.click()
+            await (await opt(sec, val, -1)).click()
         else:
             box = sec.locator('input.num:not([disabled])').first
             await box.fill(val)
@@ -431,7 +438,7 @@ async def lesson(pg, base, key, plan):
             await box.fill(val)
             await box.press('Enter')
         else:
-            await it.locator('.opt', has_text=val).first.click()
+            await (await opt(it, val, 0)).click()
     if await sec.locator('.fb.ok').count() != len(plan['seul']):
         fail(f'{key}: « Je fais seul » incomplet')
     await sec.get_by_text('Bilan ▶').click()

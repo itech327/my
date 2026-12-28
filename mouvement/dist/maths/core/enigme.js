@@ -13,11 +13,17 @@
   var opts = H('div', 'opts', '', card), fb = H('p', 'small', '', card);
   fb.setAttribute('aria-live', 'polite');
   function reveal(k) {
-    [].forEach.call(opts.children, function (b, j) { b.disabled = true; if (j === r.a) b.classList.add('ok'); else if (j === k) b.classList.add('ko'); });
+    [].forEach.call(opts.children, function (b, j) { b.disabled = true; var n = +b.getAttribute('data-k'); if (n === r.a) b.classList.add('ok'); else if (n === k) b.classList.add('ko'); });
     fb.innerHTML = '<b>' + (k === r.a ? 'Exact.' : 'Pas tout à fait.') + '</b> ' + esc(r.e) + (r.ea ? '<span class="ar" style="display:block">' + esc(r.ea) + '</span>' : '');
   }
-  r.o.forEach(function (t, k) {
-    var b = H('button', 'btn', esc(t), opts);
+  // ordre d'affichage aléatoire (Vrai/Faux et Oui/Non restent en place)
+  var order = r.o.map(function (_, i) { return i; });
+  if (!r.o.every(function (t) { return /^\s*(vrai|faux|oui|non)\b/i.test(t); })) {
+    for (var n = order.length - 1; n > 0; n--) { var m = Math.floor(Math.random() * (n + 1)), x = order[n]; order[n] = order[m]; order[m] = x; }
+  }
+  order.forEach(function (k) {
+    var t = r.o[k], b = H('button', 'btn', esc(t), opts);
+    b.setAttribute('data-k', k);
     b.onclick = function () { store.set('mv_enigme', JSON.stringify({ day: day, pick: k })); reveal(k); };
   });
   if (saved.day === day && typeof saved.pick === 'number' && saved.pick < r.o.length) reveal(saved.pick);
