@@ -743,7 +743,7 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
     <rect class="sky" width="360" height="200" rx="10"/>
     <path class="case" d="M30 172H320M240 172V14"/><rect class="empty" x="240" y="22" width="34" height="30"/>
     <path class="case" d="M175 172L240 59.4"/><path class="case" d="M240 160h-12v12"/><path class="case" d="M199 172A24 24 0 0 0 187 151.2"/>
-    <circle class="used" cx="257" cy="37" r="9"/><circle class="left" cx="175" cy="172" r="6"/>
+    <path d="M248 50q-7 -11 0 -24q3.5 8 7 4q7 13 -3 20z" fill="var(--bad)"><animate attributeName="opacity" dur="0.5s" repeatCount="indefinite" values="1;.5;1"/></path><path d="M261 50q-8 -11 0 -24q4 8 8 4q8 13 -3 20z" fill="var(--bad)"><animate attributeName="opacity" dur="0.7s" repeatCount="indefinite" values="1;.5;1"/></path><circle class="left" cx="175" cy="172" r="6"/>
     <text x="180" y="100" class="c">10 m</text><text x="212" y="160" class="c">60°</text>
     <text x="208" y="192" class="q c">? m</text></svg>`;
   const cos = {
