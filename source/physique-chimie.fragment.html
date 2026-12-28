@@ -267,6 +267,7 @@ svg .small{font-family:var(--f-body);font-size:12px;text-anchor:middle;dominant-
   <footer>Physique-Chimie en mouvement · collège, option française · chapitres classés selon le programme de physique-chimie du collège</footer>
 </div>
 <script>
+window.mixKids=function(ob){var k=[].slice.call(ob.children);if(k.every(function(b){return /^\s*(vrai|faux|oui|non)\b/i.test(b.textContent)}))return;for(var i=k.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=k[i];k[i]=k[j];k[j]=t}k.forEach(function(b){ob.appendChild(b)})};
 (function(){
 'use strict';
 var PC=window.PC={};
@@ -425,7 +426,7 @@ ui.quiz=function(el,Q){
           if(done===Q.length){score.textContent='Score : '+good+' / '+Q.length;rs.hidden=false;if(window.Lab&&Lab.seriesDone)Lab.seriesDone(box,{d:1,good:good,asked:Q.length})}
         });
         ob.appendChild(b);return b;
-      });
+      });mixKids(ob);
       box.appendChild(d);
     });
   }
@@ -5616,7 +5617,7 @@ function card(it,o){
         finish(false,'<b>Pas tout à fait.</b> '+it.e);
       });
       ob.appendChild(b);return b;
-    });
+    });mixKids(ob);
     d.appendChild(ob);
   }
   if(guided){hb=h('button',{type:'button','class':'btn ghost'},'Indice');hb.addEventListener('click',showHint);tools.appendChild(hb);d.appendChild(tools)}
