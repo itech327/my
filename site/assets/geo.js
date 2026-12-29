@@ -115,6 +115,12 @@ const GEOG = (Z => {
     r => { const k = 3 * int(r, 1, 4);
       return ex('La durée', 'À 90 km/h de moyenne, combien de minutes pour ' + 15 * k + ' km ?', 'كم دقيقة؟', `v = 90 km/h ; d = ${15 * k} km`, 10 * k,
         [[k / 6, 'C’est en heures : convertis en minutes.', 'هذا بالساعة.'], [15 * k, 'Ce serait vrai à 60 km par heure.', 'هذا عند 60 كم في الساعة.']], ['t = d ÷ v, puis × 60.', 't = d ÷ v ثم نضرب في 60.']); },
+    r => { const u = int(r, 3, 9), a = int(r, 2, 6), b = a + int(r, 1, 6);
+      return ex('La quatrième proportionnelle', a + ' tickets identiques coûtent ' + a * u + ' DH. Combien coûtent ' + b + ' tickets, en DH ?', 'ما ثمن التذاكر بالدرهم؟', `${a} tickets : ${a * u} DH`, b * u,
+        [[a * u + (b - a), 'On n’ajoute pas le nombre de tickets au prix.', 'لا نضيف عدد التذاكر إلى الثمن.'], [a * u * b, 'Il faut d’abord le prix d’un seul ticket.', 'نحسب أولا ثمن تذكرة واحدة.']], ['Prix d’un ticket, puis multiplie.', 'ثمن تذكرة واحدة ثم نضرب.']); },
+    r => { const p = 5 * int(r, 1, 8), v = 20 * int(r, 6, 11);
+      return ex('Le pourcentage', 'Un article à ' + v + ' DH est soldé à ' + p + ' %. Quel est le montant de la remise, en DH ?', 'ما قيمة التخفيض بالدرهم؟', `${p} % de ${v} DH`, v * p / 100,
+        [[v - v * p / 100, 'C’est le prix après la remise, pas la remise.', 'هذا الثمن بعد التخفيض.'], [p, 'Pour cent ne veut pas dire ' + p + ' DH.', 'النسبة المئوية ليست عدد الدراهم.']], ['Multiplie le prix par le pourcentage, puis divise par 100.', 'نضرب الثمن في النسبة ثم نقسم على 100.']); },
   ];
 
   const ord = [
@@ -594,9 +600,9 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
         ['L’image d’un segment est un segment de même longueur.', true, 'Les longueurs sont conservées.', 'المسافات محفوظة.'],
       ]),
     ]),
-    prop: lesson('prop', ['Proportionnalité : échelles et vitesse', 'التناسبية: السلم والسرعة', 'Une course, un piège, et la vraie moyenne.', 'سباق وفخ والمتوسطة الحقيقية.'],
+    prop: lesson('prop', ['Proportionnalité', 'التناسبية', 'Une course, un piège, et la vraie moyenne.', 'سباق وفخ والمتوسطة الحقيقية.'],
       ['La route en points', 'الطريق بالنقط', 'Distance, durée, vitesse'], G.prop, [
-      K.estimate(0, { hook: HOOK.prop, t: 'La course', ta: 'السباق', q: 'Aller : 60 km à 60 km/h. Retour : les mêmes 60 km à 30 km/h. À quelle vitesse roule-t-on le plus longtemps ?', qa: 'الذهاب 60 كيلومترا بسرعة 60، والإياب نفس المسافة بسرعة 30. بأي سرعة نسير مدة أطول؟',
+      K.estimate(0, { t: 'La course', ta: 'السباق', q: 'Aller : 60 km à 60 km/h. Retour : les mêmes 60 km à 30 km/h. À quelle vitesse roule-t-on le plus longtemps ?', qa: 'الذهاب 60 كيلومترا بسرعة 60، والإياب نفس المسافة بسرعة 30. بأي سرعة نسير مدة أطول؟',
         opts: [['À 60 km/h', 'بسرعة 60', 'À 60 km/h, les 60 km ne prennent qu’une heure.', 'الذهاب ساعة واحدة فقط.'], ['À 30 km/h', 'بسرعة 30', 'Le retour dure 2 h contre 1 h à l’aller : la moyenne est tirée vers 30. 120 km ÷ 3 h = 40 km/h.', 'الإياب ساعتان والذهاب ساعة، إذن المتوسطة 40.'], ['Autant à l’une qu’à l’autre', 'المدة نفسها', 'Les distances sont égales, pas les durées.', 'المسافتان متساويتان لا المدتان.']], good: 1 }),
       route,
       K.detective(2, [
