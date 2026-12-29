@@ -1,0 +1,578 @@
+From 9a470e180238c4895f2af8870d242d1b1bf4f262 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 29 Dec 2026 07:59:23 +0000
+Subject: [PATCH] =?UTF-8?q?svt2ac:=20aide=20aux=20=C3=A9l=C3=A8ves=20en=20?=
+ =?UTF-8?q?difficult=C3=A9=20(guide=20des=20missions,=20d=C3=A9but,=20arab?=
+ =?UTF-8?q?e=20des=20d=C3=A9finitions,=20figures=20lisibles)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0124oQupsN6i1MgH3H3WSRkC
+---
+ site/assets/app.css  |  19 ++++++++
+ site/assets/app.js   |  79 ++++++++++++++++++++++++------
+ site/index.html      |  17 +++----
+ site/lessons/art.js  |  10 ++--
+ site/lessons/art2.js |   2 +-
+ site/lessons/easy.js | 111 +++++++++++++++++++++++++++++++++++++++++++
+ site/lessons/s4.js   |   4 +-
+ site/sims/anim.js    |   4 +-
+ site/sims/anim2.js   |  16 +++++--
+ site/sims/sims.js    |  10 ++--
+ 10 files changed, 230 insertions(+), 42 deletions(-)
+ create mode 100644 site/lessons/easy.js
+
+diff --git a/site/assets/app.css b/site/assets/app.css
+index 2a411d18..9d3311b6 100644
+--- a/site/assets/app.css
++++ b/site/assets/app.css
+@@ -275,3 +275,22 @@ footer{color:var(--soft);font-size:13px;padding:30px 0 40px}
+ 
+ .shell .st{fill:none;stroke:var(--soft);stroke-width:1.2}.shell .st.on{fill:var(--env);stroke:var(--env-t)}
+ .btn.primary .ar,.seg button.on .ar{color:inherit}
++/* aide élève (29 déc.) */
++.need{flex-basis:100%;margin:0;color:var(--ink);font-weight:600;font-size:15px}
++.need .ar,.start small{display:block}
++.nowm{margin:10px 0;padding:10px 14px;border-radius:var(--radius-m);background:var(--surface2);border-inline-start:4px solid var(--env-t)}
++.nowm:empty{display:none}.nowm p{margin:4px 0;white-space:pre-line}.nowm small{display:block;color:var(--soft);font-size:13px}.nowm .btn{margin-top:8px}
++.start{display:block;text-align:center;margin:14px 0;padding:12px 16px;height:auto}
++.start small{font-weight:500;font-size:13px;margin-top:2px}
++.more{margin:8px 0}.more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--soft);font-weight:600}
++.path a .ar.d{display:block;text-align:start}
++#arbtn,#theme{flex:none;min-width:44px}
++.fc .ar.def{display:block;text-align:center}
++.flash{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
++.flash .fc{min-height:176px}
++.btn .ar,.start .ar,.why b .ar,.nowm b .ar{color:inherit;display:inline;font-size:.95em;margin:0}
++.start small .ar{display:inline}
++.nowm small .ar{display:block}
++.why.early{margin-top:8px}
++.why.early .ar{display:block}
++.memo .scn-m text{font-size:16px}
+diff --git a/site/assets/app.js b/site/assets/app.js
+index 4523b932..5aabf5fc 100644
+--- a/site/assets/app.js
++++ b/site/assets/app.js
+@@ -147,6 +147,11 @@ function tile(l, tag = 'a') {
+ 
+ /* ---------- views ---------- */
+ const view = () => $('#view');
++function nextStep(only) {
++  for (const l of only ? [only] : PC.lessons.filter(x => !x.soon)) { const k = SESS.findIndex((_, j) => !sessDone(l.id, j)); if (k >= 0) return { l, k }; }
++  return null;
++}
++const startBtn = (n, withName) => n ? `<a class="btn primary start" href="#/l/${n.l.id}/${n.k + 1}">${doneSessions() ? 'Continuer <span class="ar">تابع</span>' : 'Commencer ici <span class="ar">ابدأ من هنا</span>'}${withName ? `<small>${esc(n.l.n + '. ' + n.l.title.fr)} · ${esc(SESS[n.k].fr)}</small>` : ''}</a>` : '';
+ function home() {
+   const pct = Math.round(doneSessions() / Math.max(1, totalSessions()) * 100);
+   const sem = s => PC.lessons.filter(l => l.sem === s);
+@@ -156,6 +161,7 @@ function home() {
+     <p class="ar">علوم الحياة والأرض، السنة الثانية إعدادي (مسار دولي)</p>
+     <p>Chaque leçon est une enquête. Cinq séances courtes remplissent sa carotte, couche après couche : une énigme, un labo, le lexique, un quiz, un mémo.</p>
+     <p class="ar">كل درس تحقيق من خمس حصص قصيرة تملأ عيّنته طبقة بعد طبقة: لغز، مختبر، معجم، اختبار، خلاصة.</p>
++    ${startBtn(nextStep(), true)}
+     <div class="stats">
+       <div class="stat"><b>${pct} %</b><span>du programme</span></div>
+       <div class="stat"><b>${S.todayDate === today() ? S.todayCount : 0}</b><span>séances aujourd’hui</span></div>
+@@ -187,9 +193,10 @@ function lessonPage(l) {
+   <section class="wrap">
+     <a class="back" href="#/">← Toutes les leçons</a>
+     <div class="lhead">${tile(l, 'div')}<div><h1>${esc(l.title.fr)}</h1><p class="ar">${iso(l.title.ar)}</p></div></div>
++    ${startBtn(nextStep(l))}
+     <ol class="path">${SESS.map((s, k) => `<li><a href="#/l/${l.id}/${k + 1}" class="${sessDone(l.id, k) ? 'done' : ''}">
+       <span class="k">${sessDone(l.id, k) ? '✓' : k + 1}</span>
+-      <span><span class="t">${s.fr}</span> <span class="ar" style="display:inline">${s.ar}</span><br><span class="d">${s.d.fr}</span></span>
++      <span><span class="t">${s.fr}</span> <span class="ar" style="display:inline">${s.ar}</span><br><span class="d">${s.d.fr}</span><span class="ar d">${s.d.ar}</span></span>
+       <span class="min">${s.min} min</span></a></li>`).join('')}</ol>
+   </section>`;
+ }
+@@ -206,13 +213,24 @@ function sessionPage(l, k) {
+   const finish = () => { completeSession(l.id, k); nav(true); };
+   const nav = ok => {
+     const next = k < 4 ? `#/l/${l.id}/${k + 2}` : `#/l/${l.id}`;
+-    $('#nav').innerHTML = `<a class="btn primary${ok || sessDone(l.id, k) ? '' : ' disabled'}" href="${next}" ${ok || sessDone(l.id, k) ? '' : 'aria-disabled="true" tabindex="-1" style="opacity:.4;pointer-events:none"'}>${k < 4 ? 'Séance suivante' : 'Terminer la leçon'}</a>`;
++    $('#nav').innerHTML = `<a class="btn primary${ok || sessDone(l.id, k) ? '' : ' disabled'}" href="${next}" ${ok || sessDone(l.id, k) ? '' : 'aria-disabled="true" tabindex="-1" style="opacity:.4;pointer-events:none"'}>${k < 4 ? 'Séance suivante <span class="ar">الحصة التالية</span>' : 'Terminer la leçon <span class="ar">أنهيت الدرس</span>'}</a>${ok || sessDone(l.id, k) ? '' : '<p class="need" id="need" aria-live="polite"></p>'}`;
++    if (!(ok || sessDone(l.id, k))) need(...NEED[k]);
++    else if (k === 4) { const nx = PC.lessons.find(x => x.n === l.n + 1 && !x.soon); if (nx) $('#nav').insertAdjacentHTML('beforeend', `<a class="btn" href="#/l/${nx.id}">Leçon suivante <span class="ar">الدرس التالي</span></a>`); }
+   };
+   nav(false);
+   ({ hook, lab, lex, quiz, memo })[s.key](l, $('#body'), finish);
+   window.scrollTo(0, 0);
+ }
+ 
++const NEED = [
++  ['Choisis une réponse pour continuer.', 'اختر جواباً لكي تمر.'],
++  ['Fais toutes les missions pour continuer.', 'أنجز كل المهام لكي تمر.'],
++  ['Touche toutes les cartes pour continuer.', 'المس كل البطاقات لكي تمر.'],
++  ['Réponds à toutes les questions pour continuer.', 'أجب عن كل الأسئلة لكي تمر.'],
++  ['Lis, puis touche « C’est retenu ».', 'اقرأ ثم اضغط «حفظته».'],
++];
++function need(frT, arT) { const n = $('#need'); if (n) n.innerHTML = `${esc(frT)}<span class="ar">${iso(arT)}</span>`; }
++
+ /* 1 · hook */
+ function hook(l, el, finish) {
+   const h = l.hook;
+@@ -238,7 +256,7 @@ function hook(l, el, finish) {
+     if (!o.ok) b.classList.add('wrong');
+     const sv = el.querySelector('#scene .scn'); if (sv) sv.classList.add('rev');
+     if (h.rev && $('#scap')) $('#scap').innerHTML = both(h.rev);
+-    $('#hr').innerHTML = `<div class="why ${o.ok ? 'ok' : 'no'}"><b>${o.ok ? 'Bonne intuition.' : 'Pas tout à fait.'}</b>${both(h.reveal)}</div><p class="kicker">La suite au labo.</p>`;
++    $('#hr').innerHTML = `<div class="why ${o.ok ? 'ok' : 'no'}"><b>${o.ok ? 'Bonne intuition. <span class="ar">تقدير جيد</span>' : 'Pas tout à fait. <span class="ar">ليس تماماً</span>'}</b>${both(h.reveal)}</div><p class="kicker">La suite au labo. <span class="ar">التتمة في المختبر: اضغط الزر أسفله.</span></p>`;
+     finish();
+   });
+ }
+@@ -250,7 +268,7 @@ function lab(l, el, finish) {
+     ${labs.length > 1 ? `<div class="tabs" role="tablist">${labs.map((x, i) => `<button role="tab" type="button" data-t="${i}" aria-selected="${i === 0}">${esc(x.tab.fr)}</button>`).join('')}</div>` : ''}
+     <div id="labs">${labs.map((x, i) => `<div class="lab" data-lab="${i}"${i ? ' hidden' : ''}></div>`).join('')}</div>
+     ${l.cards ? `<h3 class="kicker" style="margin-top:22px">L’essentiel du cours <span class="ar" style="display:inline">· أساسيات الدرس</span></h3><div class="cards">${l.cards.map(c => `<details class="cc"><summary>${esc(c.t.fr)}</summary><div class="body">${c.t.ar ? `<p class="ar"><b>${ar(c.t)}</b></p>` : ''}${both(c.b)}</div></details>`).join('')}</div>` : ''}`;
+-  const need = new Set(), got = new Set(S.flags['lab:' + l.id] || []);
++  const parts = [], need = new Set(), got = new Set(S.flags['lab:' + l.id] || []);
+   labs.forEach((x, i) => {
+     const root = el.querySelector(`[data-lab="${i}"]`);
+     let exp;
+@@ -264,13 +282,16 @@ function lab(l, el, finish) {
+     const req = (x.spec ? exp.required : x.required).map(r => i + ':' + r);
+     req.forEach(r => need.add(r));
+     root.innerHTML = `${exp.intro ? `<p>${exp.intro}</p>` : ''}${exp.introAr ? `<p class="ar">${iso(exp.introAr)}</p>` : ''}
++      <div class="nowm" aria-live="polite"></div>
+       <div class="exp">${exp.html}</div>
+       <h3 style="margin-top:14px">Missions <span class="ar" style="display:inline">· المهام</span></h3>
+       <ul class="missions">${missions.map(m => `<li data-m="${esc(m.id)}" class="${got.has(m.id) ? 'ok' : ''}">${esc(m.text)}${m.ar ? `<span class="ar">${iso(m.ar)}</span>` : ''}</li>`).join('')}</ul>`;
++    parts[i] = { root, missions: missions.filter(m => req.includes(m.id)) };
+     const done = id => {
+       const key = i + ':' + id; if (got.has(key)) return;
+       got.add(key); PC.flag('lab:' + l.id, [...got]);
+       const li = root.querySelector(`[data-m="${CSS.escape(key)}"]`); if (li) li.classList.add('ok');
++      now();
+       if ([...need].every(r => got.has(r))) { if (l.labFlag) PC.flag(l.labFlag); finish(); }
+     };
+     try { exp.mount(root.querySelector('.exp'), { done, nf, iso, reduce: reduce() }); }
+@@ -281,6 +302,34 @@ function lab(l, el, finish) {
+     el.querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+     el.querySelectorAll('[data-lab]').forEach(x => x.hidden = x.dataset.lab !== b.dataset.t);
+   });
++  /* le carnet de mesures est facultatif : replié pour ne pas encombrer */
++  el.querySelectorAll('#w-note').forEach(b => {
++    const row = b.parentElement, log = row.nextElementSibling, d = document.createElement('details');
++    d.className = 'more'; d.innerHTML = '<summary>Mon carnet (facultatif) <span class="ar">دفتري (اختياري)</span></summary>';
++    row.before(d); d.append(row); if (log) d.append(log);
++  });
++  now();
++  /* dit à l'élève quoi faire maintenant : la première mission pas encore réussie */
++  function now() {
++    parts.forEach((p, i) => {
++      if (!p) return;
++      const box = p.root.querySelector('.nowm'), left = p.missions.filter(m => !got.has(m.id));
++      const tab = el.querySelector(`[data-t="${i}"]`);
++      if (tab) tab.textContent = (left.length ? '' : '✓ ') + labs[i].tab.fr;
++      if (left.length) {
++        const m = left[0];
++        box.innerHTML = `<b>Mission ${p.missions.length - left.length + 1} sur ${p.missions.length} <span class="ar">المهمة</span></b><p>${esc(m.text)}</p>${m.ar ? `<p class="ar">${iso(m.ar)}</p>` : ''}<small>Rien à écrire : manipule, la case se coche seule. <span class="ar">لا تكتب شيئاً: حرّك وجرّب، وتظهر العلامة وحدها.</span></small>`;
++        return;
++      }
++      const o = parts.findIndex(q => q && q.missions.some(m => !got.has(m.id)));
++      box.innerHTML = o < 0 ? '<b>✓ Bravo, labo terminé. <span class="ar">أحسنت، أنهيت المختبر.</span></b><p class="ar">اضغط «الحصة التالية» في الأسفل.</p>'
++        : `<b>✓ Ici, c’est fini. <span class="ar">انتهيت من هذه التجربة.</span></b><button class="btn primary" type="button">Expérience suivante <span class="ar">التجربة الموالية</span></button>`;
++      const go = box.querySelector('button');
++      if (go) go.onclick = () => { el.querySelector(`[data-t="${o}"]`).click(); el.querySelector('.tabs').scrollIntoView(); };
++    });
++    const n = [...need].filter(r => !got.has(r)).length;
++    if (n) { const nd = $('#need'); if (nd) nd.innerHTML = `Encore ${n} mission${n > 1 ? 's' : ''}.<span class="ar">بقي ${iso(String(n))} من المهام.</span>`; }
++  }
+ }
+ 
+ /* 3 · lexicon flashcards */
+@@ -290,27 +339,29 @@ function lex(l, el, finish) {
+     <p>Touche chaque carte pour voir le mot en arabe et sa définition.</p><p class="ar">المس كل بطاقة لترى الكلمة بالعربية وتعريفها.</p>
+     <div class="flash">${l.lexique.map((w, i) => `<button class="fc" type="button" data-i="${i}" aria-label="${esc(w.fr)}"><span class="in">
+       <span class="face front"><span class="term">${esc(w.fr)}</span></span>
+-      <span class="face back"><span class="arterm">${iso(w.ar)}</span><span class="def">${esc(w.def.fr)}</span></span></span></button>`).join('')}</div>
++      <span class="face back"><span class="arterm">${iso(w.ar)}</span><span class="def">${esc(w.def.fr)}</span>${w.def.ar ? `<span class="ar def">${iso(w.def.ar)}</span>` : ''}</span></span></button>`).join('')}</div>
+     <p class="qcount" id="lc">0 sur ${l.lexique.length}</p>`;
+   el.querySelectorAll('.fc').forEach(b => b.onclick = () => {
+     b.classList.toggle('flip'); b.classList.add('seen'); seen.add(b.dataset.i);
+     $('#lc').textContent = `${seen.size} sur ${l.lexique.length}`;
++    need(`Cartes à toucher : ${l.lexique.length - seen.size}.`, `البطاقات المتبقية: ${l.lexique.length - seen.size}.`);
+     if (seen.size === l.lexique.length) finish();
+   });
+ }
+ 
+ /* 4 · quiz: one question at a time, the explanation follows every answer */
+ function quiz(l, el, finish) {
+-  const Q = l.quiz; let i = 0, score = 0;
++  const Q = l.quiz; let i = 0, score = 0, missed = [];
+   const show = () => {
+     if (i >= Q.length) {
+       const q = S.quiz[l.id] = S.quiz[l.id] || { best: 0, n: Q.length };
+       const first = !q.played; q.played = true; q.best = Math.max(q.best, score); q.n = Q.length; save();
+       el.innerHTML = `<h2>Résultat</h2><p class="score">${score}/${Q.length}</p>
+-        <p>${score === Q.length ? 'Sans faute.' : 'Relis les explications des questions manquées, puis rejoue.'}</p>
+-        <p class="ar">${score === Q.length ? 'بلا خطأ.' : 'أعد قراءة شرح الأسئلة التي أخطأت فيها، ثم أعد المحاولة.'}</p>
+-        <div class="actions"><button class="btn" type="button" id="again">Rejouer</button></div>`;
+-      $('#again').onclick = () => { i = 0; score = 0; show(); };
++        <p>${score === Q.length ? 'Sans faute.' : 'Lis les bonnes réponses ci-dessous, puis rejoue.'}</p>
++        <p class="ar">${score === Q.length ? 'بلا خطأ.' : 'اقرأ الأجوبة الصحيحة أسفله، ثم أعد المحاولة.'}</p>
++        ${missed.map(m => `<div class="why no">${both(m.q)}<b>La bonne réponse <span class="ar">الجواب الصحيح</span></b>${both(m.options[m.ok])}${m.why ? both(m.why) : ''}</div>`).join('')}
++        <div class="actions"><button class="btn" type="button" id="again">Rejouer <span class="ar">أعد المحاولة</span></button></div>`;
++      $('#again').onclick = () => { i = 0; score = 0; missed = []; show(); };
+       if (first && score) gain(score * 5, 'Quiz');
+       finish(); checkBadges(); return;
+     }
+@@ -320,12 +371,12 @@ function quiz(l, el, finish) {
+       <div class="opts">${mixIdx(q.options).map(j => { const o = q.options[j]; return `<button class="opt" type="button" data-j="${j}">${fr(o)}${o.ar ? `<span class="ar">${ar(o)}</span>` : ''}</button>`; }).join('')}</div>
+       <div id="qr"></div>`;
+     el.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+-      const j = +b.dataset.j, ok = j === q.ok; if (ok) score++;
++      const j = +b.dataset.j, ok = j === q.ok; if (ok) score++; else missed.push(q);
+       el.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (+x.dataset.j === q.ok) x.classList.add('right'); });
+       if (!ok) b.classList.add('wrong');
+       const why = (q.whyWrong && !ok && q.whyWrong[j]) || q.why;
+-      $('#qr').innerHTML = `<div class="why ${ok ? 'ok' : 'no'}"><b>${ok ? 'Juste.' : 'Non.'}</b>${both(why)}</div>
+-        <div class="actions"><button class="btn primary" type="button" id="qn">${i + 1 < Q.length ? 'Question suivante' : 'Voir mon score'}</button></div>`;
++      $('#qr').innerHTML = `<div class="why ${ok ? 'ok' : 'no'}"><b>${ok ? 'Juste. <span class="ar">صحيح</span>' : 'Non. <span class="ar">خطأ</span>'}</b>${both(why)}</div>
++        <div class="actions"><button class="btn primary" type="button" id="qn">${i + 1 < Q.length ? 'Question suivante <span class="ar">السؤال التالي</span>' : 'Voir mon score <span class="ar">نقطتي</span>'}</button></div>`;
+       $('#qn').onclick = () => { i++; show(); };
+       $('#qn').focus();
+     });
+@@ -339,7 +390,7 @@ function memo(l, el, finish) {
+   el.innerHTML = `<h2>Mémo <span class="ar" style="display:inline;font-size:20px">· الخلاصة</span></h2>
+     <div class="memo">${m.formula ? `<div class="formula">${esc(m.formula)}</div>` : ''}${m.svg || ''}
+     <ul>${m.points.map(p => `<li>${fr(p)}${p.ar ? `<div class="ar">${ar(p)}</div>` : ''}</li>`).join('')}</ul></div>
+-    <div class="actions"><button class="btn" type="button" id="got">C’est retenu · حفظته</button></div>`;
++    <div class="actions"><button class="btn" type="button" id="got">C’est retenu <span class="ar">حفظته</span></button></div>`;
+   $('#got').onclick = () => { finish(); $('#got').disabled = true; };
+ }
+ 
+diff --git a/site/index.html b/site/index.html
+index 0ef77660..d5016c9d 100644
+--- a/site/index.html
++++ b/site/index.html
+@@ -8,7 +8,7 @@
+ <meta name="theme-color" content="#0E1A38">
+ <link rel="icon" href="data:,">
+ <link rel="stylesheet" href="assets/fonts.css?v=20261224b">
+-<link rel="stylesheet" href="assets/app.css?v=20261224b">
++<link rel="stylesheet" href="assets/app.css?v=20261229a">
+ <link rel="stylesheet" href="assets/art.css?v=20261224b">
+ </head>
+ <body>
+@@ -31,17 +31,18 @@
+ </header>
+ <main id="view" tabindex="-1"></main>
+ <div class="toast" id="toast" role="status" aria-live="polite"></div>
+-<script src="assets/app.js?v=20261228a"></script>
+-<script src="sims/anim.js?v=20261224b"></script>
+-<script src="sims/sims.js?v=20261224b"></script>
+-<script src="sims/anim2.js?v=20261224b"></script>
++<script src="assets/app.js?v=20261229a"></script>
++<script src="sims/anim.js?v=20261229a"></script>
++<script src="sims/sims.js?v=20261229a"></script>
++<script src="sims/anim2.js?v=20261229a"></script>
+ <script src="lessons/s1.js?v=20261224b"></script>
+ <script src="lessons/common.js?v=20261224b"></script>
+ <script src="lessons/s2.js?v=20261224b"></script>
+ <script src="lessons/s3.js?v=20261224b"></script>
+-<script src="lessons/s4.js?v=20261224b"></script>
+-<script src="lessons/art.js?v=20261224b"></script>
+-<script src="lessons/art2.js?v=20261224b"></script>
++<script src="lessons/s4.js?v=20261229a"></script>
++<script src="lessons/art.js?v=20261229a"></script>
++<script src="lessons/art2.js?v=20261229a"></script>
++<script src="lessons/easy.js?v=20261229a"></script>
+ <script>PC2AC.start();</script>
+ </body>
+ </html>
+diff --git a/site/lessons/art.js b/site/lessons/art.js
+index 98acddf3..731c6468 100644
+--- a/site/lessons/art.js
++++ b/site/lessons/art.js
+@@ -46,13 +46,13 @@ ART.seismes = {
+       <path d="M140 132 L226 220" stroke="#141517" stroke-width="3" stroke-dasharray="7 4"/>
+       ${[0, 1, 2].map(i => `<circle cx="188" cy="183" r="12" fill="none" stroke="#FF7A5C" stroke-width="3" class="scn-ring" style="animation-delay:${i * .7}s"/>`).join('')}
+       <circle cx="188" cy="183" r="7" fill="#FFD166"/><path d="M188 176 V132" stroke="#FFD166" stroke-width="2" stroke-dasharray="3 4"/><circle cx="188" cy="132" r="5" fill="#FFD166"/>
+-      <text x="198" y="187" font-size="12" font-weight="700" fill="#fff">foyer</text><text x="198" y="150" font-size="12" font-weight="700" fill="#fff">épicentre</text>
++      <text x="198" y="187" font-size="14" font-weight="700" fill="#fff">foyer</text><text x="198" y="150" font-size="14" font-weight="700" fill="#fff">épicentre</text>
+     </g>`),
+   memo: `<svg class="scn scn-m" viewBox="0 0 360 130" role="img" aria-label="Foyer, épicentre et ondes">
+     <rect y="40" width="360" height="90" fill="var(--rx)" opacity=".3"/><path d="M0 40 H360" stroke="var(--ink)" stroke-width="2"/>
+     ${[0, 1, 2].map(i => `<circle cx="180" cy="98" r="11" fill="none" stroke="#E2533A" stroke-width="2.5" class="scn-ring" style="animation-delay:${i * .7}s"/>`).join('')}
+     <circle cx="180" cy="98" r="6" fill="#E2533A"/><circle cx="180" cy="40" r="5" fill="var(--ink)"/><path d="M180 92 V45" stroke="var(--ink)" stroke-dasharray="3 4"/>
+-    <text x="194" y="103" font-size="12" font-weight="700" fill="var(--ink)">foyer</text><text x="194" y="32" font-size="12" font-weight="700" fill="var(--ink)">épicentre</text></svg>`,
++    <text x="194" y="103" font-size="14" font-weight="700" fill="var(--ink)">foyer</text><text x="194" y="32" font-size="14" font-weight="700" fill="var(--ink)">épicentre</text></svg>`,
+ };
+ 
+ /* volcans: two mountains, two behaviours */
+@@ -66,11 +66,11 @@ ART.volcans = {
+     <ellipse cx="75" cy="130" rx="13" ry="4" fill="#FFD166" class="scn-pulse"/>
+     ${puff(268, 82, 14, 0)}${puff(256, 66, 18, .5)}${puff(284, 56, 22, 1)}${puff(264, 38, 24, 1.5)}
+     ${[[268, 90, -46, 0], [268, 90, 52, .4], [268, 90, -22, .9], [268, 90, 28, 1.3]].map(([x, y, dx, d]) => `<circle cx="${x}" cy="${y}" r="4" fill="#FFD166" class="scn-bomb" style="--dx:${dx}px;animation-delay:${d}s"/>`).join('')}
+-    <g class="scn-rev"><rect x="16" y="14" width="126" height="26" rx="13" fill="#fff"/><text x="79" y="31" font-size="12" font-weight="700" text-anchor="middle" fill="#13203F">effusif : coule</text>
+-      <rect x="196" y="14" width="148" height="26" rx="13" fill="#fff"/><text x="270" y="31" font-size="12" font-weight="700" text-anchor="middle" fill="#13203F">explosif : éclate</text></g>`),
++    <g class="scn-rev"><rect x="16" y="14" width="126" height="26" rx="13" fill="#fff"/><text x="79" y="31" font-size="14" font-weight="700" text-anchor="middle" fill="#13203F">effusif : coule</text>
++      <rect x="196" y="14" width="148" height="26" rx="13" fill="#fff"/><text x="270" y="31" font-size="14" font-weight="700" text-anchor="middle" fill="#13203F">explosif : éclate</text></g>`),
+   memo: `<svg class="scn scn-m" viewBox="0 0 360 150" role="img" aria-label="Coupe d’un volcan">
+     <path d="M70 118 L160 36 L200 36 L290 118Z" fill="#6B5560" stroke="var(--ink)"/><ellipse cx="180" cy="134" rx="66" ry="13" fill="#E2533A" class="scn-pulse"/><rect x="174" y="36" width="12" height="96" fill="#FF8A3D"/>
+-    <g font-size="12" font-weight="600" fill="var(--ink)"><text x="208" y="34">cratère</text><text x="166" y="82" text-anchor="end">cheminée</text><text x="254" y="138">chambre</text><text x="254" y="150">magmatique</text></g></svg>`,
++    <g font-size="14" font-weight="600" fill="var(--ink)" stroke="var(--surface)" stroke-width="4" paint-order="stroke"><text x="208" y="34">cratère</text><text x="166" y="82" text-anchor="end">cheminée</text><text x="254" y="132">chambre</text><text x="254" y="146">magmatique</text></g></svg>`,
+ };
+ 
+ PC.attachArt = () => {
+diff --git a/site/lessons/art2.js b/site/lessons/art2.js
+index 3842cd4f..1a598c61 100644
+--- a/site/lessons/art2.js
++++ b/site/lessons/art2.js
+@@ -2,7 +2,7 @@
+ (() => {
+ const PC = window.PC2AC, ART = PC.ART, { sky, stars, svg, arrow } = PC.sc;
+ const memo = (label, h, body) => `<svg class="scn scn-m" viewBox="0 0 360 ${h}" role="img" aria-label="${label}">${body}</svg>`;
+-const t = (x, y, s, a = 'middle', col = 'var(--ink)', size = 12) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="${a}" fill="${col}">${s}</text>`;
++const t = (x, y, s, a = 'middle', col = 'var(--ink)', size = 14) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="${a}" fill="${col}">${s}</text>`;
+ const chip = (x, y, w, s) => `<rect x="${x}" y="${y}" width="${w}" height="24" rx="12" fill="#fff"/>${t(x + w / 2, y + 16, s, 'middle', '#13203F')}`;
+ const grains = (cx, cy, r, n, size, cols) => Array.from({ length: n }, (_, i) => { const a = i * 2.4, d = r * Math.sqrt((i + .5) / n); return `<circle cx="${(cx + Math.cos(a) * d).toFixed(1)}" cy="${(cy + Math.sin(a) * d).toFixed(1)}" r="${size}" fill="${cols[i % cols.length]}"/>`; }).join('');
+ const lens = (x, y, body) => `<circle cx="${x}" cy="${y}" r="42" fill="#fff" stroke="#FFD166" stroke-width="5"/>${body}<path d="M${x + 30} ${y + 30} l22 22" stroke="#FFD166" stroke-width="9" stroke-linecap="round"/>`;
+diff --git a/site/lessons/easy.js b/site/lessons/easy.js
+new file mode 100644
+index 00000000..0b18f698
+--- /dev/null
++++ b/site/lessons/easy.js
+@@ -0,0 +1,111 @@
++/* svt2ac · aide aux élèves : arabe des définitions, mots des missions expliqués. Non relu par un professeur. */
++(() => {
++const PC = window.PC2AC;
++const L = s => s.trim().split('\n').map(x => x.trim());
++/* une définition par mot du lexique, dans l'ordre de la leçon */
++const DEF = {
++  tectonique: L(`قطعة كبيرة صلبة من سطح الأرض.
++    تنقل بطيء للقارات عبر الزمن.
++    سلسلة تحت البحر تتباعد عندها صفيحتان.
++    منخفض عميق جداً حيث تنغرز صفيحة.
++    انغراز صفيحة محيطية تحت صفيحة أخرى.
++    تصادم قارتين تقتربان من بعضهما.
++    اقتراب صفيحتين.
++    ابتعاد صفيحتين.`),
++  seismes: L(`اهتزاز الأرض بسبب تكسر مفاجئ للصخور.
++    كسر في الصخور مع انتقالها.
++    نقطة التكسر في العمق.
++    نقطة على السطح فوق البؤرة مباشرة.
++    اهتزاز ينقل طاقة الزلزال.
++    قياس الطاقة المحررة.
++    قياس آثار الزلزال في مكان معين.
++    جهاز يسجل الموجات.`),
++  volcans: L(`تضريس تخرج منه الصهارة.
++    صخر منصهر في العمق.
++    صهارة وصلت إلى السطح.
++    قناة تصعد فيها الصهارة.
++    فتحة في أعلى البركان.
++    الذي يترك اللابة تسيل.
++    الذي يقذف الرماد والقنابل.
++    لزج: يسيل بصعوبة.`),
++  roches: L(`صخرة ناتجة عن تبرد الصهارة.
++    جسم صلب ذو شكل منتظم.
++    المادة التي تتكون منها بلورات الصخور.
++    صخرة محببة.
++    صخرة ميكروليتية داكنة.
++    بنية بلوراتها كلها مرئية.
++    بنية من زجاج وبلورات صغيرة.
++    انخفاض درجة الحرارة.`),
++  deformations: L(`طبقات صخرية منحنية دون أن تنكسر.
++    طية محدبة نحو الأعلى.
++    طية مقعرة نحو الأسفل.
++    كسر مع انتقال الكتلتين.
++    مقدار انتقال الكتلتين على طول الصدع.
++    قوى تقرّب وتضغط.
++    قوى تبعد وتمدد.
++    الكتلة العليا فيه تصعد.`),
++  montagnes: L(`مجموعة جبال مصطفة.
++    انغراز صفيحة محيطية.
++    تصادم قارتين.
++    منخفض عميق عند حافة الانغراز.
++    اقتراب الصفائح.
++    صفيحة تحت محيط، وهي أكثف.
++    صفيحة تحمل قارة.
++    ترسبات تكونت في قاع البحر.`),
++  animaux: L(`خلية للتوالد.
++    المشيج الذكري.
++    المشيج الأنثوي.
++    اتحاد المشيجين.
++    يرقة الضفدع.
++    تغير الشكل أثناء النمو.
++    يضع البيض.
++    يولد صغيره مكتمل التكوين.`),
++  plantes: L(`العضو الذكري في الزهرة.
++    العضو الأنثوي في الزهرة.
++    مسحوق يحمل الأمشاج الذكرية.
++    نقل حبوب اللقاح إلى المدقة.
++    الجزء الذي يحتوي على البويضات.
++    تحتوي على المشيج الأنثوي.
++    تنتج عن البويضة.
++    ينتج عن المبيض.`),
++  homme: L(`مرحلة يصبح فيها الجسم قادراً على التوالد.
++    تحرير بويضة.
++    قناة بين المبيض والرحم.
++    العضو الذي ينمو فيه الرضيع.
++    تثبت البيضة في الرحم.
++    الأسابيع الأولى من النمو.
++    تتمة النمو حتى الولادة.
++    تسمح بالمبادلات مع الأم.`),
++  heredite: L(`خيط في النواة يحمل المعلومة الوراثية.
++    جزء الخلية الذي يحتوي على الصبغيات.
++    ينتقل من الآباء إلى الأبناء.
++    خلية توالد فيها 23 صبغياً.
++    الخلية الأولى، وفيها 46 صبغياً.
++    صبغيان متشابهان.`),
++};
++const miss = PC.easyMissing = [];
++PC.lessons.forEach(l => {
++  const d = DEF[l.id] || [];
++  if (d.length !== l.lexique.length) miss.push(l.id + ' ' + d.length + '≠' + l.lexique.length);
++  else l.lexique.forEach((w, i) => { if (!w.def.ar) w.def.ar = d[i]; });
++});
++/* les mots savants des missions, expliqués là où l'élève les rencontre */
++const GLOSS = [
++  ['roche grenue', 'gros cristaux visibles', 'صخرة محببة', 'بلورات كبيرة'],
++  ['roche microlitique', 'petits cristaux dans du verre', 'صخرة ميكروليتية', 'بلورات دقيقة في زجاج'],
++  ['faille inverse', 'les blocs se rapprochent', 'صدعاً معكوساً', 'بالانضغاط'],
++  ['faille normale', 'les blocs s’écartent', 'صدعاً عادياً', 'بالتمدد'],
++  ['chaîne de subduction', 'une plaque passe sous l’autre', 'سلسلة طمر', 'صفيحة تنغرز تحت أخرى'],
++  ['chaîne de collision', 'deux continents se heurtent', 'سلسلة اصطدام', 'قارتان تتصادمان'],
++  ['nidation', 'la cellule-œuf se fixe dans l’utérus', 'التعشيش', 'تثبت البيضة في الرحم'],
++  ['éruption effusive', 'la lave coule', 'ثوران انسيابي', 'تسيل اللابة'],
++  ['éruption explosive', 'ça explose', 'ثوران انفجاري', 'ينفجر'],
++  ['polliniser', 'pollen sur le pistil', 'أبّر', 'اللقاح فوق المدقة'],
++];
++const hit = PC.easyHits = GLOSS.map(() => 0);
++PC.lessons.forEach(l => l.labs.forEach(x => (x.missions || []).forEach(m => GLOSS.forEach(([f, gf, a, ga], i) => {
++  if (!m.text.includes(f)) return;
++  hit[i]++; m.text = m.text.replace(/\.$/, '') + ` (${gf}).`;
++  if (m.ar && m.ar.includes(a)) m.ar = m.ar.replace(/\.$/, '') + ` (${ga}).`;
++}))));
++})();
+diff --git a/site/lessons/s4.js b/site/lessons/s4.js
+index 0d18a2f1..8b2ad467 100644
+--- a/site/lessons/s4.js
++++ b/site/lessons/s4.js
+@@ -62,11 +62,11 @@ PC.add({ id: 'homme', n: 9, sym: 'Hu', sem: 2, title: ['La reproduction chez l
+     text: ['Environ neuf mois plus tard naît un bébé d’environ 50 cm.', 'وبعد حوالي تسعة أشهر يولد رضيع طوله حوالي 50 cm.'],
+     q: ['D’où vient cette première cellule ?', 'من أين تأتي هذه الخلية الأولى؟'],
+     options: [['De l’union d’un spermatozoïde et d’un ovule.', 'من اتحاد حيوان منوي ببويضة.'], ['De la division d’une cellule de la mère seule.', 'من انقسام خلية من الأم وحدها.'], ['Du sang qui nourrit l’utérus.', 'من الدم الذي يغذي الرحم.']], ok: 0,
+-    reveal: ['La fécondation, dans la trompe, donne la cellule-œuf. Elle se divise, puis se fixe dans l’utérus.', 'يعطي الإخصاب، في قناة فالوب، البيضة الملقحة، فتنقسم ثم تنغرس في الرحم.'] },
++    reveal: ['La fécondation, dans la trompe, donne la cellule-œuf. Elle se divise, puis se fixe dans l’utérus.', 'يعطي الإخصاب، في قناة فالوب، البيضة الملقحة، فتنقسم ثم تعشش في الرحم.'] },
+   cards: [
+     ['La puberté', 'البلوغ', 'Le corps change et les organes reproducteurs deviennent fonctionnels.', 'يتغير الجسم وتصبح الأعضاء التناسلية وظيفية.'],
+     ['Les organes producteurs', 'الأعضاء المنتجة', 'Les testicules produisent des spermatozoïdes. Les ovaires libèrent des ovules, environ un par mois : l’ovulation.', 'تنتج الخصيتان الحيوانات المنوية. ويحرر المبيضان بويضة كل شهر تقريباً: الإباضة.'],
+-    ['De la fécondation à la nidation', 'من الإخصاب إلى التعشيش', 'La fécondation a lieu dans la trompe. La cellule-œuf se divise et s’installe dans l’utérus.', 'يقع الإخصاب في قناة فالوب، ثم تنقسم البيضة وتستقر في الرحم.'],
++    ['De la fécondation à la nidation', 'من الإخصاب إلى التعشيش', 'La fécondation a lieu dans la trompe. La cellule-œuf se divise et s’installe dans l’utérus.', 'يقع الإخصاب في قناة فالوب، ثم تنقسم البيضة وتعشش في الرحم.'],
+     ['La grossesse', 'الحمل', 'Environ 9 mois : l’embryon puis le fœtus se développe, nourri par le placenta.', 'حوالي 9 أشهر: تنمو المضغة ثم الجنين، ويتغذى عبر المشيمة.'],
+   ],
+   lab: { tab: ['Les débuts de la vie', 'بدايات الحياة'], sim: 'pregnancy', intro: ['Suis la cellule-œuf, puis fais passer les mois.', 'تتبع البيضة ثم مرر الأشهر.'],
+diff --git a/site/sims/anim.js b/site/sims/anim.js
+index 202cb72a..a470be65 100644
+--- a/site/sims/anim.js
++++ b/site/sims/anim.js
+@@ -16,7 +16,7 @@ const range = (id, label, ar, min, max, step, val) => `<label for="${id}">${labe
+ const btn = (id, fr, ar) => `<div class="actions"><button class="btn primary" type="button" id="${id}">${fr} <span class="ar" style="display:inline">· ${ar}</span></button></div>`;
+ const cv = (label, h) => `<canvas class="simcanvas" width="720" height="${h * 2}" role="img" aria-label="${label}"></canvas>`;
+ const ctxOf = root => { const c = root.querySelector('canvas').getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); return c; };
+-const text = (c, s, x, y, col = '#fff', al = 'left', size = 12) => { c.fillStyle = col; c.font = `600 ${size}px "IBM Plex Sans",sans-serif`; c.textAlign = al; c.fillText(s, x, y); };
++const text = (c, s, x, y, col = '#fff', al = 'left', size = 14) => { c.fillStyle = col; c.font = `600 ${size}px "IBM Plex Sans",sans-serif`; c.textAlign = al; c.fillText(s, x, y); };
+ const dot = (c, x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, Math.max(0, r), 0, 7); c.fill(); };
+ 
+ PC.ah = { card, range, btn, cv, ctxOf, text, dot };
+@@ -99,7 +99,7 @@ sims.volcano = {
+     const show = () => {
+       const k = kind(); root.querySelector('#v-o').textContent = '= ' + inp.value + (k === 'eff' ? ' · fluide' : k === 'exp' ? ' · très visqueuse' : ' · moyenne');
+       root.querySelector('#gz').textContent = k === 'eff' ? 's’échappent' : k === 'exp' ? 'piégés' : 'freinés';
+-      root.querySelector('#ty').textContent = t < 0 ? '?' : k === 'eff' ? 'effusive' : k === 'exp' ? 'explosive' : 'mixte';
++      root.querySelector('#ty').textContent = t < 0 ? '?' : k === 'eff' ? 'effusive' : k === 'exp' ? 'explosive' : 'mixte : change la viscosité';
+     };
+     loop(root, dt => { if (t < 0 || (t > 9 && !P.length)) return; t += dt; draw(dt); if (t > 1.5 && kind() !== 'mix') api.done(kind()); });
+     root.querySelector('#go').onclick = () => { t = 0; P = []; show(); };
+diff --git a/site/sims/anim2.js b/site/sims/anim2.js
+index ef7fd099..06e04a21 100644
+--- a/site/sims/anim2.js
++++ b/site/sims/anim2.js
+@@ -12,6 +12,12 @@ const line = (c, x1, y1, x2, y2, col, w = 2) => { c.strokeStyle = col; c.lineWid
+ const anim = (root, draw, secs, end) => { let p = -1; loop(root, dt => { if (p >= 0 && p < 1) { p = Math.min(1, p + dt / secs); draw(p); if (p === 1) end(); } else draw(Math.max(0, p)); });
+   return { go: () => { p = 0; }, stop: () => { p = -1; draw(0); }, get p() { return p; } }; };
+ 
++function early(btn, ok, fr, ar) {
++  const row = btn.closest('.actions') || btn.parentElement; let n = row.parentElement.querySelector('.early');
++  if (ok) { if (n) n.remove(); return; }
++  if (!n) { n = document.createElement('p'); n.className = 'why no early'; n.setAttribute('role', 'status'); row.after(n); }
++  n.innerHTML = `${fr}<span class="ar">${ar}</span>`;
++}
+ sims.cooling = {
+   html: () => cv('Cristaux vus à la loupe pendant le refroidissement', 260) + seg([['slow', 'Lent, en profondeur', 'بطيء'], ['fast', 'Rapide, en surface', 'سريع']]) + btns([['go', '▶ Refroidir', 'برّد']]) +
+     `<div class="readout">${card('tp', 'Magma', 'الصهارة')}${card('st', 'Structure', 'البنية')}</div><p class="note">Schéma : la durée réelle se compte bien plus longuement, des milliers d’années en profondeur.</p>`,
+@@ -99,8 +105,8 @@ sims.frog = {
+     const c = ctxOf(root), inp = root.querySelector('#w'), eggs = [[120, 120], [150, 100], [180, 126], [156, 148], [208, 104], [214, 144], [184, 166]];
+     let f = -1, run = false, w = 0, T = 0;
+     root.querySelector('#go').onclick = () => { f = 0; };
+-    root.querySelector('#play').onclick = () => { if (f >= 1) { w = 0; run = true; } };
+-    inp.addEventListener('input', () => { run = false; });
++    root.querySelector('#play').onclick = e => { const ok = f >= 1; early(e.currentTarget, ok, 'D’abord : féconde les ovules.', 'أولاً: أخصب البويضات.'); if (ok) { w = 0; run = true; } };
++    inp.addEventListener('input', () => { run = false; early(root.querySelector('#play'), f >= 1, 'D’abord : féconde les ovules.', 'أولاً: أخصب البويضات.'); });
+     loop(root, dt => {
+       T += dt; if (f >= 0 && f < 1) { f = Math.min(1, f + dt / 2.5); if (f === 1) api.done('fec'); }
+       if (run) { w += dt * 3; if (w >= 16) { w = 16; run = false; } inp.value = Math.round(w); }
+@@ -114,7 +120,7 @@ sims.frog = {
+         if (legs) [-1, 1].forEach(s => line(c, x + 12, y + s * 18, x + 26, y + s * 34, '#2E8C63', 7)); if (front) [-1, 1].forEach(s => line(c, x - 12, y + s * 18, x - 18, y + s * 32, '#2E8C63', 6));
+         if (!front) for (let i = 0; i < 3; i++) line(c, x - 6 + i * 6, y - 4, x - 8 + i * 6, y + 6, '#E86A8F', 2); }
+       else { const x = 180, y = 124 - Math.abs(Math.sin(T * 2)) * 14; oval(c, x, 168, 60, 10, '#56BE8C'); [-1, 1].forEach(s => { line(c, x + s * 30, y + 10, x + s * 52, y + 34, '#2E8C63', 10); dot(c, x + s * 18, y - 24, 11, '#3DAE7C'); dot(c, x + s * 18, y - 26, 4, '#13203F'); }); oval(c, x, y, 40, 28, '#3DAE7C'); }
+-      const sg = !fec ? 'ovules et spermatozoïdes' : k < 2 ? 'cellules-œufs' : k < 7 ? 'têtard' : k < 14 ? 'métamorphose' : 'petite grenouille';
++      const sg = !fec ? 'gamètes' : k < 2 ? 'cellules-œufs' : k < 7 ? 'têtard' : k < 14 ? 'métamorphose' : 'petite grenouille';
+       root.querySelector('#w-o').textContent = '= ' + k; root.querySelector('#sg').textContent = sg; root.querySelector('#br').textContent = k < 2 ? '·' : k < 10 ? 'des branchies' : k < 14 ? 'poumons en formation' : 'poumons et peau';
+       if (fec && k >= 14) api.done('meta');
+     });
+@@ -150,8 +156,8 @@ sims.pregnancy = {
+   mount(root, api) {
+     const c = ctxOf(root), inp = root.querySelector('#m'), SIZE = [0.01, 0.5, 3, 9, 16, 25, 30, 37, 45, 50]; let p = -1, run = false, m = 0;
+     root.querySelector('#go').onclick = () => { p = 0; };
+-    root.querySelector('#play').onclick = () => { if (p >= 1) { m = 0; run = true; } };
+-    inp.addEventListener('input', () => { run = false; });
++    root.querySelector('#play').onclick = e => { const ok = p >= 1; early(e.currentTarget, ok, 'D’abord : le trajet jusqu’à la nidation.', 'أولاً: تتبع المسار حتى التعشيش.'); if (ok) { m = 0; run = true; } };
++    inp.addEventListener('input', () => { run = false; early(root.querySelector('#play'), p >= 1, 'D’abord : le trajet jusqu’à la nidation.', 'أولاً: تتبع المسار حتى التعشيش.'); });
+     const B = (u, a, b, d) => (1 - u) * (1 - u) * a + 2 * u * (1 - u) * b + u * u * d;
+     loop(root, dt => {
+       if (p >= 0 && p < 1) { p = Math.min(1, p + dt / 6); if (p === 1) api.done('nid'); }
+diff --git a/site/sims/sims.js b/site/sims/sims.js
+index b561dda5..0eba5eb2 100644
+--- a/site/sims/sims.js
++++ b/site/sims/sims.js
+@@ -26,7 +26,7 @@ sims.drift = {
+         <polygon points="${america}" fill="var(--env)" stroke="var(--ink)" stroke-width="1.5"/><polygon points="${africa}" fill="var(--rx)" stroke="var(--ink)" stroke-width="1.5"/>
+         ${on.roc ? [[sa - 6, 'M0 0 h30 v14 h-30Z'], [af + 12, 'M0 0 h30 v14 h-30Z']].map(([x, d]) => `<path d="${d}" transform="translate(${x} 62)" fill="var(--lum)" stroke="var(--ink)"/>`).join('') : ''}
+         ${on.fos ? [sa - 2, af + 24].map(x => `<g transform="translate(${x} 146)" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"><path d="M-12 2 q8 -8 16 0 t12 -2"/><path d="M-6 0 v7 M4 1 v7"/><circle cx="18" cy="-1" r="2.5"/></g>`).join('') : ''}
+-        <text x="${Math.max(8, sa - 70)}" y="112" font-size="11" font-weight="600" fill="#13203F">Am. du Sud</text><text x="${Math.min(250, af + 52)}" y="92" font-size="11" font-weight="600" fill="#13203F">Afrique</text>`;
++        <text x="${Math.max(8, sa - 70)}" y="112" font-size="13" font-weight="600" fill="#13203F">Am. du Sud</text><text x="${Math.min(250, af + 52)}" y="92" font-size="13" font-weight="600" fill="#13203F">Afrique</text>`;
+       root.querySelector('#t-o').textContent = t + ' millions d’années';
+       root.querySelector('#gap').textContent = open === 0 ? 'fermé' : open === 1 ? 'Atlantique actuel' : 'plus étroit';
+       if (t >= 130) api.done('colle');
+@@ -61,19 +61,19 @@ sims.bounds = {
+     };
+     const draw = () => {
+       const s = +v.value, t = +T.value, d = s * t * 10, f = Math.min(1, d / 400);
+-      let h = `<rect y="138" width="320" height="42" fill="var(--rx)" opacity=".45"/><text x="8" y="174" font-size="10" fill="var(--ink)">asthénosphère</text>`, res = 'rien encore';
++      let h = `<rect y="138" width="320" height="42" fill="var(--rx)" opacity=".45"/><text x="8" y="174" font-size="13" fill="var(--ink)">asthénosphère</text>`, res = 'rien encore';
+       if (kind === 'conv') {
+         h += slab(0, 160) + slab(160, 160) + layers(f) + arr(14, 30, 1) + arr(306, 30, -1);
+-        if (d > 0) res = d < 100 ? 'des plis' : 'une chaîne de montagnes';
++        if (d > 0) res = d < 100 ? 'des plis : continue' : 'une chaîne de montagnes';
+         if (d >= 100) api.done('mont');
+       } else if (kind === 'div') {
+         const w = Math.min(110, d / 4);
+         h += slab(0, 160 - w / 2) + slab(160 + w / 2, 160 - w / 2) + (d ? `<rect x="${160 - w / 2}" y="124" width="${w}" height="14" fill="var(--ink)" opacity=".75"/><rect x="${160 - w / 2}" y="98" width="${w}" height="26" fill="var(--mat)" opacity=".55"/><path d="M160 178 V128" stroke="var(--bad)" stroke-width="8" stroke-linecap="round"/>` : '') + arr(90, 88, -1) + arr(230, 88, 1);
+-        if (d > 0) res = d < 200 ? 'une fente qui s’élargit' : 'un océan';
++        if (d > 0) res = d < 200 ? 'une fente : continue' : 'un océan';
+         if (d >= 200) api.done('ocean');
+       } else {
+         const sh = Math.min(50, d / 8);
+-        h = `<rect y="0" width="320" height="180" fill="var(--env)" opacity=".25"/><line x1="160" y1="0" x2="160" y2="180" stroke="var(--bad)" stroke-width="3"/><path d="M60 ${90 - sh} H160 M160 ${90 + sh} H260" stroke="var(--ink)" stroke-width="6"/><path d="M110 40 v-28 m-7 9 l7 -9 l7 9 M210 140 v28 m-7 -9 l7 9 l7 -9" fill="none" stroke="var(--env-t)" stroke-width="3.5"/><text x="8" y="16" font-size="10" fill="var(--ink)">vu du dessus : une route coupée en deux</text>`;
++        h = `<rect y="0" width="320" height="180" fill="var(--env)" opacity=".25"/><line x1="160" y1="0" x2="160" y2="180" stroke="var(--bad)" stroke-width="3"/><path d="M60 ${90 - sh} H160 M160 ${90 + sh} H260" stroke="var(--ink)" stroke-width="6"/><path d="M110 40 v-28 m-7 9 l7 -9 l7 9 M210 140 v28 m-7 -9 l7 9 l7 -9" fill="none" stroke="var(--env-t)" stroke-width="3.5"/><text x="8" y="16" font-size="13" fill="var(--ink)">vu du dessus : une route coupée en deux</text>`;
+         if (d > 0) res = 'des séismes';
+       }
+       g.innerHTML = h;
+-- 
+2.43.0
+

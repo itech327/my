@@ -46,13 +46,13 @@ ART.seismes = {
       <path d="M140 132 L226 220" stroke="#141517" stroke-width="3" stroke-dasharray="7 4"/>
       ${[0, 1, 2].map(i => `<circle cx="188" cy="183" r="12" fill="none" stroke="#FF7A5C" stroke-width="3" class="scn-ring" style="animation-delay:${i * .7}s"/>`).join('')}
       <circle cx="188" cy="183" r="7" fill="#FFD166"/><path d="M188 176 V132" stroke="#FFD166" stroke-width="2" stroke-dasharray="3 4"/><circle cx="188" cy="132" r="5" fill="#FFD166"/>
-      <text x="198" y="187" font-size="12" font-weight="700" fill="#fff">foyer</text><text x="198" y="150" font-size="12" font-weight="700" fill="#fff">épicentre</text>
+      <text x="198" y="187" font-size="14" font-weight="700" fill="#fff">foyer</text><text x="198" y="150" font-size="14" font-weight="700" fill="#fff">épicentre</text>
     </g>`),
   memo: `<svg class="scn scn-m" viewBox="0 0 360 130" role="img" aria-label="Foyer, épicentre et ondes">
     <rect y="40" width="360" height="90" fill="var(--rx)" opacity=".3"/><path d="M0 40 H360" stroke="var(--ink)" stroke-width="2"/>
     ${[0, 1, 2].map(i => `<circle cx="180" cy="98" r="11" fill="none" stroke="#E2533A" stroke-width="2.5" class="scn-ring" style="animation-delay:${i * .7}s"/>`).join('')}
     <circle cx="180" cy="98" r="6" fill="#E2533A"/><circle cx="180" cy="40" r="5" fill="var(--ink)"/><path d="M180 92 V45" stroke="var(--ink)" stroke-dasharray="3 4"/>
-    <text x="194" y="103" font-size="12" font-weight="700" fill="var(--ink)">foyer</text><text x="194" y="32" font-size="12" font-weight="700" fill="var(--ink)">épicentre</text></svg>`,
+    <text x="194" y="103" font-size="14" font-weight="700" fill="var(--ink)">foyer</text><text x="194" y="32" font-size="14" font-weight="700" fill="var(--ink)">épicentre</text></svg>`,
 };
 
 /* volcans: two mountains, two behaviours */
@@ -66,11 +66,11 @@ ART.volcans = {
     <ellipse cx="75" cy="130" rx="13" ry="4" fill="#FFD166" class="scn-pulse"/>
     ${puff(268, 82, 14, 0)}${puff(256, 66, 18, .5)}${puff(284, 56, 22, 1)}${puff(264, 38, 24, 1.5)}
     ${[[268, 90, -46, 0], [268, 90, 52, .4], [268, 90, -22, .9], [268, 90, 28, 1.3]].map(([x, y, dx, d]) => `<circle cx="${x}" cy="${y}" r="4" fill="#FFD166" class="scn-bomb" style="--dx:${dx}px;animation-delay:${d}s"/>`).join('')}
-    <g class="scn-rev"><rect x="16" y="14" width="126" height="26" rx="13" fill="#fff"/><text x="79" y="31" font-size="12" font-weight="700" text-anchor="middle" fill="#13203F">effusif : coule</text>
-      <rect x="196" y="14" width="148" height="26" rx="13" fill="#fff"/><text x="270" y="31" font-size="12" font-weight="700" text-anchor="middle" fill="#13203F">explosif : éclate</text></g>`),
+    <g class="scn-rev"><rect x="16" y="14" width="126" height="26" rx="13" fill="#fff"/><text x="79" y="31" font-size="14" font-weight="700" text-anchor="middle" fill="#13203F">effusif : coule</text>
+      <rect x="196" y="14" width="148" height="26" rx="13" fill="#fff"/><text x="270" y="31" font-size="14" font-weight="700" text-anchor="middle" fill="#13203F">explosif : éclate</text></g>`),
   memo: `<svg class="scn scn-m" viewBox="0 0 360 150" role="img" aria-label="Coupe d’un volcan">
     <path d="M70 118 L160 36 L200 36 L290 118Z" fill="#6B5560" stroke="var(--ink)"/><ellipse cx="180" cy="134" rx="66" ry="13" fill="#E2533A" class="scn-pulse"/><rect x="174" y="36" width="12" height="96" fill="#FF8A3D"/>
-    <g font-size="12" font-weight="600" fill="var(--ink)"><text x="208" y="34">cratère</text><text x="166" y="82" text-anchor="end">cheminée</text><text x="254" y="138">chambre</text><text x="254" y="150">magmatique</text></g></svg>`,
+    <g font-size="14" font-weight="600" fill="var(--ink)" stroke="var(--surface)" stroke-width="4" paint-order="stroke"><text x="208" y="34">cratère</text><text x="166" y="82" text-anchor="end">cheminée</text><text x="254" y="132">chambre</text><text x="254" y="146">magmatique</text></g></svg>`,
 };
 
 PC.attachArt = () => {

@@ -16,7 +16,7 @@ const range = (id, label, ar, min, max, step, val) => `<label for="${id}">${labe
 const btn = (id, fr, ar) => `<div class="actions"><button class="btn primary" type="button" id="${id}">${fr} <span class="ar" style="display:inline">· ${ar}</span></button></div>`;
 const cv = (label, h) => `<canvas class="simcanvas" width="720" height="${h * 2}" role="img" aria-label="${label}"></canvas>`;
 const ctxOf = root => { const c = root.querySelector('canvas').getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); return c; };
-const text = (c, s, x, y, col = '#fff', al = 'left', size = 12) => { c.fillStyle = col; c.font = `600 ${size}px "IBM Plex Sans",sans-serif`; c.textAlign = al; c.fillText(s, x, y); };
+const text = (c, s, x, y, col = '#fff', al = 'left', size = 14) => { c.fillStyle = col; c.font = `600 ${size}px "IBM Plex Sans",sans-serif`; c.textAlign = al; c.fillText(s, x, y); };
 const dot = (c, x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, Math.max(0, r), 0, 7); c.fill(); };
 
 PC.ah = { card, range, btn, cv, ctxOf, text, dot };
@@ -99,7 +99,7 @@ sims.volcano = {
     const show = () => {
       const k = kind(); root.querySelector('#v-o').textContent = '= ' + inp.value + (k === 'eff' ? ' · fluide' : k === 'exp' ? ' · très visqueuse' : ' · moyenne');
       root.querySelector('#gz').textContent = k === 'eff' ? 's’échappent' : k === 'exp' ? 'piégés' : 'freinés';
-      root.querySelector('#ty').textContent = t < 0 ? '?' : k === 'eff' ? 'effusive' : k === 'exp' ? 'explosive' : 'mixte';
+      root.querySelector('#ty').textContent = t < 0 ? '?' : k === 'eff' ? 'effusive' : k === 'exp' ? 'explosive' : 'mixte : change la viscosité';
     };
     loop(root, dt => { if (t < 0 || (t > 9 && !P.length)) return; t += dt; draw(dt); if (t > 1.5 && kind() !== 'mix') api.done(kind()); });
     root.querySelector('#go').onclick = () => { t = 0; P = []; show(); };

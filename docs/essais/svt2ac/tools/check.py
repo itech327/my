@@ -59,6 +59,7 @@ with sync_playwright() as pw:
                         p.evaluate("""([li, st]) => { const root = document.querySelector(`[data-lab="${li}"]`);
                           for (const [k, v] of Object.entries(st)) { const el = root.querySelector('#w-' + k) || root.querySelector('#' + k); if (!el) throw new Error('no input ' + k); el.value = v; el.dispatchEvent(new Event('input', {bubbles: true})); } }""", [li, st])
                     p.wait_for_timeout(60)
+            if not p.evaluate("[...document.querySelectorAll('.nowm')].some(e => e.textContent.includes('Bravo'))"): fail(f'{lid} lab guidance did not reach the end')
             shot('s2b')
             if not next_ok(2): fail(f'{lid} lab required missions not met by the solution steps')
             sess(3)
