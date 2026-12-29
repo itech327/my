@@ -158,7 +158,7 @@ const RX = { // e: number of reaction events shown; each event turns one set of 
   H: { name: '2 H₂ + O₂ → 2 H₂O', e: 2, reac: [['H₂', 2, [['H', -8, 0], ['H', 8, 0]]], ['O₂', 1, [['O', -10, 0], ['O', 10, 0]]]], prod: [['H₂O', 2, [['O', 0, -4], ['H', -14, 8], ['H', 14, 8]]]] },
   M: { name: 'CH₄ + 2 O₂ → CO₂ + 2 H₂O', e: 2, reac: [['CH₄', 1, [['C', 0, 0], ['H', 0, -16], ['H', -15, 7], ['H', 15, 7], ['H', 3, 12]]], ['O₂', 2, [['O', -10, 0], ['O', 10, 0]]]], prod: [['CO₂', 1, [['C', 0, 0], ['O', -20, 0], ['O', 20, 0]]], ['H₂O', 2, [['O', 0, -4], ['H', -14, 8], ['H', 14, 8]]]] },
 };
-const AC = { H: ['#F4F4F4', '#9AA3B5', 6], C: ['#2E3440', '#2E3440', 9], O: ['#E0403A', '#A82A25', 8.5] };
+const AC = { H: ['#F4F4F4', '#9AA3B5', 6], C: ['#2E3440', '#8A93A8', 9], O: ['#E0403A', '#A82A25', 8.5] };
 sims.reaction = {
   html: () => `${seg('Réaction', Object.entries(RX).map(([k, r]) => [k, r.name]), 'C')}
     <svg class="simsvg" viewBox="0 0 320 170" role="img" aria-label="Molécules des réactifs et des produits" style="margin-top:10px"><g id="rx"></g></svg>
@@ -167,18 +167,26 @@ sims.reaction = {
   mount(root, api) {
     let key = 'C'; const tried = new Set();
     const inp = root.querySelector('#av'), g = root.querySelector('#rx');
-    const mols = (list, E, kOn, x0, w) => { // list of [formula, coefficient, atoms]; kOn(index within species, coefficient) says if drawn solid
-      let out = '', k = 0;
-      list.forEach(([f, c, atoms]) => { for (let i = 0; i < c * E; i++) {
-        const cx = x0 + 30 + (k % 2) * (w - 60), cy = 24 + Math.floor(k / 2) * 30; k++;
-        const on = kOn(i, c);
-        out += `<g opacity="${on ? 1 : .12}" data-on="${on ? 1 : 0}" transform="translate(${cx} ${cy})">${atoms.map(([e, x, y]) => `<circle data-e="${e}" cx="${x}" cy="${y}" r="${AC[e][2]}" fill="${AC[e][0]}" stroke="${AC[e][1]}" stroke-width="1.5"/>`).join('')}<text y="${atoms.length > 3 ? 24 : 20}" font-size="9" text-anchor="middle" fill="var(--soft)">${f}</text></g>`; } });
-      return out;
+    // one species per row group, two molecules per row: nothing overlaps, whatever the phone width
+    const box = atoms => [Math.min(...atoms.map(([e, x, y]) => y - AC[e][2])), Math.max(...atoms.map(([e, x, y]) => y + AC[e][2]))];
+    const mols = (list, E, kOn, x0) => { // list of [formula, coefficient, atoms]; kOn(index within species, coefficient) says if drawn solid
+      let out = '', top = 4;
+      list.forEach(([f, c, atoms]) => {
+        const [a, b] = box(atoms), h = b - a + 20;
+        for (let i = 0; i < c * E; i++) {
+          const cx = x0 + 35 + (i % 2) * 70, cy = top - a + Math.floor(i / 2) * h, on = kOn(i, c);
+          out += `<g class="mol" opacity="${on ? 1 : .14}" data-on="${on ? 1 : 0}" transform="translate(${cx} ${cy})">${atoms.map(([e, x, y]) => `<circle data-e="${e}" cx="${x}" cy="${y}" r="${AC[e][2]}" fill="${AC[e][0]}" stroke="${AC[e][1]}" stroke-width="1.5"/>`).join('')}<text y="${b + 11}" font-size="11" text-anchor="middle" fill="var(--soft)">${f}</text></g>`;
+        }
+        top += Math.ceil(c * E / 2) * h + 4;
+      });
+      return [out, top];
     };
     const draw = () => {
       const r = RX[key], E = r.e, done = Math.round(+inp.value / 100 * E);
-      g.innerHTML = `<text x="80" y="165" text-anchor="middle" font-size="11" fill="var(--soft)">réactifs</text><text x="240" y="165" text-anchor="middle" font-size="11" fill="var(--soft)">produits</text><path d="M150 80 h20 m-6 -5 l6 5 -6 5" fill="none" stroke="var(--soft)" stroke-width="2"/>`
-        + mols(r.reac, E, (i, c) => i >= done * c, 0, 160) + mols(r.prod, E, (i, c) => i < done * c, 160, 160);
+      const [rs, rh] = mols(r.reac, E, (i, c) => i >= done * c, 0), [ps, ph] = mols(r.prod, E, (i, c) => i < done * c, 180);
+      const H = Math.max(rh, ph), mid = H / 2;
+      g.ownerSVGElement.setAttribute('viewBox', `0 0 320 ${H + 20}`);
+      g.innerHTML = `<text x="70" y="${H + 14}" text-anchor="middle" font-size="12" fill="var(--soft)">réactifs</text><text x="250" y="${H + 14}" text-anchor="middle" font-size="12" fill="var(--soft)">produits</text><path d="M148 ${mid} h24 m-7 -6 l7 6 -7 6" fill="none" stroke="var(--soft)" stroke-width="2.5"/>` + rs + ps;
       const nr = r.reac.reduce((a, m) => a + m[1] * (E - done), 0), np = r.prod.reduce((a, m) => a + m[1] * done, 0);
       const c = {}; g.querySelectorAll('[data-on="1"] [data-e]').forEach(a => c[a.dataset.e] = (c[a.dataset.e] || 0) + 1);
       root.querySelector('#av-o').textContent = '= ' + Math.round(done / E * 100) + ' %';
