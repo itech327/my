@@ -12,6 +12,12 @@ const line = (c, x1, y1, x2, y2, col, w = 2) => { c.strokeStyle = col; c.lineWid
 const anim = (root, draw, secs, end) => { let p = -1; loop(root, dt => { if (p >= 0 && p < 1) { p = Math.min(1, p + dt / secs); draw(p); if (p === 1) end(); } else draw(Math.max(0, p)); });
   return { go: () => { p = 0; }, stop: () => { p = -1; draw(0); }, get p() { return p; } }; };
 
+function early(btn, ok, fr, ar) {
+  const row = btn.closest('.actions') || btn.parentElement; let n = row.parentElement.querySelector('.early');
+  if (ok) { if (n) n.remove(); return; }
+  if (!n) { n = document.createElement('p'); n.className = 'why no early'; n.setAttribute('role', 'status'); row.after(n); }
+  n.innerHTML = `${fr}<span class="ar">${ar}</span>`;
+}
 sims.cooling = {
   html: () => cv('Cristaux vus à la loupe pendant le refroidissement', 260) + seg([['slow', 'Lent, en profondeur', 'بطيء'], ['fast', 'Rapide, en surface', 'سريع']]) + btns([['go', '▶ Refroidir', 'برّد']]) +
     `<div class="readout">${card('tp', 'Magma', 'الصهارة')}${card('st', 'Structure', 'البنية')}</div><p class="note">Schéma : la durée réelle se compte bien plus longuement, des milliers d’années en profondeur.</p>`,
@@ -99,8 +105,8 @@ sims.frog = {
     const c = ctxOf(root), inp = root.querySelector('#w'), eggs = [[120, 120], [150, 100], [180, 126], [156, 148], [208, 104], [214, 144], [184, 166]];
     let f = -1, run = false, w = 0, T = 0;
     root.querySelector('#go').onclick = () => { f = 0; };
-    root.querySelector('#play').onclick = () => { if (f >= 1) { w = 0; run = true; } };
-    inp.addEventListener('input', () => { run = false; });
+    root.querySelector('#play').onclick = e => { const ok = f >= 1; early(e.currentTarget, ok, 'D’abord : féconde les ovules.', 'أولاً: أخصب البويضات.'); if (ok) { w = 0; run = true; } };
+    inp.addEventListener('input', () => { run = false; early(root.querySelector('#play'), f >= 1, 'D’abord : féconde les ovules.', 'أولاً: أخصب البويضات.'); });
     loop(root, dt => {
       T += dt; if (f >= 0 && f < 1) { f = Math.min(1, f + dt / 2.5); if (f === 1) api.done('fec'); }
       if (run) { w += dt * 3; if (w >= 16) { w = 16; run = false; } inp.value = Math.round(w); }
@@ -114,7 +120,7 @@ sims.frog = {
         if (legs) [-1, 1].forEach(s => line(c, x + 12, y + s * 18, x + 26, y + s * 34, '#2E8C63', 7)); if (front) [-1, 1].forEach(s => line(c, x - 12, y + s * 18, x - 18, y + s * 32, '#2E8C63', 6));
         if (!front) for (let i = 0; i < 3; i++) line(c, x - 6 + i * 6, y - 4, x - 8 + i * 6, y + 6, '#E86A8F', 2); }
       else { const x = 180, y = 124 - Math.abs(Math.sin(T * 2)) * 14; oval(c, x, 168, 60, 10, '#56BE8C'); [-1, 1].forEach(s => { line(c, x + s * 30, y + 10, x + s * 52, y + 34, '#2E8C63', 10); dot(c, x + s * 18, y - 24, 11, '#3DAE7C'); dot(c, x + s * 18, y - 26, 4, '#13203F'); }); oval(c, x, y, 40, 28, '#3DAE7C'); }
-      const sg = !fec ? 'ovules et spermatozoïdes' : k < 2 ? 'cellules-œufs' : k < 7 ? 'têtard' : k < 14 ? 'métamorphose' : 'petite grenouille';
+      const sg = !fec ? 'gamètes' : k < 2 ? 'cellules-œufs' : k < 7 ? 'têtard' : k < 14 ? 'métamorphose' : 'petite grenouille';
       root.querySelector('#w-o').textContent = '= ' + k; root.querySelector('#sg').textContent = sg; root.querySelector('#br').textContent = k < 2 ? '·' : k < 10 ? 'des branchies' : k < 14 ? 'poumons en formation' : 'poumons et peau';
       if (fec && k >= 14) api.done('meta');
     });
@@ -150,8 +156,8 @@ sims.pregnancy = {
   mount(root, api) {
     const c = ctxOf(root), inp = root.querySelector('#m'), SIZE = [0.01, 0.5, 3, 9, 16, 25, 30, 37, 45, 50]; let p = -1, run = false, m = 0;
     root.querySelector('#go').onclick = () => { p = 0; };
-    root.querySelector('#play').onclick = () => { if (p >= 1) { m = 0; run = true; } };
-    inp.addEventListener('input', () => { run = false; });
+    root.querySelector('#play').onclick = e => { const ok = p >= 1; early(e.currentTarget, ok, 'D’abord : le trajet jusqu’à la nidation.', 'أولاً: تتبع المسار حتى التعشيش.'); if (ok) { m = 0; run = true; } };
+    inp.addEventListener('input', () => { run = false; early(root.querySelector('#play'), p >= 1, 'D’abord : le trajet jusqu’à la nidation.', 'أولاً: تتبع المسار حتى التعشيش.'); });
     const B = (u, a, b, d) => (1 - u) * (1 - u) * a + 2 * u * (1 - u) * b + u * u * d;
     loop(root, dt => {
       if (p >= 0 && p < 1) { p = Math.min(1, p + dt / 6); if (p === 1) api.done('nid'); }

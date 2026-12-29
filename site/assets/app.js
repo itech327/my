@@ -147,6 +147,11 @@ function tile(l, tag = 'a') {
 
 /* ---------- views ---------- */
 const view = () => $('#view');
+function nextStep(only) {
+  for (const l of only ? [only] : PC.lessons.filter(x => !x.soon)) { const k = SESS.findIndex((_, j) => !sessDone(l.id, j)); if (k >= 0) return { l, k }; }
+  return null;
+}
+const startBtn = (n, withName) => n ? `<a class="btn primary start" href="#/l/${n.l.id}/${n.k + 1}">${doneSessions() ? 'Continuer <span class="ar">تابع</span>' : 'Commencer ici <span class="ar">ابدأ من هنا</span>'}${withName ? `<small>${esc(n.l.n + '. ' + n.l.title.fr)} · ${esc(SESS[n.k].fr)}</small>` : ''}</a>` : '';
 function home() {
   const pct = Math.round(doneSessions() / Math.max(1, totalSessions()) * 100);
   const sem = s => PC.lessons.filter(l => l.sem === s);
@@ -156,6 +161,7 @@ function home() {
     <p class="ar">علوم الحياة والأرض، السنة الثانية إعدادي (مسار دولي)</p>
     <p>Chaque leçon est une enquête. Cinq séances courtes remplissent sa carotte, couche après couche : une énigme, un labo, le lexique, un quiz, un mémo.</p>
     <p class="ar">كل درس تحقيق من خمس حصص قصيرة تملأ عيّنته طبقة بعد طبقة: لغز، مختبر، معجم، اختبار، خلاصة.</p>
+    ${startBtn(nextStep(), true)}
     <div class="stats">
       <div class="stat"><b>${pct} %</b><span>du programme</span></div>
       <div class="stat"><b>${S.todayDate === today() ? S.todayCount : 0}</b><span>séances aujourd’hui</span></div>
@@ -187,9 +193,10 @@ function lessonPage(l) {
   <section class="wrap">
     <a class="back" href="#/">← Toutes les leçons</a>
     <div class="lhead">${tile(l, 'div')}<div><h1>${esc(l.title.fr)}</h1><p class="ar">${iso(l.title.ar)}</p></div></div>
+    ${startBtn(nextStep(l))}
     <ol class="path">${SESS.map((s, k) => `<li><a href="#/l/${l.id}/${k + 1}" class="${sessDone(l.id, k) ? 'done' : ''}">
       <span class="k">${sessDone(l.id, k) ? '✓' : k + 1}</span>
-      <span><span class="t">${s.fr}</span> <span class="ar" style="display:inline">${s.ar}</span><br><span class="d">${s.d.fr}</span></span>
+      <span><span class="t">${s.fr}</span> <span class="ar" style="display:inline">${s.ar}</span><br><span class="d">${s.d.fr}</span><span class="ar d">${s.d.ar}</span></span>
       <span class="min">${s.min} min</span></a></li>`).join('')}</ol>
   </section>`;
 }
@@ -206,12 +213,23 @@ function sessionPage(l, k) {
   const finish = () => { completeSession(l.id, k); nav(true); };
   const nav = ok => {
     const next = k < 4 ? `#/l/${l.id}/${k + 2}` : `#/l/${l.id}`;
-    $('#nav').innerHTML = `<a class="btn primary${ok || sessDone(l.id, k) ? '' : ' disabled'}" href="${next}" ${ok || sessDone(l.id, k) ? '' : 'aria-disabled="true" tabindex="-1" style="opacity:.4;pointer-events:none"'}>${k < 4 ? 'Séance suivante' : 'Terminer la leçon'}</a>`;
+    $('#nav').innerHTML = `<a class="btn primary${ok || sessDone(l.id, k) ? '' : ' disabled'}" href="${next}" ${ok || sessDone(l.id, k) ? '' : 'aria-disabled="true" tabindex="-1" style="opacity:.4;pointer-events:none"'}>${k < 4 ? 'Séance suivante <span class="ar">الحصة التالية</span>' : 'Terminer la leçon <span class="ar">أنهيت الدرس</span>'}</a>${ok || sessDone(l.id, k) ? '' : '<p class="need" id="need" aria-live="polite"></p>'}`;
+    if (!(ok || sessDone(l.id, k))) need(...NEED[k]);
+    else if (k === 4) { const nx = PC.lessons.find(x => x.n === l.n + 1 && !x.soon); if (nx) $('#nav').insertAdjacentHTML('beforeend', `<a class="btn" href="#/l/${nx.id}">Leçon suivante <span class="ar">الدرس التالي</span></a>`); }
   };
   nav(false);
   ({ hook, lab, lex, quiz, memo })[s.key](l, $('#body'), finish);
   window.scrollTo(0, 0);
 }
+
+const NEED = [
+  ['Choisis une réponse pour continuer.', 'اختر جواباً لكي تمر.'],
+  ['Fais toutes les missions pour continuer.', 'أنجز كل المهام لكي تمر.'],
+  ['Touche toutes les cartes pour continuer.', 'المس كل البطاقات لكي تمر.'],
+  ['Réponds à toutes les questions pour continuer.', 'أجب عن كل الأسئلة لكي تمر.'],
+  ['Lis, puis touche « C’est retenu ».', 'اقرأ ثم اضغط «حفظته».'],
+];
+function need(frT, arT) { const n = $('#need'); if (n) n.innerHTML = `${esc(frT)}<span class="ar">${iso(arT)}</span>`; }
 
 /* 1 · hook */
 function hook(l, el, finish) {
@@ -238,7 +256,7 @@ function hook(l, el, finish) {
     if (!o.ok) b.classList.add('wrong');
     const sv = el.querySelector('#scene .scn'); if (sv) sv.classList.add('rev');
     if (h.rev && $('#scap')) $('#scap').innerHTML = both(h.rev);
-    $('#hr').innerHTML = `<div class="why ${o.ok ? 'ok' : 'no'}"><b>${o.ok ? 'Bonne intuition.' : 'Pas tout à fait.'}</b>${both(h.reveal)}</div><p class="kicker">La suite au labo.</p>`;
+    $('#hr').innerHTML = `<div class="why ${o.ok ? 'ok' : 'no'}"><b>${o.ok ? 'Bonne intuition. <span class="ar">تقدير جيد</span>' : 'Pas tout à fait. <span class="ar">ليس تماماً</span>'}</b>${both(h.reveal)}</div><p class="kicker">La suite au labo. <span class="ar">التتمة في المختبر: اضغط الزر أسفله.</span></p>`;
     finish();
   });
 }
@@ -250,7 +268,7 @@ function lab(l, el, finish) {
     ${labs.length > 1 ? `<div class="tabs" role="tablist">${labs.map((x, i) => `<button role="tab" type="button" data-t="${i}" aria-selected="${i === 0}">${esc(x.tab.fr)}</button>`).join('')}</div>` : ''}
     <div id="labs">${labs.map((x, i) => `<div class="lab" data-lab="${i}"${i ? ' hidden' : ''}></div>`).join('')}</div>
     ${l.cards ? `<h3 class="kicker" style="margin-top:22px">L’essentiel du cours <span class="ar" style="display:inline">· أساسيات الدرس</span></h3><div class="cards">${l.cards.map(c => `<details class="cc"><summary>${esc(c.t.fr)}</summary><div class="body">${c.t.ar ? `<p class="ar"><b>${ar(c.t)}</b></p>` : ''}${both(c.b)}</div></details>`).join('')}</div>` : ''}`;
-  const need = new Set(), got = new Set(S.flags['lab:' + l.id] || []);
+  const parts = [], need = new Set(), got = new Set(S.flags['lab:' + l.id] || []);
   labs.forEach((x, i) => {
     const root = el.querySelector(`[data-lab="${i}"]`);
     let exp;
@@ -264,13 +282,16 @@ function lab(l, el, finish) {
     const req = (x.spec ? exp.required : x.required).map(r => i + ':' + r);
     req.forEach(r => need.add(r));
     root.innerHTML = `${exp.intro ? `<p>${exp.intro}</p>` : ''}${exp.introAr ? `<p class="ar">${iso(exp.introAr)}</p>` : ''}
+      <div class="nowm" aria-live="polite"></div>
       <div class="exp">${exp.html}</div>
       <h3 style="margin-top:14px">Missions <span class="ar" style="display:inline">· المهام</span></h3>
       <ul class="missions">${missions.map(m => `<li data-m="${esc(m.id)}" class="${got.has(m.id) ? 'ok' : ''}">${esc(m.text)}${m.ar ? `<span class="ar">${iso(m.ar)}</span>` : ''}</li>`).join('')}</ul>`;
+    parts[i] = { root, missions: missions.filter(m => req.includes(m.id)) };
     const done = id => {
       const key = i + ':' + id; if (got.has(key)) return;
       got.add(key); PC.flag('lab:' + l.id, [...got]);
       const li = root.querySelector(`[data-m="${CSS.escape(key)}"]`); if (li) li.classList.add('ok');
+      now();
       if ([...need].every(r => got.has(r))) { if (l.labFlag) PC.flag(l.labFlag); finish(); }
     };
     try { exp.mount(root.querySelector('.exp'), { done, nf, iso, reduce: reduce() }); }
@@ -281,6 +302,34 @@ function lab(l, el, finish) {
     el.querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
     el.querySelectorAll('[data-lab]').forEach(x => x.hidden = x.dataset.lab !== b.dataset.t);
   });
+  /* le carnet de mesures est facultatif : replié pour ne pas encombrer */
+  el.querySelectorAll('#w-note').forEach(b => {
+    const row = b.parentElement, log = row.nextElementSibling, d = document.createElement('details');
+    d.className = 'more'; d.innerHTML = '<summary>Mon carnet (facultatif) <span class="ar">دفتري (اختياري)</span></summary>';
+    row.before(d); d.append(row); if (log) d.append(log);
+  });
+  now();
+  /* dit à l'élève quoi faire maintenant : la première mission pas encore réussie */
+  function now() {
+    parts.forEach((p, i) => {
+      if (!p) return;
+      const box = p.root.querySelector('.nowm'), left = p.missions.filter(m => !got.has(m.id));
+      const tab = el.querySelector(`[data-t="${i}"]`);
+      if (tab) tab.textContent = (left.length ? '' : '✓ ') + labs[i].tab.fr;
+      if (left.length) {
+        const m = left[0];
+        box.innerHTML = `<b>Mission ${p.missions.length - left.length + 1} sur ${p.missions.length} <span class="ar">المهمة</span></b><p>${esc(m.text)}</p>${m.ar ? `<p class="ar">${iso(m.ar)}</p>` : ''}<small>Rien à écrire : manipule, la case se coche seule. <span class="ar">لا تكتب شيئاً: حرّك وجرّب، وتظهر العلامة وحدها.</span></small>`;
+        return;
+      }
+      const o = parts.findIndex(q => q && q.missions.some(m => !got.has(m.id)));
+      box.innerHTML = o < 0 ? '<b>✓ Bravo, labo terminé. <span class="ar">أحسنت، أنهيت المختبر.</span></b><p class="ar">اضغط «الحصة التالية» في الأسفل.</p>'
+        : `<b>✓ Ici, c’est fini. <span class="ar">انتهيت من هذه التجربة.</span></b><button class="btn primary" type="button">Expérience suivante <span class="ar">التجربة الموالية</span></button>`;
+      const go = box.querySelector('button');
+      if (go) go.onclick = () => { el.querySelector(`[data-t="${o}"]`).click(); el.querySelector('.tabs').scrollIntoView(); };
+    });
+    const n = [...need].filter(r => !got.has(r)).length;
+    if (n) { const nd = $('#need'); if (nd) nd.innerHTML = `Encore ${n} mission${n > 1 ? 's' : ''}.<span class="ar">بقي ${iso(String(n))} من المهام.</span>`; }
+  }
 }
 
 /* 3 · lexicon flashcards */
@@ -290,27 +339,29 @@ function lex(l, el, finish) {
     <p>Touche chaque carte pour voir le mot en arabe et sa définition.</p><p class="ar">المس كل بطاقة لترى الكلمة بالعربية وتعريفها.</p>
     <div class="flash">${l.lexique.map((w, i) => `<button class="fc" type="button" data-i="${i}" aria-label="${esc(w.fr)}"><span class="in">
       <span class="face front"><span class="term">${esc(w.fr)}</span></span>
-      <span class="face back"><span class="arterm">${iso(w.ar)}</span><span class="def">${esc(w.def.fr)}</span></span></span></button>`).join('')}</div>
+      <span class="face back"><span class="arterm">${iso(w.ar)}</span><span class="def">${esc(w.def.fr)}</span>${w.def.ar ? `<span class="ar def">${iso(w.def.ar)}</span>` : ''}</span></span></button>`).join('')}</div>
     <p class="qcount" id="lc">0 sur ${l.lexique.length}</p>`;
   el.querySelectorAll('.fc').forEach(b => b.onclick = () => {
     b.classList.toggle('flip'); b.classList.add('seen'); seen.add(b.dataset.i);
     $('#lc').textContent = `${seen.size} sur ${l.lexique.length}`;
+    need(`Cartes à toucher : ${l.lexique.length - seen.size}.`, `البطاقات المتبقية: ${l.lexique.length - seen.size}.`);
     if (seen.size === l.lexique.length) finish();
   });
 }
 
 /* 4 · quiz: one question at a time, the explanation follows every answer */
 function quiz(l, el, finish) {
-  const Q = l.quiz; let i = 0, score = 0;
+  const Q = l.quiz; let i = 0, score = 0, missed = [];
   const show = () => {
     if (i >= Q.length) {
       const q = S.quiz[l.id] = S.quiz[l.id] || { best: 0, n: Q.length };
       const first = !q.played; q.played = true; q.best = Math.max(q.best, score); q.n = Q.length; save();
       el.innerHTML = `<h2>Résultat</h2><p class="score">${score}/${Q.length}</p>
-        <p>${score === Q.length ? 'Sans faute.' : 'Relis les explications des questions manquées, puis rejoue.'}</p>
-        <p class="ar">${score === Q.length ? 'بلا خطأ.' : 'أعد قراءة شرح الأسئلة التي أخطأت فيها، ثم أعد المحاولة.'}</p>
-        <div class="actions"><button class="btn" type="button" id="again">Rejouer</button></div>`;
-      $('#again').onclick = () => { i = 0; score = 0; show(); };
+        <p>${score === Q.length ? 'Sans faute.' : 'Lis les bonnes réponses ci-dessous, puis rejoue.'}</p>
+        <p class="ar">${score === Q.length ? 'بلا خطأ.' : 'اقرأ الأجوبة الصحيحة أسفله، ثم أعد المحاولة.'}</p>
+        ${missed.map(m => `<div class="why no">${both(m.q)}<b>La bonne réponse <span class="ar">الجواب الصحيح</span></b>${both(m.options[m.ok])}${m.why ? both(m.why) : ''}</div>`).join('')}
+        <div class="actions"><button class="btn" type="button" id="again">Rejouer <span class="ar">أعد المحاولة</span></button></div>`;
+      $('#again').onclick = () => { i = 0; score = 0; missed = []; show(); };
       if (first && score) gain(score * 5, 'Quiz');
       finish(); checkBadges(); return;
     }
@@ -320,12 +371,12 @@ function quiz(l, el, finish) {
       <div class="opts">${mixIdx(q.options).map(j => { const o = q.options[j]; return `<button class="opt" type="button" data-j="${j}">${fr(o)}${o.ar ? `<span class="ar">${ar(o)}</span>` : ''}</button>`; }).join('')}</div>
       <div id="qr"></div>`;
     el.querySelectorAll('.opt').forEach(b => b.onclick = () => {
-      const j = +b.dataset.j, ok = j === q.ok; if (ok) score++;
+      const j = +b.dataset.j, ok = j === q.ok; if (ok) score++; else missed.push(q);
       el.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (+x.dataset.j === q.ok) x.classList.add('right'); });
       if (!ok) b.classList.add('wrong');
       const why = (q.whyWrong && !ok && q.whyWrong[j]) || q.why;
-      $('#qr').innerHTML = `<div class="why ${ok ? 'ok' : 'no'}"><b>${ok ? 'Juste.' : 'Non.'}</b>${both(why)}</div>
-        <div class="actions"><button class="btn primary" type="button" id="qn">${i + 1 < Q.length ? 'Question suivante' : 'Voir mon score'}</button></div>`;
+      $('#qr').innerHTML = `<div class="why ${ok ? 'ok' : 'no'}"><b>${ok ? 'Juste. <span class="ar">صحيح</span>' : 'Non. <span class="ar">خطأ</span>'}</b>${both(why)}</div>
+        <div class="actions"><button class="btn primary" type="button" id="qn">${i + 1 < Q.length ? 'Question suivante <span class="ar">السؤال التالي</span>' : 'Voir mon score <span class="ar">نقطتي</span>'}</button></div>`;
       $('#qn').onclick = () => { i++; show(); };
       $('#qn').focus();
     });
@@ -339,7 +390,7 @@ function memo(l, el, finish) {
   el.innerHTML = `<h2>Mémo <span class="ar" style="display:inline;font-size:20px">· الخلاصة</span></h2>
     <div class="memo">${m.formula ? `<div class="formula">${esc(m.formula)}</div>` : ''}${m.svg || ''}
     <ul>${m.points.map(p => `<li>${fr(p)}${p.ar ? `<div class="ar">${ar(p)}</div>` : ''}</li>`).join('')}</ul></div>
-    <div class="actions"><button class="btn" type="button" id="got">C’est retenu · حفظته</button></div>`;
+    <div class="actions"><button class="btn" type="button" id="got">C’est retenu <span class="ar">حفظته</span></button></div>`;
   $('#got').onclick = () => { finish(); $('#got').disabled = true; };
 }
 

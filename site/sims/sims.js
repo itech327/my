@@ -26,7 +26,7 @@ sims.drift = {
         <polygon points="${america}" fill="var(--env)" stroke="var(--ink)" stroke-width="1.5"/><polygon points="${africa}" fill="var(--rx)" stroke="var(--ink)" stroke-width="1.5"/>
         ${on.roc ? [[sa - 6, 'M0 0 h30 v14 h-30Z'], [af + 12, 'M0 0 h30 v14 h-30Z']].map(([x, d]) => `<path d="${d}" transform="translate(${x} 62)" fill="var(--lum)" stroke="var(--ink)"/>`).join('') : ''}
         ${on.fos ? [sa - 2, af + 24].map(x => `<g transform="translate(${x} 146)" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"><path d="M-12 2 q8 -8 16 0 t12 -2"/><path d="M-6 0 v7 M4 1 v7"/><circle cx="18" cy="-1" r="2.5"/></g>`).join('') : ''}
-        <text x="${Math.max(8, sa - 70)}" y="112" font-size="11" font-weight="600" fill="#13203F">Am. du Sud</text><text x="${Math.min(250, af + 52)}" y="92" font-size="11" font-weight="600" fill="#13203F">Afrique</text>`;
+        <text x="${Math.max(8, sa - 70)}" y="112" font-size="13" font-weight="600" fill="#13203F">Am. du Sud</text><text x="${Math.min(250, af + 52)}" y="92" font-size="13" font-weight="600" fill="#13203F">Afrique</text>`;
       root.querySelector('#t-o').textContent = t + ' millions d’années';
       root.querySelector('#gap').textContent = open === 0 ? 'fermé' : open === 1 ? 'Atlantique actuel' : 'plus étroit';
       if (t >= 130) api.done('colle');
@@ -61,19 +61,19 @@ sims.bounds = {
     };
     const draw = () => {
       const s = +v.value, t = +T.value, d = s * t * 10, f = Math.min(1, d / 400);
-      let h = `<rect y="138" width="320" height="42" fill="var(--rx)" opacity=".45"/><text x="8" y="174" font-size="10" fill="var(--ink)">asthénosphère</text>`, res = 'rien encore';
+      let h = `<rect y="138" width="320" height="42" fill="var(--rx)" opacity=".45"/><text x="8" y="174" font-size="13" fill="var(--ink)">asthénosphère</text>`, res = 'rien encore';
       if (kind === 'conv') {
         h += slab(0, 160) + slab(160, 160) + layers(f) + arr(14, 30, 1) + arr(306, 30, -1);
-        if (d > 0) res = d < 100 ? 'des plis' : 'une chaîne de montagnes';
+        if (d > 0) res = d < 100 ? 'des plis : continue' : 'une chaîne de montagnes';
         if (d >= 100) api.done('mont');
       } else if (kind === 'div') {
         const w = Math.min(110, d / 4);
         h += slab(0, 160 - w / 2) + slab(160 + w / 2, 160 - w / 2) + (d ? `<rect x="${160 - w / 2}" y="124" width="${w}" height="14" fill="var(--ink)" opacity=".75"/><rect x="${160 - w / 2}" y="98" width="${w}" height="26" fill="var(--mat)" opacity=".55"/><path d="M160 178 V128" stroke="var(--bad)" stroke-width="8" stroke-linecap="round"/>` : '') + arr(90, 88, -1) + arr(230, 88, 1);
-        if (d > 0) res = d < 200 ? 'une fente qui s’élargit' : 'un océan';
+        if (d > 0) res = d < 200 ? 'une fente : continue' : 'un océan';
         if (d >= 200) api.done('ocean');
       } else {
         const sh = Math.min(50, d / 8);
-        h = `<rect y="0" width="320" height="180" fill="var(--env)" opacity=".25"/><line x1="160" y1="0" x2="160" y2="180" stroke="var(--bad)" stroke-width="3"/><path d="M60 ${90 - sh} H160 M160 ${90 + sh} H260" stroke="var(--ink)" stroke-width="6"/><path d="M110 40 v-28 m-7 9 l7 -9 l7 9 M210 140 v28 m-7 -9 l7 9 l7 -9" fill="none" stroke="var(--env-t)" stroke-width="3.5"/><text x="8" y="16" font-size="10" fill="var(--ink)">vu du dessus : une route coupée en deux</text>`;
+        h = `<rect y="0" width="320" height="180" fill="var(--env)" opacity=".25"/><line x1="160" y1="0" x2="160" y2="180" stroke="var(--bad)" stroke-width="3"/><path d="M60 ${90 - sh} H160 M160 ${90 + sh} H260" stroke="var(--ink)" stroke-width="6"/><path d="M110 40 v-28 m-7 9 l7 -9 l7 9 M210 140 v28 m-7 -9 l7 9 l7 -9" fill="none" stroke="var(--env-t)" stroke-width="3.5"/><text x="8" y="16" font-size="13" fill="var(--ink)">vu du dessus : une route coupée en deux</text>`;
         if (d > 0) res = 'des séismes';
       }
       g.innerHTML = h;

@@ -2,7 +2,7 @@
 (() => {
 const PC = window.PC2AC, ART = PC.ART, { sky, stars, svg, arrow } = PC.sc;
 const memo = (label, h, body) => `<svg class="scn scn-m" viewBox="0 0 360 ${h}" role="img" aria-label="${label}">${body}</svg>`;
-const t = (x, y, s, a = 'middle', col = 'var(--ink)', size = 12) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="${a}" fill="${col}">${s}</text>`;
+const t = (x, y, s, a = 'middle', col = 'var(--ink)', size = 14) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="${a}" fill="${col}">${s}</text>`;
 const chip = (x, y, w, s) => `<rect x="${x}" y="${y}" width="${w}" height="24" rx="12" fill="#fff"/>${t(x + w / 2, y + 16, s, 'middle', '#13203F')}`;
 const grains = (cx, cy, r, n, size, cols) => Array.from({ length: n }, (_, i) => { const a = i * 2.4, d = r * Math.sqrt((i + .5) / n); return `<circle cx="${(cx + Math.cos(a) * d).toFixed(1)}" cy="${(cy + Math.sin(a) * d).toFixed(1)}" r="${size}" fill="${cols[i % cols.length]}"/>`; }).join('');
 const lens = (x, y, body) => `<circle cx="${x}" cy="${y}" r="42" fill="#fff" stroke="#FFD166" stroke-width="5"/>${body}<path d="M${x + 30} ${y + 30} l22 22" stroke="#FFD166" stroke-width="9" stroke-linecap="round"/>`;

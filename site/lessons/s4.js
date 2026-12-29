@@ -62,11 +62,11 @@ PC.add({ id: 'homme', n: 9, sym: 'Hu', sem: 2, title: ['La reproduction chez l�
     text: ['Environ neuf mois plus tard naît un bébé d’environ 50 cm.', 'وبعد حوالي تسعة أشهر يولد رضيع طوله حوالي 50 cm.'],
     q: ['D’où vient cette première cellule ?', 'من أين تأتي هذه الخلية الأولى؟'],
     options: [['De l’union d’un spermatozoïde et d’un ovule.', 'من اتحاد حيوان منوي ببويضة.'], ['De la division d’une cellule de la mère seule.', 'من انقسام خلية من الأم وحدها.'], ['Du sang qui nourrit l’utérus.', 'من الدم الذي يغذي الرحم.']], ok: 0,
-    reveal: ['La fécondation, dans la trompe, donne la cellule-œuf. Elle se divise, puis se fixe dans l’utérus.', 'يعطي الإخصاب، في قناة فالوب، البيضة الملقحة، فتنقسم ثم تنغرس في الرحم.'] },
+    reveal: ['La fécondation, dans la trompe, donne la cellule-œuf. Elle se divise, puis se fixe dans l’utérus.', 'يعطي الإخصاب، في قناة فالوب، البيضة الملقحة، فتنقسم ثم تعشش في الرحم.'] },
   cards: [
     ['La puberté', 'البلوغ', 'Le corps change et les organes reproducteurs deviennent fonctionnels.', 'يتغير الجسم وتصبح الأعضاء التناسلية وظيفية.'],
     ['Les organes producteurs', 'الأعضاء المنتجة', 'Les testicules produisent des spermatozoïdes. Les ovaires libèrent des ovules, environ un par mois : l’ovulation.', 'تنتج الخصيتان الحيوانات المنوية. ويحرر المبيضان بويضة كل شهر تقريباً: الإباضة.'],
-    ['De la fécondation à la nidation', 'من الإخصاب إلى التعشيش', 'La fécondation a lieu dans la trompe. La cellule-œuf se divise et s’installe dans l’utérus.', 'يقع الإخصاب في قناة فالوب، ثم تنقسم البيضة وتستقر في الرحم.'],
+    ['De la fécondation à la nidation', 'من الإخصاب إلى التعشيش', 'La fécondation a lieu dans la trompe. La cellule-œuf se divise et s’installe dans l’utérus.', 'يقع الإخصاب في قناة فالوب، ثم تنقسم البيضة وتعشش في الرحم.'],
     ['La grossesse', 'الحمل', 'Environ 9 mois : l’embryon puis le fœtus se développe, nourri par le placenta.', 'حوالي 9 أشهر: تنمو المضغة ثم الجنين، ويتغذى عبر المشيمة.'],
   ],
   lab: { tab: ['Les débuts de la vie', 'بدايات الحياة'], sim: 'pregnancy', intro: ['Suis la cellule-œuf, puis fais passer les mois.', 'تتبع البيضة ثم مرر الأشهر.'],
