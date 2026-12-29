@@ -305,7 +305,7 @@ function lab(l, el, finish) {
   /* le carnet de mesures est facultatif : replié pour ne pas encombrer */
   el.querySelectorAll('#w-note').forEach(b => {
     const row = b.parentElement, log = row.nextElementSibling, d = document.createElement('details');
-    d.className = 'more'; d.innerHTML = '<summary>Mon carnet (facultatif) <span class="ar">دفتري (اختياري)</span></summary>';
+    d.className = 'more'; d.innerHTML = '<summary>Mon carnet (facultatif) <span class="ar" lang="ar" dir="rtl" style="margin-left:8px">دفتري (اختياري)</span></summary>';
     row.before(d); d.append(row); if (log) d.append(log);
   });
   now();
@@ -322,8 +322,8 @@ function lab(l, el, finish) {
         return;
       }
       const o = parts.findIndex(q => q && q.missions.some(m => !got.has(m.id)));
-      box.innerHTML = o < 0 ? '<b>✓ Bravo, labo terminé. <span class="ar">أحسنت، أنهيت المختبر.</span></b><p class="ar">اضغط «الحصة التالية» في الأسفل.</p>'
-        : `<b>✓ Ici, c’est fini. <span class="ar">انتهيت من هذه التجربة.</span></b><button class="btn primary" type="button">Expérience suivante <span class="ar">التجربة الموالية</span></button>`;
+      box.innerHTML = o < 0 ? '<b>✓ Bravo, labo terminé. <span class="ar" lang="ar" dir="rtl" style="display:block">أحسنت، أنهيت المختبر.</span></b><p class="ar">اضغط «الحصة التالية» في الأسفل.</p>'
+        : `<b>✓ Missions réussies. Tu peux encore essayer librement. <span class="ar" lang="ar" dir="rtl" style="display:block">أنهيت المهمات، يمكنك التجريب بحرية.</span></b><button class="btn primary" type="button">Expérience suivante <span class="ar">التجربة الموالية</span></button>`;
       const go = box.querySelector('button');
       if (go) go.onclick = () => { el.querySelector(`[data-t="${o}"]`).click(); el.querySelector('.tabs').scrollIntoView(); };
     });
