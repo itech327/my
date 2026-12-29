@@ -34,6 +34,7 @@ sims.molmodel = {
       root.querySelector('#ma').textContent = m.atoms.length;
       root.querySelector('#mk').textContent = simple ? 'simple' : 'composé'; root.querySelector('#mka').textContent = simple ? 'بسيط' : 'مركب';
       seen.add(i); kinds.add(simple);
+      api.step('quatre', seen.size, 4);
       if (seen.size >= 4) api.done('quatre');
       if (kinds.size === 2) api.done('deux');
       if (m.id === 'CO2' || m.id === 'CO') { seen.has(4) && seen.has(7) && api.done('co'); }
@@ -115,10 +116,10 @@ sims.syringe = {
       root.querySelector('#sv').textContent = V + ' mL';
       if (closed && V <= 20) api.done('comprime');
       if (closed && V >= 60) api.done('detend');
-      if (!closed) { moved.add(V); if (moved.size >= 3) api.done('ouvert'); }
+      if (!closed) { moved.add(V); api.step('ouvert', moved.size, 3); if (moved.size >= 3) api.done('ouvert'); }
     };
     inp.addEventListener('input', draw);
-    wireSeg(root, '.seg', v => { closed = v === '1'; if (closed) { mass = +inp.value * 1.3 / 1000; inp.value = 40; mass = 40 * 1.3 / 1000; } moved.clear(); draw(); });
+    wireSeg(root, '.seg', v => { closed = v === '1'; if (closed) { mass = +inp.value * 1.3 / 1000; inp.value = 40; mass = 40 * 1.3 / 1000; } moved.clear(); api.step('ouvert', 0, 3); draw(); });
     draw();
   },
 };
@@ -146,7 +147,7 @@ sims.firetriangle = {
     root.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
       const k = b.dataset.k, wasBurning = st.fuel && st.ox && st.heat;
       st[k] = !st[k]; b.classList.toggle('on', st[k]); b.setAttribute('aria-pressed', String(st[k]));
-      if (wasBurning && !st[k]) { cut.add(k); if (cut.size >= 3) api.done('trois'); }
+      if (wasBurning && !st[k]) { cut.add(k); api.step('trois', cut.size, 3); if (cut.size >= 3) api.done('trois'); }
       draw();
     });
     draw();
@@ -236,10 +237,11 @@ sims.balance = {
       const v = root.querySelector('#eqv'); v.className = 'why ' + (ok ? 'ok' : 'no');
       v.innerHTML = ok ? (g > 1 ? `Équilibrée, mais tous les coefficients se divisent par ${g} : prends les plus petits entiers.<span class="ar" style="display:block">موزونة، لكن كل المعاملات تقبل القسمة على ${g}: خذ أصغر الأعداد الصحيحة.</span>` : 'Équilibrée : autant d’atomes de chaque sorte avant et après.<span class="ar" style="display:block">موزونة: نفس عدد ذرات كل نوع قبل التفاعل وبعده.</span>')
         : `Pas encore. Avant ≠ après pour ${diff}.<span class="ar" lang="ar" dir="rtl" style="display:block">ليس بعد. العدد قبل التفاعل لا يساوي العدد بعده: ${diff}</span>`;
-      if (ok && g === 1) { solved.add(i); PC.flag('eqSet', [...solved]); PC.flag('eqBalanced', solved.size); api.done('un'); if (solved.size >= 3) api.done('trois'); if (i === 6) api.done('butane'); }
+      if (ok && g === 1) { solved.add(i); PC.flag('eqSet', [...solved]); PC.flag('eqBalanced', solved.size); api.step('trois', solved.size, 3); api.done('un'); if (solved.size >= 3) api.done('trois'); if (i === 6) api.done('butane'); }
     };
     root.addEventListener('click', ev => { const b = ev.target.closest('[data-m]'); if (!b) return; const k = +b.dataset.m; co[k] = Math.max(1, Math.min(13, co[k] + +b.dataset.d)); render(); });
     wireSeg(root, '.seg', v => { i = +v; co = []; render(); });
+    if (solved.size) api.step('trois', solved.size, 3);
     render();
   },
 };

@@ -236,7 +236,7 @@ var FikraSpec = (function () {
       const gst = { mode: 0, g: null, truth: 0 }, dst = { on: 0, cible: NaN, round: 0, score: 0, streak: 0, end: 0, timer: null };
       if (SC) { SC.gst = gst; host = document.createElement('div'); host.className = 'fscene-host'; root.prepend(host); }
       let ui = null;
-      if (GU || DF) { ui = document.createElement('div'); ui.innerHTML = `<div class="fx-ui">${GU ? '<button type="button" class="b" id="fx-g">Je prédis sur le dessin</button>' : ''}${DF ? '<button type="button" class="b" id="fx-d">Défi chrono</button>' : ''}</div><div class="fx-time" hidden><i></i></div><p class="fx-msg" aria-live="polite"></p>`; if (host) host.after(ui); else root.prepend(ui); }
+      if (GU || DF) { ui = document.createElement('div'); ui.innerHTML = `<div class="fx-ui">${GU ? '<button type="button" class="b" id="fx-g">Je prédis sur le dessin · تقديري على الرسم</button>' : ''}${DF ? '<button type="button" class="b" id="fx-d">Défi chrono · تحدي الوقت</button>' : ''}</div><div class="fx-time" hidden><i></i></div><p class="fx-msg" aria-live="polite"></p>`; if (host) host.after(ui); else root.prepend(ui); }
       const msg = t => { if (ui) ui.querySelector('.fx-msg').innerHTML = t; };
       const extras = () => ({ defi: dst.on, cible: dst.on ? dst.cible : NaN, guess: gst.mode });
       const paint = env => { if (!host) return; last = env; const tm = SC.anim && !api.reduce ? (performance.now() - t0) / 1000 : 0, e = Object.assign({ t: tm, sec: tm }, env, extras()); host.replaceChildren(sceneSvg(SC, e, api.nf)); };
@@ -261,23 +261,23 @@ var FikraSpec = (function () {
       }
       if (GU) { const bg = ui.querySelector('#fx-g');
         bg.addEventListener('click', () => {
-          if (gst.mode === 0) { if (dst.on) return; gst.mode = 1; gst.g = GU.axis === 'x' ? SC.w / 2 : SC.h / 2; lock(true); bg.textContent = 'Vérifier ma prédiction';
-            msg(esc(GU.text) + ' <small>(glisse le repère violet sur le dessin)</small>'); paint(last); }
+          if (gst.mode === 0) { if (dst.on) return; gst.mode = 1; gst.g = GU.axis === 'x' ? SC.w / 2 : SC.h / 2; lock(true); bg.textContent = 'Vérifier ma prédiction · تحقق من تقديري';
+            msg(esc(GU.text) + ' <small>(glisse le repère violet sur le dessin)</small><span class="ar" lang="ar" dir="rtl" style="display:block">اسحب العلامة البنفسجية على الرسم ثم تحقق.</span>'); paint(last); }
           else if (gst.mode === 1) { gst.mode = 2; gst.truth = GU.truth(last); const err = Math.abs(gst.g - gst.truth);
             const val = GU.scale ? api.nf(err / GU.scale, 1) + (GU.unit ? ' ' + esc(GU.unit) : '') : '';
-            msg(err <= GU.tol ? `<b style="color:var(--glow-text)">Bien vu !</b> Le trait vert est la vraie position${val ? ' (écart ' + val + ')' : ''}.` : `<b style="color:var(--heat-text)">Pas tout à fait.</b> Le trait vert est la vraie position${val ? ' : écart ' + val : ''}. Cherche pourquoi.`);
-            bg.textContent = 'Continuer'; if (GU.mission) api.done(GU.mission); paint(last); }
-          else { gst.mode = 0; gst.g = null; lock(false); bg.textContent = 'Je prédis sur le dessin'; msg(''); paint(last); } }); }
+            msg(err <= GU.tol ? `<b style="color:var(--glow-text)">Bien vu !</b> Le trait vert est la vraie position${val ? ' (écart ' + val + ')' : ''}.<span class="ar" lang="ar" dir="rtl" style="display:block">أحسنت. الخط الأخضر هو الموضع الصحيح.</span>` : `<b style="color:var(--heat-text)">Pas tout à fait.</b> Le trait vert est la vraie position${val ? ' : écart ' + val : ''}. Cherche pourquoi.<span class="ar" lang="ar" dir="rtl" style="display:block">ليس تماماً. الخط الأخضر هو الموضع الصحيح. ابحث عن السبب.</span>`);
+            bg.textContent = 'Continuer · تابع'; if (GU.mission) api.done(GU.mission); paint(last); }
+          else { gst.mode = 0; gst.g = null; lock(false); bg.textContent = 'Je prédis sur le dessin · تقديري على الرسم'; msg(''); paint(last); } }); }
       if (DF) { const bd = ui.querySelector('#fx-d'), bar = ui.querySelector('.fx-time'), bi = bar.querySelector('i');
         const key = 'fikra-defi:' + location.pathname; const best = () => { try { return +localStorage.getItem(key) || 0; } catch (e) { return 0; } };
         const tpl = () => esc(DF.text).replace(/\{cible\}/g, api.nf(dst.cible, 2));
         const next = () => { dst.round++; if (dst.round > DF.rounds) return stop(true); let c, k = 0, now = last[DF.output];
           do { c = DF.gen(); k++; } while (Math.abs(c - now) <= DF.tol && k < 30); dst.cible = c; dst.end = performance.now() + DF.time * 1000;
           msg(`<b>${dst.round} / ${DF.rounds}</b> · ${tpl()} · score <b>${dst.score}</b>${dst.streak > 1 ? ' · série ' + dst.streak : ''}`); paint(last); };
-        const stop = done => { clearInterval(dst.timer); dst.on = 0; bar.hidden = true; bd.textContent = 'Défi chrono'; if (GU) ui.querySelector('#fx-g').disabled = false;
+        const stop = done => { clearInterval(dst.timer); dst.on = 0; bar.hidden = true; bd.textContent = 'Défi chrono · تحدي الوقت'; if (GU) ui.querySelector('#fx-g').disabled = false;
           if (done) { const b = best(), nb = Math.max(b, dst.score); try { localStorage.setItem(key, nb); } catch (e) {} msg(`Défi terminé : <b>${dst.score} points</b>${dst.score > b ? ' · nouveau record !' : ' · record ' + b}.`); } else msg('');
           if (last) paint(last); };
-        bd.addEventListener('click', () => { if (dst.on) return stop(false); if (gst.mode) return; Object.assign(dst, { on: 1, round: 0, score: 0, streak: 0 }); bar.hidden = false; bd.textContent = 'Arrêter le défi'; if (GU) ui.querySelector('#fx-g').disabled = true; next();
+        bd.addEventListener('click', () => { if (dst.on) return stop(false); if (gst.mode) return; Object.assign(dst, { on: 1, round: 0, score: 0, streak: 0 }); bar.hidden = false; bd.textContent = 'Arrêter le défi · أوقف التحدي'; if (GU) ui.querySelector('#fx-g').disabled = true; next();
           dst.timer = setInterval(() => { const left = (dst.end - performance.now()) / 1000; bi.style.width = Math.max(0, 100 * left / DF.time) + '%';
             if (left <= 0) { dst.streak = 0; msg(`Temps écoulé : la cible était ${api.nf(dst.cible, 2)}.`); setTimeout(() => dst.on && next(), 900); dst.end = Infinity; } }, 100); });
         SC && (SC.dcheck = env => { if (!dst.on || !isFinite(dst.end)) return; if (Math.abs(env[DF.output] - dst.cible) <= DF.tol + 1e-9) {

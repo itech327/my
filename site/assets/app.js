@@ -278,6 +278,7 @@ function lab(l, el, finish) {
     <div id="labs">${labs.map((x, i) => `<div class="lab" data-lab="${i}"${i ? ' hidden' : ''}></div>`).join('')}</div>
     ${l.cards ? `<h3 class="kicker" style="margin-top:22px">L’essentiel du cours <span class="ar" style="display:inline">· أساسيات الدرس</span></h3><div class="cards">${l.cards.map(c => `<details class="cc"><summary>${esc(c.t.fr)}</summary><div class="body">${c.t.ar ? `<p class="ar"><b>${ar(c.t)}</b></p>` : ''}${both(c.b)}</div></details>`).join('')}</div>` : ''}`;
   const parts = [], need = new Set(), got = new Set(S.flags['lab:' + l.id] || []);
+  const prog = {};
   labs.forEach((x, i) => {
     const root = el.querySelector(`[data-lab="${i}"]`);
     let exp;
@@ -299,11 +300,19 @@ function lab(l, el, finish) {
     const done = id => {
       const key = i + ':' + id; if (got.has(key)) return;
       got.add(key); PC.flag('lab:' + l.id, [...got]);
-      const li = root.querySelector(`[data-m="${CSS.escape(key)}"]`); if (li) li.classList.add('ok');
+      const li = root.querySelector(`[data-m="${CSS.escape(key)}"]`); if (li) { li.classList.add('ok'); const pg = li.querySelector('.pg'); if (pg) pg.remove(); }
       now();
       if ([...need].every(r => got.has(r))) { if (l.labFlag) PC.flag(l.labFlag); finish(); }
     };
-    try { exp.mount(root.querySelector('.exp'), { done, nf, iso, reduce: reduce() }); }
+    /* missions à plusieurs étapes : l'élève voit son avancement */
+    const step = (id, k, total) => {
+      const key = i + ':' + id, li = root.querySelector(`[data-m="${CSS.escape(key)}"]`);
+      if (!li || got.has(key)) return;
+      prog[key] = `<bdi dir="ltr" class="pg"> ${Math.min(k, total)} / ${total}</bdi>`;
+      const old = li.querySelector('.pg'); if (old) old.remove();
+      li.insertAdjacentHTML('afterbegin', prog[key]); now();
+    };
+    try { exp.mount(root.querySelector('.exp'), { done, step, nf, iso, reduce: reduce() }); }
     catch (e) { root.querySelector('.exp').innerHTML = `<p class="why no">Le labo n’a pas pu démarrer : ${esc(e.message)}</p>`; }
   });
   if ([...need].every(r => got.has(r))) finish();
@@ -327,7 +336,7 @@ function lab(l, el, finish) {
       if (tab) tab.textContent = (left.length ? '' : '✓ ') + labs[i].tab.fr;
       if (left.length) {
         const m = left[0];
-        box.innerHTML = `<b>Mission ${p.missions.length - left.length + 1} sur ${p.missions.length} <span class="ar">المهمة</span></b><p>${esc(m.text)}</p>${m.ar ? `<p class="ar">${iso(m.ar)}</p>` : ''}<small>Rien à écrire : manipule, la case se coche seule. <span class="ar">لا تكتب شيئاً: حرّك وجرّب، وتظهر العلامة وحدها.</span></small>`;
+        box.innerHTML = `<b>Mission ${p.missions.length - left.length + 1} sur ${p.missions.length} <span class="ar">المهمة</span></b>${prog[m.id] || ''}<p>${esc(m.text)}</p>${m.ar ? `<p class="ar">${iso(m.ar)}</p>` : ''}<small>Rien à écrire : manipule, la case se coche seule. <span class="ar">لا تكتب شيئاً: حرّك وجرّب، وتظهر العلامة وحدها.</span></small>`;
         return;
       }
       const o = parts.findIndex(q => q && q.missions.some(m => !got.has(m.id)));
@@ -353,7 +362,7 @@ function lex(l, el, finish) {
   el.querySelectorAll('.fc').forEach(b => b.onclick = () => {
     b.classList.toggle('flip'); b.classList.add('seen'); seen.add(b.dataset.i);
     $('#lc').textContent = `${seen.size} sur ${l.lexique.length}`;
-    need(`Encore ${l.lexique.length - seen.size} carte(s) à toucher.`, `بقيت ${l.lexique.length - seen.size} بطاقة.`);
+    need(`Encore ${l.lexique.length - seen.size} carte(s) à toucher.`, `البطاقات المتبقية: ${l.lexique.length - seen.size}.`);
     if (seen.size === l.lexique.length) finish();
   });
 }
