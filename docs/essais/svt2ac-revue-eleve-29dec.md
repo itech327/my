@@ -1,6 +1,6 @@
 # svt2ac : revue avec les yeux d’un élève en difficulté (29 déc.)
 
-État : prêt, commit local, NON publié. Patch : `svt2ac-aide-eleves-29dec.patch` (base `d212761e`).
+État : PUBLIÉ le 29 déc. (commit `9a470e18`, retour arrière `d212761e`). Patch : `svt2ac-aide-eleves-29dec.patch` (base `d212761e`).
 
 ## Obstacles corrigés
 - Bouton « Suivant » gris sans explication : une ligne dit ce qui manque.
