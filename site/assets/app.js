@@ -331,8 +331,8 @@ function lab(l, el, finish) {
         return;
       }
       const o = parts.findIndex(q => q && q.missions.some(m => !got.has(m.id)));
-      box.innerHTML = o < 0 ? '<b>✓ Bravo, labo terminé. <span class="ar">أحسنت، أنهيت المختبر.</span></b><p class="ar">اضغط «الحصة التالية» في الأسفل.</p>'
-        : `<b>✓ Ici, c’est fini. <span class="ar">انتهيت من هذه التجربة.</span></b><button class="btn primary" type="button">Expérience suivante <span class="ar">التجربة الموالية</span></button>`;
+      box.innerHTML = o < 0 ? '<b>✓ Bravo, labo terminé. <span class="ar" lang="ar" dir="rtl" style="display:block">أحسنت، أنهيت المختبر.</span></b><p class="ar">اضغط «الحصة التالية» في الأسفل.</p>'
+        : `<b>✓ Missions réussies. Tu peux encore essayer librement. <span class="ar" lang="ar" dir="rtl" style="display:block">أنهيت المهمات، يمكنك التجريب بحرية.</span></b><button class="btn primary" type="button">Expérience suivante <span class="ar">التجربة الموالية</span></button>`;
       const go = box.querySelector('button');
       if (go) go.onclick = () => { el.querySelector(`[data-t="${o}"]`).click(); el.querySelector('.tabs').scrollIntoView(); };
     });

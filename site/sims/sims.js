@@ -230,10 +230,11 @@ sims.balance = {
       const els = [...new Set(all.flatMap(m => Object.keys(m[1])))];
       const side = list => els.map(el => list.reduce((a, m, k) => a + (m[1][el] || 0) * co[list === e.r ? k : e.r.length + k], 0));
       const L = side(e.r), R = side(e.p), ok = L.every((v, k) => v === R[k]), g = co.reduce(gcd);
-      root.querySelector('#eqt').innerHTML = `<tr><th>Atome</th>${els.map(x => `<th>${x}</th>`).join('')}</tr><tr><td>Réactifs</td>${L.map(v => `<td>${v}</td>`).join('')}</tr><tr><td>Produits</td>${R.map((v, k) => `<td style="color:${v === L[k] ? 'var(--ok)' : 'var(--bad)'}">${v}</td>`).join('')}</tr>`;
+      root.querySelector('#eqt').innerHTML = `<tr><th>Atome</th>${els.map(x => `<th>${x}</th>`).join('')}</tr><tr><td>Réactifs</td>${L.map(v => `<td>${v}</td>`).join('')}</tr><tr><td>Produits</td>${R.map((v, k) => `<td style="color:${v === L[k] ? 'var(--ok)' : 'var(--bad)'}">${v === L[k] ? v : `<b>${v} ✗</b>`}</td>`).join('')}</tr>`;
+      const diff = els.map((x, k) => L[k] === R[k] ? '' : `<bdi dir="ltr" style="white-space:nowrap;font-weight:700">${x} : ${L[k]} ≠ ${R[k]}</bdi>`).filter(Boolean).join(' · ');
       const v = root.querySelector('#eqv'); v.className = 'why ' + (ok ? 'ok' : 'no');
       v.innerHTML = ok ? (g > 1 ? `Équilibrée, mais tous les coefficients se divisent par ${g} : prends les plus petits entiers.<span class="ar" style="display:block">موزونة، لكن كل المعاملات تقبل القسمة على ${g}: خذ أصغر الأعداد الصحيحة.</span>` : 'Équilibrée : autant d’atomes de chaque sorte avant et après.<span class="ar" style="display:block">موزونة: نفس عدد ذرات كل نوع قبل التفاعل وبعده.</span>')
-        : 'Pas encore : compare les nombres d’atomes de chaque sorte.<span class="ar" style="display:block">ليس بعد: قارن عدد ذرات كل نوع.</span>';
+        : `Pas encore. Avant ≠ après pour ${diff}.<span class="ar" lang="ar" dir="rtl" style="display:block">ليس بعد. العدد قبل التفاعل لا يساوي العدد بعده: ${diff}</span>`;
       if (ok && g === 1) { solved.add(i); PC.flag('eqSet', [...solved]); PC.flag('eqBalanced', solved.size); api.done('un'); if (solved.size >= 3) api.done('trois'); if (i === 6) api.done('butane'); }
     };
     root.addEventListener('click', ev => { const b = ev.target.closest('[data-m]'); if (!b) return; const k = +b.dataset.m; co[k] = Math.max(1, Math.min(13, co[k] + +b.dataset.d)); render(); });
