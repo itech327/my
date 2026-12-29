@@ -34,6 +34,11 @@ with sync_playwright() as p:
     pg.goto(f'http://127.0.0.1:{port}/{page}?test'); pg.wait_for_timeout(1500)
     check(pg.evaluate('!!(window.Lab && Lab.Session)'), 'lab/lab.js not loaded by the task page')
     check(pg.query_selector('.lab-bar2') is not None, 'no session bar')
+    # pages with a hook scene offer the session only when the student reaches « Je me prépare »
+    if pg.query_selector('#lab-go') is None and pg.query_selector('#s-prep') is not None:
+        all_steps = pg.get_by_role('button', name='Tout', exact=True)
+        if all_steps.count() and all_steps.first.is_visible(): all_steps.first.click()
+        pg.evaluate("document.querySelector('#s-prep').scrollIntoView()"); pg.wait_for_timeout(700)
     check(pg.query_selector('#lab-go') is not None, 'the start window did not open')
     code = pg.inner_text('#lab-code') if pg.query_selector('#lab-code') else ''
     check(pg.query_selector('#lab-name') is None, 'the start window still asks for a name')
