@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; https://static.cloudflareinsights.com https://challenges.cloudflare.com &#x27;sha256-Z0IddcqFZzEJeje65BR9qeFMXOee9tn91N0EP3CXhHg=&#x27; &#x27;sha256-z0jAvvg9yPw/AxRQU7OOx7IJX43uCGyJzuaqo3LMFQ4=&#x27; &#x27;sha256-HJ1CdSjN+GzWFsJRmC5YQoOl5bUeYH8rINceCfN1iKI=&#x27; &#x27;sha256-a8596Owd7FwE65tcLXALouhTjDR9DsePnaJo1l9/ddE=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://relay.taalim.men https://cloudflareinsights.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com; media-src &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; https://static.cloudflareinsights.com https://challenges.cloudflare.com &#x27;sha256-lRKDdrIow05fTdNEZmDuQmhz8wGkxAYPwTrDMEEFa2Q=&#x27; &#x27;sha256-z0jAvvg9yPw/AxRQU7OOx7IJX43uCGyJzuaqo3LMFQ4=&#x27; &#x27;sha256-HJ1CdSjN+GzWFsJRmC5YQoOl5bUeYH8rINceCfN1iKI=&#x27; &#x27;sha256-a8596Owd7FwE65tcLXALouhTjDR9DsePnaJo1l9/ddE=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://relay.taalim.men https://cloudflareinsights.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com; media-src &#x27;self&#x27;">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Les aires · Les quadrilatères particuliers · Maths 1AC | المساحات</title><!--seo:tache--><meta name="description" content="مهمة صريحة في الرياضيات (1AC): المساحات، من درس «الرباعيات الخاصة». Tâche explicite de maths 1AC : les aires (Les quadrilatères particuliers). Gratuit, avec aide pas à pas."><link rel="canonical" href="https://taalim.men/taches/maths-1ac-quadrilateres-t3"><!--/seo:tache-->
 <link rel="stylesheet" href="../fonts/fonts.css">
@@ -161,6 +161,7 @@ body.lab-has-bar{padding-bottom:64px}
 .explore .goal{font-size:15px;color:var(--ink);margin:4px 0 0}.explore .goal.done::before{content:"✓ ";color:var(--ok);font-weight:700}
 .grab{fill:var(--blue);fill-opacity:.18;stroke:var(--blue);stroke-width:2;stroke-dasharray:4 3}
 .neg{min-width:44px;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:700 18px Figtree,sans-serif;cursor:pointer;padding:0}.neg:disabled{opacity:.4}
+.arl{display:block;font-size:15px;margin:2px 0 0}
 /* TSTYLE:END */
 </style>
 </head>
@@ -494,6 +495,9 @@ const TASK = {
   }
 }
 
+/* AR:BEGIN · arabe des textes d’apprentissage · source docs/taches-explicites/ar/ */
+const TASK_AR = {"crit": ["أختار الصيغة المناسبة.", "آخذ الارتفاع (لا الضلع المائل).", "أكتب الوحدة مربعة."], "meth": ["المستطيل: L × l.", "متوازي الأضلاع: القاعدة × الارتفاع.", "المعيّن: (D × d) ÷ 2.", "الوحدة: cm² أو m²."], "ret": [["القاعدة 9 cm، والضلع المائل 5 cm، والارتفاع 4 cm.", "A = 9 × 4 = 36 cm².", "الضلع المائل لا يُستعمل في المساحة."], ["القطران 8 cm و 5 cm.", "A = (8 × 5) ÷ 2 = 20 cm².", "إنها نصف المستطيل 8 × 5."]], "exIntro": "متوازي أضلاع قاعدته 7,5 cm وضلعه المائل 5 cm وارتفاعه 4 cm. احسب:", "why": [["الارتفاع عمودي على القاعدة.", "", "الوحدة مربعة."]], "ensIntro": "حديقة على شكل معيّن قطراها 18 m و 11 m.", "ens": ["أ. D × d = …", "ب. المساحة = …", "ج. الوحدة:"], "defi": "متوازي أضلاع مساحته 54 cm² وقاعدته 12 cm. احسب ارتفاعه."};
+/* AR:END */
 /* TASK:END */
 
 /* ENGINE:BEGIN · tâche explicite · engine v1.2 (figures) · do not edit in a task: run tools/build_tache.py sync */
@@ -501,11 +505,20 @@ const TASK = {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Latin and numeric runs inside Arabic keep their order and stay on one line
-const ISO_RE = /[A-Za-z0-9\u00C0-\u024F(−\-√?؟ΩΔµ∞…][A-Za-z0-9\u00C0-\u024F\u0300-\u036F'’/⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ᵏᵐⁿᵖˣ′″·×÷=+−\-,.;:<>≤≥≠≈≅π()√°%?؟ΩΔµ∞…⇒⇔→∈∉∩∪⊂∥⊥∠ ]*[A-Za-z0-9\u00C0-\u024F\u0300-\u036F'’⁰¹²³⁴⁵⁶⁷⁸⁹ᵏᵐⁿᵖ′″)°%?؟ΩΔµ∞…]/g;
+const ISO_RE = /[A-Za-z0-9\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F(−\-√?؟ΩΔµ∞…][A-Za-z0-9\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F\u0300-\u036F'’/⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ᵏᵐⁿᵖˣ′″·×÷=+−\-,.;:<>≤≥≠≈≅π()√°%?؟ΩΔµ∞…⇒⇔→∈∉∩∪⊂∥⊥∠ _|\u2080-\u2089⁺⁻]*[A-Za-z0-9\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F\u0300-\u036F'’⁰¹²³⁴⁵⁶⁷⁸⁹ᵏᵐⁿᵖ′″)°%?؟ΩΔµ∞…\u2080-\u2089⁺⁻]/g;
+// optional Arabic for the learning texts: a TASK_AR block placed before TASK:END
+const AR = typeof TASK_AR !== 'undefined' ? TASK_AR : {};
+// a line with no Arabic words (a pure calculation) is not repeated
+const arl = (arr, i) => arr && arr[i] && /[\u0621-\u064A]{2}/.test(arr[i]) ? `<span class="ar arl" dir="rtl">${iso(arr[i])}</span>` : '';
 // ± : iPhone's decimal keypad has no minus key
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.neg'); if (!b) return; const i = b.nextElementSibling; if (!i || i.disabled) return; const v = i.value.trim(); i.value = /^[−-]/.test(v) ? v.replace(/^[−-]\s*/, '') : '−' + v; i.focus(); });
 // The runs are cut from the raw text and escaped one by one, so an entity such as &lt; is never split by the match
-const iso = t => { const s = String(t); let out = '', last = 0, m; ISO_RE.lastIndex = 0; while ((m = ISO_RE.exec(s))) { out += esc(s.slice(last, m.index)) + `<bdi dir="ltr" class="lt">${esc(m[0])}</bdi>`; last = m.index + m[0].length; } return out + esc(s.slice(last)); };
+// a parenthesis left unmatched inside a run belongs to the Arabic around it: keep it outside, so both halves mirror together
+const isoRun = r => { let pre = '', post = '', n = c => r.split(c).length - 1;
+  while (r.startsWith('(') && n('(') > n(')')) { pre += '('; r = r.slice(1).trimStart(); }
+  while (r.endsWith(')') && n(')') > n('(')) { post = ')' + post; r = r.slice(0, -1).trimEnd(); }
+  return esc(pre) + (r ? `<bdi dir="ltr" class="lt">${esc(r)}</bdi>` : '') + esc(post); };
+const iso = t => { const s = String(t); let out = '', last = 0, m; ISO_RE.lastIndex = 0; while ((m = ISO_RE.exec(s))) { out += esc(s.slice(last, m.index)) + isoRun(m[0]); last = m.index + m[0].length; } return out + esc(s.slice(last)); };
 const nf = (x, d = 2) => { const v = Math.round(x * 10 ** d) / 10 ** d; return (v < 0 ? '−' : '') + String(Math.abs(v)).replace('.', ','); };
 const R = { int: (a, b, st = 1) => a + st * Math.floor(Math.random() * ((b - a) / st + 1)), pick: a => a[Math.floor(Math.random() * a.length)], nf };
 const parse = s => { s = String(s).trim().replace(/[−–]/g, '-').replace(',', '.').replace(/\s/g, ''); if (!s) return NaN;
@@ -673,7 +686,7 @@ function irreducible(t) { const m = String(t).replace(/\s/g, '').replace(/[−�
 const ansBlock = (q, id, names, opts) => q.sys ? pairBlock(q, id, names, opts) : oneBlock(q, id, opts);
 function numBlock(s, id) {
   const d = document.createElement('div'); d.className = 'q';
-  d.innerHTML = `<p>${esc(s.q)}</p><div class="row"><button type="button" class="neg" aria-label="changer le signe · غيّر الإشارة">±</button><input inputmode="decimal" autocomplete="off" aria-label="réponse"><button type="button" class="b primary">Vérifier ✓</button>${s.hint ? '<button type="button" class="b hint">Indice</button>' : ''}</div><p class="hinttext note" hidden></p><div class="verdict" hidden></div>`;
+  d.innerHTML = `<p>${esc(s.q)}</p>${s.ar ? `<p class="ar" dir="rtl">${iso(s.ar)}</p>` : ''}<div class="row"><button type="button" class="neg" aria-label="changer le signe · غيّر الإشارة">±</button><input inputmode="decimal" autocomplete="off" aria-label="réponse"><button type="button" class="b primary">Vérifier ✓</button>${s.hint ? '<button type="button" class="b hint">Indice</button>' : ''}</div><p class="hinttext note" hidden></p><div class="verdict" hidden></div>`;
   const inp = d.querySelector('input'), v = d.querySelector('.verdict'), h = d.querySelector('.hint');
   if (h) h.onclick = () => { S.hinted[id] = true; const t = d.querySelector('.hinttext'); t.textContent = '💡 ' + s.hint; t.hidden = false; h.disabled = true; };
   d.querySelector('.primary').onclick = () => { const x = parse(inp.value); if (isNaN(x)) return; const ok = same(x, s.ans), t = (s.traps || []).find(([val]) => same(val, x));
@@ -736,19 +749,19 @@ function render() {
   s = add('prep'); T.prepare.forEach((q, i) => s.appendChild(mcqBlock(q, 'prep' + i)));
 
   s = add('tache'); s.insertAdjacentHTML('beforeend', `${figBox(T.target.fig)}<div class="rule"><p><b>${esc(T.target.task)}</b></p><p class="ar" dir="rtl">${iso(T.target.ar)}</p></div>
-    <h3>Je réussis si…</h3><ul class="crit">${T.target.criteria.map(c => `<li>${esc(c)}</li>`).join('')}</ul><h3>Ma méthode</h3><ol class="meth">${T.target.method.map(c => `<li>${esc(c)}</li>`).join('')}</ol>`);
+    <h3>Je réussis si… <span class="ar" dir="rtl">أنجح إذا…</span></h3><ul class="crit">${T.target.criteria.map((c, i) => `<li>${esc(c)}${arl(AR.crit, i)}</li>`).join('')}</ul><h3>Ma méthode <span class="ar" dir="rtl">طريقتي</span></h3><ol class="meth">${T.target.method.map((c, i) => `<li>${esc(c)}${arl(AR.meth, i)}</li>`).join('')}</ol>`);
 
-  s = add('retiens'); T.retiens.forEach((c, i) => { const d = document.createElement('div'); d.className = 'mini';
-    d.innerHTML = `<h3>${esc(c.title)} <span class="ar" dir="rtl">${iso(c.ar)}</span></h3><ol>${c.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ol>`;
+  s = add('retiens'); T.retiens.forEach((c, i) => { const ci = i; const d = document.createElement('div'); d.className = 'mini';
+    d.innerHTML = `<h3>${esc(c.title)} <span class="ar" dir="rtl">${iso(c.ar)}</span></h3><ol>${c.lines.map((l, i) => `<li>${esc(l)}${arl((AR.ret || [])[ci], i)}</li>`).join('')}</ol>`;
     if (c.fig) d.insertAdjacentHTML('beforeend', figBox(c.fig)); if (c.explore) d.appendChild(exploreBlock(c.explore, 'ret' + i));
     if (c.graph) d.appendChild(graphBlock()); if (c.blanks) d.appendChild(blanksBlock(c)); if (c.check) d.appendChild(mcqBlock(c.check, 'ret' + i)); s.appendChild(d); });
 
-  s = add('exemple'); const ex = T.example; s.insertAdjacentHTML('beforeend', `<p>${esc(ex.intro || 'Résoudre le système :')}</p>${givenHTML(ex)}${ex.fig ? '<div class="figbox exfig"></div>' : ''}<p class="note">Prédis chaque étape avant de la découvrir.</p><div class="tabs" role="tablist"${ex.methods.length < 2 ? ' hidden' : ''}>${ex.methods.map((mm, i) => `<button type="button" role="tab" data-t="${i}" aria-selected="${!i}">${esc(mm.name)} · ${esc(mm.ar)}</button>`).join('')}</div>`);
+  s = add('exemple'); const ex = T.example; s.insertAdjacentHTML('beforeend', `<p>${esc(ex.intro || 'Résoudre le système :')}${arl([AR.exIntro], 0)}</p>${givenHTML(ex)}${ex.fig ? '<div class="figbox exfig"></div>' : ''}<p class="note">Prédis chaque étape avant de la découvrir.<span class="ar arl" dir="rtl">توقّع كل خطوة قبل أن تكشفها.</span></p><div class="tabs" role="tablist"${ex.methods.length < 2 ? ' hidden' : ''}>${ex.methods.map((mm, i) => `<button type="button" role="tab" data-t="${i}" aria-selected="${!i}">${esc(mm.name)} · ${esc(mm.ar)}</button>`).join('')}</div>`);
   const exFig = k => { const b = s.querySelector('.exfig'); if (b) b.innerHTML = figOf(ex.fig, k); }; exFig(0);
   ex.methods.forEach((mm, mi) => { const box = document.createElement('div'); box.className = 'method'; box.dataset.t = mi; box.hidden = mi > 0; let shown = 0;
     const next = document.createElement('button'); next.type = 'button'; next.className = 'b primary next'; next.textContent = 'Étape suivante →';
     const steps = mm.steps.map((st, k) => { const e = document.createElement('div'); e.className = 'step'; e.hidden = true;
-      e.innerHTML = `${st.op ? `<span class="op">${esc(st.op)}</span>` : ''}<div class="lines" dir="ltr">${st.lines.map(l => `<div>${esc(l)}</div>`).join('')}</div><p class="why">${esc(st.why)}</p>`; box.appendChild(e); return e; });
+      e.innerHTML = `${st.op ? `<span class="op">${esc(st.op)}</span>` : ''}<div class="lines" dir="ltr">${st.lines.map(l => `<div>${esc(l)}</div>`).join('')}</div><p class="why">${esc(st.why)}${arl((AR.why || [])[mi], k)}</p>`; box.appendChild(e); return e; });
     const reveal = () => { const st = mm.steps[shown];
       if (st.predict && !box.querySelector(`.pred[data-k="${shown}"]`)) { const k = shown, p = mcqBlock(st.predict, `ex${mi}-${k}`, () => { p.classList.add('done'); next.disabled = false; const sk = p.querySelector('.small'); if (sk) sk.remove(); }); p.classList.add('pred'); p.dataset.k = k; box.insertBefore(p, steps[k]); next.disabled = true;
         const skip = document.createElement('button'); skip.type = 'button'; skip.className = 'b small'; skip.textContent = 'Je ne sais pas, montrer'; skip.onclick = () => { S.hinted[`ex${mi}-${k}`] = true; next.disabled = false; skip.remove(); next.click(); }; p.appendChild(skip); return; }
@@ -761,7 +774,7 @@ function render() {
     d.querySelectorAll('button').forEach(b => b.onclick = () => { const ok = (b.dataset.v === '1') === a.truth; score('att' + i, ok, a.code); d.querySelectorAll('button').forEach(x => x.disabled = true); b.classList.add('pick');
       verdict(d.querySelector('.verdict'), ok, `<p>${a.truth ? 'C’est vrai' : 'C’est faux'} : ${esc(a.why)}</p>` + (a.truth ? '' : mis(a.code))); }); s.appendChild(d); });
 
-  s = add('ensemble'); s.insertAdjacentHTML('beforeend', figBox(T.ensemble.fig) + (T.ensemble.intro ? `<p>${esc(T.ensemble.intro)}</p>` : '') + givenHTML(T.ensemble)); T.ensemble.steps.forEach((st, i) => s.appendChild(st.type === 'mcq' ? mcqBlock(st, 'ens' + i) : numBlock(st, 'ens' + i)));
+  s = add('ensemble'); s.insertAdjacentHTML('beforeend', figBox(T.ensemble.fig) + (T.ensemble.intro ? `<p>${esc(T.ensemble.intro)}${arl([AR.ensIntro], 0)}</p>` : '') + givenHTML(T.ensemble)); T.ensemble.steps.forEach((st, i) => s.appendChild(st.type === 'mcq' ? mcqBlock(AR.ens && AR.ens[i] && !st.ar ? { ...st, ar: AR.ens[i] } : st, 'ens' + i) : numBlock(AR.ens && AR.ens[i] && !st.ar ? { ...st, ar: AR.ens[i] } : st, 'ens' + i)));
 
   s = add('entraine'); const sp = s; s.insertAdjacentHTML('beforeend', `<div class="seg" role="tablist">${T.practice.levels.map((l, i) => `<button type="button" data-l="${i}" class="${i ? '' : 'on'}">${esc(l.label)}</button>`).join('')}</div><div id="pz"></div><button type="button" class="b" id="pnew">${esc(T.practice.newLabel || 'Nouveau système')}</button><p class="note" id="pst"></p>`);
   let lvl = 0, cnt = 0; const pz = s.querySelector('#pz');
@@ -778,7 +791,7 @@ function render() {
     else { const g = T.practice.levels[q.level].make(R); S.quiz[i] = g; s.appendChild(ansBlock(g, id, ['x', 'y'], { text: `Question ${i + 1}. ${g.sys ? (g.text || 'Résous le système.') : (g.text || T.practice.prompt || '')}`, noHint: true, onDone: quizStat })); } });
   s.insertAdjacentHTML('beforeend', '<div class="verdict" id="qres" hidden></div>'); s.addEventListener('click', () => setTimeout(quizStat, 0));
 
-  s = add('defi'); s.appendChild(ansBlock(chal(), 'defi', ['x', 'y'], { text: T.challenge.text || 'Un système avec des fractions. Commence par enlever les dénominateurs.' }));
+  s = add('defi'); s.appendChild(ansBlock(chal(), 'defi', ['x', 'y'], { text: T.challenge.text || 'Un système avec des fractions. Commence par enlever les dénominateurs.', ar: T.challenge.ar || AR.defi }));
 
   s = add('resume'); s.insertAdjacentHTML('beforeend', `<ul class="missions" id="sum">${T.summary.map((x, i) => `<li data-i="${i}">${esc(x.text)}</li>`).join('')}</ul>
     <div class="report"><div class="card"><small>Je me prépare</small><b id="r1">–</b></div><div class="card"><small>Exercices du premier coup</small><b id="r2">–</b></div><div class="card"><small>Je vérifie</small><b id="r3">–</b></div></div>
