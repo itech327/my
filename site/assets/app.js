@@ -314,7 +314,7 @@ function lab(l, el, finish) {
   /* le carnet de mesures est facultatif : replié pour ne pas encombrer */
   el.querySelectorAll('#w-note').forEach(b => {
     const row = b.parentElement, log = row.nextElementSibling, d = document.createElement('details');
-    d.className = 'more'; d.innerHTML = '<summary>Mon carnet (facultatif) <span class="ar">دفتري (اختياري)</span></summary>';
+    d.className = 'more'; d.innerHTML = '<summary>Mon carnet (facultatif) <span class="ar" lang="ar" dir="rtl">دفتري (اختياري)</span></summary>';
     row.before(d); d.append(row); if (log) d.append(log);
   });
   now();
