@@ -1,0 +1,187 @@
+From 54d45b6e9e48d5d508cdc15ead25e6a0f594c43a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 29 Dec 2026 19:56:55 +0000
+Subject: [PATCH] pc2ac labs: sort feedback beside item, Arabic notes, tester
+ off when breaker trips, readable prism, bidi isolate
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0124oQupsN6i1MgH3H3WSRkC
+---
+ site/assets/app.css |  1 +
+ site/index.html     |  6 +++---
+ site/lessons/s2.js  |  4 ++--
+ site/sims/sims.js   | 33 ++++++++++++++++++++-------------
+ 4 files changed, 26 insertions(+), 18 deletions(-)
+
+diff --git a/site/assets/app.css b/site/assets/app.css
+index acd730ca..e932cf84 100644
+--- a/site/assets/app.css
++++ b/site/assets/app.css
+@@ -31,6 +31,7 @@ a{color:inherit}
+ button{font:inherit;color:inherit}
+ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+ .ar{font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic",sans-serif;direction:rtl;text-align:right;color:var(--soft);font-size:16px;line-height:1.7}
++.ar{unicode-bidi:isolate}
+ .noar .ar{display:none!important}
+ .lt{white-space:nowrap}
+ .wrap{max-width:920px;margin:0 auto;padding:0 max(4vw,16px)}
+diff --git a/site/index.html b/site/index.html
+index 8ebe9109..b7cf8580 100644
+--- a/site/index.html
++++ b/site/index.html
+@@ -9,7 +9,7 @@
+ <meta name="theme-color" content="#0E1A38">
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1A38'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%232BB6D6' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23E9A23B'/%3E%3Ccircle cx='25' cy='16' r='2.4' fill='%233DAE7C'/%3E%3C/svg%3E">
+ <link rel="stylesheet" href="assets/fonts.css?v=20261220d">
+-<link rel="stylesheet" href="assets/app.css?v=20261229p">
++<link rel="stylesheet" href="assets/app.css?v=20261229u">
+ <link rel="stylesheet" href="assets/art.css?v=20261220d">
+ </head>
+ <body>
+@@ -35,10 +35,10 @@
+ 
+ <script src="assets/fikra-spec.js?v=20261220d"></script>
+ <script src="assets/app.js?v=20261229t"></script>
+-<script src="sims/sims.js?v=20261229t"></script>
++<script src="sims/sims.js?v=20261229u"></script>
+ <script src="lessons/specs.js?v=20261220d"></script>
+ <script src="lessons/s1.js?v=20261220d"></script>
+-<script src="lessons/s2.js?v=20261220d"></script>
++<script src="lessons/s2.js?v=20261229u"></script>
+ <script src="lessons/art.js?v=20261220d"></script>
+ <script src="lessons/art-s1.js?v=20261229a"></script>
+ <script src="lessons/art-s2.js?v=20261220d"></script>
+diff --git a/site/lessons/s2.js b/site/lessons/s2.js
+index e6f1c791..a4991060 100644
+--- a/site/lessons/s2.js
++++ b/site/lessons/s2.js
+@@ -67,7 +67,7 @@ L.push({
+       ], required: ['voir', 'nuit', 'cache'] },
+     { tab: { fr: 'Trier les sources', ar: 'تصنيف المنابع' }, sim: 'sort',
+       ask: { fr: 'Source primaire (produit sa lumière) ou secondaire (diffuse la lumière reçue) ?', ar: 'منبع أولي (ينتج ضوءه) أم ثانوي (ينشر الضوء المتلقى)؟' },
+-      cats: [['p', 'primaire'], ['s', 'secondaire']], hint: 'Indice : une source primaire brille même dans le noir complet.',
++      cats: [['p', 'primaire'], ['s', 'secondaire']], hint: 'Indice : une source primaire brille même dans le noir complet.', hintAr: 'تلميح: المنبع الأولي يضيء حتى في الظلام التام.',
+       items: [['le Soleil', 'الشمس', 'p'], ['la Lune', 'القمر', 's'], ['une bougie allumée', 'شمعة مشتعلة', 'p'], ['un mur blanc éclairé', 'حائط أبيض مضاء', 's'], ['l’écran d’un téléphone allumé', 'شاشة هاتف مشتعلة', 'p'], ['la planète Vénus', 'كوكب الزهرة', 's'], ['une luciole', 'يراعة', 'p'], ['un livre ouvert', 'كتاب مفتوح', 's']],
+       missions: [{ id: 'tri', text: 'Classe correctement les huit sources.', ar: 'صنّف المنابع الثمانية تصنيفاً صحيحاً.' }], required: ['tri'] },
+   ],
+@@ -399,7 +399,7 @@ L.push({
+       ], required: ['phase', 'surcharge', 'danger', 'terre'] },
+     { tab: { fr: 'Contre quel danger ?', ar: 'ضد أي خطر؟' }, sim: 'sort',
+       ask: { fr: 'Ce dispositif ou ce geste protège surtout contre la surintensité (incendie) ou contre l’électrocution ?', ar: 'هذا الجهاز أو السلوك يحمي أساساً من فرط الشدة (الحريق) أم من الصعق الكهربائي؟' },
+-      cats: [['i', 'surintensité'], ['e', 'électrocution']], hint: 'Indice : l’électrocution, c’est un courant qui traverse le corps.',
++      cats: [['i', 'surintensité'], ['e', 'électrocution']], hint: 'Indice : l’électrocution, c’est un courant qui traverse le corps.', hintAr: 'تلميح: الصعق الكهربائي هو مرور التيار عبر الجسم.',
+       items: [['le fusible', 'المنصهر', 'i'], ['le disjoncteur différentiel 30 mA', 'القاطع التفاضلي 30 mA', 'e'], ['la prise de terre', 'مأخذ الأرض', 'e'], ['le disjoncteur divisionnaire 16 A', 'القاطع الفرعي 16 A', 'i'], ['ne pas brancher trop d’appareils sur une multiprise', 'عدم ربط أجهزة كثيرة بمأخذ متعدد', 'i'], ['ne pas toucher un appareil avec les mains mouillées', 'عدم لمس جهاز بأيدٍ مبللة', 'e']],
+       missions: [{ id: 'tri', text: 'Classe correctement les six protections.', ar: 'صنّف أساليب الحماية الستة تصنيفاً صحيحاً.' }], required: ['tri'] },
+   ],
+diff --git a/site/sims/sims.js b/site/sims/sims.js
+index de0414c5..76534751 100644
+--- a/site/sims/sims.js
++++ b/site/sims/sims.js
+@@ -130,7 +130,7 @@ sims.firetriangle = {
+       <button type="button" data-k="fuel" aria-pressed="true" class="on">Combustible · وقود</button>
+       <button type="button" data-k="ox" aria-pressed="true" class="on">Dioxygène · ثنائي الأكسجين</button>
+       <button type="button" data-k="heat" aria-pressed="false">Chaleur · حرارة</button></div>
+-    <p class="note" id="ftn"></p>`,
++    <p class="note" id="ftn"></p><p class="ar" id="ftna"></p>`,
+   mount(root, api) {
+     const st = { fuel: true, ox: true, heat: false }, cut = new Set(); let wasOn = false;
+     const g = root.querySelector('#ft');
+@@ -140,6 +140,7 @@ sims.firetriangle = {
+       g.innerHTML = side(160, 20, 80, 160, 'fuel', 'combustible') + side(160, 20, 240, 160, 'ox', 'dioxygène') + side(80, 160, 240, 160, 'heat', 'chaleur')
+         + (on ? `<path d="M160 70 C 140 100 140 130 160 140 C 180 130 182 100 160 70 Z" fill="#F2B134"/><path d="M160 96 C 151 112 152 128 160 134 C 168 128 169 112 160 96 Z" fill="#E8592B"/>` : `<text x="160" y="118" text-anchor="middle" font-size="13" fill="var(--soft)">pas de flamme</text>`);
+       root.querySelector('#ftn').textContent = on ? 'Les trois conditions sont réunies : la combustion a lieu. Retire un côté pour l’éteindre.' : 'Il manque au moins une condition : pas de combustion.';
++      root.querySelector('#ftna').textContent = on ? 'اجتمعت الشروط الثلاثة: يحدث الاحتراق. أزل ضلعاً لإطفائه.' : 'ينقص شرط على الأقل: لا يحدث احتراق.';
+       if (on) { wasOn = true; api.done('allume'); }
+     };
+     root.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+@@ -272,16 +273,20 @@ const MAT = [['coton', 'القطن', 'n'], ['nylon', 'النايلون', 's'], [
+ sims.sort = {
+   html: x => { const items = x.items || MAT, cats = x.cats || [['n', 'naturelle'], ['s', 'synthétique']];
+     return `${x.ask ? `<p>${esc(x.ask.fr)}</p><p class="ar">${iso(x.ask.ar)}</p>` : `<p>Pour chaque matière : naturelle (existe dans la nature) ou synthétique (fabriquée par une réaction chimique) ?</p><p class="ar">لكل مادة: طبيعية (توجد في الطبيعة) أم مصنعة (تحضر بتفاعل كيميائي)؟</p>`}
+-    <ul style="list-style:none;padding:0;display:grid;gap:8px">${items.map(([f, a], i) => `<li style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:8px 10px" data-row="${i}"><span><b>${esc(f)}</b><span class="ar" style="display:block">${iso(a)}</span></span><span class="seg" style="margin:0">${cats.map(([k, l]) => `<button type="button" data-a="${k}">${esc(l)}</button>`).join('')}</span></li>`).join('')}</ul>
++    <ul style="list-style:none;padding:0;display:grid;gap:8px">${items.map(([f, a], i) => `<li style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:8px 10px" data-row="${i}"><span><b>${esc(f)}</b><span class="ar" style="display:block">${iso(a)}</span></span><span class="seg" style="margin:0">${cats.map(([k, l]) => `<button type="button" data-a="${k}" data-l="${esc(l)}">${esc(l)}</button>`).join('')}</span><span class="fb" aria-live="polite" style="flex-basis:100%"></span></li>`).join('')}</ul>
+     <p id="srt" class="note"></p>`; },
+   mount(root, api, x) {
+-    const items = x.items || MAT, hint = x.hint || 'Indice : une matière synthétique est le produit d’une réaction chimique faite par l’homme.', ok = new Set();
++    const items = x.items || MAT, ok = new Set();
++    const hint = x.hint || 'Indice : une matière synthétique est le produit d’une réaction chimique faite par l’homme.';
++    const hintAr = x.hint ? x.hintAr : 'تلميح: المادة المصنعة ناتجة عن تفاعل كيميائي يقوم به الإنسان.';
+     root.querySelectorAll('[data-row]').forEach(li => li.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+       const i = +li.dataset.row, right = items[i][2] === b.dataset.a;
+-      li.querySelectorAll('[data-a]').forEach(y => { y.classList.remove('on'); y.style.borderColor = ''; });
++      li.querySelectorAll('[data-a]').forEach(y => { y.classList.remove('on'); y.style.borderColor = ''; y.textContent = y.dataset.l; });
++      b.textContent = (right ? '✓ ' : '✗ ') + b.dataset.l;
++      li.querySelector('.fb').innerHTML = right ? '' : `<span style="color:var(--bad);font-weight:600">${esc(hint)}</span>${hintAr ? `<span class="ar" style="display:block">${iso(hintAr)}</span>` : ''}`;
+       b.style.borderColor = right ? 'var(--ok)' : 'var(--bad)'; b.classList.toggle('on', right);
+       right ? ok.add(i) : ok.delete(i);
+-      root.querySelector('#srt').textContent = `${ok.size} sur ${items.length} bien classés.` + (right ? '' : ' ' + hint);
++      root.querySelector('#srt').textContent = `${ok.size} sur ${items.length} bien classés.`;
+       if (ok.size === items.length) api.done('tri');
+     }));
+   },
+@@ -292,8 +297,8 @@ sims.visibility = {
+   html: () => `<svg class="simsvg" viewBox="0 0 320 170" role="img" aria-label="Lampe, objet, écrans et œil"><g id="vi"></g></svg>
+     <div class="seg" role="group" aria-label="Expérience" style="margin-top:8px">
+       <button type="button" data-k="lamp" class="on" aria-pressed="true">Lampe allumée · مصباح مشتعل</button>
+-      <button type="button" data-k="s1" aria-pressed="false">Écran lampe–objet · حاجز</button>
+-      <button type="button" data-k="s2" aria-pressed="false">Écran objet–œil · حاجز</button></div>
++      <button type="button" data-k="s1" aria-pressed="false">Écran lampe–objet · حاجز قبل الجسم</button>
++      <button type="button" data-k="s2" aria-pressed="false">Écran objet–œil · حاجز قبل العين</button></div>
+     <p class="note" id="vin"></p><p class="ar" id="vina"></p>`,
+   mount(root, api) {
+     const st = { lamp: true, s1: false, s2: false }, g = root.querySelector('#vi'); let seen = false;
+@@ -335,8 +340,8 @@ sims.prism = {
+       const col = L === 'W' ? '#fff' : NAME[l.join(',')][2];
+       g.innerHTML = `<line x1="10" y1="62" x2="110" y2="62" stroke="${col}" stroke-width="5" opacity=".9"/><line x1="10" y1="62" x2="110" y2="62" stroke="var(--ink)" stroke-width="1" opacity=".3"/>
+         <path d="M100 100 L140 30 L180 100 Z" fill="var(--surface)" fill-opacity=".6" stroke="var(--ink)" stroke-width="2"/>
+-        ${BANDS.map(([n, c], i) => pass(i) ? `<path d="M150 62 L300 ${88 + i * 9} L300 ${96 + i * 9} Z" fill="${c}" opacity=".9"/>` : '').join('')}
+-        ${BANDS.map(([n], i) => `<text x="292" y="${90 + i * 11}" font-size="8.5" fill="var(--soft)">${n}</text>`).join('')}
++        ${BANDS.map(([n, c], i) => pass(i) ? `<path d="M150 62 L260 ${68 + i * 13} L260 ${80 + i * 13} Z" fill="${c}" opacity=".9"/>` : '').join('')}
++        ${BANDS.map(([n], i) => (pass(i) ? `<text x="266" y="${78 + i * 13}" font-size="11.5" fill="var(--ink)">${n}</text>` : '')).join('')}
+         <text x="10" y="54" font-size="12" fill="var(--soft)">lumière ${LIGHTS[L][0]}</text>
+         <rect x="40" y="150" width="70" height="44" rx="8" fill="${nm[2]}" stroke="var(--ink)" stroke-width="2"/><text x="120" y="168" font-size="11" fill="var(--ink)">objet ${OBJS[O][0]} éclairé</text><text x="120" y="183" font-size="11" fill="var(--ink)">en lumière ${LIGHTS[L][0]}</text>`;
+       root.querySelector('#pa').innerHTML = `${nm[0]} <small class="ar" style="display:block">${nm[1]}</small>`;
+@@ -354,7 +359,7 @@ sims.prism = {
+ sims.holes = {
+   html: () => `<svg class="simsvg" viewBox="0 0 320 150" role="img" aria-label="Lampe, trois cartons troués et œil"><g id="ho"></g></svg>
+     <div class="ctl" style="margin-top:8px">${[1, 2, 3].map(k => range('c' + k, 'Hauteur du trou du carton ' + k, 'ارتفاع ثقب الورق المقوى ' + k, -3, 3, 1, k === 2 ? 2 : 0)).map(h => `<div>${h}</div>`).join('')}</div>
+-    <p class="note" id="hon"></p>`,
++    <p class="note" id="hon"></p><p class="ar" id="hona"></p>`,
+   mount(root, api) {
+     const g = root.querySelector('#ho'), ins = [1, 2, 3].map(k => root.querySelector('#c' + k)); let aligned = false;
+     const draw = () => {
+@@ -366,6 +371,7 @@ sims.holes = {
+         + `<path d="M292 68 q 14 7 0 14 q -9 -7 0 -14 z" fill="${ok ? '#F6D44B' : 'var(--surface)'}" stroke="var(--ink)" stroke-width="2"/><line x1="10" y1="75" x2="310" y2="75" stroke="var(--line)" stroke-dasharray="3 4"/>`;
+       root.querySelectorAll('[id$="-o"]').forEach((o, k) => o.textContent = '= ' + (y[k] > 0 ? '+' : '') + y[k] + ' cm');
+       root.querySelector('#hon').textContent = ok ? 'Les trois trous sont alignés avec la lampe et l’œil : la lumière arrive.' : 'Un carton arrête la lumière : elle ne contourne pas les obstacles.';
++      root.querySelector('#hona').textContent = ok ? 'الثقوب الثلاثة على استقامة واحدة مع المصباح والعين: يصل الضوء.' : 'توقف ورقة الضوء: الضوء لا يلتف حول الحواجز.';
+       if (ok) { aligned = true; api.done('aligne'); } else if (aligned) api.done('unseul');
+     };
+     ins.forEach(i => i.addEventListener('input', draw)); draw();
+@@ -451,11 +457,12 @@ sims.maison = {
+         <text x="90" y="176" font-size="11.5" fill="var(--soft)">phase</text><text x="140" y="176" font-size="11.5" fill="var(--soft)">neutre</text><text x="196" y="176" font-size="11.5" fill="var(--soft)">terre</text>
+         <line x1="72" y1="172" x2="86" y2="172" stroke="#9B5A2E" stroke-width="4"/><line x1="122" y1="172" x2="136" y2="172" stroke="#2F6BD8" stroke-width="4"/><line x1="178" y1="172" x2="192" y2="172" stroke="#3DAE7C" stroke-width="4"/>
+         <rect x="250" y="178" width="62" height="28" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><circle cx="270" cy="192" r="4" fill="var(--ink)"/><circle cx="292" cy="192" r="4" fill="var(--ink)"/>
+-        ${tester ? `<path d="M${tester === 'g' ? 270 : 292} 190 L${tester === 'g' ? 236 : 316} 150" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><circle cx="${tester === 'g' ? 236 : 316}" cy="150" r="6" fill="${tester === 'g' ? '#F2B33D' : 'var(--surface)'}" stroke="var(--ink)" stroke-width="1.5"/>` : ''}`;
++        ${tester ? `<path d="M${tester === 'g' ? 270 : 292} 190 L${tester === 'g' ? 236 : 316} 150" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><circle cx="${tester === 'g' ? 236 : 316}" cy="150" r="6" fill="${tester === 'g' && !cut ? '#F2B33D' : 'var(--surface)'}" stroke="var(--ink)" stroke-width="1.5"/>` : ''}`;
+       root.querySelector('#mP').textContent = nf(P, 0) + ' W';
+       root.querySelector('#mI').textContent = nf(I, 1) + ' A';
+       root.querySelector('#mE').textContent = cut === 'surcharge' ? 'disjoncteur coupé' : cut === 'diff' ? 'différentiel coupé' : danger ? 'DANGER' : 'normal';
+-      const [fr, ar] = cut === 'surcharge' ? ['Trop d’appareils à la fois : I dépasse 16 A, les fils chauffent. Le disjoncteur coupe le courant pour éviter l’incendie.', 'أجهزة كثيرة في آن واحد: تتجاوز الشدة 16 A وتسخن الأسلاك. يقطع القاطع التيار لتجنب الحريق.']
++      const [fr, ar] = tester && cut ? ['Le courant est coupé : le testeur reste éteint. Réarme le disjoncteur.', 'التيار مقطوع: يبقى المفك الكاشف مطفأ. أعد التشغيل.']
++        : cut === 'surcharge' ? ['Trop d’appareils à la fois : I dépasse 16 A, les fils chauffent. Le disjoncteur coupe le courant pour éviter l’incendie.', 'أجهزة كثيرة في آن واحد: تتجاوز الشدة 16 A وتسخن الأسلاك. يقطع القاطع التيار لتجنب الحريق.']
+         : cut === 'diff' ? ['Le courant fuit par la carcasse vers la terre : le disjoncteur différentiel (30 mA) le détecte et coupe tout. Personne n’est électrocuté.', 'يتسرب التيار عبر هيكل الفرن نحو الأرض: يكشفه القاطع التفاضلي (30 mA) ويقطع كل شيء. لا أحد يُصعق.']
+         : danger ? ['Sans fil de terre, la carcasse du four reste sous tension : la toucher, c’est faire passer le courant à travers son corps vers le sol.', 'بدون سلك الأرض يبقى هيكل الفرن تحت التوتر: لمسه يعني مرور التيار عبر الجسم نحو الأرض.']
+         : tester === 'g' ? ['Le testeur s’allume : ce trou est relié à la phase, le fil dangereux.', 'يضيء المفك الكاشف: هذا الثقب متصل بالطور، السلك الخطير.']
+@@ -465,7 +472,7 @@ sims.maison = {
+     };
+     root.querySelectorAll('[data-ap]').forEach(b => b.onclick = () => { const k = b.dataset.ap; on.has(k) ? on.delete(k) : on.add(k); b.classList.toggle('on', on.has(k)); b.setAttribute('aria-pressed', String(on.has(k))); draw(); });
+     root.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; st[k] = !st[k]; b.classList.toggle('on', st[k]); b.setAttribute('aria-pressed', String(st[k])); draw(); });
+-    root.querySelectorAll("[data-tt]").forEach(b => b.onclick = () => { tester = b.dataset.tt; if (tester === 'g') api.done('phase'); draw(); });
++    root.querySelectorAll("[data-tt]").forEach(b => b.onclick = () => { tester = b.dataset.tt; if (tester === 'g' && !cut) api.done('phase'); draw(); });
+     root.querySelector('#mR').onclick = () => { cut = ''; draw(); };
+     draw();
+   },
+-- 
+2.43.0
+
