@@ -118,7 +118,7 @@ const GEOG = (Z => {
     r => { const u = int(r, 3, 9), a = int(r, 2, 6), b = a + int(r, 1, 6);
       return ex('La quatrième proportionnelle', a + ' tickets identiques coûtent ' + a * u + ' DH. Combien coûtent ' + b + ' tickets, en DH ?', 'ما ثمن التذاكر بالدرهم؟', `${a} tickets : ${a * u} DH`, b * u,
         [[a * u + (b - a), 'On n’ajoute pas le nombre de tickets au prix.', 'لا نضيف عدد التذاكر إلى الثمن.'], [a * u * b, 'Il faut d’abord le prix d’un seul ticket.', 'نحسب أولا ثمن تذكرة واحدة.']], ['Prix d’un ticket, puis multiplie.', 'ثمن تذكرة واحدة ثم نضرب.']); },
-    r => { const p = 5 * int(r, 1, 8), v = 20 * int(r, 6, 15);
+    r => { const p = 5 * int(r, 1, 8), v = 20 * int(r, 6, 11);
       return ex('Le pourcentage', 'Un article à ' + v + ' DH est soldé à ' + p + ' %. Quel est le montant de la remise, en DH ?', 'ما قيمة التخفيض بالدرهم؟', `${p} % de ${v} DH`, v * p / 100,
         [[v - v * p / 100, 'C’est le prix après la remise, pas la remise.', 'هذا الثمن بعد التخفيض.'], [p, 'Pour cent ne veut pas dire ' + p + ' DH.', 'النسبة المئوية ليست عدد الدراهم.']], ['Multiplie le prix par le pourcentage, puis divise par 100.', 'نضرب الثمن في النسبة ثم نقسم على 100.']); },
   ];
