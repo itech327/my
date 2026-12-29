@@ -883,3 +883,4 @@
 - 2026-12-29 19:56 · 2AC (…QupsN6i1MgH3H3WSRkC): مراجعة تجارب pc2ac: الإصلاحات جاهزة ومختبرة **ولم تنشر** (بانتظار إذن المالك)، الرقعة `docs/essais/pc2ac/revue-labs-29dec.patch`.
 - 2026-12-29 20:28 · 2AC (…QupsN6i1MgH3H3WSRkC): **نُشر بإذن المالك** `pc2ac-site` `f87cd624` (للرجوع: `899b80e1`): إصلاحات مراجعة التجارب. الحجز مرفوع.
 - 2026-12-29 20:29 · 2AC (…QupsN6i1MgH3H3WSRkC): **حجز** `pc2ac-site` (`app.js`، `sims.js`، `fikra-spec.js`، `app.css`، `index.html`) و`svt2ac-site` (`app.js`، `index.html`): بقية ملاحظات المراجعة.
+- 2026-12-29 20:32 · 2AC (…QupsN6i1MgH3H3WSRkC): بقية الإصلاحات لـpc2ac وsvt2ac جاهزة **غير منشورة** (تنتظر «انشر»)، الرقعتان `restes-29dec.patch`.

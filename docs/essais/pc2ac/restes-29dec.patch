@@ -1,0 +1,196 @@
+From f0dba6126de4e28b54a4a541804e0b1202f7d913 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 29 Dec 2026 20:32:38 +0000
+Subject: [PATCH] pc2ac: Arabic on prediction and chrono, step counters on
+ missions, card count wording
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0124oQupsN6i1MgH3H3WSRkC
+---
+ site/assets/app.css       |  1 +
+ site/assets/app.js        | 17 +++++++++++++----
+ site/assets/fikra-spec.js | 16 ++++++++--------
+ site/index.html           |  8 ++++----
+ site/sims/sims.js         |  8 +++++---
+ 5 files changed, 31 insertions(+), 19 deletions(-)
+
+diff --git a/site/assets/app.css b/site/assets/app.css
+index 26910593..52adb9eb 100644
+--- a/site/assets/app.css
++++ b/site/assets/app.css
+@@ -32,6 +32,7 @@ button{font:inherit;color:inherit}
+ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+ .ar{font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic",sans-serif;direction:rtl;text-align:right;color:var(--soft);font-size:16px;line-height:1.7}
+ .lab .fb:empty{display:none}
++.pg{display:inline-block;font-weight:700;color:var(--ink);border:1.5px solid var(--line);border-radius:99px;padding:0 10px;margin-inline-end:8px}
+ .more summary .ar{margin-left:8px;display:inline-block}
+ .noar .ar{display:none!important}
+ .lt{white-space:nowrap}
+diff --git a/site/assets/app.js b/site/assets/app.js
+index 7c86e2e8..3c99b803 100644
+--- a/site/assets/app.js
++++ b/site/assets/app.js
+@@ -278,6 +278,7 @@ function lab(l, el, finish) {
+     <div id="labs">${labs.map((x, i) => `<div class="lab" data-lab="${i}"${i ? ' hidden' : ''}></div>`).join('')}</div>
+     ${l.cards ? `<h3 class="kicker" style="margin-top:22px">L’essentiel du cours <span class="ar" style="display:inline">· أساسيات الدرس</span></h3><div class="cards">${l.cards.map(c => `<details class="cc"><summary>${esc(c.t.fr)}</summary><div class="body">${c.t.ar ? `<p class="ar"><b>${ar(c.t)}</b></p>` : ''}${both(c.b)}</div></details>`).join('')}</div>` : ''}`;
+   const parts = [], need = new Set(), got = new Set(S.flags['lab:' + l.id] || []);
++  const prog = {};
+   labs.forEach((x, i) => {
+     const root = el.querySelector(`[data-lab="${i}"]`);
+     let exp;
+@@ -299,11 +300,19 @@ function lab(l, el, finish) {
+     const done = id => {
+       const key = i + ':' + id; if (got.has(key)) return;
+       got.add(key); PC.flag('lab:' + l.id, [...got]);
+-      const li = root.querySelector(`[data-m="${CSS.escape(key)}"]`); if (li) li.classList.add('ok');
++      const li = root.querySelector(`[data-m="${CSS.escape(key)}"]`); if (li) { li.classList.add('ok'); const pg = li.querySelector('.pg'); if (pg) pg.remove(); }
+       now();
+       if ([...need].every(r => got.has(r))) { if (l.labFlag) PC.flag(l.labFlag); finish(); }
+     };
+-    try { exp.mount(root.querySelector('.exp'), { done, nf, iso, reduce: reduce() }); }
++    /* missions à plusieurs étapes : l'élève voit son avancement */
++    const step = (id, k, total) => {
++      const key = i + ':' + id, li = root.querySelector(`[data-m="${CSS.escape(key)}"]`);
++      if (!li || got.has(key)) return;
++      prog[key] = `<bdi dir="ltr" class="pg"> ${Math.min(k, total)} / ${total}</bdi>`;
++      const old = li.querySelector('.pg'); if (old) old.remove();
++      li.insertAdjacentHTML('afterbegin', prog[key]); now();
++    };
++    try { exp.mount(root.querySelector('.exp'), { done, step, nf, iso, reduce: reduce() }); }
+     catch (e) { root.querySelector('.exp').innerHTML = `<p class="why no">Le labo n’a pas pu démarrer : ${esc(e.message)}</p>`; }
+   });
+   if ([...need].every(r => got.has(r))) finish();
+@@ -327,7 +336,7 @@ function lab(l, el, finish) {
+       if (tab) tab.textContent = (left.length ? '' : '✓ ') + labs[i].tab.fr;
+       if (left.length) {
+         const m = left[0];
+-        box.innerHTML = `<b>Mission ${p.missions.length - left.length + 1} sur ${p.missions.length} <span class="ar">المهمة</span></b><p>${esc(m.text)}</p>${m.ar ? `<p class="ar">${iso(m.ar)}</p>` : ''}<small>Rien à écrire : manipule, la case se coche seule. <span class="ar">لا تكتب شيئاً: حرّك وجرّب، وتظهر العلامة وحدها.</span></small>`;
++        box.innerHTML = `<b>Mission ${p.missions.length - left.length + 1} sur ${p.missions.length} <span class="ar">المهمة</span></b>${prog[m.id] || ''}<p>${esc(m.text)}</p>${m.ar ? `<p class="ar">${iso(m.ar)}</p>` : ''}<small>Rien à écrire : manipule, la case se coche seule. <span class="ar">لا تكتب شيئاً: حرّك وجرّب، وتظهر العلامة وحدها.</span></small>`;
+         return;
+       }
+       const o = parts.findIndex(q => q && q.missions.some(m => !got.has(m.id)));
+@@ -353,7 +362,7 @@ function lex(l, el, finish) {
+   el.querySelectorAll('.fc').forEach(b => b.onclick = () => {
+     b.classList.toggle('flip'); b.classList.add('seen'); seen.add(b.dataset.i);
+     $('#lc').textContent = `${seen.size} sur ${l.lexique.length}`;
+-    need(`Encore ${l.lexique.length - seen.size} carte(s) à toucher.`, `بقيت ${l.lexique.length - seen.size} بطاقة.`);
++    need(`Encore ${l.lexique.length - seen.size} carte(s) à toucher.`, `البطاقات المتبقية: ${l.lexique.length - seen.size}.`);
+     if (seen.size === l.lexique.length) finish();
+   });
+ }
+diff --git a/site/assets/fikra-spec.js b/site/assets/fikra-spec.js
+index d6fdad05..59ca73a2 100644
+--- a/site/assets/fikra-spec.js
++++ b/site/assets/fikra-spec.js
+@@ -236,7 +236,7 @@ var FikraSpec = (function () {
+       const gst = { mode: 0, g: null, truth: 0 }, dst = { on: 0, cible: NaN, round: 0, score: 0, streak: 0, end: 0, timer: null };
+       if (SC) { SC.gst = gst; host = document.createElement('div'); host.className = 'fscene-host'; root.prepend(host); }
+       let ui = null;
+-      if (GU || DF) { ui = document.createElement('div'); ui.innerHTML = `<div class="fx-ui">${GU ? '<button type="button" class="b" id="fx-g">Je prédis sur le dessin</button>' : ''}${DF ? '<button type="button" class="b" id="fx-d">Défi chrono</button>' : ''}</div><div class="fx-time" hidden><i></i></div><p class="fx-msg" aria-live="polite"></p>`; if (host) host.after(ui); else root.prepend(ui); }
++      if (GU || DF) { ui = document.createElement('div'); ui.innerHTML = `<div class="fx-ui">${GU ? '<button type="button" class="b" id="fx-g">Je prédis sur le dessin · أتوقع على الرسم</button>' : ''}${DF ? '<button type="button" class="b" id="fx-d">Défi chrono · تحدي الوقت</button>' : ''}</div><div class="fx-time" hidden><i></i></div><p class="fx-msg" aria-live="polite"></p>`; if (host) host.after(ui); else root.prepend(ui); }
+       const msg = t => { if (ui) ui.querySelector('.fx-msg').innerHTML = t; };
+       const extras = () => ({ defi: dst.on, cible: dst.on ? dst.cible : NaN, guess: gst.mode });
+       const paint = env => { if (!host) return; last = env; const tm = SC.anim && !api.reduce ? (performance.now() - t0) / 1000 : 0, e = Object.assign({ t: tm, sec: tm }, env, extras()); host.replaceChildren(sceneSvg(SC, e, api.nf)); };
+@@ -261,23 +261,23 @@ var FikraSpec = (function () {
+       }
+       if (GU) { const bg = ui.querySelector('#fx-g');
+         bg.addEventListener('click', () => {
+-          if (gst.mode === 0) { if (dst.on) return; gst.mode = 1; gst.g = GU.axis === 'x' ? SC.w / 2 : SC.h / 2; lock(true); bg.textContent = 'Vérifier ma prédiction';
+-            msg(esc(GU.text) + ' <small>(glisse le repère violet sur le dessin)</small>'); paint(last); }
++          if (gst.mode === 0) { if (dst.on) return; gst.mode = 1; gst.g = GU.axis === 'x' ? SC.w / 2 : SC.h / 2; lock(true); bg.textContent = 'Vérifier ma prédiction · تحقق من توقعي';
++            msg(esc(GU.text) + ' <small>(glisse le repère violet sur le dessin)</small><span class="ar" lang="ar" dir="rtl" style="display:block">اسحب العلامة البنفسجية على الرسم ثم تحقق.</span>'); paint(last); }
+           else if (gst.mode === 1) { gst.mode = 2; gst.truth = GU.truth(last); const err = Math.abs(gst.g - gst.truth);
+             const val = GU.scale ? api.nf(err / GU.scale, 1) + (GU.unit ? ' ' + esc(GU.unit) : '') : '';
+-            msg(err <= GU.tol ? `<b style="color:var(--glow-text)">Bien vu !</b> Le trait vert est la vraie position${val ? ' (écart ' + val + ')' : ''}.` : `<b style="color:var(--heat-text)">Pas tout à fait.</b> Le trait vert est la vraie position${val ? ' : écart ' + val : ''}. Cherche pourquoi.`);
+-            bg.textContent = 'Continuer'; if (GU.mission) api.done(GU.mission); paint(last); }
+-          else { gst.mode = 0; gst.g = null; lock(false); bg.textContent = 'Je prédis sur le dessin'; msg(''); paint(last); } }); }
++            msg(err <= GU.tol ? `<b style="color:var(--glow-text)">Bien vu !</b> Le trait vert est la vraie position${val ? ' (écart ' + val + ')' : ''}.<span class="ar" lang="ar" dir="rtl" style="display:block">أحسنت. الخط الأخضر هو الموضع الصحيح.</span>` : `<b style="color:var(--heat-text)">Pas tout à fait.</b> Le trait vert est la vraie position${val ? ' : écart ' + val : ''}. Cherche pourquoi.<span class="ar" lang="ar" dir="rtl" style="display:block">ليس تماماً. الخط الأخضر هو الموضع الصحيح. ابحث عن السبب.</span>`);
++            bg.textContent = 'Continuer · تابع'; if (GU.mission) api.done(GU.mission); paint(last); }
++          else { gst.mode = 0; gst.g = null; lock(false); bg.textContent = 'Je prédis sur le dessin · أتوقع على الرسم'; msg(''); paint(last); } }); }
+       if (DF) { const bd = ui.querySelector('#fx-d'), bar = ui.querySelector('.fx-time'), bi = bar.querySelector('i');
+         const key = 'fikra-defi:' + location.pathname; const best = () => { try { return +localStorage.getItem(key) || 0; } catch (e) { return 0; } };
+         const tpl = () => esc(DF.text).replace(/\{cible\}/g, api.nf(dst.cible, 2));
+         const next = () => { dst.round++; if (dst.round > DF.rounds) return stop(true); let c, k = 0, now = last[DF.output];
+           do { c = DF.gen(); k++; } while (Math.abs(c - now) <= DF.tol && k < 30); dst.cible = c; dst.end = performance.now() + DF.time * 1000;
+           msg(`<b>${dst.round} / ${DF.rounds}</b> · ${tpl()} · score <b>${dst.score}</b>${dst.streak > 1 ? ' · série ' + dst.streak : ''}`); paint(last); };
+-        const stop = done => { clearInterval(dst.timer); dst.on = 0; bar.hidden = true; bd.textContent = 'Défi chrono'; if (GU) ui.querySelector('#fx-g').disabled = false;
++        const stop = done => { clearInterval(dst.timer); dst.on = 0; bar.hidden = true; bd.textContent = 'Défi chrono · تحدي الوقت'; if (GU) ui.querySelector('#fx-g').disabled = false;
+           if (done) { const b = best(), nb = Math.max(b, dst.score); try { localStorage.setItem(key, nb); } catch (e) {} msg(`Défi terminé : <b>${dst.score} points</b>${dst.score > b ? ' · nouveau record !' : ' · record ' + b}.`); } else msg('');
+           if (last) paint(last); };
+-        bd.addEventListener('click', () => { if (dst.on) return stop(false); if (gst.mode) return; Object.assign(dst, { on: 1, round: 0, score: 0, streak: 0 }); bar.hidden = false; bd.textContent = 'Arrêter le défi'; if (GU) ui.querySelector('#fx-g').disabled = true; next();
++        bd.addEventListener('click', () => { if (dst.on) return stop(false); if (gst.mode) return; Object.assign(dst, { on: 1, round: 0, score: 0, streak: 0 }); bar.hidden = false; bd.textContent = 'Arrêter le défi · أوقف التحدي'; if (GU) ui.querySelector('#fx-g').disabled = true; next();
+           dst.timer = setInterval(() => { const left = (dst.end - performance.now()) / 1000; bi.style.width = Math.max(0, 100 * left / DF.time) + '%';
+             if (left <= 0) { dst.streak = 0; msg(`Temps écoulé : la cible était ${api.nf(dst.cible, 2)}.`); setTimeout(() => dst.on && next(), 900); dst.end = Infinity; } }, 100); });
+         SC && (SC.dcheck = env => { if (!dst.on || !isFinite(dst.end)) return; if (Math.abs(env[DF.output] - dst.cible) <= DF.tol + 1e-9) {
+diff --git a/site/index.html b/site/index.html
+index a54a521f..5fe1f55f 100644
+--- a/site/index.html
++++ b/site/index.html
+@@ -9,7 +9,7 @@
+ <meta name="theme-color" content="#0E1A38">
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1A38'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%232BB6D6' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23E9A23B'/%3E%3Ccircle cx='25' cy='16' r='2.4' fill='%233DAE7C'/%3E%3C/svg%3E">
+ <link rel="stylesheet" href="assets/fonts.css?v=20261220d">
+-<link rel="stylesheet" href="assets/app.css?v=20261229v">
++<link rel="stylesheet" href="assets/app.css?v=20261229w">
+ <link rel="stylesheet" href="assets/art.css?v=20261220d">
+ </head>
+ <body>
+@@ -33,9 +33,9 @@
+ <main id="view" tabindex="-1"></main>
+ <div class="toast" id="toast" role="status" aria-live="polite"></div>
+ 
+-<script src="assets/fikra-spec.js?v=20261220d"></script>
+-<script src="assets/app.js?v=20261229v"></script>
+-<script src="sims/sims.js?v=20261229u"></script>
++<script src="assets/fikra-spec.js?v=20261229w"></script>
++<script src="assets/app.js?v=20261229w"></script>
++<script src="sims/sims.js?v=20261229w"></script>
+ <script src="lessons/specs.js?v=20261220d"></script>
+ <script src="lessons/s1.js?v=20261220d"></script>
+ <script src="lessons/s2.js?v=20261229u"></script>
+diff --git a/site/sims/sims.js b/site/sims/sims.js
+index 64173e45..09e876e3 100644
+--- a/site/sims/sims.js
++++ b/site/sims/sims.js
+@@ -34,6 +34,7 @@ sims.molmodel = {
+       root.querySelector('#ma').textContent = m.atoms.length;
+       root.querySelector('#mk').textContent = simple ? 'simple' : 'composé'; root.querySelector('#mka').textContent = simple ? 'بسيط' : 'مركب';
+       seen.add(i); kinds.add(simple);
++      api.step('quatre', seen.size, 4);
+       if (seen.size >= 4) api.done('quatre');
+       if (kinds.size === 2) api.done('deux');
+       if (m.id === 'CO2' || m.id === 'CO') { seen.has(4) && seen.has(7) && api.done('co'); }
+@@ -115,7 +116,7 @@ sims.syringe = {
+       root.querySelector('#sv').textContent = V + ' mL';
+       if (closed && V <= 20) api.done('comprime');
+       if (closed && V >= 60) api.done('detend');
+-      if (!closed) { moved.add(V); if (moved.size >= 3) api.done('ouvert'); }
++      if (!closed) { moved.add(V); api.step('ouvert', moved.size, 3); if (moved.size >= 3) api.done('ouvert'); }
+     };
+     inp.addEventListener('input', draw);
+     wireSeg(root, '.seg', v => { closed = v === '1'; if (closed) { mass = +inp.value * 1.3 / 1000; inp.value = 40; mass = 40 * 1.3 / 1000; } moved.clear(); draw(); });
+@@ -146,7 +147,7 @@ sims.firetriangle = {
+     root.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+       const k = b.dataset.k, wasBurning = st.fuel && st.ox && st.heat;
+       st[k] = !st[k]; b.classList.toggle('on', st[k]); b.setAttribute('aria-pressed', String(st[k]));
+-      if (wasBurning && !st[k]) { cut.add(k); if (cut.size >= 3) api.done('trois'); }
++      if (wasBurning && !st[k]) { cut.add(k); api.step('trois', cut.size, 3); if (cut.size >= 3) api.done('trois'); }
+       draw();
+     });
+     draw();
+@@ -236,10 +237,11 @@ sims.balance = {
+       const v = root.querySelector('#eqv'); v.className = 'why ' + (ok ? 'ok' : 'no');
+       v.innerHTML = ok ? (g > 1 ? `Équilibrée, mais tous les coefficients se divisent par ${g} : prends les plus petits entiers.<span class="ar" style="display:block">موزونة، لكن كل المعاملات تقبل القسمة على ${g}: خذ أصغر الأعداد الصحيحة.</span>` : 'Équilibrée : autant d’atomes de chaque sorte avant et après.<span class="ar" style="display:block">موزونة: نفس عدد ذرات كل نوع قبل التفاعل وبعده.</span>')
+         : `Pas encore. Avant ≠ après pour ${diff}.<span class="ar" lang="ar" dir="rtl" style="display:block">ليس بعد. العدد قبل التفاعل لا يساوي العدد بعده: ${diff}</span>`;
+-      if (ok && g === 1) { solved.add(i); PC.flag('eqSet', [...solved]); PC.flag('eqBalanced', solved.size); api.done('un'); if (solved.size >= 3) api.done('trois'); if (i === 6) api.done('butane'); }
++      if (ok && g === 1) { solved.add(i); PC.flag('eqSet', [...solved]); PC.flag('eqBalanced', solved.size); api.step('trois', solved.size, 3); api.done('un'); if (solved.size >= 3) api.done('trois'); if (i === 6) api.done('butane'); }
+     };
+     root.addEventListener('click', ev => { const b = ev.target.closest('[data-m]'); if (!b) return; const k = +b.dataset.m; co[k] = Math.max(1, Math.min(13, co[k] + +b.dataset.d)); render(); });
+     wireSeg(root, '.seg', v => { i = +v; co = []; render(); });
++    if (solved.size) api.step('trois', solved.size, 3);
+     render();
+   },
+ };
+-- 
+2.43.0
+
