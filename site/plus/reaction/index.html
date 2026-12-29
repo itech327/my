@@ -32,7 +32,7 @@ button.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);opaci
 small{font-size:16px;color:var(--soft);line-height:1.6;display:block}
 </style></head><body><main id="app"></main><a href="../../#/l/reaction" style="display:block;text-align:center;padding:14px;margin:8px 16px 20px;min-height:44px;box-sizing:border-box;color:inherit;font-family:Changa,sans-serif;font-size:16px;text-decoration:none">← رجع للدرس · Retour à la leçon</a>
 <script>
-const AUDIO=["1.mp3?v=1","2.mp3?v=1","3.mp3?v=1","4.mp3?v=1"];
+const AUDIO=["1.mp3?v=2","2.mp3?v=1","3.mp3?v=1","4.mp3?v=1"];
 const app=document.getElementById('app'), $=s=>app.querySelector(s);
 const tries=[0,0,0,0]; let au=null, raf=0;
 const clamp=x=>Math.max(0,Math.min(1,x)), ph=(t,a,d=1)=>clamp((t-a)/d), lerp=(a,b,k)=>a+(b-a)*k;
@@ -47,11 +47,11 @@ const atom=(x,y,l,r=24)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${l==='C'?'
 const flame=(x,y,s,t)=>s<=0?'':`<g transform="translate(${x} ${y}) scale(${s} ${s*(1+.08*Math.sin(t*11))})"><path d="M0-48C22-22 26-6 18 8C12 20-12 20-18 8C-26-6-10-18 0-48Z" fill="#FF8A3D"/><path d="M0-22C10-8 12 2 7 10C3 16-4 16-8 10C-12 2-4-8 0-22Z" fill="#FFE08A"/></g>`;
 const DRAW=[
  t=>{const m=ph(t,.6,3.5), b=ph(t,8,4.5);
-  return `${T(268,34,'الثلج يذوب',21)}<g transform="translate(268 150)"><ellipse cy="52" rx="${18+52*m}" ry="${4+10*m}" fill="#6FC3F0"/><rect x="${-36*(1-m*.95)}" y="${52-70*(1-m)}" width="${72*(1-m*.95)}" height="${70*(1-m)}" rx="10" fill="#CDEBFF" stroke="#fff" stroke-width="3"/></g>
+  return `${T(268,34,'الثلج ينصهر',21)}<g transform="translate(268 150)"><ellipse cy="52" rx="${18+52*m}" ry="${4+10*m}" fill="#6FC3F0"/><rect x="${-36*(1-m*.95)}" y="${52-70*(1-m)}" width="${72*(1-m*.95)}" height="${70*(1-m)}" rx="10" fill="#CDEBFF" stroke="#fff" stroke-width="3"/></g>
   ${T(92,34,'الورقة تحترق',21)}<g transform="translate(92 140)"><rect x="-34" y="${-48+96*b}" width="68" height="${96*(1-b)}" fill="#F7F1E1"/>${flame(0,-44+96*b,b>0&&b<1?1.1:0,t)}<ellipse cy="56" rx="${48*b}" ry="${9*b}" fill="#8A8F9C"/>${[0,1,2].map(i=>{const u=(t*.45+i/3)%1;return b>0?`<circle cx="${(i-1)*14}" cy="${-30-70*u}" r="${6+10*u}" fill="#9AA0AD" opacity="${(1-u)*.6}"/>`:''}).join('')}</g>
   ${m>=1?T(268,184,'ماء',20):''}${b>=1?T(92,180,'رماد',20):''}
-  ${t>5.6?`<rect x="196" y="232" width="144" height="34" rx="17" fill="#6FC3F0"/>${T(268,256,'تحول فيزيائي',19,'#0B1630')}`:''}
-  ${t>14.3?`<rect x="20" y="232" width="144" height="34" rx="17" fill="#FFB35C"/>${T(92,256,'تحول كيميائي',19,'#0B1630')}`:''}`;},
+  ${t>5.4?`<rect x="196" y="232" width="144" height="34" rx="17" fill="#6FC3F0"/>${T(268,256,'تحول فيزيائي',19,'#0B1630')}`:''}
+  ${t>13.4?`<rect x="20" y="232" width="144" height="34" rx="17" fill="#FFB35C"/>${T(92,256,'تحول كيميائي',19,'#0B1630')}`:''}`;},
  t=>{const d=ph(t,3.9,1.6), pour=ph(t,7.4,1.8), milk=ph(t,9.8,1.6), y=lerp(30,150,d), lit=t>5.4&&t<7.2;
   return `<path d="M140 62h80v28l28 52v100q0 16-16 16H128q-16 0-16-16V142l28-52Z" fill="rgba(160,210,255,.13)" stroke="#CFE4FF" stroke-width="4"/>
   ${pour>0?`<rect x="116" y="${252-52*pour}" width="128" height="${52*pour}" rx="10" fill="rgb(${lerp(120,238,milk)},${lerp(180,238,milk)},${lerp(225,232,milk)})" opacity="${lerp(.55,.96,milk)}"/>`:''}
@@ -73,7 +73,7 @@ const DRAW=[
   ${t>11.2?`<text x="180" y="264" text-anchor="middle" direction="ltr" style="font-family:Arial,sans-serif" font-size="24" font-weight="700" fill="#FFD27A">C : 1 &#160;&#160; O : 2</text>`:''}`;}
 ];
 const CLIPS=[
- {h:'تحول فيزيائي أم كيميائي؟',fr:'Transformation physique ou chimique ?',caps:[[0,'ملّي كيدوب الثلج، كيرجع ماء.'],[2.7,'الماء هو هو، غير الحالة اللي تبدلات.'],[5.6,'هذا تحول فيزيائي.'],[7.3,'ولكن ملّي كنحرقو الورقة، كتمشي الورقة وكيخرج الرماد ودخان.'],[12.6,'تكوّنات مواد جديدة.'],[14.3,'هذا تحول كيميائي.']]},
+ {h:'تحول فيزيائي أم كيميائي؟',fr:'Transformation physique ou chimique ?',caps:[[0,'ملّي كينصهر الثلج، كيرجع ماء.'],[2.5,'الماء هو هو، غير الحالة اللي تبدلات.'],[5.4,'هذا تحول فيزيائي.'],[7.2,'ولكن ملّي كنحرقو الورقة، كتمشي الورقة وكيخرج الرماد ودخان.'],[11.8,'تكوّنات مواد جديدة.'],[13.4,'هذا تحول كيميائي.']]},
  {h:'التجربة: احتراق الكربون',fr:'La combustion du carbone',caps:[[0,'شوف التجربة.'],[1.5,'عندنا قرعة فيها ثنائي الأوكسجين.'],[3.7,'كندخلو ليها طرف ديال الفحم شاعل، التوهج كيزيد.'],[7.2,'من بعد كنزيدو ماء الجير ونحركو.'],[9.8,'ماء الجير كيتعكّر.'],[11.3,'هادي علامة على ثنائي أوكسيد الكربون.']]},
  {h:'المتفاعلات والناتج',fr:'Réactifs et produit',caps:[[0,'دابا سمّي الأمور بسمياتها.'],[2.1,'المواد اللي كتختفي سميتها المتفاعلات: الكربون وثنائي الأوكسجين.'],[7.5,'المادة اللي كتبان سميتها الناتج: ثنائي أوكسيد الكربون.'],[11.7,'السهم كنقراوه: يعطي.']]},
  {h:'وشنو وقع للذرات؟',fr:'Que deviennent les atomes ?',caps:[[0,'وشنو وقع للذرات؟'],[2,'عندنا ذرة كربون وجزيئة ثنائي الأوكسجين.'],[5.9,'فالتفاعل، الذرات كتعاود الترتيب ديالها، وكتكوّن جزيئة ثنائي أوكسيد الكربون.'],[11.2,'حتى ذرة ما ضاعت، وحتى ذرة ما تزادت.']]}
@@ -87,9 +87,9 @@ function clip(i){const c=CLIPS[i];
  play.onclick=()=>{stop(); au=new Audio(AUDIO[i]); silent=null; const a=au;
   a.play().catch(()=>{silent=performance.now();});
   play.textContent='↻ عاود من الأول'; play.classList.remove('go');
-  let last=0, moved=performance.now();
-  const step=()=>{const now=performance.now(); if(!silent){if(a.currentTime!==last){last=a.currentTime; moved=now;} else if(now-moved>2500&&!a.ended){a.pause(); silent=now-a.currentTime*1000;}}
-   const d=a.duration||15, t=silent?(performance.now()-silent)/1000:a.currentTime; paint(t); bar.style.width=Math.min(100,t/d*100)+'%'; if(a.ended||t>=d){bar.style.width='100%'; paint(d); finish(); return;} raf=requestAnimationFrame(step);}; step();};
+  let last=0, moved=performance.now(), started=false; a.onplaying=()=>{started=true; moved=performance.now();}; a.onerror=()=>{if(!silent) silent=performance.now();};
+  const step=()=>{const now=performance.now(); if(!silent){if(a.currentTime!==last){last=a.currentTime; moved=now;} else if(now-moved>(started&&a.readyState>=3?2500:12000)&&!a.ended){a.pause(); silent=now-a.currentTime*1000;}}
+   const d=a.duration||15, t=silent?(performance.now()-silent)/1000:a.currentTime; paint(t); if(!silent&&!started&&!t) cap.textContent='كيتحمّل الصوت…'; bar.style.width=Math.min(100,t/d*100)+'%'; if(a.ended||t>=d){bar.style.width='100%'; paint(d); finish(); return;} raf=requestAnimationFrame(step);}; step();};
 }
 /* missions */
 function choice(list,el,onRight){list.forEach(([label,hint])=>{const b=document.createElement('button'); b.textContent=label; b.onclick=()=>{if(!hint){b.classList.add('right'); el.querySelectorAll('button').forEach(x=>x.disabled=true); onRight();} else {b.disabled=true; msg(false,hint);}}; el.append(b);});}
@@ -102,7 +102,7 @@ function m2(){let s=0;
  const svg=$('svg'), act=$('#act'); svg.innerHTML=DRAW[1](0);
  const run=(from,to,then)=>{act.innerHTML=''; const t0=performance.now(); const f=()=>{const t=Math.min(to,from+(performance.now()-t0)/1000*2); svg.innerHTML=DRAW[1](t); if(t<to) raf=requestAnimationFrame(f); else then();}; f();};
  const btn=(l,fn)=>{act.innerHTML=''; const b=document.createElement('button'); b.className='go'; b.textContent=l; b.onclick=fn; act.append(b);};
- btn('1. دخّل الفحم الشاعل للقرعة',()=>run(2.6,6.6,()=>btn('2. زيد ماء الجير وحرّك',()=>run(7.2,11.6,()=>{act.innerHTML='<p><b>أشنو كيعني تعكّر ماء الجير؟</b></p>'; choice([['تكوّن ثنائي أوكسيد الكربون'],['الفحم ذاب فالماء','الفحم ما تقاسش الماء. ماء الجير كيكشف على غاز معيّن.'],['بقى غير الأوكسجين','الأوكسجين ما كيعكّرش ماء الجير.']].sort(()=>Math.random()-.5).map(x=>x),act,()=>{msg(true,'صحيح: مادة جديدة تكوّنات.'); next('المقطع الموالي ←',()=>clip(2));}); act.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(!b.classList.contains('right'))tries[1]++;}));}))));}
+ btn('1. دخّل الفحم الشاعل للقرعة',()=>run(2.6,6.6,()=>btn('2. زيد ماء الجير وحرّك',()=>run(7.2,11.6,()=>{act.innerHTML='<p><b>أشنو كيعني تعكّر ماء الجير؟</b></p>'; choice([['تكوّن ثنائي أوكسيد الكربون'],['الفحم ذاب فالماء','الفحم ما تقاسش الماء. ماء الجير كيكشف على غاز معيّن.'],['بقى غير ثنائي الأوكسجين','ثنائي الأوكسجين ما كيعكّرش ماء الجير.']].sort(()=>Math.random()-.5).map(x=>x),act,()=>{msg(true,'صحيح: مادة جديدة تكوّنات.'); next('المقطع الموالي ←',()=>clip(2));}); act.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(!b.classList.contains('right'))tries[1]++;}));}))));}
 function m3(){const want=['الكربون','ثنائي الأوكسجين','ثنائي أوكسيد الكربون']; let k=0;
  screen(`<h2>مهمة: كمّل الحصيلة<br><span class="fr">Le bilan de la réaction</span></h2><div class="card eq"><div class="slot"></div><b>+</b><div class="slot"></div><b>↓</b><div class="slot"></div></div><p id="ask"></p><div id="chips"></div><div id="fb"></div>`,2);
  const slots=[...app.querySelectorAll('.slot')];
