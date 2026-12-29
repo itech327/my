@@ -56,15 +56,16 @@ const DRAW=[
   return `<path d="M140 62h80v28l28 52v100q0 16-16 16H128q-16 0-16-16V142l28-52Z" fill="rgba(160,210,255,.13)" stroke="#CFE4FF" stroke-width="4"/>
   ${pour>0?`<rect x="116" y="${252-52*pour}" width="128" height="${52*pour}" rx="10" fill="rgb(${lerp(120,238,milk)},${lerp(180,238,milk)},${lerp(225,232,milk)})" opacity="${lerp(.55,.96,milk)}"/>`:''}
   ${t<7.2?`<path d="M180 14V${y-16}" stroke="#B9C0D0" stroke-width="5"/><path d="M162 ${y-8}l14-12 20 6 2 18-18 10-18-8Z" fill="${d>=1?'#FF6B35':'#3A3D48'}" stroke="#fff" stroke-width="2"/>${flame(180,y-14,lit?1.25:(t>2.5?.55:0),t)}`:''}
-  ${pour>0&&pour<1?`<path d="M300 40Q250 40 196 ${252-52*pour}" stroke="#8ECDF5" stroke-width="9" fill="none" stroke-linecap="round"/>`:''}
-  ${T(56,120,'ثنائي',19)}${T(56,146,'الأوكسجين',19)}
+  ${pour>0&&pour<1?`<path d="M262 22Q190 16 184 74L182 ${252-52*pour}" stroke="#8ECDF5" stroke-width="9" fill="none" stroke-linecap="round"/>`:''}
+  ${t<7.2?T(56,120,'ثنائي',19)+T(56,146,'الأوكسجين',19):''}
+  ${t>11.3?T(56,120,'ثنائي أوكسيد',17)+T(56,146,'الكربون',17):''}
   ${t>7.2?T(306,190,'ماء الجير',20):''}${milk>=1?T(306,220,'تعكّر',22,'#FFD27A'):''}`;},
  t=>{const a=ph(t,.2,.8), k=ph(t,2.2,.6), b=ph(t,7.5,.8), pill=(x,y,s,w,c)=>`<rect x="${x-w/2}" y="${y-28}" width="${w}" height="56" rx="14" fill="${c}"/>${T(x,y+7,s,19,'#0B1630')}`;
   return `<g opacity="${a}"><g opacity="${k}">${T(180,32,'المتفاعلات',26,'#FFB35C')}</g>${pill(280,78,'الكربون',116,'#FFE0BE')}${T(198,86,'+',32)}${pill(92,78,'ثنائي الأوكسجين',164,'#FFE0BE')}</g>
   ${t>11.6?`<path d="M180 122v36m-12-13l12 15 12-15" stroke="#fff" stroke-width="6" fill="none"/>${T(236,148,'يعطي',22)}`:''}
   <g opacity="${b}">${pill(180,200,'ثنائي أوكسيد الكربون',232,'#9BE7C4')}${T(180,262,'الناتج',26,'#9BE7C4')}</g>`;},
  t=>{const m=ph(t,6.2,3), b=4*Math.sin(t*3)*(1-m), cx=lerp(72,180,m);
-  return `${atom(cx,130-b,'C',30)}${atom(lerp(234,116,m),130+b,'O',30)}${atom(lerp(294,244,m),130+b,'O',30)}
+  return `${atom(cx,130-b-40*Math.sin(Math.PI*m),'C',30)}${atom(lerp(234,116,m),130+b+44*Math.sin(Math.PI*m),'O',30)}${atom(lerp(294,244,m),130+b,'O',30)}
   ${m<.2?`<path d="M250 ${130+b}h30" stroke="#fff" stroke-width="6"/>${T(150,140,'+',36)}`:''}
   ${m>.9?`<path d="M146 130h4M210 130h4" stroke="#fff" stroke-width="8"/>`:''}
   ${T(180,40,m<.5?'قبل التفاعل':'بعد التفاعل',24)}
@@ -86,7 +87,9 @@ function clip(i){const c=CLIPS[i];
  play.onclick=()=>{stop(); au=new Audio(AUDIO[i]); silent=null; const a=au;
   a.play().catch(()=>{silent=performance.now();});
   play.textContent='↻ عاود من الأول'; play.classList.remove('go');
-  const step=()=>{const d=a.duration||15, t=silent?(performance.now()-silent)/1000:a.currentTime; paint(t); bar.style.width=Math.min(100,t/d*100)+'%'; if(a.ended||t>=d){bar.style.width='100%'; paint(d); finish(); return;} raf=requestAnimationFrame(step);}; step();};
+  let last=0, moved=performance.now();
+  const step=()=>{const now=performance.now(); if(!silent){if(a.currentTime!==last){last=a.currentTime; moved=now;} else if(now-moved>2500&&!a.ended){a.pause(); silent=now-a.currentTime*1000;}}
+   const d=a.duration||15, t=silent?(performance.now()-silent)/1000:a.currentTime; paint(t); bar.style.width=Math.min(100,t/d*100)+'%'; if(a.ended||t>=d){bar.style.width='100%'; paint(d); finish(); return;} raf=requestAnimationFrame(step);}; step();};
 }
 /* missions */
 function choice(list,el,onRight){list.forEach(([label,hint])=>{const b=document.createElement('button'); b.textContent=label; b.onclick=()=>{if(!hint){b.classList.add('right'); el.querySelectorAll('button').forEach(x=>x.disabled=true); onRight();} else {b.disabled=true; msg(false,hint);}}; el.append(b);});}

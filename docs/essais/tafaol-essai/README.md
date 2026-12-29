@@ -5,7 +5,7 @@
 - أربعة مقاطع ناطقة (13 إلى 16 ثانية)، صوت Sada akram.
 - مهمة بعد كل مقطع، مع تلميحات.
 - الشاشة الأخيرة تعرض عدد المحاولات الخاطئة لكل مهمة. لا تُحفظ أي بيانات.
-- البناء: `python3 build.py` يقرأ `src.html` والأصوات وخطوط npm (changa, noto-naskh-arabic).
+- البناء: `npm i @fontsource/changa @fontsource/noto-naskh-arabic` ثم `python3 build.py` داخل المجلد.
 - `index.html` هو الناتج المبني.
 
 ## لم يُراجع بعد
