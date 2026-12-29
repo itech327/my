@@ -1009,5 +1009,111 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       ['Un cycliste parcourt [[27 km]] en [[45 min]]. Quelle est sa vitesse moyenne, en km/h ?', 'يقطع دراج [[27 km]] في [[45 min]]. ما سرعته المتوسطة بـ [[km/h]]؟', ['[[20,25]]', '[[36]]', '[[60]]'], 1, '[[45 min = 0,75 h]] et [[27 ÷ 0,75 = 36]].', '[[45 min = 0,75 h]] و [[27 ÷ 0,75 = 36]].', 'R'],
     ], bilan('prop', () => prop)),
   };
-  return { home, data: { rat, add, mult, qop, mid, sym, drt, pw, cl, cer, py, cos, eq, tra, ord, prop } };
+  /* ---- statistique ---- */
+  const freres = `<svg class="anim" viewBox="0 0 360 100" role="img" aria-label="Tableau : 0, 1, 2, 3 frères, effectifs 4, 9, 5, 2" direction="ltr"><rect x="120" y="10" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="147.0" y="36" class="c">0</text><rect x="174" y="10" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="201.0" y="36" class="c">1</text><rect x="228" y="10" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="255.0" y="36" class="c">2</text><rect x="282" y="10" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="309.0" y="36" class="c">3</text><rect x="120" y="50" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="147.0" y="76" class="c">4</text><rect x="174" y="50" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="201.0" y="76" class="c">9</text><rect x="228" y="50" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="255.0" y="76" class="c">5</text><rect x="282" y="50" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="309.0" y="76" class="c">2</text><text x="60" y="36" class="c">frères</text><text x="60" y="76" class="c">effectif</text></svg>`;
+  const cumul = `<svg class="anim" viewBox="0 0 360 100" role="img" aria-label="Tableau des effectifs cumulés : 4, 13, 18, 20" direction="ltr"><rect x="120" y="10" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="147.0" y="36" class="c">0</text><rect x="174" y="10" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="201.0" y="36" class="c">1</text><rect x="228" y="10" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="255.0" y="36" class="c">2</text><rect x="282" y="10" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="309.0" y="36" class="c">3</text><rect x="120" y="50" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="147.0" y="76" class="c">4</text><rect x="174" y="50" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="201.0" y="76" class="c">13</text><rect x="228" y="50" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="255.0" y="76" class="c">18</text><rect x="282" y="50" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="309.0" y="76" class="c">20</text><text x="60" y="36" class="c">frères</text><text x="60" y="76" class="c">cumulé</text></svg>`;
+  const batons = `<svg class="anim" viewBox="0 0 360 150" role="img" aria-label="Diagramme en bâtons des effectifs 4, 9, 5, 2" direction="ltr"><path d="M30 120H340" stroke="var(--ink)" stroke-width="3"/><rect x="60" y="76" width="34" height="44" fill="var(--x2)"/><text x="77" y="68" class="c">4</text><text x="77" y="142" class="c">0</text><rect x="135" y="21" width="34" height="99" fill="var(--x2)"/><text x="152" y="13" class="c">9</text><text x="152" y="142" class="c">1</text><rect x="210" y="65" width="34" height="55" fill="var(--x2)"/><text x="227" y="57" class="c">5</text><text x="227" y="142" class="c">2</text><rect x="285" y="98" width="34" height="22" fill="var(--x2)"/><text x="302" y="90" class="c">2</text><text x="302" y="142" class="c">3</text></svg>`;
+  const livres = `<svg class="anim" viewBox="0 0 360 100" role="img" aria-label="Tableau : 1, 2, 3 livres, effectifs 5, 12, 8" direction="ltr"><rect x="120" y="10" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="147.0" y="36" class="c">1</text><rect x="174" y="10" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="201.0" y="36" class="c">2</text><rect x="228" y="10" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="255.0" y="36" class="c">3</text><rect x="120" y="50" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="147.0" y="76" class="c">5</text><rect x="174" y="50" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="201.0" y="76" class="c">12</text><rect x="228" y="50" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="255.0" y="76" class="c">8</text><text x="60" y="36" class="c">livres</text><text x="60" y="76" class="c">effectif</text></svg>`;
+  const notes = `<svg class="anim" viewBox="0 0 360 100" role="img" aria-label="Tableau : notes 9, 11, 13, 15, effectifs 3, 7, 8, 2" direction="ltr"><rect x="120" y="10" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="147.0" y="36" class="c">9</text><rect x="174" y="10" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="201.0" y="36" class="c">11</text><rect x="228" y="10" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="255.0" y="36" class="c">13</text><rect x="282" y="10" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="309.0" y="36" class="c">15</text><rect x="120" y="50" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="147.0" y="76" class="c">3</text><rect x="174" y="50" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="201.0" y="76" class="c">7</text><rect x="228" y="50" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="255.0" y="76" class="c">8</text><rect x="282" y="50" width="54" height="40" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="309.0" y="76" class="c">2</text><text x="60" y="36" class="c">note</text><text x="60" y="76" class="c">effectif</text></svg>`;
+  const stat = {
+    scene: '', voix: 'voix/fawq.mp3?v=1',
+    story: ['Cinq élèves, cinq notes. Peut-on avoir quatre élèves sur cinq au-dessus de la moyenne ? Change les notes et essaie.',
+      'خمسة تلاميذ وخمس نقط. هل يمكن أن يكون أربعة من خمسة فوق المعدل؟ غيّر النقط وجرّب.'],
+    goals: [['calculer un effectif cumulé', 'حساب الحصيص المتراكم'], ['calculer une fréquence', 'حساب التردد'], ['calculer une moyenne avec des effectifs', 'حساب المعدل باستعمال الحصيصات'], ['dire ce qu’une moyenne permet d’affirmer', 'معرفة ما يسمح المعدل بقوله']],
+    order: ['A', 0, 1, 'R', 'G', 2, 3, 4, 'B'],
+    path: rat.path,
+    names: { A: rat.names.A, 0: ['Après le défi', 'بعد التحدي'], 1: ['La classe en bâtons', 'القسم بالأعمدة'], R: rat.names.R, G: rat.names.G, 2: rat.names[2], 3: rat.names[3], 4: rat.names[4], B: rat.names.B },
+    phases: rat.phases,
+  };
+  stat.views = {
+    A: quiz('A', 'Je me rappelle', 'أتذكر', ['Trois choses que tu connais déjà. Une erreur ici n’est pas grave : on te la rappelle.', 'ثلاثة أشياء تعرفها من قبل. الخطأ هنا عادي، وسنذكرك بها.'], [
+      ['Combien font [[7 + 9 + 4]] ?', 'كم يساوي [[7 + 9 + 4]]؟', ['[[20]]', '[[16]]', '[[21]]'], 0, '[[7 + 9 = 16]], puis [[16 + 4 = 20]].', '[[7 + 9 = 16]] ثم [[16 + 4 = 20]].'],
+      ['Combien font [[48 ÷ 4]] ?', 'كم يساوي [[48 ÷ 4]]؟', ['[[14]]', '[[12]]', '[[44]]'], 1, '[[4 × 12 = 48]].', '[[4 × 12 = 48]].'],
+      ['Écris [[0,3]] en pourcentage.', 'اكتب [[0,3]] على شكل نسبة مئوية.', ['[[3 %]]', '[[0,3 %]]', '[[30 %]]'], 2, '[[0,3 = 30 ÷ 100]].', '[[0,3 = 30 ÷ 100]].'],
+    ], (g, n) => `<p class="big">${g} / ${n}</p>${bi('Tu es prêt. Le défi t’attend.', 'أنت جاهز. التحدي في انتظارك.')}`),
+    R: fiche('R', {
+      cards: [
+        ['L’effectif', 'الحصيص', 'On a demandé à [[20]] élèves combien ils ont de frères. L’effectif d’une valeur est le nombre de fois où elle apparaît. L’effectif total est la somme des effectifs.', 'سألنا [[20]] تلميذاً عن عدد إخوتهم. حصيص قيمة هو عدد مرات ظهورها. الحصيص الإجمالي هو مجموع الحصيصات.', '4 + 9 + 5 + 2 = 20', freres],
+        ['L’effectif cumulé', 'الحصيص المتراكم', 'On ajoute l’effectif d’une valeur à tous ceux des valeurs plus petites.', 'نضيف حصيص القيمة إلى حصيصات القيم الأصغر منها.', '4 + 9 = 13 ; 13 + 5 = 18 ; 18 + 2 = 20', cumul],
+        ['La fréquence', 'التردد', 'C’est l’effectif divisé par l’effectif total. On l’écrit en décimal ou en pourcentage.', 'هو الحصيص مقسوماً على الحصيص الإجمالي. نكتبه عدداً عشرياً أو نسبة مئوية.', '9 ÷ 20 = 0,45 = 45 %'],
+        ['La fréquence cumulée', 'التردد المتراكم', 'C’est l’effectif cumulé divisé par l’effectif total. La dernière vaut [[100 %]].', 'هو الحصيص المتراكم مقسوماً على الحصيص الإجمالي. الأخير يساوي [[100 %]].', '13 ÷ 20 = 65 %'],
+        ['Les diagrammes', 'المبيانات', 'Diagramme en bâtons : la hauteur suit l’effectif. Diagramme circulaire : l’angle vaut la fréquence fois [[360°]].', 'المخطط بالقضبان: الارتفاع يتبع الحصيص. المخطط القطاعي: الزاوية تساوي التردد في [[360°]].', '0,45 × 360° = 162°', batons],
+        ['La moyenne', 'المعدل الحسابي', 'On multiplie chaque valeur par son effectif, on additionne, puis on divise par l’effectif total. Donc le total vaut la moyenne fois l’effectif total.', 'نضرب كل قيمة في حصيصها ثم نجمع ونقسم على الحصيص الإجمالي. إذن المجموع هو المعدل في الحصيص الإجمالي.', '0 × 4 + 1 × 9 + 2 × 5 + 3 × 2 = 25 ; 25 ÷ 20 = 1,25 ; 1,25 × 20 = 25'],
+      ],
+      example: {
+        q: ['Pointures : [[38]] ([[6]] élèves), [[39]] ([[10]] élèves), [[40]] ([[4]] élèves). Quelle est la moyenne ?', 'مقاسات الأحذية: [[38]] ([[6]] تلاميذ) و [[39]] ([[10]] تلاميذ) و [[40]] ([[4]] تلاميذ). ما المعدل؟'],
+        lines: [
+          ['6 + 10 + 4 = 20', 'L’effectif total.', 'الحصيص الإجمالي.'],
+          ['38 × 6 + 39 × 10 + 40 × 4 = 778', 'Chaque pointure compte selon son effectif.', 'كل مقاس يحسب بحصيصه.'],
+          ['778 ÷ 20 = 38,9', 'La moyenne n’est pas forcément une pointure.', 'المعدل ليس بالضرورة مقاساً.'],
+        ],
+      },
+      close: ['Retour au défi : avec [[8, 11, 11, 11, 12]], la moyenne vaut [[53 ÷ 5 = 10,6]] et quatre notes sur cinq sont au-dessus. La moyenne ne coupe pas la classe en deux.', 'نعود إلى التحدي: مع [[8, 11, 11, 11, 12]] المعدل هو [[53 ÷ 5 = 10,6]] وأربع نقط من خمس فوقه. المعدل لا يقسم القسم إلى نصفين.'],
+    }),
+    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['On a demandé à des élèves combien de livres ils ont lus. On analyse le tableau, une étape à la fois.', 'سألنا تلاميذ عن عدد الكتب التي قرؤوها. نحلل الجدول خطوة بخطوة.'], [
+      ['Étape 1 : quel est l’effectif total ?', 'الخطوة [[1]]: ما الحصيص الإجمالي؟', ['[[6]]', '[[25]]', '[[3]]'], 1, '[[5 + 12 + 8 = 25]].', '[[5 + 12 + 8 = 25]].'],
+      ['Étape 2 : quel est l’effectif cumulé de la valeur [[2]] ?', 'الخطوة [[2]]: ما الحصيص المتراكم للقيمة [[2]]؟', ['[[17]]', '[[12]]', '[[20]]'], 0, '[[5 + 12 = 17]] élèves ont lu au plus [[2]] livres.', '[[5 + 12 = 17]] تلميذاً قرؤوا كتابين على الأكثر.'],
+      ['Étape 3 : quelle est la fréquence de la valeur [[2]], en % ?', 'الخطوة [[3]]: ما تردد القيمة [[2]] بالمئة؟', ['[[12]]', '[[68]]', '[[48]]'], 2, '[[12 ÷ 25 = 0,48]], soit [[48 %]].', '[[12 ÷ 25 = 0,48]] أي [[48 %]].'],
+      ['Étape 4 : combien de livres en moyenne ?', 'الخطوة [[4]]: ما معدل عدد الكتب؟', ['[[2]]', '[[2,12]]', '[[17,67]]'], 1, '[[5 + 24 + 24 = 53]] et [[53 ÷ 25 = 2,12]].', '[[5 + 24 + 24 = 53]] و [[53 ÷ 25 = 2,12]].'],
+    ], () => bi('Total, cumul, fréquence, moyenne. À toi.', 'الإجمالي ثم المتراكم ثم التردد ثم المعدل. دورك.'), livres),
+    B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Quatre questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'أربعة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
+      ['Quel est l’effectif cumulé de la note [[11]] ?', 'ما الحصيص المتراكم للنقطة [[11]]؟', ['[[7]]', '[[10]]', '[[18]]'], 1, '[[3 + 7 = 10]].', '[[3 + 7 = 10]].', 'R', notes],
+      ['Quelle est la fréquence de la note [[13]], en % ?', 'ما تردد النقطة [[13]] بالمئة؟', ['[[40]]', '[[8]]', '[[13]]'], 0, '[[8 ÷ 20 = 0,4]], soit [[40 %]].', '[[8 ÷ 20 = 0,4]] أي [[40 %]].', 'G', notes],
+      ['Quelle est la moyenne de ces notes ?', 'ما معدل هذه النقط؟', ['[[12]]', '[[59,5]]', '[[11,9]]'], 2, '[[27 + 77 + 104 + 30 = 238]] et [[238 ÷ 20 = 11,9]].', '[[238 ÷ 20 = 11,9]].', 'G', notes],
+      ['La moyenne d’un contrôle est [[10]]. Qu’est-ce qui est toujours vrai ?', 'معدل فرض هو [[10]]. ما الصحيح دائماً؟', [['La moitié des élèves a plus de [[10]]', 'نصف التلاميذ لهم أكثر من [[10]]'], ['Au moins un élève a exactement [[10]]', 'تلميذ على الأقل له [[10]] بالضبط'], ['Le total des notes est [[10]] fois le nombre d’élèves', 'مجموع النقط يساوي [[10]] مرات عدد التلاميذ']], 2, 'Moyenne = total ÷ nombre, donc total = moyenne × nombre.', 'المعدل هو المجموع على العدد، إذن المجموع هو المعدل في العدد.', 'R'],
+    ], bilan('stat', () => stat)),
+  };
+  /* ---- pyramides et cônes ---- */
+  const pyram = `<svg class="anim" viewBox="0 0 360 170" role="img" aria-label="Pyramide à base carrée, sommet S et hauteur SH" direction="ltr"><path d="M70 140L230 140L290 100L180 16Z" stroke="var(--ink)" stroke-width="2.5" fill="none"/><path d="M230 140L180 16L70 140" stroke="var(--ink)" stroke-width="2.5" fill="none"/><path d="M70 140L130 100L290 100M130 100L180 16" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-dasharray="6 5"/><path d="M180 16V120" stroke="var(--u)" stroke-width="3" stroke-dasharray="7 4"/><text x="180" y="12" class="c">S</text><text x="192" y="128" class="c">H</text></svg>`;
+  const cone1 = `<svg class="anim" viewBox="0 0 360 170" role="img" aria-label="Cône obtenu en faisant tourner un triangle rectangle" direction="ltr"><path d="M100 130L180 16L260 130" stroke="var(--ink)" stroke-width="2.5" fill="none"/><ellipse cx="180" cy="130" rx="80" ry="22" stroke="var(--ink)" stroke-width="2.5" fill="none"/><path d="M180 16V130H260Z" fill="var(--x2)" opacity=".35"/><path d="M180 16V130H260" stroke="var(--u)" stroke-width="3" fill="none"/><text x="168" y="80" class="c">h</text><text x="218" y="124" class="c">r</text><text x="236" y="70" class="c">g</text></svg>`;
+  const patron = `<svg class="anim" viewBox="0 0 360 200" role="img" aria-label="Patron d’une pyramide à base carrée : un carré et quatre triangles" direction="ltr"><g stroke="var(--ink)" stroke-width="2.5" fill="none"><path d="M140 60h80v80h-80Z"/><path d="M140 60L180 8L220 60M220 60L272 100L220 140M220 140L180 192L140 140M140 140L88 100L140 60"/></g></svg>`;
+  const cone = {
+    scene: '', voix: 'voix/qam.mp3?v=1',
+    story: ['Un cône et un cylindre ont la même base et la même hauteur. Combien de cônes pleins faut-il pour remplir le cylindre ? Devine, puis verse.',
+      'مخروط وأسطوانة لهما نفس القاعدة ونفس الارتفاع. كم مخروطاً مملوءاً يلزم لملء الأسطوانة؟ خمّن ثم صبّ.'],
+    goals: [['reconnaître la pyramide, le cône et leurs éléments', 'التعرف على الهرم والمخروط وعناصرهما'], ['calculer le volume d’une pyramide', 'حساب حجم الهرم'], ['calculer le volume d’un cône', 'حساب حجم المخروط'], ['calculer une aire latérale', 'حساب المساحة الجانبية']],
+    order: ['A', 0, 1, 'R', 'G', 2, 3, 4, 'B'],
+    path: rat.path,
+    names: { A: rat.names.A, 0: ['Après le défi', 'بعد التحدي'], 1: ['La pyramide et son prisme', 'الهرم وموشوره'], R: rat.names.R, G: rat.names.G, 2: rat.names[2], 3: rat.names[3], 4: rat.names[4], B: rat.names.B },
+    phases: rat.phases,
+  };
+  cone.views = {
+    A: quiz('A', 'Je me rappelle', 'أتذكر', ['Trois choses que tu connais déjà. Une erreur ici n’est pas grave : on te la rappelle.', 'ثلاثة أشياء تعرفها من قبل. الخطأ هنا عادي، وسنذكرك بها.'], [
+      ['Quelle est l’aire d’un carré de côté [[7 cm]], en cm² ?', 'ما مساحة مربع ضلعه [[7 cm]]؟', ['[[28]]', '[[49]]', '[[14]]'], 1, '[[7 × 7 = 49]].', '[[7 × 7 = 49]].'],
+      ['Quelle est l’aire d’un disque de rayon [[5 cm]], en cm² ?', 'ما مساحة قرص شعاعه [[5 cm]]؟', ['[[25 × π]]', '[[10 × π]]', '[[5 × π]]'], 0, 'Aire du disque : [[π × r × r]].', 'مساحة القرص: [[π × r × r]].'],
+      ['Un triangle a une base de [[12 cm]] et une hauteur de [[5 cm]]. Son aire, en cm² ?', 'مثلث قاعدته [[12 cm]] وارتفاعه [[5 cm]]. ما مساحته؟', ['[[60]]', '[[17]]', '[[30]]'], 2, '[[12 × 5 ÷ 2 = 30]].', '[[12 × 5 ÷ 2 = 30]].'],
+    ], (g, n) => `<p class="big">${g} / ${n}</p>${bi('Tu es prêt. Le défi t’attend.', 'أنت جاهز. التحدي في انتظارك.')}`),
+    R: fiche('R', {
+      cards: [
+        ['La pyramide', 'الهرم', 'Une base qui est un polygone, des faces latérales triangulaires et un sommet. La hauteur est la distance du sommet au plan de la base.', 'قاعدة مضلعة وأوجه جانبية مثلثة ورأس. الارتفاع هو المسافة بين الرأس ومستوى القاعدة.', '', pyram],
+        ['Le volume de la pyramide', 'حجم الهرم', 'On multiplie l’aire de la base B par la hauteur h, puis on prend le tiers.', 'نضرب مساحة القاعدة B في الارتفاع h ثم نأخذ الثلث.', 'V = {1/3} × B × h ; {1/3} × 36 × 10 = 120 cm³'],
+        ['Le cône de révolution', 'المخروط الدوراني', 'On fait tourner un triangle rectangle autour d’un côté de l’angle droit. La base est un disque de rayon r. La génératrice g relie le sommet à un point du cercle.', 'ندير مثلثاً قائم الزاوية حول أحد ضلعي الزاوية القائمة. القاعدة قرص شعاعه r. المولد g يصل الرأس بنقطة من الدائرة.', '', cone1],
+        ['Le volume du cône', 'حجم المخروط', 'La même règle que la pyramide, avec l’aire du disque.', 'نفس قاعدة الهرم مع مساحة القرص.', 'V = {1/3} × π × r × r × h ; {1/3} × π × 25 × 6 = 50 × π cm³'],
+        ['Le patron et l’aire latérale', 'النشر والمساحة الجانبية', 'En dépliant une pyramide, on voit ses triangles. L’aire latérale est la somme de leurs aires, sans la base. Ici : côté de la base [[8 cm]], hauteur de chaque face [[5 cm]].', 'بنشر الهرم نرى مثلثاته. المساحة الجانبية هي مجموع مساحاتها دون القاعدة. هنا: ضلع القاعدة [[8 cm]] وارتفاع كل وجه [[5 cm]].', '4 × (8 × 5 ÷ 2) = 80 cm²', patron],
+        ['L’aire latérale du cône', 'المساحة الجانبية للمخروط', 'Elle vaut π fois le rayon fois la génératrice g.', 'تساوي π في الشعاع في المولد g.', 'π × r × g ; π × 6 × 10 = 60 × π cm²'],
+      ],
+      example: {
+        q: ['Une pyramide a une base carrée de côté [[5 cm]] et une hauteur de [[12 cm]]. Quel est son volume ?', 'هرم قاعدته مربع ضلعه [[5 cm]] وارتفاعه [[12 cm]]. ما حجمه؟'],
+        lines: [
+          ['B = 5 × 5 = 25 cm²', 'D’abord l’aire de la base.', 'أولاً مساحة القاعدة.'],
+          ['25 × 12 = 300', 'Base fois hauteur.', 'القاعدة في الارتفاع.'],
+          ['300 ÷ 3 = 100 cm³', 'On prend le tiers.', 'نأخذ الثلث.'],
+        ],
+      },
+      close: ['Retour au défi : le cylindre vaut [[π × r × r × h]] et le cône en est le tiers. Il faut donc [[3]] cônes.', 'نعود إلى التحدي: حجم الأسطوانة [[π × r × r × h]] وحجم المخروط ثلثه. إذن يلزم [[3]] مخاريط.'],
+    }),
+    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['Un cône : rayon [[9 cm]], hauteur [[12 cm]], génératrice g de [[15 cm]]. On calcule, une étape à la fois.', 'مخروط: شعاعه [[9 cm]] وارتفاعه [[12 cm]] والمولد g طوله [[15 cm]]. نحسب خطوة بخطوة.'], [
+      ['Étape 1 : quelle est l’aire de la base, en cm² ?', 'الخطوة [[1]]: ما مساحة القاعدة؟', ['[[18 × π]]', '[[81 × π]]', '[[9 × π]]'], 1, '[[π × 9 × 9 = 81 × π]].', '[[π × 9 × 9 = 81 × π]].'],
+      ['Étape 2 : quel est le volume, en cm³ ?', 'الخطوة [[2]]: ما الحجم؟', ['[[972 × π]]', '[[405 × π]]', '[[324 × π]]'], 2, '[[81 × 12 ÷ 3 = 324]].', '[[81 × 12 ÷ 3 = 324]].'],
+      ['Étape 3 : quel calcul donne l’aire latérale ?', 'الخطوة [[3]]: أي عملية تعطي المساحة الجانبية؟', ['[[π × 9 × 15]]', '[[π × 9 × 12]]', '[[π × 9 × 9]]'], 0, 'Pour l’aire latérale on prend la génératrice g, pas la hauteur.', 'نأخذ المولد g وليس الارتفاع.'],
+      ['Étape 4 : quelle est l’aire latérale, en cm² ?', 'الخطوة [[4]]: كم المساحة الجانبية؟', ['[[108 × π]]', '[[135 × π]]', '[[216 × π]]'], 1, '[[9 × 15 = 135]].', '[[9 × 15 = 135]].'],
+    ], () => bi('Base, volume avec h, aire latérale avec g. À toi.', 'القاعدة ثم الحجم بالارتفاع h ثم المساحة الجانبية بالمولد g. دورك.'), cone1),
+    B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Quatre questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'أربعة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
+      ['Dans une pyramide, la hauteur est…', 'في الهرم، الارتفاع هو…', [['la longueur d’une arête latérale', 'طول حرف جانبي'], ['la distance du sommet au plan de la base', 'المسافة بين الرأس ومستوى القاعدة'], ['le côté de la base', 'ضلع القاعدة']], 1, 'Elle est perpendiculaire au plan de la base.', 'هو عمودي على مستوى القاعدة.', 'R'],
+      ['Une pyramide a une base rectangulaire de [[6 cm]] sur [[4 cm]] et une hauteur de [[9 cm]]. Son volume, en cm³ ?', 'هرم قاعدته مستطيل بعداه [[6 cm]] و [[4 cm]] وارتفاعه [[9 cm]]. ما حجمه؟', ['[[216]]', '[[108]]', '[[72]]'], 2, '[[6 × 4 × 9 = 216]] puis [[216 ÷ 3 = 72]].', '[[216 ÷ 3 = 72]].', 'R'],
+      ['Un cône a un rayon de [[4 cm]] et une hauteur de [[15 cm]]. Son volume, en cm³ ?', 'مخروط شعاعه [[4 cm]] وارتفاعه [[15 cm]]. ما حجمه؟', ['[[80 × π]]', '[[240 × π]]', '[[20 × π]]'], 0, '[[4 × 4 × 15 ÷ 3 = 80]].', '[[4 × 4 × 15 ÷ 3 = 80]].', 'G'],
+      ['Un cône a un rayon de [[7 cm]] et sa génératrice g mesure [[10 cm]]. Son aire latérale, en cm² ?', 'مخروط شعاعه [[7 cm]] ومولده g طوله [[10 cm]]. ما مساحته الجانبية؟', ['[[49 × π]]', '[[70 × π]]', '[[140 × π]]'], 1, '[[π × 7 × 10 = 70 × π]].', '[[π × 7 × 10 = 70 × π]].', 'R'],
+    ], bilan('cone', () => cone)),
+  };
+  return { home, data: { rat, add, mult, qop, mid, sym, drt, pw, cl, cer, py, cos, eq, tra, ord, prop, stat, cone } };
 };

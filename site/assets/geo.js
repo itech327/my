@@ -151,6 +151,9 @@ const GEOG = (Z => {
     r => { const m = int(r, 10, 14), a = m + int(r, -2, 2), b = m + int(r, -2, 2), c = m + int(r, -2, 2);
       return ex('La note qui manque', 'Notes : ' + a + ' ; ' + b + ' ; ' + c + '. Quelle quatrième note donne une moyenne de ' + m + ' ?', 'ما النقطة الرابعة؟', `${a} ; ${b} ; ${c} ; ?`, 4 * m - a - b - c,
         [[m, 'La moyenne voulue n’est pas forcément la note à avoir.', 'المعدل ليس هو النقطة.']], ['Total voulu moins total actuel.', 'المجموع المطلوب ناقص الحالي.']); },
+    r => { const n = int(r, 0, 1) ? 10 : 50, a = int(r, 2, 9);
+      return ex('La fréquence', 'Une valeur a un effectif de ' + a + ' sur un effectif total de ' + n + '. Sa fréquence en % ?', 'ما التردد بالمئة؟', `${a} sur ${n}`, 100 * a / n,
+        [[a, 'C’est l’effectif, pas la fréquence.', 'هذا الحصيص.'], [n, 'C’est l’effectif total.', 'هذا الحصيص الإجمالي.']], ['Effectif ÷ total, puis × 100.', 'الحصيص على الإجمالي ثم في 100.']); },
   ];
 
   const coneg = [
@@ -166,6 +169,12 @@ const GEOG = (Z => {
     r => { const B = int(r, 4, 20), h = 3 * int(r, 1, 4);
       return ex('La hauteur', 'Une pyramide a un volume de ' + B * h / 3 + ' cm³ et une base de ' + B + ' cm². Hauteur en cm ?', 'ما الارتفاع؟', `V = ${B * h / 3} ; B = ${B}`, h,
         [[h / 3, 'Il faut d’abord multiplier le volume par 3.', 'نضرب الحجم في 3 أولا.']], ['h = 3 × V ÷ B.', 'h = 3 × V ÷ B.']); },
+    r => { const c = int(r, 3, 9), f = 2 * int(r, 3, 6);
+      return ex('L’aire latérale d’une pyramide', 'Pyramide à base carrée de côté ' + c + ' cm. Chaque face latérale a une hauteur de ' + f + ' cm. Aire latérale en cm² ?', 'ما المساحة الجانبية؟', `côté ${c} ; face ${f}`, 2 * c * f,
+        [[c * f / 2, 'C’est une seule face. Il y en a quatre.', 'هذا وجه واحد، وهناك أربعة.'], [4 * c * f, 'L’aire d’un triangle se divise par 2.', 'مساحة المثلث تقسم على 2.']], ['4 × (côté × hauteur de face ÷ 2).', 'أربعة مثلثات.']); },
+    r => { const rr = int(r, 2, 5), s = rr + int(r, 2, 6);
+      return ex('L’aire latérale d’un cône', 'Un cône a un rayon de ' + rr + ' cm et une génératrice g de ' + s + ' cm. Son aire latérale est k × π. Que vaut k ?', 'ما قيمة k؟', `r = ${rr} ; g = ${s}`, rr * s,
+        [[rr * rr, 'C’est la base. Il faut r × g.', 'هذه القاعدة.'], [2 * rr * s, 'La formule est π × r × g.', 'القانون: π في r في g.']], ['π × r × g.', 'π في r في g.']); },
   ];
 
   /* axes du labo : un point et une direction */
@@ -416,18 +425,18 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
   const stats = el => {
     const box = head(el, 'La classe en bâtons', 'القسم بالأعمدة');
     const N = [6, 8, 10, 12, 14];
-    const ms = [['Au moins 8 élèves et une moyenne de 12.', '8 تلاميذ على الأقل والمعدل 12.'], ['Le mode est 8, mais la moyenne dépasse 10.', 'المنوال 8 لكن المعدل أكبر من 10.'], ['Au moins 10 élèves, et exactement la moitié a 8 ou moins.', '10 تلاميذ على الأقل، ونصفهم بالضبط 8 أو أقل.']];
+    const ms = [['Au moins 8 élèves et une moyenne de 12.', '8 تلاميذ على الأقل والمعدل 12.'], ['La note 8 a une fréquence de 40 %, mais la moyenne dépasse 10.', 'تردد النقطة 8 هو 40 % لكن المعدل أكبر من 10.'], ['Au moins 10 élèves, et exactement la moitié a 8 ou moins.', '10 تلاميذ على الأقل، ونصفهم بالضبط 8 أو أقل.']];
     const got = new Set();
     box.innerHTML = `${bi('Choisis combien d’élèves ont chaque note. Sous chaque note : l’effectif cumulé.', 'اختر عدد التلاميذ في كل نقطة. تحت كل نقطة: الحصيص المتراكم.')}<div id="fig"></div>${N.map(n => slider('n' + n, 'note ' + n, 0, 6, 1)).join('')}<div class="eq" id="e" aria-live="polite"></div><ul class="missions">${ms.map((m, i) => `<li data-m="${i}">${tx(m[0])}<p class="ar">${tx(m[1])}</p></li>`).join('')}</ul>`;
     const tick = i => { if (got.has(i)) return; got.add(i); $(`[data-m="${i}"]`, box).classList.add('ok'); toast('Mission réussie'); if (got.size === 3) finish(1); };
     const draw = touched => {
       const e = N.map(n => +$('#n' + n, box).value), tot = e.reduce((a, b) => a + b, 0), sum = e.reduce((a, b, i) => a + b * N[i], 0), m = tot ? sum / tot : 0;
-      let c = 0; const cum = e.map(x => c += x), top = Math.max(...e), modes = N.filter((_, i) => top && e[i] === top), X = v => 40 + (v - 6) * 35;
+      let c = 0; const cum = e.map(x => c += x), top = Math.max(...e), X = v => 40 + (v - 6) * 35;
       $('#fig', box).innerHTML = `<svg class="geo" viewBox="0 0 360 180" role="img" aria-label="Effectifs par note">${e.map((x, i) => `<rect x="${X(N[i]) - 18}" y="${140 - x * 20}" width="36" height="${x * 20}" fill="var(--x2)"/><text x="${X(N[i])}" y="156">${N[i]}</text><text x="${X(N[i])}" y="173">${cum[i]}</text>`).join('')}<path class="s" d="M14 140H346"/>${tot ? `<path class="dash" d="M${X(m)} 8V140"/>` : ''}</svg>`;
-      $('#e', box).innerHTML = `<p>effectif total <b>${tot}</b> · moyenne <b>${tot ? num(m) : '—'}</b></p><p>mode <b>${modes.join(' ; ') || '—'}</b></p>`;
+      $('#e', box).innerHTML = `<p>effectif total <b>${tot}</b> · moyenne <b>${tot ? num(m) : '—'}</b></p><p>fréquence de 8 <b>${tot ? num(Math.round(1000 * e[1] / tot) / 10) + ' %' : '—'}</b></p>`;
       if (!touched) return;
       if (tot >= 8 && sum === 12 * tot) tick(0);
-      if (modes.length === 1 && modes[0] === 8 && sum > 10 * tot) tick(1);
+      if (tot && 5 * e[1] === 2 * tot && sum > 10 * tot) tick(1);
       if (tot >= 10 && 2 * cum[1] === tot) tick(2);
     };
     $$('input', box).forEach(i => { i.closest('label').classList.add('wide'); i.oninput = () => draw(true); }); draw(false);
@@ -637,26 +646,26 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
       ]),
     ]),
     stat: lesson('stat', ['Statistique', 'الإحصاء', 'La moyenne ne dit pas tout.', 'المعدل لا يقول كل شيء.'],
-      ['La classe en bâtons', 'القسم بالأعمدة', 'Moyenne, mode, effectifs cumulés'], G.stat, [
-      K.estimate(0, { hook: HOOK.stat, t: 'Après le défi', ta: 'بعد التحدي', q: 'Deux élèves ont 10 et un élève a 16. Quelle est la moyenne ?', qa: 'تلميذان حصلا على 10 وتلميذ على 16. ما المعدل؟',
-        opts: [['13', 'ثلاثة عشر', '13 est le milieu entre 10 et 16, mais la note 10 compte deux fois.', 'النقطة 10 تحسب مرتين.'], ['12', 'اثنا عشر', '(10 + 10 + 16) ÷ 3 = 12.', 'المجموع 36 على 3.'], ['10', 'عشرة', '10 est le mode, pas la moyenne.', 'هذا المنوال.']], good: 1 }),
+      ['La classe en bâtons', 'القسم بالأعمدة', 'Moyenne, fréquences, effectifs cumulés'], G.stat, [
+      K.estimate(0, { t: 'Après le défi', ta: 'بعد التحدي', q: 'Deux élèves ont 10 et un élève a 16. Quelle est la moyenne ?', qa: 'تلميذان حصلا على 10 وتلميذ على 16. ما المعدل؟',
+        opts: [['13', 'ثلاثة عشر', '13 est le milieu entre 10 et 16, mais la note 10 compte deux fois.', 'النقطة 10 تحسب مرتين.'], ['12', 'اثنا عشر', '(10 + 10 + 16) ÷ 3 = 12.', 'المجموع 36 على 3.'], ['10', 'عشرة', '10 est la note la plus fréquente, pas la moyenne.', 'هذه النقطة الأكثر تكراراً.']], good: 1 }),
       stats,
       K.detective(2, [
         { l: ['Notes : 10 ; 10 ; 16', 'moyenne = (10 + 16) ÷ 2', 'donc moyenne = 13'], bad: 1, f: 'Il faut compter le 10 deux fois : (10 + 10 + 16) ÷ 3 = 12.', a: 'نحسب 10 مرتين.' },
-        { l: ['Notes : 5 ; 7 ; 7 ; 9', 'le 7 apparaît 2 fois', 'donc le mode est 2'], bad: 2, f: 'Le mode est la note, ici 7, pas son effectif.', a: 'المنوال هو 7.' },
+        { l: ['Effectifs : 6 ; 14', 'effectif total : 20', 'fréquence de la première valeur : 6 %'], bad: 2, f: 'La fréquence est 6 ÷ 20 = 0,3, soit 30 %.', a: 'نقسم على الحصيص الإجمالي.' },
         { l: ['Effectifs : 3 ; 5 ; 2', 'le premier effectif cumulé est 3', 'effectifs cumulés : 3 ; 5 ; 10'], bad: 2, f: 'On ajoute à chaque fois : 3 ; 8 ; 10.', a: '3 ثم 8 ثم 10.' },
       ]),
       K.vf(3, [
         ['La moyenne peut n’être aucune des notes de la série.', true, 'Exemple : 10 et 13 donnent 11,5.', 'مثلا 11,5.'],
         ['La moitié des notes est toujours au-dessus de la moyenne.', false, 'Le défi l’a montré : 4 sur 5 peuvent être au-dessus.', 'رأيت ذلك في التحدي.'],
-        ['Le mode est la valeur qui a le plus grand effectif.', true, 'C’est sa définition.', 'هذا هو التعريف.'],
+        ['La somme de toutes les fréquences vaut 100 %.', true, 'Toutes les parts font le tout.', 'كل الأجزاء تكون الكل.'],
         ['Le dernier effectif cumulé est l’effectif total.', true, 'On a tout additionné.', 'جمعنا الكل.'],
         ['Ajouter un 0 ne change pas la moyenne.', false, 'Le total reste, mais on divise par plus.', 'نقسم على عدد أكبر.'],
       ]),
     ]),
-    cone: lesson('cone', ['Pyramides et cônes', 'الهرم ومخروط الدوران', 'Trois pour un.', 'ثلاثة مقابل واحد.'],
+    cone: lesson('cone', ['Pyramides et cônes', 'الهرم ومخروط الدوران', 'Remplir, comparer, calculer.', 'نملأ ونقارن ونحسب.'],
       ['La pyramide et son prisme', 'الهرم وموشوره', 'Côté, hauteur, volume'], G.cone, [
-      K.estimate(0, { hook: HOOK.cone, t: 'Après le défi', ta: 'بعد التحدي', q: 'On double le rayon d’un cône sans changer sa hauteur. Que devient son volume ?', qa: 'نضاعف شعاع مخروط دون تغيير ارتفاعه. ماذا يحدث لحجمه؟',
+      K.estimate(0, { t: 'Après le défi', ta: 'بعد التحدي', q: 'On double le rayon d’un cône sans changer sa hauteur. Que devient son volume ?', qa: 'نضاعف شعاع مخروط دون تغيير ارتفاعه. ماذا يحدث لحجمه؟',
         opts: [['Il double', 'يتضاعف مرتين', 'Le rayon compte deux fois : π × r × r.', 'الشعاع يحسب مرتين.'], ['Il est multiplié par 4', 'يضرب في 4', '2r × 2r = 4 × r × r : l’aire de la base est multipliée par 4.', 'مساحة القاعدة تضرب في 4.'], ['Il est multiplié par 8', 'يضرب في 8', 'La hauteur ne change pas.', 'الارتفاع لم يتغير.']], good: 1 }),
       conelab,
       K.detective(2, [

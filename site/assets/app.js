@@ -361,6 +361,8 @@ for (const id of ['eq', 'pw', 'py']) LS[id].hook = window.HOOKS[id];
 const GD = window.GUIDE(H, K);
 GD.data.ord.scene = LS.ord.hook.fig;
 GD.data.prop.scene = LS.prop.hook.fig;
+GD.data.stat.scene = LS.stat.hook.fig;
+GD.data.cone.scene = LS.cone.hook.fig;
 for (const [id, g] of Object.entries(GD.data)) if (LS[id]) LS[id].guide = g;
 /* septième station, commune aux trois premières leçons */
 const Qs = window.QQ(H);
