@@ -191,12 +191,17 @@ function badgeIcon(on) {
   return `<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="${on ? 'var(--env-t)' : 'var(--line)'}" stroke-width="2"/><ellipse cx="15" cy="15" rx="12" ry="5" fill="none" stroke="${on ? 'var(--env-t)' : 'var(--line)'}" stroke-width="1.4" transform="rotate(60 15 15)"/><circle cx="15" cy="15" r="3" fill="${on ? 'var(--env-t)' : 'var(--line)'}"/></svg>`;
 }
 
+// leçons parlées avec missions, ajoutées à côté des cinq séances
+const PLUS = { reaction: 'plus/reaction/' };
+const plusCard = l => PLUS[l.id] ? `<a class="plus" href="${PLUS[l.id]}"><b class="ar" lang="ar">▶ الدرس بالصوت والمهام</b><span>La leçon parlée, avec des missions</span></a>` : '';
+
 function lessonPage(l) {
   view().innerHTML = `
   <section class="wrap">
     <a class="back" href="#/">← Toutes les leçons</a>
     <div class="lhead">${tile(l, 'div')}<div><h1>${esc(l.title.fr)}</h1><p class="ar">${iso(l.title.ar)}</p></div></div>
     ${startBtn(nextStep(l))}
+    ${plusCard(l)}
     <ol class="path">${SESS.map((s, k) => `<li><a href="#/l/${l.id}/${k + 1}" class="${sessDone(l.id, k) ? 'done' : ''}">
       <span class="k">${sessDone(l.id, k) ? '✓' : k + 1}</span>
       <span><span class="t">${s.fr}</span> <span class="ar" style="display:inline">${s.ar}</span><br><span class="d">${s.d.fr}</span><span class="ar d">${s.d.ar}</span></span>
@@ -212,6 +217,7 @@ function sessionPage(l, k) {
     <div class="steps" aria-hidden="true">${SESS.map((_, j) => `<i class="${j === k ? 'cur' : sessDone(l.id, j) ? 'done' : ''}"></i>`).join('')}</div>
     <div class="panel" id="sess"><p class="kicker">Séance ${k + 1} sur 5 · ${s.fr} <span class="ar" style="display:inline">· ${s.ar}</span></p><div id="body"></div></div>
     <div class="actions" id="nav"></div>
+    ${k === 0 ? plusCard(l) : ''}
   </section>`;
   const finish = () => { completeSession(l.id, k); nav(true); };
   const nav = ok => {
