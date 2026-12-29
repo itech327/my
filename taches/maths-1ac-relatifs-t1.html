@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; https://static.cloudflareinsights.com https://challenges.cloudflare.com &#x27;sha256-i8KTn7pEFFZgsah9/l6y1VAlTWxcGpoRNLpM9Xeuslg=&#x27; &#x27;sha256-qCar3OiQC3RHpac38HSA0Wqskt4KeQKlSxLzTGw6NsU=&#x27; &#x27;sha256-HJ1CdSjN+GzWFsJRmC5YQoOl5bUeYH8rINceCfN1iKI=&#x27; &#x27;sha256-RcCsCrXhezlS7czH4MHXvQq+KaBDGBdSGxiMoa4bjAc=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://relay.taalim.men https://cloudflareinsights.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com; media-src &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; https://static.cloudflareinsights.com https://challenges.cloudflare.com &#x27;sha256-Mo7p2qv5YrweXliM+/4mpZ02uMtI6hOoVS90UnLG8bA=&#x27; &#x27;sha256-qCar3OiQC3RHpac38HSA0Wqskt4KeQKlSxLzTGw6NsU=&#x27; &#x27;sha256-HJ1CdSjN+GzWFsJRmC5YQoOl5bUeYH8rINceCfN1iKI=&#x27; &#x27;sha256-RcCsCrXhezlS7czH4MHXvQq+KaBDGBdSGxiMoa4bjAc=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://relay.taalim.men https://cloudflareinsights.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests; frame-src https://challenges.cloudflare.com; media-src &#x27;self&#x27;">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Opposé, distance à zéro, comparer · Les nombres relatifs · Maths 1AC | المقابل، المسافة إلى الصفر، المقارنة</title><!--seo:tache--><meta name="description" content="مهمة صريحة في الرياضيات (1AC): المقابل، المسافة إلى الصفر، المقارنة، من درس «الأعداد النسبية». Tâche explicite de maths 1AC : opposé, distance à zéro, comparer (Les nombres relatifs). Gratuit, avec aide pas à pas."><link rel="canonical" href="https://taalim.men/taches/maths-1ac-relatifs-t1"><!--/seo:tache-->
 <link rel="stylesheet" href="../fonts/fonts.css">
@@ -160,6 +160,7 @@ body.lab-has-bar{padding-bottom:64px}
 .explore .say{font-size:16px;margin:6px 0 0}
 .explore .goal{font-size:15px;color:var(--ink);margin:4px 0 0}.explore .goal.done::before{content:"✓ ";color:var(--ok);font-weight:700}
 .grab{fill:var(--blue);fill-opacity:.18;stroke:var(--blue);stroke-width:2;stroke-dasharray:4 3}
+.neg{min-width:44px;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:700 18px Figtree,sans-serif;cursor:pointer;padding:0}.neg:disabled{opacity:.4}
 /* TSTYLE:END */
 </style>
 </head>
@@ -514,7 +515,9 @@ const TASK = {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Latin and numeric runs inside Arabic keep their order and stay on one line
-const ISO_RE = /[A-Za-z0-9(−\-√?؟][A-Za-z0-9'’/⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ᵏᵐⁿᵖˣ′″·×÷=+−\-,.;<>≤≥≠≈π()√°?؟ ]*[A-Za-z0-9'’⁰¹²³⁴⁵⁶⁷⁸⁹ᵏᵐⁿᵖ′″)°?؟]/g;
+const ISO_RE = /[A-Za-z0-9\u00C0-\u024F(−\-√?؟ΩΔµ∞…][A-Za-z0-9\u00C0-\u024F\u0300-\u036F'’/⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ᵏᵐⁿᵖˣ′″·×÷=+−\-,.;:<>≤≥≠≈≅π()√°%?؟ΩΔµ∞…⇒⇔→∈∉∩∪⊂∥⊥∠ ]*[A-Za-z0-9\u00C0-\u024F\u0300-\u036F'’⁰¹²³⁴⁵⁶⁷⁸⁹ᵏᵐⁿᵖ′″)°%?؟ΩΔµ∞…]/g;
+// ± : iPhone's decimal keypad has no minus key
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.neg'); if (!b) return; const i = b.nextElementSibling; if (!i || i.disabled) return; const v = i.value.trim(); i.value = /^[−-]/.test(v) ? v.replace(/^[−-]\s*/, '') : '−' + v; i.focus(); });
 // The runs are cut from the raw text and escaped one by one, so an entity such as &lt; is never split by the match
 const iso = t => { const s = String(t); let out = '', last = 0, m; ISO_RE.lastIndex = 0; while ((m = ISO_RE.exec(s))) { out += esc(s.slice(last, m.index)) + `<bdi dir="ltr" class="lt">${esc(m[0])}</bdi>`; last = m.index + m[0].length; } return out + esc(s.slice(last)); };
 const nf = (x, d = 2) => { const v = Math.round(x * 10 ** d) / 10 ** d; return (v < 0 ? '−' : '') + String(Math.abs(v)).replace('.', ','); };
@@ -645,7 +648,7 @@ function pairBlock(q, id, names = ['x', 'y'], opts = {}) {
   names = q.names || names;   // a problem can name its unknowns (a, e) ; q.hideSys hides the system the student must write himself
   const d = document.createElement('div'); d.className = 'ex';
   d.innerHTML = `${stmt(opts.text)}${stmt(opts.ar, 1)}${q.hideSys ? '' : sysHTML(q.sys, names)}
-    <div class="row pair"><label>${names[0]} = <input inputmode="decimal" autocomplete="off" aria-label="${names[0]}"></label><label>${names[1]} = <input inputmode="decimal" autocomplete="off" aria-label="${names[1]}"></label>
+    <div class="row pair"><label>${names[0]} = <button type="button" class="neg" aria-label="changer le signe · غيّر الإشارة">±</button><input inputmode="decimal" autocomplete="off" aria-label="${names[0]}"></label><label>${names[1]} = <button type="button" class="neg" aria-label="changer le signe · غيّر الإشارة">±</button><input inputmode="decimal" autocomplete="off" aria-label="${names[1]}"></label>
     <button type="button" class="b primary go">Vérifier ✓</button>${q.hint && !opts.noHint ? '<button type="button" class="b hint">Besoin d’un indice ?</button>' : ''}</div><p class="hinttext note" hidden></p><div class="verdict" hidden></div>`;
   const [ix, iy] = d.querySelectorAll('input'), v = d.querySelector('.verdict');
   const h = d.querySelector('.hint'); if (h) h.onclick = () => { S.hinted[id] = true; const t = d.querySelector('.hinttext'); t.textContent = '💡 ' + q.hint; t.hidden = false; h.disabled = true; };
@@ -656,7 +659,7 @@ function pairBlock(q, id, names = ['x', 'y'], opts = {}) {
     score(id, ok, ok ? '' : (trap ? trap[1] : 'verif'), !!S.hinted[id]);
     const lines = q.sys.map((e, k) => { const val = e.f(x, y), good = same(val, e.r); return `<li>${MARK[k]} : ${esc(e.t.split('=')[0].trim())} → ${nf(val)} ${good ? '= ' + nf(e.r) + ' ✓' : '≠ ' + nf(e.r) + ' ✗'}</li>`; }).join('');
     verdict(v, ok, `<ul class="chk" dir="ltr">${lines}</ul>` + (ok ? `<p>Solution : (${nf(x)} ; ${nf(y)})</p>` : (trap ? mis(trap[1]) : mis('verif'))));
-    if (ok) { d.querySelectorAll('input,.go,.hint').forEach(e => e.disabled = true); opts.onDone && opts.onDone(); }
+    if (ok) { d.querySelectorAll('input,.go,.hint,.neg').forEach(e => e.disabled = true); opts.onDone && opts.onDone(); }
   };
   return d;
 }
@@ -664,7 +667,7 @@ function pairBlock(q, id, names = ['x', 'y'], opts = {}) {
 function oneBlock(q, id, opts = {}) {
   const d = document.createElement('div'); d.className = 'ex';
   d.innerHTML = `${figBox(q.fig)}${stmt(opts.text)}${stmt(opts.ar, 1)}${q.expr ? exprHTML(q.expr) : ''}
-    <div class="row pair"><label>${esc(q.label || 'Résultat')} = <input inputmode="decimal" autocomplete="off" aria-label="${esc(q.label || 'résultat')}"></label>${q.unit ? `<span>${esc(q.unit)}</span>` : ''}
+    <div class="row pair"><label>${esc(q.label || 'Résultat')} = <button type="button" class="neg" aria-label="changer le signe · غيّر الإشارة">±</button><input inputmode="decimal" autocomplete="off" aria-label="${esc(q.label || 'résultat')}"></label>${q.unit ? `<span>${esc(q.unit)}</span>` : ''}
     <button type="button" class="b primary go">Vérifier ✓</button>${q.hint && !opts.noHint ? '<button type="button" class="b hint">Besoin d’un indice ?</button>' : ''}</div><p class="hinttext note" hidden></p><div class="verdict" hidden></div>`;
   const inp = d.querySelector('input'), v = d.querySelector('.verdict');
   const h = d.querySelector('.hint'); if (h) h.onclick = () => { S.hinted[id] = true; const t = d.querySelector('.hinttext'); t.textContent = '💡 ' + q.hint; t.hidden = false; h.disabled = true; };
@@ -676,7 +679,7 @@ function oneBlock(q, id, opts = {}) {
     const ok = same(x, q.ans) && !unfinished, trap = unfinished ? [x, q.irr] : (q.traps || []).find(([t]) => same(t, x));
     score(id, ok, ok ? '' : (trap ? trap[1] : ''), !!S.hinted[id]);
     verdict(v, ok, ok ? `<p dir="ltr">${q.label ? esc(q.label) + ' = ' : q.expr ? esc(q.expr) + ' = ' : ''}${q.ansText ? esc(q.ansText) : nf(q.ans, 6)}${q.unit ? ' ' + esc(q.unit) : ''}</p>` : (trap ? mis(trap[1]) : '<p>Ce n’est pas le résultat. Reprends la méthode, une opération à la fois. · أعد الحساب عملية بعد عملية.</p>'));
-    if (ok) { d.querySelectorAll('input,.go,.hint').forEach(e => e.disabled = true); opts.onDone && opts.onDone(); }
+    if (ok) { d.querySelectorAll('input,.go,.hint,.neg').forEach(e => e.disabled = true); opts.onDone && opts.onDone(); }
   };
   return d;
 }
@@ -684,7 +687,7 @@ function irreducible(t) { const m = String(t).replace(/\s/g, '').replace(/[−�
 const ansBlock = (q, id, names, opts) => q.sys ? pairBlock(q, id, names, opts) : oneBlock(q, id, opts);
 function numBlock(s, id) {
   const d = document.createElement('div'); d.className = 'q';
-  d.innerHTML = `<p>${esc(s.q)}</p><div class="row"><input inputmode="decimal" autocomplete="off" aria-label="réponse"><button type="button" class="b primary">Vérifier ✓</button>${s.hint ? '<button type="button" class="b hint">Indice</button>' : ''}</div><p class="hinttext note" hidden></p><div class="verdict" hidden></div>`;
+  d.innerHTML = `<p>${esc(s.q)}</p><div class="row"><button type="button" class="neg" aria-label="changer le signe · غيّر الإشارة">±</button><input inputmode="decimal" autocomplete="off" aria-label="réponse"><button type="button" class="b primary">Vérifier ✓</button>${s.hint ? '<button type="button" class="b hint">Indice</button>' : ''}</div><p class="hinttext note" hidden></p><div class="verdict" hidden></div>`;
   const inp = d.querySelector('input'), v = d.querySelector('.verdict'), h = d.querySelector('.hint');
   if (h) h.onclick = () => { S.hinted[id] = true; const t = d.querySelector('.hinttext'); t.textContent = '💡 ' + s.hint; t.hidden = false; h.disabled = true; };
   d.querySelector('.primary').onclick = () => { const x = parse(inp.value); if (isNaN(x)) return; const ok = same(x, s.ans), t = (s.traps || []).find(([val]) => same(val, x));
@@ -733,8 +736,8 @@ function section(id, n) { const [, fr, ar] = SECTIONS.find(s => s[0] === id); co
 function render() {
   const T = TASK, m = T.meta, main = $('#main');
   document.title = `${m.title} · Tâche explicite`;
-  const yr = (location.pathname.match(/maths-([123]ac)-/) || [])[1];
-  const back = '../taches.html' + (yr ? '#maths-' + yr : '');
+  const yr = location.pathname.match(/(maths|pc|svt)-([123]ac)-/);
+  const back = '../taches.html' + (yr ? '#' + yr[1] + '-' + yr[2] : '');
   $('#head').innerHTML = `<p class="brand"><a href="../"><svg class="mark" viewBox="0 0 48 32" aria-hidden="true"><path d="M4 26Q24 -6 44 26"/><circle cx="10" cy="17.8" r="3.6" fill="#e371cb"/><circle cx="24" cy="10" r="3.6" fill="#9b92dc"/><circle cx="38" cy="17.8" r="3.6" fill="#6ccdb6"/></svg>taalim.men</a><a href="${back}">← Toutes les tâches · <span lang="ar" dir="rtl">كل المهام</span></a></p><p class="num">${esc(m.kicker)} · Tâche ${m.tache} sur ${m.total}</p><div class="big" aria-hidden="true">${String(m.tache).padStart(2, '0')}</div><h1>${esc(m.title)}</h1><p class="ar" dir="rtl">${iso(m.titleAr)}</p><p>${esc(m.objective)}</p><p class="ar" dir="rtl">${iso(m.objectiveAr)}</p>`;
   $('#nav').innerHTML = SECTIONS.map(([id, fr], i) => `<a href="#s-${id}"><i aria-hidden="true">${i + 1}</i>${esc(fr)}</a>`).join('');
   let n = 0; const add = id => { const s = section(id, ++n); main.appendChild(s); return s; };
