@@ -1,0 +1,696 @@
+From 0442b084bd3d7f1b3ff02bbe36a3c9e3680f9984 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 29 Dec 2026 06:58:05 +0000
+Subject: [PATCH] =?UTF-8?q?Aide=20aux=20=C3=A9l=C3=A8ves=20:=20quoi=20fair?=
+ =?UTF-8?q?e=20=C3=A0=20chaque=20s=C3=A9ance,=20arabe=20des=20quiz=20et=20?=
+ =?UTF-8?q?d=C3=A9finitions,=20lisibilit=C3=A9=20[skip=20ci]?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0124oQupsN6i1MgH3H3WSRkC
+---
+ site/assets/app.css    |  17 +++
+ site/assets/app.js     |  79 +++++++++--
+ site/index.html        |   9 +-
+ site/lessons/art-s1.js |   2 +-
+ site/lessons/easy.js   | 312 +++++++++++++++++++++++++++++++++++++++++
+ site/sims/sims.js      |  24 ++--
+ tools/check.py         |   1 +
+ 7 files changed, 413 insertions(+), 31 deletions(-)
+ create mode 100644 site/lessons/easy.js
+
+diff --git a/site/assets/app.css b/site/assets/app.css
+index 11ad2f3a..6833f1fa 100644
+--- a/site/assets/app.css
++++ b/site/assets/app.css
+@@ -272,3 +272,20 @@ footer{color:var(--soft);font-size:13px;padding:30px 0 40px}
+ .voix button{min-height:44px;padding:8px 18px;border:2px solid var(--rx);border-radius:999px;background:var(--rx);color:#1d1d22;font:700 15px "IBM Plex Sans",sans-serif;cursor:pointer}
+ .voix button .ar{display:inline;color:#1d1d22}
+ .voix p{margin:0;flex:1 1 100%;font-size:18px;text-align:right;direction:rtl}
++
++/* aide élève (29 déc.) */
++.need{flex-basis:100%;margin:0;color:var(--ink);font-weight:600;font-size:15px}
++.need .ar,.start small{display:block}
++.nowm{margin:10px 0;padding:10px 14px;border-radius:var(--radius-m);background:var(--surface2);border-inline-start:4px solid var(--env-t)}
++.nowm:empty{display:none}.nowm p{margin:4px 0;white-space:pre-line}.nowm small{display:block;color:var(--soft);font-size:13px}.nowm .btn{margin-top:8px}
++.start{display:block;text-align:center;margin:14px 0;padding:12px 16px;height:auto}
++.start small{font-weight:500;font-size:13px;margin-top:2px}
++.more{margin:8px 0}.more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--soft);font-weight:600}
++.path a .ar.d{display:block;text-align:start}
++#arbtn,#theme{flex:none;min-width:44px}
++.fc .ar.def{display:block;text-align:center}
++.flash{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
++.flash .fc{min-height:176px}
++.btn .ar,.start .ar,.why b .ar,.nowm b .ar{color:inherit;display:inline;font-size:.95em;margin:0}
++.start small .ar{display:inline}
++.nowm small .ar{display:block}
+diff --git a/site/assets/app.js b/site/assets/app.js
+index 469fdad0..a9d794b6 100644
+--- a/site/assets/app.js
++++ b/site/assets/app.js
+@@ -150,6 +150,11 @@ function tile(l, tag = 'a') {
+ 
+ /* ---------- views ---------- */
+ const view = () => $('#view');
++function nextStep(only) {
++  for (const l of only ? [only] : PC.lessons.filter(x => !x.soon)) { const k = SESS.findIndex((_, j) => !sessDone(l.id, j)); if (k >= 0) return { l, k }; }
++  return null;
++}
++const startBtn = (n, withName) => n ? `<a class="btn primary start" href="#/l/${n.l.id}/${n.k + 1}">${doneSessions() ? 'Continuer <span class="ar">تابع</span>' : 'Commencer ici <span class="ar">ابدأ من هنا</span>'}${withName ? `<small>${esc(n.l.n + '. ' + n.l.title.fr)} · ${esc(SESS[n.k].fr)}</small>` : ''}</a>` : '';
+ function home() {
+   const pct = Math.round(doneSessions() / Math.max(1, totalSessions()) * 100);
+   const sem = s => PC.lessons.filter(l => l.sem === s);
+@@ -159,6 +164,7 @@ function home() {
+     <p class="ar">الفيزياء والكيمياء، السنة الثانية إعدادي (مسار دولي)</p>
+     <p>Chaque leçon est un élément du tableau. Ses cinq électrons sont cinq séances courtes : une énigme, un labo, le lexique, un quiz, un mémo.</p>
+     <p class="ar">كل درس عنصر في الجدول، وإلكتروناته الخمسة خمس حصص قصيرة: لغز، مختبر، معجم، اختبار، خلاصة.</p>
++    ${startBtn(nextStep(), true)}
+     <div class="stats">
+       <div class="stat"><b>${pct} %</b><span>du programme</span></div>
+       <div class="stat"><b>${S.todayDate === today() ? S.todayCount : 0}</b><span>séances aujourd’hui</span></div>
+@@ -190,9 +196,10 @@ function lessonPage(l) {
+   <section class="wrap">
+     <a class="back" href="#/">← Toutes les leçons</a>
+     <div class="lhead">${tile(l, 'div')}<div><h1>${esc(l.title.fr)}</h1><p class="ar">${iso(l.title.ar)}</p></div></div>
++    ${startBtn(nextStep(l))}
+     <ol class="path">${SESS.map((s, k) => `<li><a href="#/l/${l.id}/${k + 1}" class="${sessDone(l.id, k) ? 'done' : ''}">
+       <span class="k">${sessDone(l.id, k) ? '✓' : k + 1}</span>
+-      <span><span class="t">${s.fr}</span> <span class="ar" style="display:inline">${s.ar}</span><br><span class="d">${s.d.fr}</span></span>
++      <span><span class="t">${s.fr}</span> <span class="ar" style="display:inline">${s.ar}</span><br><span class="d">${s.d.fr}</span><span class="ar d">${s.d.ar}</span></span>
+       <span class="min">${s.min} min</span></a></li>`).join('')}</ol>
+   </section>`;
+ }
+@@ -209,13 +216,24 @@ function sessionPage(l, k) {
+   const finish = () => { completeSession(l.id, k); nav(true); };
+   const nav = ok => {
+     const next = k < 4 ? `#/l/${l.id}/${k + 2}` : `#/l/${l.id}`;
+-    $('#nav').innerHTML = `<a class="btn primary${ok || sessDone(l.id, k) ? '' : ' disabled'}" href="${next}" ${ok || sessDone(l.id, k) ? '' : 'aria-disabled="true" tabindex="-1" style="opacity:.4;pointer-events:none"'}>${k < 4 ? 'Séance suivante' : 'Terminer la leçon'}</a>`;
++    $('#nav').innerHTML = `<a class="btn primary${ok || sessDone(l.id, k) ? '' : ' disabled'}" href="${next}" ${ok || sessDone(l.id, k) ? '' : 'aria-disabled="true" tabindex="-1" style="opacity:.4;pointer-events:none"'}>${k < 4 ? 'Séance suivante <span class="ar">الحصة التالية</span>' : 'Terminer la leçon <span class="ar">أنهيت الدرس</span>'}</a>${ok || sessDone(l.id, k) ? '' : '<p class="need" id="need" aria-live="polite"></p>'}`;
++    if (!(ok || sessDone(l.id, k))) need(...NEED[k]);
++    else if (k === 4) { const nx = PC.lessons.find(x => x.n === l.n + 1 && !x.soon); if (nx) $('#nav').insertAdjacentHTML('beforeend', `<a class="btn" href="#/l/${nx.id}">Leçon suivante <span class="ar">الدرس التالي</span></a>`); }
+   };
+   nav(false);
+   ({ hook, lab, lex, quiz, memo })[s.key](l, $('#body'), finish);
+   window.scrollTo(0, 0);
+ }
+ 
++const NEED = [
++  ['Choisis une réponse pour continuer.', 'اختر جواباً لكي تمر.'],
++  ['Fais toutes les missions pour continuer.', 'أنجز كل المهام لكي تمر.'],
++  ['Touche toutes les cartes pour continuer.', 'المس كل البطاقات لكي تمر.'],
++  ['Réponds aux cinq questions pour continuer.', 'أجب عن الأسئلة الخمسة لكي تمر.'],
++  ['Lis, puis touche « C’est retenu ».', 'اقرأ ثم اضغط «حفظته».'],
++];
++function need(frT, arT) { const n = $('#need'); if (n) n.innerHTML = `${esc(frT)}<span class="ar">${iso(arT)}</span>`; }
++
+ /* 1 · hook */
+ function hook(l, el, finish) {
+   const h = l.hook;
+@@ -241,7 +259,7 @@ function hook(l, el, finish) {
+     if (!o.ok) b.classList.add('wrong');
+     const sv = el.querySelector('#scene .scn'); if (sv) sv.classList.add('rev');
+     if (h.rev && $('#scap')) $('#scap').innerHTML = both(h.rev);
+-    $('#hr').innerHTML = `<div class="why ${o.ok ? 'ok' : 'no'}"><b>${o.ok ? 'Bonne intuition.' : 'Pas tout à fait.'}</b>${both(h.reveal)}</div><p class="kicker">La suite au labo.</p>`;
++    $('#hr').innerHTML = `<div class="why ${o.ok ? 'ok' : 'no'}"><b>${o.ok ? 'Bonne intuition. <span class="ar">تقدير جيد</span>' : 'Pas tout à fait. <span class="ar">ليس تماماً</span>'}</b>${both(h.reveal)}</div><p class="kicker">La suite au labo. <span class="ar">التتمة في المختبر: اضغط الزر أسفله.</span></p>`;
+     finish();
+   });
+ }
+@@ -253,7 +271,7 @@ function lab(l, el, finish) {
+     ${labs.length > 1 ? `<div class="tabs" role="tablist">${labs.map((x, i) => `<button role="tab" type="button" data-t="${i}" aria-selected="${i === 0}">${esc(x.tab.fr)}</button>`).join('')}</div>` : ''}
+     <div id="labs">${labs.map((x, i) => `<div class="lab" data-lab="${i}"${i ? ' hidden' : ''}></div>`).join('')}</div>
+     ${l.cards ? `<h3 class="kicker" style="margin-top:22px">L’essentiel du cours <span class="ar" style="display:inline">· أساسيات الدرس</span></h3><div class="cards">${l.cards.map(c => `<details class="cc"><summary>${esc(c.t.fr)}</summary><div class="body">${c.t.ar ? `<p class="ar"><b>${ar(c.t)}</b></p>` : ''}${both(c.b)}</div></details>`).join('')}</div>` : ''}`;
+-  const need = new Set(), got = new Set(S.flags['lab:' + l.id] || []);
++  const parts = [], need = new Set(), got = new Set(S.flags['lab:' + l.id] || []);
+   labs.forEach((x, i) => {
+     const root = el.querySelector(`[data-lab="${i}"]`);
+     let exp;
+@@ -267,13 +285,16 @@ function lab(l, el, finish) {
+     const req = (x.spec ? exp.required : x.required).map(r => i + ':' + r);
+     req.forEach(r => need.add(r));
+     root.innerHTML = `${exp.intro ? `<p>${exp.intro}</p>` : ''}${exp.introAr ? `<p class="ar">${iso(exp.introAr)}</p>` : ''}
++      <div class="nowm" aria-live="polite"></div>
+       <div class="exp">${exp.html}</div>
+       <h3 style="margin-top:14px">Missions <span class="ar" style="display:inline">· المهام</span></h3>
+       <ul class="missions">${missions.map(m => `<li data-m="${esc(m.id)}" class="${got.has(m.id) ? 'ok' : ''}">${esc(m.text)}${m.ar ? `<span class="ar">${iso(m.ar)}</span>` : ''}</li>`).join('')}</ul>`;
++    parts[i] = { root, missions: missions.filter(m => req.includes(m.id)) };
+     const done = id => {
+       const key = i + ':' + id; if (got.has(key)) return;
+       got.add(key); PC.flag('lab:' + l.id, [...got]);
+       const li = root.querySelector(`[data-m="${CSS.escape(key)}"]`); if (li) li.classList.add('ok');
++      now();
+       if ([...need].every(r => got.has(r))) { if (l.labFlag) PC.flag(l.labFlag); finish(); }
+     };
+     try { exp.mount(root.querySelector('.exp'), { done, nf, iso, reduce: reduce() }); }
+@@ -284,6 +305,34 @@ function lab(l, el, finish) {
+     el.querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+     el.querySelectorAll('[data-lab]').forEach(x => x.hidden = x.dataset.lab !== b.dataset.t);
+   });
++  /* le carnet de mesures est facultatif : replié pour ne pas encombrer */
++  el.querySelectorAll('#w-note').forEach(b => {
++    const row = b.parentElement, log = row.nextElementSibling, d = document.createElement('details');
++    d.className = 'more'; d.innerHTML = '<summary>Mon carnet (facultatif) <span class="ar">دفتري (اختياري)</span></summary>';
++    row.before(d); d.append(row); if (log) d.append(log);
++  });
++  now();
++  /* dit à l'élève quoi faire maintenant : la première mission pas encore réussie */
++  function now() {
++    parts.forEach((p, i) => {
++      if (!p) return;
++      const box = p.root.querySelector('.nowm'), left = p.missions.filter(m => !got.has(m.id));
++      const tab = el.querySelector(`[data-t="${i}"]`);
++      if (tab) tab.textContent = (left.length ? '' : '✓ ') + labs[i].tab.fr;
++      if (left.length) {
++        const m = left[0];
++        box.innerHTML = `<b>Mission ${p.missions.length - left.length + 1} sur ${p.missions.length} <span class="ar">المهمة</span></b><p>${esc(m.text)}</p>${m.ar ? `<p class="ar">${iso(m.ar)}</p>` : ''}<small>Rien à écrire : manipule, la case se coche seule. <span class="ar">لا تكتب شيئاً: حرّك وجرّب، وتظهر العلامة وحدها.</span></small>`;
++        return;
++      }
++      const o = parts.findIndex(q => q && q.missions.some(m => !got.has(m.id)));
++      box.innerHTML = o < 0 ? '<b>✓ Bravo, labo terminé. <span class="ar">أحسنت، أنهيت المختبر.</span></b><p class="ar">اضغط «الحصة التالية» في الأسفل.</p>'
++        : `<b>✓ Ici, c’est fini. <span class="ar">انتهيت من هذه التجربة.</span></b><button class="btn primary" type="button">Expérience suivante <span class="ar">التجربة الموالية</span></button>`;
++      const go = box.querySelector('button');
++      if (go) go.onclick = () => { el.querySelector(`[data-t="${o}"]`).click(); el.querySelector('.tabs').scrollIntoView(); };
++    });
++    const n = [...need].filter(r => !got.has(r)).length;
++    if (n) { const nd = $('#need'); if (nd) nd.innerHTML = `Encore ${n} mission${n > 1 ? 's' : ''}.<span class="ar">بقي ${iso(String(n))} من المهام.</span>`; }
++  }
+ }
+ 
+ /* 3 · lexicon flashcards */
+@@ -293,27 +342,29 @@ function lex(l, el, finish) {
+     <p>Touche chaque carte pour voir le mot en arabe et sa définition.</p><p class="ar">المس كل بطاقة لترى الكلمة بالعربية وتعريفها.</p>
+     <div class="flash">${l.lexique.map((w, i) => `<button class="fc" type="button" data-i="${i}" aria-label="${esc(w.fr)}"><span class="in">
+       <span class="face front"><span class="term">${esc(w.fr)}</span></span>
+-      <span class="face back"><span class="arterm">${iso(w.ar)}</span><span class="def">${esc(w.def.fr)}</span></span></span></button>`).join('')}</div>
++      <span class="face back"><span class="arterm">${iso(w.ar)}</span><span class="def">${esc(w.def.fr)}</span>${w.def.ar ? `<span class="ar def">${iso(w.def.ar)}</span>` : ''}</span></span></button>`).join('')}</div>
+     <p class="qcount" id="lc">0 sur ${l.lexique.length}</p>`;
+   el.querySelectorAll('.fc').forEach(b => b.onclick = () => {
+     b.classList.toggle('flip'); b.classList.add('seen'); seen.add(b.dataset.i);
+     $('#lc').textContent = `${seen.size} sur ${l.lexique.length}`;
++    need(`Encore ${l.lexique.length - seen.size} carte(s) à toucher.`, `بقيت ${l.lexique.length - seen.size} بطاقة.`);
+     if (seen.size === l.lexique.length) finish();
+   });
+ }
+ 
+ /* 4 · quiz: one question at a time, the explanation follows every answer */
+ function quiz(l, el, finish) {
+-  const Q = l.quiz; let i = 0, score = 0;
++  const Q = l.quiz; let i = 0, score = 0, missed = [];
+   const show = () => {
+     if (i >= Q.length) {
+       const q = S.quiz[l.id] = S.quiz[l.id] || { best: 0, n: Q.length };
+       const first = !q.played; q.played = true; q.best = Math.max(q.best, score); q.n = Q.length; save();
+       el.innerHTML = `<h2>Résultat</h2><p class="score">${score}/${Q.length}</p>
+-        <p>${score === Q.length ? 'Sans faute.' : 'Relis les explications des questions manquées, puis rejoue.'}</p>
+-        <p class="ar">${score === Q.length ? 'بلا خطأ.' : 'أعد قراءة شرح الأسئلة التي أخطأت فيها، ثم أعد المحاولة.'}</p>
+-        <div class="actions"><button class="btn" type="button" id="again">Rejouer</button></div>`;
+-      $('#again').onclick = () => { i = 0; score = 0; show(); };
++        <p>${score === Q.length ? 'Sans faute.' : 'Lis les bonnes réponses ci-dessous, puis rejoue.'}</p>
++        <p class="ar">${score === Q.length ? 'بلا خطأ.' : 'اقرأ الأجوبة الصحيحة أسفله، ثم أعد المحاولة.'}</p>
++        ${missed.map(m => `<div class="why no">${both(m.q)}<b>La bonne réponse <span class="ar">الجواب الصحيح</span></b>${both(m.options[m.ok])}${m.why ? both(m.why) : ''}</div>`).join('')}
++        <div class="actions"><button class="btn" type="button" id="again">Rejouer <span class="ar">أعد المحاولة</span></button></div>`;
++      $('#again').onclick = () => { i = 0; score = 0; missed = []; show(); };
+       if (first && score) gain(score * 5, 'Quiz');
+       finish(); checkBadges(); return;
+     }
+@@ -323,12 +374,12 @@ function quiz(l, el, finish) {
+       <div class="opts">${mixIdx(q.options).map(j => { const o = q.options[j]; return `<button class="opt" type="button" data-j="${j}">${fr(o)}${o.ar ? `<span class="ar">${ar(o)}</span>` : ''}</button>`; }).join('')}</div>
+       <div id="qr"></div>`;
+     el.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+-      const j = +b.dataset.j, ok = j === q.ok; if (ok) score++;
++      const j = +b.dataset.j, ok = j === q.ok; if (ok) score++; else missed.push(q);
+       el.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (+x.dataset.j === q.ok) x.classList.add('right'); });
+       if (!ok) b.classList.add('wrong');
+       const why = (q.whyWrong && !ok && q.whyWrong[j]) || q.why;
+-      $('#qr').innerHTML = `<div class="why ${ok ? 'ok' : 'no'}"><b>${ok ? 'Juste.' : 'Non.'}</b>${both(why)}</div>
+-        <div class="actions"><button class="btn primary" type="button" id="qn">${i + 1 < Q.length ? 'Question suivante' : 'Voir mon score'}</button></div>`;
++      $('#qr').innerHTML = `<div class="why ${ok ? 'ok' : 'no'}"><b>${ok ? 'Juste. <span class="ar">صحيح</span>' : 'Non. <span class="ar">خطأ</span>'}</b>${both(why)}</div>
++        <div class="actions"><button class="btn primary" type="button" id="qn">${i + 1 < Q.length ? 'Question suivante <span class="ar">السؤال التالي</span>' : 'Voir mon score <span class="ar">نقطتي</span>'}</button></div>`;
+       $('#qn').onclick = () => { i++; show(); };
+       $('#qn').focus();
+     });
+@@ -342,7 +393,7 @@ function memo(l, el, finish) {
+   el.innerHTML = `<h2>Mémo <span class="ar" style="display:inline;font-size:20px">· الخلاصة</span></h2>
+     <div class="memo">${m.formula ? `<div class="formula">${esc(m.formula)}</div>` : ''}${m.svg || ''}
+     <ul>${m.points.map(p => `<li>${fr(p)}${p.ar ? `<div class="ar">${ar(p)}</div>` : ''}</li>`).join('')}</ul></div>
+-    <div class="actions"><button class="btn" type="button" id="got">C’est retenu · حفظته</button></div>`;
++    <div class="actions"><button class="btn" type="button" id="got">C’est retenu <span class="ar">حفظته</span></button></div>`;
+   $('#got').onclick = () => { finish(); $('#got').disabled = true; };
+ }
+ 
+diff --git a/site/index.html b/site/index.html
+index 8f7db3b7..b73678ed 100644
+--- a/site/index.html
++++ b/site/index.html
+@@ -9,7 +9,7 @@
+ <meta name="theme-color" content="#0E1A38">
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1A38'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%232BB6D6' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23E9A23B'/%3E%3Ccircle cx='25' cy='16' r='2.4' fill='%233DAE7C'/%3E%3C/svg%3E">
+ <link rel="stylesheet" href="assets/fonts.css?v=20261220d">
+-<link rel="stylesheet" href="assets/app.css?v=20261223v">
++<link rel="stylesheet" href="assets/app.css?v=20261229a">
+ <link rel="stylesheet" href="assets/art.css?v=20261220d">
+ </head>
+ <body>
+@@ -34,15 +34,16 @@
+ <div class="toast" id="toast" role="status" aria-live="polite"></div>
+ 
+ <script src="assets/fikra-spec.js?v=20261220d"></script>
+-<script src="assets/app.js?v=20261228a"></script>
+-<script src="sims/sims.js?v=20261220d"></script>
++<script src="assets/app.js?v=20261229a"></script>
++<script src="sims/sims.js?v=20261229a"></script>
+ <script src="lessons/specs.js?v=20261220d"></script>
+ <script src="lessons/s1.js?v=20261220d"></script>
+ <script src="lessons/s2.js?v=20261220d"></script>
+ <script src="lessons/art.js?v=20261220d"></script>
+-<script src="lessons/art-s1.js?v=20261220d"></script>
++<script src="lessons/art-s1.js?v=20261229a"></script>
+ <script src="lessons/art-s2.js?v=20261220d"></script>
+ <script src="lessons/hooks.js?v=20261224a"></script>
++<script src="lessons/easy.js?v=20261229c"></script>
+ <script>PC2AC.start();</script>
+ </body>
+ </html>
+diff --git a/site/lessons/art-s1.js b/site/lessons/art-s1.js
+index 0b4a3234..91be3ff4 100644
+--- a/site/lessons/art-s1.js
++++ b/site/lessons/art-s1.js
+@@ -33,7 +33,7 @@ A.air = {
+     ${thermo(100, 150, 36, 28, 'scn-hot')}${thermo(236, 30, 36, 8, 'scn-cold')}
+   </g>
+ </svg>`,
+-  rev: { fr: 'Plus on monte, moins il y a d’air au-dessus de nous : l’air est moins dense (points bleus) et, dans la troposphère, la température baisse d’environ 6 °C par kilomètre.', ar: 'كلما صعدنا قلّ الهواء فوقنا: الهواء أقل كثافة (النقط الزرقاء)، وفي التروبوسفير تنخفض درجة الحرارة بحوالي 6 °C لكل كيلومتر.' },
++  rev: { fr: 'Plus on monte, moins il y a d’air au-dessus de nous : l’air est moins dense (points bleus) et, dans la troposphère, la température baisse d’environ 6,5 °C par kilomètre.', ar: 'كلما صعدنا قلّ الهواء فوقنا: الهواء أقل كثافة (النقط الزرقاء)، وفي التروبوسفير تنخفض درجة الحرارة بحوالي 6,5 °C لكل كيلومتر.' },
+   memo: `<svg class="scn scn-m" viewBox="0 0 360 150" role="img" aria-label="Cent particules d’air : 78 de diazote, 21 de dioxygène, 1 d’autres gaz">
+   ${Array.from({ length: 100 }, (_, i) => { const x = 40 + (i % 20) * 14, y = 16 + Math.floor(i / 20) * 14, k = i < 78 ? 'scn-o' : i < 99 ? 'scn-atO' : 'scn-hot';
+     return `<circle cx="${x}" cy="${y}" r="5.4" class="${k} scn-in1" style="animation-delay:${(i * .012).toFixed(3)}s"/>`; }).join('')}
+diff --git a/site/lessons/easy.js b/site/lessons/easy.js
+new file mode 100644
+index 00000000..d8da05d4
+--- /dev/null
++++ b/site/lessons/easy.js
+@@ -0,0 +1,312 @@
++/* pc2ac · aide aux élèves : arabe des choix de quiz et des définitions, petites corrections. Non relu par un professeur. */
++(() => {
++const PC = window.PC2AC;
++const lines = s => s.trim().split('\n').map(x => x.split('|').map(y => y.trim()));
++const OPT = new Map(lines(`
++la stratosphère|الستراتوسفير
++la troposphère|التروبوسفير
++la thermosphère|الترموسفير
++la mésosphère|الميزوسفير
++augmente|يزداد
++ne change pas|لا يتغير
++diminue|ينقص
++un corps pur|جسم خالص
++un seul gaz, le dioxygène|غاز واحد هو ثنائي الأكسجين
++un mélange de gaz|خليط من الغازات
++reste égale à 1013 hPa|يبقى يساوي 1013 hPa
++reste la même|تبقى نفسها
++le diazote|ثنائي الآزوت
++le dioxygène|ثنائي الأكسجين
++le dioxyde de carbone|ثنائي أكسيد الكربون
++environ la moitié du volume|حوالي نصف الحجم
++tout le volume : la cloche se remplit|الحجم كله: يمتلئ الناقوس
++environ un cinquième du volume d'air|حوالي خُمس حجم الهواء
++un mélange de deux atomes|خليط من ذرتين
++un corps pur composé, car sa molécule a deux atomes|جسم خالص مركب لأن جزيئته فيها ذرتان
++un corps pur simple|جسم خالص بسيط
++2 atomes H et 1 atome O|ذرتان H وذرة O
++4 atomes H et 2 atomes O|4 ذرات H وذرتان O
++4 atomes H et 4 atomes O|4 ذرات H و4 ذرات O
++un mélange d'hydrogène et d'oxygène|خليط من الهيدروجين والأكسجين
++un corps pur composé|جسم خالص مركب
++un corps pur simple, car il n'a qu'une sorte de molécule|جسم خالص بسيط لأن فيه نوعاً واحداً من الجزيئات
++reste limpide : le charbon a simplement disparu|يبقى صافياً: الفحم اختفى فقط
++se trouble : du dioxyde de carbone s'est formé|يتعكر: تكوّن ثنائي أكسيد الكربون
++reste limpide : une combustion n'utilise pas l'air du flacon|يبقى صافياً: الاحتراق لا يستعمل هواء القارورة
++un manque d'air : une combustion incomplète|نقص الهواء: احتراق غير كامل
++une combustion sans aucun danger|احتراق بلا أي خطر
++la flamme la plus chaude et la meilleure|اللهب الأسخن والأحسن
++l'eau vient de l'humidité de l'air|الماء جاء من رطوبة الهواء
++du butane liquide s'est échappé|تسرب بوتان سائل
++la combustion du butane produit de l'eau|احتراق البوتان ينتج الماء
++une flamme n'a pas besoin d'air|اللهب لا يحتاج إلى الهواء
++le dioxyde de carbone a une odeur forte qui prévient|لثنائي أكسيد الكربون رائحة قوية تنبهنا
++la combustion devient incomplète et produit du monoxyde de carbone, toxique|يصير الاحتراق غير كامل وينتج أحادي أكسيد الكربون السام
++les mêmes corps changent seulement d’état|نفس الأجسام تغير حالتها فقط
++des atomes disparaissent|تختفي ذرات
++les réactifs disparaissent et des produits apparaissent|تختفي المتفاعلات وتظهر النواتج
++une réaction chimique|تفاعل كيميائي
++une transformation physique|تحول فيزيائي
++une combustion|احتراق
++carbone + dioxygène → dioxyde de carbone|كربون + ثنائي الأكسجين ← ثنائي أكسيد الكربون
++dioxyde de carbone → carbone + dioxygène|ثنائي أكسيد الكربون ← كربون + ثنائي الأكسجين
++carbone → dioxygène|كربون ← ثنائي الأكسجين
++se conservent et se réarrangent|تنحفظ وتعيد ترتيب نفسها
++sont détruits|تتدمر
++se transforment en autres atomes|تتحول إلى ذرات أخرى
++toujours un mélange de fer et de soufre|ما زال خليطاً من الحديد والكبريت
++du fer fondu|حديد منصهر
++du sulfure de fer, un nouveau corps|كبريتور الحديد، جسم جديد
++diminue : une partie de la matière a disparu|تنقص: جزء من المادة اختفى
++augmente : un gaz s'est formé|تزداد: تكوّن غاز
++reste la même : un gaz ne pèse rien|تبقى نفسها: الغاز لا وزن له
++diminue, car le gaz qui s'échappe a une masse|تنقص لأن للغاز المتصاعد كتلة
++une matière qui existe dans la nature|مادة توجد في الطبيعة
++une matière fabriquée par une réaction chimique|مادة تُصنع بتفاعل كيميائي
++une matière toujours dangereuse|مادة خطيرة دائماً
++sépare les constituants du mélange|يفصل مكونات الخليط
++fabrique de nouvelles molécules|يصنع جزيئات جديدة
++détruit le pétrole|يدمر البترول
++le bitume|الزفت
++le gazole|الغازوال
++les gaz (butane, propane)|الغازات (البوتان، البروبان)
++naturel, car il existe dans l’air|طبيعي لأنه يوجد في الهواء
++un autre gaz que celui de l’air|غاز آخر غير الذي في الهواء
++synthétique, mais identique au dioxygène de l’air|مصنع، لكنه مطابق لثنائي أكسجين الهواء
++le nylon|النايلون
++le coton|القطن
++le PVC|البولي فينيل كلوريد (PVC)
++le dioxygène O₂|ثنائي الأكسجين O₂
++le monoxyde de carbone CO|أحادي أكسيد الكربون CO
++le dioxyde de carbone CO₂|ثنائي أكسيد الكربون CO₂
++le dioxyde de soufre SO₂|ثنائي أكسيد الكبريت SO₂
++le diazote N₂|ثنائي الآزوت N₂
++une étoile|نجم
++la Lune|القمر
++un miroir|مرآة
++est visible, car il est coloré|يُرى لأنه ملون
++brille faiblement|يلمع قليلاً
++n’est pas visible|لا يُرى
++l’œil envoie de la lumière vers l’objet|العين ترسل الضوء نحو الجسم
++la lumière venant de l’objet entre dans l’œil|الضوء القادم من الجسم يدخل العين
++l’objet soit une source primaire|أن يكون الجسم منبعاً أولياً
++une source primaire|منبع أولي
++un récepteur de lumière|مستقبل للضوء
++une source secondaire|منبع ثانوي
++elle diffuse la lumière du Soleil|ينشر ضوء الشمس
++elle produit sa lumière|ينتج ضوءه
++elle reflète la lumière des villes|يعكس ضوء المدن
++du marron|البني
++du jaune|الأصفر
++du blanc|الأبيض
++noir|أسود
++vert|أخضر
++rouge|أحمر
++du cyan|السماوي
++du magenta|الأرجواني
++le prisme colore la lumière|الموشور يلوّن الضوء
++la lumière blanche est un mélange de couleurs|الضوء الأبيض خليط من الألوان
++la lumière blanche est monochromatique|الضوء الأبيض أحادي اللون
++en contournant les obstacles|بالدوران حول الحواجز
++en zigzag|بشكل متعرج
++en ligne droite|في خط مستقيم
++transparent|شفاف
++translucide|شبه شفاف
++opaque|غير شفاف
++une distance|مسافة
++une durée|مدة
++une vitesse|سرعة
++de plus en plus grands|أكبر فأكبر
++à n’importe quelle hauteur|في أي ارتفاع
++alignés avec la lampe et l’œil|على استقامة مع المصباح والعين
++plus grande|أكبر
++plus petite|أصغر
++identique : elle a la taille de la balle|نفسه: له حجم الكرة
++deux fois moins large|أضيق بمرتين
++la même largeur|نفس العرض
++deux fois plus large|أعرض بمرتين
++elle produit sa propre ombre sans lumière|ينتج ظله الخاص بلا ضوء
++elle est beaucoup plus petite mais beaucoup plus proche|أصغر بكثير لكنه أقرب بكثير
++elle est plus grosse que le Soleil|أكبر من الشمس
++renversée|مقلوبة
++droite|مستقيمة (غير مقلوبة)
++toujours de la même taille que la bougie|دائماً بنفس طول الشمعة
++celle de 2 δ|عدسة 2 δ
++celle de 10 δ|عدسة 10 δ
++elles ont la même|لهما نفس المسافة
++divergente|مفرّقة
++convergente si on la retourne|مجمّعة إذا قلبناها
++convergente|مجمّعة
++après la rétine|بعد الشبكية
++exactement sur la rétine|على الشبكية بالضبط
++avant la rétine|قبل الشبكية
++convergente, à bords minces|مجمّعة، حافتاها رقيقتان
++divergente, à bords épais|مفرّقة، حافتاها سميكتان
++convergente, à bords épais|مجمّعة، حافتاها سميكتان
++est divisée par deux|يُقسم على اثنين
++double|يتضاعف
++celle de la prise de la maison|توتر مأخذ البيت
++celle d'une pile plate|توتر عمود مسطح
++celle d'une batterie de téléphone|توتر بطارية الهاتف
++la tension efficace|التوتر الفعال
++la fréquence|التردد
++la tension maximale|التوتر الأقصى
++la terre|سلك الأرض
++la phase|الطور
++le neutre|المحايد
++en série|على التوالي
++un seul à la fois|واحداً في كل مرة
++en dérivation|على التوازي
++les fils contre la surchauffe|الأسلاك من فرط التسخين
++les personnes contre l’électrocution|الأشخاص من الصعق الكهربائي
++le compteur|العداد
++couper le disjoncteur du circuit|قطع قاطع الدارة
++éteindre la lampe de la pièce|إطفاء مصباح الغرفة
++mettre des gants en laine|لبس قفازات من الصوف
++`));
++const DEF = new Map(lines(`
++atmosphère|غلاف من الهواء يحيط بالأرض.
++troposphère|الطبقة السفلى: فيها نعيش وتتكون السحب.
++stratosphère|طبقة من 12 إلى 50 km، فيها طبقة الأوزون.
++couche d’ozone|منطقة غنية بالأوزون توقف جزءاً من الأشعة فوق البنفسجية.
++altitude|العلو فوق سطح البحر.
++mélange|مادة مكوّنة من عدة أشياء.
++diazote|N₂، حوالي 78 % من الهواء.
++dioxygène|O₂، حوالي 21 % من الهواء، ضروري للتنفس.
++compressible|يمكن تقليص حجمه.
++expansible|يملأ كل الحجم الذي نعطيه.
++pression|مقدار يقاس بالمانومتر، بـ hPa أو bar.
++manomètre|جهاز يقيس ضغط غاز.
++pression atmosphérique|ضغط الهواء المحيط، حوالي 1013 hPa عند سطح البحر.
++hectopascal (hPa)|وحدة الضغط: 1013 hPa ≈ 1 bar.
++masse|1 L من الهواء كتلته حوالي 1,3 g.
++constituant|كل جسم موجود داخل الخليط.
++atome|أصغر دقيقة في عنصر كيميائي.
++molécule|مجموعة ذرات مترابطة.
++symbole|حرف أو حرفان يدلان على ذرة: H، C، O، N.
++formule chimique|كتابة الجزيئة بالرموز والمؤشرات: CO₂.
++indice|رقم صغير أسفل اليمين يعد الذرة التي قبله.
++atomicité|العدد الكلي للذرات في جزيئة.
++corps pur simple|مكوّن من نوع واحد من الذرات: O₂.
++corps pur composé|مكوّن من عدة أنواع من الذرات: H₂O.
++combustion|تفاعل كيميائي بين وقود وثنائي الأكسجين.
++combustible|الجسم الذي يحترق: الخشب، الكربون، البوتان.
++comburant|الجسم الذي يسمح بالاحتراق: ثنائي الأكسجين.
++combustion complète|أكسجين كافٍ: لهب أزرق، CO₂ وماء.
++combustion incomplète|أكسجين غير كافٍ: لهب أصفر، كربون و CO.
++eau de chaux|يتعكر بوجود ثنائي أكسيد الكربون.
++sulfate de cuivre anhydre|مسحوق أبيض يزرقّ عند ملامسة الماء.
++monoxyde de carbone|CO، غاز سام بلا رائحة.
++réaction chimique|تحول تتكون فيه أجسام جديدة.
++réactif|الجسم الذي يُستهلك في التفاعل.
++produit|الجسم الذي يتكون في التفاعل.
++bilan de la réaction|متفاعلات ← نواتج، تُكتب بالأسماء.
++transformation physique|تبقى الجزيئات نفسها: انصهار، ذوبان.
++sulfure de fer|ناتج تفاعل الحديد والكبريت.
++réarrangement|تكوّن الذرات جزيئات جديدة.
++conservation de la masse|كتلة المتفاعلات = كتلة النواتج.
++Lavoisier|كيميائي قال: لا شيء يضيع ولا شيء يُخلق.
++équation chimique|حصيلة مكتوبة بالصيغ والمعاملات.
++coefficient|عدد يُكتب أمام الصيغة للموازنة.
++équation équilibrée|نفس عدد كل نوع من الذرات في الطرفين.
++système fermé|لا يدخل إليه شيء ولا يخرج، مثل قارورة مسدودة.
++matière naturelle|توجد في الطبيعة: القطن، الخشب.
++matière synthétique|تُصنع بتفاعل كيميائي: النايلون.
++synthèse|صنع جسم بتفاعل كيميائي.
++pétrole brut|خليط طبيعي من الهيدروكربورات.
++distillation fractionnée|فصل حسب درجات الغليان.
++fraction|جزء من البترول نحصل عليه في طابق من العمود.
++dérivé du pétrole|منتوج من البترول: البنزين، البلاستيك.
++matière plastique|مادة مصنعة من البترول.
++polluant|جسم مضر يُطرح في الهواء.
++pollution de l’air|وجود ملوثات تضر بالصحة أو بالبيئة.
++concentration|كتلة الملوث في حجم من الهواء، بـ mg/m³.
++dilution|توزيع الملوث في هواء أكثر: ينقص التركيز.
++pluies acides|أمطار صارت حمضية، أساساً بسبب ثنائي أكسيد الكبريت.
++effet de serre|احترار سببه غازات مثل CO₂.
++particules fines|غبار صغير جداً في الدخان يدخل إلى الرئتين.
++source primaire|ينتج ضوءه بنفسه: الشمس، المصباح.
++source secondaire|ينشر الضوء الذي يتلقاه: القمر، الحائط.
++diffuser|إرسال الضوء في كل الاتجاهات.
++récepteur de lumière|جسم يتأثر بالضوء: العين، اللوح الشمسي.
++rétine|قعر العين، حساس للضوء.
++photorésistance|عنصر تنقص مقاومته مع الضوء.
++objet éclairé|جسم يصله الضوء.
++dispersion|تفريق الضوء الأبيض بموشور.
++prisme|قطعة شفافة تفرّق الضوء.
++spectre|مجموعة الألوان الناتجة عن التبدد.
++lumière polychromatique|مكوّن من عدة ألوان: الضوء الأبيض.
++lumière monochromatique|لون واحد لا يتفرق: الليزر.
++synthèse additive|تركيب أضواء ملونة فوق بعضها.
++filtre coloré|لا يمرر إلا بعض الألوان.
++absorber|يحتفظ بالضوء ولا يرده.
++propagation rectiligne|الضوء يسير في خط مستقيم.
++rayon lumineux|مستقيم بسهم يمثل مسار الضوء.
++faisceau lumineux|مجموعة أشعة.
++milieu transparent|يمرر الضوء: الهواء، الزجاج.
++milieu translucide|يمرر الضوء دون رؤية واضحة.
++milieu opaque|يوقف الضوء: الخشب، المعدن.
++année-lumière|المسافة التي يقطعها الضوء في سنة.
++ombre propre|الجزء غير المضاء من الجسم نفسه.
++ombre portée|منطقة مظلمة خلف الجسم، على شاشة.
++pénombre|منطقة مضاءة جزئياً بسبب منبع ممتد.
++chambre noire|علبة بها ثقب تعطي صورة مقلوبة.
++éclipse de Soleil|القمر يحجب الشمس.
++éclipse de Lune|القمر يدخل في ظل الأرض.
++image renversée|أعلى الجسم يصير أسفل الصورة.
++lentille convergente|حافتان رقيقتان: تقرّب الأشعة.
++lentille divergente|حافتان سميكتان: تباعد الأشعة.
++foyer|نقطة تتجمع فيها الأشعة الموازية للمحور.
++distance focale|المسافة f بين المركز البصري والبؤرة.
++vergence|C = 1 ÷ f، بالديوبتري (δ).
++centre optique|المركز O للعدسة.
++myopie|صورة الجسم البعيد تتكون قبل الشبكية.
++hypermétropie|الصورة تتكون بعد الشبكية.
++tension alternative|تغير إشارتها بانتظام.
++tension continue|تحافظ على نفس القيمة: العمود.
++période|مدة الشكل الذي يتكرر، T بالثانية.
++fréquence|عدد الأدوار في الثانية، f بالهرتز.
++oscilloscope|جهاز يرسم التوتر بدلالة الزمن.
++tension maximale|قيمة قمة المنحنى، Umax.
++tension efficace|القيمة التي يقرؤها الفولطمتر ~ : Umax ÷ √2.
++alternateur|ينتج توتراً متناوباً.
++phase|سلك بحوالي 220 V: السلك الخطير.
++neutre|سلك تقريباً في 0 V، أزرق.
++prise de terre|يربط الهياكل المعدنية بالتربة.
++compteur|يقيس الطاقة الكهربائية المستهلكة.
++disjoncteur|يقطع التيار عند فرط الشدة.
++fusible|سلك ينصهر عندما تكون الشدة كبيرة جداً.
++disjoncteur différentiel|يقطع بمجرد تسرب التيار (30 mA).
++court-circuit|طور ومحايد متصلان بلا جهاز بينهما.
++`));
++const miss = PC.easyMissing = [];
++PC.lessons.forEach(l => {
++  l.quiz.forEach(q => q.options.forEach(o => { if (!o.ar) { const a = OPT.get(o.fr); if (a) o.ar = a; else if (!/^[0-9]|^[A-Z]( |$)|^[0-9 ]*[A-Z]/.test(o.fr)) miss.push(l.id + ' opt ' + o.fr); } }));
++  l.lexique.forEach(w => { if (!w.def.ar) { const a = DEF.get(w.fr); if (a) w.def.ar = a; else miss.push(l.id + ' def ' + w.fr); } });
++});
++/* petites corrections relevées à la relecture « élève » */
++const FIX = [
++  ['température baisse d’environ 6 °C par kilomètre', 'température baisse d’environ 6,5 °C par kilomètre'],
++  ['بحوالي 6 °C لكل كيلومتر', 'بحوالي 6,5 °C لكل كيلومتر'],
++  ['Un jour sans vent', 'L’air qui étouffe'], ['يوم بلا ريح', 'هواء خانق'],
++  ['Qu’est-ce qui change, ces jours-là ?', 'Quels sont ces jours-là ?'], ['ما الذي يتغير في تلك الأيام؟', 'ما هي تلك الأيام؟'],
++  ['Où sont passés les kilos manquants ?', 'Où est passée la matière du bois ?'], ['أين ذهبت الكيلوغرامات الناقصة؟', 'أين ذهبت مادة الخشب؟'],
++  ['Umax = 325 V, le sommet de la prise', 'Umax = 311 V, le sommet de la prise'], ['Umax = 325 V، قمة', 'Umax = 311 V، قمة'],
++  ['nd*sens >= 320 && nd*sens <= 330', 'nd*sens >= 305 && nd*sens <= 330'],
++  ["la même masse d'air contient plus", "la même quantité d'air contient plus"],
++  ['القصيرة البصر', 'الحسيرة'], ['مولّد المحطة', 'منوِّب المحطة'], ['مولّد أسرع', 'المنوِّب أسرع'], ['ترده:', 'تردده:'],
++];
++const hits = PC.easyHits = FIX.map(() => 0);
++const fix = s => FIX.reduce((t, [a, b], i) => { const p = t.split(a); hits[i] += p.length - 1; return p.join(b); }, s);
++PC.easyFix = FIX;
++const walk = o => { if (!o || typeof o !== 'object') return; Object.keys(o).forEach(k => { const v = o[k]; if (typeof v === 'string') { const n = fix(v); if (n !== v) o[k] = n; } else walk(v); }); };
++walk(PC.lessons); walk(PC.specs); walk(PC.HOOKS);
++/* accord en arabe avec la question (nom féminin ou masculin) */
++const AG = { 'air 2': ['تزداد', 'تنقص', 'لا تتغير'], 'proprietes-air 1': ['تزداد', 'تنقص'], 'lois 1': ['تزداد', 'تنقص'] };
++const AGR = { 'يزداد': 'تزداد', 'ينقص': 'تنقص', 'لا يتغير': 'لا تتغير' };
++PC.lessons.forEach(l => l.quiz.forEach((q, i) => q.options.forEach(o => {
++  if (AG[l.id + ' ' + i] && AGR[o.ar]) o.ar = AGR[o.ar];
++  if ((l.id === 'pollution' && i === 0 || l.id === 'alternatif' && i === 0) && o.fr === 'reste la même') o.ar = 'يبقى نفسه';
++})));
++PC.lessons.forEach(l => l.lexique.forEach(w => { if (w.fr === 'vergence') w.ar = 'القوة (التقارب)'; }));
++})();
+diff --git a/site/sims/sims.js b/site/sims/sims.js
+index ceeeee10..5051587a 100644
+--- a/site/sims/sims.js
++++ b/site/sims/sims.js
+@@ -67,8 +67,8 @@ sims.atmosphere = {
+     const base = LAYERS.map(([a, b, n, , c]) => `<rect x="10" y="${Y(b)}" width="140" height="${Y(a) - Y(b)}" fill="${c}" opacity=".85"/><text x="16" y="${Y(b) + 14}" font-size="11" fill="#fff" font-weight="600">${n}</text>`).join('')
+       + `<rect x="10" y="${Y(30)}" width="140" height="${Y(20) - Y(30)}" fill="#F2B134" opacity=".35"/>`
+       + `<path d="${Array.from({ length: 121 }, (_, h) => (h ? 'L' : 'M') + X(tempAt(h)).toFixed(1) + ' ' + Y(h).toFixed(1)).join(' ')}" fill="none" stroke="var(--rx)" stroke-width="2.5"/>`
+-      + MARKS.map(([h, n]) => `<line x1="150" x2="158" y1="${Y(h)}" y2="${Y(h)}" stroke="var(--soft)"/><text x="160" y="${Y(h) + 3}" font-size="9" fill="var(--soft)" stroke="var(--surface2)" stroke-width="3" paint-order="stroke">${n}</text>`).join('')
+-      + [-80, -40, 0, 40, 80].map(t => `<text x="${X(t)}" y="298" font-size="8" text-anchor="middle" fill="var(--soft)">${t}°</text>`).join('');
++      + MARKS.map(([h, n]) => `<line x1="150" x2="158" y1="${Y(h)}" y2="${Y(h)}" stroke="var(--soft)"/><text x="160" y="${Y(h) + 3}" font-size="11.5" fill="var(--soft)" stroke="var(--surface2)" stroke-width="3" paint-order="stroke">${n}</text>`).join('')
++      + [-80, -40, 0, 40, 80].map(t => `<text x="${X(t)}" y="298" font-size="9.5" text-anchor="middle" fill="var(--soft)">${t}°</text>`).join('');
+     const inp = root.querySelector('#h');
+     const draw = () => {
+       const h = +inp.value, T = tempAt(h), P = 1013 * Math.exp(-h / 7), L = LAYERS.find(l => h >= l[0] && h <= l[1]);
+@@ -214,11 +214,11 @@ sims.balance = {
+     const render = () => {
+       const e = EQ[i], all = e.r.concat(e.p);
+       if (co.length !== all.length) co = all.map(() => 1);
+-      row.innerHTML = all.map((m, k) => `${k === e.r.length ? '<span aria-hidden="true">→</span>' : k ? '<span aria-hidden="true">+</span>' : ''}
++      row.innerHTML = all.map((m, k) => `<span style="display:inline-flex;align-items:center;gap:6px">${k === e.r.length ? '<span aria-hidden="true">→</span>' : k ? '<span aria-hidden="true">+</span>' : ''}
+         <span style="display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:12px;padding:2px 4px">
+-        <button class="b" type="button" data-m="${k}" data-d="-1" aria-label="Diminuer le coefficient de ${m[0]}" style="min-width:36px;padding:0">−</button>
++        <button class="b" type="button" data-m="${k}" data-d="-1" aria-label="Diminuer le coefficient de ${m[0]}" style="min-width:44px;padding:0">−</button>
+         <b style="min-width:20px;text-align:center">${co[k]}</b><span>${m[0]}</span>
+-        <button class="b" type="button" data-m="${k}" data-d="1" aria-label="Augmenter le coefficient de ${m[0]}" style="min-width:36px;padding:0">+</button></span>`).join('');
++        <button class="b" type="button" data-m="${k}" data-d="1" aria-label="Augmenter le coefficient de ${m[0]}" style="min-width:44px;padding:0">+</button></span></span>`).join('');
+       const els = [...new Set(all.flatMap(m => Object.keys(m[1])))];
+       const side = list => els.map(el => list.reduce((a, m, k) => a + (m[1][el] || 0) * co[list === e.r ? k : e.r.length + k], 0));
+       const L = side(e.r), R = side(e.p), ok = L.every((v, k) => v === R[k]), g = co.reduce(gcd);
+@@ -290,13 +290,13 @@ sims.visibility = {
+     const st = { lamp: true, s1: false, s2: false }, g = root.querySelector('#vi'); let seen = false;
+     const draw = () => {
+       const lit = st.lamp && !st.s1, vis = lit && !st.s2;
+-      g.innerHTML = `<circle cx="40" cy="40" r="14" fill="${st.lamp ? '#F6D44B' : 'var(--surface)'}" stroke="var(--ink)" stroke-width="2"/><text x="40" y="72" text-anchor="middle" font-size="10" fill="var(--soft)">lampe</text>
++      g.innerHTML = `<circle cx="40" cy="40" r="14" fill="${st.lamp ? '#F6D44B' : 'var(--surface)'}" stroke="var(--ink)" stroke-width="2"/><text x="40" y="72" text-anchor="middle" font-size="12.5" fill="var(--soft)">lampe</text>
+         ${st.lamp ? `<line x1="54" y1="48" x2="${st.s1 ? 105 : 150}" y2="${st.s1 ? 75 : 102}" stroke="#E9A23B" stroke-width="2.5"/>` : ''}
+         ${st.s1 ? '<rect x="105" y="60" width="7" height="45" fill="var(--ink)"/>' : ''}
+-        <circle cx="165" cy="110" r="18" fill="${lit ? '#3DAE7C' : '#2A3A55'}" stroke="var(--ink)" stroke-width="2"/><text x="165" y="146" text-anchor="middle" font-size="10" fill="var(--soft)">objet</text>
++        <circle cx="165" cy="110" r="18" fill="${lit ? '#3DAE7C' : '#2A3A55'}" stroke="var(--ink)" stroke-width="2"/><text x="165" y="146" text-anchor="middle" font-size="12.5" fill="var(--soft)">objet</text>
+         ${lit ? `<line x1="183" y1="105" x2="${st.s2 ? 232 : 272}" y2="${st.s2 ? 96 : 88}" stroke="#3DAE7C" stroke-width="2.5"/>` : ''}
+         ${st.s2 ? '<rect x="232" y="70" width="7" height="45" fill="var(--ink)"/>' : ''}
+-        <path d="M285 78 q 14 10 0 20 q -10 -10 0 -20 z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><circle cx="287" cy="88" r="3" fill="var(--ink)"/><text x="288" y="118" text-anchor="middle" font-size="10" fill="var(--soft)">œil</text>`;
++        <path d="M285 78 q 14 10 0 20 q -10 -10 0 -20 z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><circle cx="287" cy="88" r="3" fill="var(--ink)"/><text x="288" y="118" text-anchor="middle" font-size="12.5" fill="var(--soft)">œil</text>`;
+       root.querySelector('#vin').textContent = vis ? 'L’œil voit l’objet : il diffuse une partie de la lumière qu’il reçoit. C’est une source secondaire.' : !st.lamp ? 'Lampe éteinte : l’objet ne reçoit pas de lumière, l’œil ne le voit pas.' : st.s1 ? 'L’écran arrête la lumière de la lampe : l’objet reste dans l’ombre.' : 'L’objet est éclairé, mais sa lumière n’arrive pas à l’œil.';
+       root.querySelector('#vina').textContent = vis ? 'ترى العين الجسم: إنه ينشر جزءاً من الضوء الذي يتلقاه. إنه منبع ضوئي ثانوي.' : !st.lamp ? 'المصباح مطفأ: لا يتلقى الجسم الضوء، فلا تراه العين.' : st.s1 ? 'يوقف الحاجز ضوء المصباح: يبقى الجسم في الظل.' : 'الجسم مضاء، لكن ضوءه لا يصل إلى العين.';
+       if (vis) { seen = true; api.done('voir'); }
+@@ -327,8 +327,8 @@ sims.prism = {
+       g.innerHTML = `<line x1="10" y1="62" x2="110" y2="62" stroke="${col}" stroke-width="5" opacity=".9"/><line x1="10" y1="62" x2="110" y2="62" stroke="var(--ink)" stroke-width="1" opacity=".3"/>
+         <path d="M100 100 L140 30 L180 100 Z" fill="var(--surface)" fill-opacity=".6" stroke="var(--ink)" stroke-width="2"/>
+         ${BANDS.map(([n, c], i) => pass(i) ? `<path d="M150 62 L300 ${88 + i * 9} L300 ${96 + i * 9} Z" fill="${c}" opacity=".9"/>` : '').join('')}
+-        ${BANDS.map(([n], i) => `<text x="304" y="${94 + i * 9}" font-size="7" fill="var(--soft)">${n}</text>`).join('')}
+-        <text x="10" y="54" font-size="10" fill="var(--soft)">lumière ${LIGHTS[L][0]}</text>
++        ${BANDS.map(([n], i) => `<text x="292" y="${90 + i * 11}" font-size="8.5" fill="var(--soft)">${n}</text>`).join('')}
++        <text x="10" y="54" font-size="12" fill="var(--soft)">lumière ${LIGHTS[L][0]}</text>
+         <rect x="40" y="150" width="70" height="44" rx="8" fill="${nm[2]}" stroke="var(--ink)" stroke-width="2"/><text x="120" y="168" font-size="11" fill="var(--ink)">objet ${OBJS[O][0]} éclairé</text><text x="120" y="183" font-size="11" fill="var(--ink)">en lumière ${LIGHTS[L][0]}</text>`;
+       root.querySelector('#pa').innerHTML = `${nm[0]} <small class="ar" style="display:block">${nm[1]}</small>`;
+       if (L === 'W') api.done('spectre');
+@@ -395,7 +395,7 @@ sims.camera = {
+         <line x1="${xo}" y1="${yc}" x2="${xo}" y2="${yc - AB * 3}" stroke="var(--rx)" stroke-width="5"/><path d="M${xo} ${yc - AB * 3 - 10} q 5 6 0 10 q -5 -4 0 -10 z" fill="#F2B134"/>
+         <line x1="${xo}" y1="${yc - AB * 3}" x2="${xs}" y2="${yc + h * 3}" stroke="#F2B134" stroke-width="1" opacity=".8"/><line x1="${xo}" y1="${yc}" x2="${xs}" y2="${yc}" stroke="#F2B134" stroke-width="1" opacity=".8"/>
+         <line x1="${xs - 1.5}" y1="${yc}" x2="${xs - 1.5}" y2="${yc + h * 3}" stroke="var(--rx)" stroke-width="${Math.max(3, Math.min(12, blur * 1.4))}" opacity="${Math.max(.35, 1 - blur / 14)}"/>
+-        <text x="${xo}" y="${yc + 16}" text-anchor="middle" font-size="9" fill="var(--soft)">objet</text><text x="${xh + p * s / 2}" y="160" text-anchor="middle" font-size="9" fill="var(--soft)">boîte</text>`;
++        <text x="${xo}" y="${yc + 16}" text-anchor="middle" font-size="11.5" fill="var(--soft)">objet</text><text x="${xh + p * s / 2}" y="160" text-anchor="middle" font-size="11.5" fill="var(--soft)">boîte</text>`;
+       root.querySelector('#d-o').textContent = '= ' + d + ' cm'; root.querySelector('#p-o').textContent = '= ' + p + ' cm'; root.querySelector('#t-o').textContent = '= ' + t + ' mm';
+       root.querySelector('#ch').textContent = nf(h, 1) + ' cm'; root.querySelector('#cs').textContent = 'renversée';
+       root.querySelector('#cf').textContent = t <= 2 ? 'nette' : t <= 4 ? 'un peu floue' : 'floue';
+@@ -439,7 +439,7 @@ sims.maison = {
+           ${k === 'four' || k === 'bouilloire' || k === 'frigo' ? `<line x1="${x + 16}" y1="84" x2="${x + 16}" y2="${k === 'four' && !st.terre ? 104 : 128}" stroke="#3DAE7C" stroke-width="2"/>` : ''}
+           <rect x="${x - 6}" y="128" width="30" height="30" rx="5" fill="${lit ? (k === 'lampe' ? '#F6D44B' : '#E9A23B') : 'var(--surface)'}" stroke="${k === 'four' && danger ? '#E5484D' : 'var(--ink)'}" stroke-width="${k === 'four' && danger ? 4 : 2}"/>
+           ${lit && live ? [0, 1, 2].map(j => `<circle r="2.6" fill="#F2B33D"><animateMotion dur="1.6s" begin="${j * .5}s" repeatCount="indefinite" path="M${x} 40 V128 M${x + 8} 128 V62"/></circle>`).join('') : ''}`; }).join('')}
+-        <text x="90" y="176" font-size="10" fill="var(--soft)">phase</text><text x="140" y="176" font-size="10" fill="var(--soft)">neutre</text><text x="196" y="176" font-size="10" fill="var(--soft)">terre</text>
++        <text x="90" y="176" font-size="11.5" fill="var(--soft)">phase</text><text x="140" y="176" font-size="11.5" fill="var(--soft)">neutre</text><text x="196" y="176" font-size="11.5" fill="var(--soft)">terre</text>
+         <line x1="72" y1="172" x2="86" y2="172" stroke="#9B5A2E" stroke-width="4"/><line x1="122" y1="172" x2="136" y2="172" stroke="#2F6BD8" stroke-width="4"/><line x1="178" y1="172" x2="192" y2="172" stroke="#3DAE7C" stroke-width="4"/>
+         <rect x="250" y="178" width="62" height="28" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><circle cx="270" cy="192" r="4" fill="var(--ink)"/><circle cx="292" cy="192" r="4" fill="var(--ink)"/>
+         ${tester ? `<path d="M${tester === 'g' ? 270 : 292} 190 L${tester === 'g' ? 236 : 316} 150" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><circle cx="${tester === 'g' ? 236 : 316}" cy="150" r="6" fill="${tester === 'g' ? '#F2B33D' : 'var(--surface)'}" stroke="var(--ink)" stroke-width="1.5"/>` : ''}`;
+diff --git a/tools/check.py b/tools/check.py
+index adf5464b..14a35f36 100644
+--- a/tools/check.py
++++ b/tools/check.py
+@@ -57,6 +57,7 @@ with sync_playwright() as pw:
+                         p.evaluate("""([li, st]) => { const root = document.querySelector(`[data-lab="${li}"]`);
+                           for (const [k, v] of Object.entries(st)) { const el = root.querySelector('#w-' + k) || root.querySelector('#' + k); if (!el) throw new Error('no input ' + k); el.value = v; el.dispatchEvent(new Event('input', {bubbles: true})); } }""", [li, st])
+                     p.wait_for_timeout(60)
++            if not p.evaluate("[...document.querySelectorAll('.nowm')].some(e => e.textContent.includes('Bravo'))"): fail(f'{lid} lab guidance did not reach the end')
+             shot('s2b')
+             if not next_ok(2): fail(f'{lid} lab required missions not met by the solution steps')
+             sess(3)
+-- 
+2.43.0
+
