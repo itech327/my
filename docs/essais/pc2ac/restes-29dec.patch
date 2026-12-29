@@ -1,4 +1,4 @@
-From f0dba6126de4e28b54a4a541804e0b1202f7d913 Mon Sep 17 00:00:00 2001
+From 5b3aefe1d12816bf165f4fddd6171f1bc6a949ad Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 29 Dec 2026 20:32:38 +0000
 Subject: [PATCH] pc2ac: Arabic on prediction and chrono, step counters on
@@ -11,8 +11,8 @@ Claude-Session: https://claude.ai/code/session_0124oQupsN6i1MgH3H3WSRkC
  site/assets/app.js        | 17 +++++++++++++----
  site/assets/fikra-spec.js | 16 ++++++++--------
  site/index.html           |  8 ++++----
- site/sims/sims.js         |  8 +++++---
- 5 files changed, 31 insertions(+), 19 deletions(-)
+ site/sims/sims.js         | 10 ++++++----
+ 5 files changed, 32 insertions(+), 20 deletions(-)
 
 diff --git a/site/assets/app.css b/site/assets/app.css
 index 26910593..52adb9eb 100644
@@ -79,7 +79,7 @@ index 7c86e2e8..3c99b803 100644
    });
  }
 diff --git a/site/assets/fikra-spec.js b/site/assets/fikra-spec.js
-index d6fdad05..59ca73a2 100644
+index d6fdad05..04312ab9 100644
 --- a/site/assets/fikra-spec.js
 +++ b/site/assets/fikra-spec.js
 @@ -236,7 +236,7 @@ var FikraSpec = (function () {
@@ -87,7 +87,7 @@ index d6fdad05..59ca73a2 100644
        if (SC) { SC.gst = gst; host = document.createElement('div'); host.className = 'fscene-host'; root.prepend(host); }
        let ui = null;
 -      if (GU || DF) { ui = document.createElement('div'); ui.innerHTML = `<div class="fx-ui">${GU ? '<button type="button" class="b" id="fx-g">Je prédis sur le dessin</button>' : ''}${DF ? '<button type="button" class="b" id="fx-d">Défi chrono</button>' : ''}</div><div class="fx-time" hidden><i></i></div><p class="fx-msg" aria-live="polite"></p>`; if (host) host.after(ui); else root.prepend(ui); }
-+      if (GU || DF) { ui = document.createElement('div'); ui.innerHTML = `<div class="fx-ui">${GU ? '<button type="button" class="b" id="fx-g">Je prédis sur le dessin · أتوقع على الرسم</button>' : ''}${DF ? '<button type="button" class="b" id="fx-d">Défi chrono · تحدي الوقت</button>' : ''}</div><div class="fx-time" hidden><i></i></div><p class="fx-msg" aria-live="polite"></p>`; if (host) host.after(ui); else root.prepend(ui); }
++      if (GU || DF) { ui = document.createElement('div'); ui.innerHTML = `<div class="fx-ui">${GU ? '<button type="button" class="b" id="fx-g">Je prédis sur le dessin · تقديري على الرسم</button>' : ''}${DF ? '<button type="button" class="b" id="fx-d">Défi chrono · تحدي الوقت</button>' : ''}</div><div class="fx-time" hidden><i></i></div><p class="fx-msg" aria-live="polite"></p>`; if (host) host.after(ui); else root.prepend(ui); }
        const msg = t => { if (ui) ui.querySelector('.fx-msg').innerHTML = t; };
        const extras = () => ({ defi: dst.on, cible: dst.on ? dst.cible : NaN, guess: gst.mode });
        const paint = env => { if (!host) return; last = env; const tm = SC.anim && !api.reduce ? (performance.now() - t0) / 1000 : 0, e = Object.assign({ t: tm, sec: tm }, env, extras()); host.replaceChildren(sceneSvg(SC, e, api.nf)); };
@@ -97,7 +97,7 @@ index d6fdad05..59ca73a2 100644
          bg.addEventListener('click', () => {
 -          if (gst.mode === 0) { if (dst.on) return; gst.mode = 1; gst.g = GU.axis === 'x' ? SC.w / 2 : SC.h / 2; lock(true); bg.textContent = 'Vérifier ma prédiction';
 -            msg(esc(GU.text) + ' <small>(glisse le repère violet sur le dessin)</small>'); paint(last); }
-+          if (gst.mode === 0) { if (dst.on) return; gst.mode = 1; gst.g = GU.axis === 'x' ? SC.w / 2 : SC.h / 2; lock(true); bg.textContent = 'Vérifier ma prédiction · تحقق من توقعي';
++          if (gst.mode === 0) { if (dst.on) return; gst.mode = 1; gst.g = GU.axis === 'x' ? SC.w / 2 : SC.h / 2; lock(true); bg.textContent = 'Vérifier ma prédiction · تحقق من تقديري';
 +            msg(esc(GU.text) + ' <small>(glisse le repère violet sur le dessin)</small><span class="ar" lang="ar" dir="rtl" style="display:block">اسحب العلامة البنفسجية على الرسم ثم تحقق.</span>'); paint(last); }
            else if (gst.mode === 1) { gst.mode = 2; gst.truth = GU.truth(last); const err = Math.abs(gst.g - gst.truth);
              const val = GU.scale ? api.nf(err / GU.scale, 1) + (GU.unit ? ' ' + esc(GU.unit) : '') : '';
@@ -106,7 +106,7 @@ index d6fdad05..59ca73a2 100644
 -          else { gst.mode = 0; gst.g = null; lock(false); bg.textContent = 'Je prédis sur le dessin'; msg(''); paint(last); } }); }
 +            msg(err <= GU.tol ? `<b style="color:var(--glow-text)">Bien vu !</b> Le trait vert est la vraie position${val ? ' (écart ' + val + ')' : ''}.<span class="ar" lang="ar" dir="rtl" style="display:block">أحسنت. الخط الأخضر هو الموضع الصحيح.</span>` : `<b style="color:var(--heat-text)">Pas tout à fait.</b> Le trait vert est la vraie position${val ? ' : écart ' + val : ''}. Cherche pourquoi.<span class="ar" lang="ar" dir="rtl" style="display:block">ليس تماماً. الخط الأخضر هو الموضع الصحيح. ابحث عن السبب.</span>`);
 +            bg.textContent = 'Continuer · تابع'; if (GU.mission) api.done(GU.mission); paint(last); }
-+          else { gst.mode = 0; gst.g = null; lock(false); bg.textContent = 'Je prédis sur le dessin · أتوقع على الرسم'; msg(''); paint(last); } }); }
++          else { gst.mode = 0; gst.g = null; lock(false); bg.textContent = 'Je prédis sur le dessin · تقديري على الرسم'; msg(''); paint(last); } }); }
        if (DF) { const bd = ui.querySelector('#fx-d'), bar = ui.querySelector('.fx-time'), bi = bar.querySelector('i');
          const key = 'fikra-defi:' + location.pathname; const best = () => { try { return +localStorage.getItem(key) || 0; } catch (e) { return 0; } };
          const tpl = () => esc(DF.text).replace(/\{cible\}/g, api.nf(dst.cible, 2));
@@ -123,7 +123,7 @@ index d6fdad05..59ca73a2 100644
              if (left <= 0) { dst.streak = 0; msg(`Temps écoulé : la cible était ${api.nf(dst.cible, 2)}.`); setTimeout(() => dst.on && next(), 900); dst.end = Infinity; } }, 100); });
          SC && (SC.dcheck = env => { if (!dst.on || !isFinite(dst.end)) return; if (Math.abs(env[DF.output] - dst.cible) <= DF.tol + 1e-9) {
 diff --git a/site/index.html b/site/index.html
-index a54a521f..5fe1f55f 100644
+index a54a521f..82c67027 100644
 --- a/site/index.html
 +++ b/site/index.html
 @@ -9,7 +9,7 @@
@@ -131,7 +131,7 @@ index a54a521f..5fe1f55f 100644
  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1A38'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%232BB6D6' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23E9A23B'/%3E%3Ccircle cx='25' cy='16' r='2.4' fill='%233DAE7C'/%3E%3C/svg%3E">
  <link rel="stylesheet" href="assets/fonts.css?v=20261220d">
 -<link rel="stylesheet" href="assets/app.css?v=20261229v">
-+<link rel="stylesheet" href="assets/app.css?v=20261229w">
++<link rel="stylesheet" href="assets/app.css?v=20261229x">
  <link rel="stylesheet" href="assets/art.css?v=20261220d">
  </head>
  <body>
@@ -142,14 +142,14 @@ index a54a521f..5fe1f55f 100644
 -<script src="assets/fikra-spec.js?v=20261220d"></script>
 -<script src="assets/app.js?v=20261229v"></script>
 -<script src="sims/sims.js?v=20261229u"></script>
-+<script src="assets/fikra-spec.js?v=20261229w"></script>
-+<script src="assets/app.js?v=20261229w"></script>
-+<script src="sims/sims.js?v=20261229w"></script>
++<script src="assets/fikra-spec.js?v=20261229x"></script>
++<script src="assets/app.js?v=20261229x"></script>
++<script src="sims/sims.js?v=20261229x"></script>
  <script src="lessons/specs.js?v=20261220d"></script>
  <script src="lessons/s1.js?v=20261220d"></script>
  <script src="lessons/s2.js?v=20261229u"></script>
 diff --git a/site/sims/sims.js b/site/sims/sims.js
-index 64173e45..09e876e3 100644
+index 64173e45..2fb6925b 100644
 --- a/site/sims/sims.js
 +++ b/site/sims/sims.js
 @@ -34,6 +34,7 @@ sims.molmodel = {
@@ -160,7 +160,7 @@ index 64173e45..09e876e3 100644
        if (seen.size >= 4) api.done('quatre');
        if (kinds.size === 2) api.done('deux');
        if (m.id === 'CO2' || m.id === 'CO') { seen.has(4) && seen.has(7) && api.done('co'); }
-@@ -115,7 +116,7 @@ sims.syringe = {
+@@ -115,10 +116,10 @@ sims.syringe = {
        root.querySelector('#sv').textContent = V + ' mL';
        if (closed && V <= 20) api.done('comprime');
        if (closed && V >= 60) api.done('detend');
@@ -168,7 +168,11 @@ index 64173e45..09e876e3 100644
 +      if (!closed) { moved.add(V); api.step('ouvert', moved.size, 3); if (moved.size >= 3) api.done('ouvert'); }
      };
      inp.addEventListener('input', draw);
-     wireSeg(root, '.seg', v => { closed = v === '1'; if (closed) { mass = +inp.value * 1.3 / 1000; inp.value = 40; mass = 40 * 1.3 / 1000; } moved.clear(); draw(); });
+-    wireSeg(root, '.seg', v => { closed = v === '1'; if (closed) { mass = +inp.value * 1.3 / 1000; inp.value = 40; mass = 40 * 1.3 / 1000; } moved.clear(); draw(); });
++    wireSeg(root, '.seg', v => { closed = v === '1'; if (closed) { mass = +inp.value * 1.3 / 1000; inp.value = 40; mass = 40 * 1.3 / 1000; } moved.clear(); api.step('ouvert', 0, 3); draw(); });
+     draw();
+   },
+ };
 @@ -146,7 +147,7 @@ sims.firetriangle = {
      root.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
        const k = b.dataset.k, wasBurning = st.fuel && st.ox && st.heat;
