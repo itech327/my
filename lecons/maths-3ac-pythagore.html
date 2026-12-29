@@ -65,6 +65,8 @@ th:first-child,td:first-child{text-align:left}
 .missions li{padding:4px 0 4px 30px;position:relative}
 .missions li::before{content:"";position:absolute;left:0;top:7px;width:18px;height:18px;border:2px solid var(--line);border-radius:5px}
 .missions li.ok::before{border-color:var(--ok);background:var(--ok)}
+.must{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:0 8px;margin-bottom:2px;font-size:13px;font-weight:700;white-space:nowrap}
+.bi{display:block;font-weight:400;font-size:.92em}
 .rule{border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px;margin:8px 0}
 .formula{font:700 clamp(24px,6vw,34px) Kalam,cursive;margin:4px 0}
 .flapw{position:relative;margin-top:8px;border-radius:12px;overflow:hidden;min-height:140px}
@@ -405,28 +407,28 @@ function render() {
   $('#ft').textContent = m.footer || '';
   $('#main').innerHTML = `
   <section class="moment" id="m1"><div class="num">1 · La question</div><h2>${h.title}</h2>${h.svg || ''}<p>${h.text}</p><p class="ar">${iso(esc(h.ar))}</p>${voice(h)}
-    <div class="row"><button class="b primary" data-next="2">Je fais ma prédiction</button></div></section>
+    <div class="row"><button class="b primary" data-next="2">Je fais ma prédiction<span class="bi" lang="ar" dir="rtl">أتوقّع</span></button></div></section>
   <section class="moment" id="m2" hidden><div class="num">2 · Je prédis</div><h2>Avant toute explication, choisis</h2>
     <p class="note">Il n'y a pas de piège : ta prédiction sert à voir ce que tu penses maintenant.</p>${qBlock(L.predict, 'p')}
-    <div class="row"><button class="b primary" data-next="3" id="next2" disabled>Je teste</button></div></section>
-  <section class="moment" id="m3" hidden><div class="num">3 · Je teste</div><h2>${x.title}</h2>${x.titleAr ? `<p class="ar">${iso(esc(x.titleAr))}</p>` : ''}<p>${x.intro || ''}</p>${x.introAr ? `<p class="ar">${iso(esc(x.introAr))}</p>` : ''}<div id="exp">${x.html}</div>
-    <h3>Mes missions <span class="ar" style="display:inline;font-size:16px">${iso('مهامي')}</span></h3><ul class="missions">${x.missions.map(mi => `<li data-m="${mi.id}">${mi.text}${mi.ar ? `<span class="ar" style="display:block">${iso(esc(mi.ar))}</span>` : ''}</li>`).join('')}</ul>
+    <div class="row"><button class="b primary" data-next="3" id="next2" disabled>Je teste<span class="bi" lang="ar" dir="rtl">أجرّب</span></button></div></section>
+  <section class="moment" id="m3" hidden><div class="num">3 · Je teste</div><h2>${x.title}</h2>${x.titleAr ? `<p class="ar">${iso(esc(x.titleAr))}</p>` : ''}<p>${x.intro || ''}</p>${x.introAr ? `<p class="ar">${iso(esc(x.introAr))}</p>` : ''}<h3>Mes missions <span class="ar" style="display:inline;font-size:16px">${iso('مهامي')}</span></h3><ul class="missions">${x.missions.map(mi => `<li data-m="${mi.id}">${(x.required || [x.missions[0].id]).includes(mi.id) ? '<span class="must">Obligatoire · ضرورية</span><br>' : ''}${mi.text}${mi.ar ? `<span class="ar" style="display:block">${iso(esc(mi.ar))}</span>` : ''}</li>`).join('')}</ul>
+    <div id="exp">${x.html}</div>
     ${x.note ? `<p class="note">${x.note}</p>` : ''}
-    <div class="row"><button class="b primary" data-next="4" id="next3" disabled>J'ai observé, je nomme la règle</button><span class="note" id="next3n">Termine les missions marquées comme nécessaires.</span></div></section>
+    <div class="row"><button class="b primary" data-next="4" id="next3" disabled>J'ai observé, je nomme la règle<span class="bi" lang="ar" dir="rtl">لاحظت، أسمّي القاعدة</span></button><span class="note" id="next3n">Fais d'abord les missions « Obligatoire ».<span class="bi" lang="ar" dir="rtl">أنجز أولاً المهام «الضرورية».</span></span></div></section>
   <section class="moment" id="m4" hidden><div class="num">4 · Je nomme la règle</div><h2>La règle</h2>
     ${r.blocks.map(b => `<div class="rule"><div class="formula">${b.formula}</div><p>${b.text || ''}</p>${b.ar ? `<p class="ar">${iso(esc(b.ar))}</p>` : ''}</div>`).join('')}
     ${voice(r)}${r.seen ? `<p><b>Ce que tu as vu :</b> ${r.seen}</p>` : ''}
-    <div class="row"><button class="b primary" data-next="5">Je comprends pourquoi</button></div></section>
+    <div class="row"><button class="b primary" data-next="5">Je comprends pourquoi<span class="bi" lang="ar" dir="rtl">أفهم لماذا</span></button></div></section>
   <section class="moment" id="m5" hidden><div class="num">5 · Je comprends pourquoi</div><h2>${p.title}</h2>
-    <div class="flapw"><div class="proof" id="proof" inert aria-hidden="true">${p.html}${p.ar ? `<p class="ar">${iso(esc(p.ar))}</p>` : ''}</div><button class="flap" id="flap">Soulever le rabat</button></div>
+    <div class="flapw"><div class="proof" id="proof" inert aria-hidden="true">${p.html}${p.ar ? `<p class="ar">${iso(esc(p.ar))}</p>` : ''}</div><button class="flap" id="flap">Soulever le rabat<span class="bi" lang="ar" dir="rtl">ارفع الغطاء</span></button></div>
     <h3>Et ma prédiction ?</h3><div id="pv"></div>
-    <div class="row"><button class="b primary" data-next="6">Je m'entraîne</button></div></section>
+    <div class="row"><button class="b primary" data-next="6">Je m'entraîne<span class="bi" lang="ar" dir="rtl">أتمرّن</span></button></div></section>
   <section class="moment" id="m6" hidden><div class="num">6 · Je m'entraîne</div><h2>Exercices sans fin</h2>
     <p class="ar">${iso('كل تمرين جديد بأعداد مختلفة.')}</p>
     <div class="seg" id="lv">${L.exercises.levels.map((lv, i) => `<button data-l="${i}" class="${i ? '' : 'on'}">${lv.label}</button>`).join('')}</div>
-    <div class="ex"><p id="exq"></p><p id="exqa" class="ar" hidden></p><div class="row"><input id="exa" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span id="exu" class="hand" style="font-size:20px"></span><button class="b" id="exc">Vérifier</button><button class="b" id="exn">Nouvel exercice</button></div><div class="fb" id="exf" aria-live="polite"></div></div>
+    <div class="ex"><p id="exq"></p><p id="exqa" class="ar" hidden></p><div class="row"><input id="exa" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span id="exu" class="hand" style="font-size:20px"></span><button class="b" id="exc">Vérifier<span class="bi" lang="ar" dir="rtl">تحقّق</span></button><button class="b" id="exn">Nouvel exercice<span class="bi" lang="ar" dir="rtl">تمرين جديد</span></button></div><div class="fb" id="exf" aria-live="polite"></div></div>
     <p class="note" id="exs"></p>
-    <div class="row"><button class="b primary" data-next="7">Je vérifie ce que j'ai compris</button></div></section>
+    <div class="row"><button class="b primary" data-next="7">Je vérifie ce que j'ai compris<span class="bi" lang="ar" dir="rtl">أتحقق مما فهمت</span></button></div></section>
   <section class="moment" id="m7" hidden><div class="num">7 · Je vérifie</div><h2>Pour finir</h2>${qBlock(L.check, 'c')}
     <div id="rep" hidden><h3>Mon bilan</h3><div class="report"><div class="card"><small>Prédictions justes</small><b id="r1"></b></div><div class="card"><small>Vérifications justes</small><b id="r2"></b></div><div class="card"><small>Exercices du premier coup</small><b id="r3"></b></div></div>
     <div id="r4"></div>
@@ -482,7 +484,7 @@ function done(id) {
   const li = $(`.missions li[data-m="${id}"]`); if (li) li.classList.add('ok');
   const req = L.experiment.required || [L.experiment.missions[0].id], ok = req.every(r => S.missions.has(r));
   $('#next3').disabled = !ok;
-  $('#next3n').textContent = !ok ? 'Termine les missions marquées comme nécessaires.' : S.missions.size === L.experiment.missions.length ? 'Toutes les missions sont faites.' : 'Tu peux continuer, ou finir les autres missions.';
+  $('#next3n').innerHTML = !ok ? 'Fais d’abord les missions « Obligatoire ».<span class="bi" lang="ar" dir="rtl">أنجز أولاً المهام «الضرورية».</span>' : S.missions.size === L.experiment.missions.length ? 'Toutes les missions sont faites.' : 'Tu peux continuer, ou finir les autres missions.';
 }
 
 /* exercises */
@@ -500,8 +502,14 @@ function checkEx() {
   else {
     const t = (c.traps || []).find(tp => near(x, tp[0]));
     if (t) { S.errs[t[1]] = (S.errs[t[1]] || 0) + 1; $('#exf').innerHTML = MIS[t[1]].fr + `<div class="ar">${iso(esc(MIS[t[1]].ar))}</div>`; }
-    else $('#exf').textContent = 'Pas encore. Reprends le calcul étape par étape.';
+    else $('#exf').innerHTML = 'Pas encore. Reprends le calcul étape par étape.<span class="bi" lang="ar" dir="rtl">ليس بعد. أعد الحساب خطوة خطوة.</span>';
     $('#exf').className = 'fb no';
+    // after two wrong tries the student may see the answer; the exercise then closes and does not count as solved
+    if (c.att >= 2) {
+      const see = document.createElement('button'); see.type = 'button'; see.className = 'b'; see.id = 'exsee'; see.style.cssText = 'display:block;margin-top:8px'; see.innerHTML = 'Voir la réponse<span class="bi" lang="ar" dir="rtl">أرني الجواب</span>';
+      see.onclick = () => { $('#exf').textContent = `Réponse · الجواب : ${nf(c.ans, c.digits ?? 2)} ${c.unit}. Essaie maintenant un nouvel exercice.`; $('#exf').className = 'fb'; $('#exc').disabled = true; };
+      $('#exf').appendChild(see);
+    }
   }
   $('#exs').textContent = L.exercises.levels.map((lv, l) => { const s = S.ex[l] || [0, 0, 0, 0]; return `${lv.label} : ${s[2]} du premier coup sur ${s[3]}`; }).join(' · ');
 }

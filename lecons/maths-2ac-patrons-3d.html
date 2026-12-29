@@ -53,6 +53,7 @@ d.innerHTML='<div style="max-width:640px"><p dir="ltr" lang="fr" style="font-siz
 <body>
 <canvas id="c" aria-label="Patrons du prisme et du cône en 3D"></canvas>
 <div class="top">
+  <div class="row" id="tools"></div>
   <div class="row" id="modes"></div>
   <div class="row sub" id="subs"></div>
 </div>
@@ -685,8 +686,9 @@ function buildHUD() {
   document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
   const modes = document.getElementById('modes');
   modes.innerHTML = MODE_LIST.map(([k, a, f]) => `<button class="chip${S.mode === k ? ' on' : ''}" data-m="${k}">${esc(tr(a, f))}</button>`).join('')
-    + `<button class="chip voice" id="voice" aria-label="${tr('استمع بالدارجة', 'Écouter en darija')}">🔊 ${tr('استمع', 'Écouter')}</button>`
-    + `<button class="chip" id="lang">${S.lang === 'ar' ? 'Français' : 'العربية'}</button><button class="chip" id="reset">${tr('إعادة', 'Réinitialiser')}</button>`;
+    + `<button class="chip" id="reset">${tr('إعادة', 'Réinitialiser')}</button>`;
+  document.getElementById('tools').innerHTML = `<button class="chip" id="lang">${S.lang === 'ar' ? 'Français' : 'العربية'}</button>`
+    + `<button class="chip voice" id="voice" aria-label="${tr('استمع بالدارجة', 'Écouter en darija')}">🔊 ${tr('استمع', 'Écouter')}</button>`;
   modes.querySelectorAll('[data-m]').forEach(b => b.onclick = () => setMode(b.dataset.m));
   if (view.freeW / view.freeH < 0.9) { const rb = document.createElement('button'); rb.className = 'chip' + (ruleView ? ' on' : ''); rb.id = 'rule';
     rb.textContent = '📖 ' + (ruleView ? tr('التجربة', "L'expérience") : tr('القاعدة', 'La règle')); rb.onclick = toggleRule; modes.insertBefore(rb, modes.firstChild); }
