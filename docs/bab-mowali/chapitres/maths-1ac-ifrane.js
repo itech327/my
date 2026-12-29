@@ -51,3 +51,36 @@ window.BAB_CHAPTER = {
   ],
   audio: ["audio/nr1ac-bab1.mp3", "audio/nr1ac-bab2.mp3", "audio/nr1ac-bab3.mp3", "audio/nr1ac-sandouq.mp3"]
 };
+
+/* Arabe des parties · BAB_AR */
+window.BAB_AR=Object.assign(window.BAB_AR||{},{
+"Un nombre négatif est plus petit que 0.": "العدد السالب أصغر من 0.",
+"Il est à gauche de 0 sur la droite graduée.": "يوجد على يسار 0 في المستقيم المدرج.",
+"−5 est plus grand que −2, car 5 > 2.": "−5 أكبر من −2، لأن 5 > 2.",
+"Plus à gauche, plus petit : −5 < −2.": "كلما اتجهنا يسارا صغر العدد: −5 < −2.",
+"Sur une droite graduée, le plus petit nombre est le plus à gauche.": "في المستقيم المدرج، أصغر عدد هو الأبعد إلى اليسار.",
+"Comme le plus bas sur un thermomètre.": "مثل الأدنى في المحرار.",
+"De combien de degrés la température a-t-elle monté de lundi (−5 °C) à mardi (−2 °C) ?": "بكم درجة ارتفعت الحرارة من الاثنين (−5 °C) إلى الثلاثاء (−2 °C)؟",
+"Compte les graduations de −5 à −2.": "عُدّ التدريجات من −5 إلى −2.",
+"Le plus petit des nombres −1 ; −4 ; 0 est :": "أصغر الأعداد −1 ؛ −4 ؛ 0 هو:",
+"Le plus à gauche sur la droite graduée.": "الأبعد إلى اليسار في المستقيم المدرج.",
+"Le jour le plus froid entre −5 °C et −2 °C :": "اليوم الأبرد بين −5 °C و −2 °C:",
+"Le plus bas sur le thermomètre.": "الأدنى في المحرار.",
+"pareil": "متساويان",
+"Ajouter un nombre positif, c’est avancer vers la droite.": "إضافة عدد موجب هي التقدم نحو اليمين.",
+"La température monte.": "الحرارة ترتفع.",
+"On part de −4 et on avance de 7 : on arrive à 3.": "ننطلق من −4 ونتقدم 7: نصل إلى 3.",
+"Ajouter un nombre négatif, c’est reculer vers la gauche.": "إضافة عدد سالب هي الرجوع نحو اليسار.",
+"La température baisse.": "الحرارة تنخفض.",
+"Calcule −4 + 7.": "احسب −4 + 7.",
+"De −4, avance de 7 graduations.": "من −4، تقدم 7 تدريجات.",
+"−6 + 2 est égal à :": "−6 + 2 يساوي:",
+"De −6, avance de 2 seulement.": "من −6، تقدم 2 فقط.",
+"De −4, on avance de 7.": "من −4، نتقدم 7.",
+"Soustraire un nombre, c’est ajouter son opposé : a − b = a + (−b).": "طرح عدد هو إضافة مقابله: a − b = a + (−b).",
+"L’ordre compte : 3 − 8 = −5, mais 8 − 3 = 5.": "الترتيب مهم: 3 − 8 = −5، لكن 8 − 3 = 5.",
+"Enlever une baisse, c’est monter.": "إزالة انخفاض تعني الارتفاع.",
+"Quel est l’écart, en degrés, entre midi (3 °C) et le soir (−5 °C) ? Calcule 3 − (−5).": "ما الفرق بالدرجات بين الزوال (3 °C) والمساء (−5 °C)؟ احسب 3 − (−5).",
+"−2 − 3 est égal à :": "−2 − 3 يساوي:",
+"L’écart entre 3 °C et −5 °C est :": "الفرق بين 3 °C و −5 °C هو:"
+});

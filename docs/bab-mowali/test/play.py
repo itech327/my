@@ -23,8 +23,8 @@ with sync_playwright() as p:
             if i: pass
             else: pg.click('.door[data-i="0"]')
             if d.get('key'):
-                k = d['key']; pg.click(f'.opt:text-is("{k["o"][(k["a"] + 1) % 3]}")'); need(pg.locator('.hint.show').count() > 0, f'porte {i+1} : mauvais mot de passe sans indice')
-                pg.click(f'.opt:text-is("{k["o"][k["a"]]}")'); pg.wait_for_timeout(800)
+                k = d['key']; pg.click(f'.opt[data-t="{k["o"][(k["a"] + 1) % 3]}"]'); need(pg.locator('.hint.show').count() > 0, f'porte {i+1} : mauvais mot de passe sans indice')
+                pg.click(f'.opt[data-t="{k["o"][k["a"]]}"]'); pg.wait_for_timeout(800)
             shot(f'p{i+1}-hook')
             need(d['hook'][:30] in pg.inner_text('body'), f'porte {i+1} : énigme absente')
             if d.get('chest'):
@@ -34,16 +34,16 @@ with sync_playwright() as p:
                 card = pg.locator('.card').first
                 if f['t'] == 'vf':
                     for it in f['items']:
-                        row = pg.locator('.vf:not(.ok)').first; row.locator(f'button:text-is("{"Faux" if it["v"] else "Vrai"}")').click()
-                        need(pg.locator('.hint.show').count() > 0, f'p{i+1} vf sans indice'); row.locator(f'button:text-is("{"Vrai" if it["v"] else "Faux"}")').click()
+                        row = pg.locator('.vf', has_text=it['s'][:40]).first; row.locator(f'button[data-v="{"0" if it["v"] else "1"}"]').click()
+                        need(pg.locator('.hint.show').count() > 0, f'p{i+1} vf sans indice'); row.locator(f'button[data-v="{"1" if it["v"] else "0"}"]').click()
                 elif f['t'] == 'qcm':
-                    pg.click(f'.opt:text-is("{f["o"][(f["a"] + 1) % len(f["o"])]}")'); need(pg.locator('.hint.show').count() > 0, f'p{i+1} qcm sans indice')
-                    pg.click(f'.opt:text-is("{f["o"][f["a"]]}")')
+                    pg.click(f'.opt[data-t="{f["o"][(f["a"] + 1) % len(f["o"])]}"]'); need(pg.locator('.hint.show').count() > 0, f'p{i+1} qcm sans indice')
+                    pg.click(f'.opt[data-t="{f["o"][f["a"]]}"]')
                 elif f['t'] == 'order':
-                    for s in f['items']: pg.click(f'.chips .chip:text-is("{s}")')
+                    for s in f['items']: pg.click(f'.chips .chip[data-t="{s}"]')
                 elif f['t'] == 'sort':
                     for name, k in f['items']:
-                        pg.click(f'.chips .chip:text-is("{name}")'); pg.locator('.bin').nth(k).click()
+                        pg.click(f'.chips .chip[data-t="{name}"]'); pg.locator('.bin').nth(k).click()
                 elif f['t'] == 'num':
                     pg.fill('input.num', str(f['ans'] * 10 + 1)); pg.click('text=Vérifier'); need(pg.locator('.hint.show').count() > 0, f'p{i+1} num faux accepté')
                     pg.fill('input.num', str(f['ans']).replace('.', ',')); pg.click('text=Vérifier')

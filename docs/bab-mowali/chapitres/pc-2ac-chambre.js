@@ -47,7 +47,7 @@ window.BAB_CHAPTER = {
  frags:[
   {t:'vf',title:'Je me prépare',items:[
    {s:'Dans l’air, la lumière se propage en ligne droite.',v:true,h:'Milieu transparent et homogène : ligne droite.'},
-   {s:'L’ombre portée est la face de la balle qui n’est pas éclairée.',v:false,h:'Ça, c’est l’ombre propre ; l’ombre portée est sur le mur.'},
+   {s:'L’ombre portée est la partie sombre de la balle elle-même.',v:false,h:'Ça, c’est l’ombre propre ; l’ombre portée est sur le mur.'},
    {s:'Plus la balle est près de la lampe, plus son ombre est grande.',v:true,h:'Elle arrête un cône de lumière plus large.'}]},
   {t:'num',title:'Exercice',q:'Balle de 5 cm à 25 cm de la lampe, mur à 75 cm : quel est le diamètre de l’ombre portée ?',
    ans:15,tol:0.01,unit:'cm',ph:'en cm',h:'Le mur est 3 fois plus loin que la balle : 5 × 75 ÷ 25.'},
@@ -98,3 +98,44 @@ window.BAB_CHAPTER = {
   ],
   audio: ['audio/mi2ac-bab1.mp3','audio/mi2ac-bab2.mp3','audio/mi2ac-bab3.mp3','audio/mi2ac-sandouq.mp3']
 };
+
+/* Arabe des parties · BAB_AR */
+window.BAB_AR=Object.assign(window.BAB_AR||{},{
+"Dans l’air, la lumière se propage en ligne droite.": "في الهواء ينتشر الضوء في خط مستقيم.",
+"Milieu transparent et homogène : ligne droite.": "وسط شفاف ومتجانس: خط مستقيم.",
+"L’ombre portée est la partie sombre de la balle elle-même.": "الظل المحمول هو الجزء المظلم من الكرة نفسها.",
+"Ça, c’est l’ombre propre ; l’ombre portée est sur le mur.": "ذاك هو الظل الخاص؛ الظل المحمول على الحائط.",
+"Plus la balle est près de la lampe, plus son ombre est grande.": "كلما اقتربت الكرة من المصباح كبر ظلها.",
+"Elle arrête un cône de lumière plus large.": "توقف مخروطا أوسع من الضوء.",
+"Balle de 5 cm à 25 cm de la lampe, mur à 75 cm : quel est le diamètre de l’ombre portée ?": "كرة قطرها 5 cm على بعد 25 cm من المصباح، والحائط على بعد 75 cm: ما قطر الظل المحمول؟",
+"Le mur est 3 fois plus loin que la balle : 5 × 75 ÷ 25.": "الحائط أبعد بـ 3 مرات من الكرة: 5 × 75 ÷ 25.",
+"Salma recule la balle à 50 cm de la lampe (mur toujours à 75 cm). L’ombre mesure :": "سلمى تُبعد الكرة إلى 50 cm من المصباح (الحائط دائما على 75 cm). الظل يقيس:",
+"Balle de 5 cm à 25 cm d’une lampe, mur à 75 cm : l’ombre mesure": "كرة قطرها 5 cm على بعد 25 cm من مصباح، والحائط على 75 cm: الظل يقيس",
+"Les angles d’incidence et de réflexion se mesurent à partir de la normale.": "زاويتا الورود والانعكاس تقاسان انطلاقا من المنظمي.",
+"Pas à partir du miroir.": "وليس انطلاقا من المرآة.",
+"Le rayon réfléchi part du même côté de la normale que le rayon incident.": "الشعاع المنعكس ينطلق من نفس جهة المنظمي التي جاء منها الشعاع الوارد.",
+"Il part de l’autre côté de la normale.": "ينطلق من الجهة الأخرى للمنظمي.",
+"L’image d’un point est derrière le miroir, à la même distance.": "صورة نقطة توجد خلف المرآة، على نفس المسافة.",
+"Le miroir est l’axe de symétrie.": "المرآة هي محور التماثل.",
+"Le rayon fait 30° avec le miroir. Quel est l’angle d’incidence, mesuré depuis la normale ?": "الشعاع يكوّن 30° مع المرآة. ما زاوية الورود المقاسة من المنظمي؟",
+"La normale est perpendiculaire au miroir : 90 − 30.": "المنظمي عمودي على المرآة: 90 − 30.",
+"Salma se tient à 2 m du miroir. Son image est, par rapport à elle, à :": "سلمى تقف على بعد 2 m من المرآة. صورتها بالنسبة لها على بعد:",
+"2 m devant le miroir, 2 m derrière.": "2 m أمام المرآة، و 2 m خلفها.",
+"Un rayon arrive avec un angle d’incidence de 60°. L’angle de réflexion vaut :": "يصل شعاع بزاوية ورود 60°. زاوية الانعكاس تساوي:",
+"Réflexion = incidence.": "الانعكاس = الورود.",
+"Une zone qui ne reçoit la lumière d’aucune source est dans l’ombre.": "المنطقة التي لا تتلقى الضوء من أي منبع توجد في الظل.",
+"Aucun rayon n’y arrive.": "لا يصلها أي شعاع.",
+"La pénombre est totalement noire.": "شبه الظل مظلم تماما.",
+"Elle reçoit une partie de la lumière : elle est moins sombre que l’ombre.": "يتلقى جزءا من الضوء: هو أقل ظلمة من الظل.",
+"Une source étendue, comme un néon, donne une ombre entourée de pénombre.": "المنبع الممتد، مثل النيون، يعطي ظلا يحيط به شبه ظل.",
+"C’est comme beaucoup de petites lampes côte à côte.": "إنه مثل مصابيح صغيرة كثيرة متجاورة.",
+"Deux petites lampes éclairent la balle depuis deux endroits différents. Combien d’ombres portées de la balle voit-on sur le mur ?": "مصباحان صغيران يضيئان الكرة من مكانين مختلفين. كم ظلا محمولا للكرة نرى على الحائط؟",
+"Chaque lampe donne sa propre ombre de la balle.": "كل مصباح يعطي ظله الخاص للكرة.",
+"Une zone du mur éclairée par une seule des deux lampes est :": "منطقة من الحائط يضيئها مصباح واحد فقط من الاثنين هي:",
+"Elle reçoit une partie de la lumière seulement.": "تتلقى جزءا فقط من الضوء.",
+"dans la pénombre": "في شبه الظل",
+"dans l’ombre": "في الظل",
+"en pleine lumière": "في الضوء الكامل",
+"Une zone éclairée par une seule des deux lampes est :": "منطقة يضيئها مصباح واحد فقط من الاثنين هي:",
+"Elle reçoit une partie de la lumière.": "تتلقى جزءا من الضوء."
+});

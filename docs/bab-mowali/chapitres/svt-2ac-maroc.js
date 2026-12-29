@@ -96,3 +96,41 @@ window.BAB_CHAPTER = {
   ],
   audio: ['audio/ma2ac-bab1.mp3','audio/ma2ac-bab2.mp3','audio/ma2ac-bab3.mp3','audio/ma2ac-sandouq.mp3']
 };
+
+/* Arabe des parties · BAB_AR */
+window.BAB_AR=Object.assign(window.BAB_AR||{},{
+"La lithosphère est découpée en plaques.": "الغلاف الصخري مقسم إلى صفائح.",
+"Elles bougent les unes par rapport aux autres.": "تتحرك بعضها بالنسبة لبعض.",
+"Les plaques avancent de quelques mètres par an.": "الصفائح تتقدم ببضعة أمتار في السنة.",
+"Quelques centimètres par an : comme un ongle qui pousse.": "بضعة سنتيمترات في السنة: مثل ظفر ينمو.",
+"Les plaques glissent sur l’asthénosphère.": "الصفائح تنزلق فوق الأستينوسفير.",
+"Une couche plus ductile, sous la lithosphère.": "طبقة أكثر لدونة، تحت الغلاف الصخري.",
+"2 cm par an pendant 1 000 000 d’années : combien de kilomètres ?": "2 cm في السنة خلال 1 000 000 سنة: كم كيلومترا؟",
+"La nouvelle croûte océanique se forme :": "تتكون القشرة المحيطية الجديدة:",
+"Là où les deux plaques s’écartent.": "حيث تتباعد الصفيحتان.",
+"à la dorsale, au milieu de l’océan": "عند الظهرة، في وسط المحيط",
+"au bord des continents": "عند حافة القارات",
+"au sommet des montagnes": "في قمة الجبال",
+"2 cm par an pendant un million d’années, cela fait :": "2 cm في السنة خلال مليون سنة، هذا يعطي:",
+"Les ondes P sont plus rapides que les ondes S.": "الموجات P أسرع من الموجات S.",
+"Environ 6 km/s contre 3,5 km/s.": "حوالي 6 km/s مقابل 3,5 km/s.",
+"Plus la station est loin, plus l’écart Δt entre S et P est grand.": "كلما كانت المحطة أبعد كان الفارق Δt بين S و P أكبر.",
+"Une seule station suffit pour placer l’épicentre sur la carte.": "محطة واحدة تكفي لتحديد المركز السطحي على الخريطة.",
+"Elle donne une distance, donc un cercle ; il en faut trois.": "تعطي مسافة، أي دائرة؛ تلزم ثلاث محطات.",
+"Avec Δt = 10 s, à quelle distance est l’épicentre (d ≈ 8,4 × Δt) ?": "مع Δt = 10 s، على أي مسافة يوجد المركز السطحي (d ≈ 8,4 × Δt)؟",
+"Une station est à 120 km de l’épicentre. Les ondes P (6 km/s) y arrivent au bout de :": "محطة على بعد 120 km من المركز السطحي. الموجات P (6 km/s) تصلها بعد:",
+"Avec Δt = 15 s, l’épicentre est à environ :": "مع Δt = 15 s، المركز السطحي على بعد حوالي:",
+"Une chaîne de collision se forme là où deux plaques se rapprochent.": "سلسلة الاصطدام تتكون حيث تتقارب صفيحتان.",
+"La compression raccourcit la zone.": "الانضغاط يقلّص المنطقة.",
+"Quand la zone se raccourcit, la croûte s’amincit.": "عندما تتقلص المنطقة تترقق القشرة.",
+"Elle s’épaissit, et forme une racine sous la chaîne.": "تزداد سمكا، وتكوّن جذرا تحت السلسلة.",
+"1 cm par an équivaut à 10 km par million d’années.": "1 cm في السنة يعادل 10 km في مليون سنة.",
+"Deux plaques se rapprochent de 2 cm/an pendant 10 millions d’années. Quel est le raccourcissement, en km ?": "صفيحتان تتقاربان بـ 2 cm/سنة خلال 10 ملايين سنة. ما مقدار التقلص بالكيلومتر؟",
+"10 × vitesse (cm/an) × durée (Ma) = 10 × 2 × 10.": "10 × السرعة (cm/سنة) × المدة (مليون سنة) = 10 × 2 × 10.",
+"Sous une chaîne de montagnes, la croûte est :": "تحت سلسلة جبلية تكون القشرة:",
+"La roche comprimée s’empile vers le haut et vers le bas.": "الصخر المضغوط يتراكم نحو الأعلى ونحو الأسفل.",
+"plus épaisse": "أكثر سمكا",
+"plus mince": "أرق",
+"de même épaisseur": "بنفس السمك",
+"0,5 cm par an pendant 20 millions d’années raccourcit la zone de :": "0,5 cm في السنة خلال 20 مليون سنة يقلص المنطقة بـ:"
+});

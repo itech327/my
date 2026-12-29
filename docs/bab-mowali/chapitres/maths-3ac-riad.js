@@ -77,7 +77,7 @@ window.BAB_CHAPTER = {
  hookAr:'هيكل السطح مثلث ABC. توضع عارضة MN موازية للقاعدة BC، حيث M على [AB] و N على [AC]. AM = 3 m و AB = 5 m و BC = 10 m. ما طول العارضة الذي يجب قطعه؟',
  frags:[
   {t:'vf',title:'Je me prépare',items:[
-   {s:'Si (MN) // (BC), alors AM/AB = AN/AC = MN/BC.',v:true,h:'C’est le théorème de Thalès.'},
+   {s:'Si (MN) // (BC), alors AM/AB = AN/AC = MN/BC.',v:true,h:'Avec (MN) // (BC), le petit triangle AMN et le grand ABC ont des côtés proportionnels.'},
    {s:'On peut écrire AM/MB = MN/BC.',v:false,h:'Il faut AM/AB : les longueurs depuis le sommet A.'},
    {s:'Le triangle AMN est une réduction du triangle ABC.',v:true,h:'Rapport AM/AB.'}]},
   {t:'num',title:'Exercice',q:'AM = 3 m, AB = 5 m, BC = 10 m : combien mesure MN ?',
@@ -95,3 +95,29 @@ window.BAB_CHAPTER = {
   ],
   audio: ['audio/rv3ac-bab1.mp3','audio/rv3ac-bab2.mp3','audio/rv3ac-bab3.mp3','audio/rv3ac-sandouq.mp3']
 };
+
+/* Arabe des parties · BAB_AR */
+window.BAB_AR=Object.assign(window.BAB_AR||{},{
+"Le carré d’une somme a trois termes.": "مربع مجموع له ثلاثة حدود.",
+"On oublie le double produit 2ab.": "ننسى الجداء المضاعف 2ab.",
+"Les doubles produits s’annulent.": "الجداءان المضاعفان يحذف أحدهما الآخر.",
+"Calcule 103² de tête avec (100 + 3)².": "احسب 103² ذهنيا باستعمال (100 + 3)².",
+"(a − 5)² est égal à :": "(a − 5)² يساوي:",
+"Pour x = 3, (x + 2)² vaut :": "من أجل x = 3، (x + 2)² يساوي:",
+"Le côté d’un carré d’aire A est √A.": "ضلع مربع مساحته A هو √A.",
+"Car côté × côté = A.": "لأن الضلع × الضلع = A.",
+"25 × 25 = 625, pas 50.": "25 × 25 = 625، وليس 50.",
+"Écris √72 sous la forme a√2. Que vaut a ?": "اكتب √72 على شكل a√2. كم يساوي a؟",
+"√(16 + 9) est égal à :": "√(16 + 9) يساوي:",
+"On calcule d’abord 16 + 9 = 25.": "نحسب أولا 16 + 9 = 25.",
+"√72 = a√2, avec a égal à :": "√72 = a√2، حيث a يساوي:",
+"Si (MN) // (BC), alors AM/AB = AN/AC = MN/BC.": "إذا كان (MN) // (BC) فإن AM/AB = AN/AC = MN/BC.",
+"Avec (MN) // (BC), le petit triangle AMN et le grand ABC ont des côtés proportionnels.": "مع (MN) // (BC)، أضلاع المثلث الصغير AMN والكبير ABC متناسبة.",
+"On peut écrire AM/MB = MN/BC.": "يمكن كتابة AM/MB = MN/BC.",
+"Il faut AM/AB : les longueurs depuis le sommet A.": "يلزم AM/AB: الأطوال انطلاقا من الرأس A.",
+"Le triangle AMN est une réduction du triangle ABC.": "المثلث AMN تصغير للمثلث ABC.",
+"Rapport AM/AB.": "النسبة AM/AB.",
+"AM = 3 m, AB = 5 m, BC = 10 m : combien mesure MN ?": "AM = 3 m و AB = 5 m و BC = 10 m: كم طول MN؟",
+"Avec AM = 2, AB = 8 et AC = 12, la longueur AN vaut :": "مع AM = 2 و AB = 8 و AC = 12، الطول AN يساوي:",
+"AM = 3, AB = 5, BC = 10 et (MN) // (BC) : MN vaut": "AM = 3 و AB = 5 و BC = 10 و (MN) // (BC): MN يساوي"
+});

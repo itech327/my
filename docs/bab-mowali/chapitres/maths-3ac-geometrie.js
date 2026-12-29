@@ -76,7 +76,7 @@ window.BAB_CHAPTER = {
  hookAr:'صورة أبعادها 10 cm × 15 cm تُكبَّر: كل طول يُضرب في 2. الورق يُؤدّى ثمنه حسب cm². يطلب المصوّر أربعة أضعاف الثمن. لماذا ليس ضعفين؟',
  frags:[
   {t:'vf',title:'Je me prépare',items:[
-   {s:'Dans un agrandissement de rapport k, les longueurs sont multipliées par k.',v:true,h:'C’est la définition du rapport k.'},
+   {s:'Dans un agrandissement de rapport k, les longueurs sont multipliées par k.',v:true,h:'Exemple : avec k = 2, un côté de 5 cm devient 10 cm.'},
    {s:'Les aires sont multipliées par k².',v:true,h:'Une aire, c’est une longueur fois une longueur : k × k.'},
    {s:'Les volumes sont multipliés par k².',v:false,h:'Un volume a trois dimensions : k × k × k = k³.'}]},
   {t:'num',title:'Exercice',q:'Un cube de 2 cm d’arête est agrandi avec k = 3. Calcule le volume du grand cube en cm³.',
@@ -94,3 +94,49 @@ window.BAB_CHAPTER = {
   ],
   audio: ['audio/g3ac-bab1.mp3','audio/g3ac-bab2.mp3','audio/g3ac-bab3.mp3','audio/g3ac-sandouq.mp3']
 };
+
+/* Arabe des parties · BAB_AR */
+window.BAB_AR=Object.assign(window.BAB_AR||{},{
+"Le théorème de Pythagore s’applique dans un triangle rectangle.": "مبرهنة فيثاغورس تُطبّق في المثلث القائم.",
+"Il faut un angle droit : ici, entre le mur et le sol.": "تلزم زاوية قائمة: هنا بين الحائط والأرض.",
+"L’hypoténuse est le côté opposé à l’angle droit, le plus long.": "الوتر هو الضلع المقابل للزاوية القائمة، وهو الأطول.",
+"C’est l’échelle elle-même.": "إنه السلم نفسه.",
+"Dans tout triangle, a² + b² = c².": "في كل مثلث، a² + b² = c².",
+"Seulement si le triangle est rectangle.": "فقط إذا كان المثلث قائما.",
+"Un triangle est rectangle. Les côtés de l’angle droit mesurent 6 cm et 8 cm. Calcule l’hypoténuse en cm.": "مثلث قائم ضلعا زاويته القائمة 6 cm و 8 cm. احسب الوتر بالسنتيمتر.",
+"6² + 8² = 36 + 64 = 100, puis la racine carrée.": "6² + 8² = 36 + 64 = 100، ثم الجذر المربع.",
+"Un triangle a des côtés de 5 cm, 12 cm et 13 cm. Est-il rectangle ?": "مثلث أطوال أضلاعه 5 cm و 12 cm و 13 cm. هل هو قائم؟",
+"25 + 144 = 169 = 13² : c’est la réciproque du théorème.": "25 + 144 = 169 = 13²: إنها المبرهنة العكسية.",
+"Oui, car 5² + 12² = 13²": "نعم، لأن 5² + 12² = 13²",
+"Non, il faudrait 5 + 12 = 13": "لا، يجب أن يكون 5 + 12 = 13",
+"On ne peut pas savoir sans rapporteur": "لا يمكن المعرفة بدون منقلة",
+"Dans un triangle rectangle, l’hypoténuse c vérifie :": "في المثلث القائم، الوتر c يحقق:",
+"Tu as calculé 3² + h² = 5².": "حسبت 3² + h² = 5².",
+"cos α = côté adjacent ÷ hypoténuse.": "cos α = الضلع المجاور ÷ الوتر.",
+"Le côté adjacent touche l’angle α, l’hypoténuse est en face de l’angle droit.": "الضلع المجاور يلامس الزاوية α، والوتر مقابل للزاوية القائمة.",
+"sin α = côté opposé ÷ hypoténuse.": "sin α = الضلع المقابل ÷ الوتر.",
+"Le côté opposé est en face de α.": "الضلع المقابل يوجد أمام α.",
+"tan α = hypoténuse ÷ côté adjacent.": "tan α = الوتر ÷ الضلع المجاور.",
+"tan α = côté opposé ÷ côté adjacent.": "tan α = الضلع المقابل ÷ الضلع المجاور.",
+"ABC est rectangle en B, avec AB = 4 cm et AC = 5 cm. Calcule cos Â.": "ABC قائم في B، مع AB = 4 cm و AC = 5 cm. احسب cos Â.",
+"Pour l’angle Â, le côté adjacent est AB et l’hypoténuse AC : 4 ÷ 5.": "بالنسبة للزاوية Â، الضلع المجاور هو AB والوتر AC: 4 ÷ 5.",
+"Une échelle de 5 m fait 60° avec le sol. La distance de son pied au mur est :": "سلم طوله 5 m يكوّن 60° مع الأرض. المسافة بين أسفله والحائط هي:",
+"Distance = 5 × cos 60° = 5 × 0,5.": "المسافة = 5 × cos 60° = 5 × 0,5.",
+"Dans un triangle rectangle, cos α est égal à :": "في المثلث القائم، cos α يساوي:",
+"Tu as calculé 3 ÷ 5 pour l’échelle.": "حسبت 3 ÷ 5 بالنسبة للسلم.",
+"opposé ÷ hypoténuse": "المقابل ÷ الوتر",
+"adjacent ÷ hypoténuse": "المجاور ÷ الوتر",
+"opposé ÷ adjacent": "المقابل ÷ المجاور",
+"Dans un agrandissement de rapport k, les longueurs sont multipliées par k.": "في تكبير نسبته k، تُضرب الأطوال في k.",
+"Exemple : avec k = 2, un côté de 5 cm devient 10 cm.": "مثال: مع k = 2، ضلع طوله 5 cm يصبح 10 cm.",
+"Les aires sont multipliées par k².": "تُضرب المساحات في k².",
+"Une aire, c’est une longueur fois une longueur : k × k.": "المساحة طول مضروب في طول: k × k.",
+"Les volumes sont multipliés par k².": "تُضرب الأحجام في k².",
+"Un volume a trois dimensions : k × k × k = k³.": "للحجم ثلاثة أبعاد: k × k × k = k³.",
+"Un cube de 2 cm d’arête est agrandi avec k = 3. Calcule le volume du grand cube en cm³.": "مكعب حرفه 2 cm كُبّر بنسبة k = 3. احسب حجم المكعب الكبير بـ cm³.",
+"Volume initial 2³ = 8 cm³, puis × 3³ = × 27.": "الحجم الأصلي 2³ = 8 cm³، ثم × 3³ = × 27.",
+"Une réduction de rapport k = 0,5 divise l’aire par :": "تصغير نسبته k = 0,5 يقسم المساحة على:",
+"L’aire est multipliée par 0,5² = 0,25, c’est-à-dire divisée par 4.": "تُضرب المساحة في 0,5² = 0,25، أي تُقسم على 4.",
+"Une réduction de rapport k multiplie les volumes par :": "تصغير نسبته k يضرب الأحجام في:",
+"Trois dimensions : k × k × k.": "ثلاثة أبعاد: k × k × k."
+});

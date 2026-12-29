@@ -96,3 +96,36 @@ window.BAB_CHAPTER = {
   ],
   audio: ['audio/lab2ac-bab1.mp3','audio/lab2ac-bab2.mp3','audio/lab2ac-bab3.mp3','audio/lab2ac-sandouq.mp3']
 };
+
+/* Arabe des parties · BAB_AR */
+window.BAB_AR=Object.assign(window.BAB_AR||{},{
+"Un rayon qui passe de l’air à l’eau change de direction à la surface.": "الشعاع الذي ينتقل من الهواء إلى الماء يغيّر اتجاهه عند السطح.",
+"C’est la réfraction.": "إنه الانكسار.",
+"Dans l’eau, le rayon s’éloigne de la normale.": "في الماء يبتعد الشعاع عن المنظمي.",
+"Il se rapproche de la normale : r est plus petit que i.": "يقترب من المنظمي: r أصغر من i.",
+"Un rayon perpendiculaire à la surface ne change pas de direction.": "الشعاع العمودي على السطح لا يغيّر اتجاهه.",
+"Avec i = 0°, il n’y a pas de déviation.": "مع i = 0° لا يوجد انحراف.",
+"Le rayon arrive à 39° sur l’eau (indice 1,3). Avec le modèle de la leçon, r = i ÷ n. Combien vaut r ?": "يصل الشعاع بزاوية 39° على الماء (المعامل 1,3). حسب نموذج الدرس، r = i ÷ n. كم تساوي r؟",
+"Le rayon arrive à 30° sur du verre (indice 1,5). L’angle de réfraction r vaut :": "يصل الشعاع بزاوية 30° على الزجاج (المعامل 1,5). زاوية الانكسار r تساوي:",
+"Le rayon arrive à 39° sur l’eau (indice 1,3). L’angle de réfraction r vaut :": "يصل الشعاع بزاوية 39° على الماء (المعامل 1,3). زاوية الانكسار r تساوي:",
+"Le gaz le plus abondant de l’air est le diazote.": "أكثر غاز وفرة في الهواء هو ثنائي الآزوت.",
+"Environ 78 %.": "حوالي 78 %.",
+"L’air contient environ 50 % de dioxygène.": "يحتوي الهواء على حوالي 50 % من ثنائي الأكسجين.",
+"Environ 21 %, soit à peu près un cinquième.": "حوالي 21 %، أي خُمس تقريبا.",
+"Une combustion consomme du dioxygène.": "الاحتراق يستهلك ثنائي الأكسجين.",
+"Quand il en reste très peu, la flamme s’éteint.": "عندما يبقى منه القليل جدا تنطفئ الشعلة.",
+"La cloche contient 300 mL d’air, dont 21 % de dioxygène. Quel est le volume de dioxygène, en mL ?": "الناقوس يحتوي على 300 mL من الهواء، منها 21 % من ثنائي الأكسجين. ما حجم ثنائي الأكسجين بـ mL؟",
+"Dans 500 mL d’air, le volume de dioxygène est :": "في 500 mL من الهواء، حجم ثنائي الأكسجين هو:",
+"Dans 300 mL d’air, le volume de dioxygène est environ :": "في 300 mL من الهواء، حجم ثنائي الأكسجين حوالي:",
+"21 % de 300 = 0,21 × 300.": "21 % من 300 = 0,21 × 300.",
+"En alternatif, le multimètre affiche la tension efficace.": "في التيار المتناوب يعرض المتعدد القياسات التوتر الفعال.",
+"Elle est plus petite que Umax.": "هو أصغر من Umax.",
+"La tension efficace est égale à la tension maximale.": "التوتر الفعال يساوي التوتر القصوي.",
+"Ueff = Umax ÷ √2 : elle est plus petite.": "Ueff = Umax ÷ √2: إنه أصغر.",
+"La fréquence est l’inverse de la période, avec T en secondes.": "التردد هو مقلوب الدور، مع T بالثانية.",
+"Une période occupe 4 divisions, à 5 ms par division. Quelle est la fréquence f, en Hz ?": "الدور يشغل 4 تدريجات، بـ 5 ms للتدريجة. ما التردد f بالهرتز؟",
+"T = 4 × 5 = 20 ms = 0,02 s, puis f = 1 ÷ 0,02.": "T = 4 × 5 = 20 ms = 0,02 s، ثم f = 1 ÷ 0,02.",
+"Umax = 150 V. La tension efficace vaut environ :": "Umax = 150 V. التوتر الفعال يساوي حوالي:",
+"150 ÷ √2, c’est environ 150 × 0,7.": "150 ÷ √2 تساوي حوالي 150 × 0,7.",
+"Une période dure 20 ms. La fréquence vaut :": "الدور يدوم 20 ms. التردد يساوي:"
+});
