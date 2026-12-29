@@ -46,7 +46,7 @@ window.BAB_CHAPTER = {
   {t:'vf',title:'Je me prépare',items:[
    {s:'3⁴ = 3 × 3 × 3 × 3.',v:true,h:'4 facteurs égaux à 3.'},
    {s:'3⁴ = 3 × 4.',v:false,h:'Une puissance est un produit répété, pas un produit par l’exposant.'},
-   {s:'Pour tout nombre a non nul, a⁰ = 1.',v:true,h:'Par convention.'}]},
+   {s:'Pour tout nombre a non nul, a⁰ = 1.',v:true,h:'Exemple : 3⁰ = 1 et 10⁰ = 1. Une puissance d’exposant 0 vaut toujours 1.'}]},
   {t:'num',title:'Exercice',q:'Combien vaut 3² × 3³ ?',
    ans:243,tol:0.001,unit:'',ph:'résultat',h:'3² × 3³ = 3⁵ = 3 × 3 × 3 × 3 × 3.'},
   {t:'qcm',title:'Je fais seul',q:'2³ × 2⁴ est égal à :',
@@ -96,3 +96,37 @@ window.BAB_CHAPTER = {
   ],
   audio: ['audio/rv2ac-bab1.mp3','audio/rv2ac-bab2.mp3','audio/rv2ac-bab3.mp3','audio/rv2ac-sandouq.mp3']
 };
+
+/* Arabe des parties · BAB_AR */
+window.BAB_AR=Object.assign(window.BAB_AR||{},{
+"4 facteurs égaux à 3.": "4 عوامل كلها تساوي 3.",
+"Une puissance est un produit répété, pas un produit par l’exposant.": "القوة جداء متكرر، وليست ضربا في الأس.",
+"Pour tout nombre a non nul, a⁰ = 1.": "لكل عدد a غير منعدم، a⁰ = 1.",
+"Exemple : 3⁰ = 1 et 10⁰ = 1. Une puissance d’exposant 0 vaut toujours 1.": "مثال: 3⁰ = 1 و 10⁰ = 1. القوة ذات الأس 0 تساوي دائما 1.",
+"Combien vaut 3² × 3³ ?": "كم يساوي 3² × 3³؟",
+"2³ × 2⁴ est égal à :": "2³ × 2⁴ يساوي:",
+"Même base : on additionne les exposants.": "نفس الأساس: نجمع الأسس.",
+"Au 4e tour, le message atteint :": "في الدورة الرابعة تصل الرسالة إلى:",
+"81 personnes": "81 شخصا",
+"12 personnes": "12 شخصا",
+"64 personnes": "64 شخصا",
+"k(a + b) = ka + kb.": "k(a + b) = ka + kb.",
+"Le facteur multiplie chaque terme.": "العامل يضرب كل حد.",
+"Le 4 multiplie aussi le 3 : 4x + 12.": "العدد 4 يضرب 3 أيضا: 4x + 12.",
+"Développer, c’est transformer un produit en somme.": "النشر هو تحويل جداء إلى مجموع.",
+"On enlève la parenthèse.": "نزيل القوس.",
+"Aire du stand 4(x + 3) pour x = 5 : combien de m² ?": "مساحة الجناح 4(x + 3) من أجل x = 5: كم m²؟",
+"2(3x − 5) est égal à :": "2(3x − 5) يساوي:",
+"2 × 3x et 2 × 5.": "2 × 3x و 2 × 5.",
+"Pour x = 5, l’aire 4(x + 3) vaut :": "من أجل x = 5، المساحة 4(x + 3) تساوي:",
+"On peut retrancher un même nombre aux deux membres d’une égalité.": "يمكن طرح نفس العدد من طرفي متساوية.",
+"L’égalité reste vraie.": "المتساوية تبقى صحيحة.",
+"Pour résoudre 5x = 280, on retranche 5 aux deux membres.": "لحل 5x = 280 نطرح 5 من الطرفين.",
+"On divise les deux membres par 5.": "نقسم الطرفين على 5.",
+"La situation s’écrit 5x + 120 = 400.": "الوضعية تُكتب 5x + 120 = 400.",
+"x tickets à 5 DH, plus les 120 DH de la caisse.": "x تذكرة بـ 5 DH، زائد 120 DH الموجودة في الصندوق.",
+"Résous 3x + 7 = 31. Que vaut x ?": "حل 3x + 7 = 31. كم يساوي x؟",
+"3x = 24, puis x = 8.": "3x = 24، ثم x = 8.",
+"La solution de 5x + 120 = 400 est :": "حل المعادلة 5x + 120 = 400 هو:",
+"5x = 280, puis 280 ÷ 5.": "5x = 280، ثم 280 ÷ 5."
+});

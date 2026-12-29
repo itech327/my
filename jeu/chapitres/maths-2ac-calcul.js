@@ -92,3 +92,36 @@ window.BAB_CHAPTER = {
   ],
   audio: ['audio/m2ac-bab1.mp3','audio/m2ac-bab2.mp3','audio/m2ac-bab3.mp3','audio/m2ac-sandouq.mp3']
 };
+
+/* Arabe des parties · BAB_AR */
+window.BAB_AR=Object.assign(window.BAB_AR||{},{
+"On ajoute les exposants : 3 + 2.": "نجمع الأسس: 3 + 2.",
+"Calcule 3⁴.": "احسب 3⁴.",
+"10³ × 10⁴ est égal à :": "10³ × 10⁴ يساوي:",
+"Même base 10 : on ajoute les exposants.": "نفس الأساس 10: نجمع الأسس.",
+"2⁹ est égal à :": "2⁹ يساوي:",
+"Le nombre de bactéries après 3 heures.": "عدد البكتيريا بعد 3 ساعات.",
+"k(a + b) = ka + kb.": "k(a + b) = ka + kb.",
+"C’est la distributivité : k multiplie chaque terme.": "إنها التوزيعية: k يضرب كل حد.",
+"On additionne des x : 3x + 2x = 5x.": "نجمع x مع x: 3x + 2x = 5x.",
+"Pour x = 4, calcule l’aire (x + 3)(x + 2), en m².": "من أجل x = 4، احسب المساحة (x + 3)(x + 2) بـ m².",
+"Développe 4(x − 2) :": "انشر 4(x − 2):",
+"4 multiplie x et aussi 2.": "4 يضرب x ويضرب 2 أيضا.",
+"3x + 2x est égal à :": "3x + 2x يساوي:",
+"On ajoute des x, comme 3 pommes + 2 pommes.": "نجمع x مع x، مثل 3 تفاحات + 2 تفاحتين.",
+"On peut ajouter le même nombre aux deux membres d’une équation.": "يمكن إضافة نفس العدد إلى طرفي معادلة.",
+"Comme poser le même poids des deux côtés d’une balance.": "مثل وضع نفس الوزن في كفتي ميزان.",
+"On peut multiplier les deux membres par 0.": "يمكن ضرب الطرفين في 0.",
+"Par un même nombre NON nul : avec 0, tout devient 0 = 0.": "في نفس العدد غير المنعدم: مع 0 يصبح كل شيء 0 = 0.",
+"x = 3 est solution de 2x + 1 = 7.": "x = 3 حل للمعادلة 2x + 1 = 7.",
+"Range les étapes pour résoudre 10 + 4x = 25 + x.": "رتّب مراحل حل 10 + 4x = 25 + x.",
+"On regroupe d’abord les x d’un seul côté.": "نجمع أولا حدود x في طرف واحد.",
+"Retirer x des deux membres : 10 + 3x = 25": "نحذف x من الطرفين: 10 + 3x = 25",
+"Retirer 10 des deux membres : 3x = 15": "نحذف 10 من الطرفين: 3x = 15",
+"Diviser par 3 : x = 5": "نقسم على 3: x = 5",
+"Vérifier : 10 + 4 × 5 = 30 et 25 + 5 = 30": "نتحقق: 10 + 4 × 5 = 30 و 25 + 5 = 30",
+"Résous 5x − 7 = 33. Donne x.": "حل 5x − 7 = 33. أعط x.",
+"Ajoute 7 aux deux membres : 5x = 40.": "أضف 7 إلى الطرفين: 5x = 40.",
+"La solution de 3x = 15 est :": "حل المعادلة 3x = 15 هو:",
+"Divise les deux membres par 3.": "اقسم الطرفين على 3."
+});

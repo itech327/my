@@ -47,3 +47,30 @@ window.BAB_CHAPTER = {
   ],
   audio: ["audio/cl1ac-bab1.mp3", "audio/cl1ac-bab2.mp3", "audio/cl1ac-bab3.mp3", "audio/cl1ac-sandouq.mp3"]
 };
+
+/* Arabe des parties · BAB_AR */
+window.BAB_AR=Object.assign(window.BAB_AR||{},{
+"On calcule toujours de gauche à droite.": "نحسب دائما من اليسار إلى اليمين.",
+"Sans parenthèses, × et ÷ passent avant + et −.": "بدون أقواس، × و ÷ قبل + و −.",
+"Dans 4 + 3 × 2, on calcule d’abord 3 × 2.": "في 4 + 3 × 2 نحسب أولا 3 × 2.",
+"× avant +.": "× قبل +.",
+"Ce qui est entre parenthèses se calcule en premier.": "ما بين الأقواس يُحسب أولا.",
+"Même si c’est une addition.": "حتى لو كان جمعا.",
+"Calcule 5 + 2 × 6.": "احسب 5 + 2 × 6.",
+"D’abord 2 × 6.": "أولا 2 × 6.",
+"20 − 2 × 5 est égal à :": "20 − 2 × 5 يساوي:",
+"D’abord 2 × 5 = 10.": "أولا 2 × 5 = 10.",
+"k multiplie chaque terme : k × a + k × b.": "k يضرب كل حد: k × a + k × b.",
+"C’est développer.": "هذا هو النشر.",
+"Le signe − reste.": "الإشارة − تبقى.",
+"Calcule 7 × 12 en écrivant 7 × (10 + 2).": "احسب 7 × 12 بكتابة 7 × (10 + 2).",
+"3 × (10 − 2) est égal à :": "3 × (10 − 2) يساوي:",
+"Si les kilos sont multipliés par 3, le prix est multiplié par 3.": "إذا ضُرب عدد الكيلوغرامات في 3، يُضرب الثمن في 3.",
+"Le prix est proportionnel à la masse.": "الثمن متناسب مع الكتلة.",
+"Si on ajoute 4 kg, on ajoute 4 DH.": "إذا أضفنا 4 kg نضيف 4 DH.",
+"Un kilo ne coûte pas 1 DH ici.": "الكيلوغرام هنا لا يكلف 1 DH.",
+"Prix d’un kilo = prix ÷ nombre de kilos.": "ثمن الكيلوغرام = الثمن ÷ عدد الكيلوغرامات.",
+"Quel est le prix d’un kilo de farine, en DH ?": "ما ثمن كيلوغرام واحد من الدقيق بالدرهم؟",
+"5 kg de cette farine coûtent :": "5 kg من هذا الدقيق ثمنها:",
+"6 kg de farine à 14 DH les 2 kg :": "6 kg من الدقيق، علما أن 2 kg بـ 14 DH:"
+});

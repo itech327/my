@@ -93,3 +93,40 @@ window.BAB_CHAPTER = {
   ],
   audio: ['audio/rv1ac-bab1.mp3','audio/rv1ac-bab2.mp3','audio/rv1ac-bab3.mp3','audio/rv1ac-sandouq.mp3']
 };
+
+/* Arabe des parties · BAB_AR */
+window.BAB_AR=Object.assign(window.BAB_AR||{},{
+"On peut ajouter un zéro à la fin de la partie décimale.": "يمكن إضافة صفر في آخر الجزء العشري.",
+"2,15 > 2,5 parce que 15 > 5.": "2,15 > 2,5 لأن 15 > 5.",
+"On compare chiffre par chiffre : 1 dixième contre 5 dixièmes.": "نقارن رقما برقم: جزء واحد من عشرة مقابل 5 أجزاء من عشرة.",
+"On compare d’abord les parties entières.": "نقارن أولا الأجزاء الصحيحة.",
+"Ici 2 et 2 : égales, on passe aux dixièmes.": "هنا 2 و 2: متساويان، فننتقل إلى الأجزاء من عشرة.",
+"Quelle est la différence de masse entre les deux sacs : 2,5 kg − 2,15 kg ?": "ما الفرق في الكتلة بين الكيسين: 2,5 kg − 2,15 kg؟",
+"Le plus petit des nombres 2,5 ; 2,05 ; 2,15 est :": "أصغر الأعداد 2,5 ؛ 2,05 ؛ 2,15 هو:",
+"2,50 ; 2,05 ; 2,15 : regarde les dixièmes.": "2,50 ؛ 2,05 ؛ 2,15: انظر إلى الأجزاء من عشرة.",
+"On ne change pas une fraction en multipliant le numérateur et le dénominateur par le même nombre.": "لا يتغير الكسر إذا ضربنا بسطه ومقامه في نفس العدد.",
+"2/3 = 3/4, car on a ajouté 1 en haut et en bas.": "2/3 = 3/4، لأننا أضفنا 1 في الأعلى والأسفل.",
+"Ajouter change la fraction : 2/3 ≈ 0,67 et 3/4 = 0,75.": "الإضافة تغيّر الكسر: 2/3 ≈ 0,67 و 3/4 = 0,75.",
+"Simplifier 9/12 par 3 donne 3/4.": "اختزال 9/12 على 3 يعطي 3/4.",
+"9 ÷ 3 = 3 et 12 ÷ 3 = 4.": "9 ÷ 3 = 3 و 12 ÷ 3 = 4.",
+"Complète : 2/5 = ?/20.": "أكمل: 2/5 = ?/20.",
+"5 × 4 = 20, donc 2 × 4.": "5 × 4 = 20، إذن 2 × 4.",
+"La fraction 8/12, simplifiée au maximum, est :": "الكسر 8/12 بعد اختزاله إلى أقصى حد هو:",
+"On divise 8 et 12 par 4.": "نقسم 8 و 12 على 4.",
+"9/12 est égal à :": "9/12 يساوي:",
+"On simplifie par 3.": "نختزل على 3.",
+"Un tour complet mesure 360°.": "قياس الدورة الكاملة 360°.",
+"Partagé en n parts égales : 360 ÷ n.": "إذا قسمناها إلى n أجزاء متساوية: 360 ÷ n.",
+"Un angle de 120° est aigu.": "زاوية قياسها 120° حادة.",
+"Entre 90° et 180°, il est obtus.": "بين 90° و 180° تكون منفرجة.",
+"Un angle droit mesure 90°.": "قياس الزاوية القائمة 90°.",
+"Le coin d’une feuille.": "ركن الورقة.",
+"Parasol de 12 parts égales : combien de degrés font 5 parts ?": "مظلة من 12 جزءا متساويا: كم درجة تساوي 5 أجزاء؟",
+"360 ÷ 12 = 30°, puis 5 × 30.": "360 ÷ 12 = 30°، ثم 5 × 30.",
+"Un angle de 150° est :": "زاوية قياسها 150° هي:",
+"Entre 90° et 180°.": "بين 90° و 180°.",
+"obtus": "منفرجة",
+"aigu": "حادة",
+"droit": "قائمة",
+"Un parasol de 6 parts égales : chaque part fait": "مظلة من 6 أجزاء متساوية: كل جزء قياسه"
+});

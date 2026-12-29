@@ -97,3 +97,36 @@ window.BAB_CHAPTER = {
   ],
   audio: ['audio/pl3ac-bab1.mp3','audio/pl3ac-bab2.mp3','audio/pl3ac-bab3.mp3','audio/pl3ac-sandouq.mp3']
 };
+
+/* Arabe des parties · BAB_AR */
+window.BAB_AR=Object.assign(window.BAB_AR||{},{
+"Dans une translation, tous les points glissent selon le même vecteur.": "في الإزاحة، تنزلق كل النقط وفق نفس المتجهة.",
+"Même direction, même sens, même longueur.": "نفس الاتجاه، نفس المنحى، نفس الطول.",
+"Une translation fait tourner la figure.": "الإزاحة تُدير الشكل.",
+"L’image garde la même orientation.": "الصورة تحافظ على نفس الوضعية.",
+"L’image d’un segment par une translation a la même longueur.": "صورة قطعة بإزاحة لها نفس الطول.",
+"La translation conserve les distances.": "الإزاحة تحافظ على المسافات.",
+"Le triangle de la boutique a un périmètre de 12 cm. Quel est le périmètre de son image par la translation ?": "محيط مثلث الدكان 12 cm. ما محيط صورته بالإزاحة؟",
+"Chaque côté garde sa longueur.": "كل ضلع يحافظ على طوله.",
+"Hiba va de A à B, puis de B à C. Le vecteur AB + le vecteur BC est égal au vecteur :": "تذهب هبة من A إلى B، ثم من B إلى C. المتجهة AB + المتجهة BC تساوي المتجهة:",
+"Relation de Chasles : on « enchaîne » les flèches.": "علاقة شال: « نسلسل » الأسهم.",
+"Un triangle de périmètre 12 cm, après une translation, a un périmètre de :": "مثلث محيطه 12 cm، بعد إزاحة يصبح محيطه:",
+"La translation conserve les longueurs.": "الإزاحة تحافظ على الأطوال.",
+"L’abscisse du milieu est la moitié de la somme des abscisses.": "أفصول المنتصف هو نصف مجموع الأفصولين.",
+"Pour le milieu, on fait la différence des coordonnées.": "لإيجاد المنتصف نحسب فرق الإحداثيات.",
+"La différence sert pour la distance, pas pour le milieu.": "الفرق يستعمل للمسافة لا للمنتصف.",
+"La distance AB vient du théorème de Pythagore.": "المسافة AB تأتي من مبرهنة فيثاغورس.",
+"A(1 ; 2) et B(7 ; 10) : quelle est la distance AB, en carreaux ?": "A(1 ; 2) و B(7 ; 10): ما المسافة AB بالمربعات؟",
+"Le milieu M de [AB], avec A(1 ; 2) et B(7 ; 10), est :": "منتصف [AB] حيث A(1 ; 2) و B(7 ; 10) هو:",
+"A(1 ; 2) et B(7 ; 10) : la distance AB vaut": "A(1 ; 2) و B(7 ; 10): المسافة AB تساوي",
+"Le prix du taxi s’écrit p(x) = 3x + 5.": "ثمن الطاكسي يُكتب p(x) = 3x + 5.",
+"3 DH par km, plus 5 DH fixes.": "3 DH لكل كيلومتر، زائد 5 DH ثابتة.",
+"Le prix est proportionnel à la distance.": "الثمن متناسب مع المسافة.",
+"Avec 5 DH fixes, 0 km ne coûte pas 0 DH : fonction affine, pas linéaire.": "مع 5 DH ثابتة، 0 km لا تكلف 0 DH: دالة تآلفية لا خطية.",
+"Le coefficient 3 est le prix d’un kilomètre de plus.": "المعامل 3 هو ثمن كل كيلومتر إضافي.",
+"Chaque km ajoute 3 DH.": "كل كيلومتر يضيف 3 DH.",
+"Avec p(x) = 3x + 5, combien coûtent 8 km, en DH ?": "مع p(x) = 3x + 5، كم ثمن 8 km بالدرهم؟",
+"Hiba a payé 20 DH. Combien de kilomètres a-t-elle faits ?": "دفعت هبة 20 DH. كم كيلومترا قطعت؟",
+"3x + 5 = 20, donc 3x = 15.": "3x + 5 = 20، إذن 3x = 15.",
+"Avec p(x) = 3x + 5, 8 km coûtent :": "مع p(x) = 3x + 5، ثمن 8 km هو:"
+});

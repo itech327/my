@@ -93,3 +93,38 @@ window.BAB_CHAPTER = {
   ],
   audio: ['audio/p1ac-bab1.mp3','audio/p1ac-bab2.mp3','audio/p1ac-bab3.mp3','audio/p1ac-sandouq.mp3']
 };
+
+/* Arabe des parties · BAB_AR */
+window.BAB_AR=Object.assign(window.BAB_AR||{},{
+"On peut ajouter un zéro à la fin de la partie décimale.": "يمكن إضافة صفر في آخر الجزء العشري.",
+"0,70 > 0,65 : 70 centièmes contre 65 centièmes.": "0,70 > 0,65: سبعون جزءا من مئة مقابل خمسة وستين.",
+"3,09 = 3 + 9 centièmes et 3,1 = 3 + 10 centièmes.": "3,09 = 3 + 9 أجزاء من مئة، و 3,1 = 3 + 10 أجزاء من مئة.",
+"Quel nombre décimal est exactement au milieu de 2,4 et 2,5 ?": "ما العدد العشري الذي يوجد تماما في منتصف 2,4 و 2,5؟",
+"Écris 2,40 et 2,50 : le milieu a deux chiffres après la virgule.": "اكتب 2,40 و 2,50: المنتصف له رقمان بعد الفاصلة.",
+"Le plus grand de ces nombres est :": "أكبر هذه الأعداد هو:",
+"Compare les dixièmes : 9, 8 et 0.": "قارن الأجزاء من عشرة: 9 و 8 و 0.",
+"La bouteille qui contient le plus de jus est :": "القارورة التي فيها أكثر عصير هي:",
+"les deux pareil": "الاثنتان متساويتان",
+"On divise le numérateur et le dénominateur par 2.": "نقسم البسط والمقام على 2.",
+"On multiplie le numérateur et le dénominateur par 2.": "نضرب البسط والمقام في 2.",
+"2/3 = 3/4, car on a ajouté 1 en haut et en bas.": "2/3 = 3/4، لأننا أضفنا 1 في الأعلى والأسفل.",
+"Ajouter le même nombre change la fraction ; il faut multiplier ou diviser.": "إضافة نفس العدد تغيّر الكسر؛ يجب الضرب أو القسمة.",
+"Complète : 3/4 = ?/12.": "أكمل: 3/4 = ?/12.",
+"4 × 3 = 12, donc on multiplie aussi 3 par 3.": "4 × 3 = 12، إذن نضرب 3 أيضا في 3.",
+"La fraction 8/12 simplifiée au maximum est :": "الكسر 8/12 بعد اختزاله إلى أقصى حد هو:",
+"On divise 8 et 12 par 4.": "نقسم 8 و 12 على 4.",
+"On multiplie 3 et 4 par 3.": "نضرب 3 و 4 في 3.",
+"Un angle droit mesure 90°.": "قياس الزاوية القائمة 90°.",
+"C’est le coin d’une feuille.": "إنها ركن الورقة.",
+"Un angle aigu mesure plus de 90°.": "قياس الزاوية الحادة أكبر من 90°.",
+"Un angle aigu mesure moins de 90° ; plus de 90°, il est obtus.": "الزاوية الحادة أصغر من 90°؛ إذا كانت أكبر من 90° فهي منفرجة.",
+"Un angle plat mesure 180°.": "قياس الزاوية المستقيمية 180°.",
+"Ses deux côtés forment une ligne droite.": "ضلعاها يكوّنان خطا مستقيما.",
+"Une pizza est coupée en 6 parts égales depuis le centre. Quel angle fait chaque part, en degrés ?": "بيتزا مقسمة إلى 6 أجزاء متساوية انطلاقا من المركز. ما قياس زاوية كل جزء بالدرجات؟",
+"Un angle de 120° est :": "زاوية قياسها 120° هي:",
+"Il est entre 90° et 180°.": "قياسها بين 90° و 180°.",
+"obtus": "منفرجة",
+"aigu": "حادة",
+"droit": "قائمة",
+"Une pizza coupée en 8 parts égales : chaque part fait au centre un angle de :": "بيتزا مقسمة إلى 8 أجزاء متساوية: زاوية كل جزء عند المركز هي:"
+});

@@ -45,3 +45,43 @@ window.BAB_CHAPTER = {
   ],
   audio: ["audio/st1ac-bab1.mp3", "audio/st1ac-bab2.mp3", "audio/st1ac-bab3.mp3", "audio/st1ac-sandouq.mp3"]
 };
+
+/* Arabe des parties · BAB_AR */
+window.BAB_AR=Object.assign(window.BAB_AR||{},{
+"Le mode est la valeur qui a le plus grand effectif.": "المنوال هو القيمة ذات أكبر حصيص.",
+"La valeur la plus fréquente.": "القيمة الأكثر تكرارا.",
+"Le mode est la plus grande valeur de la série.": "المنوال هو أكبر قيمة في المتسلسلة.",
+"XL est la plus grande, mais commandée 2 fois seulement.": "XL هو الأكبر، لكنه طُلب مرتين فقط.",
+"L’effectif total est la somme des effectifs.": "الحصيص الإجمالي هو مجموع الحصيصات.",
+"Combien de maillots la classe commande-t-elle en tout ?": "كم قميصا يطلب القسم في المجموع؟",
+"Buts par match : 0 (4 matchs), 1 (7 matchs), 2 (5 matchs), 3 (1 match). Le mode est :": "الأهداف في كل مباراة: 0 (4 مباريات)، 1 (7 مباريات)، 2 (5 مباريات)، 3 (مباراة واحدة). المنوال هو:",
+"La valeur, pas l’effectif.": "القيمة، وليس الحصيص.",
+"1 but": "هدف واحد",
+"7 buts": "7 أهداف",
+"3 buts": "3 أهداف",
+"Maillots S (3), M (11), L (6), XL (2) : le mode est": "الأقمصة S (3)، M (11)، L (6)، XL (2): المنوال هو",
+"Le plus grand effectif.": "أكبر حصيص.",
+"XL": "XL",
+"Fréquence = effectif ÷ effectif total.": "التردد = الحصيص ÷ الحصيص الإجمالي.",
+"Pour comparer deux groupes de tailles différentes, on compare les effectifs.": "لمقارنة مجموعتين مختلفتين في العدد نقارن الحصيصات.",
+"On compare les fréquences.": "نقارن الترددات.",
+"6 sur 10, c’est 60 %.": "6 من 10 تعني 60 %.",
+"Quelle est la fréquence de victoires de l’équipe B, en % ?": "ما تردد انتصارات الفريق B بالنسبة المئوية؟",
+"15 joueurs sur 30 portent des crampons neufs. Cela fait :": "15 لاعبا من 30 يلبسون أحذية جديدة. هذا يساوي:",
+"A gagne 6 matchs sur 10, soit :": "A يفوز في 6 مباريات من 10، أي:",
+"Dans (4 ; 2), le premier nombre est l’abscisse.": "في (4 ; 2)، العدد الأول هو الأفصول.",
+"On se déplace d’abord horizontalement.": "نتحرك أولا أفقيا.",
+"(4 ; 2) et (2 ; 4) sont le même point.": "(4 ; 2) و (2 ; 4) نفس النقطة.",
+"L’ordre compte.": "الترتيب مهم.",
+"L’ordonnée se lit sur l’axe vertical.": "الأرتوب يُقرأ على المحور العمودي.",
+"Elle dit de combien on monte.": "يدل على كم نصعد.",
+"Deux joueurs sont en (−2 ; 3) et (5 ; 3). Combien de cases les séparent ?": "لاعبان في (−2 ; 3) و (5 ; 3). كم مربعا يفصل بينهما؟",
+"De −2 à 0, puis de 0 à 5 : 2 + 5.": "من −2 إلى 0، ثم من 0 إلى 5: 2 + 5.",
+"L’ordonnée du point (3 ; −1) est :": "أرتوب النقطة (3 ; −1) هو:",
+"Le second nombre.": "العدد الثاني.",
+"Le ballon est en (4 ; 2) : on va d’abord": "الكرة في (4 ; 2): نذهب أولا",
+"L’abscisse d’abord.": "الأفصول أولا.",
+"4 vers la droite": "4 نحو اليمين",
+"2 vers la droite": "2 نحو اليمين",
+"4 vers le haut": "4 نحو الأعلى"
+});

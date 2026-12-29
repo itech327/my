@@ -82,12 +82,21 @@ a.course{color:var(--teal);font-size:.95rem;text-decoration:none;border-bottom:1
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .vf{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
 .vf:last-child{border:0}
-.vf p{flex:1;margin:0;font-size:1rem}
+.vf .vt{flex:1;margin:0;font-size:1rem;min-width:0}
 .vf button{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:7px 10px;font-weight:700;min-width:44px}
 .vf.ok button{opacity:.3}
 .vf.ok button.sel{opacity:1;border-color:var(--teal);background:#6ccdb622}
 .hint{display:none;margin-top:8px;padding:9px 11px;border-radius:10px;background:#f27b6018;border:1px solid #f27b6055;font-size:.95rem}
 .hint.show{display:block}
+.hint .ar,.opt .ar,.vf .ar,.chip .ar,.bin .ar,.q-ar{display:block;font-size:.95rem;line-height:1.6;color:var(--muted)}
+.q-ar{margin:-2px 0 8px}
+.vf button small{display:block;font-family:var(--f-ar);font-weight:600;font-size:.78rem}
+.btn .bl-ar,.opt .bl-ar{font-family:var(--f-ar);font-weight:600;opacity:.85}
+.tip{outline:3px solid var(--lamp);outline-offset:2px;animation:glow 1.2s ease-in-out infinite}
+.opt[disabled]{opacity:.38}
+details.recall{margin:14px 0 0;border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--surface)}
+details.recall summary{cursor:pointer;font-weight:700;color:var(--muted)}
+details.recall p{margin:8px 0 2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .chip{border:1px solid var(--line);background:var(--surface-2);border-radius:99px;padding:8px 13px;font-weight:500}
 .chip.sel{border-color:var(--lamp);color:var(--lamp)}
@@ -132,7 +141,7 @@ input.num{width:100%;font:inherit;font-size:1.2rem;padding:11px 13px;border-radi
 .player.err .tm{display:none}
 .proto{font-size:.85rem;color:var(--muted);text-align:center;margin-top:18px}
 [hidden]{display:none!important}`;
-var st0=document.createElement('style');st0.textContent=CSS+'.ar bdi{white-space:nowrap}';document.head.appendChild(st0);
+var st0=document.createElement('style');st0.textContent=CSS;document.head.appendChild(st0);
 document.body.innerHTML=`<header>
   <h1 id="bTitle"></h1>
   <div class="keys" title="Parties"><svg width="14" height="14" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" rx="2" transform="rotate(45 7 7)" fill="#ffcf5c"/></svg><span id="nFrag">0</span></div>
@@ -148,14 +157,14 @@ document.body.innerHTML=`<header>
   <div class="card teacher" id="teacher" hidden></div>
   <div class="foot">
     <button class="btn ghost" id="bTeacher">Vue professeur</button>
-    <button class="btn ghost" id="bReset">Recommencer</button>
+    <button class="btn ghost" id="bReset">Recommencer · ابدأ من جديد</button>
   </div>
   <p class="proto">Prototype v0 · données de la classe simulées · le cours reste toujours ouvert<br>Voix de Fanous (Darija) intégrée à la page</p>
 </main>
 
 <!-- ===== PORTE ===== -->
 <main id="vDoor" hidden>
-  <button class="btn ghost" id="bBack" style="min-height:38px;padding:6px 12px;margin-top:2px">← Carte</button>
+  <button class="btn ghost" id="bBack" style="min-height:38px;padding:6px 12px;margin-top:2px">← Carte · الخريطة</button>
   <div class="eyebrow" id="dEye"></div>
   <div class="steps" id="dSteps"></div>
   <div id="dBody"></div>
@@ -165,14 +174,7 @@ document.body.innerHTML=`<header>
 document.title=C.title+' · '+C.titleAr;
 document.getElementById('bTitle').innerHTML=C.title+'<small>'+C.titleAr+'</small>';
 document.getElementById('bKick').textContent=C.kicker;document.getElementById('bKickAr').textContent=C.kickerAr;
-/* Texte arabe : chaque suite latine ou numérique (50 km/h, P = U × I, 0,05 h) est isolée en LTR pour garder son ordre. */
-var ISO=/[0-9A-Za-z½(][0-9A-Za-z½²³₀-₉,.\/()×÷=+·→\- ]*[0-9A-Za-z²³₀-₉)]|[0-9A-Za-z]/g;
-function isoText(el){[].slice.call(el.childNodes).forEach(function(n){
-  if(n.nodeType===3){if(!ISO.test(n.data)){ISO.lastIndex=0;return}ISO.lastIndex=0;var f=document.createDocumentFragment(),last=0,m;
-    n.data.replace(ISO,function(t,at){if(at>last)f.appendChild(document.createTextNode(n.data.slice(last,at)));var b=document.createElement('bdi');b.dir='ltr';b.textContent=t;f.appendChild(b);last=at+t.length;return t});
-    if(last<n.data.length)f.appendChild(document.createTextNode(n.data.slice(last)));n.parentNode.replaceChild(f,n)}
-  else if(n.nodeType===1&&n.tagName!=='BDI')isoText(n)})}
-new MutationObserver(function(){[].forEach.call(document.querySelectorAll('.ar:not([data-iso])'),function(el){el.setAttribute('data-iso','');isoText(el)})}).observe(document.body,{childList:true,subtree:true});
+/* Texte arabe : l’isolation LTR des passages latins ou mathématiques est faite par bidi(), plus bas. */
 /* Lien du cours d'une porte : d.url (adresse complète, par ex. une leçon du site public) sinon courseBase + id. */
 /* Leçon Pro : ?bab=<carte>&porte=<n> permet à la leçon d’afficher « Retour à la porte » (jeu/retour.js, injecté par pro-site). Un lien « url » externe reste tel quel. */
 function courseUrl(d){if(d.url)return d.url;var i=C.doors.indexOf(d);return C.courseBase+d.id+'?bab='+encodeURIComponent(C.id)+'&porte='+(i+1)}
@@ -295,17 +297,24 @@ function modal(html){$('#mBody').innerHTML='';if(typeof html==='string')$('#mBod
 function closeModal(){$('#modal').classList.remove('show')}
 $('#modal').addEventListener('click',function(e){if(e.target.id==='modal')closeModal()});
 /* Ordre d'affichage mélangé : la bonne réponse ne doit pas toujours être la première. */
+/* Arabe des parties (dictionnaire facultatif window.BAB_AR ajouté à la fin du fichier de la carte). */
+var AR=window.BAB_AR||{};function tAr(fr){return (fr&&AR[fr])||''}
+function arP(fr,cls){var a=tAr(fr);return a?'<div class="ar '+(cls||'')+'">'+a+'</div>':''}
+function lbl(fr,a){return fr+(a?' <span class="bl-ar">· '+a+'</span>':'')}
+function optHtml(o){var a=tAr(o);return o+(a?'<span class="ar">'+a+'</span>':'')}
+function num(v){return parseFloat(String(v).replace(/[\s\u00a0\u202f]/g,'').replace(',','.').replace('\u2212','-'))}
+function fmt(x){return String(x).replace('.',',')}
 function mix(n){var a=[],j,r,t;for(j=0;j<n;j++)a.push(j);for(j=n-1;j>0;j--){r=Math.floor(Math.random()*(j+1));t=a[j];a[j]=a[r];a[r]=t}return a}
 function askKey(i){
   var d=DOORS[i],k=d.key,box=h('div');
-  box.innerHTML='<div class="eyebrow">Mot de passe · كلمة السر</div><p style="margin:4px 0 8px;font-weight:700">'+k.q+'</p>';
-  var hint=h('div',{'class':'hint'},'Indice : '+k.h);
-  mix(k.o.length).forEach(function(j){var o=k.o[j];box.appendChild(h('button',{'class':'opt',on:{click:function(){
+  box.innerHTML='<div class="eyebrow">Mot de passe · كلمة السر</div><p style="margin:4px 0 8px;font-weight:700">'+k.q+'</p>'+arP(k.q,'q-ar');
+  var hint=h('div',{'class':'hint'},'Indice · تلميح : '+k.h+arP(k.h));
+  mix(k.o.length).forEach(function(j){var o=k.o[j];box.appendChild(h('button',{'class':'opt','data-t':o,on:{click:function(){
     if(j===k.a){this.classList.add('ok');st.pass[i]=1;track('key',i);save();setTimeout(function(){closeModal();openDoor(i)},500)}
-    else{this.classList.remove('no');void this.offsetWidth;this.classList.add('no');hint.classList.add('show');track('miss',i)}
-  }}},o))});
+    else{this.classList.remove('no');void this.offsetWidth;this.classList.add('no');this.disabled=true;hint.classList.add('show');track('miss',i)}
+  }}},optHtml(o)))});
   box.appendChild(hint);
-  box.appendChild(h('button',{'class':'btn ghost full',style:'margin-top:10px',on:{click:closeModal}},'Plus tard'));
+  box.appendChild(h('button',{'class':'btn ghost full',style:'margin-top:10px',on:{click:closeModal}},lbl('Plus tard','لاحقًا')));
   modal(box);
 }
 
@@ -331,67 +340,73 @@ function renderStep(n){
   if(n===0){
     var m=h('div');mentor(m,'Une énigme pour commencer. Ne cherche pas encore la réponse : garde-la en tête.','لغز للبداية. لا تبحث عن الجواب الآن، احتفظ به في ذهنك.');b.appendChild(m);
     var c=h('div',{'class':'card'});c.innerHTML=ILL[d.ill]+'<p class="hook">'+d.hook+'</p><div class="ar">'+d.hookAr+'</div>'+listen(i);b.appendChild(c);betBox(c,i,d);
-    b.appendChild(h('button',{'class':'btn full',on:{click:function(){st._seenHook=st._seenHook||{};st._seenHook[i]=1;save();renderStep(1)}}},'Chercher les 3 parties'));
-    if(hasCourse(d))b.appendChild(h('p',{style:'text-align:center;margin:12px 0 0'},'<a class="course" href="'+courseUrl(d)+'" target="_blank" rel="noopener">Ouvrir le cours complet</a>'));
+    b.appendChild(h('button',{'class':'btn full',on:{click:function(){st._seenHook=st._seenHook||{};st._seenHook[i]=1;save();renderStep(1)}}},lbl('Chercher les 3 parties','ابحث عن الأجزاء الثلاثة')));
+    if(hasCourse(d))b.appendChild(h('p',{style:'text-align:center;margin:12px 0 0'},'<a class="course" href="'+courseUrl(d)+'" target="_blank" rel="noopener">'+lbl('Ouvrir le cours complet','افتح الدرس كاملا')+'</a>'));
     return;
   }
   if(n===4){renderReveal();return}
   var f=d.frags[n-1],c=h('div',{'class':'card'});
-  c.innerHTML='<div class="eyebrow">Partie '+n+' / 3 · '+f.title+'</div>';
-  var gain=h('div',{'class':'gain'},'<span class="gem"></span><p>Partie '+n+' trouvée !</p>');
+  var TT={'Je me prépare':'أستعد','Exercice':'تمرين','Je fais seul':'أنجز وحدي'};c.innerHTML='<div class="eyebrow">Partie '+n+' / 3 · '+f.title+(TT[f.title]?' · '+TT[f.title]:'')+'</div>';
+  var gain=h('div',{'class':'gain'},'<span class="gem"></span><p>Partie '+n+' trouvée ! · وجدت الجزء '+n+'</p>');
   var hint=h('div',{'class':'hint'});
-  var nextBtn=h('button',{'class':'btn full',style:'margin-top:10px',hidden:'',on:{click:function(){renderStep(n+1)}}},n<3?'Partie suivante':'Assembler les parties');
+  var nextBtn=h('button',{'class':'btn full',style:'margin-top:10px',hidden:'',on:{click:function(){renderStep(n+1)}}},n<3?lbl('Partie suivante','الجزء الموالي'):lbl('Assembler les parties','اجمع الأجزاء'));
   function win(){if(!st.frags[i][n-1]){st.frags[i][n-1]=1;track('frag',i);save();$('#nFrag').textContent=nFrag()}gain.classList.add('show');hint.classList.remove('show');nextBtn.hidden=false;nextBtn.scrollIntoView({behavior:'smooth',block:'center'})}
-  function miss(txt){hint.innerHTML='Presque ! '+txt;hint.classList.add('show');track('miss',i)}
+  function miss(txt,extra){hint.innerHTML='Presque ! · قريب! '+(txt||'')+arP(txt)+(extra||'');hint.classList.add('show');track('miss',i)}
   if(f.t==='vf'){
     var left=f.items.length;
-    f.items.forEach(function(it){
-      var row=h('div',{'class':'vf'},'<p>'+it.s+'</p>');
-      [['Vrai',true],['Faux',false]].forEach(function(p){row.appendChild(h('button',{on:{click:function(){
+    mix(f.items.length).forEach(function(q){var it=f.items[q],miss2=0;
+      var row=h('div',{'class':'vf'},'<div class="vt">'+it.s+arP(it.s)+'</div>');
+      [['Vrai','صحيح',true],['Faux','خطأ',false]].forEach(function(p){row.appendChild(h('button',{'data-v':p[2]?'1':'0',on:{click:function(){
         if(row.classList.contains('ok'))return;
-        if(p[1]===it.v){row.classList.add('ok');this.classList.add('sel');if(--left===0)win()}
-        else{this.classList.remove('no');row.style.animation='none';void row.offsetWidth;row.style.animation='shake .35s';miss(it.h)}
-      }}},p[0]))});
+        if(p[2]===it.v){row.classList.add('ok');[].forEach.call(row.querySelectorAll('button'),function(x){x.classList.remove('tip')});this.classList.add('sel');if(--left===0)win()}
+        else{this.classList.remove('no');row.style.animation='none';void row.offsetWidth;row.style.animation='shake .35s';
+          if(++miss2>=2){row.querySelector('button[data-v="'+(it.v?'1':'0')+'"]').classList.add('tip');miss(it.h,'<div style="margin-top:6px">La bonne réponse est « '+(it.v?'Vrai':'Faux')+' ». · الجواب: '+(it.v?'صحيح':'خطأ')+'.</div>')}else miss(it.h)}
+      }}},p[0]+'<small>'+p[1]+'</small>'))});
       c.appendChild(row);
     });
   }else if(f.t==='qcm'){
-    c.appendChild(h('p',{style:'margin:6px 0;font-weight:700'},f.q));
-    mix(f.o.length).forEach(function(j){var o=f.o[j];c.appendChild(h('button',{'class':'opt',on:{click:function(){
+    c.appendChild(h('p',{style:'margin:6px 0;font-weight:700'},f.q));c.insertAdjacentHTML('beforeend',arP(f.q,'q-ar'));
+    mix(f.o.length).forEach(function(j){var o=f.o[j];c.appendChild(h('button',{'class':'opt','data-t':o,on:{click:function(){
       if(gain.classList.contains('show'))return;
-      if(j===f.a){this.classList.add('ok');win()}else{this.classList.remove('no');void this.offsetWidth;this.classList.add('no');miss(f.h)}
-    }}},o))});
+      if(j===f.a){this.classList.add('ok');win()}else{this.classList.remove('no');void this.offsetWidth;this.classList.add('no');this.disabled=true;miss(f.h)}
+    }}},optHtml(o)))});
   }else if(f.t==='order'){
-    c.appendChild(h('p',{style:'margin:6px 0;font-weight:700'},f.q));
-    var seq=h('div',{'class':'seq'},'Touche les étapes dans l’ordre…'),pos=0;
+    c.appendChild(h('p',{style:'margin:6px 0;font-weight:700'},f.q));c.insertAdjacentHTML('beforeend',arP(f.q,'q-ar'));
+    var seq=h('div',{'class':'seq'},'Touche les étapes dans l’ordre… · المس المراحل بالترتيب'),pos=0,missO=0;
     var shuffled=[2,0,3,1].map(function(k){return f.items[k]});
     var chips=h('div',{'class':'chips'});
-    shuffled.forEach(function(s){chips.appendChild(h('button',{'class':'chip',on:{click:function(){
-      if(s===f.items[pos]){if(pos===0)seq.innerHTML='';seq.appendChild(h('span',{'class':'chip'},(pos+1)+'. '+s));this.classList.add('used');if(++pos===f.items.length)win()}
-      else{this.style.animation='none';void this.offsetWidth;this.style.animation='shake .35s';miss(f.h)}
-    }}},s))});
+    shuffled.forEach(function(s){chips.appendChild(h('button',{'class':'chip','data-t':s,on:{click:function(){
+      if(this.classList.contains('used'))return;
+      if(s===f.items[pos]){[].forEach.call(chips.children,function(x){x.classList.remove('tip')});missO=0;if(pos===0)seq.innerHTML='';seq.appendChild(h('span',{'class':'chip'},(pos+1)+'. '+optHtml(s)));this.classList.add('used');if(++pos===f.items.length)win()}
+      else{this.style.animation='none';void this.offsetWidth;this.style.animation='shake .35s';if(++missO>=2){var nx=[].filter.call(chips.children,function(x){return x.getAttribute('data-t')===f.items[pos]})[0];if(nx)nx.classList.add('tip')}miss(f.h)}
+    }}},optHtml(s)))});
     c.appendChild(seq);c.appendChild(chips);
   }else if(f.t==='sort'){
-    c.appendChild(h('p',{style:'margin:6px 0;font-weight:700'},f.q));
-    var sel=null,left2=f.items.length,chips2=h('div',{'class':'chips'}),bins=h('div',{'class':'bins'});
-    f.items.forEach(function(it){var ch=h('button',{'class':'chip',on:{click:function(){[].forEach.call(chips2.children,function(x){x.classList.remove('sel')});ch.classList.add('sel');sel={it:it,el:ch}}}},it[0]);chips2.appendChild(ch)});
-    f.bins.forEach(function(name,k){var bn=h('button',{'class':'bin',on:{click:function(){
+    c.appendChild(h('p',{style:'margin:6px 0;font-weight:700'},f.q));c.insertAdjacentHTML('beforeend',arP(f.q,'q-ar'));
+    var sel=null,left2=f.items.length,chips2=h('div',{'class':'chips'}),bins=h('div',{'class':'bins'}),missS=0;
+    f.items.forEach(function(it){var ch=h('button',{'class':'chip','data-t':it[0],on:{click:function(){if(ch.classList.contains('used'))return;[].forEach.call(chips2.children,function(x){x.classList.remove('sel')});[].forEach.call(bins.children,function(x){x.classList.remove('tip')});missS=0;ch.classList.add('sel');sel={it:it,el:ch}}}},optHtml(it[0]));chips2.appendChild(ch)});
+    f.bins.forEach(function(name,k){var bn=h('button',{'class':'bin','data-k':k,on:{click:function(){
       if(!sel){miss('Touche d’abord un élément.');return}
-      if(sel.it[1]===k){bn.appendChild(h('small',null,sel.it[0]));sel.el.classList.add('used');sel.el.classList.remove('sel');sel=null;if(--left2===0)win()}
-      else{bn.style.animation='none';void bn.offsetWidth;bn.style.animation='shake .35s';miss(f.h)}
-    }}},'<b>'+name+'</b>');bins.appendChild(bn)});
+      if(sel.it[1]===k){bn.classList.remove('tip');bn.appendChild(h('small',null,sel.it[0]));sel.el.classList.add('used');sel.el.classList.remove('sel');sel=null;missS=0;if(--left2===0)win()}
+      else{bn.style.animation='none';void bn.offsetWidth;bn.style.animation='shake .35s';if(++missS>=2)bins.children[sel.it[1]].classList.add('tip');miss(f.h)}
+    }}},'<b>'+name+'</b>'+(tAr(name)?'<span class="ar">'+tAr(name)+'</span>':''));bins.appendChild(bn)});
     c.appendChild(chips2);c.appendChild(bins);
   }else if(f.t==='num'){
-    c.appendChild(h('p',{style:'margin:6px 0;font-weight:700'},f.q));
-    var inp=h('input',{'class':'num',inputmode:'decimal',placeholder:f.ph||('Réponse en '+f.unit),'aria-label':'Réponse'});
+    c.appendChild(h('p',{style:'margin:6px 0;font-weight:700'},f.q));c.insertAdjacentHTML('beforeend',arP(f.q,'q-ar'));
+    var inp=h('input',{'class':'num',inputmode:'decimal',enterkeyhint:'done',placeholder:f.ph||('Réponse en '+f.unit),'aria-label':'Réponse'}),missN=0;
     c.appendChild(inp);
-    c.appendChild(h('button',{'class':'btn ghost full',style:'margin-top:8px',on:{click:function(){
-      var v=parseFloat(String(inp.value).replace(',','.'));
-      if(!isNaN(v)&&Math.abs(v-f.ans)<=f.tol){inp.style.borderColor='var(--teal)';win()}else miss(f.h);
-    }}},'Vérifier'));
+    var vb=h('button',{'class':'btn ghost full',style:'margin-top:8px',on:{click:function(){
+      if(gain.classList.contains('show'))return;
+      var v=num(inp.value),ok=!isNaN(v)&&[f.ans].concat(f.alt||[]).some(function(a){return Math.abs(v-a)<=f.tol});
+      if(ok){inp.style.borderColor='var(--teal)';win()}
+      else if(++missN>=3)miss(f.h,'<div style="margin-top:6px"><b>La réponse est '+fmt(f.ans)+(f.unit?' '+f.unit:'')+'.</b> Écris-la pour continuer. · الجواب هو '+fmt(f.ans)+(f.unit?' '+f.unit:'')+'. اكتبه لتتابع.</div>');
+      else miss(f.h);
+    }}},lbl('Vérifier','تحقّق'));
+    c.appendChild(vb);inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();vb.click()}});
   }
   c.appendChild(hint);c.appendChild(gain);c.appendChild(nextBtn);
   b.appendChild(c);
-  var m2=h('div');mentor(m2,'Rappel de l’énigme : «'+d.hook+'»',null);b.appendChild(m2);
+  b.appendChild(h('details',{'class':'recall'},'<summary>Rappel de l’énigme · تذكير باللغز</summary><p>'+d.hook+'</p><div class="ar">'+d.hookAr+'</div>'));
 }
 function betLabel(o){return '<span style="display:block">'+o[0]+'</span><span dir="rtl" style="display:block;text-align:right;font-family:var(--f-ar)">'+o[1]+'</span>'}
 /* « Ton pari · رهانك » (lecon-accroche) : facultatif (d.bet), aucun verdict avant la fin de la porte. */
@@ -414,8 +429,8 @@ function renderReveal(){
    '<div class="veil">'+ILL[nx.ill].replace('class="illu"','class="illu blur"')+'<div class="q">?</div></div>'+
    '<p style="margin:10px 0 2px;font-weight:700">'+d.cliff+'</p><div class="ar">'+d.cliffAr+'</div></div>';
   b.appendChild(c);
-  b.appendChild(h('button',{'class':'btn full',on:{click:function(){show('map');renderMap();openDoor(i+1)}}},nx.chest?'Ouvrir le coffre':'Vers la porte '+(i+2)));
-  b.appendChild(h('button',{'class':'btn ghost full',style:'margin-top:8px',on:{click:function(){show('map');renderMap()}}},'Garder l’énigme pour demain'));
+  b.appendChild(h('button',{'class':'btn full',on:{click:function(){show('map');renderMap();openDoor(i+1)}}},nx.chest?lbl('Ouvrir le coffre','افتح الصندوق'):lbl('Vers la porte '+(i+2),'إلى الباب '+(i+2))));
+  b.appendChild(h('button',{'class':'btn ghost full',style:'margin-top:8px',on:{click:function(){show('map');renderMap()}}},lbl('Garder l’énigme pour demain','احتفظ باللغز للغد')));
 }
 function renderChest(){
   var d=DOORS[3],b=$('#dBody');b.innerHTML='';steps(4);
@@ -424,11 +439,20 @@ function renderChest(){
   var c=h('div',{'class':'card'});c.innerHTML=ILL[d.ill]+'<p class="hook">'+d.hook+'</p><div class="ar">'+d.hookAr+'</div>'+listen(3)+
    (C.chestCourse&&hasCourse(d)?'<p style="margin:12px 0 0"><a class="course" href="'+courseUrl(d)+'" target="_blank" rel="noopener">Jeter un œil au cours «'+C.chestCourse+'»</a></p>':'');
   b.appendChild(c);
-  b.appendChild(h('button',{'class':'btn ghost full',on:{click:function(){show('map');renderMap()}}},'Retour à la carte'));
+  b.appendChild(h('button',{'class':'btn ghost full',on:{click:function(){show('map');renderMap()}}},lbl('Retour à la carte','العودة إلى الخريطة')));
 }
 
+/* ---------- bidi : dans un texte arabe, chaque passage latin ou mathématique (−5 °C, 5 > 2, (4 ; 2)) est isolé en LTR ---------- */
+var RUN=/[(\[«]?[\u2212+-]?[0-9A-Za-z\u00c0-\u00ff°µΩπ√][0-9A-Za-z\u00c0-\u00ff°µΩπ√\u2070-\u209f\u00b2\u00b3\u00b9%.,;:×÷=<>≤≥≈+\u2212\-\/()\[\]' ]*[0-9A-Za-z\u00c0-\u00ff°%µΩπ\u2070-\u209f\u00b2\u00b3\u00b9)\]]|[\u2212+-]?[0-9A-Za-z°]/g;
+function bidi(root){if(!root||root.nodeType!==1)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),list=[],t;
+  while((t=w.nextNode())){if(!/[\u0600-\u06ff]/.test(t.data)||!/[0-9A-Za-z]/.test(t.data))continue;var pe=t.parentNode;if(pe.closest&&pe.closest('svg,bdi,script,style'))continue;list.push(t)}
+  list.forEach(function(t){var s=t.data,f=document.createDocumentFragment(),last=0,m;RUN.lastIndex=0;
+    while((m=RUN.exec(s))){if(m.index>last)f.appendChild(document.createTextNode(s.slice(last,m.index)));var b=document.createElement('bdi');b.setAttribute('dir','ltr');b.textContent=m[0];f.appendChild(b);last=m.index+m[0].length}
+    if(last<s.length)f.appendChild(document.createTextNode(s.slice(last)));t.parentNode.replaceChild(f,t)})}
+try{new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType===1)bidi(n)})})}).observe(document.body,{childList:true,subtree:true});bidi(document.body)}catch(e){}
+
 /* ---------- boutons ---------- */
-window.__track=track;
+window.__track=track;window.__num=num;
 $('#bBack').onclick=function(){show('map');renderMap()};
 /* Vue professeur, simulation et mention « prototype » : seulement en démonstration (?demo=1). */ if(!DEMO){$('#bTeacher').hidden=true;$('.proto').hidden=true} $('#bTeacher').onclick=function(){var t=$('#teacher');t.hidden=!t.hidden;this.textContent=t.hidden?'Vue professeur':'Vue élève';renderTeacher()};
 $('#bReset').onclick=function(){st=blank();save();renderMap()};

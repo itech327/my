@@ -96,3 +96,41 @@ window.BAB_CHAPTER = {
   ],
   audio: ['audio/mec3ac-bab1.mp3','audio/mec3ac-bab2.mp3','audio/mec3ac-bab3.mp3','audio/mec3ac-sandouq.mp3']
 };
+
+/* Arabe des parties · BAB_AR */
+window.BAB_AR=Object.assign(window.BAB_AR||{},{
+"La vitesse moyenne est la distance parcourue divisée par la durée.": "السرعة المتوسطة هي المسافة المقطوعة مقسومة على المدة.",
+"En 1 heure (3 600 s) on fait 3 600 m, soit 3,6 km.": "في ساعة واحدة (3 600 s) نقطع 3 600 m، أي 3,6 km.",
+"La vitesse moyenne est toujours égale à la vitesse maximale.": "السرعة المتوسطة تساوي دائما السرعة القصوى.",
+"Les arrêts et les ralentissements la font baisser.": "التوقفات والتباطؤات تُنقصها.",
+"Un cycliste parcourt 9 km en 30 minutes. Quelle est sa vitesse moyenne, en km/h ?": "دراج يقطع 9 km في 30 دقيقة. ما سرعته المتوسطة بـ km/h؟",
+"30 minutes = 0,5 h : 9 ÷ 0,5.": "30 دقيقة = 0,5 h: 9 ÷ 0,5.",
+"72 km/h, en m/s, c’est :": "72 km/h بـ m/s هي:",
+"Pour passer de km/h à m/s, on divise par 3,6.": "للانتقال من km/h إلى m/s نقسم على 3,6.",
+"240 km en 3 h : la vitesse moyenne est :": "240 km في 3 h: السرعة المتوسطة هي:",
+"Un solide soumis à deux forces est en équilibre si elles ont la même droite d’action, des sens opposés et la même intensité.": "جسم صلب خاضع لقوتين يكون في توازن إذا كان لهما نفس خط التأثير ومنحيان متعاكسان ونفس الشدة.",
+"Ce sont les deux conditions d’équilibre.": "هذان هما شرطا التوازن.",
+"Le poids est une force de contact.": "الوزن قوة تماس.",
+"La Terre attire même sans toucher : c’est une force à distance.": "الأرض تجذب حتى دون لمس: إنها قوة عن بعد.",
+"On mesure l’intensité d’une force avec un dynamomètre, en newtons.": "نقيس شدة القوة بالدينامومتر، بالنيوتن.",
+"Le newton (N) est l’unité de force.": "النيوتن (N) هو وحدة القوة.",
+"Une lampe de poids 6 N est suspendue et immobile. Quelle est l’intensité de la tension du fil, en N ?": "مصباح وزنه 6 N معلق وساكن. ما شدة توتر الخيط بالنيوتن؟",
+"À l’équilibre, les deux forces ont la même intensité.": "في التوازن للقوتين نفس الشدة.",
+"La tension du fil sur la lampe est :": "توتر الخيط على المصباح:",
+"Elle s’oppose au poids, qui est vertical vers le bas.": "يعاكس الوزن، الذي هو عمودي نحو الأسفل.",
+"verticale, vers le haut": "عمودي، نحو الأعلى",
+"verticale, vers le bas": "عمودي، نحو الأسفل",
+"horizontale": "أفقي",
+"Une lampe de 6 N est immobile. La tension du fil vaut :": "مصباح 6 N ساكن. توتر الخيط يساوي:",
+"À l’équilibre, même intensité que le poids.": "في التوازن، نفس شدة الوزن.",
+"La masse se mesure en newtons.": "الكتلة تقاس بالنيوتن.",
+"La masse se mesure en kilogrammes, avec une balance. Le poids se mesure en newtons.": "الكتلة تقاس بالكيلوغرام، بالميزان. الوزن يقاس بالنيوتن.",
+"Le poids d’un objet change selon le lieu, mais pas sa masse.": "وزن جسم يتغير حسب المكان، أما كتلته فلا.",
+"g vaut 9,8 N/kg sur Terre et 1,6 N/kg sur la Lune.": "g تساوي 9,8 N/kg على الأرض و 1,6 N/kg على القمر.",
+"Le poids se calcule par P = m × g.": "الوزن يُحسب بـ P = m × g.",
+"m en kg, g en N/kg, P en N.": "m بـ kg، g بـ N/kg، P بـ N.",
+"Un cartable a une masse de 2 kg. Calcule son poids sur Terre (g = 9,8 N/kg), en N.": "محفظة كتلتها 2 kg. احسب وزنها على الأرض (g = 9,8 N/kg) بالنيوتن.",
+"Sur la Lune (g = 1,6 N/kg), la masse du sac de 25 kg est :": "على القمر (g = 1,6 N/kg)، كتلة الكيس ذي 25 kg هي:",
+"La masse ne dépend pas du lieu.": "الكتلة لا تتعلق بالمكان.",
+"Masse 25 kg et poids 245 N : g vaut :": "كتلة 25 kg ووزن 245 N: g تساوي:"
+});

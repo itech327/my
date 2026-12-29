@@ -93,3 +93,36 @@ window.BAB_CHAPTER = {
   ],
   audio: ['audio/n3ac-bab1.mp3','audio/n3ac-bab2.mp3','audio/n3ac-bab3.mp3','audio/n3ac-sandouq.mp3']
 };
+
+/* Arabe des parties · BAB_AR */
+window.BAB_AR=Object.assign(window.BAB_AR||{},{
+"Il manque le double produit : (a + b)² = a² + 2ab + b².": "ينقص الجداء المضاعف: (a + b)² = a² + 2ab + b².",
+"C’est la troisième identité remarquable.": "إنها المتطابقة الهامة الثالثة.",
+"2 × x × 3 = 6x et 3² = 9.": "2 × x × 3 = 6x و 3² = 9.",
+"Calcule 99² en écrivant 99 = 100 − 1.": "احسب 99² بكتابة 99 = 100 − 1.",
+"Développe (2x + 1)² :": "انشر (2x + 1)²:",
+"(2x)² = 4x², et le double produit 2 × 2x × 1 = 4x.": "(2x)² = 4x²، والجداء المضاعف 2 × 2x × 1 = 4x.",
+"101² est égal à :": "101² يساوي:",
+"4 est positif et 4² = 16.": "4 موجب و 4² = 16.",
+"Contre-exemple : √(9 + 16) = 5, mais √9 + √16 = 7.": "مثال مضاد: √(9 + 16) = 5، لكن √9 + √16 = 7.",
+"Pour a et b positifs, √(a × b) = √a × √b.": "لعددين موجبين a و b، √(a × b) = √a × √b.",
+"La racine d’un produit est le produit des racines.": "جذر جداء هو جداء الجذرين.",
+"Un carré a une aire de 144 m². Quelle est la longueur de son côté, en m ?": "مربع مساحته 144 m². ما طول ضلعه بالمتر؟",
+"Cherche le nombre positif dont le carré vaut 144.": "ابحث عن العدد الموجب الذي مربعه 144.",
+"√50 s’écrit aussi :": "√50 تُكتب أيضا:",
+"50 = 25 × 2, et √25 = 5.": "50 = 25 × 2، و √25 = 5.",
+"La racine carrée de 144 est :": "الجذر المربع لـ 144 هو:",
+"Si a < b, alors a + c < b + c.": "إذا كان a < b فإن a + c < b + c.",
+"Ajouter le même nombre ne change pas l’ordre.": "إضافة نفس العدد لا تغيّر الترتيب.",
+"Si a < b et c < 0, alors a × c < b × c.": "إذا كان a < b و c < 0 فإن a × c < b × c.",
+"Multiplier par un négatif inverse l’ordre : a × c > b × c.": "الضرب في عدد سالب يعكس الترتيب: a × c > b × c.",
+"Pour deux nombres positifs, a < b équivaut à a² < b².": "لعددين موجبين، a < b يكافئ a² < b².",
+"Les carrés de nombres positifs sont rangés dans le même ordre.": "مربعات الأعداد الموجبة مرتبة بنفس الترتيب.",
+"√30 est compris entre 5 et un autre entier. Lequel ?": "√30 محصور بين 5 وعدد صحيح آخر. ما هو؟",
+"5² = 25 et ? ² doit dépasser 30.": "5² = 25 و ? ² يجب أن يتجاوز 30.",
+"Le plus grand de ces trois nombres est :": "أكبر هذه الأعداد الثلاثة هو:",
+"Compare les carrés : 45, 36 et 35.": "قارن المربعات: 45 و 36 و 35.",
+"Sans calculatrice, le plus grand est :": "بدون آلة حاسبة، الأكبر هو:",
+"Compare les carrés : 50 et 49.": "قارن المربعات: 50 و 49.",
+"ils sont égaux": "متساويان"
+});

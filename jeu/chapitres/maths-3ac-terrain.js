@@ -46,8 +46,8 @@ window.BAB_CHAPTER = {
  hookAr:'يريد نادي الحي تغيير مصباح عمود الإنارة، ولا أحد يعرف أي سلم يكتري. في الساعة نفسها، عصا طولها 1,5 m تلقي ظلا طوله 2 m، والعمود يلقي ظلا طوله 12 m. ما ارتفاع العمود؟',
  frags:[
   {t:'vf',title:'Je me prépare',items:[
-   {s:'Si (MN) est parallèle à (BC), avec M sur [AB] et N sur [AC], alors AM ÷ AB = AN ÷ AC.',v:true,h:'C’est le théorème de Thalès.'},
-   {s:'Le théorème de Thalès marche même si (MN) n’est pas parallèle à (BC).',v:false,h:'Sans droites parallèles, les rapports ne sont pas égaux en général.'},
+   {s:'Si (MN) est parallèle à (BC), avec M sur [AB] et N sur [AC], alors AM ÷ AB = AN ÷ AC.',v:true,h:'Avec (MN) // (BC), le petit triangle AMN et le grand ABC ont des côtés proportionnels.'},
+   {s:'Pour appliquer Thalès, les droites (MN) et (BC) peuvent se couper.',v:false,h:'Sans droites parallèles, les rapports ne sont pas égaux en général.'},
    {s:'Le poteau et le bâton sont verticaux, donc parallèles.',v:true,h:'Deux droites verticales sont parallèles ; les rayons du soleil le sont aussi.'}]},
   {t:'num',title:'Exercice',q:'M est sur [AB], N sur [AC] et (MN) // (BC). AM = 3 cm, AB = 5 cm et BC = 10 cm. Calcule MN, en cm.',
    ans:6,tol:0.01,unit:'cm',ph:'en cm',h:'MN ÷ BC = AM ÷ AB = 3 ÷ 5.'},
@@ -63,7 +63,7 @@ window.BAB_CHAPTER = {
  hookAr:'لرسم ركن الملعب، قسنا 30 m على ضلع و 40 m على الآخر، و 50 m بين الطرفين. لا نملك كوسا طوله 40 m. هل الركن زاوية قائمة حقا؟',
  frags:[
   {t:'vf',title:'Je me prépare',items:[
-   {s:'Si, dans un triangle, le carré du plus grand côté est égal à la somme des carrés des deux autres, le triangle est rectangle.',v:true,h:'C’est la réciproque du théorème de Pythagore.'},
+   {s:'Si, dans un triangle, le carré du plus grand côté est égal à la somme des carrés des deux autres, le triangle est rectangle.',v:true,h:'Exemple : 3² + 4² = 25 = 5², donc le triangle de côtés 3, 4 et 5 est rectangle.'},
    {s:'Un triangle de côtés 4, 5 et 6 est rectangle.',v:false,h:'6² = 36, mais 4² + 5² = 41.'},
    {s:'Pour appliquer la réciproque, on prend le carré du plus grand côté.',v:true,h:'Le plus grand côté serait l’hypoténuse.'}]},
   {t:'num',title:'Exercice',q:'Un triangle a des côtés de 6 cm, 8 cm et 10 cm. Calcule 6² + 8².',
@@ -98,3 +98,42 @@ window.BAB_CHAPTER = {
   ],
   audio: ['audio/t3ac-bab1.mp3','audio/t3ac-bab2.mp3','audio/t3ac-bab3.mp3','audio/t3ac-sandouq.mp3']
 };
+
+/* Arabe des parties · BAB_AR */
+window.BAB_AR=Object.assign(window.BAB_AR||{},{
+"Si (MN) est parallèle à (BC), avec M sur [AB] et N sur [AC], alors AM ÷ AB = AN ÷ AC.": "إذا كان (MN) موازيا لـ (BC)، مع M على [AB] و N على [AC]، فإن AM ÷ AB = AN ÷ AC.",
+"Avec (MN) // (BC), le petit triangle AMN et le grand ABC ont des côtés proportionnels.": "مع (MN) // (BC)، أضلاع المثلث الصغير AMN والكبير ABC متناسبة.",
+"Pour appliquer Thalès, les droites (MN) et (BC) peuvent se couper.": "لتطبيق طاليس، يمكن أن يتقاطع المستقيمان (MN) و (BC).",
+"Sans droites parallèles, les rapports ne sont pas égaux en général.": "بدون مستقيمين متوازيين، النسب غير متساوية عموما.",
+"Le poteau et le bâton sont verticaux, donc parallèles.": "العمود والعصا عموديان، إذن متوازيان.",
+"Deux droites verticales sont parallèles ; les rayons du soleil le sont aussi.": "مستقيمان عموديان متوازيان؛ وأشعة الشمس متوازية أيضا.",
+"M est sur [AB], N sur [AC] et (MN) // (BC). AM = 3 cm, AB = 5 cm et BC = 10 cm. Calcule MN, en cm.": "M على [AB] و N على [AC] و (MN) // (BC). AM = 3 cm و AB = 5 cm و BC = 10 cm. احسب MN بالسنتيمتر.",
+"Avec les mêmes points, AN = 4,8 cm. Alors AC vaut :": "بنفس النقط، AN = 4,8 cm. إذن AC يساوي:",
+"AN ÷ AC = 3 ÷ 5, donc AC = 4,8 × 5 ÷ 3.": "AN ÷ AC = 3 ÷ 5، إذن AC = 4,8 × 5 ÷ 3.",
+"La hauteur du poteau d’éclairage est :": "ارتفاع عمود الإنارة هو:",
+"Si, dans un triangle, le carré du plus grand côté est égal à la somme des carrés des deux autres, le triangle est rectangle.": "إذا كان، في مثلث، مربع أكبر ضلع يساوي مجموع مربعي الضلعين الآخرين، فالمثلث قائم.",
+"Exemple : 3² + 4² = 25 = 5², donc le triangle de côtés 3, 4 et 5 est rectangle.": "مثال: 3² + 4² = 25 = 5²، إذن المثلث الذي أضلاعه 3 و 4 و 5 قائم.",
+"Un triangle de côtés 4, 5 et 6 est rectangle.": "المثلث الذي أضلاعه 4 و 5 و 6 قائم.",
+"6² = 36, mais 4² + 5² = 41.": "6² = 36، لكن 4² + 5² = 41.",
+"Pour appliquer la réciproque, on prend le carré du plus grand côté.": "لتطبيق المبرهنة العكسية نأخذ مربع أكبر ضلع.",
+"Le plus grand côté serait l’hypoténuse.": "أكبر ضلع سيكون هو الوتر.",
+"Un triangle a des côtés de 6 cm, 8 cm et 10 cm. Calcule 6² + 8².": "مثلث أطوال أضلاعه 6 cm و 8 cm و 10 cm. احسب 6² + 8².",
+"36 + 64. Compare ensuite avec 10².": "36 + 64. قارن بعد ذلك مع 10².",
+"Quel triangle est rectangle ?": "أي مثلث قائم؟",
+"Un triangle de côtés 30 m, 40 m et 50 m est :": "المثلث الذي أضلاعه 30 m و 40 m و 50 m هو:",
+"rectangle": "قائم",
+"isocèle": "متساوي الساقين",
+"équilatéral": "متساوي الأضلاع",
+"Si x < 5, alors x + 3 < 8.": "إذا كان x < 5 فإن x + 3 < 8.",
+"Ajouter le même nombre ne change pas le sens.": "إضافة نفس العدد لا تغيّر المنحى.",
+"Si −2x < 6, alors x < −3.": "إذا كان −2x < 6 فإن x < −3.",
+"On divise par −2, un nombre négatif : le sens change, x > −3.": "نقسم على −2، وهو عدد سالب: يتغير المنحى، x > −3.",
+"« Sans dépasser 2 000 DH » s’écrit « ≤ 2 000 ».": "« دون تجاوز 2 000 DH » تُكتب « ≤ 2 000 ».",
+"Ne pas dépasser, c’est être inférieur ou égal.": "عدم التجاوز يعني أصغر من أو يساوي.",
+"Résous 600 + 350x ≤ 2 000. Quel est le plus grand x possible ?": "حل 600 + 350x ≤ 2 000. ما أكبر قيمة ممكنة لـ x؟",
+"Retranche 600, puis divise par 350, un nombre positif.": "اطرح 600، ثم اقسم على 350، وهو عدد موجب.",
+"Les solutions de −3x > 12 sont :": "حلول −3x > 12 هي:",
+"On divise par −3 : le sens de l’inégalité change.": "نقسم على −3: يتغير منحى المتفاوتة.",
+"Avec 2 000 DH, 600 DH de peinture et des filets à 350 DH, le nombre maximum de filets est :": "مع 2 000 DH، و 600 DH للصباغة وشباك ثمن كل منها 350 DH، أكبر عدد من الشباك هو:",
+"600 + 350x ≤ 2 000 donne x ≤ 4.": "600 + 350x ≤ 2 000 تعطي x ≤ 4."
+});
