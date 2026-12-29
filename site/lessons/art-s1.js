@@ -33,7 +33,7 @@ A.air = {
     ${thermo(100, 150, 36, 28, 'scn-hot')}${thermo(236, 30, 36, 8, 'scn-cold')}
   </g>
 </svg>`,
-  rev: { fr: 'Plus on monte, moins il y a d’air au-dessus de nous : l’air est moins dense (points bleus) et, dans la troposphère, la température baisse d’environ 6 °C par kilomètre.', ar: 'كلما صعدنا قلّ الهواء فوقنا: الهواء أقل كثافة (النقط الزرقاء)، وفي التروبوسفير تنخفض درجة الحرارة بحوالي 6 °C لكل كيلومتر.' },
+  rev: { fr: 'Plus on monte, moins il y a d’air au-dessus de nous : l’air est moins dense (points bleus) et, dans la troposphère, la température baisse d’environ 6,5 °C par kilomètre.', ar: 'كلما صعدنا قلّ الهواء فوقنا: الهواء أقل كثافة (النقط الزرقاء)، وفي التروبوسفير تنخفض درجة الحرارة بحوالي 6,5 °C لكل كيلومتر.' },
   memo: `<svg class="scn scn-m" viewBox="0 0 360 150" role="img" aria-label="Cent particules d’air : 78 de diazote, 21 de dioxygène, 1 d’autres gaz">
   ${Array.from({ length: 100 }, (_, i) => { const x = 40 + (i % 20) * 14, y = 16 + Math.floor(i / 20) * 14, k = i < 78 ? 'scn-o' : i < 99 ? 'scn-atO' : 'scn-hot';
     return `<circle cx="${x}" cy="${y}" r="5.4" class="${k} scn-in1" style="animation-delay:${(i * .012).toFixed(3)}s"/>`; }).join('')}

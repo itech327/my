@@ -67,8 +67,8 @@ sims.atmosphere = {
     const base = LAYERS.map(([a, b, n, , c]) => `<rect x="10" y="${Y(b)}" width="140" height="${Y(a) - Y(b)}" fill="${c}" opacity=".85"/><text x="16" y="${Y(b) + 14}" font-size="11" fill="#fff" font-weight="600">${n}</text>`).join('')
       + `<rect x="10" y="${Y(30)}" width="140" height="${Y(20) - Y(30)}" fill="#F2B134" opacity=".35"/>`
       + `<path d="${Array.from({ length: 121 }, (_, h) => (h ? 'L' : 'M') + X(tempAt(h)).toFixed(1) + ' ' + Y(h).toFixed(1)).join(' ')}" fill="none" stroke="var(--rx)" stroke-width="2.5"/>`
-      + MARKS.map(([h, n]) => `<line x1="150" x2="158" y1="${Y(h)}" y2="${Y(h)}" stroke="var(--soft)"/><text x="160" y="${Y(h) + 3}" font-size="9" fill="var(--soft)" stroke="var(--surface2)" stroke-width="3" paint-order="stroke">${n}</text>`).join('')
-      + [-80, -40, 0, 40, 80].map(t => `<text x="${X(t)}" y="298" font-size="8" text-anchor="middle" fill="var(--soft)">${t}°</text>`).join('');
+      + MARKS.map(([h, n]) => `<line x1="150" x2="158" y1="${Y(h)}" y2="${Y(h)}" stroke="var(--soft)"/><text x="160" y="${Y(h) + 3}" font-size="11.5" fill="var(--soft)" stroke="var(--surface2)" stroke-width="3" paint-order="stroke">${n}</text>`).join('')
+      + [-80, -40, 0, 40, 80].map(t => `<text x="${X(t)}" y="298" font-size="9.5" text-anchor="middle" fill="var(--soft)">${t}°</text>`).join('');
     const inp = root.querySelector('#h');
     const draw = () => {
       const h = +inp.value, T = tempAt(h), P = 1013 * Math.exp(-h / 7), L = LAYERS.find(l => h >= l[0] && h <= l[1]);
@@ -214,11 +214,11 @@ sims.balance = {
     const render = () => {
       const e = EQ[i], all = e.r.concat(e.p);
       if (co.length !== all.length) co = all.map(() => 1);
-      row.innerHTML = all.map((m, k) => `${k === e.r.length ? '<span aria-hidden="true">→</span>' : k ? '<span aria-hidden="true">+</span>' : ''}
+      row.innerHTML = all.map((m, k) => `<span style="display:inline-flex;align-items:center;gap:6px">${k === e.r.length ? '<span aria-hidden="true">→</span>' : k ? '<span aria-hidden="true">+</span>' : ''}
         <span style="display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:12px;padding:2px 4px">
-        <button class="b" type="button" data-m="${k}" data-d="-1" aria-label="Diminuer le coefficient de ${m[0]}" style="min-width:36px;padding:0">−</button>
+        <button class="b" type="button" data-m="${k}" data-d="-1" aria-label="Diminuer le coefficient de ${m[0]}" style="min-width:44px;padding:0">−</button>
         <b style="min-width:20px;text-align:center">${co[k]}</b><span>${m[0]}</span>
-        <button class="b" type="button" data-m="${k}" data-d="1" aria-label="Augmenter le coefficient de ${m[0]}" style="min-width:36px;padding:0">+</button></span>`).join('');
+        <button class="b" type="button" data-m="${k}" data-d="1" aria-label="Augmenter le coefficient de ${m[0]}" style="min-width:44px;padding:0">+</button></span></span>`).join('');
       const els = [...new Set(all.flatMap(m => Object.keys(m[1])))];
       const side = list => els.map(el => list.reduce((a, m, k) => a + (m[1][el] || 0) * co[list === e.r ? k : e.r.length + k], 0));
       const L = side(e.r), R = side(e.p), ok = L.every((v, k) => v === R[k]), g = co.reduce(gcd);
@@ -290,13 +290,13 @@ sims.visibility = {
     const st = { lamp: true, s1: false, s2: false }, g = root.querySelector('#vi'); let seen = false;
     const draw = () => {
       const lit = st.lamp && !st.s1, vis = lit && !st.s2;
-      g.innerHTML = `<circle cx="40" cy="40" r="14" fill="${st.lamp ? '#F6D44B' : 'var(--surface)'}" stroke="var(--ink)" stroke-width="2"/><text x="40" y="72" text-anchor="middle" font-size="10" fill="var(--soft)">lampe</text>
+      g.innerHTML = `<circle cx="40" cy="40" r="14" fill="${st.lamp ? '#F6D44B' : 'var(--surface)'}" stroke="var(--ink)" stroke-width="2"/><text x="40" y="72" text-anchor="middle" font-size="12.5" fill="var(--soft)">lampe</text>
         ${st.lamp ? `<line x1="54" y1="48" x2="${st.s1 ? 105 : 150}" y2="${st.s1 ? 75 : 102}" stroke="#E9A23B" stroke-width="2.5"/>` : ''}
         ${st.s1 ? '<rect x="105" y="60" width="7" height="45" fill="var(--ink)"/>' : ''}
-        <circle cx="165" cy="110" r="18" fill="${lit ? '#3DAE7C' : '#2A3A55'}" stroke="var(--ink)" stroke-width="2"/><text x="165" y="146" text-anchor="middle" font-size="10" fill="var(--soft)">objet</text>
+        <circle cx="165" cy="110" r="18" fill="${lit ? '#3DAE7C' : '#2A3A55'}" stroke="var(--ink)" stroke-width="2"/><text x="165" y="146" text-anchor="middle" font-size="12.5" fill="var(--soft)">objet</text>
         ${lit ? `<line x1="183" y1="105" x2="${st.s2 ? 232 : 272}" y2="${st.s2 ? 96 : 88}" stroke="#3DAE7C" stroke-width="2.5"/>` : ''}
         ${st.s2 ? '<rect x="232" y="70" width="7" height="45" fill="var(--ink)"/>' : ''}
-        <path d="M285 78 q 14 10 0 20 q -10 -10 0 -20 z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><circle cx="287" cy="88" r="3" fill="var(--ink)"/><text x="288" y="118" text-anchor="middle" font-size="10" fill="var(--soft)">œil</text>`;
+        <path d="M285 78 q 14 10 0 20 q -10 -10 0 -20 z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><circle cx="287" cy="88" r="3" fill="var(--ink)"/><text x="288" y="118" text-anchor="middle" font-size="12.5" fill="var(--soft)">œil</text>`;
       root.querySelector('#vin').textContent = vis ? 'L’œil voit l’objet : il diffuse une partie de la lumière qu’il reçoit. C’est une source secondaire.' : !st.lamp ? 'Lampe éteinte : l’objet ne reçoit pas de lumière, l’œil ne le voit pas.' : st.s1 ? 'L’écran arrête la lumière de la lampe : l’objet reste dans l’ombre.' : 'L’objet est éclairé, mais sa lumière n’arrive pas à l’œil.';
       root.querySelector('#vina').textContent = vis ? 'ترى العين الجسم: إنه ينشر جزءاً من الضوء الذي يتلقاه. إنه منبع ضوئي ثانوي.' : !st.lamp ? 'المصباح مطفأ: لا يتلقى الجسم الضوء، فلا تراه العين.' : st.s1 ? 'يوقف الحاجز ضوء المصباح: يبقى الجسم في الظل.' : 'الجسم مضاء، لكن ضوءه لا يصل إلى العين.';
       if (vis) { seen = true; api.done('voir'); }
@@ -327,8 +327,8 @@ sims.prism = {
       g.innerHTML = `<line x1="10" y1="62" x2="110" y2="62" stroke="${col}" stroke-width="5" opacity=".9"/><line x1="10" y1="62" x2="110" y2="62" stroke="var(--ink)" stroke-width="1" opacity=".3"/>
         <path d="M100 100 L140 30 L180 100 Z" fill="var(--surface)" fill-opacity=".6" stroke="var(--ink)" stroke-width="2"/>
         ${BANDS.map(([n, c], i) => pass(i) ? `<path d="M150 62 L300 ${88 + i * 9} L300 ${96 + i * 9} Z" fill="${c}" opacity=".9"/>` : '').join('')}
-        ${BANDS.map(([n], i) => `<text x="304" y="${94 + i * 9}" font-size="7" fill="var(--soft)">${n}</text>`).join('')}
-        <text x="10" y="54" font-size="10" fill="var(--soft)">lumière ${LIGHTS[L][0]}</text>
+        ${BANDS.map(([n], i) => `<text x="292" y="${90 + i * 11}" font-size="8.5" fill="var(--soft)">${n}</text>`).join('')}
+        <text x="10" y="54" font-size="12" fill="var(--soft)">lumière ${LIGHTS[L][0]}</text>
         <rect x="40" y="150" width="70" height="44" rx="8" fill="${nm[2]}" stroke="var(--ink)" stroke-width="2"/><text x="120" y="168" font-size="11" fill="var(--ink)">objet ${OBJS[O][0]} éclairé</text><text x="120" y="183" font-size="11" fill="var(--ink)">en lumière ${LIGHTS[L][0]}</text>`;
       root.querySelector('#pa').innerHTML = `${nm[0]} <small class="ar" style="display:block">${nm[1]}</small>`;
       if (L === 'W') api.done('spectre');
@@ -395,7 +395,7 @@ sims.camera = {
         <line x1="${xo}" y1="${yc}" x2="${xo}" y2="${yc - AB * 3}" stroke="var(--rx)" stroke-width="5"/><path d="M${xo} ${yc - AB * 3 - 10} q 5 6 0 10 q -5 -4 0 -10 z" fill="#F2B134"/>
         <line x1="${xo}" y1="${yc - AB * 3}" x2="${xs}" y2="${yc + h * 3}" stroke="#F2B134" stroke-width="1" opacity=".8"/><line x1="${xo}" y1="${yc}" x2="${xs}" y2="${yc}" stroke="#F2B134" stroke-width="1" opacity=".8"/>
         <line x1="${xs - 1.5}" y1="${yc}" x2="${xs - 1.5}" y2="${yc + h * 3}" stroke="var(--rx)" stroke-width="${Math.max(3, Math.min(12, blur * 1.4))}" opacity="${Math.max(.35, 1 - blur / 14)}"/>
-        <text x="${xo}" y="${yc + 16}" text-anchor="middle" font-size="9" fill="var(--soft)">objet</text><text x="${xh + p * s / 2}" y="160" text-anchor="middle" font-size="9" fill="var(--soft)">boîte</text>`;
+        <text x="${xo}" y="${yc + 16}" text-anchor="middle" font-size="11.5" fill="var(--soft)">objet</text><text x="${xh + p * s / 2}" y="160" text-anchor="middle" font-size="11.5" fill="var(--soft)">boîte</text>`;
       root.querySelector('#d-o').textContent = '= ' + d + ' cm'; root.querySelector('#p-o').textContent = '= ' + p + ' cm'; root.querySelector('#t-o').textContent = '= ' + t + ' mm';
       root.querySelector('#ch').textContent = nf(h, 1) + ' cm'; root.querySelector('#cs').textContent = 'renversée';
       root.querySelector('#cf').textContent = t <= 2 ? 'nette' : t <= 4 ? 'un peu floue' : 'floue';
@@ -439,7 +439,7 @@ sims.maison = {
           ${k === 'four' || k === 'bouilloire' || k === 'frigo' ? `<line x1="${x + 16}" y1="84" x2="${x + 16}" y2="${k === 'four' && !st.terre ? 104 : 128}" stroke="#3DAE7C" stroke-width="2"/>` : ''}
           <rect x="${x - 6}" y="128" width="30" height="30" rx="5" fill="${lit ? (k === 'lampe' ? '#F6D44B' : '#E9A23B') : 'var(--surface)'}" stroke="${k === 'four' && danger ? '#E5484D' : 'var(--ink)'}" stroke-width="${k === 'four' && danger ? 4 : 2}"/>
           ${lit && live ? [0, 1, 2].map(j => `<circle r="2.6" fill="#F2B33D"><animateMotion dur="1.6s" begin="${j * .5}s" repeatCount="indefinite" path="M${x} 40 V128 M${x + 8} 128 V62"/></circle>`).join('') : ''}`; }).join('')}
-        <text x="90" y="176" font-size="10" fill="var(--soft)">phase</text><text x="140" y="176" font-size="10" fill="var(--soft)">neutre</text><text x="196" y="176" font-size="10" fill="var(--soft)">terre</text>
+        <text x="90" y="176" font-size="11.5" fill="var(--soft)">phase</text><text x="140" y="176" font-size="11.5" fill="var(--soft)">neutre</text><text x="196" y="176" font-size="11.5" fill="var(--soft)">terre</text>
         <line x1="72" y1="172" x2="86" y2="172" stroke="#9B5A2E" stroke-width="4"/><line x1="122" y1="172" x2="136" y2="172" stroke="#2F6BD8" stroke-width="4"/><line x1="178" y1="172" x2="192" y2="172" stroke="#3DAE7C" stroke-width="4"/>
         <rect x="250" y="178" width="62" height="28" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><circle cx="270" cy="192" r="4" fill="var(--ink)"/><circle cx="292" cy="192" r="4" fill="var(--ink)"/>
         ${tester ? `<path d="M${tester === 'g' ? 270 : 292} 190 L${tester === 'g' ? 236 : 316} 150" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><circle cx="${tester === 'g' ? 236 : 316}" cy="150" r="6" fill="${tester === 'g' ? '#F2B33D' : 'var(--surface)'}" stroke="var(--ink)" stroke-width="1.5"/>` : ''}`;
