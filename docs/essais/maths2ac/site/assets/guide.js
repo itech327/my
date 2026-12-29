@@ -1033,12 +1033,12 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
     ], (g, n) => `<p class="big">${g} / ${n}</p>${bi('Tu es prêt. Le défi t’attend.', 'أنت جاهز. التحدي في انتظارك.')}`),
     R: fiche('R', {
       cards: [
-        ['L’effectif', 'الحصيص', 'L’effectif d’une valeur est le nombre de fois où elle apparaît. L’effectif total est la somme des effectifs.', 'حصيص قيمة هو عدد مرات ظهورها. الحصيص الإجمالي هو مجموع الحصيصات.', '4 + 9 + 5 + 2 = 20', freres],
+        ['L’effectif', 'الحصيص', 'On a demandé à [[20]] élèves combien ils ont de frères. L’effectif d’une valeur est le nombre de fois où elle apparaît. L’effectif total est la somme des effectifs.', 'سألنا [[20]] تلميذاً عن عدد إخوتهم. حصيص قيمة هو عدد مرات ظهورها. الحصيص الإجمالي هو مجموع الحصيصات.', '4 + 9 + 5 + 2 = 20', freres],
         ['L’effectif cumulé', 'الحصيص المتراكم', 'On ajoute l’effectif d’une valeur à tous ceux des valeurs plus petites.', 'نضيف حصيص القيمة إلى حصيصات القيم الأصغر منها.', '4 + 9 = 13 ; 13 + 5 = 18 ; 18 + 2 = 20', cumul],
         ['La fréquence', 'التردد', 'C’est l’effectif divisé par l’effectif total. On l’écrit en décimal ou en pourcentage.', 'هو الحصيص مقسوماً على الحصيص الإجمالي. نكتبه عدداً عشرياً أو نسبة مئوية.', '9 ÷ 20 = 0,45 = 45 %'],
         ['La fréquence cumulée', 'التردد المتراكم', 'C’est l’effectif cumulé divisé par l’effectif total. La dernière vaut [[100 %]].', 'هو الحصيص المتراكم مقسوماً على الحصيص الإجمالي. الأخير يساوي [[100 %]].', '13 ÷ 20 = 65 %'],
         ['Les diagrammes', 'المبيانات', 'Diagramme en bâtons : la hauteur suit l’effectif. Diagramme circulaire : l’angle vaut la fréquence fois [[360°]].', 'المخطط بالقضبان: الارتفاع يتبع الحصيص. المخطط القطاعي: الزاوية تساوي التردد في [[360°]].', '0,45 × 360° = 162°', batons],
-        ['La moyenne', 'المعدل الحسابي', 'On multiplie chaque valeur par son effectif, on additionne, puis on divise par l’effectif total.', 'نضرب كل قيمة في حصيصها ثم نجمع ونقسم على الحصيص الإجمالي.', '0 × 4 + 1 × 9 + 2 × 5 + 3 × 2 = 25 ; 25 ÷ 20 = 1,25'],
+        ['La moyenne', 'المعدل الحسابي', 'On multiplie chaque valeur par son effectif, on additionne, puis on divise par l’effectif total. Donc le total vaut la moyenne fois l’effectif total.', 'نضرب كل قيمة في حصيصها ثم نجمع ونقسم على الحصيص الإجمالي. إذن المجموع هو المعدل في الحصيص الإجمالي.', '0 × 4 + 1 × 9 + 2 × 5 + 3 × 2 = 25 ; 25 ÷ 20 = 1,25 ; 1,25 × 20 = 25'],
       ],
       example: {
         q: ['Pointures : [[38]] ([[6]] élèves), [[39]] ([[10]] élèves), [[40]] ([[4]] élèves). Quelle est la moyenne ?', 'مقاسات الأحذية: [[38]] ([[6]] تلاميذ) و [[39]] ([[10]] تلاميذ) و [[40]] ([[4]] تلاميذ). ما المعدل؟'],
@@ -1065,7 +1065,7 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
   };
   /* ---- pyramides et cônes ---- */
   const pyram = `<svg class="anim" viewBox="0 0 360 170" role="img" aria-label="Pyramide à base carrée, sommet S et hauteur SH" direction="ltr"><path d="M70 140L230 140L290 100L180 16Z" stroke="var(--ink)" stroke-width="2.5" fill="none"/><path d="M230 140L180 16L70 140" stroke="var(--ink)" stroke-width="2.5" fill="none"/><path d="M70 140L130 100L290 100M130 100L180 16" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-dasharray="6 5"/><path d="M180 16V120" stroke="var(--u)" stroke-width="3" stroke-dasharray="7 4"/><text x="180" y="12" class="c">S</text><text x="192" y="128" class="c">H</text></svg>`;
-  const cone1 = `<svg class="anim" viewBox="0 0 360 170" role="img" aria-label="Cône obtenu en faisant tourner un triangle rectangle" direction="ltr"><path d="M100 130L180 16L260 130" stroke="var(--ink)" stroke-width="2.5" fill="none"/><ellipse cx="180" cy="130" rx="80" ry="22" stroke="var(--ink)" stroke-width="2.5" fill="none"/><path d="M180 16V130H260Z" fill="var(--x2)" opacity=".35"/><path d="M180 16V130H260" stroke="var(--u)" stroke-width="3" fill="none"/><text x="168" y="80" class="c">h</text><text x="218" y="124" class="c">r</text><text x="236" y="70" class="c">a</text></svg>`;
+  const cone1 = `<svg class="anim" viewBox="0 0 360 170" role="img" aria-label="Cône obtenu en faisant tourner un triangle rectangle" direction="ltr"><path d="M100 130L180 16L260 130" stroke="var(--ink)" stroke-width="2.5" fill="none"/><ellipse cx="180" cy="130" rx="80" ry="22" stroke="var(--ink)" stroke-width="2.5" fill="none"/><path d="M180 16V130H260Z" fill="var(--x2)" opacity=".35"/><path d="M180 16V130H260" stroke="var(--u)" stroke-width="3" fill="none"/><text x="168" y="80" class="c">h</text><text x="218" y="124" class="c">r</text><text x="236" y="70" class="c">g</text></svg>`;
   const patron = `<svg class="anim" viewBox="0 0 360 200" role="img" aria-label="Patron d’une pyramide à base carrée : un carré et quatre triangles" direction="ltr"><g stroke="var(--ink)" stroke-width="2.5" fill="none"><path d="M140 60h80v80h-80Z"/><path d="M140 60L180 8L220 60M220 60L272 100L220 140M220 140L180 192L140 140M140 140L88 100L140 60"/></g></svg>`;
   const cone = {
     scene: '', voix: 'voix/qam.mp3?v=1',
@@ -1087,10 +1087,10 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       cards: [
         ['La pyramide', 'الهرم', 'Une base qui est un polygone, des faces latérales triangulaires et un sommet. La hauteur est la distance du sommet au plan de la base.', 'قاعدة مضلعة وأوجه جانبية مثلثة ورأس. الارتفاع هو المسافة بين الرأس ومستوى القاعدة.', '', pyram],
         ['Le volume de la pyramide', 'حجم الهرم', 'On multiplie l’aire de la base B par la hauteur h, puis on prend le tiers.', 'نضرب مساحة القاعدة B في الارتفاع h ثم نأخذ الثلث.', 'V = {1/3} × B × h ; {1/3} × 36 × 10 = 120 cm³'],
-        ['Le cône de révolution', 'المخروط الدوراني', 'On fait tourner un triangle rectangle autour d’un côté de l’angle droit. La base est un disque de rayon r. Le segment a relie le sommet au cercle.', 'ندير مثلثاً قائم الزاوية حول أحد ضلعي الزاوية القائمة. القاعدة قرص شعاعه r. القطعة a تصل الرأس بالدائرة.', '', cone1],
+        ['Le cône de révolution', 'المخروط الدوراني', 'On fait tourner un triangle rectangle autour d’un côté de l’angle droit. La base est un disque de rayon r. La génératrice g relie le sommet à un point du cercle.', 'ندير مثلثاً قائم الزاوية حول أحد ضلعي الزاوية القائمة. القاعدة قرص شعاعه r. المولد g يصل الرأس بنقطة من الدائرة.', '', cone1],
         ['Le volume du cône', 'حجم المخروط', 'La même règle que la pyramide, avec l’aire du disque.', 'نفس قاعدة الهرم مع مساحة القرص.', 'V = {1/3} × π × r × r × h ; {1/3} × π × 25 × 6 = 50 × π cm³'],
-        ['Le patron et l’aire latérale', 'النشر والمساحة الجانبية', 'En dépliant une pyramide, on voit ses triangles. L’aire latérale est la somme de leurs aires, sans la base.', 'بنشر الهرم نرى مثلثاته. المساحة الجانبية هي مجموع مساحاتها دون القاعدة.', '4 × (8 × 5 ÷ 2) = 80 cm²', patron],
-        ['L’aire latérale du cône', 'المساحة الجانبية للمخروط', 'Elle vaut π fois le rayon fois le segment a.', 'تساوي π في الشعاع في القطعة a.', 'π × r × a ; π × 6 × 10 = 60 × π cm²'],
+        ['Le patron et l’aire latérale', 'النشر والمساحة الجانبية', 'En dépliant une pyramide, on voit ses triangles. L’aire latérale est la somme de leurs aires, sans la base. Ici : côté de la base [[8 cm]], hauteur de chaque face [[5 cm]].', 'بنشر الهرم نرى مثلثاته. المساحة الجانبية هي مجموع مساحاتها دون القاعدة. هنا: ضلع القاعدة [[8 cm]] وارتفاع كل وجه [[5 cm]].', '4 × (8 × 5 ÷ 2) = 80 cm²', patron],
+        ['L’aire latérale du cône', 'المساحة الجانبية للمخروط', 'Elle vaut π fois le rayon fois la génératrice g.', 'تساوي π في الشعاع في المولد g.', 'π × r × g ; π × 6 × 10 = 60 × π cm²'],
       ],
       example: {
         q: ['Une pyramide a une base carrée de côté [[5 cm]] et une hauteur de [[12 cm]]. Quel est son volume ?', 'هرم قاعدته مربع ضلعه [[5 cm]] وارتفاعه [[12 cm]]. ما حجمه؟'],
@@ -1102,17 +1102,17 @@ window.GUIDE = ({ $, $$, toast, finish }, K) => {
       },
       close: ['Retour au défi : le cylindre vaut [[π × r × r × h]] et le cône en est le tiers. Il faut donc [[3]] cônes.', 'نعود إلى التحدي: حجم الأسطوانة [[π × r × r × h]] وحجم المخروط ثلثه. إذن يلزم [[3]] مخاريط.'],
     }),
-    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['Un cône : rayon [[9 cm]], hauteur [[12 cm]], segment a de [[15 cm]]. On calcule, une étape à la fois.', 'مخروط: شعاعه [[9 cm]] وارتفاعه [[12 cm]] والقطعة a طولها [[15 cm]]. نحسب خطوة بخطوة.'], [
+    G: quiz('G', 'On le fait ensemble', 'نحله معاً', ['Un cône : rayon [[9 cm]], hauteur [[12 cm]], génératrice g de [[15 cm]]. On calcule, une étape à la fois.', 'مخروط: شعاعه [[9 cm]] وارتفاعه [[12 cm]] والمولد g طوله [[15 cm]]. نحسب خطوة بخطوة.'], [
       ['Étape 1 : quelle est l’aire de la base, en cm² ?', 'الخطوة [[1]]: ما مساحة القاعدة؟', ['[[18 × π]]', '[[81 × π]]', '[[9 × π]]'], 1, '[[π × 9 × 9 = 81 × π]].', '[[π × 9 × 9 = 81 × π]].'],
       ['Étape 2 : quel est le volume, en cm³ ?', 'الخطوة [[2]]: ما الحجم؟', ['[[972 × π]]', '[[405 × π]]', '[[324 × π]]'], 2, '[[81 × 12 ÷ 3 = 324]].', '[[81 × 12 ÷ 3 = 324]].'],
-      ['Étape 3 : quel calcul donne l’aire latérale ?', 'الخطوة [[3]]: أي عملية تعطي المساحة الجانبية؟', ['[[π × 9 × 15]]', '[[π × 9 × 12]]', '[[π × 9 × 9]]'], 0, 'Pour l’aire latérale on prend le segment a, pas la hauteur.', 'نأخذ القطعة a وليس الارتفاع.'],
+      ['Étape 3 : quel calcul donne l’aire latérale ?', 'الخطوة [[3]]: أي عملية تعطي المساحة الجانبية؟', ['[[π × 9 × 15]]', '[[π × 9 × 12]]', '[[π × 9 × 9]]'], 0, 'Pour l’aire latérale on prend la génératrice g, pas la hauteur.', 'نأخذ المولد g وليس الارتفاع.'],
       ['Étape 4 : quelle est l’aire latérale, en cm² ?', 'الخطوة [[4]]: كم المساحة الجانبية؟', ['[[108 × π]]', '[[135 × π]]', '[[216 × π]]'], 1, '[[9 × 15 = 135]].', '[[9 × 15 = 135]].'],
-    ], () => bi('Base, volume avec h, aire latérale avec a. À toi.', 'القاعدة ثم الحجم بالارتفاع h ثم المساحة الجانبية بالقطعة a. دورك.'), cone1),
+    ], () => bi('Base, volume avec h, aire latérale avec g. À toi.', 'القاعدة ثم الحجم بالارتفاع h ثم المساحة الجانبية بالمولد g. دورك.'), cone1),
     B: quiz('B', 'Je vérifie que je sais', 'أتحقق من تعلمي', ['Quatre questions, sans aide. Elles disent ce que tu sais et ce qu’il faut revoir.', 'أربعة أسئلة دون مساعدة، لتعرف ما تتقنه وما تراجعه.'], [
       ['Dans une pyramide, la hauteur est…', 'في الهرم، الارتفاع هو…', [['la longueur d’une arête latérale', 'طول حرف جانبي'], ['la distance du sommet au plan de la base', 'المسافة بين الرأس ومستوى القاعدة'], ['le côté de la base', 'ضلع القاعدة']], 1, 'Elle est perpendiculaire au plan de la base.', 'هو عمودي على مستوى القاعدة.', 'R'],
       ['Une pyramide a une base rectangulaire de [[6 cm]] sur [[4 cm]] et une hauteur de [[9 cm]]. Son volume, en cm³ ?', 'هرم قاعدته مستطيل بعداه [[6 cm]] و [[4 cm]] وارتفاعه [[9 cm]]. ما حجمه؟', ['[[216]]', '[[108]]', '[[72]]'], 2, '[[6 × 4 × 9 = 216]] puis [[216 ÷ 3 = 72]].', '[[216 ÷ 3 = 72]].', 'R'],
       ['Un cône a un rayon de [[4 cm]] et une hauteur de [[15 cm]]. Son volume, en cm³ ?', 'مخروط شعاعه [[4 cm]] وارتفاعه [[15 cm]]. ما حجمه؟', ['[[80 × π]]', '[[240 × π]]', '[[20 × π]]'], 0, '[[4 × 4 × 15 ÷ 3 = 80]].', '[[4 × 4 × 15 ÷ 3 = 80]].', 'G'],
-      ['Un cône a un rayon de [[7 cm]] et son segment a mesure [[10 cm]]. Son aire latérale, en cm² ?', 'مخروط شعاعه [[7 cm]] والقطعة a طولها [[10 cm]]. ما مساحته الجانبية؟', ['[[49 × π]]', '[[70 × π]]', '[[140 × π]]'], 1, '[[π × 7 × 10 = 70 × π]].', '[[π × 7 × 10 = 70 × π]].', 'R'],
+      ['Un cône a un rayon de [[7 cm]] et sa génératrice g mesure [[10 cm]]. Son aire latérale, en cm² ?', 'مخروط شعاعه [[7 cm]] ومولده g طوله [[10 cm]]. ما مساحته الجانبية؟', ['[[49 × π]]', '[[70 × π]]', '[[140 × π]]'], 1, '[[π × 7 × 10 = 70 × π]].', '[[π × 7 × 10 = 70 × π]].', 'R'],
     ], bilan('cone', () => cone)),
   };
   return { home, data: { rat, add, mult, qop, mid, sym, drt, pw, cl, cer, py, cos, eq, tra, ord, prop, stat, cone } };

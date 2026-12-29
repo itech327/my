@@ -169,12 +169,12 @@ const GEOG = (Z => {
     r => { const B = int(r, 4, 20), h = 3 * int(r, 1, 4);
       return ex('La hauteur', 'Une pyramide a un volume de ' + B * h / 3 + ' cm³ et une base de ' + B + ' cm². Hauteur en cm ?', 'ما الارتفاع؟', `V = ${B * h / 3} ; B = ${B}`, h,
         [[h / 3, 'Il faut d’abord multiplier le volume par 3.', 'نضرب الحجم في 3 أولا.']], ['h = 3 × V ÷ B.', 'h = 3 × V ÷ B.']); },
-    r => { const c = int(r, 3, 9), f = 2 * int(r, 2, 6);
+    r => { const c = int(r, 3, 9), f = 2 * int(r, 3, 6);
       return ex('L’aire latérale d’une pyramide', 'Pyramide à base carrée de côté ' + c + ' cm. Chaque face latérale a une hauteur de ' + f + ' cm. Aire latérale en cm² ?', 'ما المساحة الجانبية؟', `côté ${c} ; face ${f}`, 2 * c * f,
         [[c * f / 2, 'C’est une seule face. Il y en a quatre.', 'هذا وجه واحد، وهناك أربعة.'], [4 * c * f, 'L’aire d’un triangle se divise par 2.', 'مساحة المثلث تقسم على 2.']], ['4 × (côté × hauteur de face ÷ 2).', 'أربعة مثلثات.']); },
     r => { const rr = int(r, 2, 5), s = rr + int(r, 2, 6);
-      return ex('L’aire latérale d’un cône', 'Un cône a un rayon de ' + rr + ' cm et un segment a de ' + s + ' cm. Son aire latérale est k × π. Que vaut k ?', 'ما قيمة k؟', `r = ${rr} ; a = ${s}`, rr * s,
-        [[rr * rr, 'C’est la base. Il faut r × a.', 'هذه القاعدة.'], [2 * rr * s, 'La formule est π × r × a.', 'القانون: π في r في a.']], ['π × r × a.', 'π في r في a.']); },
+      return ex('L’aire latérale d’un cône', 'Un cône a un rayon de ' + rr + ' cm et une génératrice g de ' + s + ' cm. Son aire latérale est k × π. Que vaut k ?', 'ما قيمة k؟', `r = ${rr} ; g = ${s}`, rr * s,
+        [[rr * rr, 'C’est la base. Il faut r × g.', 'هذه القاعدة.'], [2 * rr * s, 'La formule est π × r × g.', 'القانون: π في r في g.']], ['π × r × g.', 'π في r في g.']); },
   ];
 
   /* axes du labo : un point et une direction */
@@ -425,7 +425,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
   const stats = el => {
     const box = head(el, 'La classe en bâtons', 'القسم بالأعمدة');
     const N = [6, 8, 10, 12, 14];
-    const ms = [['Au moins 8 élèves et une moyenne de 12.', '8 تلاميذ على الأقل والمعدل 12.'], ['La note 8 a une fréquence de 50 %, mais la moyenne dépasse 10.', 'تردد النقطة 8 هو 50 % لكن المعدل أكبر من 10.'], ['Au moins 10 élèves, et exactement la moitié a 8 ou moins.', '10 تلاميذ على الأقل، ونصفهم بالضبط 8 أو أقل.']];
+    const ms = [['Au moins 8 élèves et une moyenne de 12.', '8 تلاميذ على الأقل والمعدل 12.'], ['La note 8 a une fréquence de 40 %, mais la moyenne dépasse 10.', 'تردد النقطة 8 هو 40 % لكن المعدل أكبر من 10.'], ['Au moins 10 élèves, et exactement la moitié a 8 ou moins.', '10 تلاميذ على الأقل، ونصفهم بالضبط 8 أو أقل.']];
     const got = new Set();
     box.innerHTML = `${bi('Choisis combien d’élèves ont chaque note. Sous chaque note : l’effectif cumulé.', 'اختر عدد التلاميذ في كل نقطة. تحت كل نقطة: الحصيص المتراكم.')}<div id="fig"></div>${N.map(n => slider('n' + n, 'note ' + n, 0, 6, 1)).join('')}<div class="eq" id="e" aria-live="polite"></div><ul class="missions">${ms.map((m, i) => `<li data-m="${i}">${tx(m[0])}<p class="ar">${tx(m[1])}</p></li>`).join('')}</ul>`;
     const tick = i => { if (got.has(i)) return; got.add(i); $(`[data-m="${i}"]`, box).classList.add('ok'); toast('Mission réussie'); if (got.size === 3) finish(1); };
@@ -436,7 +436,7 @@ if (typeof window !== 'undefined') window.GEO = ({ $, $$, toast, finish, pic, sp
       $('#e', box).innerHTML = `<p>effectif total <b>${tot}</b> · moyenne <b>${tot ? num(m) : '—'}</b></p><p>fréquence de 8 <b>${tot ? num(Math.round(1000 * e[1] / tot) / 10) + ' %' : '—'}</b></p>`;
       if (!touched) return;
       if (tot >= 8 && sum === 12 * tot) tick(0);
-      if (tot && 2 * e[1] === tot && sum > 10 * tot) tick(1);
+      if (tot && 5 * e[1] === 2 * tot && sum > 10 * tot) tick(1);
       if (tot >= 10 && 2 * cum[1] === tot) tick(2);
     };
     $$('input', box).forEach(i => { i.closest('label').classList.add('wide'); i.oninput = () => draw(true); }); draw(false);

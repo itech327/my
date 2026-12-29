@@ -74,7 +74,7 @@ with sync_playwright() as p:
             shot('ord-2a')
             assert g.locator('.missions li.ok').count() == 3
         elif L == 'stat':
-            for row in ((0, 0, 4, 0, 4), (1, 0, 4, 0, 4), (0, 4, 0, 3, 1), (0, 5, 5, 0, 0)):
+            for row in ((0, 0, 4, 0, 4), (1, 0, 4, 0, 4), (0, 4, 0, 0, 6), (0, 5, 5, 0, 0)):
                 for n, x in zip((6, 8, 10, 12, 14), row): setv(f'n{n}', x)
                 check(f'stat {row}')
             shot('stat-2a')
