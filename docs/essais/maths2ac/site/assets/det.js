@@ -85,7 +85,7 @@ const D = {
   ],
   stat: [
     ['Les notes sont 10 ; 10 ; 16. Calcule la moyenne.', 'احسب المعدل.', 'On additionne toutes les notes, puis on divise par leur nombre.', 'نجمع كل النقط ونقسم على عددها.'],
-    ['Les notes sont 5 ; 7 ; 7 ; 9. Quel est le mode ?', 'ما المنوال؟', 'Le mode est la valeur qui revient le plus souvent.', 'المنوال هو القيمة الأكثر تكراراً.'],
+    ['Les effectifs sont 6 ; 14. Quelle est la fréquence de la première valeur, en % ?', 'ما تردد القيمة الأولى بالمئة؟', 'Fréquence = effectif ÷ effectif total.', 'التردد هو الحصيص على الحصيص الإجمالي.'],
     ['Les effectifs sont 3 ; 5 ; 2. Écris les effectifs cumulés.', 'اكتب الحصيصات المتراكمة.', 'Cumulé = tout ce qu’on a compté jusqu’ici.', 'المتراكم هو مجموع ما سبق.'],
   ],
   cone: [
