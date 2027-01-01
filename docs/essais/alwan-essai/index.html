@@ -91,8 +91,8 @@ function lab(good){const done=new Set();let shown=false;
  say('lab',[$('#c')]);}
 
 const SPEC=[['#FF1F1F','rouge'],['#FF8C1A','orange'],['#FFE600','jaune'],['#00C853','vert'],['#1E90FF','bleu'],['#4B3BD6','indigo'],['#9C27E0','violet']];
-const prism=on=>`<rect width="360" height="210" fill="#02040A"/><path d="M8 104L${on?'128 96':'304 96'}" stroke="#fff" stroke-width="7" fill="none"/><rect x="304" y="14" width="10" height="182" fill="#E9ECF5"/>
- ${on?'<path d="M126 96L167 98" stroke="#fff" stroke-width="4" opacity=".7" fill="none"/>'+SPEC.map(([c,n],i)=>`<path d="M166 98L304 ${70+i*18}" stroke="${c}" stroke-width="5" fill="none"/>${T(338,75+i*18,n,c,13)}`).join('')+'<path d="M146 44L190 130H102Z" fill="#7FD4FF" fill-opacity=".28" stroke="#fff" stroke-width="3"/>'+T(146,156,'Prisme'):''}${T(60,84,'Lumière blanche','#fff',14)}`;
+const prism=on=>`<rect width="360" height="210" fill="#02040A"/><path d="M8 104L${on?'128 96':'284 96'}" stroke="#fff" stroke-width="7" fill="none"/><rect x="284" y="14" width="10" height="182" fill="#E9ECF5"/>
+ ${on?'<path d="M126 96L167 98" stroke="#fff" stroke-width="4" opacity=".7" fill="none"/>'+SPEC.map(([c,n],i)=>`<path d="M166 98L284 ${95+i*16}" stroke="${c}" stroke-width="5" fill="none"/>${T(327,100+i*16,n,'#fff',15)}`).join('')+'<path d="M146 44L190 130H102Z" fill="#7FD4FF" fill-opacity=".28" stroke="#fff" stroke-width="3"/>'+T(146,156,'Prisme'):''}${T(60,84,'Lumière blanche','#fff',14)}`;
 function prisme(){
  screen(`<h2>${t('Que cache la lumière blanche ?','ماذا يخفي الضوء الأبيض؟')}</h2>${svg('0 0 360 210','Lumière blanche et écran',prism(false),'stage','pr')}<div id="c"></div>`,2);
  btn($('#c'),t('Pose le prisme','ضع الموشور'),b=>{b.remove();$('#pr').innerHTML=prism(true);
@@ -103,7 +103,13 @@ function prisme(){
  say('prisme',[$('#c')]);}
 
 const P=[[R_,150,92,['Rouge','أحمر']],[G_,210,92,['Vert','أخضر']],[B_,180,142,['Bleu','أزرق']]];
-const wall=st=>`<rect width="360" height="220" fill="#000"/><g style="isolation:isolate">${P.filter(p=>st&p[0]).map(([m,x,y])=>`<circle cx="${x}" cy="${y}" r="62" fill="${HEX(m)}" style="mix-blend-mode:screen"/>`).join('')}</g>${st?'':T(180,116,'Éteint','#8E97B5',20)}`;
+/* التقاطعات ترسم صراحة: لا اعتماد على دمج المتصفح */
+const circ=(p,fill,clip='')=>`<circle cx="${p[1]}" cy="${p[2]}" r="62" fill="${fill}"${clip}/>`;
+const wall=st=>{const on=P.filter(p=>st&p[0]);let h=`<rect width="360" height="220" fill="#000"/><defs>${P.map(p=>`<clipPath id="cp${p[0]}">${circ(p,'#000')}</clipPath>`).join('')}</defs>`;
+ on.forEach(p=>h+=circ(p,HEX(p[0])));
+ on.forEach((p,i)=>on.slice(i+1).forEach(q=>h+=circ(q,HEX(mix(p[0],q[0])),` clip-path="url(#cp${p[0]})"`)));
+ if(on.length===3)h+=`<g clip-path="url(#cp${on[0][0]})">${circ(on[2],HEX(W_),` clip-path="url(#cp${on[1][0]})"`)}</g>`;
+ return h+(st?'':T(180,116,'Éteint','#8E97B5',20));};
 function proj(){let st=0;const got=new Set();let done=false;
  screen(`<h2>${t('Mélange les lumières.','اخلط الأضواء.')}</h2>${svg('0 0 360 220','Trois projecteurs sur un mur noir',wall(0),'stage','pw')}<p class="ask" id="n" aria-live="polite"></p><div class="two three" id="c"></div>`,3);
  const goal=()=>{$('#n').innerHTML=!got.has(6)?t('🎯 1. Fais du jaune.','اصنع الأصفر.'):!got.has(7)?t('🎯 2. Fais du blanc.','اصنع الأبيض.'):t('✔︎ Les deux sont faits.','أنجزت المهمتين.');};goal();
@@ -114,7 +120,7 @@ function proj(){let st=0;const got=new Set();let done=false;
  say('proj',[$('#c')]);}
 
 function quiz(list,title,dot,key,then){let k=0;const show=()=>{const q=list[k];
- screen(`<h2>${t(...title)}</h2><small>${k+1} / ${list.length}</small>${q.art}<div class="big obj">${t(...q.ask)}</div><p class="ask">👇 ${t('Touche ta réponse.','المس جوابك.')}</p><div id="c"></div>`,dot);
+ screen(`<h2>${t(...title)}</h2><small>${k+1} / ${list.length}</small>${q.art}<div class="big obj">${t(...q.ask)}</div><p class="ask">👇 ${t('Touche ta réponse.','المس جوابك.')}</p><div id="c"${q.opts.length===2?' class="two"':''}></div>`,dot);
  q.opts.forEach((o,i)=>btn($('#c'),t(...o),b=>{if(i===q.good){b.classList.add('right');lock('#c button');msg(true,t(...q.yes));next(()=>{++k<list.length?show():then();});}else{err[key]++;b.disabled=true;msg(false,t(...q.no));}}));if(!k)say(key,[$('#c')]);};show();}
 
 const THING={paper:'<path d="M50 104l18-70h60l-14 70Z"',apple:'<path d="M90 52c30-22 62 20 22 56-8 7-14 1-22 1s-14 6-22-1c-40-36-8-78 22-56Z"',shoe:'<path d="M48 60h36l14 20 40 8q8 20-8 20H48Z"'};
