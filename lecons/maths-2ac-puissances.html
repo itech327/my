@@ -1662,7 +1662,7 @@ function qBlock(arr, prefix) { return arr.map((q, i) => `<div class="q" id="${pr
 function hookText(h) {
   const full = `<p>${h.text}</p><p class="ar">${iso(esc(h.ar))}</p>`;
   if (!String(h.svg || '').includes('class="fstory"')) return full;
-  const cut = t => t.split(/(?<=[.!?؟])\s+/).filter(Boolean);
+  const cut = t => t.split(/(?<=[.!?؟]\s?»|[.!?؟])\s+(?!»)/).filter(Boolean);
   const ask = t => { const s = cut(t), q = s.filter(x => /[?؟]/.test(x)); return (q.length ? q : s.slice(-1)).join(' '); };
   const d = document.createElement('div'); d.innerHTML = h.text;
   return `<p class="ask">${esc(ask(d.textContent.trim()))}</p><p class="ar">${iso(esc(ask(String(h.ar))))}</p><details class="more"><summary>Tout le texte · <span lang="ar">النص الكامل</span></summary>${full}</details>`;
