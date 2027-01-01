@@ -12,6 +12,10 @@ h1{font-size:38px;line-height:1.4;margin:16px 0 4px}h2{font-size:27px;line-heigh
 .dots{display:flex;gap:6px;margin:4px 0 10px}.dots i{flex:1;height:8px;border-radius:9px;background:var(--line)}.dots i.on{background:var(--go)}
 button{font-size:22px;font-weight:700;min-height:60px;width:100%;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;margin:6px 0;cursor:pointer;line-height:1.6}
 button.go{background:var(--go);border-color:var(--go);color:var(--goink)}button.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);opacity:1}
+.wait{visibility:hidden}.ear{min-height:48px;font-size:18px;margin:4px 0}.ear.on{animation:beat .8s ease-in-out infinite alternate}@keyframes beat{to{transform:scale(1.03);border-color:var(--go)}}
+#play{min-height:96px;font-size:30px}.zap{animation:zap 1.1s steps(1) 2}@keyframes zap{0%,40%,70%{filter:none}20%,55%,85%{filter:brightness(.45)}}
+.banner{font-size:34px;font-weight:700;text-align:center;margin:10px 0}
+@media (prefers-reduced-motion:reduce){.zap,.ear.on{animation:none}}
 button:disabled{opacity:.5;cursor:default}button.right:disabled{opacity:1}button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--goink)}button:focus-visible{outline:3px solid #3B82F6;outline-offset:2px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stage{background:#14213D;border-radius:20px;overflow:hidden;direction:ltr}.stage svg{display:block;width:100%;height:auto}
@@ -31,9 +35,20 @@ const app=document.getElementById('app'),$=s=>app.querySelector(s);
 const tog=document.getElementById('artog');let noar=false;try{noar=localStorage.getItem('roya-noar')==='1';}catch(e){}
 const setAr=()=>{document.body.classList.toggle('noar',noar);tog.textContent='ع';tog.setAttribute('aria-pressed',String(!noar));tog.setAttribute('aria-label',noar?'Afficher l’arabe':'Masquer l’arabe');};
 tog.onclick=()=>{noar=!noar;try{localStorage.setItem('roya-noar',noar?'1':'0');}catch(e){}setAr();};setAr();
+/*AUD*/
+/* صوت: مشغل واحد، يُفتح بأول لمسة */
+const au=new Audio();let tok=0,timer=0,last='';
+const hush=()=>{tok++;clearTimeout(timer);au.onended=au.onerror=au.onloadedmetadata=au.ontimeupdate=null;au.pause();};
+function say(k,els=[],done){hush();const my=tok;last=k;els.forEach(e=>e&&e.classList.add('wait'));
+ const old=app.querySelector('.ear');if(old)old.remove();
+ const ear=document.createElement('button');ear.className='ear on';ear.type='button';ear.innerHTML='🔊 <b>Écoute…</b>';
+ (els[0]||$('#fb')).before(ear);
+ let over=false;const end=()=>{if(over||my!==tok)return;over=true;clearTimeout(timer);ear.className='ear';ear.innerHTML='↻ <b>Réécouter</b>';ear.onclick=()=>say(k);els.forEach(e=>e&&e.classList.remove('wait'));done&&done();};
+ au.onended=end;au.onerror=end;au.onloadedmetadata=()=>{clearTimeout(timer);timer=setTimeout(end,au.duration*1000+2500);};
+ timer=setTimeout(end,8000);au.src=AUD[k];au.play().catch(()=>{clearTimeout(timer);timer=setTimeout(end,1200);});}
 const err={chemin:0,ecrans:0,sources:0,rappel:0,phrase:0};let guess='';
 const t=(fr,ar)=>`${fr}<span class="ar" lang="ar">${ar}</span>`;
-function screen(html,dot){app.innerHTML=(dot!=null?`<div class="dots" aria-label="Étape ${dot+1} sur 6">${[0,1,2,3,4,5].map(i=>`<i class="${i<=dot?'on':''}"></i>`).join('')}</div>`:'')+html+'<div id="fb"></div>';scrollTo(0,0);}
+function screen(html,dot){hush();app.innerHTML=(dot!=null?`<div class="dots" aria-label="Étape ${dot+1} sur 6">${[0,1,2,3,4,5].map(i=>`<i class="${i<=dot?'on':''}"></i>`).join('')}</div>`:'')+html+'<div id="fb"></div>';scrollTo(0,0);}
 const msg=(ok,h)=>{$('#fb').innerHTML=`<div class="msg ${ok?'ok':'no'}" role="status">${h}</div>`;$('#fb').scrollIntoView({block:'nearest'});};
 function next(fn,label=t('Suivant →','التالي')){const b=document.createElement('button');b.className='go next';b.innerHTML=label;b.onclick=fn;$('#fb').append(b);b.scrollIntoView({block:'nearest'});}
 function btn(el,label,fn,cls){const b=document.createElement('button');b.innerHTML=label;if(cls)b.className=cls;b.onclick=()=>fn(b);el.append(b);return b;}
@@ -63,37 +78,40 @@ const ROOM=`<div class="stage"><svg viewBox="0 0 360 200" role="img" aria-label=
 <path d="M292 0v29" stroke="#FFF1B8" stroke-width="3"/><circle cx="292" cy="46" r="17" fill="#FFD94D" stroke="#fff" stroke-width="3"/><path d="M272 66l-12 14M312 66l12 14M292 70v18" stroke="#FFD94D" stroke-width="4"/>
 <circle cx="150" cy="104" r="26" fill="#E9B894"/><path d="M108 172q4-42 42-42t42 42Z" fill="#5C7CFA"/><circle cx="142" cy="102" r="3.5" fill="#14213D"/><circle cx="160" cy="102" r="3.5" fill="#14213D"/>
 <rect x="40" y="170" width="280" height="10" rx="4" fill="#A9825A"/><rect x="224" y="150" width="60" height="20" rx="3" fill="#E0453A" stroke="#fff" stroke-width="2"/><path d="M236 150v20" stroke="#fff" stroke-width="2"/></svg></div>`;
+function clac(){try{const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=90;g.gain.setValueAtTime(.25,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.18);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.2);o.onended=()=>c.close();}catch(e){}}
 function start(){Object.keys(err).forEach(k=>err[k]=0);
- screen(`<h1>${t('Comment voit-on ?','كيف نرى؟')}</h1><small>Leçon 9 · Sources et récepteurs de lumière · 2APIC</small>${ROOM}<p>${t('Le soir, tu révises. Soudain, coupure d’électricité ! Les volets sont fermés : aucune lumière n’entre. Ton livre rouge est sur la table.','في المساء تراجع دروسك. فجأة تنقطع الكهرباء. المصاريع الخشبية مغلقة فلا يدخل أي ضوء من الخارج. كتابك الأحمر على الطاولة.')}</p><p><b>${t('Ton défi : expliquer comment tes yeux voient.','تحديك: فسّر كيف ترى عيناك.')}</b></p>`);
- next(question,t('Je commence →','أبدأ'));scrollTo(0,0);}
+ screen(`<h1>${t('Comment voit-on ?','كيف نرى؟')}</h1><small>Leçon 9 · Sources et récepteurs de lumière · 2APIC</small>${ROOM}<div class="banner" id="z" aria-live="polite"></div><div id="c"></div>`);
+ btn($('#c'),t('▶ Écoute','استمع'),b=>{b.remove();let cut=false;
+  say('intro',[],()=>setTimeout(question,600));
+  au.ontimeupdate=()=>{if(!cut&&au.currentTime>au.duration*.3){cut=true;clac();$('.stage').classList.add('zap');$('#z').innerHTML=t('⚡ Coupure !','انقطع الضوء!');}};},'go').id='play';}
 function question(){
  screen(`<div class="card big">${t('Ton livre rouge est dans le noir total. Que vois-tu ?','كتابك الأحمر في ظلام تام. ماذا ترى؟')}</div><p>${t('Choisis. Puis tu vas tester.','اختر تقديرك ثم اختبره.')}</p><div id="c"></div>`,0);
- [['Je vois le livre rouge.','أرى الكتاب أحمر'],['Je le vois un peu après.','أراه باهتاً بعد قليل'],['Je ne vois rien.','لا أرى شيئاً']].forEach((x,i)=>btn($('#c'),t(...x),()=>{guess=x[0];lab(i===2);}));}
+ [['Je vois le livre rouge.','أرى الكتاب أحمر'],['Je le vois un peu après.','أراه باهتاً بعد قليل'],['Je ne vois rien.','لا أرى شيئاً']].forEach((x,i)=>btn($('#c'),t(...x),()=>{guess=x[0];lab(i===2);}));say('question',[$('#c')]);}
 
 function lab(good){let on=false,tried=0;
  screen(`<h2>${t('Fais l’expérience.','جرّب بيدك.')}</h2>${stage({on:false})}<div id="c"></div>`,1);
  const label=()=>on?t('Éteins la lampe','أطفئ المصباح'):t('Allume la lampe','أشعل المصباح');
  const b=btn($('#c'),label(),()=>{on=!on;tried++;draw({on,norays:true});b.innerHTML=label();
-  if(tried===2){msg(good,t(`Ton choix : « ${guess} » ${good?'Bravo.':'Regarde bien.'} Dans le noir total, aucune lumière n’entre dans l’œil. On ne voit rien.`,'في الظلام التام لا يدخل العين أي ضوء، فلا نرى شيئاً.'));next(arrows);}},'go');}
+  if(tried===2){msg(good,t(`Ton choix : « ${guess} » ${good?'Bravo.':'Regarde bien.'} Dans le noir total, aucune lumière n’entre dans l’œil. On ne voit rien.`,'في الظلام التام لا يدخل العين أي ضوء، فلا نرى شيئاً.'));next(arrows);say('noir',[$('#fb .next')]);}},'go');say('lab',[$('#c')]);}
 
 function arrows(){
  screen(`<h2>${t('Quel est le chemin de la lumière ?','ما هو طريق الضوء؟')}</h2>${stage({on:true,norays:true})}<p>${t('Choisis. Le chemin apparaît sur le dessin.','اختر، فيظهر الطريق في الرسم.')}</p><div id="c"></div>`,2);
  [[['De l’œil vers le livre','من العين إلى الكتاب'],'eye',['Beaucoup pensent que l’œil envoie de la lumière. C’est faux. Sinon, on verrait dans le noir.','يظن كثيرون أن العين ترسل ضوءاً. هذا خطأ، وإلا لرأينا في الظلام.']],
   [['De la lampe vers l’œil seulement','من المصباح إلى العين فقط'],'direct',['Comme cela, tu vois la lampe. Rien n’arrive du livre.','هكذا ترى المصباح. لا يصلك شيء من الكتاب.']],
   [['De la lampe au livre, puis à l’œil','من المصباح إلى الكتاب ثم إلى العين'],'good',null]].forEach(([label,path,why])=>btn($('#c'),t(...label),b=>{draw({on:true,path});
-  if(why){err.chemin++;b.disabled=true;msg(false,t(...why));}else{b.classList.add('right');lock('#c button');msg(true,t('Oui. Le livre diffuse la lumière vers ton œil.','نعم. ينشر الكتاب الضوء نحو عينك.')+`<div class="card"><b>diffuser</b> : renvoyer la lumière partout.<span class="ar">ينشر: يرد الضوء في كل الاتجاهات.</span></div>`);next(screens);}}));}
+  if(why){err.chemin++;b.disabled=true;msg(false,t(...why));}else{b.classList.add('right');lock('#c button');msg(true,t('Oui. Le livre diffuse la lumière vers ton œil.','نعم. ينشر الكتاب الضوء نحو عينك.')+`<div class="card"><b>diffuser</b> : renvoyer la lumière partout.<span class="ar">ينشر: يرد الضوء في كل الاتجاهات.</span></div>`);next(screens);say('diffuse',[$('#fb .next')]);}}));say('chemin',[$('#c')]);}
 
 function screens(){let s1=false,s2=false;const found=new Set();
  screen(`<h2>${t('Mission : cache le livre.','مهمة: أخفِ الكتاب.')}</h2><p>${t('La lampe reste allumée. Trouve deux façons.','المصباح مشتعل. جد طريقتين.')}</p>${stage({on:true})}<div class="two" id="c"></div><p id="n" aria-live="polite">Trouvé : 0 / 2</p>`,3);
  const upd=()=>{draw({on:true,s1,s2});if(s1!==s2)found.add(s1?1:2);$('#n').textContent=`Trouvé : ${found.size} / 2`;
   if(found.size===2&&!$('#q')){const q=document.createElement('div');q.id='q';q.innerHTML=`<p><b>${t('Qu’est-ce qui est pareil ?','ما المشترك بين الطريقتين؟')}</b></p>`;$('#fb').append(q);
-   [[['La lumière n’arrive pas à l’œil.','الضوء لا يصل إلى العين'],1],[['Le livre devient noir.','الكتاب صار أسود'],0],[['L’œil est fermé.','العين مغلقة'],0]].forEach(([l,ok])=>btn(q,t(...l),b=>{if(ok){q.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('right');lock('#c button');next(sources);}else{err.ecrans++;b.disabled=true;}}));q.scrollIntoView({block:'nearest'});}};
+   [[['La lumière n’arrive pas à l’œil.','الضوء لا يصل إلى العين'],1],[['Le livre devient noir.','الكتاب صار أسود'],0],[['L’œil est fermé.','العين مغلقة'],0]].forEach(([l,ok])=>btn(q,t(...l),b=>{if(ok){q.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('right');lock('#c button');next(sources);}else{err.ecrans++;b.disabled=true;}}));say('pareil',[q]);q.scrollIntoView({block:'nearest'});}};
  btn($('#c'),t('Écran avant le livre','حاجز قبل الكتاب'),b=>{s1=!s1;b.setAttribute('aria-pressed',s1);upd();});
- btn($('#c'),t('Écran avant l’œil','حاجز قبل العين'),b=>{s2=!s2;b.setAttribute('aria-pressed',s2);upd();});}
+ btn($('#c'),t('Écran avant l’œil','حاجز قبل العين'),b=>{s2=!s2;b.setAttribute('aria-pressed',s2);upd();});say('ecran',[$('#c')]);}
 
 function quiz(list,title,dot,key,then){let k=0;const show=()=>{const q=list[k];
  screen(`<h2>${t(...title)}</h2>${key==='sources'?`<p>${t('Une source : d’où vient la lumière.','المنبع: من أين يأتي الضوء.')}</p>`:''}<small>${k+1} / ${list.length}</small><div class="card big">${t(...q[0])}</div><div id="c"></div>`,dot);
- q[1].forEach((o,i)=>btn($('#c'),t(...o),b=>{if(i===q[2]){b.classList.add('right');lock('#c button');msg(true,t(...q[3]));next(()=>{++k<list.length?show():then();});}else{err[key]++;b.disabled=true;msg(false,t(...q[4]));}}));};show();}
+ q[1].forEach((o,i)=>btn($('#c'),t(...o),b=>{if(i===q[2]){b.classList.add('right');lock('#c button');msg(true,t(...q[3]));next(()=>{++k<list.length?show():then();});}else{err[key]++;b.disabled=true;msg(false,t(...q[4]));}}));if(!k)say(key,[$('#c')]);};show();}
 const S=[['Source primaire : elle produit sa lumière.','منبع أولي: ينتج ضوءه'],['Source secondaire : elle diffuse la lumière.','منبع ثانوي: ينشر الضوء']];
 function sources(){quiz([[['La Lune','القمر'],S,1,['La Lune diffuse la lumière du Soleil.','القمر ينشر ضوء الشمس.'],['Sans le Soleil, est-ce qu’elle brille ?','هل يضيء بدون الشمس؟']],[['Une bougie allumée','شمعة مشتعلة'],S,0,['La flamme produit sa lumière.','اللهب ينتج ضوءه.'],['Dans le noir, est-ce qu’elle brille ?','هل تضيء في الظلام؟']],[['Une feuille blanche','ورقة بيضاء'],S,1,['Elle diffuse la lumière reçue.','تنشر الضوء الذي يصلها.'],['Dans le noir total, la vois-tu ?','هل تراها في الظلام التام؟']]],['Produire ou diffuser ?','ينتج الضوء أم ينشره؟'],4,'sources',rappel);}
 function rappel(){quiz([[['Quel gaz entretient la combustion ?','ما الغاز الضروري للاحتراق؟'],[['Le diazote','ثنائي الأزوت'],['Le dioxygène','ثنائي الأوكسجين'],['Le dioxyde de carbone','ثنائي أوكسيد الكربون']],1,['Oui, le dioxygène.','نعم، ثنائي الأوكسجين.'],['Que bloque-t-on pour éteindre un feu ?','ماذا نمنع لنطفئ النار؟']],[['La masse des réactifs consommés est…','كتلة المتفاعلات المستهلكة...'],[['plus grande que celle des produits','أكبر من كتلة النواتج'],['égale à celle des produits','تساوي كتلة النواتج'],['plus petite que celle des produits','أصغر من كتلة النواتج']],1,['Oui. La masse se conserve.','نعم، الكتلة تنحفظ.'],['Les atomes ne disparaissent pas.','الذرات لا تضيع.']]],['Tu te rappelles ?','تذكّر من الدورة الأولى'],4,'rappel',sentence);}
@@ -101,12 +119,12 @@ function rappel(){quiz([[['Quel gaz entretient la combustion ?','ما الغاز
 function sentence(){const W=[['La lumière de la lampe','ضوء المصباح'],['arrive sur le livre.','يصل إلى الكتاب.'],['Le livre la diffuse.','الكتاب ينشره.'],['Elle entre dans l’œil.','يدخل إلى العين.']];let k=0;
  screen(`<h2>${t('Dernière mission : explique.','المهمة الأخيرة: فسّر.')}</h2><p>${t('Comment voit-on le livre ? Mets les phrases dans l’ordre.','كيف نرى الكتاب؟ رتّب الجمل.')}</p><div class="card" id="s">…</div><div id="c"></div>`,5);
  const hint=[['D’où part la lumière ?','من أين ينطلق الضوء؟'],['Où arrive-t-elle d’abord ?','أين يصل أولاً؟'],['Que fait le livre ?','ماذا يفعل الكتاب؟'],['Où va-t-elle à la fin ?','أين ينتهي؟']];
- [2,0,3,1].forEach(i=>btn($('#c'),t(...W[i]),b=>{if(i===k){k++;b.disabled=true;$('#s').textContent=W.slice(0,k).map(w=>w[0]).join(' ');$('#fb').innerHTML='';if(k===4)next(end,t('Le résumé →','الخلاصة'));}else{err.phrase++;msg(false,t(...hint[k]));}}));}
+ [2,0,3,1].forEach(i=>btn($('#c'),t(...W[i]),b=>{if(i===k){k++;b.disabled=true;$('#s').textContent=W.slice(0,k).map(w=>w[0]).join(' ');$('#fb').innerHTML='';if(k===4)next(end,t('Le résumé →','الخلاصة'));}else{err.phrase++;msg(false,t(...hint[k]));}}));say('phrase',[$('#c')]);}
 
 function end(){screen(`<h2>${t('Ce que tu as compris','ما فهمته')}</h2><div class="card">${t('On voit un objet quand sa lumière entre dans l’œil.','نرى الجسم عندما يدخل ضوؤه إلى العين.')}</div>
  <div class="card">${t('Source primaire : elle produit sa lumière.','المنبع الأولي ينتج ضوءه.')}${t('Source secondaire : elle diffuse la lumière reçue.','المنبع الثانوي ينشر الضوء المتلقى.')}</div>
  <div class="card"><b>${t('Retour à ta chambre','نعود إلى غرفتك')}</b><p>${t('Tu allumes la lampe du téléphone vers la table. Maintenant tu vois le livre : la lumière arrive sur lui, il la diffuse, elle entre dans tes yeux.','تشعل مصباح الهاتف نحو الطاولة، فترى الكتاب: يصله الضوء، فينشره، فيدخل إلى عينيك.')}</p></div>
  <p><b>${t('Dis à ton voisin : pourquoi on ne voit pas dans le noir ?','اشرح لمن بجانبك: لماذا لا نرى في الظلام؟')}</b></p>
- <div class="card"><small>Pour le professeur. Premier choix : « ${guess} »</small><small>Erreurs : chemin ${err.chemin} · écrans ${err.ecrans} · sources ${err.sources} · rappel ${err.rappel} · phrase ${err.phrase}</small></div><button id="a">${t('Recommencer','أعد الدرس')}</button>`,5);$('#a').onclick=start;}
+ <div class="card"><small>Pour le professeur. Premier choix : « ${guess} »</small><small>Erreurs : chemin ${err.chemin} · écrans ${err.ecrans} · sources ${err.sources} · rappel ${err.rappel} · phrase ${err.phrase}</small></div><button id="a">${t('Recommencer','أعد الدرس')}</button>`,5);$('#a').onclick=start;say('fin');}
 start();
 </script></body></html>
