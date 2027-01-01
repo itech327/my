@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كيف نرى؟</title>
+<style>/*FONTS*/
+:root{--bg:#F3F6FB;--card:#fff;--ink:#14213D;--soft:#56607A;--line:#D5DCEA;--go:#14213D;--goink:#fff;--ok:#146C43;--okbg:#E3F4EA;--no:#8A4B00;--nobg:#FFF1DC}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1424;--card:#182038;--ink:#EEF1F8;--soft:#B4BDD4;--line:#303A58;--go:#FFD27A;--goink:#14213D;--ok:#8BE0B0;--okbg:#133527;--no:#FFD08A;--nobg:#3A2A10}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 22px/1.9 "Noto Naskh Arabic",serif}
+main{max-width:460px;margin:0 auto;padding:12px 16px 40px}
+h1,h2,button,svg text{font-family:"Changa","Noto Naskh Arabic",sans-serif}
+h1{font-size:38px;line-height:1.4;margin:16px 0 4px}h2{font-size:27px;line-height:1.5;margin:8px 0 10px}p{margin:10px 0}
+.card .fr{margin:2px 0 8px}.fr{font:600 18px/1.5 "Changa",sans-serif;color:var(--soft);direction:ltr;unicode-bidi:isolate;display:block}
+.dots{display:flex;gap:6px;margin:4px 0 10px}.dots i{flex:1;height:8px;border-radius:9px;background:var(--line)}.dots i.on{background:var(--go)}
+button{font-size:22px;font-weight:700;min-height:60px;width:100%;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;margin:6px 0;cursor:pointer;line-height:1.6}
+button.go{background:var(--go);border-color:var(--go);color:var(--goink)}button.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);opacity:1}
+button:disabled{opacity:.5;cursor:default}button.right:disabled{opacity:1}button:focus-visible{outline:3px solid #3B82F6;outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stage{background:#14213D;border-radius:20px;overflow:hidden;direction:ltr}.stage svg{display:block;width:100%;height:auto}
+.msg{border-radius:14px;padding:10px 14px;margin:10px 0}.msg.ok{background:var(--okbg);color:var(--ok)}.msg.no{background:var(--nobg);color:var(--no)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0}
+.big{font-size:28px;font-weight:700;text-align:center;line-height:1.7}
+.ray{stroke-dasharray:10 9;animation:run .7s linear infinite}@keyframes run{to{stroke-dashoffset:-19}}
+@media (prefers-reduced-motion:reduce){.ray{animation:none}}
+small{font-size:18px;color:var(--soft);display:block;line-height:1.7}
+</style></head><body><main id="app"></main>
+<script>
+const app=document.getElementById('app'),$=s=>app.querySelector(s);
+const err={flèches:0,écrans:0,sources:0,rappel:0,phrase:0};let guess='';
+function screen(html,dot){app.innerHTML=(dot!=null?`<div class="dots" aria-label="المرحلة ${dot+1} من 6">${[0,1,2,3,4,5].map(i=>`<i class="${i<=dot?'on':''}"></i>`).join('')}</div>`:'')+html+'<div id="fb"></div>';scrollTo(0,0);}
+const msg=(ok,t)=>{$('#fb').innerHTML=`<div class="msg ${ok?'ok':'no'}" role="status">${t}</div>`;$('#fb').scrollIntoView({block:'nearest'});};
+function next(label,fn){const b=document.createElement('button');b.className='go';b.textContent=label;b.onclick=fn;$('#fb').append(b);b.scrollIntoView({block:'nearest'});}
+function btn(el,label,fn,cls){const b=document.createElement('button');b.textContent=label;if(cls)b.className=cls;b.onclick=()=>fn(b);el.append(b);return b;}
+
+/* الرسم: مصباح، كتاب، عين */
+const T=(x,y,s,c='#fff',z=18)=>`<text x="${x}" y="${y}" text-anchor="middle" direction="rtl" font-size="${z}" font-weight="700" fill="${c}">${s}</text>`;
+const ray=(a,b,c)=>{const dx=b[0]-a[0],dy=b[1]-a[1],g=Math.atan2(dy,dx)*180/Math.PI,m=[a[0]+dx*.6,a[1]+dy*.6];return `<path class="ray" d="M${a}L${b}" stroke="${c}" stroke-width="5" fill="none"/><path transform="translate(${m}) rotate(${g})" d="M-9-11L11 0L-9 11Z" fill="${c}"/>`;};
+const L=[66,66],B=[180,190],E=[304,96];
+function scene({on=true,s1=false,s2=false,path=null,dark=!on}={}){
+ const lit=on&&!s1,seen=lit&&!s2;let rays='';
+ if(path==='eye')rays=ray([290,102],[202,176],'#7FD4FF');
+ else if(path==='direct')rays=ray([86,70],[284,94],'#FFD27A');
+ else if(path==='good')rays=ray([80,82],[164,172],'#FFD27A')+ray([198,174],[290,104],'#FF8A80');
+ else{if(on)rays+=ray([80,82],s1?[112,116]:[164,172],'#FFD27A');if(lit)rays+=ray([198,174],s2?[236,145]:[290,104],'#FF8A80');}
+ return `<rect width="360" height="250" fill="${dark?'#02040A':'#1E2D52'}"/>
+ <circle cx="${L[0]}" cy="${L[1]}" r="22" fill="${on?'#FFD94D':'#3A4160'}" stroke="#fff" stroke-width="3"/>
+ <g transform="translate(${B})" opacity="${lit?1:dark?.07:.35}"><rect x="-30" y="-16" width="60" height="36" rx="5" fill="#E0453A" stroke="#fff" stroke-width="3"/><path d="M-14-16v36" stroke="#fff" stroke-width="3"/></g>
+ <g transform="translate(${E})" opacity="${dark?.5:1}"><path d="M-28 0Q0-24 28 0Q0 24-28 0Z" fill="#fff"/><circle r="10" fill="#14213D"/></g>
+ ${rays}${s1?'<rect x="108" y="84" width="12" height="62" rx="4" fill="#9AA3BD" stroke="#fff" stroke-width="2" transform="rotate(-48 114 115)"/>':''}${s2?'<rect x="236" y="108" width="12" height="66" rx="4" fill="#9AA3BD" stroke="#fff" stroke-width="2" transform="rotate(52 242 141)"/>':''}
+ ${T(66,30,'المصباح')}${T(180,236,'الكتاب')}${T(304,56,'العين')}
+ ${on?'':T(180,120,seen?'':'غرفة مظلمة تماماً','#8E97B5',20)}`;}
+const stage=o=>`<div class="stage"><svg viewBox="0 0 360 250" role="img" aria-label="مصباح وكتاب وعين">${scene(o)}</svg></div>`;
+const draw=o=>{$('.stage svg').innerHTML=scene(o);};
+
+function start(){Object.keys(err).forEach(k=>err[k]=0);
+ screen(`<h1>كيف نرى؟</h1><span class="fr">Comment voit-on un objet ? · 2AC</span><div class="card big">كتاب أحمر في غرفة مظلمة تماماً. ماذا ترى؟</div><p>اختر تقديرك. ستختبره بنفسك.</p><div id="c"></div>`,0);
+ ['أرى الكتاب أحمر','أراه باهتاً بعد قليل','لا أرى شيئاً'].forEach(x=>btn($('#c'),x,()=>{guess=x;lab();}));}
+
+function lab(){let on=false,tried=0;
+ screen(`<h2>جرّب بيدك</h2>${stage({on:false})}<div id="c"></div>`,1);
+ const b=btn($('#c'),'أشعل المصباح',()=>{on=!on;tried++;draw({on});b.textContent=on?'أطفئ المصباح':'أشعل المصباح';
+  if(tried===2){msg(guess==='لا أرى شيئاً',`تقديرك: «${guess}».<br>${guess==='لا أرى شيئاً'?'صحيح.':'انظر: بلا ضوء لا نرى شيئاً.'} قد تتأقلم العين مع ضوء <b>ضعيف</b>. لكن في الظلام <b>التام</b> لا يدخلها أي ضوء.`);next('التالي ←',arrows);}},'go');}
+
+function arrows(){
+ screen(`<h2>من أين إلى أين يسير الضوء؟</h2>${stage({on:true,path:'none',s1:false})}<p>اختر الطريق الصحيح. سيظهر في الرسم.</p><div id="c"></div>`,2);
+ draw({on:true,path:'x'});$('.stage svg').querySelectorAll('.ray').forEach(r=>{r.nextElementSibling.remove();r.remove();});
+ const opts=[['من العين إلى الكتاب','eye','يقول كثيرون: «العين ترسل نظرة نحو الشيء». هذا غير صحيح. العين <b>لا ترسل</b> ضوءاً. لو فعلت لرأينا في الظلام.'],
+  ['من المصباح إلى العين فقط','direct','بهذا الطريق ترى المصباح. لكن لا يصلها شيء من الكتاب.'],
+  ['من المصباح إلى الكتاب ثم إلى العين','good','']];
+ opts.forEach(([label,p,why])=>btn($('#c'),label,b=>{draw({on:true,path:p});
+  if(why){err.flèches++;b.disabled=true;msg(false,why);}else{b.classList.add('right');app.querySelectorAll('#c button').forEach(x=>x.disabled=true);msg(true,'صحيح. الكتاب <b>ينشر</b> جزءاً من الضوء، فيدخل العين.');next('التالي ←',screens);}}));}
+
+function screens(){let s1=false,s2=false;const found=new Set();
+ screen(`<h2>مهمة: أخفِ الكتاب</h2><p>المصباح يبقى مشتعلاً. امنع العين من رؤية الكتاب <b>بطريقتين</b>.</p>${stage({on:true})}<div class="two" id="c"></div><p id="n" aria-live="polite">وجدت: 0 من 2</p>`,3);
+ const upd=()=>{draw({on:true,s1,s2});if(s1!==s2){found.add(s1?1:2);}$('#n').textContent=`وجدت: ${found.size} من 2`;
+  if(found.size===2&&!$('#q')){const q=document.createElement('div');q.id='q';q.innerHTML='<p><b>ما المشترك بين الطريقتين؟</b></p>';$('#fb').append(q);
+   [['قطعنا طريق الضوء قبل وصوله إلى العين',1],['جعلنا الكتاب أسود',0],['أغلقنا العين',0]].forEach(([l,ok])=>btn(q,l,b=>{if(ok){q.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('right');app.querySelectorAll('#c button').forEach(x=>x.disabled=true);next('التالي ←',sources);}else{err.écrans++;b.disabled=true;}}));q.scrollIntoView({block:'nearest'});}};
+ btn($('#c'),'حاجز قبل الكتاب',b=>{s1=!s1;b.setAttribute('aria-pressed',s1);upd();});
+ btn($('#c'),'حاجز قبل العين',b=>{s2=!s2;b.setAttribute('aria-pressed',s2);upd();});}
+
+function quiz(list,title,dot,key,then){let k=0;const show=()=>{const q=list[k];
+ screen(`<h2>${title}</h2><small>${k+1} من ${list.length}</small><div class="card big">${q[0]}<span class="fr">${q[1]}</span></div><div id="c"></div>`,dot);
+ q[2].forEach((o,i)=>btn($('#c'),o,b=>{if(i===q[3]){b.classList.add('right');app.querySelectorAll('#c button').forEach(x=>x.disabled=true);msg(true,q[4]);next('التالي ←',()=>{++k<list.length?show():then();});}else{err[key]++;b.disabled=true;msg(false,q[5]);}}));};show();}
+const S=['منبع أولي: ينتج ضوءه','منبع ثانوي: ينشر ضوء غيره'];
+function sources(){quiz([['القمر ليلاً','la Lune',S,1,'القمر ينشر ضوء الشمس.','اسأل: هل يضيء لو انطفأت الشمس؟'],['شمعة مشتعلة','une bougie allumée',S,0,'اللهب ينتج ضوءه.','اسأل: هل تضيء في ظلام تام؟'],['ورقة بيضاء','une feuille blanche',S,1,'بيضاء، لكنها لا تضيء وحدها.','اسأل: هل تراها في ظلام تام؟']],'ينتج الضوء أم ينشره؟',4,'sources',rappel);}
+function rappel(){quiz([['ما الغاز الضروري للاحتراق؟','Quel gaz entretient la combustion ?',['ثنائي الأزوت','ثنائي الأوكسجين','ثنائي أوكسيد الكربون'],1,'صحيح: ثنائي الأوكسجين.','تذكّر: ماذا نمنع عن النار لنطفئها؟'],['في تفاعل كيميائي، كتلة المتفاعلات المستهلكة:','Loi de conservation de la masse',['أكبر من كتلة النواتج','تساوي كتلة النواتج','أصغر من كتلة النواتج'],1,'صحيح: الكتلة تنحفظ.','تذكّر: الذرات لا تضيع ولا تُخلق.']],'تذكّر: من الدورة الأولى',4,'rappel',sentence);}
+
+function sentence(){const W=['ضوء المصباح','يسقط على الكتاب،','فينشره الكتاب،','ويدخل إلى العين.'];let k=0;
+ screen(`<h2>مهمة أخيرة: ركّب الجملة</h2><p>كيف نرى الكتاب؟</p><div class="card big" id="s">…</div><div id="c"></div>`,5);
+ [2,0,3,1].forEach(i=>btn($('#c'),W[i],b=>{if(i===k){k++;b.disabled=true;$('#s').textContent=W.slice(0,k).join(' ');$('#fb').innerHTML='';if(k===4)next('الخلاصة ←',end);}else{err.phrase++;msg(false,'ليس بعد. من أين يبدأ الضوء طريقه؟');}}));}
+
+function end(){screen(`<h2>ما فهمته</h2><div class="card">نرى جسماً عندما <b>يدخل ضوء منه إلى العين</b>.<span class="fr">On voit un objet quand la lumière qui en vient entre dans l’œil.</span></div>
+ <div class="card">منبع أولي <span class="fr">source primaire</span> ينتج ضوءه.<br>منبع ثانوي <span class="fr">source secondaire</span> ينشر ضوء غيره.</div>
+ <p><b>اشرح لمن بجانبك: لماذا لا نرى في الظلام؟</b></p>
+ <div class="card"><small>للأستاذ: المحاولات الخاطئة</small><small>الطريق ${err.flèches} · الحاجزان ${err.écrans} · المنابع ${err.sources} · التذكّر ${err.rappel} · الجملة ${err.phrase}</small></div><button id="a">أعد الدرس</button>`,5);$('#a').onclick=start;}
+start();
+</script></body></html>
