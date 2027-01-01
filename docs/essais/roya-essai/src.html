@@ -12,7 +12,7 @@ h1{font-size:38px;line-height:1.4;margin:16px 0 4px}h2{font-size:27px;line-heigh
 .dots{display:flex;gap:6px;margin:4px 0 10px}.dots i{flex:1;height:8px;border-radius:9px;background:var(--line)}.dots i.on{background:var(--go)}
 button{font-size:22px;font-weight:700;min-height:60px;width:100%;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;margin:6px 0;cursor:pointer;line-height:1.6}
 button.go{background:var(--go);border-color:var(--go);color:var(--goink)}button.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);opacity:1}
-button:disabled{opacity:.5;cursor:default}button.right:disabled{opacity:1}button:focus-visible{outline:3px solid #3B82F6;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}button.right:disabled{opacity:1}button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--goink)}button:focus-visible{outline:3px solid #3B82F6;outline-offset:2px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stage{background:#14213D;border-radius:20px;overflow:hidden;direction:ltr}.stage svg{display:block;width:100%;height:auto}
 .msg{border-radius:14px;padding:10px 14px;margin:10px 0}.msg.ok{background:var(--okbg);color:var(--ok)}.msg.no{background:var(--nobg);color:var(--no)}
@@ -34,7 +34,7 @@ function btn(el,label,fn,cls){const b=document.createElement('button');b.textCon
 const T=(x,y,s,c='#fff',z=18)=>`<text x="${x}" y="${y}" text-anchor="middle" direction="rtl" font-size="${z}" font-weight="700" fill="${c}">${s}</text>`;
 const ray=(a,b,c)=>{const dx=b[0]-a[0],dy=b[1]-a[1],g=Math.atan2(dy,dx)*180/Math.PI,m=[a[0]+dx*.6,a[1]+dy*.6];return `<path class="ray" d="M${a}L${b}" stroke="${c}" stroke-width="5" fill="none"/><path transform="translate(${m}) rotate(${g})" d="M-9-11L11 0L-9 11Z" fill="${c}"/>`;};
 const L=[66,66],B=[180,190],E=[304,96];
-function scene({on=true,s1=false,s2=false,path=null,dark=!on}={}){
+function scene({on=true,s1=false,s2=false,path=null,dark=!on,norays=false}={}){
  const lit=on&&!s1,seen=lit&&!s2;let rays='';
  if(path==='eye')rays=ray([290,102],[202,176],'#7FD4FF');
  else if(path==='direct')rays=ray([86,70],[284,94],'#FFD27A');
@@ -42,9 +42,9 @@ function scene({on=true,s1=false,s2=false,path=null,dark=!on}={}){
  else{if(on)rays+=ray([80,82],s1?[112,116]:[164,172],'#FFD27A');if(lit)rays+=ray([198,174],s2?[236,145]:[290,104],'#FF8A80');}
  return `<rect width="360" height="250" fill="${dark?'#02040A':'#1E2D52'}"/>
  <circle cx="${L[0]}" cy="${L[1]}" r="22" fill="${on?'#FFD94D':'#3A4160'}" stroke="#fff" stroke-width="3"/>
- <g transform="translate(${B})" opacity="${lit?1:dark?.07:.35}"><rect x="-30" y="-16" width="60" height="36" rx="5" fill="#E0453A" stroke="#fff" stroke-width="3"/><path d="M-14-16v36" stroke="#fff" stroke-width="3"/></g>
+ <g transform="translate(${B})" opacity="${lit?1:dark?0:.35}"><rect x="-30" y="-16" width="60" height="36" rx="5" fill="#E0453A" stroke="#fff" stroke-width="3"/><path d="M-14-16v36" stroke="#fff" stroke-width="3"/></g>
  <g transform="translate(${E})" opacity="${dark?.5:1}"><path d="M-28 0Q0-24 28 0Q0 24-28 0Z" fill="#fff"/><circle r="10" fill="#14213D"/></g>
- ${rays}${s1?'<rect x="108" y="84" width="12" height="62" rx="4" fill="#9AA3BD" stroke="#fff" stroke-width="2" transform="rotate(-48 114 115)"/>':''}${s2?'<rect x="236" y="108" width="12" height="66" rx="4" fill="#9AA3BD" stroke="#fff" stroke-width="2" transform="rotate(52 242 141)"/>':''}
+ ${norays?'':rays}${s1?'<rect x="108" y="84" width="12" height="62" rx="4" fill="#9AA3BD" stroke="#fff" stroke-width="2" transform="rotate(-48 114 115)"/>':''}${s2?'<rect x="236" y="108" width="12" height="66" rx="4" fill="#9AA3BD" stroke="#fff" stroke-width="2" transform="rotate(52 242 141)"/>':''}
  ${T(66,30,'المصباح')}${T(180,236,'الكتاب')}${T(304,56,'العين')}
  ${on?'':T(180,120,seen?'':'غرفة مظلمة تماماً','#8E97B5',20)}`;}
 const stage=o=>`<div class="stage"><svg viewBox="0 0 360 250" role="img" aria-label="مصباح وكتاب وعين">${scene(o)}</svg></div>`;
@@ -56,7 +56,7 @@ function start(){Object.keys(err).forEach(k=>err[k]=0);
 
 function lab(){let on=false,tried=0;
  screen(`<h2>جرّب بيدك</h2>${stage({on:false})}<div id="c"></div>`,1);
- const b=btn($('#c'),'أشعل المصباح',()=>{on=!on;tried++;draw({on});b.textContent=on?'أطفئ المصباح':'أشعل المصباح';
+ const b=btn($('#c'),'أشعل المصباح',()=>{on=!on;tried++;draw({on,norays:true});b.textContent=on?'أطفئ المصباح':'أشعل المصباح';
   if(tried===2){msg(guess==='لا أرى شيئاً',`تقديرك: «${guess}».<br>${guess==='لا أرى شيئاً'?'صحيح.':'انظر: بلا ضوء لا نرى شيئاً.'} قد تتأقلم العين مع ضوء <b>ضعيف</b>. لكن في الظلام <b>التام</b> لا يدخلها أي ضوء.`);next('التالي ←',arrows);}},'go');}
 
 function arrows(){
@@ -85,11 +85,11 @@ function rappel(){quiz([['ما الغاز الضروري للاحتراق؟','Qu
 
 function sentence(){const W=['ضوء المصباح','يسقط على الكتاب،','فينشره الكتاب،','ويدخل إلى العين.'];let k=0;
  screen(`<h2>مهمة أخيرة: ركّب الجملة</h2><p>كيف نرى الكتاب؟</p><div class="card big" id="s">…</div><div id="c"></div>`,5);
- [2,0,3,1].forEach(i=>btn($('#c'),W[i],b=>{if(i===k){k++;b.disabled=true;$('#s').textContent=W.slice(0,k).join(' ');$('#fb').innerHTML='';if(k===4)next('الخلاصة ←',end);}else{err.phrase++;msg(false,'ليس بعد. من أين يبدأ الضوء طريقه؟');}}));}
+ [2,0,3,1].forEach(i=>btn($('#c'),W[i],b=>{if(i===k){k++;b.disabled=true;$('#s').textContent=W.slice(0,k).join(' ');$('#fb').innerHTML='';if(k===4)next('الخلاصة ←',end);}else{err.phrase++;msg(false,['ليس بعد. من أين يبدأ الضوء طريقه؟','ليس بعد. أين يصل ضوء المصباح أولاً؟','ليس بعد. ماذا يفعل الكتاب بالضوء؟','ليس بعد. أين ينتهي الطريق؟'][k]);}}));}
 
 function end(){screen(`<h2>ما فهمته</h2><div class="card">نرى جسماً عندما <b>يدخل ضوء منه إلى العين</b>.<span class="fr">On voit un objet quand la lumière qui en vient entre dans l’œil.</span></div>
  <div class="card">منبع أولي <span class="fr">source primaire</span> ينتج ضوءه.<br>منبع ثانوي <span class="fr">source secondaire</span> ينشر ضوء غيره.</div>
  <p><b>اشرح لمن بجانبك: لماذا لا نرى في الظلام؟</b></p>
- <div class="card"><small>للأستاذ: المحاولات الخاطئة</small><small>الطريق ${err.flèches} · الحاجزان ${err.écrans} · المنابع ${err.sources} · التذكّر ${err.rappel} · الجملة ${err.phrase}</small></div><button id="a">أعد الدرس</button>`,5);$('#a').onclick=start;}
+ <div class="card"><small>للأستاذ: تقدير التلميذ الأول: «${guess}»</small><small>المحاولات الخاطئة</small><small>الطريق ${err.flèches} · الحاجزان ${err.écrans} · المنابع ${err.sources} · التذكّر ${err.rappel} · الجملة ${err.phrase}</small></div><button id="a">أعد الدرس</button>`,5);$('#a').onclick=start;}
 start();
 </script></body></html>
