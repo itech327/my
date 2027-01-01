@@ -100,6 +100,15 @@ footer{padding:20px 0 40px}
 .stick .card small{font-size:12px;line-height:1.25}
 .stick .card b{font-size:19px;line-height:1.2}
 /* STYLE:END */
+
+/* premier écran allégé (téléphone) */
+.ask{font-weight:700}
+details.more summary{cursor:pointer;color:var(--soft);padding:10px 0;font-size:15px}
+.row.go{position:sticky;bottom:0;z-index:4;background:var(--card);padding:8px 0;margin-bottom:0}
+.row.go button{width:100%}
+.steps button:not(.cur){min-width:40px;padding:0}
+.steps button:not(.cur) span{display:none}
+@media (max-width:520px){#hd .num{display:none}#hd h1{font-size:25px;line-height:1.15;margin:0}#hd .ar{margin:0}}
 </style>
 </head>
 <body>
@@ -366,14 +375,23 @@ function bindVoice() {
 
 /* rendering */
 function qBlock(arr, prefix) { return arr.map((q, i) => `<div class="q" id="${prefix}${i}"></div>`).join(''); }
+/* premier écran : si l'histoire en images est là, seule la question reste visible, le texte complet est replié */
+function hookText(h) {
+  const full = `<p>${h.text}</p><p class="ar">${iso(esc(h.ar))}</p>`;
+  if (!String(h.svg || '').includes('class="fstory"')) return full;
+  const cut = t => t.split(/(?<=[.!?؟])\s+/).filter(Boolean);
+  const ask = t => { const s = cut(t), q = s.filter(x => /[?؟]/.test(x)); return (q.length ? q : s.slice(-1)).join(' '); };
+  const d = document.createElement('div'); d.innerHTML = h.text;
+  return `<p class="ask">${esc(ask(d.textContent.trim()))}</p><p class="ar">${iso(esc(ask(String(h.ar))))}</p><details class="more"><summary>Tout le texte · <span lang="ar">النص الكامل</span></summary>${full}</details>`;
+}
 function render() {
   const m = L.meta, h = L.hook, x = L.experiment, r = L.rule, p = L.proof;
   document.title = `${m.title} · Le concept en main`;
   $('#hd').innerHTML = `<div class="num">${m.kicker}</div><h1>${m.title}</h1><p class="ar">${iso(esc(m.titleAr))}</p>`;
   $('#ft').textContent = m.footer || '';
   $('#main').innerHTML = `
-  <section class="moment" id="m1"><div class="num">1 · La question</div><h2>${h.title}</h2>${h.svg || ''}<p>${h.text}</p><p class="ar">${iso(esc(h.ar))}</p>${voice(h)}
-    <div class="row"><button class="b primary" data-next="2">Je fais ma prédiction<span class="bi" lang="ar" dir="rtl">أتوقّع</span></button></div></section>
+  <section class="moment" id="m1"><div class="num">1 · La question</div><h2>${h.title}</h2>${h.svg || ''}${hookText(h)}
+    <div class="row go"><button class="b primary" data-next="2">Je fais ma prédiction<span class="bi" lang="ar" dir="rtl">أتوقّع</span></button></div>${voice(h)}</section>
   <section class="moment" id="m2" hidden><div class="num">2 · Je prédis</div><h2>Avant toute explication, choisis</h2>
     <p class="note">Il n'y a pas de piège : ta prédiction sert à voir ce que tu penses maintenant.</p>${qBlock(L.predict, 'p')}
     <div class="row"><button class="b primary" data-next="3" id="next2" disabled>Je teste<span class="bi" lang="ar" dir="rtl">أجرّب</span></button></div></section>
@@ -404,7 +422,7 @@ function render() {
 
 /* steps */
 function steps() {
-  $('#steps').innerHTML = STEPS.map((n, i) => `<button data-s="${i + 1}" class="${i + 1 < S.open ? 'done' : ''} ${i + 1 === S.open ? 'cur' : ''}" ${i + 1 > S.open ? 'disabled' : ''}>${i + 1} · ${n}</button>`).join('');
+  $('#steps').innerHTML = STEPS.map((n, i) => `<button data-s="${i + 1}" class="${i + 1 < S.open ? 'done' : ''} ${i + 1 === S.open ? 'cur' : ''}" ${i + 1 > S.open ? 'disabled' : ''}><b>${i + 1}</b><span> · ${n}</span></button>`).join('');
   $$('#steps button').forEach(b => b.onclick = () => $('#m' + b.dataset.s).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }));
 }
 /* figures: a label that would be drawn under 12 px on screen is enlarged to 12 px (at most x1.3, so it keeps its place) */
