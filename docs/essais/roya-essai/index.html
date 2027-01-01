@@ -58,8 +58,18 @@ function scene({on=true,s1=false,s2=false,path=null,dark=!on,norays=false}={}){
 const stage=o=>`<div class="stage"><svg viewBox="0 0 360 250" role="img" aria-label="Lampe, livre et œil">${scene(o)}</svg></div>`;
 const draw=o=>{$('.stage svg').innerHTML=scene(o);};
 
+const NIGHT=`<div class="stage"><svg viewBox="0 0 360 200" role="img" aria-label="Une chambre le soir, coupure d’électricité"><rect width="360" height="200" fill="#0B1024"/>
+<rect x="26" y="22" width="78" height="70" rx="6" fill="#050816" stroke="#4A5580" stroke-width="3"/><path d="M26 40h78M26 57h78M26 74h78" stroke="#4A5580" stroke-width="3"/>
+<circle cx="292" cy="46" r="17" fill="#3A4160" stroke="#8E97B5" stroke-width="3"/><path d="M292 0v29" stroke="#8E97B5" stroke-width="3"/><path d="M276 70l-8 10M308 70l8 10M292 72v12" stroke="#3A4160" stroke-width="3"/>
+<circle cx="150" cy="104" r="26" fill="#2B3354"/><path d="M108 172q4-42 42-42t42 42Z" fill="#2B3354"/><circle cx="141" cy="102" r="6" fill="#fff"/><circle cx="160" cy="102" r="6" fill="#fff"/><circle cx="142" cy="103" r="2.5" fill="#0B1024"/><circle cx="161" cy="103" r="2.5" fill="#0B1024"/>
+<rect x="40" y="170" width="280" height="10" rx="4" fill="#4A3B33"/><rect x="228" y="154" width="52" height="16" rx="3" fill="#4A1F26"/><text x="205" y="80" font-size="34" font-weight="800" fill="#FFD27A">?</text></svg></div>`;
 function start(){Object.keys(err).forEach(k=>err[k]=0);
- screen(`<h1>${t('Comment voit-on ?','كيف نرى؟')}</h1><small>Physique-chimie · 2APIC</small><div class="card big">${t('Un livre rouge est dans le noir total. Que vois-tu ?','كتاب أحمر في ظلام تام. ماذا ترى؟')}</div><p>${t('Choisis. Puis tu vas tester.','اختر تقديرك ثم اختبره.')}</p><div id="c"></div>`,0);
+ screen(`<h1>${t('Comment voit-on ?','كيف نرى؟')}</h1><small>Physique-chimie · 2APIC</small>${NIGHT}<p>${t('Le soir, tu révises pour le contrôle. Soudain, coupure d’électricité ! Les volets sont fermés. Ton livre rouge est là, sur la table. Tu ouvres grand les yeux…','في المساء تراجع للفرض. فجأة ينقطع الكهرباء والنوافذ مغلقة. كتابك الأحمر على الطاولة، وأنت تفتح عينيك جيداً...')}</p>`);
+ next(goal,t('Et alors ? →','وماذا بعد؟'));scrollTo(0,0);}
+function goal(){screen(`<h2>${t('Ton défi','تحديك')}</h2><div class="card">${t('À la fin, tu sauras expliquer comment tes yeux voient un objet.','في النهاية ستفسر كيف ترى عيناك جسماً.')}</div><p><b>${t('Trois mots pour comprendre','ثلاث كلمات تحتاجها')}</b></p>
+ <div class="card"><b>la lumière</b><span class="ar">الضوء</span></div><div class="card"><b>une source</b> : d’où vient la lumière.<span class="ar">المنبع: من أين يأتي الضوء.</span></div><div class="card"><b>diffuser</b> : renvoyer la lumière partout.<span class="ar">ينشر: يرد الضوء في كل الاتجاهات.</span></div>`);next(question,t('Je commence →','أبدأ'));scrollTo(0,0);}
+function question(){
+ screen(`<div class="card big">${t('Ton livre rouge est dans le noir total. Que vois-tu ?','كتابك الأحمر في ظلام تام. ماذا ترى؟')}</div><p>${t('Choisis. Puis tu vas tester.','اختر تقديرك ثم اختبره.')}</p><div id="c"></div>`,0);
  [['Je vois le livre rouge.','أرى الكتاب أحمر'],['Je le vois un peu après.','أراه باهتاً بعد قليل'],['Je ne vois rien.','لا أرى شيئاً']].forEach((x,i)=>btn($('#c'),t(...x),()=>{guess=x[0];lab(i===2);}));}
 
 function lab(good){let on=false,tried=0;
@@ -97,6 +107,7 @@ function sentence(){const W=[['La lumière de la lampe','ضوء المصباح']
 
 function end(){screen(`<h2>${t('Ce que tu as compris','ما فهمته')}</h2><div class="card">${t('On voit un objet quand sa lumière entre dans l’œil.','نرى الجسم عندما يدخل ضوؤه إلى العين.')}</div>
  <div class="card">${t('Source primaire : elle produit sa lumière.','المنبع الأولي ينتج ضوءه.')}${t('Source secondaire : elle diffuse la lumière reçue.','المنبع الثانوي ينشر الضوء المتلقى.')}</div>
+ <div class="card"><b>${t('Retour à ta chambre','نعود إلى غرفتك')}</b><p>${t('Tu allumes la lampe du téléphone vers la table. Maintenant tu vois le livre : la lumière arrive sur lui, il la diffuse, elle entre dans tes yeux.','تشعل مصباح الهاتف نحو الطاولة، فترى الكتاب: يصله الضوء، فينشره، فيدخل إلى عينيك.')}</p></div>
  <p><b>${t('Dis à ton voisin : pourquoi on ne voit pas dans le noir ?','اشرح لمن بجانبك: لماذا لا نرى في الظلام؟')}</b></p>
  <div class="card"><small>Pour le professeur. Premier choix : « ${guess} »</small><small>Erreurs : chemin ${err.chemin} · écrans ${err.ecrans} · sources ${err.sources} · rappel ${err.rappel} · phrase ${err.phrase}</small></div><button id="a">${t('Recommencer','أعد الدرس')}</button>`,5);$('#a').onclick=start;}
 start();
