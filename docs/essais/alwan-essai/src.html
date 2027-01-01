@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La lumière et les couleurs</title>
+<style>/*FONTS*/
+:root{--bg:#F3F6FB;--card:#fff;--ink:#14213D;--soft:#56607A;--line:#D5DCEA;--go:#14213D;--goink:#fff;--ok:#146C43;--okbg:#E3F4EA;--no:#8A4B00;--nobg:#FFF1DC}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1424;--card:#182038;--ink:#EEF1F8;--soft:#B4BDD4;--line:#303A58;--go:#FFD27A;--goink:#14213D;--ok:#8BE0B0;--okbg:#133527;--no:#FFD08A;--nobg:#3A2A10}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.55 "Changa",sans-serif}
+main{max-width:460px;margin:0 auto;padding:12px 16px 40px}.dots{margin-inline-end:64px!important;min-height:52px;align-items:center}
+h1,h2,button,svg text{font-family:"Changa","Noto Naskh Arabic",sans-serif}
+h1{font-size:38px;line-height:1.4;margin:16px 0 4px}h2{font-size:23px;line-height:1.5;margin:8px 0 10px}p{margin:10px 0}
+.card .fr{margin:2px 0 8px}.fr{font:600 18px/1.5 "Changa",sans-serif;color:var(--soft);direction:ltr;unicode-bidi:isolate;display:block}
+.dots{display:flex;gap:6px;margin:4px 0 10px}.dots i{flex:1;height:8px;border-radius:9px;background:var(--line)}.dots i.on{background:var(--go)}
+button{font-size:18px;font-weight:700;min-height:48px;width:100%;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:5px 12px;margin:5px 0;cursor:pointer;line-height:1.4}
+button.go{background:var(--go);border-color:var(--go);color:var(--goink)}button.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);opacity:1}
+.wait{visibility:hidden}.ear{min-height:44px;width:auto;display:block;margin:4px auto;font-size:15px}.ear.on{animation:beat .8s ease-in-out infinite alternate}@keyframes beat{to{transform:scale(1.03);border-color:var(--go)}}
+#play{min-height:64px;padding:2px 10px;line-height:1.35;font-size:24px}.zap{animation:zap 1.1s steps(1) 2}@keyframes zap{0%,40%,70%{filter:none}20%,55%,85%{filter:brightness(.45)}}
+.mat{display:inline-block;background:var(--go);color:var(--goink);border-radius:10px;padding:2px 10px;font-weight:700;font-size:16px;max-width:calc(100% - 66px)}.mat .ar{display:inline;color:inherit;margin-inline-start:6px;font-size:15px}body.noar .mat .ar{display:none}
+.mat+small{display:inline-block;margin-inline-start:10px}h1.tt{font-size:29px;margin:6px 0}h1.tt .ar{font-size:19px}
+.hook{font-size:22px;line-height:1.45;margin:8px 0}.hook .ar{font-size:18px}.but{font-size:17px;margin:6px 0;line-height:1.4}#play .ar{font-size:16px}@media (max-height:700px){.stage svg[viewBox="0 14 360 172"]{max-height:130px}}.but .ar{font-size:17px}
+.qm{animation:bob 1s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-8px)}}
+.banner:empty{margin:0}.banner{font-size:34px;font-weight:700;text-align:center;margin:10px 0}
+@media (prefers-reduced-motion:reduce){.spin,.fl,.qm,.zap,.ear.on{animation:none}}
+button:disabled{opacity:.5;cursor:default}button.right:disabled{opacity:1}button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--goink)}button:focus-visible{outline:3px solid #3B82F6;outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.art{border-radius:16px;overflow:hidden;direction:ltr;margin:8px 0}.art svg{display:block;width:100%;height:auto}.fl{animation:fl .45s ease-in-out infinite alternate}@keyframes fl{to{transform:scale(.9,1.08)}}.stage svg[viewBox="0 0 360 250"]{max-height:210px}
+.stage{background:#14213D;border-radius:20px;overflow:hidden;direction:ltr}.stage svg{display:block;width:100%;height:auto}
+.msg{border-radius:14px;padding:10px 14px;margin:10px 0}.msg.ok{background:var(--okbg);color:var(--ok)}.msg.no{background:var(--nobg);color:var(--no)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0}
+.spin{animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.obj{margin:4px 0}.obj .ar{display:inline;margin-inline-start:10px}.ask{font-size:17px;font-weight:700;text-align:center;margin:6px 0}.ask .ar{text-align:center}.two button small{color:inherit;font-size:14px;line-height:1.35}
+.big{font-size:22px;font-weight:700;text-align:center;line-height:1.7}
+.ray{stroke-dasharray:10 9;animation:run .7s linear infinite}@keyframes run{to{stroke-dashoffset:-19}}
+@media (prefers-reduced-motion:reduce){.ray{animation:none}}
+small{font-size:18px;color:var(--soft);display:block;line-height:1.7}
+.ar{display:block;direction:rtl;font:400 16px/1.6 "Noto Naskh Arabic",serif;color:var(--soft)}
+button .ar{text-align:center;color:inherit;opacity:.8}.msg .ar{color:inherit;margin-top:4px}h1 .ar,h2 .ar{font-size:21px;text-align:right}
+#artog{display:block;width:52px;min-height:52px;height:52px;margin:6px 0 0 auto;font-size:28px;padding:0;border-radius:50%}
+body.noar .ar{display:none}.top{max-width:460px;margin:0 auto;padding:0 16px;height:0;position:relative;z-index:2}
+.obj .ar{display:block;margin:0;text-align:center}.three{grid-template-columns:1fr 1fr 1fr}.three button{padding:4px}.stage svg[viewBox="0 0 360 220"]{max-height:230px}
+</style></head><body><div class="top"><button id="artog" type="button"></button></div><main id="app"></main>
+<script>
+const app=document.getElementById('app'),$=s=>app.querySelector(s);
+const tog=document.getElementById('artog');let noar=false;try{noar=localStorage.getItem('roya-noar')==='1';}catch(e){}
+const setAr=()=>{document.body.classList.toggle('noar',noar);tog.textContent='ع';tog.setAttribute('aria-pressed',String(!noar));tog.setAttribute('aria-label',noar?'Afficher l’arabe':'Masquer l’arabe');};
+tog.onclick=()=>{noar=!noar;try{localStorage.setItem('roya-noar',noar?'1':'0');}catch(e){}setAr();};setAr();
+/*AUD*/
+/* صوت: مشغل واحد، يُفتح بأول لمسة */
+const au=new Audio();let tok=0,timer=0,last='';
+const hush=()=>{tok++;clearTimeout(timer);au.onended=au.onerror=au.onloadedmetadata=au.ontimeupdate=null;au.pause();};
+function say(k,els=[],done){hush();const my=tok;last=k;els.forEach(e=>e&&e.classList.add('wait'));
+ const old=app.querySelector('.ear');if(old)old.remove();
+ const ear=document.createElement('button');ear.className='ear on';ear.type='button';ear.innerHTML='🔊 <b>Écoute…</b>';
+ (els[0]||$('#fb')).before(ear);
+ let over=false;const end=()=>{if(over||my!==tok)return;over=true;clearTimeout(timer);ear.className='ear';ear.innerHTML='↻ <b>Réécouter</b>';ear.onclick=()=>say(k);els.forEach(e=>e&&e.classList.remove('wait'));done&&done();};
+ au.onended=end;au.onerror=end;au.onloadedmetadata=()=>{clearTimeout(timer);timer=setTimeout(end,au.duration*1000+2500);};
+ timer=setTimeout(end,8000);au.src=AUD[k];au.play().catch(()=>{clearTimeout(timer);timer=setTimeout(end,1200);});}
+const err={prisme:0,objets:0,rappel:0,phrase:0};let guess='';
+const t=(fr,ar)=>`${fr}<span class="ar" lang="ar">${ar}</span>`;
+function screen(html,dot){hush();app.innerHTML=(dot!=null?`<div class="dots" aria-label="Étape ${dot+1} sur 7">${[0,1,2,3,4,5,6].map(i=>`<i class="${i<=dot?'on':''}"></i>`).join('')}</div>`:'')+html+'<div id="fb"></div>';scrollTo(0,0);}
+const msg=(ok,h)=>{$('#fb').innerHTML=`<div class="msg ${ok?'ok':'no'}" role="status">${h}</div>`;$('#fb').scrollIntoView({block:'nearest'});};
+function next(fn,label=t('Suivant →','التالي')){const b=document.createElement('button');b.className='go next';b.innerHTML=label;b.onclick=fn;$('#fb').append(b);b.scrollIntoView({block:'nearest'});}
+function btn(el,label,fn,cls){const b=document.createElement('button');b.innerHTML=label;if(cls)b.className=cls;b.onclick=()=>fn(b);el.append(b);return b;}
+const lock=sel=>app.querySelectorAll(sel).forEach(x=>x.disabled=true);
+/* الفيزياء: لون = أقنعة ثلاثة ألوان. المرئي = لون الجسم ∩ لون الضوء */
+const R_=4,G_=2,B_=1,W_=7;
+const seen=(obj,light)=>obj&light,mix=(...l)=>l.reduce((a,b)=>a|b,0);
+const HEX=m=>m===0?'#101218':'#'+[R_,G_,B_].map(b=>m&b?'FF':'00').join('');
+const NAME={0:['Noir','أسود'],1:['Bleu','أزرق'],2:['Vert','أخضر'],3:['Cyan','سماوي'],4:['Rouge','أحمر'],5:['Magenta','أرجواني'],6:['Jaune','أصفر'],7:['Blanc','أبيض']};
+const T=(x,y,s,c='#fff',z=18)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="700" fill="${c}">${s}</text>`;
+const svg=(vb,label,body,cls='stage',id='')=>`<div class="${cls}"><svg ${id?`id="${id}" `:''}viewBox="${vb}" role="img" aria-label="${label}">${body}</svg></div>`;
+const pic=(label,body,bg='#1E2D52')=>svg('0 0 360 130',label,`<rect width="360" height="130" fill="${bg}"/>${body}`,'art');
+const caftan=(fill,extra='')=>`<path d="M164 40q16 14 32 0l30 12 20 52-20 8-14-30 20 96q-52 16-104 0l20-96-14 30-20-8 20-52Z" fill="${fill}" stroke="#fff" stroke-width="3" ${extra}/><path d="M180 50v140" stroke="#FFD27A" stroke-width="3" stroke-dasharray="2 7"/>`;
+const HOOK=svg('0 14 360 172','Une boutique avec une lampe rouge et un caftan à découvrir',`<rect y="14" width="360" height="172" fill="#2A3A66"/><path d="M60 14v26" stroke="#AEB8DA" stroke-width="3"/><circle cx="60" cy="58" r="18" fill="#FF3B30" stroke="#fff" stroke-width="3"/><g transform="translate(36 -4) scale(.8 .9)">${caftan('none','stroke-dasharray="7 6"')}</g><g class="qm">${T(180,124,'?','#FFD27A',58)}</g>${T(302,66,'Caftan','#fff',20)}${T(302,90,'vert','#8BE0B0',20)}`);
+const Q=pic('Une lampe rouge et un caftan vert',`<circle cx="82" cy="62" r="26" fill="#FF3B30" stroke="#fff" stroke-width="3"/>${T(82,116,'Lampe rouge')}${T(180,80,'→','#fff',40)}<rect x="240" y="26" width="72" height="62" rx="10" fill="#00C853" stroke="#fff" stroke-width="3"/>${T(276,116,'Tissu vert')}`);
+
+function start(){Object.keys(err).forEach(k=>err[k]=0);guess='';
+ screen(`<div class="mat">Physique-Chimie <span lang="ar" class="ar">الفيزياء والكيمياء</span></div><small>Leçon 10 · 2APIC</small><h1 class="tt">${t('La lumière et les couleurs','الضوء والألوان')}</h1>
+ <div class="hook">${t('Boutique à lumière rouge. Tu veux un caftan vert. <b>Attention !</b>','متجر بضوء أحمر، وأنت تريد قفطاناً أخضر. <b>انتبه!</b>')}</div>${HOOK}<p class="but">${t('🎯 Ton but : prévoir la couleur qu’on voit.','هدفك: أن تتوقع اللون الذي تراه.')}</p><div id="c"></div>`);
+ btn($('#c'),t('▶\uFE0E Relève le défi','ارفع التحدي'),b=>{b.remove();say('intro',[],()=>setTimeout(question,600));},'go').id='play';}
+
+function question(){
+ screen(`${Q}<div class="card big">${t('Sous la lumière rouge, le caftan vert paraît…','تحت الضوء الأحمر، يبدو القفطان الأخضر...')}</div><p>${t('Choisis. Puis tu vas tester.','اختر تقديرك ثم اختبره.')}</p><div id="c"></div>`,0);
+ [['toujours vert','أخضر دائماً'],['presque noir','شبه أسود'],['rouge','أحمر']].forEach((x,i)=>btn($('#c'),t(...x),()=>{guess=x[0];lab(i===1);}));say('question',[$('#c')]);}
+
+const LIGHTS=[[W_,['Soleil','الشمس']],[R_,['Rouge','أحمر']],[G_,['Vert','أخضر']]];
+const shop=light=>{const c=light===null?0:seen(G_,light);return `<rect width="360" height="220" fill="#02040A"/>${light===null?'':`<path d="M44 44L300 220H60Z" fill="${HEX(light)}" fill-opacity=".22"/>`}<circle cx="44" cy="44" r="22" fill="${light===null?'#3A4160':HEX(light)}" stroke="#fff" stroke-width="3"/><g id="kaf" data-c="${light===null?'':c}">${caftan(light===null?'#101218':HEX(c),light===null?'opacity=".25"':'')}</g>${light===null?T(292,110,'Éteint','#8E97B5',20):T(296,110,NAME[c][0],'#fff',22)}`;};
+function lab(good){const done=new Set();let shown=false;
+ screen(`<h2>${t('Change la lumière.','غيّر الضوء.')}</h2>${svg('0 0 360 220','Le caftan dans la boutique',shop(null),'stage','sh')}<div class="two three" id="c"></div>`,1);
+ LIGHTS.forEach(([m,l])=>btn($('#c'),t(...l),b=>{$('#sh').innerHTML=shop(m);done.add(m);$('#c').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  if(!shown&&done.has(R_)&&done.size>1){shown=true;msg(good,t(`Ton choix : « ${guess} ». ${good?'Bravo.':'Regarde bien.'} Sous le rouge, le tissu vert n’a pas de vert à renvoyer.`,'تحت الأحمر لا يجد الثوب الأخضر ضوءاً أخضر ينشره، فيبدو شبه أسود.'));next(prisme);say('noir',[$('#fb .next')]);}}));
+ say('lab',[$('#c')]);}
+
+const SPEC=[['#FF1F1F','rouge'],['#FF8C1A','orange'],['#FFE600','jaune'],['#00C853','vert'],['#1E90FF','bleu'],['#4B3BD6','indigo'],['#9C27E0','violet']];
+const prism=on=>`<rect width="360" height="210" fill="#02040A"/><path d="M8 104L${on?'128 96':'304 96'}" stroke="#fff" stroke-width="7" fill="none"/><rect x="304" y="14" width="10" height="182" fill="#E9ECF5"/>
+ ${on?'<path d="M126 96L167 98" stroke="#fff" stroke-width="4" opacity=".7" fill="none"/>'+SPEC.map(([c,n],i)=>`<path d="M166 98L304 ${70+i*18}" stroke="${c}" stroke-width="5" fill="none"/>${T(338,75+i*18,n,c,13)}`).join('')+'<path d="M146 44L190 130H102Z" fill="#7FD4FF" fill-opacity=".28" stroke="#fff" stroke-width="3"/>'+T(146,156,'Prisme'):''}${T(60,84,'Lumière blanche','#fff',14)}`;
+function prisme(){
+ screen(`<h2>${t('Que cache la lumière blanche ?','ماذا يخفي الضوء الأبيض؟')}</h2>${svg('0 0 360 210','Lumière blanche et écran',prism(false),'stage','pr')}<div id="c"></div>`,2);
+ btn($('#c'),t('Pose le prisme','ضع الموشور'),b=>{b.remove();$('#pr').innerHTML=prism(true);
+  const q=document.createElement('div');q.innerHTML=`<p class="ask">👇 ${t('D’où viennent ces couleurs ?','من أين جاءت هذه الألوان؟')}</p>`;$('#fb').append(q);
+  [[['Le prisme les fabrique.','الموشور يصنعها'],0],[['Elles étaient dans la lumière blanche.','كانت داخل الضوء الأبيض'],1]].forEach(([l,ok])=>btn(q,t(...l),x=>{if(ok){q.querySelectorAll('button').forEach(y=>y.disabled=true);x.classList.add('right');
+    q.insertAdjacentHTML('beforeend',`<div class="msg ok" role="status">${t('Oui. Le prisme les sépare : c’est la <b>dispersion</b>. L’ensemble s’appelle le <b>spectre</b>.','نعم. الموشور يفصلها: هذا هو التبدد، ومجموعها هو الطيف.')}</div><div class="card">${t('Plusieurs couleurs : lumière <b>polychromatique</b>. Une seule, comme un laser : <b>monochromatique</b>.','عدة ألوان: ضوء متعدد الألوان. لون واحد كالليزر: أحادي اللون.')}</div>`);next(proj);say('spectre',[$('#fb .next')]);}
+   else{err.prisme++;x.disabled=true;q.insertAdjacentHTML('beforeend',`<div class="msg no" role="status">${t('Un morceau de verre transparent n’a pas de peinture. Il sépare.','الزجاج الشفاف ليس فيه صباغة. إنه يفصل الألوان.')}</div>`);}}));q.scrollIntoView({block:'nearest'});},'go');
+ say('prisme',[$('#c')]);}
+
+const P=[[R_,150,92,['Rouge','أحمر']],[G_,210,92,['Vert','أخضر']],[B_,180,142,['Bleu','أزرق']]];
+const wall=st=>`<rect width="360" height="220" fill="#000"/><g style="isolation:isolate">${P.filter(p=>st&p[0]).map(([m,x,y])=>`<circle cx="${x}" cy="${y}" r="62" fill="${HEX(m)}" style="mix-blend-mode:screen"/>`).join('')}</g>${st?'':T(180,116,'Éteint','#8E97B5',20)}`;
+function proj(){let st=0;const got=new Set();let done=false;
+ screen(`<h2>${t('Mélange les lumières.','اخلط الأضواء.')}</h2>${svg('0 0 360 220','Trois projecteurs sur un mur noir',wall(0),'stage','pw')}<p class="ask" id="n" aria-live="polite"></p><div class="two three" id="c"></div>`,3);
+ const goal=()=>{$('#n').innerHTML=!got.has(6)?t('🎯 1. Fais du jaune.','اصنع الأصفر.'):!got.has(7)?t('🎯 2. Fais du blanc.','اصنع الأبيض.'):t('✔︎ Les deux sont faits.','أنجزت المهمتين.');};goal();
+ P.forEach(([m,,,l])=>btn($('#c'),t(...l),b=>{st^=m;b.setAttribute('aria-pressed',String(!!(st&m)));$('#pw').innerHTML=wall(st);
+  const c=mix(...P.filter(p=>st&p[0]).map(p=>p[0]));const first7=c===7&&!got.has(7);if(c===6||c===7)got.add(c);goal();
+  if(!done&&got.has(6)&&got.has(7)){done=true;msg(true,t('Rouge + vert = jaune. Les trois = blanc. C’est la <b>synthèse additive</b>, comme sur les écrans.','أحمر + أخضر = أصفر، والثلاثة = أبيض. هذا هو التركيب الإضافي، كما في الشاشات.'));next(objets);if(first7)say('blanc',[$('#fb .next')]);}
+  else if(first7)say('blanc');}));
+ say('proj',[$('#c')]);}
+
+function quiz(list,title,dot,key,then){let k=0;const show=()=>{const q=list[k];
+ screen(`<h2>${t(...title)}</h2><small>${k+1} / ${list.length}</small>${q.art}<div class="big obj">${t(...q.ask)}</div><p class="ask">👇 ${t('Touche ta réponse.','المس جوابك.')}</p><div id="c"></div>`,dot);
+ q.opts.forEach((o,i)=>btn($('#c'),t(...o),b=>{if(i===q.good){b.classList.add('right');lock('#c button');msg(true,t(...q.yes));next(()=>{++k<list.length?show():then();});}else{err[key]++;b.disabled=true;msg(false,t(...q.no));}}));if(!k)say(key,[$('#c')]);};show();}
+
+const THING={paper:'<path d="M50 104l18-70h60l-14 70Z"',apple:'<path d="M90 52c30-22 62 20 22 56-8 7-14 1-22 1s-14 6-22-1c-40-36-8-78 22-56Z"',shoe:'<path d="M48 60h36l14 20 40 8q8 20-8 20H48Z"'};
+const OBJ=[['paper',W_,R_,['Une feuille blanche, lumière rouge','ورقة بيضاء تحت ضوء أحمر'],['Une feuille blanche renvoie la lumière reçue.','الورقة البيضاء تنشر الضوء الذي يصلها.'],['Le blanc renvoie toutes les couleurs. Laquelle arrive ?','الأبيض ينشر كل الألوان. فما الذي وصله؟']],
+ ['apple',R_,G_,['Une pomme rouge, lumière verte','تفاحة حمراء تحت ضوء أخضر'],['Elle absorbe le vert. Rien ne repart vers l’œil.','تمتص الأخضر، فلا يرجع شيء إلى العين.'],['La pomme rouge renvoie surtout le rouge. Y a-t-il du rouge ?','التفاحة الحمراء تنشر الأحمر أساساً. هل يوجد أحمر؟']],
+ ['shoe',0,W_,['Une chaussure noire, lumière blanche','حذاء أسود تحت ضوء أبيض'],['Le noir absorbe presque toute la lumière.','الأسود يمتص الضوء كله تقريباً.'],['Quel objet absorbe toutes les couleurs ?','أي جسم يمتص كل الألوان؟']]];
+const CH=[R_,G_,0];
+function objets(){quiz(OBJ.map(([s,o,l,ask,yes,no])=>({art:pic(ask[0],`${THING[s]} fill="#9AA3BD" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>${T(93,124,'?','#FFD27A',20)}<circle cx="290" cy="58" r="28" fill="${HEX(l)}" stroke="#fff" stroke-width="3"/>${T(290,112,'Lumière')}${T(210,74,'←','#fff',40)}`),ask,opts:CH.map(c=>NAME[c]),good:CH.indexOf(seen(o,l)),yes,no})),['Comment la vois-tu ?','كيف تراها؟'],4,'objets',rappel);}
+
+function rappel(){quiz([{art:pic('La Lune',`<circle cx="180" cy="65" r="44" fill="#E9ECF5"/><circle cx="164" cy="52" r="9" fill="#C7CCDD"/><circle cx="197" cy="78" r="12" fill="#C7CCDD"/>`,'#0E1630'),ask:['La Lune est une source…','القمر منبع...'],opts:[['primaire','أولي'],['secondaire','ثانوي']],good:1,yes:['Elle diffuse la lumière du Soleil.','ينشر ضوء الشمس.'],no:['Sans le Soleil, est-ce qu’elle brille ?','هل يضيء بدون الشمس؟']},
+ {art:pic('Un œil',`<path d="M120 66Q180 20 240 66Q180 112 120 66Z" fill="#fff"/><circle cx="180" cy="66" r="20" fill="#5C7CFA"/><circle cx="180" cy="66" r="8" fill="#14213D"/>`),ask:['Pour voir un objet, il faut…','لكي نرى جسماً يجب...'],opts:[['que l’œil envoie de la lumière','أن ترسل العين ضوءاً'],['que sa lumière entre dans l’œil','أن يدخل ضوؤه إلى العين']],good:1,yes:['Oui. L’œil reçoit la lumière.','نعم. العين تستقبل الضوء.'],no:['Dans le noir, est-ce que tu vois ?','هل ترى في الظلام؟']}],['Tu te rappelles ?','تذكّر من الدرس السابق'],5,'rappel',sentence);}
+
+function sentence(){const W=[['La lumière du Soleil contient toutes les couleurs.','ضوء الشمس فيه كل الألوان.'],['Elle arrive sur le caftan.','يصل إلى القفطان.'],['Le tissu diffuse surtout le vert.','الثوب ينشر الأخضر أساساً.'],['Ce vert entre dans l’œil.','يدخل هذا الأخضر إلى العين.']];let k=0;
+ screen(`<h2>${t('Dernière mission : explique.','المهمة الأخيرة: فسّر.')}</h2><p>${t('Pourquoi le caftan est vert au soleil ? Mets en ordre.','لماذا يبدو القفطان أخضر في الشمس؟ رتّب.')}</p>${svg('0 0 360 220','Le caftan vert au soleil',shop(W_))}<div class="card" id="s">…</div><div id="c"></div>`,6);
+ const hint=[['D’où part la lumière ?','من أين ينطلق الضوء؟'],['Où arrive-t-elle ?','أين يصل؟'],['Que fait le tissu ?','ماذا يفعل الثوب؟'],['Où va le vert à la fin ?','أين ينتهي الأخضر؟']];
+ [2,0,3,1].forEach(i=>btn($('#c'),t(...W[i]),b=>{if(i===k){k++;b.disabled=true;$('#s').textContent=W.slice(0,k).map(w=>w[0]).join(' ');$('#fb').innerHTML='';if(k===4)next(end,t('Le résumé →','الخلاصة'));}else{err.phrase++;msg(false,t(...hint[k]));}}));say('phrase',[$('#c')]);}
+
+function end(){screen(`<h2>${t('Ce que tu as compris','ما فهمته')}</h2>${svg('0 0 360 220','Le caftan vert au soleil',shop(W_))}
+ <div class="card">${t('La couleur vue dépend du tissu <b>et</b> de la lumière.','اللون المرئي يتعلق بالثوب وبالضوء معاً.')}</div>
+ <div class="card">${t('La lumière blanche contient toutes les couleurs : le prisme les sépare.','الضوء الأبيض فيه كل الألوان، والموشور يفصلها.')}</div>
+ <div class="card">${t('Lumières : rouge + vert = jaune ; rouge + vert + bleu = blanc.','في الأضواء: أحمر + أخضر = أصفر، وأحمر + أخضر + أزرق = أبيض.')}</div>
+ <div class="card"><b>${t('Retour à la boutique','نعود إلى المتجر')}</b><p>${t('Avant d’acheter, regarde le caftan à la lumière du jour.','قبل الشراء، انظر إلى القفطان في ضوء النهار.')}</p></div>
+ <p><b>${t('Dis à ton voisin : pourquoi le caftan paraît noir sous le rouge ?','اشرح لمن بجانبك: لماذا يبدو أسود تحت الأحمر؟')}</b></p>
+ <div class="card"><small>Pour le professeur. Premier choix : « ${guess} »</small><small>Erreurs : prisme ${err.prisme} · objets ${err.objets} · rappel ${err.rappel} · phrase ${err.phrase}</small></div><button id="a">${t('Recommencer','أعد الدرس')}</button>`,6);$('#a').onclick=start;say('fin');}
+start();
+</script></body></html>
