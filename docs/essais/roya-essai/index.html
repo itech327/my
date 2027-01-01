@@ -23,9 +23,14 @@ button:disabled{opacity:.5;cursor:default}button.right:disabled{opacity:1}button
 small{font-size:18px;color:var(--soft);display:block;line-height:1.7}
 .ar{display:block;direction:rtl;font:400 19px/1.8 "Noto Naskh Arabic",serif;color:var(--soft)}
 button .ar{text-align:center;color:inherit;opacity:.8}.msg .ar{color:inherit;margin-top:4px}h1 .ar,h2 .ar{font-size:21px;text-align:right}
-</style></head><body><main id="app"></main>
+#artog{display:block;width:auto;min-height:44px;margin:10px 16px 0 auto;font-size:18px;padding:4px 16px;border-radius:99px}
+body.noar .ar{display:none}
+</style></head><body><button id="artog" type="button"></button><main id="app"></main>
 <script>
 const app=document.getElementById('app'),$=s=>app.querySelector(s);
+const tog=document.getElementById('artog');let noar=false;try{noar=localStorage.getItem('roya-noar')==='1';}catch(e){}
+const setAr=()=>{document.body.classList.toggle('noar',noar);tog.textContent=noar?'Afficher l’arabe · إظهار العربية':'Masquer l’arabe · إخفاء العربية';};
+tog.onclick=()=>{noar=!noar;try{localStorage.setItem('roya-noar',noar?'1':'0');}catch(e){}setAr();};setAr();
 const err={chemin:0,ecrans:0,sources:0,rappel:0,phrase:0};let guess='';
 const t=(fr,ar)=>`${fr}<span class="ar" lang="ar">${ar}</span>`;
 function screen(html,dot){app.innerHTML=(dot!=null?`<div class="dots" aria-label="Étape ${dot+1} sur 6">${[0,1,2,3,4,5].map(i=>`<i class="${i<=dot?'on':''}"></i>`).join('')}</div>`:'')+html+'<div id="fb"></div>';scrollTo(0,0);}
