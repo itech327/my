@@ -1,0 +1,95 @@
+From 19c5cacc14449c407b255fd27e4ad00f2f323187 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 2 Jan 2027 15:04:32 +0000
+Subject: [PATCH] maths2ac: answer colours on true/false and yes/no rows (v45,
+ not deployed)
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0124oQupsN6i1MgH3H3WSRkC
+---
+ site/assets/app.css |  3 +++
+ site/assets/app.js  | 13 ++++++++++++-
+ site/index.html     | 26 +++++++++++++-------------
+ 3 files changed, 28 insertions(+), 14 deletions(-)
+
+diff --git a/site/assets/app.css b/site/assets/app.css
+index c40643dd..58efdf6a 100644
+--- a/site/assets/app.css
++++ b/site/assets/app.css
+@@ -331,3 +331,6 @@ body.noar .ex-q b,body.noar .ex-tool b{font-size:inherit}
+ .qz:has(+ .qz){border-radius:10px 10px 0 0;margin-bottom:0;padding-bottom:2px}
+ .qz + .qz{border-radius:0 0 10px 10px;margin-top:0;padding-top:0}
+ .opts button,.mix button{background:color-mix(in srgb,#3B66D6 15%,var(--card));border-color:#4A70D0}
++.rep button{background:color-mix(in srgb,#3B66D6 15%,var(--card));border-color:#4A70D0}
++.rep button.right{background:color-mix(in srgb,var(--good) 24%,var(--card));border-color:var(--good);border-width:3px}
++.rep button.wrong{background:color-mix(in srgb,var(--bad) 18%,var(--card));border-color:var(--bad);border-width:3px}
+diff --git a/site/assets/app.js b/site/assets/app.js
+index 4d9bab5f..2eb69a21 100644
+--- a/site/assets/app.js
++++ b/site/assets/app.js
+@@ -383,7 +383,18 @@ const colore = () => $$('.opts, .mix').forEach(b => {
+   if (n && n.matches('p.ar')) { n.classList.add('qz'); n = n.previousElementSibling; }
+   if (n && n.matches('p:not(.count), h3, div.q, div.eq')) n.classList.add('qz');
+ });
+-new MutationObserver(() => { melange(); colore(); }).observe($('#view'), { childList: true, subtree: true });
++/* صحيح/خطأ ونعم/لا: نفس القاعدة */
++const colore2 = () => $$('#view [data-o], #view [data-v], #view [data-d]').forEach(x => {
++  const box = x.parentElement;
++  if (!x.matches('button') || box.classList.contains('rep') || box.matches('.opts, .mix')) return;
++  box.classList.add('rep');
++  let n = box.previousElementSibling;
++  while (n && !n.matches('p:not(.count):not(.ar), h3, div.q, div.eq')) n = n.previousElementSibling;
++  if (!n) return;
++  n.classList.add('qz');
++  if (n.nextElementSibling?.matches('p.ar')) n.nextElementSibling.classList.add('qz');
++});
++new MutationObserver(() => { melange(); colore(); colore2(); }).observe($('#view'), { childList: true, subtree: true });
+ function route() {
+   const m = location.hash.match(/^#\/([a-z]*)\/?(\d*|rappel|retenir|ensemble|bilan)$/) || [];
+   const id = m[1] || (m[2] ? 'cl' : ''), k = +m[2] - 1, L = LS[id];   // #/3 = ancien lien du calcul littéral
+diff --git a/site/index.html b/site/index.html
+index bf699cf2..4d16007c 100644
+--- a/site/index.html
++++ b/site/index.html
+@@ -7,7 +7,7 @@
+ <title>Maths 2AC</title>
+ <meta name="theme-color" content="#123C8C">
+ <link rel="icon" href="data:,">
+-<link rel="stylesheet" href="assets/app.css?v=44">
++<link rel="stylesheet" href="assets/app.css?v=45">
+ </head>
+ <body>
+ <header class="top">
+@@ -17,17 +17,17 @@
+ </header>
+ <main id="view" tabindex="-1"></main>
+ <div class="toast" id="toast" role="status" aria-live="polite"></div>
+-<script src="assets/det.js?v=44"></script>
+-<script src="assets/gen.js?v=44"></script>
+-<script src="assets/eq.js?v=44"></script>
+-<script src="assets/pw.js?v=44"></script>
+-<script src="assets/py.js?v=44"></script>
+-<script src="assets/q.js?v=44"></script>
+-<script src="assets/kit.js?v=44"></script>
+-<script src="assets/hooks.js?v=44"></script>
+-<script src="assets/nb.js?v=44"></script>
+-<script src="assets/geo.js?v=44"></script>
+-<script src="assets/guide.js?v=44"></script>
+-<script src="assets/app.js?v=44"></script>
++<script src="assets/det.js?v=45"></script>
++<script src="assets/gen.js?v=45"></script>
++<script src="assets/eq.js?v=45"></script>
++<script src="assets/pw.js?v=45"></script>
++<script src="assets/py.js?v=45"></script>
++<script src="assets/q.js?v=45"></script>
++<script src="assets/kit.js?v=45"></script>
++<script src="assets/hooks.js?v=45"></script>
++<script src="assets/nb.js?v=45"></script>
++<script src="assets/geo.js?v=45"></script>
++<script src="assets/guide.js?v=45"></script>
++<script src="assets/app.js?v=45"></script>
+ </body>
+ </html>
+-- 
+2.43.0
+
