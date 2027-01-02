@@ -96,7 +96,7 @@ let Q=pic('Une lampe verte et un maillot rouge',`<circle cx="82" cy="62" r="26" 
 
 function start(){Object.keys(err).forEach(k=>err[k]=0);guess='';
  screen(`<div class="mat">Physique-Chimie <span lang="ar" class="ar">الفيزياء والكيمياء</span></div><small>Leçon 10 · 2APIC</small><h1 class="tt">${t('La lumière et les couleurs','الضوء والألوان')}</h1>
- <div class="hook">${t('Fête au collège, lumière verte. Tu portes le maillot rouge. <b>Attention !</b>','حفلة في المدرسة بضوء أخضر، وأنت تلبس القميص الأحمر. <b>انتبه!</b>')}</div>${HOOK}<p class="but">${t('🎯 Ton but : prévoir la couleur qu’on voit.','هدفك: أن تتوقع اللون الذي تراه.')}</p><div id="c"></div>`);
+ <div class="hook">${t('Fête au collège : lumière verte. Ton maillot est rouge. <b>Attention !</b>','حفلة بضوء أخضر، وقميصك أحمر. <b>انتبه!</b>')}</div>${HOOK}<p class="but">${t('🎯 Ton but : prévoir la couleur qu’on voit.','هدفك: أن تتوقع اللون الذي تراه.')}</p><div id="c"></div>`);
  btn($('#c'),t('▶\uFE0E Relève le défi','ارفع التحدي'),b=>{b.remove();say('intro',[],()=>setTimeout(question,600));},'go').id='play';}
 
 function question(){
@@ -104,7 +104,7 @@ function question(){
  [['toujours rouge','أحمر دائماً'],['presque noir','شبه أسود'],['vert','أخضر']].forEach((x,i)=>btn($('#c'),t(...x),()=>{guess=x[0];lab(i===1);}));say('question',[$('#c')]);}
 
 const LIGHTS=[[W_,['Soleil','الشمس']],[R_,['Rouge','أحمر']],[G_,['Vert','أخضر']]];
-const shop=light=>{const c=light===null?0:seen(R_,light);return `<rect width="360" height="220" fill="#02040A"/>${light===null?'':`<path d="M44 44L300 220H60Z" fill="${HEX(light)}" fill-opacity=".22"/>`}<circle cx="44" cy="44" r="22" fill="${light===null?'#3A4160':HEX(light)}" stroke="#fff" stroke-width="3"/><g id="kaf" data-c="${light===null?'':c}">${maillot(light===null?'#101218':HEX(c),light===null?'opacity=".25"':'')}</g>${light===null?T(292,110,'Éteint','#8E97B5',20):T(296,110,NAME[c][0],'#fff',22)}`;};
+const shop=light=>{const c=light===null?0:seen(R_,light);return `<rect width="360" height="220" fill="#02040A"/>${light===null?'':`<path d="M44 44L300 220H60Z" fill="${HEX(light)}" fill-opacity=".22"/>`}<circle cx="44" cy="44" r="22" fill="${light===null?'#3A4160':HEX(light)}" stroke="#fff" stroke-width="3"/><g id="kaf" data-c="${light===null?'':c}">${maillot(light===null?'#101218':HEX(c),light===null?'opacity=".25"':'')}</g>${light===null?T(318,110,'Éteint','#8E97B5',20):T(318,110,NAME[c][0],'#fff',22)}`;};
 function lab(good){const done=new Set();let shown=false;
  screen(`<h2>${t('Change la lumière.','غيّر الضوء.')}</h2>${svg('0 0 360 220','Le maillot sous les lumières',shop(null),'stage','sh')}<div class="two three" id="c"></div>`,1);
  LIGHTS.forEach(([m,l])=>btn($('#c'),t(...l),b=>{$('#sh').innerHTML=shop(m);done.add(m);$('#c').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
@@ -146,7 +146,7 @@ function quiz(list,title,dot,key,then){let k=0;const show=()=>{const q=list[k];
 
 const THING={paper:'<path d="M50 104l18-70h60l-14 70Z"',apple:'<path d="M90 52c30-22 62 20 22 56-8 7-14 1-22 1s-14 6-22-1c-40-36-8-78 22-56Z"',shoe:'<path d="M48 60h36l14 20 40 8q8 20-8 20H48Z"'};
 const OBJ=[['paper',W_,R_,['Une feuille blanche, lumière rouge','ورقة بيضاء تحت ضوء أحمر'],['Une feuille blanche renvoie la lumière reçue.','الورقة البيضاء تنشر الضوء الذي يصلها.'],['Le blanc renvoie toutes les couleurs. Laquelle arrive ?','الأبيض ينشر كل الألوان. فما الذي وصله؟']],
- ['apple',G_,G_,['Une pomme verte, lumière verte','تفاحة خضراء تحت ضوء أخضر'],['Elle reçoit du vert et renvoie du vert.','يصلها الأخضر فتنشر الأخضر.'],['La pomme verte renvoie le vert. Y a-t-il du vert ?','التفاحة الخضراء تنشر الأخضر. هل يوجد أخضر؟']],
+ ['apple',G_,R_,['Une pomme verte, lumière rouge','تفاحة خضراء تحت ضوء أحمر'],['Elle absorbe le rouge. Rien ne repart vers l’œil.','تمتص الأحمر، فلا يرجع شيء إلى العين.'],['La pomme verte renvoie surtout le vert. Y a-t-il du vert ?','التفاحة الخضراء تنشر الأخضر أساساً. هل يوجد أخضر؟']],
  ['shoe',0,W_,['Une chaussure noire, lumière blanche','حذاء أسود تحت ضوء أبيض'],['Le noir absorbe presque toute la lumière.','الأسود يمتص الضوء كله تقريباً.'],['Quel objet absorbe toutes les couleurs ?','أي جسم يمتص كل الألوان؟']]];
 const CH=[R_,G_,0];
 function objets(){quiz(OBJ.map(([s,o,l,ask,yes,no])=>({art:pic(ask[0],`${THING[s]} fill="#9AA3BD" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>${T(93,124,'?','#FFD27A',20)}<circle cx="290" cy="58" r="28" fill="${HEX(l)}" stroke="#fff" stroke-width="3"/>${T(290,112,'Lumière')}${T(210,74,'←','#fff',40)}`),ask,opts:CH.map(c=>NAME[c]),good:CH.indexOf(seen(o,l)),yes,no})),['Comment la vois-tu ?','كيف تراها؟'],4,'objets',rappel);}
