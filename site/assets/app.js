@@ -377,7 +377,13 @@ const melange = () => $$('.opts, .mix').forEach(b => {
   for (let i = k.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [k[i], k[j]] = [k[j], k[i]]; }
   b.append(...k);
 });
-new MutationObserver(melange).observe($('#view'), { childList: true, subtree: true });
+/* السؤال قبل الأجوبة يأخذ لوناً خاصاً به */
+const colore = () => $$('.opts, .mix').forEach(b => {
+  let n = b.previousElementSibling;
+  if (n && n.matches('p.ar')) { n.classList.add('qz'); n = n.previousElementSibling; }
+  if (n && n.matches('p:not(.count), h3, div.q, div.eq')) n.classList.add('qz');
+});
+new MutationObserver(() => { melange(); colore(); }).observe($('#view'), { childList: true, subtree: true });
 function route() {
   const m = location.hash.match(/^#\/([a-z]*)\/?(\d*|rappel|retenir|ensemble|bilan)$/) || [];
   const id = m[1] || (m[2] ? 'cl' : ''), k = +m[2] - 1, L = LS[id];   // #/3 = ancien lien du calcul littéral
