@@ -383,7 +383,18 @@ const colore = () => $$('.opts, .mix').forEach(b => {
   if (n && n.matches('p.ar')) { n.classList.add('qz'); n = n.previousElementSibling; }
   if (n && n.matches('p:not(.count), h3, div.q, div.eq')) n.classList.add('qz');
 });
-new MutationObserver(() => { melange(); colore(); }).observe($('#view'), { childList: true, subtree: true });
+/* صحيح/خطأ ونعم/لا: نفس القاعدة */
+const colore2 = () => $$('#view [data-o], #view [data-v], #view [data-d]').forEach(x => {
+  const box = x.parentElement;
+  if (!x.matches('button') || box.classList.contains('rep') || box.matches('.opts, .mix')) return;
+  box.classList.add('rep');
+  let n = box.previousElementSibling;
+  while (n && !n.matches('p:not(.count):not(.ar), h3, div.q, div.eq')) n = n.previousElementSibling;
+  if (!n) return;
+  n.classList.add('qz');
+  if (n.nextElementSibling?.matches('p.ar')) n.nextElementSibling.classList.add('qz');
+});
+new MutationObserver(() => { melange(); colore(); colore2(); }).observe($('#view'), { childList: true, subtree: true });
 function route() {
   const m = location.hash.match(/^#\/([a-z]*)\/?(\d*|rappel|retenir|ensemble|bilan)$/) || [];
   const id = m[1] || (m[2] ? 'cl' : ''), k = +m[2] - 1, L = LS[id];   // #/3 = ancien lien du calcul littéral
