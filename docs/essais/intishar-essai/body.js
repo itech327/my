@@ -23,7 +23,7 @@ const CX=[115,185,255],HY=[65,110,155];
 const holes=h=>{const stop=h.findIndex(k=>HY[k]!==110),end=stop<0?318:CX[stop];
  return `<rect width="360" height="220" fill="#02040A"/><circle cx="32" cy="110" r="18" fill="#FFE600" stroke="#fff" stroke-width="3"/>
  <path id="ray" data-end="${end}" d="M50 110H${end}" stroke="#FFE600" stroke-width="5" fill="none"/><path d="M${Math.min(end,100)-14} 101l14 9-14 9" fill="none" stroke="#FFE600" stroke-width="4"/>
- ${CX.map((x,i)=>{const y=HY[h[i]];return `<path d="M${x} 24V${y-13}M${x} ${y+13}V196" stroke="#9AA3BD" stroke-width="10"/>${T(x,214,i+1,'#fff',15)}`;}).join('')}
+ ${CX.map((x,i)=>{const y=HY[h[i]];return `<path d="M${x} 24V${y-13}M${x} ${y+13}V196" stroke="#9AA3BD" stroke-width="10"/>${T(x,214,i+1,'#fff',15)}<rect data-i="${i}" x="${x-34}" y="16" width="68" height="200" fill="transparent"/>`;}).join('')}
  <path d="M318 110q18-18 34 0q-18 18-34 0Z" fill="#fff"/><circle cx="332" cy="110" r="7" fill="${stop<0?'#FFE600':'#14213D'}"/>${T(318,48,stop<0?'Je vois':'Rien',stop<0?'#8BE0B0':'#FF8A80',20)}`;};
 function lab(good){const h=[0,2,1];let phase=0,aligned='';
  screen(`<h2>${t('Fais arriver la lumière à l’œil.','أوصل الضوء إلى العين.')}</h2>${svg('0 0 360 220','Une lampe, trois cartons troués et un œil',holes(h),'stage','hb')}<p class="ask" id="n" aria-live="polite">👇 ${t('Touche un carton : son trou bouge.','المس ورقة: يتحرك ثقبها.')}</p><div class="two three" id="c"></div>`,1);
@@ -31,7 +31,8 @@ function lab(good){const h=[0,2,1];let phase=0,aligned='';
   if(!phase&&ok){phase=1;$('#n').innerHTML='🎯 '+t('Maintenant, déplace un seul carton.','والآن حرّك ورقة واحدة.');}
   else if(phase===1&&!ok){phase=2;$('#n').innerHTML='';lock('#c button');msg(good,t(`Ton choix : « ${guess} ». ${good?'Bravo.':'Regarde bien.'} La lumière va en <b>ligne droite</b>. Elle ne tourne pas le coin.`,'ينتشر الضوء في خط مستقيم، ولا ينعطف مع الزاوية.'));
    $('#fb').insertAdjacentHTML('beforeend',`<div class="card">${t('Le <b>rayon lumineux</b> : une droite avec une flèche.','الشعاع الضوئي: مستقيم بسهم.')}${t('Le son, lui, contourne le coin.','أما الصوت فيلتف حول الزاوية.')}</div>`);next(milieux);say('droit',[$('#fb .next')]);}}));
- say('lab',[$('#c')]);}
+ $('#hb').addEventListener('click',e=>{const i=e.target.getAttribute('data-i');if(i!==null&&!$('#c').classList.contains('wait'))$('#c').children[+i].click();});
+ say('lab',[$('#c'),$('#n')]);}
 
 /* أسئلة متتابعة: الخيار الخاطئ يعطي تلميحاً، لا الجواب */
 function quiz(list,title,dot,key,then){let k=0;const show=()=>{const q=list[k];
@@ -49,7 +50,7 @@ function milieux(){quiz([
 const fan=(y0,y1)=>y0.map((a,i)=>{const b=y1[i],m=(a+b)/2;return `<path d="M60 ${a}L300 ${b}" stroke="#FFE600" stroke-width="4"/><path d="M172 ${m-7}L186 ${m}L172 ${m+7}" fill="none" stroke="#FFE600" stroke-width="3"/>`;}).join('');
 const BEAM=[[[65,65,65],[20,65,110],['Divergent','متباعدة']],[[30,65,100],[30,65,100],['Parallèle','متوازية']],[[20,65,110],[65,65,65],['Convergent','متجمعة']]];
 function faisceaux(){let k=0,done=false;const draw=()=>`<rect width="360" height="130" fill="#02040A"/>${fan(BEAM[k][0],BEAM[k][1])}${T(180,122,BEAM[k][2][0],'#fff',17)}`;
- screen(`<h2>${t('Change la forme du faisceau.','غيّر شكل الحزمة.')}</h2>${svg('0 0 360 130','Un faisceau de trois rayons',draw(),'stage','fb3')}<p class="ask" id="n" aria-live="polite"></p><div class="two" id="c"></div>`,3);
+ screen(`<h2>${t('Change la forme du faisceau.','غيّر شكل الحزمة.')}</h2><div class="card">${t('Un <b>faisceau</b> : plusieurs rayons ensemble.','الحزمة الضوئية: عدة أشعة مجتمعة.')}</div>${svg('0 0 360 130','Un faisceau de trois rayons',draw(),'stage','fb3')}<p class="ask" id="n" aria-live="polite"></p><div class="two" id="c"></div>`,3);
  const got=new Set();const goal=()=>{$('#n').innerHTML=!got.has(1)?t('🎯 1. Rends les rayons parallèles.','اجعل الأشعة متوازية.'):!got.has(2)?t('🎯 2. Fais un faisceau convergent.','اصنع حزمة متجمعة.'):t('✔︎ Les deux sont faits.','أنجزت المهمتين.');};goal();
  [[-1,['Écarte','باعد']],[1,['Resserre','قرّب']]].forEach(([d,l])=>btn($('#c'),t(...l),()=>{k=Math.max(0,Math.min(2,k+d));$('#fb3').innerHTML=draw();if(k===1||(k===2&&got.has(1)))got.add(k);goal();
   if(!done&&got.has(2)){done=true;msg(true,t('Divergent : les rayons s’écartent. Parallèle : même écart. Convergent : ils se rapprochent.','متباعدة: تتباعد الأشعة. متوازية: نفس البعد. متجمعة: تتقارب.'));next(vitesse);}}));
@@ -63,15 +64,17 @@ function vitesse(){quiz([
 function rappel(){quiz([{art:pic('Un tissu rouge sous une lampe verte',`<circle cx="82" cy="62" r="26" fill="#00E05A" stroke="#fff" stroke-width="3"/>${T(180,80,'→','#fff',40)}<rect x="240" y="30" width="72" height="62" rx="10" fill="#E53935" stroke="#fff" stroke-width="3"/>`),ask:['Sous la lumière verte, un tissu rouge paraît…','تحت الضوء الأخضر يبدو الثوب الأحمر...'],opts:[['rouge','أحمر'],['presque noir','شبه أسود']],good:1,yes:['Il n’a pas de rouge à renvoyer.','لا يجد ضوءاً أحمر ينشره.'],no:['Quelle couleur de lumière arrive sur le tissu ?','ما لون الضوء الذي يصله؟']}],['Tu te rappelles ?','تذكّر من الدرس السابق'],5,'rappel',sentence);}
 
 function sentence(){const W=[['Ton ami diffuse la lumière.','صاحبك ينشر الضوء.'],['La lumière part en ligne droite.','ينطلق الضوء في خط مستقيم.'],['Le mur, opaque, l’arrête.','الجدار غير الشفاف يوقفه.'],['Elle n’entre pas dans ton œil.','فلا يدخل إلى عينك.']];let k=0;
- screen(`<h2>${t('Dernière mission : explique.','المهمة الأخيرة: فسّر.')}</h2><p>${t('Pourquoi tu ne vois pas ton ami ? Mets en ordre.','لماذا لا ترى صاحبك؟ رتّب.')}</p>${pic('Un couloir en L vu de haut',corner())}<div class="card" id="s">…</div><div id="c"></div>`,6);
+ screen(`<h2>${t('Dernière mission : explique.','المهمة الأخيرة: فسّر.')}</h2><p>${t('Pourquoi tu ne vois pas ton ami ? Mets en ordre.','لماذا لا ترى صاحبك؟ رتّب.')}</p>${pic('Un couloir en L vu de haut',corner())}<div class="card" id="s"></div><p class="ask" id="n" aria-live="polite"></p><div id="c"></div>`,6);
  const hint=[['D’où part la lumière ?','من أين ينطلق الضوء؟'],['Comment avance-t-elle ?','كيف يتقدم؟'],['Que rencontre-t-elle ?','ماذا يصادف؟'],['Qu’arrive-t-il à ton œil ?','ماذا يقع لعينك؟']];
- [2,0,3,1].forEach(i=>btn($('#c'),t(...W[i]),b=>{if(i===k){k++;b.disabled=true;$('#s').textContent=W.slice(0,k).map(w=>w[0]).join(' ');$('#fb').innerHTML='';if(k===4)next(end,t('Le résumé →','الخلاصة'));}else{err.phrase++;msg(false,t(...hint[k]));}}));say('phrase',[$('#c')]);}
+ const ORD=[['1re','الأولى'],['2e','الثانية'],['3e','الثالثة'],['4e','الرابعة']];
+ const goal=()=>{$('#n').innerHTML=k<4?'👇 '+t(`Touche la ${ORD[k][0]} phrase.`,`المس الجملة ${ORD[k][1]}.`):'';$('#s').innerHTML=W.slice(0,k).map((w,j)=>`<div>${j+1}. ${t(...w)}</div>`).join('');$('#s').style.display=k?'':'none';};goal();
+ [2,0,3,1].forEach(i=>btn($('#c'),t(...W[i]),b=>{if(i===k){k++;b.disabled=true;goal();$('#fb').innerHTML='';if(k===4)next(end,t('Le résumé →','الخلاصة'));}else{err.phrase++;msg(false,t(...hint[k]));}}));say('phrase',[$('#c'),$('#n')]);}
 
 function end(){screen(`<h2>${t('Ce que tu as compris','ما فهمته')}</h2>${svg('0 0 360 220','Lumière en ligne droite',holes([1,1,1]))}
- <div class="card">${t('Dans un milieu transparent et homogène, la lumière va en ligne droite.','في وسط شفاف ومتجانس ينتشر الضوء في خط مستقيم.')}</div>
+ <div class="card">${t('Dans un milieu transparent et homogène (le même partout), la lumière va en ligne droite.','في وسط شفاف ومتجانس (نفسه في كل مكان) ينتشر الضوء في خط مستقيم.')}</div>
  <div class="card">${t('Transparent, translucide, opaque.','شفاف، شبه شفاف، غير شفاف.')}</div>
  <div class="card">${t('Faisceau : divergent, convergent ou parallèle.','الحزمة: متباعدة أو متجمعة أو متوازية.')}</div>
  <div class="card">${t('Dans l’air, environ 300 000 km/s.','في الهواء حوالي 300000 km في الثانية.')}</div>
- <div class="card"><b>${t('Retour au couloir','نعود إلى الممر')}</b><p>${t('Avec un miroir bien placé au coin, tu peux voir ton ami. La lumière change alors de direction.','بمرآة في الزاوية يمكنك رؤية صاحبك، لأن الضوء يغيّر اتجاهه.')}</p></div>
+ <div class="card"><b>${t('Retour au couloir','نعود إلى الممر')}</b><p>${t('Avec un miroir au coin, tu peux voir ton ami. Le miroir renvoie la lumière. Elle repart en ligne droite.','بمرآة في الزاوية ترى صاحبك. المرآة ترد الضوء، فينطلق من جديد في خط مستقيم.')}</p></div>
  <p><b>${t('Dis à ton voisin : pourquoi on l’entend sans le voir ?','اشرح لمن بجانبك: لماذا نسمعه ولا نراه؟')}</b></p>
  <div class="card"><small>Pour le professeur. Premier choix : « ${guess} »</small><small>Erreurs : milieux ${err.milieux} · vitesse ${err.vitesse} · rappel ${err.rappel} · phrase ${err.phrase}</small></div><button id="a">${t('Recommencer','أعد الدرس')}</button>`,6);$('#a').onclick=start;say('fin');}
