@@ -1,0 +1,50 @@
+From 54c77ef688452b18750c60d53b35ec8d23e4c9d8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 2 Jan 2027 14:52:18 +0000
+Subject: [PATCH] maths2ac: question and answers in different colours (not
+ deployed)
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0124oQupsN6i1MgH3H3WSRkC
+---
+ site/assets/app.css | 7 +++++++
+ site/assets/app.js  | 8 +++++++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/site/assets/app.css b/site/assets/app.css
+index 9949b7f8..c40643dd 100644
+--- a/site/assets/app.css
++++ b/site/assets/app.css
+@@ -324,3 +324,10 @@ body.noar .ex-q b,body.noar .ex-tool b{font-size:inherit}
+ .geo.tl text{font-size:10px}.fours figcaption span,.points span{display:block;font-size:.85rem;color:var(--soft)}.points{list-style:none;padding:0;margin:8px 0}.points li{padding:8px 0;border-top:1px solid var(--line)}
+ .copy bdi{white-space:normal}
+ .vec{display:inline-block;position:relative;margin-top:.4em}.vec::before{content:"→";position:absolute;left:0;right:0;top:-.7em;text-align:center;font-size:.85em;line-height:1}
++
++/* قاعدة المالك: لون السؤال يخالف لون الأجوبة */
++.qz{background:#FFD27A!important;color:#1B1407!important;border-radius:10px;padding:8px 12px;margin:8px 0}
++.qz *{color:#1B1407!important}
++.qz:has(+ .qz){border-radius:10px 10px 0 0;margin-bottom:0;padding-bottom:2px}
++.qz + .qz{border-radius:0 0 10px 10px;margin-top:0;padding-top:0}
++.opts button,.mix button{background:color-mix(in srgb,#3B66D6 15%,var(--card));border-color:#4A70D0}
+diff --git a/site/assets/app.js b/site/assets/app.js
+index 8a47f432..4d9bab5f 100644
+--- a/site/assets/app.js
++++ b/site/assets/app.js
+@@ -377,7 +377,13 @@ const melange = () => $$('.opts, .mix').forEach(b => {
+   for (let i = k.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [k[i], k[j]] = [k[j], k[i]]; }
+   b.append(...k);
+ });
+-new MutationObserver(melange).observe($('#view'), { childList: true, subtree: true });
++/* السؤال قبل الأجوبة يأخذ لوناً خاصاً به */
++const colore = () => $$('.opts, .mix').forEach(b => {
++  let n = b.previousElementSibling;
++  if (n && n.matches('p.ar')) { n.classList.add('qz'); n = n.previousElementSibling; }
++  if (n && n.matches('p:not(.count), h3, div.q, div.eq')) n.classList.add('qz');
++});
++new MutationObserver(() => { melange(); colore(); }).observe($('#view'), { childList: true, subtree: true });
+ function route() {
+   const m = location.hash.match(/^#\/([a-z]*)\/?(\d*|rappel|retenir|ensemble|bilan)$/) || [];
+   const id = m[1] || (m[2] ? 'cl' : ''), k = +m[2] - 1, L = LS[id];   // #/3 = ancien lien du calcul littéral
+-- 
+2.43.0
+

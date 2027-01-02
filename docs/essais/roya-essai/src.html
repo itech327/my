@@ -36,10 +36,15 @@ small{font-size:18px;color:var(--soft);display:block;line-height:1.7}
 button .ar{text-align:center;color:inherit;opacity:.8}.msg .ar{color:inherit;margin-top:4px}h1 .ar,h2 .ar{font-size:21px;text-align:right}
 #artog{display:block;width:52px;min-height:52px;height:52px;margin:6px 0 0 auto;font-size:28px;padding:0;border-radius:50%}
 body.noar .ar{display:none}.top{max-width:460px;margin:0 auto;padding:0 16px;height:0;position:relative;z-index:2}
+/* قاعدة لا تُكسر: لون السؤال يخالف لون الأجوبة */
+.big{background:#FFD27A!important;color:#1b1407!important;border:0!important;border-radius:16px;padding:8px 10px}.big .ar{color:#1b1407!important}
+#c button:not(.go):not(.ear),#q button{background:#1c2b63;color:#fff;border-color:#8fa8ff}
+#c button.right:not(.go):not(.ear),#q button.right{background:var(--okbg);color:var(--ok);border-color:var(--ok);border-width:3px}
+#c button[aria-pressed=true]:not(.go):not(.ear){background:var(--go);color:var(--goink);border-color:var(--go)}
 </style></head><body><div class="top"><button id="artog" type="button"></button></div><main id="app"></main>
 <script>
 const app=document.getElementById('app'),$=s=>app.querySelector(s);
-const tog=document.getElementById('artog');let noar=false;try{noar=localStorage.getItem('roya-noar')==='1';}catch(e){}
+const tog=document.getElementById('artog');let noar=true;try{noar=localStorage.getItem('roya-noar')!=='0';}catch(e){}
 const setAr=()=>{document.body.classList.toggle('noar',noar);tog.textContent='ع';tog.setAttribute('aria-pressed',String(!noar));tog.setAttribute('aria-label',noar?'Afficher l’arabe':'Masquer l’arabe');};
 tog.onclick=()=>{noar=!noar;try{localStorage.setItem('roya-noar',noar?'1':'0');}catch(e){}setAr();};setAr();
 /*AUD*/
@@ -106,7 +111,7 @@ function start(){Object.keys(err).forEach(k=>err[k]=0);
   say('intro',[],()=>setTimeout(question,600));
   au.ontimeupdate=()=>{if(!cut&&au.currentTime>au.duration*.3){cut=true;clac();$('.stage').classList.add('zap');$('#z').innerHTML=t('⚡ Coupure !','انقطع الضوء!');}};},'go').id='play';}
 function question(){
- screen(`${ART.q}<div class="card big">${t('Ton livre rouge est dans le noir total. Que vois-tu ?','كتابك الأحمر في ظلام تام. ماذا ترى؟')}</div><p>${t('Choisis. Puis tu vas tester.','اختر تقديرك ثم اختبره.')}</p><div id="c"></div>`,0);
+ screen(`${ART.q}<div class="card big">${t('Ton livre rouge est dans le noir total. Que vois-tu ?','كتابك الأحمر في ظلام تام. ماذا ترى؟')}</div><p class="ask">👇 ${t('Touche ta réponse.','المس جوابك.')}</p><div id="c"></div>`,0);
  [['Je vois le livre rouge.','أرى الكتاب أحمر'],['Je le vois un peu après.','أراه باهتاً بعد قليل'],['Je ne vois rien.','لا أرى شيئاً']].forEach((x,i)=>btn($('#c'),t(...x),()=>{guess=x[0];lab(i===2);}));say('question',[$('#c')]);}
 
 function lab(good){let on=false,tried=0;
@@ -116,7 +121,7 @@ function lab(good){let on=false,tried=0;
   if(tried===2){msg(good,t(`Ton choix : « ${guess} » ${good?'Bravo.':'Regarde bien.'} Dans le noir total, aucune lumière n’entre dans l’œil. On ne voit rien.`,'في الظلام التام لا يدخل العين أي ضوء، فلا نرى شيئاً.'));next(arrows);say('noir',[$('#fb .next')]);}},'go');say('lab',[$('#c')]);}
 
 function arrows(){
- screen(`<h2>${t('Quel est le chemin de la lumière ?','ما هو طريق الضوء؟')}</h2>${stage({on:true,norays:true})}<p>${t('Choisis. Le chemin apparaît sur le dessin.','اختر، فيظهر الطريق في الرسم.')}</p><div id="c"></div>`,2);
+ screen(`<div class="big">${t('Quel est le chemin de la lumière ?','ما هو طريق الضوء؟')}</div>${stage({on:true,norays:true})}<p>${t('Choisis. Le chemin apparaît sur le dessin.','اختر، فيظهر الطريق في الرسم.')}</p><div id="c"></div>`,2);
  [[['De l’œil vers le livre','من العين إلى الكتاب'],'eye',['Beaucoup pensent que l’œil envoie de la lumière. C’est faux. Sinon, on verrait dans le noir.','يظن كثيرون أن العين ترسل ضوءاً. هذا خطأ، وإلا لرأينا في الظلام.']],
   [['De la lampe vers l’œil seulement','من المصباح إلى العين فقط'],'direct',['Comme cela, tu vois la lampe. Rien n’arrive du livre.','هكذا ترى المصباح. لا يصلك شيء من الكتاب.']],
   [['De la lampe au livre, puis à l’œil','من المصباح إلى الكتاب ثم إلى العين'],'good',null]].forEach(([label,path,why])=>btn($('#c'),t(...label),b=>{draw({on:true,path});
@@ -125,7 +130,7 @@ function arrows(){
 function screens(){let s1=false,s2=false;const found=new Set();
  screen(`<h2>${t('Mission : cache le livre.','مهمة: أخفِ الكتاب.')}</h2><p>${t('La lampe reste allumée. Trouve deux façons.','المصباح مشتعل. جد طريقتين.')}</p>${stage({on:true})}<div class="two" id="c"></div><p id="n" aria-live="polite">Trouvé : 0 / 2</p>`,3);
  const upd=()=>{draw({on:true,s1,s2});if(s1!==s2)found.add(s1?1:2);$('#n').textContent=`Trouvé : ${found.size} / 2`;
-  if(found.size===2&&!$('#q')){const q=document.createElement('div');q.id='q';q.innerHTML=`<p><b>${t('Qu’est-ce qui est pareil ?','ما المشترك بين الطريقتين؟')}</b></p>`;$('#fb').append(q);
+  if(found.size===2&&!$('#q')){const q=document.createElement('div');q.id='q';q.innerHTML=`<div class="big">${t('Qu’est-ce qui est pareil ?','ما المشترك بين الطريقتين؟')}</div>`;$('#fb').append(q);
    [[['La lumière n’arrive pas à l’œil.','الضوء لا يصل إلى العين'],1],[['Le livre devient noir.','الكتاب صار أسود'],0],[['L’œil est fermé.','العين مغلقة'],0]].forEach(([l,ok])=>btn(q,t(...l),b=>{if(ok){q.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('right');lock('#c button');next(sources);}else{err.ecrans++;b.disabled=true;}}));say('pareil',[q]);q.scrollIntoView({block:'nearest'});}};
  btn($('#c'),t('Écran avant le livre','حاجز قبل الكتاب'),b=>{s1=!s1;b.setAttribute('aria-pressed',s1);upd();});
  btn($('#c'),t('Écran avant l’œil','حاجز قبل العين'),b=>{s2=!s2;b.setAttribute('aria-pressed',s2);upd();});say('ecran',[$('#c')]);}
@@ -157,7 +162,7 @@ function sources(){quiz([[['La Lune','القمر'],S,1,['La Lune diffuse la lumi
 function rappel(){quiz([[['Quel gaz entretient la combustion ?','ما الغاز الضروري للاحتراق؟'],[['Le diazote','ثنائي الأزوت'],['Le dioxygène','ثنائي الأوكسجين'],['Le dioxyde de carbone','ثنائي أوكسيد الكربون']],1,['Oui, le dioxygène.','نعم، ثنائي الأوكسجين.'],['Que bloque-t-on pour éteindre un feu ?','ماذا نمنع لنطفئ النار؟']],[['La masse des réactifs consommés est…','كتلة المتفاعلات المستهلكة...'],[['plus grande que celle des produits','أكبر من كتلة النواتج'],['égale à celle des produits','تساوي كتلة النواتج'],['plus petite que celle des produits','أصغر من كتلة النواتج']],1,['Oui. La masse se conserve.','نعم، الكتلة تنحفظ.'],['Les atomes ne disparaissent pas.','الذرات لا تضيع.']]],['Tu te rappelles ?','تذكّر من الدورة الأولى'],5,'rappel',sentence);}
 
 function sentence(){const W=[['La lumière de la lampe','ضوء المصباح'],['arrive sur le livre.','يصل إلى الكتاب.'],['Le livre la diffuse.','الكتاب ينشره.'],['Elle entre dans l’œil.','يدخل إلى العين.']];let k=0;
- screen(`<h2>${t('Dernière mission : explique.','المهمة الأخيرة: فسّر.')}</h2><p>${t('Comment voit-on le livre ? Mets les phrases dans l’ordre.','كيف نرى الكتاب؟ رتّب الجمل.')}</p>${stage({on:true,norays:true})}<div class="card" id="s">…</div><div id="c"></div>`,6);
+ screen(`<h2>${t('Dernière mission : explique.','المهمة الأخيرة: فسّر.')}</h2><div class="big">${t('Comment voit-on le livre ? Mets les phrases dans l’ordre.','كيف نرى الكتاب؟ رتّب الجمل.')}</div>${stage({on:true,norays:true})}<div class="card" id="s">…</div><div id="c"></div>`,6);
  const hint=[['D’où part la lumière ?','من أين ينطلق الضوء؟'],['Où arrive-t-elle d’abord ?','أين يصل أولاً؟'],['Que fait le livre ?','ماذا يفعل الكتاب؟'],['Où va-t-elle à la fin ?','أين ينتهي؟']];
  [2,0,3,1].forEach(i=>btn($('#c'),t(...W[i]),b=>{if(i===k){k++;b.disabled=true;$('#s').textContent=W.slice(0,k).map(w=>w[0]).join(' ');draw({on:true,norays:k<2,path:k===4?'good':null});if(k===2||k===3){draw({on:true,norays:true});$('.stage svg').insertAdjacentHTML('beforeend',ray([80,82],[164,172],'#FFD27A'));}$('#fb').innerHTML='';if(k===4)next(end,t('Le résumé →','الخلاصة'));}else{err.phrase++;msg(false,t(...hint[k]));}}));say('phrase',[$('#c')]);}
 

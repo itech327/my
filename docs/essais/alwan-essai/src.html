@@ -36,11 +36,16 @@ small{font-size:18px;color:var(--soft);display:block;line-height:1.7}
 button .ar{text-align:center;color:inherit;opacity:.8}.msg .ar{color:inherit;margin-top:4px}h1 .ar,h2 .ar{font-size:21px;text-align:right}
 #artog{display:block;width:52px;min-height:52px;height:52px;margin:6px 0 0 auto;font-size:28px;padding:0;border-radius:50%}
 body.noar .ar{display:none}.top{max-width:460px;margin:0 auto;padding:0 16px;height:0;position:relative;z-index:2}
+/* قاعدة لا تُكسر: لون السؤال يخالف لون الأجوبة */
+.big{background:#FFD27A!important;color:#1b1407!important;border:0!important;border-radius:16px;padding:8px 10px}.big .ar{color:#1b1407!important}
+#c button:not(.go):not(.ear),#q button{background:#1c2b63;color:#fff;border-color:#8fa8ff}
+#c button.right:not(.go):not(.ear),#q button.right{background:var(--okbg);color:var(--ok);border-color:var(--ok);border-width:3px}
+#c button[aria-pressed=true]:not(.go):not(.ear){background:var(--go);color:var(--goink);border-color:var(--go)}
 .obj .ar{display:block;margin:0;text-align:center}.three{grid-template-columns:1fr 1fr 1fr}.three button{padding:4px}.stage svg[viewBox="0 0 360 220"]{max-height:230px}
 </style></head><body><div class="top"><button id="artog" type="button"></button></div><main id="app"></main>
 <script>
 const app=document.getElementById('app'),$=s=>app.querySelector(s);
-const tog=document.getElementById('artog');let noar=false;try{noar=localStorage.getItem('roya-noar')==='1';}catch(e){}
+const tog=document.getElementById('artog');let noar=true;try{noar=localStorage.getItem('roya-noar')!=='0';}catch(e){}
 const setAr=()=>{document.body.classList.toggle('noar',noar);tog.textContent='ع';tog.setAttribute('aria-pressed',String(!noar));tog.setAttribute('aria-label',noar?'Afficher l’arabe':'Masquer l’arabe');};
 tog.onclick=()=>{noar=!noar;try{localStorage.setItem('roya-noar',noar?'1':'0');}catch(e){}setAr();};setAr();
 /*AUD*/
@@ -79,7 +84,7 @@ function start(){Object.keys(err).forEach(k=>err[k]=0);guess='';
  btn($('#c'),t('▶\uFE0E Relève le défi','ارفع التحدي'),b=>{b.remove();say('intro',[],()=>setTimeout(question,600));},'go').id='play';}
 
 function question(){
- screen(`${Q}<div class="card big">${t('Sous la lumière verte, le maillot rouge paraît…','تحت الضوء الأخضر، يبدو القميص الأحمر...')}</div><p>${t('Choisis. Puis tu vas tester.','اختر تقديرك ثم اختبره.')}</p><div id="c"></div>`,0);
+ screen(`${Q}<div class="card big">${t('Sous la lumière verte, le maillot rouge paraît…','تحت الضوء الأخضر، يبدو القميص الأحمر...')}</div><p class="ask">👇 ${t('Touche ta réponse.','المس جوابك.')}</p><div id="c"></div>`,0);
  [['toujours rouge','أحمر دائماً'],['presque noir','شبه أسود'],['vert','أخضر']].forEach((x,i)=>btn($('#c'),t(...x),()=>{guess=x[0];lab(i===1);}));say('question',[$('#c')]);}
 
 const LIGHTS=[[W_,['Soleil','الشمس']],[R_,['Rouge','أحمر']],[G_,['Vert','أخضر']]];
@@ -134,7 +139,7 @@ function rappel(){quiz([{art:pic('La Lune',`<circle cx="180" cy="65" r="44" fill
  {art:pic('Un œil',`<path d="M120 66Q180 20 240 66Q180 112 120 66Z" fill="#fff"/><circle cx="180" cy="66" r="20" fill="#5C7CFA"/><circle cx="180" cy="66" r="8" fill="#14213D"/>`),ask:['Pour voir un objet, il faut…','لكي نرى جسماً يجب...'],opts:[['que l’œil envoie de la lumière','أن ترسل العين ضوءاً'],['que sa lumière entre dans l’œil','أن يدخل ضوؤه إلى العين']],good:1,yes:['Oui. L’œil reçoit la lumière.','نعم. العين تستقبل الضوء.'],no:['Dans le noir, est-ce que tu vois ?','هل ترى في الظلام؟']}],['Tu te rappelles ?','تذكّر من الدرس السابق'],5,'rappel',sentence);}
 
 function sentence(){const W=[['La lumière du Soleil contient toutes les couleurs.','ضوء الشمس فيه كل الألوان.'],['Elle arrive sur le maillot.','يصل إلى القميص.'],['Le tissu diffuse surtout le rouge.','الثوب ينشر الأحمر أساساً.'],['Ce rouge entre dans l’œil.','يدخل هذا الأحمر إلى العين.']];let k=0;
- screen(`<h2>${t('Dernière mission : explique.','المهمة الأخيرة: فسّر.')}</h2><p>${t('Pourquoi le maillot est rouge au soleil ? Mets en ordre.','لماذا يبدو القميص أحمر في الشمس؟ رتّب.')}</p>${svg('0 0 360 220','Le maillot rouge au soleil',shop(W_))}<div class="card" id="s">…</div><div id="c"></div>`,6);
+ screen(`<h2>${t('Dernière mission : explique.','المهمة الأخيرة: فسّر.')}</h2><div class="big">${t('Pourquoi le maillot est rouge au soleil ? Mets en ordre.','لماذا يبدو القميص أحمر في الشمس؟ رتّب.')}</div>${svg('0 0 360 220','Le maillot rouge au soleil',shop(W_))}<div class="card" id="s">…</div><div id="c"></div>`,6);
  const hint=[['D’où part la lumière ?','من أين ينطلق الضوء؟'],['Où arrive-t-elle ?','أين يصل؟'],['Que fait le tissu ?','ماذا يفعل الثوب؟'],['Où va le rouge à la fin ?','أين ينتهي الأحمر؟']];
  [2,0,3,1].forEach(i=>btn($('#c'),t(...W[i]),b=>{if(i===k){k++;b.disabled=true;$('#s').textContent=W.slice(0,k).map(w=>w[0]).join(' ');$('#fb').innerHTML='';if(k===4)next(end,t('Le résumé →','الخلاصة'));}else{err.phrase++;msg(false,t(...hint[k]));}}));say('phrase',[$('#c')]);}
 

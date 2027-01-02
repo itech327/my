@@ -8,11 +8,4 @@ pic=(label,body)=>`<div class="art"><svg viewBox="0 0 360 130" role="img" aria-l
 Q=pic('Une lampe verte et un maillot rouge',`<circle cx="82" cy="58" r="26" fill="#00E05A" stroke="#fff" stroke-width="3"/>${T(82,112,'Lampe verte')}${T(180,76,'→','#fff',40)}<rect x="240" y="22" width="72" height="62" rx="10" fill="#E53935" stroke="#fff" stroke-width="3"/>${T(276,112,'Tissu rouge')}`);
 const silent=say;
 say=function(k,els,done){silent(k,els,done);
- const prev=app.querySelector('.cap');
- const words=LINES[k].split(' '),cap=document.createElement('div');cap.className='cap';cap.lang='ar';cap.setAttribute('aria-hidden','true');
- cap.innerHTML=words.map(w=>`<span>${w}</span>`).join(' ');if(prev)prev.replaceWith(cap);else app.querySelector('.ear').before(cap);
- const total=words.join('').length,spans=[...cap.children];
- /* التزامن تقريبي: حسب طول كل كلمة */
- const tick=()=>{if(!cap.isConnected)return;const d=au.duration,p=d?au.currentTime/d:0;let n=0;
-  spans.forEach((s,i)=>{const a=n/total;n+=words[i].length;const b=n/total,ear=app.querySelector('.ear'),over=ear&&!ear.classList.contains('on');
-   s.className=over||p>=b?'said':p>=a&&p>0?'now':'';});const ear=app.querySelector('.ear');if(!ear||ear.classList.contains('on'))requestAnimationFrame(tick);};tick();};
+};
