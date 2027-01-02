@@ -15,7 +15,7 @@ function start(){Object.keys(err).forEach(k=>err[k]=0);guess='';
  btn($('#c'),t('▶\uFE0E Relève le défi','ارفع التحدي'),b=>{b.remove();say('intro',[],()=>setTimeout(question,600));},'go').id='play';}
 
 function question(){
- screen(`${pic('Un couloir en L vu de haut',corner(T(190,108,'?','#FFD27A',34)))}<div class="card big">${t('Pourquoi tu ne vois pas ton ami ?','لماذا لا ترى صاحبك؟')}</div><p>${t('Choisis. Puis tu vas tester.','اختر تقديرك ثم اختبره.')}</p><div id="c"></div>`,0);
+ screen(`${pic('Un couloir en L vu de haut',corner(T(190,108,'?','#FFD27A',34)))}<div class="card big">${t('Pourquoi tu ne vois pas ton ami&nbsp;?','لماذا لا ترى صاحبك؟')}</div><p class="ask">👇 ${t('Touche ta réponse.','المس جوابك.')}</p><div id="c"></div>`,0);
  [['La lumière va trop lentement','الضوء بطيء جداً'],['La lumière va en ligne droite','الضوء يسير في خط مستقيم'],['Le mur arrête tout, même le son','الجدار يوقف كل شيء، حتى الصوت']].forEach((x,i)=>btn($('#c'),t(...x),()=>{guess=x[0];lab(i===1);}));say('question',[$('#c')]);}
 
 /* ثلاثة أوراق مثقوبة: المصباح والعين على ارتفاع 110 */
@@ -64,7 +64,7 @@ function vitesse(){quiz([
 function rappel(){quiz([{art:pic('Un tissu rouge sous une lampe verte',`<circle cx="82" cy="62" r="26" fill="#00E05A" stroke="#fff" stroke-width="3"/>${T(180,80,'→','#fff',40)}<rect x="240" y="30" width="72" height="62" rx="10" fill="#E53935" stroke="#fff" stroke-width="3"/>`),ask:['Sous la lumière verte, un tissu rouge paraît…','تحت الضوء الأخضر يبدو الثوب الأحمر...'],opts:[['rouge','أحمر'],['presque noir','شبه أسود']],good:1,yes:['Il n’a pas de rouge à renvoyer.','لا يجد ضوءاً أحمر ينشره.'],no:['Quelle couleur de lumière arrive sur le tissu ?','ما لون الضوء الذي يصله؟']}],['Tu te rappelles ?','تذكّر من الدرس السابق'],5,'rappel',sentence);}
 
 function sentence(){const W=[['Ton ami diffuse la lumière.','صاحبك ينشر الضوء.'],['La lumière part en ligne droite.','ينطلق الضوء في خط مستقيم.'],['Le mur, opaque, l’arrête.','الجدار غير الشفاف يوقفه.'],['Elle n’entre pas dans ton œil.','فلا يدخل إلى عينك.']];let k=0;
- screen(`<h2>${t('Dernière mission : explique.','المهمة الأخيرة: فسّر.')}</h2><p>${t('Pourquoi tu ne vois pas ton ami ? Mets en ordre.','لماذا لا ترى صاحبك؟ رتّب.')}</p>${pic('Un couloir en L vu de haut',corner())}<div class="card" id="s"></div><p class="ask" id="n" aria-live="polite"></p><div id="c"></div>`,6);
+ screen(`<h2>${t('Dernière mission : explique.','المهمة الأخيرة: فسّر.')}</h2><div class="big">${t('Pourquoi tu ne vois pas ton ami&nbsp;? Mets en ordre.','لماذا لا ترى صاحبك؟ رتّب.')}</div>${pic('Un couloir en L vu de haut',corner())}<div class="card" id="s"></div><p class="ask" id="n" aria-live="polite"></p><div id="c"></div>`,6);
  const hint=[['D’où part la lumière ?','من أين ينطلق الضوء؟'],['Comment avance-t-elle ?','كيف يتقدم؟'],['Que rencontre-t-elle ?','ماذا يصادف؟'],['Qu’arrive-t-il à ton œil ?','ماذا يقع لعينك؟']];
  const ORD=[['1re','الأولى'],['2e','الثانية'],['3e','الثالثة'],['4e','الرابعة']];
  const goal=()=>{$('#n').innerHTML=k<4?'👇 '+t(`Touche la ${ORD[k][0]} phrase.`,`المس الجملة ${ORD[k][1]}.`):'';$('#s').innerHTML=W.slice(0,k).map((w,j)=>`<div>${j+1}. ${t(...w)}</div>`).join('');$('#s').style.display=k?'':'none';};goal();

@@ -7,11 +7,4 @@ say=function(k,els=[],done){
  /* لا صوت بعد لهذه الشاشة: لا زر ولا انتظار */
  if(!AUD[k]){hush();app.querySelectorAll('.ear,.cap').forEach(x=>x.remove());if(done)done();return;}
  silent(k,els,done);
- const prev=app.querySelector('.cap');
- const words=LINES[k].split(' '),cap=document.createElement('div');cap.className='cap';cap.lang='ar';cap.setAttribute('aria-hidden','true');
- cap.innerHTML=words.map(w=>`<span>${w}</span>`).join(' ');if(prev)prev.replaceWith(cap);else app.querySelector('.ear').before(cap);
- const total=words.join('').length,spans=[...cap.children];
- /* التزامن تقريبي: حسب طول كل كلمة */
- const tick=()=>{if(!cap.isConnected)return;const d=au.duration,p=d?au.currentTime/d:0;let n=0;
-  spans.forEach((s,i)=>{const a=n/total;n+=words[i].length;const b=n/total,ear=app.querySelector('.ear'),over=ear&&!ear.classList.contains('on');
-   s.className=over||p>=b?'said':p>=a&&p>0?'now':'';});const ear=app.querySelector('.ear');if(!ear||ear.classList.contains('on'))requestAnimationFrame(tick);};tick();};
+};
